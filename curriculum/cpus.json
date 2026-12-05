@@ -1,0 +1,455 @@
+{
+  "schema_version": 1,
+  "course": "28-CPU RISC-V SystemVerilog Curriculum",
+  "hardware_language": "SystemVerilog",
+  "reference_model_language": "SystemVerilog",
+  "verification_language": "SystemVerilog/UVM",
+  "cpus": [
+    {
+      "id": "cpu01",
+      "number": 1,
+      "title": "Tiny multicycle RV32I",
+      "track": "foundations",
+      "prerequisites": [],
+      "lesson": "cores/cpu01/README.md",
+      "verification_plan": "cores/cpu01/verification.md",
+      "rtl_status": "implemented",
+      "executable_suite_status": "implemented",
+      "verification_closure": "not_claimed",
+      "rtl_top": "cpu01_core",
+      "simulation_top": "cpu01_uvm_top"
+    },
+    {
+      "id": "cpu02",
+      "number": 2,
+      "title": "Five-stage pipeline",
+      "track": "foundations",
+      "prerequisites": [
+        "cpu01"
+      ],
+      "lesson": "cores/cpu02/README.md",
+      "verification_plan": "cores/cpu02/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu03",
+      "number": 3,
+      "title": "Cached RV32IMC",
+      "track": "foundations",
+      "prerequisites": [
+        "cpu02"
+      ],
+      "lesson": "cores/cpu03/README.md",
+      "verification_plan": "cores/cpu03/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu04",
+      "number": 4,
+      "title": "Protected MCU SoC",
+      "track": "foundations",
+      "prerequisites": [
+        "cpu03"
+      ],
+      "lesson": "cores/cpu04/README.md",
+      "verification_plan": "cores/cpu04/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu05",
+      "number": 5,
+      "title": "RV64 application processor",
+      "track": "foundations",
+      "prerequisites": [
+        "cpu04"
+      ],
+      "lesson": "cores/cpu05/README.md",
+      "verification_plan": "cores/cpu05/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu06",
+      "number": 6,
+      "title": "Two-core coherent SMP",
+      "track": "foundations",
+      "prerequisites": [
+        "cpu05"
+      ],
+      "lesson": "cores/cpu06/README.md",
+      "verification_plan": "cores/cpu06/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu07",
+      "number": 7,
+      "title": "Dual-issue in-order superscalar",
+      "track": "instruction_parallelism",
+      "prerequisites": [
+        "cpu06"
+      ],
+      "lesson": "cores/cpu07/README.md",
+      "verification_plan": "cores/cpu07/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu08",
+      "number": 8,
+      "title": "Scoreboard dynamic scheduler",
+      "track": "instruction_parallelism",
+      "prerequisites": [
+        "cpu07"
+      ],
+      "lesson": "cores/cpu08/README.md",
+      "verification_plan": "cores/cpu08/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu09",
+      "number": 9,
+      "title": "Tomasulo + ROB",
+      "track": "instruction_parallelism",
+      "prerequisites": [
+        "cpu08"
+      ],
+      "lesson": "cores/cpu09/README.md",
+      "verification_plan": "cores/cpu09/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu10",
+      "number": 10,
+      "title": "Explicit physical-register OoO",
+      "track": "instruction_parallelism",
+      "prerequisites": [
+        "cpu09"
+      ],
+      "lesson": "cores/cpu10/README.md",
+      "verification_plan": "cores/cpu10/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu11",
+      "number": 11,
+      "title": "Memory-speculative OoO",
+      "track": "instruction_parallelism",
+      "prerequisites": [
+        "cpu10"
+      ],
+      "lesson": "cores/cpu11/README.md",
+      "verification_plan": "cores/cpu11/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu12",
+      "number": 12,
+      "title": "Four-wide decoupled frontend",
+      "track": "instruction_parallelism",
+      "prerequisites": [
+        "cpu11"
+      ],
+      "lesson": "cores/cpu12/README.md",
+      "verification_plan": "cores/cpu12/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu13",
+      "number": 13,
+      "title": "Fusion + decoded-operation cache",
+      "track": "instruction_parallelism",
+      "prerequisites": [
+        "cpu12"
+      ],
+      "lesson": "cores/cpu13/README.md",
+      "verification_plan": "cores/cpu13/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu14",
+      "number": 14,
+      "title": "Six-wide scalable backend",
+      "track": "instruction_parallelism",
+      "prerequisites": [
+        "cpu13"
+      ],
+      "lesson": "cores/cpu14/README.md",
+      "verification_plan": "cores/cpu14/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu15",
+      "number": 15,
+      "title": "Value prediction + runahead",
+      "track": "speculation_vector_smt",
+      "prerequisites": [
+        "cpu14"
+      ],
+      "lesson": "cores/cpu15/README.md",
+      "verification_plan": "cores/cpu15/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu16",
+      "number": 16,
+      "title": "RVV vector processor",
+      "track": "speculation_vector_smt",
+      "prerequisites": [
+        "cpu15"
+      ],
+      "lesson": "cores/cpu16/README.md",
+      "verification_plan": "cores/cpu16/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu17",
+      "number": 17,
+      "title": "SMT2 vector OoO",
+      "track": "speculation_vector_smt",
+      "prerequisites": [
+        "cpu16"
+      ],
+      "lesson": "cores/cpu17/README.md",
+      "verification_plan": "cores/cpu17/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu18",
+      "number": 18,
+      "title": "Eight-core directory-coherent system",
+      "track": "memory_and_scale",
+      "prerequisites": [
+        "cpu17"
+      ],
+      "lesson": "cores/cpu18/README.md",
+      "verification_plan": "cores/cpu18/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu19",
+      "number": 19,
+      "title": "Sixteen-core mesh manycore",
+      "track": "memory_and_scale",
+      "prerequisites": [
+        "cpu18"
+      ],
+      "lesson": "cores/cpu19/README.md",
+      "verification_plan": "cores/cpu19/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu20",
+      "number": 20,
+      "title": "Adaptive cache/prefetch/translation hierarchy",
+      "track": "memory_and_scale",
+      "prerequisites": [
+        "cpu19"
+      ],
+      "lesson": "cores/cpu20/README.md",
+      "verification_plan": "cores/cpu20/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu21",
+      "number": 21,
+      "title": "Multichannel DRAM processor",
+      "track": "memory_and_scale",
+      "prerequisites": [
+        "cpu20"
+      ],
+      "lesson": "cores/cpu21/README.md",
+      "verification_plan": "cores/cpu21/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu22",
+      "number": 22,
+      "title": "Hierarchical coherent NUMA",
+      "track": "memory_and_scale",
+      "prerequisites": [
+        "cpu21"
+      ],
+      "lesson": "cores/cpu22/README.md",
+      "verification_plan": "cores/cpu22/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu23",
+      "number": 23,
+      "title": "Virtualized server platform",
+      "track": "platform_and_research",
+      "prerequisites": [
+        "cpu22"
+      ],
+      "lesson": "cores/cpu23/README.md",
+      "verification_plan": "cores/cpu23/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu24",
+      "number": 24,
+      "title": "Heterogeneous CPU + matrix system",
+      "track": "platform_and_research",
+      "prerequisites": [
+        "cpu23"
+      ],
+      "lesson": "cores/cpu24/README.md",
+      "verification_plan": "cores/cpu24/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu25",
+      "number": 25,
+      "title": "Chiplet and tiered-memory system",
+      "track": "platform_and_research",
+      "prerequisites": [
+        "cpu24"
+      ],
+      "lesson": "cores/cpu25/README.md",
+      "verification_plan": "cores/cpu25/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu26",
+      "number": 26,
+      "title": "Integrated security, RAS and serviceability",
+      "track": "platform_and_research",
+      "prerequisites": [
+        "cpu25"
+      ],
+      "lesson": "cores/cpu26/README.md",
+      "verification_plan": "cores/cpu26/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu27",
+      "number": 27,
+      "title": "Frontier large-window processor",
+      "track": "platform_and_research",
+      "prerequisites": [
+        "cpu26"
+      ],
+      "lesson": "cores/cpu27/README.md",
+      "verification_plan": "cores/cpu27/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    },
+    {
+      "id": "cpu28",
+      "number": 28,
+      "title": "Workload-specialized research manycore",
+      "track": "platform_and_research",
+      "prerequisites": [
+        "cpu27"
+      ],
+      "lesson": "cores/cpu28/README.md",
+      "verification_plan": "cores/cpu28/verification.md",
+      "rtl_status": "not_implemented",
+      "executable_suite_status": "specified_only",
+      "verification_closure": "not_claimed",
+      "rtl_top": null,
+      "simulation_top": null
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "cpu": "cpu01",
+  "git_revision_at_execution_record": null,
+  "source_sha256": {
+    "rtl/cpu01_core.sv": "447aeebf5a8c7856a567b19dd465e1a73ee2603c04ff52b082ebb7245a6bc9d4",
+    "rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+    "rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+    "rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+    "tb/cpu01_ref_pkg.sv": "7854f42a3a61b79174abd99df5553c4a9f58e7ee34b71cf775f2cebb518dcf1c",
+    "tb/cpu01_tb.sv": "64b727b768c9cf6708b699e71cda864f6fecd796d8669ed97bfff986c48ed7d9",
+    "verification/uvm/cpu01_program_pkg.sv": "a6e6bbf793f62b273b4cd329ebb0062e1ebdedf824b16e5c569645976dd3261c",
+    "verification/uvm/cpu01_uvm_if.sv": "f17c588a017f081db1db2749627ac909eb7cbea0748cb1464fc34fe9122dbb92",
+    "verification/uvm/cpu01_uvm_pkg.sv": "fe07159a2dd6e5dbea4a939e558273165dbfe83f9afa9138cca063de7f730467",
+    "verification/uvm/cpu01_uvm_top.sv": "36d6e3714078dfb1f75de79414853828a5a2e88d8310284fd4d5991381867306"
+  },
+  "toolchain": {
+    "verilator_observed": [
+      "5.054"
+    ],
+    "uvm_observed": [
+      "2020.3.2"
+    ],
+    "solver_observed": "Z3 version 4.15.4 - 64 bit",
+    "expected_baseline": {
+      "verilator": "5.054",
+      "uvm": "2020.3.2",
+      "z3": "4.15.4"
+    }
+  },
+  "runs": [
+    {
+      "tier": "standalone",
+      "configuration": "seed-1",
+      "scenarios": 31,
+      "compared_retirements": 4750,
+      "operations_hit": 40,
+      "operation_categories": 40,
+      "illegal_cases": 13,
+      "seed": 1,
+      "stalls": true,
+      "max_delay": 5,
+      "result": "pass",
+      "log_sha256": "8efa6e14c093cd131d8b0c81eea71516ec389bbb14cbf880a269a7f628ccbf97"
+    },
+    {
+      "tier": "standalone",
+      "configuration": "seed-42",
+      "scenarios": 31,
+      "compared_retirements": 4752,
+      "operations_hit": 40,
+      "operation_categories": 40,
+      "illegal_cases": 13,
+      "seed": 42,
+      "stalls": true,
+      "max_delay": 5,
+      "result": "pass",
+      "log_sha256": "d80800dd6ed3102c05a08289efc50cfed57b896d9f7815c80d555be21e6a8569"
+    },
+    {
+      "tier": "standalone",
+      "configuration": "no-stalls",
+      "scenarios": 31,
+      "compared_retirements": 4750,
+      "operations_hit": 40,
+      "operation_categories": 40,
+      "illegal_cases": 13,
+      "seed": 1,
+      "stalls": false,
+      "max_delay": 5,
+      "result": "pass",
+      "log_sha256": "0db252b08fde49d331a1347a30b847b86214b9a42be3b13acc456ac052c861f9"
+    },
+    {
+      "tier": "standalone",
+      "configuration": "long-delay",
+      "scenarios": 31,
+      "compared_retirements": 4762,
+      "operations_hit": 40,
+      "operation_categories": 40,
+      "illegal_cases": 13,
+      "seed": 20261205,
+      "stalls": true,
+      "max_delay": 31,
+      "result": "pass",
+      "log_sha256": "7489e7b0e54ebadfba021e57fe82bb3d7f81683017ce477cca906e20e02895c6"
+    },
+    {
+      "tier": "uvm",
+      "test": "cpu01_smoke_test",
+      "seed": 1,
+      "completed_programs": 2,
+      "compared_retirements": 94,
+      "reset_epochs": 2,
+      "result": "pass",
+      "log_sha256": "85ecd7c2cfe2993c70473dfdcd877464ae9d3d6406e9ec017836aacac915802b"
+    },
+    {
+      "tier": "uvm",
+      "test": "cpu01_smoke_test",
+      "seed": 42,
+      "completed_programs": 2,
+      "compared_retirements": 94,
+      "reset_epochs": 2,
+      "result": "pass",
+      "log_sha256": "1ec6d53f7c62b23e0b012b8d4b8c9ccbad61a3097b74b341cdf2e1890e820d35"
+    },
+    {
+      "tier": "uvm",
+      "test": "cpu01_random_test",
+      "seed": 1,
+      "completed_programs": 40,
+      "compared_retirements": 1880,
+      "reset_epochs": 40,
+      "result": "pass",
+      "log_sha256": "d474c66f03101459778fc76794c3ee85385c152236268011365d13aefc44a712"
+    },
+    {
+      "tier": "uvm",
+      "test": "cpu01_random_test",
+      "seed": 42,
+      "completed_programs": 40,
+      "compared_retirements": 1880,
+      "reset_epochs": 40,
+      "result": "pass",
+      "log_sha256": "5d4505f9c6ad0935e2e3a0e1e7dac0043916c4bbf93886ae2a2bc17ed3f6d6e6"
+    },
+    {
+      "tier": "uvm",
+      "test": "cpu01_fault_test",
+      "seed": 1,
+      "completed_programs": 16,
+      "compared_retirements": 66,
+      "reset_epochs": 16,
+      "result": "pass",
+      "log_sha256": "fd656ce804bfed99870f5a064c9c2cfa80037a5ac8e1406625e3ebe60c691d6e"
+    },
+    {
+      "tier": "uvm",
+      "test": "cpu01_fault_test",
+      "seed": 42,
+      "completed_programs": 16,
+      "compared_retirements": 66,
+      "reset_epochs": 16,
+      "result": "pass",
+      "log_sha256": "07177a21948c21a1ba25cf056eb0075ee839aa3c1ed00c15953e64f90e8623e5"
+    },
+    {
+      "tier": "uvm",
+      "test": "cpu01_reset_test",
+      "seed": 1,
+      "completed_programs": 12,
+      "compared_retirements": 564,
+      "reset_epochs": 24,
+      "result": "pass",
+      "log_sha256": "64b7353844c5e99aa4e1b05f7a30d83f8e5649ce0497d3da13bb1dad9d9f2e96"
+    },
+    {
+      "tier": "uvm",
+      "test": "cpu01_reset_test",
+      "seed": 42,
+      "completed_programs": 12,
+      "compared_retirements": 564,
+      "reset_epochs": 24,
+      "result": "pass",
+      "log_sha256": "64af4febb169dd7632dbab446330e88e83b5af08e9669fc26decd05d82cef0c9"
+    },
+    {
+      "tier": "uvm",
+      "test": "cpu01_latency_test",
+      "seed": 1,
+      "completed_programs": 4,
+      "compared_retirements": 188,
+      "reset_epochs": 4,
+      "result": "pass",
+      "log_sha256": "aa58c89b9c696ee73ac416b185215860c248ac6f7844008864b5abb62a0aeb11"
+    },
+    {
+      "tier": "uvm",
+      "test": "cpu01_latency_test",
+      "seed": 42,
+      "completed_programs": 4,
+      "compared_retirements": 188,
+      "reset_epochs": 4,
+      "result": "pass",
+      "log_sha256": "f47266037c3ab30d3ce15dba1a0458557864af6c706d9964a89d53fbb1e570a5"
+    },
+    {
+      "tier": "checker_mutation",
+      "test": "cpu01_mutation_test",
+      "seed": 1,
+      "result": "expected_failure_observed",
+      "required_signature": "CPU01_DIFF",
+      "log_sha256": "2901f9a04457c6c9d6cc54144d87d681758d4121d9fa51fbc05bc570cbb8fcbd"
+    }
+  ],
+  "verification_closure": "not_claimed",
+  "limitations": "See docs/validation.md; future CPUs have no execution evidence."
+}

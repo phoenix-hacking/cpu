@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Validate curriculum metadata and local documentation links; no CPU model."""
+import json
+from pathlib import Path
+import re
+import sys
+
+root = Path(__file__).resolve().parent.parent
+errors = []
+course = json.loads((root / "curriculum/cpus.json").read_text())
+suite = json.loads((root / "verification/suite-index.json").read_text())
+records = course["cpus"]
+expected = [f"cpu{i:02d}" for i in range(1, 29)]
+if [r["id"] for r in records] != expected:
+    errors.append("CPU manifest must contain CPU01 through CPU28 exactly once in order")
+if [r["cpu"] for r in suite["suites"]] != expected:
+    errors.append("Suite manifest must contain CPU01 through CPU28 exactly once in order")
+suite_by_cpu = {r["cpu"]: r for r in suite["suites"]}
+scenarios = 0
+for r in records:
+    for field in ("lesson", "verification_plan"):
+        if not (root / r[field]).is_file():
+            errors.append(f"{r['id']}: missing {field}")
+    plan = root / r["verification_plan"]
+    if not plan.is_file():
+        continue
+    ids = re.findall(r"^\| (CPU\d{2}-V\d{3}) \|", plan.read_text(), re.M)
+    prefix = r["id"].upper() + "-V"
+    if len(ids) < 12 or len(ids) != len(set(ids)) or any(not i.startswith(prefix) for i in ids):
+        errors.append(f"{r['id']}: requires at least 12 distinct correctly prefixed scenario rows")
+    if ids != suite_by_cpu.get(r["id"], {}).get("scenario_ids"):
+        errors.append(f"{r['id']}: scenario IDs differ from suite manifest")
+    if r["rtl_status"] != "implemented" and r["executable_suite_status"] != "specified_only":
+        errors.append(f"{r['id']}: an absent DUT cannot have an executable suite claim")
+    if r["verification_closure"] != "not_claimed":
+        errors.append(f"{r['id']}: closure needs a new reviewed evidence policy")
+    scenarios += len(ids)
+
+for folder in (root, root / "docs", root / "cores", root / "verification", root / "curriculum"):
+    files = folder.glob("*.md") if folder == root else folder.rglob("*.md")
+    for path in files:
+        for target in re.findall(r"\]\(([^\s)]+)\)", path.read_text()):
+            if re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:", target) or target.startswith("#"):
+                continue
+            relative = target.split("#", 1)[0]
+            if relative and not (path.parent / relative).exists():
+                errors.append(f"{path.relative_to(root)}: missing local link {target}")
+
+if errors:
+    print("\n".join(errors), file=sys.stderr)
+    sys.exit(1)
+print(f"Curriculum metadata and links: 28 CPUs, {scenarios} named verification scenarios")

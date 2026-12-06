@@ -1,6 +1,22 @@
 # CPU5 — RV64 application processor
 
-**Status:** curriculum defined; this stage's RTL and verification suite are not implemented yet. Prerequisite: [CPU4](../cpu04/README.md). Next: [CPU6](../cpu06/README.md).
+**Status:** executable RV64IMAFDC/M/S/U/Sv39 implementation, independent SV checking, real Accellera UVM, unit campaigns and an executed supervisor platform. See the [implementation contract](verification/contract.md), [executable mapping](verification/tests.md) and [validation record](validation.md) for scope and evidence. This is an implementation milestone; full Linux/SBI qualification, coverage/formal closure and physical performance remain separate graduation gates. Prerequisite: [CPU4](../cpu04/README.md). Next: [CPU6](../cpu06/README.md).
+
+## Run the implementation
+
+```sh
+make -C cores/cpu05 test SEED=42
+make -C cores/cpu05 unit-test
+make -C cores/cpu05 soc-regress
+make -C cores/cpu05 uvm TEST=cpu05_fp_test SEED=42
+make -C cores/cpu05 regress
+make -C cores/cpu05 coverage
+make -C cores/cpu05 report
+```
+
+Every CPU5 source, test, UVM class, firmware image and evidence record lives in this folder. Common build orchestration remains at the repository root. The RTL uses an explicit serialized engine while the wider ISA, translation and privilege contracts are established. It is not a five-stage RV64 performance implementation. CPU7 later adds real paired ALU commitment and a prediction-driven fetch slot to this same architectural engine. The [contract](verification/contract.md) describes these scheduling limits so an instruction-throughput result cannot be confused with an ISA-correctness result.
+
+The FP unit uses exact bit-vector intermediates; its independent arithmetic evidence comes from 17,856 pinned Berkeley TestFloat/SoftFloat results plus hand-derived semantic cases. The [oracle guide](verification/fp-oracle.md) explains generation, provenance and the boundary of that checker.
 
 ## The change in the machine
 
@@ -11,9 +27,9 @@ This is deliberately several milestones under one canonical stage. Finish each m
 ## Five implementation milestones
 
 1. **RV64 integer foundation.** Parameterize datapaths and interfaces deliberately. `ADDW` computes a 32-bit result and sign-extends it to 64 bits; it does not preserve the old high half. Revisit shift masks, immediates, multiplication halves, divide corner cases, load extension, and compressed encodings. RV32 and RV64 decode tables differ. Maintain a separately decoded SV architectural model.
-2. **Atomic and ordering contract.** Implement LR/SC, AMOs, acquire/release bits, and fences. A reservation records a defined physical granule and can fail for implementation-permitted reasons; SC must never report success without performing its conditional store atomically. Document eventual-success conditions for constrained LR/SC loops. A store buffer improves throughput only if its forwarding and ordering satisfy the [RISC-V A extension](https://docs.riscv.org/reference/isa/v20260120/unpriv/a-st-ext.html) and RVWMO.
-3. **Floating-point state.** Add 32 FLEN=64 registers, F/D arithmetic and conversion, `fcsr`, rounding modes, accrued exception flags, NaN boxing, and privilege-controlled FP state. Use integer/bit-vector SV algorithms for the checking model: host `real` arithmetic is not an adequate bit-exact oracle for every rounding mode or NaN case. Serialize CSR changes initially. The [F specification](https://docs.riscv.org/reference/isa/unpriv/f-st-ext.html) defines the architectural contract.
-4. **Privilege and translation.** Add S-mode CSRs, delegation, trap return, interrupt routing, `satp`, separate instruction/data TLBs, and an Sv39 page-table walker. Choose and document an allowed A/D-bit policy. Start with one walker and conservative invalidation; add ASIDs and superpages only after base-page permissions work. Follow the [supervisor specification](https://docs.riscv.org/reference/isa/v20260120/priv/supervisor.html).
+2. **Atomic and ordering contract.** Implement LR/SC, AMOs, acquire/release bits, and fences. A reservation records a defined physical granule and can fail for implementation-permitted reasons; SC must never report success without performing its conditional store atomically. Document eventual-success conditions for constrained LR/SC loops. A store buffer improves throughput only if its forwarding and ordering satisfy the [RISC-V A extension](https://github.com/riscv/riscv-isa-manual/blob/584390d9d872835b1bc45ab9ea946b56db3ad485/src/a-st-ext.adoc) and RVWMO.
+3. **Floating-point state.** Add 32 FLEN=64 registers, F/D arithmetic and conversion, `fcsr`, rounding modes, accrued exception flags, NaN boxing, and privilege-controlled FP state. Use integer/bit-vector SV algorithms for the checking model: host `real` arithmetic is not an adequate bit-exact oracle for every rounding mode or NaN case. Serialize CSR changes initially. The [F specification](https://github.com/riscv/riscv-isa-manual/blob/584390d9d872835b1bc45ab9ea946b56db3ad485/src/f-st-ext.adoc) defines the architectural contract.
+4. **Privilege and translation.** Add S-mode CSRs, delegation, trap return, interrupt routing, `satp`, separate instruction/data TLBs, and an Sv39 page-table walker. Choose and document an allowed A/D-bit policy. Start with one walker and conservative invalidation; add ASIDs and superpages only after base-page permissions work. Follow the [supervisor specification](https://github.com/riscv/riscv-isa-manual/blob/584390d9d872835b1bc45ab9ea946b56db3ad485/src/supervisor.adoc).
 5. **Platform integration.** Define RAM, ROM, UART, timer, interrupt controller, device tree, firmware/SBI boundary, and L2 interfaces. Bring up a tiny supervisor payload before an externally built kernel. Record binary hashes and tool versions. The [Linux boot requirements](https://docs.kernel.org/arch/riscv/boot.html) and [SBI specification](https://github.com/riscv-non-isa/riscv-sbi-doc) define software interfaces; neither substitutes for RTL verification.
 
 ## Worked translation and fault example

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy": "CPU1 through CPU4 have executable standalone and UVM suites, with additional unit suites for CPU3/CPU4 and executed SoC firmware for CPU4. A scenario specification is not an executed test; named-scenario execution does not establish complete functional-bin or formal closure. CPUs5\u201328 remain specified only. Each implemented CPU owns its contract, tests and evidence under cores/cpuNN/.",
+  "policy": "CPU1 through CPU7 have executable standalone and Accellera UVM suites. CPU3 through CPU7 add unit campaigns; CPU4 and CPU5 execute supplied platform firmware. A scenario specification is not an executed test; partial scenario evidence does not establish all functional crosses, formal proof, OS graduation or physical qualification. CPUs8\u201328 remain specified only. Each implemented CPU owns its contract, tests and evidence under cores/cpuNN/.",
   "suites": [
     {
       "cpu": "cpu01",
@@ -120,9 +120,12 @@
         "CPU05-V018",
         "CPU05-V019"
       ],
-      "execution_status": "not_implemented",
+      "execution_status": "partial_scenario_evidence",
       "verification_closure": "not_claimed",
-      "evidence": null
+      "evidence": "cores/cpu05/verification/evidence/summary.json",
+      "uvm_execution_status": "recorded_passing_campaign",
+      "validation_report": "cores/cpu05/validation.md",
+      "executable_mapping": "cores/cpu05/verification/tests.md"
     },
     {
       "cpu": "cpu06",
@@ -141,9 +144,12 @@
         "CPU06-V011",
         "CPU06-V012"
       ],
-      "execution_status": "not_implemented",
+      "execution_status": "partial_scenario_evidence",
       "verification_closure": "not_claimed",
-      "evidence": null
+      "evidence": "cores/cpu06/verification/evidence/summary.json",
+      "uvm_execution_status": "recorded_passing_campaign",
+      "validation_report": "cores/cpu06/validation.md",
+      "executable_mapping": "cores/cpu06/verification/tests.md"
     },
     {
       "cpu": "cpu07",
@@ -162,9 +168,12 @@
         "CPU07-V011",
         "CPU07-V012"
       ],
-      "execution_status": "not_implemented",
+      "execution_status": "partial_scenario_evidence",
       "verification_closure": "not_claimed",
-      "evidence": null
+      "evidence": "cores/cpu07/verification/evidence/summary.json",
+      "uvm_execution_status": "recorded_passing_campaign",
+      "validation_report": "cores/cpu07/validation.md",
+      "executable_mapping": "cores/cpu07/verification/tests.md"
     },
     {
       "cpu": "cpu08",

@@ -1,12 +1,12 @@
 # Working with the UVM environments
 
-Read [the methodology](verification.md) for the verification argument. CPU1–CPU4 have implemented RTL, standalone tests, and UVM environments. Consult the separate [CPU1](../cores/cpu01/validation.md), [CPU2](../cores/cpu02/validation.md), [CPU3](../cores/cpu03/validation.md), and [CPU4](../cores/cpu04/validation.md) records for measured results and remaining obligations. CPUs5–28 have planned suites. A runnable environment is not a claim that every planned coverage cross is closed.
+Read [the methodology](verification.md) for the verification argument. CPU1–CPU7 have implemented RTL, standalone tests, and UVM environments. Consult the separate [CPU1](../cores/cpu01/validation.md), [CPU2](../cores/cpu02/validation.md), [CPU3](../cores/cpu03/validation.md), and [CPU4](../cores/cpu04/validation.md) records for measured results and remaining obligations. CPU5 adds RV64/FP/translation, CPU6 adds coherent two-hart checking, and CPU7 adds paired retirement and predictor context. CPUs8–28 have planned suites. A runnable environment is not a claim that every planned coverage cross is closed.
 
 ## Source layout
 
 | File | Responsibility |
 |---|---|
-| `cores/cpuNN/verification/uvm/` | Each CPU's interfaces, environment packages, sequences, monitors, coverage, and top; `NN` is 01–04 |
+| `cores/cpuNN/verification/uvm/` | Each CPU's interfaces, environment packages, sequences, monitors, coverage, and top; `NN` is 01–07 |
 | `cores/cpu01/verification/uvm/cpu01_program_pkg.sv` | Shared RV32I stimulus instruction encoders |
 | `cores/cpu01/tb/cpu01_ref_pkg.sv` | Independent RV32I interpreter used by CPU1 and CPU2 |
 | `cores/cpu03/tb/cpu03_ref_pkg.sv` | Independent byte-addressed RV32IMC/Zifencei interpreter and compressed expansion |
@@ -88,6 +88,26 @@ Synthetic fetch-error and interrupt entries contain no ordinary instruction. The
 
 CPU4 hits 53/102 ordinary functional bins: 37/80 in the inherited cached-core source and 16/22 in the privileged source. Reports retain serialized ignored and illegal bins separately, exclude them from coverage goals, and reject a hit illegal bin. This distinction prevents an ignored non-M instruction or an intentionally forbidden privilege mode from becoming a misleading uncovered goal. See the validation record for the actual open instruction, trap, lane, and cache-action bins.
 
+## CPU5–CPU7: RV64, coherent ownership and paired retirement
+
+These stages compile the same pinned Accellera UVM package as the earlier CPUs. The environments contain actual sequence items, constrained sequences, sequencers, drivers, passive monitors, analysis connections, scoreboards, covergroups and phase objections. They do not replace `run_test()` with a module that merely prints a UVM-looking summary.
+
+CPU5 has separate stimulus-memory and architectural-memory objects. Its monitor publishes accepted core requests, matched responses, physical writebacks and retirement. The independent RV64 model checks integer/C decoding, memory, CSR and trap behavior; the independently sourced FP corpus supplies arithmetic expectations. Expected terminal PC/cause and nonzero comparisons are mandatory. Reset must overlap accepted external memory work, cancel both endpoints and restart a checked program. The [FP oracle guide](../cores/cpu05/verification/fp-oracle.md) explicitly bounds general arithmetic checking to known external vectors.
+
+CPU6 separates **protocol campaigns** from **executed two-hart programs** within its UVM environment. The protocol driver stresses ownership transfers, invalidation, atomics, held snoops/responses, errors and reset directly. A separate coherent byte ledger predicts values and reservations. Private cache observations are checked against that ledger and against each other; duplicate writable ownership fails even when a program's final checksum happens to be right. Program mode runs real M/S/U code on both CPU RTL instances. Per-hart architectural models share an independently maintained architectural memory, while serialization tickets connect each retired memory instruction to its coherent event. Protocol-only tests legitimately report zero retired instructions and must instead prove nonzero checked coherence work.
+
+CPU7's UVM driver uses the same SV program/memory harness as its standalone bench, with the standalone campaign and its internal architectural/protocol checking disabled. Passive observations feed class scoreboards for each retirement lane, coherent bytes, pairing legality and predictor context. A two-lane event is interpreted in program order; the second instruction sees the first instruction's architectural state. Pairing rules still prohibit unsupported dependencies. Saved gshare indices/history and prediction tokens have separate checks, so a correct eventual target cannot conceal training the wrong counter. Reset discards the old instruction/prediction epoch before the next program starts.
+
+| CPU | Positive classes (prefix `cpuNN_`, suffix `_test`) | Required checker negatives |
+|---|---|---|
+| 5 | `smoke`, `integer`, `atomic`, `compressed`, `fp`, `csr`, `memory`, `fault`, `reset` | `CPU05_WORD_EXT`, `CPU05_FP_ROUND` |
+| 6 | `smoke`, `coherence`, `atomic`, `latency`, `reset` | `CPU06_DIRTY_VALUE`, `CPU06_PERMISSION` |
+| 7 | `smoke`, `pairing`, `prediction`, `memory`, `fault`, `reset` | `CPU07_DIFF`, `CPU07_PREDICTOR_CONTEXT` |
+
+Every positive class runs at seeds 1 and 42. `tools/advanced.py` reads each CPU's `verification/sources.json`, checks exact positive/negative report records and rejects empty campaigns. Its reports validate the full required standalone/unit/platform/UVM set. Only successful source-bound UVM databases contribute functional coverage; ignored/illegal bins are distinguished, and an illegal-bin hit fails the campaign. The CPU-local validation pages retain open ordinary goals instead of claiming coverage closure from test-class names.
+
+The intentionally serialized CPU5 engine and CPU6 fabric make initial ownership arguments tractable. Their stronger ordering is documented as an implementation choice. The curriculum's later out-of-order and weak-memory stages need additional independent event-order reasoning; these initial scoreboards must not silently impose SC on a design meant to expose weaker legal outcomes.
+
 ## Reproduce a run
 
 ```sh
@@ -103,9 +123,9 @@ make coverage CPU=4
 make report CPU=4
 ```
 
-`CPU=1` is the default. `uvm-regress` runs the selected CPU's positive classes at seeds 1 and 42, then its expected-failure checker classes. `report` requires the complete selected-core campaign rather than only UVM: CPU2 includes RTL mutations, CPU3 includes its unit suite, and CPU4 includes both units and the three-configuration SoC firmware campaign. `make regress-all` executes CPU1–CPU4 regressions serially.
+`CPU=1` is the default. `uvm-regress` runs the selected CPU's positive classes at seeds 1 and 42, then its expected-failure checker classes. `report` requires the complete selected-core campaign rather than only UVM: CPU2 includes RTL mutations, CPU3 includes its unit suite, and CPU4 includes both units and the three-configuration SoC firmware campaign. `make regress-all` executes CPU1–CPU7 regressions serially.
 
-| Artifact | CPU1 | CPU2–CPU4 (`cpuNN`) |
+| Artifact | CPU1 | CPU2–CPU7 (`cpuNN`) |
 |---|---|---|
 | Simulator | `build/uvm/cpu01_uvm` | `build/cpuNN/uvm/cpuNN_uvm` |
 | Logs and generated summary | `build/results/` | `build/cpuNN/results/` |
@@ -135,7 +155,7 @@ For a reset test, state which domain resets, which work is canceled, which work 
 
 ## Extend to another CPU
 
-Create that core's synthesizable top, trace adapter, bus agents and independent semantic extensions inside its own `cores/cpuNN/` folder. Reuse architectural checks when their contract is unchanged and add the new stage's microarchitectural monitors. Keep shared dependencies explicit in the build; CPU4 reuses CPU3's engine and reference base rather than copying them. Retain the CPU1–CPU4 regressions as later stages grow. CPUs5–28 specifications are work to implement, not empty runnable pass tests.
+Create that core's synthesizable top, trace adapter, bus agents and independent semantic extensions inside its own `cores/cpuNN/` folder. Reuse architectural checks when their contract is unchanged and add the new stage's microarchitectural monitors. Keep shared dependencies explicit in the build; CPU4 reuses CPU3's engine and reference base rather than copying them. Retain the CPU1–CPU7 regressions as later stages grow. CPUs8–28 specifications are work to implement, not empty runnable pass tests.
 
 For superscalar retirement, sort valid lanes by architectural order and detect duplicate/missing events before stepping the reference. For SMT, allocate a reference context per hart and preserve shared-memory semantics through a separate ordering checker. For vector retirement, define how multi-element effects are serialized for comparison before implementing the monitor.
 

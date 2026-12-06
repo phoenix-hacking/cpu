@@ -1,10 +1,44 @@
 # CPU6 verification plan
 
-**Status:** planned; no CPU6 coherent DUT, SMP boot, or executed suite is claimed. [Lesson](README.md). Inherit [CPU5](../cpu05/verification.md) for each hart and preserve all single-hart fault/privilege/FP obligations.
+**Status:** an executable coherent DUT, protocol suite, real two-hart M/S/U
+integration workload and UVM environment are implemented. This table remains
+the broader graduation plan, not a claim that every cross or formal obligation
+is closed. See the [implemented contract](verification/contract.md),
+[executable mapping](verification/tests.md) and [recorded campaign](validation.md).
+[Lesson](README.md). Inherit [CPU5](../cpu05/verification.md) for each hart and
+preserve all single-hart fault/privilege/FP obligations.
 
 ## Environment and multicore oracle
 
-Use separate active SV/UVM hart-side traffic agents for protocol unit tests and passive monitors for full cores. Add a central coherence scoreboard tracking line permissions, dirty ownership, byte values, pending transactions, and acknowledgments. Per-hart retirement interpreters alone cannot verify a weak-memory system. For bounded litmus tests, use an independent SV allowed-outcome/event-graph checker derived from the selected RVWMO relations, with assumptions and limits recorded. Shared [UVM](../../docs/uvm.md) and [verification](../../docs/verification.md) rules apply.
+The implementation has separate active SV/UVM hart-side traffic agents for
+protocol tests and passive monitors for full cores. A central coherence
+scoreboard tracks line permissions, authoritative byte values, reservations,
+transaction ownership and response identity. Per-hart retirement interpreters
+alone cannot verify a weak-memory system. This first fabric serializes all
+operations and asserts a matching order at memory retirement; it therefore
+implements a stronger SC order. The bounded named litmus table checks executed
+SB/MP cases but is not a general RVWMO event-graph solver. Broader relations
+and event-graph checking remain graduation work. Shared [UVM](../../docs/uvm.md)
+and [verification](../../docs/verification.md) rules apply.
+
+## Current evidence and explicit gaps
+
+The actual instruction workload checks both harts through M/S/U execution,
+shared AMO increments, Sv39 user mappings, an MSIP handler, acknowledged remote
+`SFENCE.VMA`/`FENCE.I`, and old/new user-code/data signatures. Protocol tests
+check dirty intervention, upgrades/replacement, all AMO widths, reservation
+conflicts, channel backpressure, ID wrap, DMA firewall, quiesce and downstream
+error recovery. UVM adds constrained-random channel/data traffic, passive TLM
+observations, functional coverage and stale-value/early-permission checker
+mutations. Exact accepted runs and coverage bins belong to the generated
+evidence, with missing/unhit goals retained.
+
+No SMP Linux boot, SBI HSM, MESI exclusive state, coherent DMA, general weak
+memory closure or formal liveness/permission proof is claimed. The controller
+deliberately excludes overlapping transactions, so some concurrent transient
+crosses in the plan become future design work rather than reachable bins in
+this implementation. Duplicate/late-response adversarial injection and a full
+per-hart reset/restart campaign also remain open.
 
 | ID | Stimulus and required behavior | Checker / assertion or formal obligation | Coverage |
 |---|---|---|---|

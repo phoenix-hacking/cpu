@@ -1,0 +1,73 @@
+{
+  "status": "expected platform mismatch; Linux boot not demonstrated",
+  "included_in_passing_regression": false,
+  "command": "build/cpu05/linux/cpu05_linux_tb +MAX_CYCLES=50000000",
+  "verilator_version": "Verilator 5.054 2026-11-01 rev v5.054",
+  "build_options": [
+    "--binary",
+    "--timing",
+    "--assert",
+    "-Wall",
+    "-j",
+    "2"
+  ],
+  "source_release": "https://github.com/WadeGao/rv64_emulator/releases/tag/v1.0.0",
+  "asset_url": "https://github.com/WadeGao/rv64_emulator/releases/download/v1.0.0/fw_payload.bin",
+  "asset_bytes": 19651624,
+  "asset_sha256": "35a4a94915094551a3e9b368afb900f66b38bce9ed24c45bf4f2c2eab96fbe80",
+  "asset_redistributed": false,
+  "kernel_identification": "Linux version 5.19.1 (ubuntu@VM-4-4-ubuntu) (riscv64-unknown-linux-gnu-gcc (g2ee5e430018) 12.2.0, GNU ld (GNU Binutils) 2.40.0.20230214) #1 SMP Tue Aug 1 23:38:21 CST 2023",
+  "identification_source": "unmodified string inside the downloaded binary, not a boot message observed on this RTL",
+  "incoming_dtb_address": "0x87f00000",
+  "incoming_dtb_sha256": "6cdec67b5f284344419248bb485f995d63d4ed2d9ad582cbd2043439eb68e619",
+  "embedded_dtb": {
+    "image_offset": "0x23000",
+    "physical_address": "0x80023000",
+    "bytes": 2568,
+    "sha256": "693a299d3387203a4737fa46148c4296d6276721db80a9dd3819cea79c79caf7",
+    "uart": "Xilinx UARTLite",
+    "uart_base": "0x60100000",
+    "bootargs": "earlycon=uartlite,mmio,0x60100000 console=ttyUL0 rdinit=/sbin/init earlyprintk"
+  },
+  "observed": {
+    "cycles": 50000000,
+    "architectural_events": 5134376,
+    "user_mode_events": 0,
+    "traps": 6,
+    "console_bytes": 0,
+    "linux_banner": false,
+    "init_announcement": false,
+    "shell": false,
+    "final_pc": "0x800079cc",
+    "final_instruction": "0xff1ff06f",
+    "final_privilege": "M",
+    "exit_code": 1
+  },
+  "diagnostic_fault": {
+    "pc": "0x80012478",
+    "instruction": "0x00078783",
+    "cause": 5,
+    "tval": "0x60100008",
+    "trap_target": "0x80000588",
+    "interpretation": "Firmware attempted a load from the embedded device tree UARTLite status register, which is not in the CPU5 physical device map."
+  },
+  "log": "linux-probe.log",
+  "log_sha256": "ddc5c962b650f39864f0d5a689dce7d76375680993225c42d0bf97fc57d0bb75",
+  "source_sha256": {
+    "cores/cpu05/rtl/cpu05_core.sv": "9cfff6668ed17ac2172d3e4ff9b9690057e93fe70f8e8620646b41fd0ae9a166",
+    "cores/cpu05/rtl/cpu05_csr.sv": "60ce7dbeb73d8d36f8d879978331211581ce3dd136b7fc3b2bb7ec3019278690",
+    "cores/cpu05/rtl/cpu05_engine.sv": "1b7f542f04f11475cf5133ebde98d57dbccb36d06d8dc10fdfefb5e14c97d068",
+    "cores/cpu05/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+    "cores/cpu05/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+    "cores/cpu05/rtl/cpu05_l2.sv": "ff8110c9923714ac4444afb87e64ed5561f55722e84f6eb7683ae334318222bd",
+    "cores/cpu05/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+    "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu05/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+    "cores/cpu05/rtl/cpu05_soc.sv": "7ba9dafb06ea3a988224c0c85623e760f8bbafa5ce8cf8f68c989f12e9ce01b7",
+    "cores/cpu05/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+    "cores/cpu05/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b"
+  },
+  "bench_sha256": "6f0563e96f37fa52323a3d861bd3a92063114e0ccde161b0a2e608dbfb4f6b65",
+  "next_gate": "Build and pin an OpenSBI/Linux/initramfs guest for the actual CPU5 device map and supplied DTB, then demonstrate a checked user shell command. This probe is not a Linux qualification pass.",
+  "execution_command": "/dev/shm/cpu05-linux-local/cpu05_linux_tb +MAX_CYCLES=50000000"
+}

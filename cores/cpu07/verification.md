@@ -1,6 +1,6 @@
 # CPU7 verification plan
 
-**Status:** planned; no CPU7 DUT or executed suite is claimed. [Lesson](README.md). Inherit [CPU6](../cpu06/verification.md), exercising both one-active-hart and two-active-hart configurations.
+**Status:** an executable CPU7 width/prediction milestone and its standalone, unit and UVM environments are implemented. Full graduation and mandatory-cross/formal closure remain open. The [implementation contract](verification/contract.md) documents the serialized group scheduler; the [test mapping](verification/tests.md) and [validation record](validation.md) identify executed evidence. [Lesson](README.md). Inherit [CPU6](../cpu06/verification.md), exercising both one-active-hart and two-active-hart configurations.
 
 ## Environment
 

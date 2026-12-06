@@ -21,7 +21,7 @@ make test CPU=1 SEED=1
 make regress-all
 ```
 
-`CPU=1` is the default. `make regress-all` runs the CPU1–CPU4 campaigns serially; it can take substantially longer than one standalone test. CPUs5–28 have specifications but no executable targets; inspect one with `make plan CPU=N`. Selecting a planned CPU for a build fails explicitly.
+`CPU=1` is the default. `make regress-all` runs the CPU1–CPU7 campaigns serially; it can take substantially longer than one standalone test. CPUs8–28 have specifications but no executable targets; inspect one with `make plan CPU=N`. Selecting a planned CPU for a build fails explicitly.
 
 Each CPU keeps its authored RTL, testbench, UVM environment, contract, and evidence in `cores/cpuNN/`. The genuinely shared RV32I decoder and ALU are in `shared/rtl/`. Build dependencies remain explicit: CPU2 reuses CPU1's architectural model, and CPU4 reuses CPU3's cached pipeline and architectural base. Keeping files in a CPU folder does not require duplicating a common mechanism.
 
@@ -75,7 +75,7 @@ The targets have separate responsibilities:
 
 The selected UVM test defaults to that CPU's smoke test. See [verification.md](verification.md) for acceptance rules and the validation records for [CPU1](../cores/cpu01/validation.md), [CPU2](../cores/cpu02/validation.md), [CPU3](../cores/cpu03/validation.md), and [CPU4](../cores/cpu04/validation.md).
 
-| Output | CPU1 | CPU2–CPU4 (`cpuNN`) |
+| Output | CPU1 | CPU2–CPU7 (`cpuNN`) |
 |---|---|---|
 | Standalone binary | `build/fast/cpu01_tb` | `build/cpuNN/fast/cpuNN_tb` |
 | UVM binary | `build/uvm/cpu01_uvm` | `build/cpuNN/uvm/cpuNN_uvm` |
@@ -83,17 +83,35 @@ The selected UVM test defaults to that CPU's smoke test. See [verification.md](v
 | Per-run coverage | `build/coverage/` | `build/cpuNN/coverage/` |
 | Merged coverage | `build/coverage-merged.dat` | `build/cpuNN/coverage-merged.dat` |
 | Annotated sources | `build/coverage-annotated/` | `build/cpuNN/coverage-annotated/` |
-| Standalone waveform | `build/cpu01.vcd` | `build/cpuNN/cpuNN.vcd` |
+| Standalone waveform (CPU1–CPU4) | `build/cpu01.vcd` | `build/cpuNN/cpuNN.vcd` for CPU2–CPU4 |
 
 CPU3/CPU4 unit binaries are `build/cpuNN/unit/cpuNN_unit_tb`. The CPU4 SoC binary is `build/cpu04/soc/cpu04_soc_tb`. Published evidence snapshots live beside each CPU at `cores/cpuNN/verification/evidence/summary.json`; generated working results remain under `build/`.
 
 CPU4's canonical SoC campaign uses `cores/cpu04/firmware/protected_demo.hex`, its assembly listing, manifest, and image-construction utility. The runner rejects a `+FIRMWARE` override because an unrelated image would not match that provenance. A custom firmware experiment needs its own declared workload identity and result record; changing the plusarg alone cannot turn it into the canonical campaign.
 
+## CPU5–CPU7 manifest-driven targets
+
+Each advanced CPU declares ordered sources, asset dependencies, exact commands, minimum checked work and negative fatal IDs in `cores/cpuNN/verification/sources.json`. `tools/advanced.py` uses the same evidence hooks as CPU1–CPU4. It adds `arch-test`, `fp-test` and `l2-test` for CPU5; `unit-test CPU=5` runs all three. CPU5's `soc-regress` executes supervisor firmware at the three standard timing configurations. CPU6/CPU7 have their own protocol/predictor unit campaigns and full-core programs. Each stage has an independent UVM environment.
+
+```sh
+make unit-test CPU=5
+make soc-regress CPU=5
+make uvm CPU=6 TEST=cpu06_coherence_test SEED=42
+make uvm CPU=7 TEST=cpu07_prediction_test SEED=42
+make regress CPU=7
+make coverage CPU=7
+make report CPU=7
+```
+
+Advanced builds remove reproducible generated C++/objects/PCH after a successful stamped build, retaining executable and provenance. Set `KEEP_GENERATED=1` for simulator debugging. `CPU_BUILD_TMPDIR=/path/to/temporary/storage` places compilation intermediates there, then restores the compact executable and stamps to their normal `build/cpuNN/tier/` paths. The default needs no extra configuration. Run large UVM builds sequentially on memory-constrained machines; tmpfs uses RAM as well as filesystem capacity.
+
+The committed FP golden corpus has separate pinned Berkeley TestFloat/SoftFloat provenance. Its C generators are optional development-time tools and are not runtime simulation dependencies. CPU5's assembly image and DTB are external workload inputs; authored processors, active SV stimulus, independent models and UVM components remain SystemVerilog.
+
 ## Build resources and traces
 
 The default `JOBS=2` keeps compiler concurrency modest. UVM generates substantially more C++ than the small CPU alone. The Makefile bounds generated compilation groups and compiles them at `-O0` to reduce memory demand. A larger machine can increase `JOBS`; a smaller machine can use `JOBS=1`. Budget several GiB of free disk per UVM build for generated sources, objects and logs, with additional space for waveforms and isolated mutation builds.
 
-Pass `+VCD` to the selected standalone binary to write the waveform listed above. VCD avoids an additional FST compression-library dependency in the baseline. Keep waveforms disabled for normal regressions unless debugging; logging and coverage remain enabled through their respective targets.
+CPU1–CPU4 standalone benches accept `+VCD` to write the waveform listed above. CPU5–CPU7 default campaigns use checked transaction logs; waveform experiments require explicit dump instrumentation and a trace-enabled build. VCD avoids an additional FST compression-library dependency in the baseline. Keep waveforms disabled for normal regressions unless debugging; logging and coverage remain enabled through their respective targets.
 
 Changing a tool binary or its flags is not itself a source dependency tracked by every generated Makefile. Run `make clean` when changing toolchain versions or switching major coverage/trace/build options, then rebuild. This removes the entire `build/` tree, including all cores' results, so preserve evidence you need before cleaning. The CI job starts from a clean checkout.
 

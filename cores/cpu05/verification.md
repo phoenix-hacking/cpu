@@ -1,6 +1,6 @@
 # CPU5 verification plan
 
-**Status:** planned; no CPU5 DUT, completed FP model, Linux boot, or executed suite is claimed. [Lesson](README.md). Inherit [CPU4](../cpu04/verification.md), porting operand widths and updating formerly illegal encodings that this stage implements. Keep a per-extension applicability matrix rather than blindly reusing RV32 expected results.
+**Status:** executable standalone, unit, platform and Accellera UVM campaigns are implemented. The [validation record](validation.md) reports measured results, while the [executable mapping](verification/tests.md) distinguishes partial evidence from the broader obligations below. The FP core oracle uses an independent bounded golden corpus, not an unrestricted completed FP interpreter. Full Linux/SBI, formal and coverage closure are not implied. [Lesson](README.md). Inherit [CPU4](../cpu04/verification.md), porting operand widths and updating formerly illegal encodings that this stage implements. Keep a per-extension applicability matrix rather than blindly reusing RV32 expected results.
 
 ## Environment and milestone gates
 

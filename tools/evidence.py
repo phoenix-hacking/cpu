@@ -112,6 +112,23 @@ def _document(path: Path, kind: str) -> dict[str, Any]:
 
 
 def _sources(cpu: int, tier: str) -> list[Path]:
+    if cpu in (5, 6, 7):
+        manifest = ROOT / f"cores/cpu{cpu:02d}/verification/sources.json"
+        try:
+            document = json.loads(manifest.read_text())
+            selected = document["tiers"][tier]
+            files = [ROOT / name for name in selected["sources"]]
+            for pattern in selected.get("assets", []):
+                matches = sorted(ROOT.glob(pattern))
+                if not matches:
+                    raise EvidenceError(f"missing build asset pattern: {pattern}")
+                files.extend(path for path in matches if path.is_file())
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise EvidenceError(f"unsupported or invalid CPU{cpu} tier {tier}: {exc}") from exc
+        files += [manifest, ROOT / "tools/advanced.py", ROOT / "tools/advanced.mk"]
+        if any(not path.is_relative_to(ROOT) for path in files):
+            raise EvidenceError("build manifest contains a path outside the repository")
+        return list(dict.fromkeys(files))
     if cpu not in (1, 2, 3, 4) or tier not in ("fast", "uvm", "unit", "soc"):
         raise EvidenceError("unsupported build CPU or verification tier")
     if (tier == "unit" and cpu not in (3, 4)) or (tier == "soc" and cpu != 4):
@@ -383,8 +400,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     begin = commands.add_parser("begin-build", help="snapshot inputs and invalidate an earlier build stamp")
-    begin.add_argument("--cpu", type=int, choices=(1, 2, 3, 4), required=True)
-    begin.add_argument("--tier", choices=("fast", "uvm", "unit", "soc"), required=True)
+    begin.add_argument("--cpu", type=int, choices=(1, 2, 3, 4, 5, 6, 7), required=True)
+    begin.add_argument("--tier", choices=("fast", "uvm", "unit", "soc", "arch", "fp", "l2"), required=True)
     begin.add_argument("--binary", type=Path, required=True)
     begin.add_argument("--verilator", required=True)
     begin.add_argument("--uvm-home", type=Path)

@@ -6,7 +6,7 @@ The sequence follows the project's **Comprehensive Architecture Map for the 28-C
 
 ## What is available
 
-**CPU1 through CPU4 have executable SystemVerilog implementations and independent verification suites.** CPU1 is the multicycle RV32I baseline. CPU2 adds a five-stage pipeline, forwarding, interlocks and precise recovery. CPU3 adds RV32M/C, blocking instruction/data caches and instruction synchronization. CPU4 adds M/U privilege, 16 PMP entries, precise traps/interrupts and a protected MCU platform with UART, GPIO, timer and DMA.
+**CPU1 through CPU7 have executable SystemVerilog implementations and independent verification suites.** CPU1 is the multicycle RV32I baseline. CPU2 adds a five-stage pipeline, forwarding, interlocks and precise recovery. CPU3 adds RV32M/C, blocking instruction/data caches and instruction synchronization. CPU4 adds M/U privilege, 16 PMP entries, precise traps/interrupts and a protected MCU platform with UART, GPIO, timer and DMA. CPU5 introduces RV64IMAFDC, M/S/U, Sv39 and a supervisor platform. CPU6 adds two coherent harts with private MSI caches and shared atomics. CPU7 adds real paired ALU commitment and a tagged BTB, bimodal/gshare prediction and checkpointed return stack.
 
 | Implemented stage | Standalone campaign | Additional executable evidence |
 |---|---|---|
@@ -14,12 +14,17 @@ The sequence follows the project's **Comprehensive Architecture Map for the 28-C
 | [CPU2](cores/cpu02/validation.md) | 72 scenarios × 4 configurations; pipeline and RV32I checks | 14 positive UVM runs, two checker negatives and two detected RTL mutations |
 | [CPU3](cores/cpu03/validation.md) | 78 scenarios × 4 configurations; 40 RV32I, 8 M and 26 C families | Exhaustive C decode, arithmetic/cache units, 18 positive UVM runs and two checker negatives |
 | [CPU4](cores/cpu04/validation.md) | 42 protected-core scenarios × 4 configurations | 454 unit checks, three executed SoC firmware configurations, 12 positive UVM runs and three checker negatives |
+| [CPU5](cores/cpu05/validation.md) | 23 RV64/FP/atomic/CSR programs × 4 configurations | Exhaustive RV64C decode; 17,856 external FP vectors and 34 semantic cases; L2/privilege/translation units; three M/S/U firmware runs; 18 positive UVM runs and two checker negatives |
+| [CPU6](cores/cpu06/validation.md) | Actual two-hart M/S/U software, contended atomics, IPI and remote fences × 4 configurations | MSI ownership/error/atomic units under three timing configurations; 10 positive UVM runs and two checker negatives |
+| [CPU7](cores/cpu07/validation.md) | 36 instruction/pairing/prediction/SMP scenarios × 4 configurations | 119,308 pairing checks, 14,236 predictor clock checks and 48 hint checks; 12 positive UVM runs and two checker negatives |
 
-The UVM covergroup results are **68/68** for CPU1, **69/70** for CPU2, **62/80** for CPU3 and **53/102** for CPU4. The validation pages retain the unhit ordinary bins and distinguish them from the broader standalone/unit checks. Ignored and illegal bins are reported separately. These are defined UVM goals, not processor-correctness percentages or complete functional-cross/formal closure.
+The UVM covergroup results are **68/68** for CPU1, **69/70** for CPU2, **62/80** for CPU3 and **53/102** for CPU4; CPU5–CPU7 retain their independently measured bins in the linked validation pages. The records retain unhit ordinary bins and distinguish them from the broader standalone/unit checks. Ignored and illegal bins are reported separately. These are defined UVM goals, not processor-correctness percentages or complete functional-cross/formal closure.
 
-**CPUs5–28 have individual lessons and verification suite specifications; their RTL and executable suites remain planned.** A plan is never recorded as a passing test. Requesting an unimplemented CPU through `make test CPU=N` fails explicitly. Exercising a named scenario does not establish every coverage bin or formal property in its graduation specification.
+**CPUs8–28 have individual lessons and verification suite specifications; their RTL and executable suites remain planned.** A plan is never recorded as a passing test. Requesting an unimplemented CPU through `make test CPU=N` fails explicitly. Exercising a named scenario does not establish every coverage bin or formal property in its graduation specification.
 
-The [verification guide](docs/verification.md) defines the common methodology. Each CPU owns its RTL, tests, UVM environment, contract and evidence in its own folder. Consult the validation records for [CPU1](cores/cpu01/validation.md), [CPU2](cores/cpu02/validation.md), [CPU3](cores/cpu03/validation.md) and [CPU4](cores/cpu04/validation.md) for measured results and remaining obligations. CPU4 executes the included protected bare-metal firmware; an RTOS port remains a graduation exercise. ISA certification, formal closure and physical implementation require separate evidence.
+CPU5–CPU7 are executable learning milestones with explicit limits. The RV64 engine serializes major execution phases; CPU7 can commit two eligible ALU operations in one cycle but is not a fully overlapped two-IPC pipeline. The bit-vector FPU makes numerical semantics inspectable without a competitive area/timing claim. CPU6 deliberately implements a stronger SC memory order and checks that order independently. The supplied supervisor and two-hart workloads execute; a complete Linux userspace/SMP boot remains a separate graduation milestone. Read each CPU's contract before interpreting performance or completeness.
+
+The [verification guide](docs/verification.md) defines the common methodology. Each CPU owns its RTL, tests, UVM environment, contract and evidence in its own folder; the table links each measured validation record. CPU4 executes the included protected bare-metal firmware; an RTOS port remains a graduation exercise. ISA certification, formal closure and physical implementation require separate evidence.
 
 ## Start here
 
@@ -45,11 +50,23 @@ make report CPU=3
 make regress CPU=4
 make coverage CPU=4
 make report CPU=4
+make regress CPU=5
+make coverage CPU=5
+make report CPU=5
+make regress CPU=6
+make coverage CPU=6
+make report CPU=6
+make regress CPU=7
+make coverage CPU=7
+make report CPU=7
 make regress-all
 
 # The same targets are available from a CPU's own folder.
 make -C cores/cpu03 test SEED=42
 make -C cores/cpu04 soc-test
+make -C cores/cpu05 fp-test
+make -C cores/cpu06 uvm TEST=cpu06_coherence_test SEED=42
+make -C cores/cpu07 uvm TEST=cpu07_prediction_test SEED=42
 ```
 
 Read the [first lab](docs/start-here.md), then the [CPU1 lesson](cores/cpu01/README.md) and [CPU2 pipeline lesson](cores/cpu02/README.md). The validation pages identify which commands have recorded passing runs; listing a command does not claim coverage closure. `make plan CPU=16` prints the vector processor's verification specification. `make help` lists the supported commands.
@@ -112,7 +129,9 @@ Use the [assessment rubric](docs/assessment.md). Bigger queues and wider issue a
 | `cores/cpuNN/verification/uvm/` | The CPU's UVM classes, interfaces, monitors, assertions, coverage and tests |
 | `cores/cpuNN/verification/` | Implementation contract, executable scenario mapping and recorded evidence |
 | `cores/cpuNN/validation.md` | Measured results and remaining verification/qualification work |
-| `cores/cpu04/firmware/` | Executed protected-platform demonstration and its source/image provenance |
+| `cores/cpu04/firmware/`, `cores/cpu05/firmware/` | Executed platform demonstrations and source/image/DTB provenance |
+| `cores/cpu05/verification/vectors/fp/` | Pinned independent FP golden inputs and upstream license notices |
+| `cores/cpuNN/verification/sources.json` | CPU5–CPU7 ordered sources, executable campaigns and acceptance thresholds |
 | `shared/rtl/` | Reused RV32I decoder and ALU |
 | `verification/` | Cross-curriculum verification policy and the 28-stage suite index |
 | `docs/` | Getting started, architecture, history, verification and source interpretation |

@@ -19,7 +19,7 @@ jobs:
   cpu:
     name: CPU${{ matrix.cpu }} executable verification
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -36,6 +36,15 @@ jobs:
           - cpu: 4
             core: cpu04
             build: build/cpu04
+          - cpu: 5
+            core: cpu05
+            build: build/cpu05
+          - cpu: 6
+            core: cpu06
+            build: build/cpu06
+          - cpu: 7
+            core: cpu07
+            build: build/cpu07
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -61,6 +70,10 @@ jobs:
             ${{ matrix.build }}/uvm/*.json
             ${{ matrix.build }}/unit/*.json
             ${{ matrix.build }}/soc/*.json
+            ${{ matrix.build }}/arch/*.json
+            ${{ matrix.build }}/fp/*.json
+            ${{ matrix.build }}/l2/*.json
+            ${{ matrix.build }}/lint.log
             ${{ matrix.build }}/coverage/
             ${{ matrix.build }}/coverage-merged.dat
             ${{ matrix.build }}/coverage-annotated/

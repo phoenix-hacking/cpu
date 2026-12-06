@@ -1,0 +1,1137 @@
+{
+  "format": "little-endian RV64 bytes",
+  "base_address": "0x80000000",
+  "entry": "0x80000000",
+  "dtb_address": "0x80010000",
+  "bytes": 66970,
+  "instruction_count": 222,
+  "image_sha256": "2605ce95318acf6b28f9a9b9a831e1edf3dc96d3c78d4659acf681760ff04e94",
+  "source_sha256": "80cee8673cb2dd9f2ea7cc04d6424c8bf1b556fe61894954ac17cf3ab7b08907",
+  "dtb_sha256": "6cdec67b5f284344419248bb485f995d63d4ed2d9ad582cbd2043439eb68e619",
+  "labels": {
+    "machine_entry": "0x80000000",
+    "machine_trap": "0x80000400",
+    "machine_failure": "0x80000408",
+    "machine_timer": "0x80000428",
+    "supervisor_entry": "0x80000800",
+    "supervisor_complete": "0x80001000",
+    "console_complete": "0x80001034",
+    "completed_wait": "0x80001084",
+    "supervisor_trap": "0x80001400",
+    "user_completed": "0x80001420",
+    "platform_devices": "0x80001800",
+    "user_entry": "0x80008000"
+  },
+  "listing": [
+    {
+      "pc": "0x80000000",
+      "instruction": "800002b7",
+      "source": "li x5, 0x80000400"
+    },
+    {
+      "pc": "0x80000004",
+      "instruction": "40028293",
+      "source": "li x5, 0x80000400"
+    },
+    {
+      "pc": "0x80000008",
+      "instruction": "02029293",
+      "source": "li x5, 0x80000400"
+    },
+    {
+      "pc": "0x8000000c",
+      "instruction": "0202d293",
+      "source": "li x5, 0x80000400"
+    },
+    {
+      "pc": "0x80000010",
+      "instruction": "30529073",
+      "source": "csrw mtvec, x5"
+    },
+    {
+      "pc": "0x80000014",
+      "instruction": "200042b7",
+      "source": "li x5, 0x200039ff"
+    },
+    {
+      "pc": "0x80000018",
+      "instruction": "9ff28293",
+      "source": "li x5, 0x200039ff"
+    },
+    {
+      "pc": "0x8000001c",
+      "instruction": "3b029073",
+      "source": "csrw pmpaddr0, x5"
+    },
+    {
+      "pc": "0x80000020",
+      "instruction": "fff00293",
+      "source": "li x5, -1"
+    },
+    {
+      "pc": "0x80000024",
+      "instruction": "3b129073",
+      "source": "csrw pmpaddr1, x5"
+    },
+    {
+      "pc": "0x80000028",
+      "instruction": "000022b7",
+      "source": "li x5, 0x1f18"
+    },
+    {
+      "pc": "0x8000002c",
+      "instruction": "f1828293",
+      "source": "li x5, 0x1f18"
+    },
+    {
+      "pc": "0x80000030",
+      "instruction": "3a029073",
+      "source": "csrw pmpcfg0, x5"
+    },
+    {
+      "pc": "0x80000034",
+      "instruction": "0000a2b7",
+      "source": "li x5, 0xa1a0"
+    },
+    {
+      "pc": "0x80000038",
+      "instruction": "1a028293",
+      "source": "li x5, 0xa1a0"
+    },
+    {
+      "pc": "0x8000003c",
+      "instruction": "30229073",
+      "source": "csrw medeleg, x5"
+    },
+    {
+      "pc": "0x80000040",
+      "instruction": "00700293",
+      "source": "li x5, 7"
+    },
+    {
+      "pc": "0x80000044",
+      "instruction": "30629073",
+      "source": "csrw mcounteren, x5"
+    },
+    {
+      "pc": "0x80000048",
+      "instruction": "08000293",
+      "source": "li x5, 0x80"
+    },
+    {
+      "pc": "0x8000004c",
+      "instruction": "30429073",
+      "source": "csrw mie, x5"
+    },
+    {
+      "pc": "0x80000050",
+      "instruction": "800012b7",
+      "source": "li x5, 0x80000800"
+    },
+    {
+      "pc": "0x80000054",
+      "instruction": "80028293",
+      "source": "li x5, 0x80000800"
+    },
+    {
+      "pc": "0x80000058",
+      "instruction": "02029293",
+      "source": "li x5, 0x80000800"
+    },
+    {
+      "pc": "0x8000005c",
+      "instruction": "0202d293",
+      "source": "li x5, 0x80000800"
+    },
+    {
+      "pc": "0x80000060",
+      "instruction": "34129073",
+      "source": "csrw mepc, x5"
+    },
+    {
+      "pc": "0x80000064",
+      "instruction": "000012b7",
+      "source": "li x5, 0x880"
+    },
+    {
+      "pc": "0x80000068",
+      "instruction": "88028293",
+      "source": "li x5, 0x880"
+    },
+    {
+      "pc": "0x8000006c",
+      "instruction": "30029073",
+      "source": "csrw mstatus, x5"
+    },
+    {
+      "pc": "0x80000070",
+      "instruction": "f1402573",
+      "source": "csrr x10, mhartid"
+    },
+    {
+      "pc": "0x80000074",
+      "instruction": "800105b7",
+      "source": "li x11, 0x80010000"
+    },
+    {
+      "pc": "0x80000078",
+      "instruction": "02059593",
+      "source": "li x11, 0x80010000"
+    },
+    {
+      "pc": "0x8000007c",
+      "instruction": "0205d593",
+      "source": "li x11, 0x80010000"
+    },
+    {
+      "pc": "0x80000080",
+      "instruction": "30200073",
+      "source": "mret"
+    },
+    {
+      "pc": "0x80000400",
+      "instruction": "34202e73",
+      "source": "csrr x28, mcause"
+    },
+    {
+      "pc": "0x80000404",
+      "instruction": "020e4263",
+      "source": "blt x28, x0, machine_timer"
+    },
+    {
+      "pc": "0x80000408",
+      "instruction": "8000cfb7",
+      "source": "li x31, 0x8000c038"
+    },
+    {
+      "pc": "0x8000040c",
+      "instruction": "038f8f93",
+      "source": "li x31, 0x8000c038"
+    },
+    {
+      "pc": "0x80000410",
+      "instruction": "020f9f93",
+      "source": "li x31, 0x8000c038"
+    },
+    {
+      "pc": "0x80000414",
+      "instruction": "020fdf93",
+      "source": "li x31, 0x8000c038"
+    },
+    {
+      "pc": "0x80000418",
+      "instruction": "fff00f13",
+      "source": "li x30, -1"
+    },
+    {
+      "pc": "0x8000041c",
+      "instruction": "01efb023",
+      "source": "sd x30, 0(x31)"
+    },
+    {
+      "pc": "0x80000420",
+      "instruction": "10500073",
+      "source": "wfi"
+    },
+    {
+      "pc": "0x80000424",
+      "instruction": "fe5ff06f",
+      "source": "jal x0, machine_failure"
+    },
+    {
+      "pc": "0x80000428",
+      "instruction": "7ffe7e13",
+      "source": "andi x28, x28, 2047"
+    },
+    {
+      "pc": "0x8000042c",
+      "instruction": "00700f13",
+      "source": "li x30, 7"
+    },
+    {
+      "pc": "0x80000430",
+      "instruction": "fdee1ce3",
+      "source": "bne x28, x30, machine_failure"
+    },
+    {
+      "pc": "0x80000434",
+      "instruction": "02004eb7",
+      "source": "li x29, 0x02004000"
+    },
+    {
+      "pc": "0x80000438",
+      "instruction": "fff00f13",
+      "source": "li x30, -1"
+    },
+    {
+      "pc": "0x8000043c",
+      "instruction": "01eeb023",
+      "source": "sd x30, 0(x29)"
+    },
+    {
+      "pc": "0x80000440",
+      "instruction": "00190913",
+      "source": "addi x18, x18, 1"
+    },
+    {
+      "pc": "0x80000444",
+      "instruction": "30200073",
+      "source": "mret"
+    },
+    {
+      "pc": "0x80000800",
+      "instruction": "8000ca37",
+      "source": "li x20, 0x8000c000"
+    },
+    {
+      "pc": "0x80000804",
+      "instruction": "020a1a13",
+      "source": "li x20, 0x8000c000"
+    },
+    {
+      "pc": "0x80000808",
+      "instruction": "020a5a13",
+      "source": "li x20, 0x8000c000"
+    },
+    {
+      "pc": "0x8000080c",
+      "instruction": "00aa3023",
+      "source": "sd x10, 0(x20)"
+    },
+    {
+      "pc": "0x80000810",
+      "instruction": "00ba3423",
+      "source": "sd x11, 8(x20)"
+    },
+    {
+      "pc": "0x80000814",
+      "instruction": "180022f3",
+      "source": "csrr x5, satp"
+    },
+    {
+      "pc": "0x80000818",
+      "instruction": "005a3823",
+      "source": "sd x5, 16(x20)"
+    },
+    {
+      "pc": "0x8000081c",
+      "instruction": "08000293",
+      "source": "li x5, 0x8000000000080004"
+    },
+    {
+      "pc": "0x80000820",
+      "instruction": "00829293",
+      "source": "li x5, 0x8000000000080004"
+    },
+    {
+      "pc": "0x80000824",
+      "instruction": "00829293",
+      "source": "li x5, 0x8000000000080004"
+    },
+    {
+      "pc": "0x80000828",
+      "instruction": "00829293",
+      "source": "li x5, 0x8000000000080004"
+    },
+    {
+      "pc": "0x8000082c",
+      "instruction": "00829293",
+      "source": "li x5, 0x8000000000080004"
+    },
+    {
+      "pc": "0x80000830",
+      "instruction": "00829293",
+      "source": "li x5, 0x8000000000080004"
+    },
+    {
+      "pc": "0x80000834",
+      "instruction": "00828293",
+      "source": "li x5, 0x8000000000080004"
+    },
+    {
+      "pc": "0x80000838",
+      "instruction": "00829293",
+      "source": "li x5, 0x8000000000080004"
+    },
+    {
+      "pc": "0x8000083c",
+      "instruction": "00829293",
+      "source": "li x5, 0x8000000000080004"
+    },
+    {
+      "pc": "0x80000840",
+      "instruction": "00428293",
+      "source": "li x5, 0x8000000000080004"
+    },
+    {
+      "pc": "0x80000844",
+      "instruction": "18029073",
+      "source": "csrw satp, x5"
+    },
+    {
+      "pc": "0x80000848",
+      "instruction": "12000073",
+      "source": "sfence.vma"
+    },
+    {
+      "pc": "0x8000084c",
+      "instruction": "800012b7",
+      "source": "li x5, 0x80001400"
+    },
+    {
+      "pc": "0x80000850",
+      "instruction": "40028293",
+      "source": "li x5, 0x80001400"
+    },
+    {
+      "pc": "0x80000854",
+      "instruction": "02029293",
+      "source": "li x5, 0x80001400"
+    },
+    {
+      "pc": "0x80000858",
+      "instruction": "0202d293",
+      "source": "li x5, 0x80001400"
+    },
+    {
+      "pc": "0x8000085c",
+      "instruction": "10529073",
+      "source": "csrw stvec, x5"
+    },
+    {
+      "pc": "0x80000860",
+      "instruction": "00000913",
+      "source": "li x18, 0"
+    },
+    {
+      "pc": "0x80000864",
+      "instruction": "00000993",
+      "source": "li x19, 0"
+    },
+    {
+      "pc": "0x80000868",
+      "instruction": "400002b7",
+      "source": "li x5, 0x40000000"
+    },
+    {
+      "pc": "0x8000086c",
+      "instruction": "14129073",
+      "source": "csrw sepc, x5"
+    },
+    {
+      "pc": "0x80000870",
+      "instruction": "10001073",
+      "source": "csrw sstatus, x0"
+    },
+    {
+      "pc": "0x80000874",
+      "instruction": "10200073",
+      "source": "sret"
+    },
+    {
+      "pc": "0x80001000",
+      "instruction": "8000ca37",
+      "source": "li x20, 0x8000c000"
+    },
+    {
+      "pc": "0x80001004",
+      "instruction": "020a1a13",
+      "source": "li x20, 0x8000c000"
+    },
+    {
+      "pc": "0x80001008",
+      "instruction": "020a5a13",
+      "source": "li x20, 0x8000c000"
+    },
+    {
+      "pc": "0x8000100c",
+      "instruction": "033a3023",
+      "source": "sd x19, 32(x20)"
+    },
+    {
+      "pc": "0x80001010",
+      "instruction": "0200c2b7",
+      "source": "li x5, 0x0200bff8"
+    },
+    {
+      "pc": "0x80001014",
+      "instruction": "ff828293",
+      "source": "li x5, 0x0200bff8"
+    },
+    {
+      "pc": "0x80001018",
+      "instruction": "0002b303",
+      "source": "ld x6, 0(x5)"
+    },
+    {
+      "pc": "0x8000101c",
+      "instruction": "40030313",
+      "source": "addi x6, x6, 1024"
+    },
+    {
+      "pc": "0x80001020",
+      "instruction": "020042b7",
+      "source": "li x5, 0x02004000"
+    },
+    {
+      "pc": "0x80001024",
+      "instruction": "0062b023",
+      "source": "sd x6, 0(x5)"
+    },
+    {
+      "pc": "0x80001028",
+      "instruction": "10500073",
+      "source": "wfi"
+    },
+    {
+      "pc": "0x8000102c",
+      "instruction": "032a3423",
+      "source": "sd x18, 40(x20)"
+    },
+    {
+      "pc": "0x80001030",
+      "instruction": "7d00006f",
+      "source": "jal x0, platform_devices"
+    },
+    {
+      "pc": "0x80001034",
+      "instruction": "43505337",
+      "source": "li x6, 0x43505535"
+    },
+    {
+      "pc": "0x80001038",
+      "instruction": "53530313",
+      "source": "li x6, 0x43505535"
+    },
+    {
+      "pc": "0x8000103c",
+      "instruction": "026a3823",
+      "source": "sd x6, 48(x20)"
+    },
+    {
+      "pc": "0x80001040",
+      "instruction": "100002b7",
+      "source": "li x5, 0x10000000"
+    },
+    {
+      "pc": "0x80001044",
+      "instruction": "05300313",
+      "source": "li x6, 83"
+    },
+    {
+      "pc": "0x80001048",
+      "instruction": "00628023",
+      "source": "sb x6, 0(x5)"
+    },
+    {
+      "pc": "0x8000104c",
+      "instruction": "05600313",
+      "source": "li x6, 86"
+    },
+    {
+      "pc": "0x80001050",
+      "instruction": "00628023",
+      "source": "sb x6, 0(x5)"
+    },
+    {
+      "pc": "0x80001054",
+      "instruction": "03300313",
+      "source": "li x6, 51"
+    },
+    {
+      "pc": "0x80001058",
+      "instruction": "00628023",
+      "source": "sb x6, 0(x5)"
+    },
+    {
+      "pc": "0x8000105c",
+      "instruction": "03900313",
+      "source": "li x6, 57"
+    },
+    {
+      "pc": "0x80001060",
+      "instruction": "00628023",
+      "source": "sb x6, 0(x5)"
+    },
+    {
+      "pc": "0x80001064",
+      "instruction": "02000313",
+      "source": "li x6, 32"
+    },
+    {
+      "pc": "0x80001068",
+      "instruction": "00628023",
+      "source": "sb x6, 0(x5)"
+    },
+    {
+      "pc": "0x8000106c",
+      "instruction": "04f00313",
+      "source": "li x6, 79"
+    },
+    {
+      "pc": "0x80001070",
+      "instruction": "00628023",
+      "source": "sb x6, 0(x5)"
+    },
+    {
+      "pc": "0x80001074",
+      "instruction": "04b00313",
+      "source": "li x6, 75"
+    },
+    {
+      "pc": "0x80001078",
+      "instruction": "00628023",
+      "source": "sb x6, 0(x5)"
+    },
+    {
+      "pc": "0x8000107c",
+      "instruction": "00a00313",
+      "source": "li x6, 10"
+    },
+    {
+      "pc": "0x80001080",
+      "instruction": "00628023",
+      "source": "sb x6, 0(x5)"
+    },
+    {
+      "pc": "0x80001084",
+      "instruction": "10500073",
+      "source": "wfi"
+    },
+    {
+      "pc": "0x80001088",
+      "instruction": "ffdff06f",
+      "source": "jal x0, completed_wait"
+    },
+    {
+      "pc": "0x80001400",
+      "instruction": "14202e73",
+      "source": "csrr x28, scause"
+    },
+    {
+      "pc": "0x80001404",
+      "instruction": "00198993",
+      "source": "addi x19, x19, 1"
+    },
+    {
+      "pc": "0x80001408",
+      "instruction": "00800f13",
+      "source": "li x30, 8"
+    },
+    {
+      "pc": "0x8000140c",
+      "instruction": "01ee0a63",
+      "source": "beq x28, x30, user_completed"
+    },
+    {
+      "pc": "0x80001410",
+      "instruction": "14102ef3",
+      "source": "csrr x29, sepc"
+    },
+    {
+      "pc": "0x80001414",
+      "instruction": "004e8e93",
+      "source": "addi x29, x29, 4"
+    },
+    {
+      "pc": "0x80001418",
+      "instruction": "141e9073",
+      "source": "csrw sepc, x29"
+    },
+    {
+      "pc": "0x8000141c",
+      "instruction": "10200073",
+      "source": "sret"
+    },
+    {
+      "pc": "0x80001420",
+      "instruction": "80001eb7",
+      "source": "li x29, 0x80001000"
+    },
+    {
+      "pc": "0x80001424",
+      "instruction": "020e9e93",
+      "source": "li x29, 0x80001000"
+    },
+    {
+      "pc": "0x80001428",
+      "instruction": "020ede93",
+      "source": "li x29, 0x80001000"
+    },
+    {
+      "pc": "0x8000142c",
+      "instruction": "141e9073",
+      "source": "csrw sepc, x29"
+    },
+    {
+      "pc": "0x80001430",
+      "instruction": "10000f13",
+      "source": "li x30, 256"
+    },
+    {
+      "pc": "0x80001434",
+      "instruction": "100f2073",
+      "source": "csrrs x0, sstatus, x30"
+    },
+    {
+      "pc": "0x80001438",
+      "instruction": "10200073",
+      "source": "sret"
+    },
+    {
+      "pc": "0x80001800",
+      "instruction": "10000ab7",
+      "source": "li x21, 0x10000000"
+    },
+    {
+      "pc": "0x80001804",
+      "instruction": "0c000b37",
+      "source": "li x22, 0x0c000000"
+    },
+    {
+      "pc": "0x80001808",
+      "instruction": "0c001bb7",
+      "source": "li x23, 0x0c001000"
+    },
+    {
+      "pc": "0x8000180c",
+      "instruction": "0c201c37",
+      "source": "li x24, 0x0c201000"
+    },
+    {
+      "pc": "0x80001810",
+      "instruction": "0c200cb7",
+      "source": "li x25, 0x0c200000"
+    },
+    {
+      "pc": "0x80001814",
+      "instruction": "0c002d37",
+      "source": "li x26, 0x0c002000"
+    },
+    {
+      "pc": "0x80001818",
+      "instruction": "00200313",
+      "source": "li x6, 2"
+    },
+    {
+      "pc": "0x8000181c",
+      "instruction": "006b2223",
+      "source": "sw x6, 4(x22)"
+    },
+    {
+      "pc": "0x80001820",
+      "instruction": "00300313",
+      "source": "li x6, 3"
+    },
+    {
+      "pc": "0x80001824",
+      "instruction": "026b2423",
+      "source": "sw x6, 40(x22)"
+    },
+    {
+      "pc": "0x80001828",
+      "instruction": "40200313",
+      "source": "li x6, 0x402"
+    },
+    {
+      "pc": "0x8000182c",
+      "instruction": "086d2023",
+      "source": "sw x6, 128(x26)"
+    },
+    {
+      "pc": "0x80001830",
+      "instruction": "00300313",
+      "source": "li x6, 3"
+    },
+    {
+      "pc": "0x80001834",
+      "instruction": "006c2023",
+      "source": "sw x6, 0(x24)"
+    },
+    {
+      "pc": "0x80001838",
+      "instruction": "00100313",
+      "source": "li x6, 1"
+    },
+    {
+      "pc": "0x8000183c",
+      "instruction": "006a80a3",
+      "source": "sb x6, 1(x21)"
+    },
+    {
+      "pc": "0x80001840",
+      "instruction": "046a3023",
+      "source": "sd x6, 64(x20)"
+    },
+    {
+      "pc": "0x80001844",
+      "instruction": "000ba383",
+      "source": "lw x7, 0(x23)"
+    },
+    {
+      "pc": "0x80001848",
+      "instruction": "047a3423",
+      "source": "sd x7, 72(x20)"
+    },
+    {
+      "pc": "0x8000184c",
+      "instruction": "000c2023",
+      "source": "sw x0, 0(x24)"
+    },
+    {
+      "pc": "0x80001850",
+      "instruction": "004c2383",
+      "source": "lw x7, 4(x24)"
+    },
+    {
+      "pc": "0x80001854",
+      "instruction": "047a3823",
+      "source": "sd x7, 80(x20)"
+    },
+    {
+      "pc": "0x80001858",
+      "instruction": "00200313",
+      "source": "li x6, 2"
+    },
+    {
+      "pc": "0x8000185c",
+      "instruction": "006c2023",
+      "source": "sw x6, 0(x24)"
+    },
+    {
+      "pc": "0x80001860",
+      "instruction": "004c2383",
+      "source": "lw x7, 4(x24)"
+    },
+    {
+      "pc": "0x80001864",
+      "instruction": "047a3c23",
+      "source": "sd x7, 88(x20)"
+    },
+    {
+      "pc": "0x80001868",
+      "instruction": "000ba383",
+      "source": "lw x7, 0(x23)"
+    },
+    {
+      "pc": "0x8000186c",
+      "instruction": "067a3023",
+      "source": "sd x7, 96(x20)"
+    },
+    {
+      "pc": "0x80001870",
+      "instruction": "000ac383",
+      "source": "lbu x7, 0(x21)"
+    },
+    {
+      "pc": "0x80001874",
+      "instruction": "067a3423",
+      "source": "sd x7, 104(x20)"
+    },
+    {
+      "pc": "0x80001878",
+      "instruction": "002ac383",
+      "source": "lbu x7, 2(x21)"
+    },
+    {
+      "pc": "0x8000187c",
+      "instruction": "067a3823",
+      "source": "sd x7, 112(x20)"
+    },
+    {
+      "pc": "0x80001880",
+      "instruction": "005ac383",
+      "source": "lbu x7, 5(x21)"
+    },
+    {
+      "pc": "0x80001884",
+      "instruction": "067a3c23",
+      "source": "sd x7, 120(x20)"
+    },
+    {
+      "pc": "0x80001888",
+      "instruction": "00a00313",
+      "source": "li x6, 10"
+    },
+    {
+      "pc": "0x8000188c",
+      "instruction": "006c2223",
+      "source": "sw x6, 4(x24)"
+    },
+    {
+      "pc": "0x80001890",
+      "instruction": "000ba383",
+      "source": "lw x7, 0(x23)"
+    },
+    {
+      "pc": "0x80001894",
+      "instruction": "087a3023",
+      "source": "sd x7, 128(x20)"
+    },
+    {
+      "pc": "0x80001898",
+      "instruction": "004c2383",
+      "source": "lw x7, 4(x24)"
+    },
+    {
+      "pc": "0x8000189c",
+      "instruction": "087a3423",
+      "source": "sd x7, 136(x20)"
+    },
+    {
+      "pc": "0x800018a0",
+      "instruction": "000ac383",
+      "source": "lbu x7, 0(x21)"
+    },
+    {
+      "pc": "0x800018a4",
+      "instruction": "087a3823",
+      "source": "sd x7, 144(x20)"
+    },
+    {
+      "pc": "0x800018a8",
+      "instruction": "006c2223",
+      "source": "sw x6, 4(x24)"
+    },
+    {
+      "pc": "0x800018ac",
+      "instruction": "002ac383",
+      "source": "lbu x7, 2(x21)"
+    },
+    {
+      "pc": "0x800018b0",
+      "instruction": "087a3c23",
+      "source": "sd x7, 152(x20)"
+    },
+    {
+      "pc": "0x800018b4",
+      "instruction": "005ac383",
+      "source": "lbu x7, 5(x21)"
+    },
+    {
+      "pc": "0x800018b8",
+      "instruction": "0a7a3023",
+      "source": "sd x7, 160(x20)"
+    },
+    {
+      "pc": "0x800018bc",
+      "instruction": "000ba383",
+      "source": "lw x7, 0(x23)"
+    },
+    {
+      "pc": "0x800018c0",
+      "instruction": "0a7a3423",
+      "source": "sd x7, 168(x20)"
+    },
+    {
+      "pc": "0x800018c4",
+      "instruction": "00200313",
+      "source": "li x6, 2"
+    },
+    {
+      "pc": "0x800018c8",
+      "instruction": "006d2023",
+      "source": "sw x6, 0(x26)"
+    },
+    {
+      "pc": "0x800018cc",
+      "instruction": "004ca383",
+      "source": "lw x7, 4(x25)"
+    },
+    {
+      "pc": "0x800018d0",
+      "instruction": "0a7a3823",
+      "source": "sd x7, 176(x20)"
+    },
+    {
+      "pc": "0x800018d4",
+      "instruction": "004ca383",
+      "source": "lw x7, 4(x25)"
+    },
+    {
+      "pc": "0x800018d8",
+      "instruction": "0a7a3c23",
+      "source": "sd x7, 184(x20)"
+    },
+    {
+      "pc": "0x800018dc",
+      "instruction": "046a3023",
+      "source": "sd x6, 64(x20)"
+    },
+    {
+      "pc": "0x800018e0",
+      "instruction": "00100313",
+      "source": "li x6, 1"
+    },
+    {
+      "pc": "0x800018e4",
+      "instruction": "006ca223",
+      "source": "sw x6, 4(x25)"
+    },
+    {
+      "pc": "0x800018e8",
+      "instruction": "000ba383",
+      "source": "lw x7, 0(x23)"
+    },
+    {
+      "pc": "0x800018ec",
+      "instruction": "0c7a3023",
+      "source": "sd x7, 192(x20)"
+    },
+    {
+      "pc": "0x800018f0",
+      "instruction": "004ca383",
+      "source": "lw x7, 4(x25)"
+    },
+    {
+      "pc": "0x800018f4",
+      "instruction": "0c7a3423",
+      "source": "sd x7, 200(x20)"
+    },
+    {
+      "pc": "0x800018f8",
+      "instruction": "004c2383",
+      "source": "lw x7, 4(x24)"
+    },
+    {
+      "pc": "0x800018fc",
+      "instruction": "0c7a3823",
+      "source": "sd x7, 208(x20)"
+    },
+    {
+      "pc": "0x80001900",
+      "instruction": "000d2383",
+      "source": "lw x7, 0(x26)"
+    },
+    {
+      "pc": "0x80001904",
+      "instruction": "0c7a3c23",
+      "source": "sd x7, 216(x20)"
+    },
+    {
+      "pc": "0x80001908",
+      "instruction": "080d2383",
+      "source": "lw x7, 128(x26)"
+    },
+    {
+      "pc": "0x8000190c",
+      "instruction": "0e7a3023",
+      "source": "sd x7, 224(x20)"
+    },
+    {
+      "pc": "0x80001910",
+      "instruction": "000c2383",
+      "source": "lw x7, 0(x24)"
+    },
+    {
+      "pc": "0x80001914",
+      "instruction": "0e7a3423",
+      "source": "sd x7, 232(x20)"
+    },
+    {
+      "pc": "0x80001918",
+      "instruction": "028b2383",
+      "source": "lw x7, 40(x22)"
+    },
+    {
+      "pc": "0x8000191c",
+      "instruction": "0e7a3823",
+      "source": "sd x7, 240(x20)"
+    },
+    {
+      "pc": "0x80001920",
+      "instruction": "000a80a3",
+      "source": "sb x0, 1(x21)"
+    },
+    {
+      "pc": "0x80001924",
+      "instruction": "080d2023",
+      "source": "sw x0, 128(x26)"
+    },
+    {
+      "pc": "0x80001928",
+      "instruction": "000d2023",
+      "source": "sw x0, 0(x26)"
+    },
+    {
+      "pc": "0x8000192c",
+      "instruction": "504c5337",
+      "source": "li x6, 0x504c4943"
+    },
+    {
+      "pc": "0x80001930",
+      "instruction": "94330313",
+      "source": "li x6, 0x504c4943"
+    },
+    {
+      "pc": "0x80001934",
+      "instruction": "0e6a3c23",
+      "source": "sd x6, 248(x20)"
+    },
+    {
+      "pc": "0x80001938",
+      "instruction": "efcff06f",
+      "source": "jal x0, console_complete"
+    },
+    {
+      "pc": "0x80008000",
+      "instruction": "40001a37",
+      "source": "li x20, 0x40001000"
+    },
+    {
+      "pc": "0x80008004",
+      "instruction": "123452b7",
+      "source": "li x5, 0x12345678"
+    },
+    {
+      "pc": "0x80008008",
+      "instruction": "67828293",
+      "source": "li x5, 0x12345678"
+    },
+    {
+      "pc": "0x8000800c",
+      "instruction": "005a3c23",
+      "source": "sd x5, 24(x20)"
+    },
+    {
+      "pc": "0x80008010",
+      "instruction": "40002337",
+      "source": "li x6, 0x40002000"
+    },
+    {
+      "pc": "0x80008014",
+      "instruction": "00533023",
+      "source": "sd x5, 0(x6)"
+    },
+    {
+      "pc": "0x80008018",
+      "instruction": "40003337",
+      "source": "li x6, 0x40003000"
+    },
+    {
+      "pc": "0x8000801c",
+      "instruction": "00533023",
+      "source": "sd x5, 0(x6)"
+    },
+    {
+      "pc": "0x80008020",
+      "instruction": "40004337",
+      "source": "li x6, 0x40004000"
+    },
+    {
+      "pc": "0x80008024",
+      "instruction": "00033383",
+      "source": "ld x7, 0(x6)"
+    },
+    {
+      "pc": "0x80008028",
+      "instruction": "00000073",
+      "source": "ecall"
+    },
+    {
+      "pc": "0x8000802c",
+      "instruction": "fd5ff06f",
+      "source": "jal x0, user_entry"
+    }
+  ]
+}

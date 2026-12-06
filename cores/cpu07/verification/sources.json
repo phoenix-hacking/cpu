@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "cpu": 7,
+  "lint_top": "cpu07_soc",
+  "rtl": [
+    "cores/cpu05/rtl/cpu05_pkg.sv",
+    "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+    "cores/cpu05/rtl/cpu05_fp_execute.sv",
+    "cores/cpu05/rtl/rv64c_decode.sv",
+    "cores/cpu05/rtl/rv64_execute.sv",
+    "cores/cpu05/rtl/cpu05_pmp.sv",
+    "cores/cpu05/rtl/cpu05_csr.sv",
+    "cores/cpu05/rtl/cpu05_mmu.sv",
+    "cores/cpu05/rtl/cpu05_engine.sv",
+    "cores/cpu05/rtl/cpu05_core.sv",
+    "cores/cpu05/rtl/cpu05_l2.sv",
+    "cores/cpu06/rtl/cpu06_pkg.sv",
+    "cores/cpu06/rtl/cpu06_l1.sv",
+    "cores/cpu06/rtl/cpu06_fabric.sv",
+    "cores/cpu06/rtl/cpu06_core.sv",
+    "cores/cpu07/rtl/cpu07_pkg.sv",
+    "cores/cpu07/rtl/cpu07_pairing.sv",
+    "cores/cpu07/rtl/cpu07_predictor.sv",
+    "cores/cpu07/rtl/cpu07_core.sv",
+    "cores/cpu07/rtl/cpu07_soc.sv"
+  ],
+  "tiers": {
+    "fast": {
+      "top": "cpu07_tb",
+      "binary": "cpu07_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_engine.sv",
+        "cores/cpu05/rtl/cpu05_core.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu06/rtl/cpu06_core.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_pairing.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu07/rtl/cpu07_core.sv",
+        "cores/cpu07/rtl/cpu07_soc.sv",
+        "cores/cpu07/tb/cpu07_integer_ref_pkg.sv",
+        "cores/cpu07/verification/uvm/cpu07_uvm_if.sv",
+        "cores/cpu07/tb/cpu07_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU07_FAST_PASS",
+      "minimum": {
+        "cases": 36,
+        "events": 5000,
+        "pairs": 1000,
+        "predictions": 1000,
+        "recoveries": 100,
+        "branches": 400,
+        "compressed": 300,
+        "loads": 20,
+        "stores": 50,
+        "muldiv": 100,
+        "traps": 9,
+        "bus_checks": 1000,
+        "permission_checks": 1,
+        "physical_errors": 2
+      },
+      "exact": {}
+    },
+    "unit": {
+      "top": "cpu07_unit_tb",
+      "binary": "cpu07_unit_tb",
+      "sources": [
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_pairing.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu07/tb/cpu07_unit_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU07_UNIT_PASS",
+      "minimum": {
+        "pairing_checks": 119308,
+        "predictor_checks": 14236,
+        "hint_checks": 48,
+        "lookups": 498,
+        "resolutions": 495,
+        "stale": 4,
+        "cancellations": 2,
+        "resets": 2
+      },
+      "exact": {}
+    },
+    "uvm": {
+      "top": "cpu07_uvm_top",
+      "binary": "cpu07_uvm",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_engine.sv",
+        "cores/cpu05/rtl/cpu05_core.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu06/rtl/cpu06_core.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_pairing.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu07/rtl/cpu07_core.sv",
+        "cores/cpu07/rtl/cpu07_soc.sv",
+        "cores/cpu07/tb/cpu07_integer_ref_pkg.sv",
+        "cores/cpu07/verification/uvm/cpu07_uvm_if.sv",
+        "cores/cpu07/tb/cpu07_tb.sv",
+        "cores/cpu07/verification/uvm/cpu07_uvm_pkg.sv",
+        "cores/cpu07/verification/uvm/cpu07_uvm_top.sv"
+      ],
+      "assets": [],
+      "marker": "CPU07_CHECKED",
+      "minimum": {
+        "programs": 1,
+        "completed": 1,
+        "events": 1,
+        "coherence_checks": 1
+      },
+      "exact": {}
+    }
+  },
+  "coverage_sources": [
+    "cores/cpu07/verification/uvm/cpu07_uvm_pkg.sv"
+  ],
+  "limitations": [
+    "Two eligible ALU operations can write back and retire in order in one cycle. The common engine still serializes major execution phases; this is not a fully overlapped two-IPC pipeline or a frequency/PPA claim.",
+    "The tagged BTB, bimodal/gshare counters and checkpointed RAS drive a real next-group fetch slot. One outstanding prediction context makes token/history ownership and recovery explicit.",
+    "The CPU7 instruction campaign independently models RV64 integer/M/C behavior, paired retirement and coherent byte effects. The inherited F/D and privilege units retain CPU5/CPU6 campaigns; CPU7 does not claim every FP/privilege-by-dual-issue cross.",
+    "The width experiment compares the same program, active-hart count and timing conditions with pairing enabled/disabled. It demonstrates this implementation only, not general superscalar IPC.",
+    "SMP Linux, exhaustive predictor/permission crosses, formal recovery/liveness proof and physical timing closure remain graduation work."
+  ],
+  "runs": [
+    {
+      "tier": "fast",
+      "name": "fast-seed-1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "tier": "fast",
+      "name": "fast-seed-42",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "tier": "fast",
+      "name": "fast-no-stalls",
+      "args": [
+        "+SEED=1",
+        "+NO_STALLS"
+      ]
+    },
+    {
+      "tier": "fast",
+      "name": "fast-long-delay",
+      "args": [
+        "+SEED=20261205",
+        "+MAX_DELAY=31"
+      ]
+    },
+    {
+      "tier": "unit",
+      "name": "unit",
+      "args": []
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu07_smoke_test-seed-1",
+      "test": "cpu07_smoke_test",
+      "seed": 1
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu07_smoke_test-seed-42",
+      "test": "cpu07_smoke_test",
+      "seed": 42
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu07_pairing_test-seed-1",
+      "test": "cpu07_pairing_test",
+      "seed": 1,
+      "minimum": {
+        "pairs": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu07_pairing_test-seed-42",
+      "test": "cpu07_pairing_test",
+      "seed": 42,
+      "minimum": {
+        "pairs": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu07_prediction_test-seed-1",
+      "test": "cpu07_prediction_test",
+      "seed": 1,
+      "minimum": {
+        "predictions": 1,
+        "predictor_checks": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu07_prediction_test-seed-42",
+      "test": "cpu07_prediction_test",
+      "seed": 42,
+      "minimum": {
+        "predictions": 1,
+        "predictor_checks": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu07_memory_test-seed-1",
+      "test": "cpu07_memory_test",
+      "seed": 1
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu07_memory_test-seed-42",
+      "test": "cpu07_memory_test",
+      "seed": 42
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu07_fault_test-seed-1",
+      "test": "cpu07_fault_test",
+      "seed": 1
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu07_fault_test-seed-42",
+      "test": "cpu07_fault_test",
+      "seed": 42
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu07_reset_test-seed-1",
+      "test": "cpu07_reset_test",
+      "seed": 1,
+      "minimum": {
+        "reset_epochs": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu07_reset_test-seed-42",
+      "test": "cpu07_reset_test",
+      "seed": 42,
+      "minimum": {
+        "reset_epochs": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu07_mutation_test-seed-1",
+      "test": "cpu07_mutation_test",
+      "seed": 1,
+      "fatal_id": "CPU07_DIFF"
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu07_saved_history_mutation_test-seed-1",
+      "test": "cpu07_saved_history_mutation_test",
+      "seed": 1,
+      "fatal_id": "CPU07_PREDICTOR_CONTEXT"
+    }
+  ]
+}

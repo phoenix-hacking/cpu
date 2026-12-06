@@ -34,16 +34,23 @@ help:
 	@echo 'make test CPU=2 SEED=1   Fast SV regression and independent retirement model'
 	@echo 'make uvm CPU=2 TEST=cpu02_hazard_test SEED=42   UVM with assertions/coverage'
 	@echo 'make regress CPU=2      Fast suite, UVM scenarios, seeds and mutations'
-	@echo 'make regress-all        Run CPU1 through CPU4 regressions sequentially'
+	@echo 'make regress-all        Run CPU1 through CPU7 regressions sequentially'
 	@echo 'make unit-test CPU=3    Exhaustive C decode, iterative M and cache ownership tests'
 	@echo 'make soc-test CPU=4     Execute protected MCU firmware against the SoC'
+	@echo 'make unit-test CPU=5    RV64, Sv39/PMP/CSR, IEEE FP and L2 unit campaigns'
+	@echo 'make soc-test CPU=5     Execute M/S/U supervisor firmware against the SoC'
+	@echo 'make regress CPU=6      Coherence units, two-hart software and UVM campaigns'
+	@echo 'make regress CPU=7      Pairing/predictor units, dual-issue software and UVM'
 	@echo 'make coverage CPU=2     Merge successful UVM coverage and annotate source'
 	@echo 'make report CPU=2       Record checked results and source/log hashes'
 	@echo 'make plan CPU=16        Read that CPU verification suite specification'
 	@echo 'make curriculum-check  Check all 28 lessons and verification plans'
-	@echo 'CPU1 through CPU4 have executable RTL. Later CPU requests fail explicitly.'
+	@echo 'CPU1 through CPU7 have executable RTL. Later CPU requests fail explicitly.'
 bootstrap:
 	sh tools/bootstrap.sh
+ifneq ($(filter 5 6 7,$(CPU_NUMBER)),)
+include tools/advanced.mk
+else
 guard:
 	@case '$(CPU)' in 1|01|2|02|3|03|4|04) ;; *) echo 'CPU$(CPU) RTL and executable verification are not implemented. Use make plan CPU=$(CPU).' >&2; exit 2;; esac
 lint: guard
@@ -98,11 +105,6 @@ rtl-mutation: guard
 	@test '$(CORE)' = cpu02 || { echo 'Automated RTL mutations currently target CPU2. CPU1 checker mutation is in uvm-regress.' >&2; exit 2; }
 	python3 tools/check-cpu02-mutations.py --verilator '$(VERILATOR)' --jobs $(JOBS)
 regress: fast-regress $(if $(filter cpu03 cpu04,$(CORE)),unit-test) $(if $(filter cpu04,$(CORE)),soc-regress) uvm-regress $(if $(filter cpu02,$(CORE)),rtl-mutation) curriculum-check
-regress-all:
-	$(MAKE) regress CPU=1
-	$(MAKE) regress CPU=2
-	$(MAKE) regress CPU=3
-	$(MAKE) regress CPU=4
 report: guard
 	python3 tools/report-results.py --cpu $(CPU)
 coverage: guard
@@ -110,6 +112,15 @@ coverage: guard
 	python3 tools/evidence.py check-coverage --binary $(UVM_BIN) --directory $(BUILD)/coverage
 	$(VERILATOR_COVERAGE) --write $(BUILD)/coverage-merged.dat $(BUILD)/coverage/*.dat
 	$(VERILATOR_COVERAGE) --annotate $(BUILD)/coverage-annotated $(BUILD)/coverage-merged.dat
+endif
+regress-all:
+	$(MAKE) regress CPU=1
+	$(MAKE) regress CPU=2
+	$(MAKE) regress CPU=3
+	$(MAKE) regress CPU=4
+	$(MAKE) regress CPU=5
+	$(MAKE) regress CPU=6
+	$(MAKE) regress CPU=7
 plan:
 	@case '$(CPU)' in ''|*[!0-9]*) echo 'CPU must be 1 through 28' >&2; exit 2;; esac; \
 	  test '$(CPU)' -ge 1 && test '$(CPU)' -le 28 || exit 2; \

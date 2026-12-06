@@ -2,7 +2,7 @@
 
 Start with [CPU1](../cores/cpu01/README.md) and its [interface contract](../cores/cpu01/verification/contract.md). You need basic binary arithmetic, combinational versus sequential logic, and familiarity with `always_comb`, `always_ff`, and nonblocking assignment. You do not need an existing RISC-V toolchain: the first tests construct instruction words in SystemVerilog.
 
-CPU1–CPU4 have executable implementations. Work inside each CPU's folder:
+CPU1–CPU7 have executable implementations. Work inside each CPU's folder:
 
 | CPU | New question | Main files |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ CPU1–CPU4 have executable implementations. Work inside each CPU's folder:
 | [CPU3](../cores/cpu03/README.md) | Where does the newest byte live while caches and variable instruction lengths complicate supply? | `cores/cpu03/rtl/`, `tb/`, and `verification/` |
 | [CPU4](../cores/cpu04/README.md) | Which agent may change protected state, and at which instruction boundary? | `cores/cpu04/rtl/`, `tb/`, `firmware/`, and `verification/` |
 
-The common RV32I decoder and ALU live in `shared/rtl/`. CPU4 deliberately uses CPU3's engine instead of maintaining a second copy. CPUs5–28 contain lessons and verification plans; their RTL and executable suites remain future work.
+The common RV32I decoder and ALU live in `shared/rtl/`. CPU4 deliberately uses CPU3's engine instead of maintaining a second copy. CPU5 adds RV64/F/D/Sv39 and supervisor software; CPU6 adds coherent two-hart execution; CPU7 adds paired ALU retirement and prediction. Each has its own executable suite and validation record. CPUs8–28 contain lessons and verification plans; their RTL and executable suites remain future work.
 
 ## Run the baseline
 
@@ -90,7 +90,7 @@ make coverage CPU=2
 make report CPU=2
 ```
 
-The waveform is `build/cpu02/cpu02.vcd`; logs are under `build/cpu02/results/`. The complete regression is a prerequisite for the report. `make regress-all` runs CPU1 through CPU4 serially. Omitting `CPU` selects CPU1, and selecting a planned CPU fails explicitly rather than reporting an empty pass.
+The waveform is `build/cpu02/cpu02.vcd`; logs are under `build/cpu02/results/`. The complete regression is a prerequisite for the report. `make regress-all` runs CPU1 through CPU7 serially. Omitting `CPU` selects CPU1, and selecting a planned CPU fails explicitly rather than reporting an empty pass.
 
 First trace a dependency chain through the MEM and WB forwarding paths. Use distinct values for two older writes to the same destination, and explain why the youngest matching producer wins. Then trace a load whose consumer reaches EX before the response arrives. The consumer must wait for that load rather than take a matching but older WB value. Compare the `ex_fire` event with forwarding selections: a selected mux value during a stall is not evidence that the instruction consumed it.
 

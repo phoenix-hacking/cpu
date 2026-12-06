@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "cpu": 6,
+  "lint_top": "cpu06_core",
+  "rtl": [
+    "cores/cpu05/rtl/cpu05_pkg.sv",
+    "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+    "cores/cpu05/rtl/cpu05_fp_execute.sv",
+    "cores/cpu05/rtl/rv64c_decode.sv",
+    "cores/cpu05/rtl/rv64_execute.sv",
+    "cores/cpu05/rtl/cpu05_pmp.sv",
+    "cores/cpu05/rtl/cpu05_csr.sv",
+    "cores/cpu05/rtl/cpu05_mmu.sv",
+    "cores/cpu05/rtl/cpu05_engine.sv",
+    "cores/cpu05/rtl/cpu05_core.sv",
+    "cores/cpu05/rtl/cpu05_l2.sv",
+    "cores/cpu06/rtl/cpu06_pkg.sv",
+    "cores/cpu06/rtl/cpu06_l1.sv",
+    "cores/cpu06/rtl/cpu06_fabric.sv",
+    "cores/cpu06/rtl/cpu06_core.sv"
+  ],
+  "tiers": {
+    "fast": {
+      "top": "cpu06_tb",
+      "binary": "cpu06_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_engine.sv",
+        "cores/cpu05/rtl/cpu05_core.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu06/rtl/cpu06_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu06/tb/cpu06_program_pkg.sv",
+        "cores/cpu06/tb/cpu06_ref_pkg.sv",
+        "cores/cpu06/tb/cpu06_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "marker": "CPU06_CORE_PASS",
+      "minimum": {
+        "programs": 1,
+        "events": 100,
+        "hart0": 1,
+        "hart1": 1,
+        "checks": 100,
+        "memory_events": 1,
+        "coherence_events": 1,
+        "atomics": 1,
+        "interventions": 1,
+        "invalidations": 1,
+        "interrupts": 1,
+        "user_ecalls": 3,
+        "sfences": 2,
+        "ifences": 2,
+        "ptw_requests": 1
+      },
+      "exact": {}
+    },
+    "unit": {
+      "top": "cpu06_unit_tb",
+      "binary": "cpu06_unit_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu06/tb/cpu06_litmus_pkg.sv",
+        "cores/cpu06/tb/cpu06_unit_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU06_UNIT_PASS",
+      "minimum": {
+        "checks": 1000,
+        "transactions": 244,
+        "interventions": 100,
+        "invalidations": 100,
+        "sc_success": 2,
+        "sc_failure": 3,
+        "errors": 5,
+        "litmus": 25
+      },
+      "exact": {
+        "amo32": 511,
+        "amo64": 511
+      }
+    },
+    "uvm": {
+      "top": "cpu06_uvm_top",
+      "binary": "cpu06_uvm",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_engine.sv",
+        "cores/cpu05/rtl/cpu05_core.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu06/rtl/cpu06_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu06/tb/cpu06_program_pkg.sv",
+        "cores/cpu06/tb/cpu06_ref_pkg.sv",
+        "cores/cpu06/verification/uvm/cpu06_uvm_if.sv",
+        "cores/cpu06/verification/uvm/cpu06_uvm_pkg.sv",
+        "cores/cpu06/verification/uvm/cpu06_uvm_top.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "marker": "CPU06_CHECKED",
+      "minimum": {
+        "completed_cases": 1,
+        "epochs": 1,
+        "coherence_transactions": 1,
+        "checks": 1
+      },
+      "exact": {}
+    }
+  },
+  "coverage_sources": [
+    "cores/cpu06/verification/uvm/cpu06_uvm_pkg.sv"
+  ],
+  "limitations": [
+    "The two harts reuse CPU5 RV64IMAFDC/Sv39 execution and have private physically addressed unified MSI L1s backed by a shared non-inclusive L2. The fabric deliberately serializes coherence transactions.",
+    "The implemented global memory order is sequentially consistent, a stronger permitted behavior than RVWMO. The bounded named litmus checks do not constitute an exhaustive weak-memory execution-graph checker.",
+    "The executed two-hart software uses M/S/U privilege, shared atomics, user mappings and acknowledged MSIP/remote SFENCE.VMA/FENCE.I. An SMP Linux boot is a separate open graduation milestone.",
+    "DMA is restricted to the documented uncached window. Abrupt unquiesced hart reset, an arbitrary coherent DMA master and directory/network scaling are outside this implementation; controlled quiesce-before-hart-reset is explicitly specified.",
+    "Progress checks assume responsive memory, eventual response acceptance and released snoop pauses. Formal liveness, full protocol coverage and physical implementation closure are not claimed."
+  ],
+  "runs": [
+    {
+      "tier": "fast",
+      "name": "fast-seed-1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "tier": "fast",
+      "name": "fast-seed-42",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "tier": "fast",
+      "name": "fast-no-stalls",
+      "args": [
+        "+SEED=1",
+        "+NO_STALLS"
+      ]
+    },
+    {
+      "tier": "fast",
+      "name": "fast-long-delay",
+      "args": [
+        "+SEED=20261205",
+        "+MAX_DELAY=31"
+      ]
+    },
+    {
+      "tier": "unit",
+      "name": "unit-seed-1-delay-7",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=7"
+      ]
+    },
+    {
+      "tier": "unit",
+      "name": "unit-seed-42-delay-31",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=31"
+      ]
+    },
+    {
+      "tier": "unit",
+      "name": "unit-seed-257-delay-0",
+      "args": [
+        "+SEED=257",
+        "+MAX_DELAY=0"
+      ]
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu06_smoke_test-seed-1",
+      "test": "cpu06_smoke_test",
+      "seed": 1,
+      "minimum": {
+        "compared_events": 100,
+        "architectural_programs": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu06_smoke_test-seed-42",
+      "test": "cpu06_smoke_test",
+      "seed": 42,
+      "minimum": {
+        "compared_events": 100,
+        "architectural_programs": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu06_coherence_test-seed-1",
+      "test": "cpu06_coherence_test",
+      "seed": 1
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu06_coherence_test-seed-42",
+      "test": "cpu06_coherence_test",
+      "seed": 42
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu06_atomic_test-seed-1",
+      "test": "cpu06_atomic_test",
+      "seed": 1
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu06_atomic_test-seed-42",
+      "test": "cpu06_atomic_test",
+      "seed": 42
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu06_latency_test-seed-1",
+      "test": "cpu06_latency_test",
+      "seed": 1
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu06_latency_test-seed-42",
+      "test": "cpu06_latency_test",
+      "seed": 42
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu06_reset_test-seed-1",
+      "test": "cpu06_reset_test",
+      "seed": 1,
+      "minimum": {
+        "reset_aborts": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu06_reset_test-seed-42",
+      "test": "cpu06_reset_test",
+      "seed": 42,
+      "minimum": {
+        "reset_aborts": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu06_dirty_data_mutation_test-seed-1",
+      "test": "cpu06_dirty_data_mutation_test",
+      "seed": 1,
+      "fatal_id": "CPU06_DIRTY_VALUE"
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu06_permission_mutation_test-seed-1",
+      "test": "cpu06_permission_mutation_test",
+      "seed": 1,
+      "fatal_id": "CPU06_PERMISSION"
+    }
+  ]
+}

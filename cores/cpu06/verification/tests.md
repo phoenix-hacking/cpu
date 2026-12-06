@@ -1,0 +1,110 @@
+# CPU6 executable verification map
+
+The machine-readable [source and run manifest](sources.json) is the build
+authority. [Generated validation](../validation.md) records the accepted
+source-bound campaign when `make report CPU=6` has completed. The checks below
+describe executable mechanisms; they do not mark every row of the broader
+[graduation plan](../verification.md) closed.
+
+## Run the stage
+
+From the repository root:
+
+```sh
+make lint CPU=6
+make fast-regress CPU=6 JOBS=2
+make unit-test CPU=6 JOBS=2
+make uvm CPU=6 TEST=cpu06_coherence_test SEED=42 JOBS=2
+make uvm-regress CPU=6 JOBS=2
+make regress CPU=6 JOBS=2
+make coverage CPU=6
+make report CPU=6
+```
+
+The same targets work from this CPU's folder without `CPU=6`. For constrained
+workspaces, `CPU_BUILD_TMPDIR=/dev/shm` places disposable generated build
+files in that directory. The common runner preserves the executable, source
+stamps, logs and coverage databases and removes reproducible build
+intermediates by default. Simulator and solver versions come from the pinned
+[toolchain](../../../docs/toolchain.md).
+
+## Independent checking layers
+
+| Layer | DUT and stimulus | Independent checks |
+|---|---|---|
+| Protocol unit | Real private MSI arrays, serial fabric and shared L2; SV transaction tasks with concurrent harts | Sparse authoritative byte memory, independently decoded AMOs, reservations, all private line values, incompatible permissions, IDs, bounded progress and named litmus outcomes |
+| Actual core integration | `cpu06_core`, two CPU5 harts, SV-built M/S/U program, delayed physical memory | Per-hart architectural interpreters, coherent byte ledger, serialization-to-retirement tickets, user-code/mapping signatures and required IPI/fence milestones |
+| UVM protocol | Three sequencers/drivers, constrained-random data/gaps/response holds, independent class memory BFM, passive TLM monitor | Accepted-request/response ownership, independent coherence model, private permission/value invariants, functional covergroups and expected bus-error checks |
+| UVM core | Same UVM memory/monitor/scoreboard with two real cores controlling the ports | Every retirement, shared-memory ordering tickets, complete old/new signatures and per-program M/S/U/IPI/fence completion gates |
+| Checker negatives | Factory-overridden passive observations; legal positive traffic and unmodified DUT | Ordinary checker must reject stale dirty response data (`CPU06_DIRTY_VALUE`) and an incompatible retained sharer after ownership transfer (`CPU06_PERMISSION`) |
+
+`cpu06_ref_pkg.sv` does not call the DUT's AMO, cache or permission helpers.
+Expected old memory words and SC outcomes come from its own ledger. The
+architectural checker receives those independent values at retirement;
+copying the DUT's returned word into the expected model would conceal a
+coherence data error and is deliberately avoided.
+
+## Protocol unit scenarios
+
+`cpu06_unit_tb` covers shared reads and upgrades, dirty interventions, private
+and L2 replacement, subword masking, all nine AMOs at both widths, upper
+AMO.W lanes, concurrent atomic increments, successful/failed LR/SC, explicit
+reservation clears, exact LR/SC address matching, machine software interrupts,
+DMA acceptance/firewall rejection, unsupported atomic addresses, second-beat
+refill errors, dirty writeback failure/retry, held responses, bounded snoop
+stalls, ID wrap and dirty quiesce. The unit uses a small four-line L1/eight-line
+L2 configuration to force collisions.
+
+The named litmus checker executes store-buffering trials and a message-passing
+case. Its table also defines additional named outcomes for later tests; a
+definition is not an executed test. The present serial implementation admits
+one global order. Each observed store-buffering outcome is checked against
+both the ordered and unordered allowed-outcome table; the transaction-level
+unit does not decode two separate fenced/unfenced instruction programs.
+These bounded checks do not enumerate all RVWMO graphs or claim all allowed
+outcomes have occurred.
+
+The direct CPU5 L2 unit is inherited infrastructure. It independently checks
+all 18 AMO operation/width combinations, exact reservations, uncached MMIO,
+refill/writeback failures, full flush and flush failure/retry. It is run by
+CPU5's `l2-test`/regression target and documented with that stage.
+
+## UVM tests and completion requirements
+
+| Test class | Scenario | Required observations |
+|---|---|---|
+| `cpu06_smoke_test` | Actual two-hart program with eight atomic iterations per hart | One completed architecture program, checked M/S/U retirements, acknowledged remote mapping/code update |
+| `cpu06_coherence_test` | Shared/dirty ownership, same-index replacement, randomized values, byte/half/word/doubleword stores, uncached DMA, MSIP implemented/reserved bits and quiesce | Every accepted request completes, every coherence result and private line agrees with independent memory, delivered response matches its checked result, quiesced private cache empty |
+| `cpu06_atomic_test` | All AMOs at both widths; reservation success, granule conflict, address mismatch and clear; simultaneous atomic streams | Independent old/new values and SC results; 48 contended increments with no lost update; noncacheable atomic rejected |
+| `cpu06_latency_test` | Two actual program/reset epochs with long randomized memory latency and snoop pauses | Both independent architectural programs finish with their complete signatures; delay does not alter program results |
+| `cpu06_reset_test` | Joint reset after an external request is accepted, then actual two-hart execution | Active driver reports one aborted transaction, old endpoint state is canceled, new epoch completes architecturally |
+| `cpu06_dirty_data_mutation_test` | Corrupt one observed dirty-intervention word | Expected `CPU06_DIRTY_VALUE` fatal from the normal ledger |
+| `cpu06_permission_mutation_test` | Retain an observed Shared copy after another hart becomes Modified | Expected `CPU06_PERMISSION` fatal from the normal permission checker |
+
+The manifest runs every positive class with seeds 1 and 42 and each negative
+once. The top module contains clock/configuration and DUT wiring; UVM class
+sequences own stimulus, drivers own channel activity, a passive monitor emits
+transactions, and an analysis-connected scoreboard owns checking. The tests
+do not invoke a precompleted standalone `initial` test and label it UVM.
+
+`CPU06_CORE_PASS`, `CPU06_UNIT_PASS` and UVM `[CPU06_CHECKED]` are nonempty
+completion records, not unconditional banners. Protocol-only UVM tests report
+zero architectural programs/retirements by design and must instead show
+completed independently checked coherence transactions. Architecture tests
+must complete their per-program signatures. Expected-failure runs contribute
+no positive functional coverage.
+
+## Coverage and limits
+
+UVM covergroups include initiator, operation kind, access width, local/peer
+cache hit, dirty intervention, invalidation, error, SC outcome, all nine AMOs
+crossed with 32/64-bit widths, M/S/U mode, user ECALL and interrupt entry.
+Byte/halfword AMO cross bins are explicitly ignored as unsupported ISA widths.
+Report ordinary/ignored/illegal bins separately, and retain unhit ordinary
+goals in the generated report.
+
+A passing campaign establishes the stated bounded evidence. It does not
+establish exhaustive transient-state coverage, duplicate-response negative
+injection, all litmus relations, selective ASID shootdowns, formal fairness,
+an SMP Linux boot or a physical timing target. The reset negative/positive
+scope and DMA aperture are part of the [implementation contract](contract.md).

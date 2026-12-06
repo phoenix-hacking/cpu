@@ -1,0 +1,779 @@
+{
+  "schema_version": 1,
+  "audit_scope": "Newly attached PDF exports compared with previously read complete report bodies and the revised ROB PDF.",
+  "status": "source provenance and CPU2 obligation audit complete; independent of implementation/test status",
+  "pdf_count": 21,
+  "total_pdf_pages": 666,
+  "substantive_cpu2_source_revision_detected": false,
+  "comparison_method": {
+    "raw_text": "Extract every PDF page with PyMuPDF. Record original bytes, SHA256, page count, text SHA256 and URI annotations. Compare normalized token multisets and five-token windows with earlier full report text.",
+    "body_screen": "NFKC normalization; strip Markdown citation markup, URL targets, Mermaid source blocks and LaTeX math from the earlier text. On PDF text exclude citation/reference typography, rendered Mermaid typography and KaTeX spans where identified. Compare ASCII alphanumeric 21-character windows without whitespace to tolerate layout and hyphenation.",
+    "manual_review": "Read all residual baseline spans, including short spans, and substantive unmatched PDF spans. Classify list numbering, code-fence language names, repeated headers, formula/diagram representations, appended reference cards and clipping. Re-read CPU2-related source passages and inspect representative rendered pages.",
+    "limitations": "Similarity is a screening metric, not byte identity, semantic equivalence proof or independent validation of every displayed formula. Only PDF11 has a byte-identical original comparison. Wide-table clipping requires the complete previously read body for lost text."
+  },
+  "source_authority_policy": {
+    "normative_isa_pin": "Unchanged; see curriculum/sources.json. A date or product assertion inside a research report does not update the architectural baseline.",
+    "scope": "These are contextual project reports; primary normative specifications retain authority.",
+    "retention": "Publish this metadata and original curriculum prose, not the source PDFs or extracted report bodies.",
+    "prior_corpus": "This attachment set supplements the earlier corpus. It does not remove the previously read MICROARCH guide, DRAM report or workload-specialization report."
+  },
+  "cpu2_obligations": [
+    {
+      "id": "CPU2-PDF-R01",
+      "requirement": "Keep CPU1 architectural semantics and expose a five-stage IF/ID/EX/MEM/WB pipeline with valid, PC, operands, destination and fault provenance.",
+      "anchors": [
+        {
+          "pdf": "PDF22",
+          "pages": [
+            5,
+            8
+          ]
+        }
+      ],
+      "verification_ids": [
+        "CPU02-V001",
+        "CPU02-V009",
+        "CPU02-V011"
+      ]
+    },
+    {
+      "id": "CPU2-PDF-R02",
+      "requirement": "Forward the youngest eligible older value; interlock on unavailable load results and handle address, store-data, branch and JALR dependencies.",
+      "anchors": [
+        {
+          "pdf": "PDF22",
+          "pages": [
+            5,
+            8
+          ]
+        },
+        {
+          "pdf": "PDF06",
+          "pages": [
+            21
+          ]
+        }
+      ],
+      "verification_ids": [
+        "CPU02-V001",
+        "CPU02-V002",
+        "CPU02-V003",
+        "CPU02-V004",
+        "CPU02-V010"
+      ]
+    },
+    {
+      "id": "CPU2-PDF-R03",
+      "requirement": "Separate stall, bubble and kill; specify age-prioritized fault/redirect handling and cancel younger work even under backpressure.",
+      "anchors": [
+        {
+          "pdf": "PDF22",
+          "pages": [
+            5,
+            8
+          ]
+        },
+        {
+          "pdf": "PDF11",
+          "pages": [
+            11,
+            12,
+            25
+          ]
+        }
+      ],
+      "verification_ids": [
+        "CPU02-V005",
+        "CPU02-V006",
+        "CPU02-V007"
+      ]
+    },
+    {
+      "id": "CPU2-PDF-R04",
+      "requirement": "Preserve accepted-request ownership through redirects and reset; stale completions cannot populate a reused instruction buffer.",
+      "anchors": [
+        {
+          "pdf": "PDF11",
+          "pages": [
+            7,
+            24,
+            25
+          ]
+        },
+        {
+          "pdf": "PDF22",
+          "pages": [
+            5,
+            8
+          ]
+        }
+      ],
+      "verification_ids": [
+        "CPU02-V008",
+        "CPU02-V012"
+      ]
+    },
+    {
+      "id": "CPU2-PDF-R05",
+      "requirement": "Retire a legal scalar prefix and prevent younger irreversible memory effects after an older fault; distinguish acceptance from external visibility.",
+      "anchors": [
+        {
+          "pdf": "PDF11",
+          "pages": [
+            2,
+            3,
+            7,
+            24,
+            25
+          ]
+        },
+        {
+          "pdf": "PDF22",
+          "pages": [
+            8
+          ]
+        }
+      ],
+      "verification_ids": [
+        "CPU02-V004",
+        "CPU02-V005",
+        "CPU02-V006",
+        "CPU02-V011"
+      ]
+    },
+    {
+      "id": "CPU2-PDF-R06",
+      "requirement": "Measure load-use and branch penalties, occupancy and timing; advanced predictor state is not required at CPU2, but any added speculative predictor state requires its own recovery policy.",
+      "anchors": [
+        {
+          "pdf": "PDF02",
+          "pages": [
+            4,
+            5
+          ]
+        },
+        {
+          "pdf": "PDF22",
+          "pages": [
+            8
+          ]
+        }
+      ],
+      "verification_ids": [
+        "CPU02-V005",
+        "CPU02-V007",
+        "CPU02-V010",
+        "CPU02-V011"
+      ]
+    }
+  ],
+  "pdfs": [
+    {
+      "id": "PDF02",
+      "attachment_filename": "02-Branch-Direction-Target-and-Control-Prediction-in-Modern-CPUs.pdf",
+      "title": "Branch Direction, Target, and Control Prediction in Modern CPUs",
+      "page_count": 35,
+      "pdf_bytes": 432025,
+      "pdf_sha256": "f7a8f78f304b5d2f0452fa776d463d72fa255953a22021e5a2d6965a8749a634",
+      "extracted_text_sha256": "7b36c6f3643c37f79280ef342c237fbd83ca87d6b19069f66dc7cfed70adf96c",
+      "external_uri_annotation_count": 195,
+      "previously_read_reference": {
+        "artifact_name": "branch-direction-target-and-control-prediction-in-modern-cpus.md",
+        "sha256_utf8": "b9a78fae708844c7e9e6b9a899d55f1343f11eea82cb04d5ad158841970f8904",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 10278,
+        "pdf_normalized_tokens": 10185,
+        "raw_token_multiset_baseline_coverage": 0.962541,
+        "raw_five_gram_baseline_coverage": 0.915159,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.996669,
+        "normalized_body_21_character_window_pdf_coverage": 0.976409
+      },
+      "rendered_pages_inspected": [
+        4,
+        5,
+        12
+      ],
+      "notes": [
+        "Predictor comparison table loses right-edge text; visually confirmed on page 12."
+      ]
+    },
+    {
+      "id": "PDF03",
+      "attachment_filename": "03-Decoupled-Instruction-Fetching-and-Instruction-Prefetching_-Evolution-Modern-Practice-and-Research.pdf",
+      "title": "Decoupled Instruction Fetching and Instruction Prefetching: Evolution, Modern Practice, and Research Frontiers",
+      "page_count": 28,
+      "pdf_bytes": 309397,
+      "pdf_sha256": "b1c78987000a4fd4a3a7d37b5d70073af91b6116cb3376fdba41b704b5965fd7",
+      "extracted_text_sha256": "84256bcb3c734ea7d5b9b5ba731ad2634803aaccb9111a917b7b80b23f97e1a8",
+      "external_uri_annotation_count": 201,
+      "previously_read_reference": {
+        "artifact_name": "decoupled-instruction-fetching-and-instruction-prefetching-evolution-modern-practice-and-r.md",
+        "sha256_utf8": "22146bbb6e572440b4bf1442f81a51ec0e6f70d8dcea99cfbc92a926e2b498d4",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 10429,
+        "pdf_normalized_tokens": 10350,
+        "raw_token_multiset_baseline_coverage": 0.973344,
+        "raw_five_gram_baseline_coverage": 0.939879,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.999223,
+        "normalized_body_21_character_window_pdf_coverage": 0.995229
+      },
+      "rendered_pages_inspected": [],
+      "notes": []
+    },
+    {
+      "id": "PDF04",
+      "attachment_filename": "04-Decode-Fusion-and-Decoded-Operation-Caches_-Evolution-Implementations-Performance-Security-and-R.pdf",
+      "title": "Decode Fusion and Decoded-Operation Caches: Evolution, Implementations, Performance, Security, and Research Directions",
+      "page_count": 27,
+      "pdf_bytes": 325686,
+      "pdf_sha256": "2a7c6e3ac6906b307b70dfc56ece87eeee1333ab222b448e017c3f83f32da55a",
+      "extracted_text_sha256": "f13c1f4f977d666cf3df7ec355f77c71bfafa6ee1b8543ef0604760a38620b03",
+      "external_uri_annotation_count": 150,
+      "previously_read_reference": {
+        "artifact_name": "decode-fusion-and-decoded-operation-caches-evolution-implementations-performance-security-.md",
+        "sha256_utf8": "fc05055d58e761a854f7bc1eed817ff2998f92c849c5c0c4f912a95508bd88e5",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 10271,
+        "pdf_normalized_tokens": 10231,
+        "raw_token_multiset_baseline_coverage": 0.969039,
+        "raw_five_gram_baseline_coverage": 0.93837,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.999622,
+        "normalized_body_21_character_window_pdf_coverage": 0.995281
+      },
+      "rendered_pages_inspected": [],
+      "notes": []
+    },
+    {
+      "id": "PDF05",
+      "attachment_filename": "05-Register-Renaming-and-Physical-Register-Lifetime-Topic-Three.pdf",
+      "title": "Register Renaming and Physical Register Lifetime — Topic Three",
+      "page_count": 35,
+      "pdf_bytes": 512243,
+      "pdf_sha256": "b1579e95475da3802a013642ee91b31ae916e5a2dc066153a13323503933dec1",
+      "extracted_text_sha256": "7ba484cd0405f25eeac8bdcd9e55fd62ca6c3afd96ee2da9ce4de64ffc510b0d",
+      "external_uri_annotation_count": 179,
+      "previously_read_reference": {
+        "artifact_name": "register-renaming-and-physical-register-lifetime-topic-three.md",
+        "sha256_utf8": "2c0018beb58ba7dcb43c33fac3e7a81dd0a14b4ea639045d350562fcb5a7a358",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 10458,
+        "pdf_normalized_tokens": 10183,
+        "raw_token_multiset_baseline_coverage": 0.949321,
+        "raw_five_gram_baseline_coverage": 0.884395,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.999079,
+        "normalized_body_21_character_window_pdf_coverage": 0.986525
+      },
+      "rendered_pages_inspected": [],
+      "notes": [
+        "Residual export material includes formula or diagram source/rendering artifacts; these are not revised architectural instructions."
+      ]
+    },
+    {
+      "id": "PDF06",
+      "attachment_filename": "06-Instruction-Scheduling-Wake-Up-and-Select-in-High-Performance-CPUs.pdf",
+      "title": "Instruction Scheduling Wake-Up and Select in High-Performance CPUs",
+      "page_count": 37,
+      "pdf_bytes": 376670,
+      "pdf_sha256": "96e7bc7a0533d9e21fbcb711f584ab7722ad0d9c6dd85754246988fd80b1eb2c",
+      "extracted_text_sha256": "dc37fc596829215afb7ea3434bb764f624b77914e27053aeae4393d64a1cd6cc",
+      "external_uri_annotation_count": 166,
+      "previously_read_reference": {
+        "artifact_name": "instruction-scheduling-wake-up-and-select-in-high-performance-cpus.md",
+        "sha256_utf8": "eb2427d2a54fbd92c592435a3f085e29ea00dcabab49583af55aeb29f847644d",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 9448,
+        "pdf_normalized_tokens": 9194,
+        "raw_token_multiset_baseline_coverage": 0.954594,
+        "raw_five_gram_baseline_coverage": 0.916279,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.988243,
+        "normalized_body_21_character_window_pdf_coverage": 0.97712
+      },
+      "rendered_pages_inspected": [
+        21
+      ],
+      "notes": [
+        "Scheduler comparison table loses rightmost columns; visually confirmed on page 21."
+      ]
+    },
+    {
+      "id": "PDF07",
+      "attachment_filename": "07-Physical-Register-Files-Operand-Delivery-and-Bypass_-The-Seventh-Topic.pdf",
+      "title": "Physical Register Files, Operand Delivery, and Bypass: The Seventh Topic",
+      "page_count": 33,
+      "pdf_bytes": 396802,
+      "pdf_sha256": "8c7ae38c327ca382f27e0e728d4333bdc4225178bba3d80aec1485fa2cd54883",
+      "extracted_text_sha256": "9e4a114af54921448d237ad8c5524b1a182fdc668a6d1aa77c497b0da032d08d",
+      "external_uri_annotation_count": 173,
+      "previously_read_reference": {
+        "artifact_name": "physical-register-files-operand-delivery-and-bypass-the-seventh-topic.md",
+        "sha256_utf8": "395a32c5be9e2eaa0b590efab9e5c714c23e777f1a29f5cc0ac4702d37cae7e4",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 11776,
+        "pdf_normalized_tokens": 11535,
+        "raw_token_multiset_baseline_coverage": 0.955673,
+        "raw_five_gram_baseline_coverage": 0.909222,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.999921,
+        "normalized_body_21_character_window_pdf_coverage": 0.989729
+      },
+      "rendered_pages_inspected": [],
+      "notes": []
+    },
+    {
+      "id": "PDF08",
+      "attachment_filename": "08-Scalar-Execution-and-Address-Generation-Units_-Deep-Research-Report.pdf",
+      "title": "Scalar Execution and Address Generation Units: Deep Research Report",
+      "page_count": 28,
+      "pdf_bytes": 374899,
+      "pdf_sha256": "437ff08b450f5f130930126552e160adb51f57e75f81891c0e505413b9d112a1",
+      "extracted_text_sha256": "5e49a7fe2325c82a898551c8bae7c78a9abe65f37d9129716bd8350e00842a27",
+      "external_uri_annotation_count": 141,
+      "previously_read_reference": {
+        "artifact_name": "scalar-execution-and-address-generation-units-deep-research-report.md",
+        "sha256_utf8": "3254813717cc8f51feb806b65fcb4c94a5dbdbd20eafc1e6e4e811bfab44cbf3",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 9367,
+        "pdf_normalized_tokens": 9293,
+        "raw_token_multiset_baseline_coverage": 0.969361,
+        "raw_five_gram_baseline_coverage": 0.926551,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.998523,
+        "normalized_body_21_character_window_pdf_coverage": 0.986837
+      },
+      "rendered_pages_inspected": [],
+      "notes": []
+    },
+    {
+      "id": "PDF09",
+      "attachment_filename": "09-Value-Prediction-and-Runahead_Pre-execution.pdf",
+      "title": "Value Prediction and Runahead/Pre-execution",
+      "page_count": 26,
+      "pdf_bytes": 334748,
+      "pdf_sha256": "53cccf3bed7e2146b8ac05ac58c058da2179d91c61fc54a030b2474cc77f70f6",
+      "extracted_text_sha256": "a0139e7eed01e4033b3b39357ebea54b6c827276608560f7e8e8b911d83e72c5",
+      "external_uri_annotation_count": 217,
+      "previously_read_reference": {
+        "artifact_name": "value-prediction-and-runahead-pre-execution.md",
+        "sha256_utf8": "f92bb54bde03e1fab07f0a7044d054865ac92809abdf62def31eaaa266c76dee",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 9334,
+        "pdf_normalized_tokens": 9140,
+        "raw_token_multiset_baseline_coverage": 0.965181,
+        "raw_five_gram_baseline_coverage": 0.942361,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.999444,
+        "normalized_body_21_character_window_pdf_coverage": 0.982087
+      },
+      "rendered_pages_inspected": [],
+      "notes": []
+    },
+    {
+      "id": "PDF10",
+      "attachment_filename": "10-Floating-Point-SIMD-Vector-and-Matrix-Execution_-From-Numerical-Semantics-to-Modern-Matrix-Engine.pdf",
+      "title": "Floating Point, SIMD, Vector, and Matrix Execution: From Numerical Semantics to Modern Matrix Engines",
+      "page_count": 34,
+      "pdf_bytes": 486949,
+      "pdf_sha256": "fe0addb97e50367a95a2ec4fd55d44760c32b844f94341459b2fbca7a407f65f",
+      "extracted_text_sha256": "bef80c8804be7b2389e5ce5f8fda6329916d5afd6962ca590b690d77a121ccd7",
+      "external_uri_annotation_count": 265,
+      "previously_read_reference": {
+        "artifact_name": "floating-point-simd-vector-and-matrix-execution-from-numerical-semantics-to-modern-matrix-.md",
+        "sha256_utf8": "ba3578587d64b10c230b770afcd26b44eb169ab53f21881cd1873870398c3427",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 11935,
+        "pdf_normalized_tokens": 11572,
+        "raw_token_multiset_baseline_coverage": 0.950901,
+        "raw_five_gram_baseline_coverage": 0.909594,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.999695,
+        "normalized_body_21_character_window_pdf_coverage": 0.97772
+      },
+      "rendered_pages_inspected": [],
+      "notes": []
+    },
+    {
+      "id": "PDF11",
+      "attachment_filename": "11-ROB_Retirement_Recovery.pdf",
+      "title": "ROB, Retirement, and Recovery",
+      "page_count": 30,
+      "pdf_bytes": 518016,
+      "pdf_sha256": "c098bb7fa5127c2aa1cb06702437de435845eee4990a374a62633996851ce4af",
+      "extracted_text_sha256": "7130b629bcddc17cc6a1bd08556b49fc3e433c9cb4ae3a18e9fb821b7fa3f8b9",
+      "external_uri_annotation_count": 118,
+      "previously_read_reference": {
+        "artifact_name": "ROB_Retirement_Recovery.txt",
+        "sha256_utf8": "39b99376c0a25df09facef1b8bde9d235c4b75db4e9f568fde7522e17c697bff",
+        "role": "previously read revised ROB PDF extraction",
+        "original_pdf_sha256": "c098bb7fa5127c2aa1cb06702437de435845eee4990a374a62633996851ce4af",
+        "original_pdf_byte_comparison_equal": true
+      },
+      "comparison": {
+        "result": "byte_identical_to_previously_read_revised_pdf",
+        "baseline_normalized_tokens": 13166,
+        "pdf_normalized_tokens": 13214,
+        "raw_token_multiset_baseline_coverage": 1.0,
+        "raw_five_gram_baseline_coverage": 0.999468,
+        "substantive_revision_detected": false
+      },
+      "rendered_pages_inspected": [
+        7,
+        12,
+        25
+      ],
+      "notes": []
+    },
+    {
+      "id": "PDF12",
+      "attachment_filename": "12-Superscalar-Out-of-Order-CPU-Core_-From-Foundations-to-the-2023-2026-Research-Frontier.pdf",
+      "title": "Superscalar Out-of-Order CPU Core: From Foundations to the 2023–2026 Research Frontier",
+      "page_count": 34,
+      "pdf_bytes": 369791,
+      "pdf_sha256": "e11956289d06de43d2442824f779a33a522ba4714e79abeb19b116d1adc84e2d",
+      "extracted_text_sha256": "bd5c084f2044bedc6fd2c660235314509672898893cbab7506aa5d7f9667e652",
+      "external_uri_annotation_count": 182,
+      "previously_read_reference": {
+        "artifact_name": "01-Top-Level-Description.txt",
+        "sha256_utf8": "e833bf03247eadee98a1552acb5b52dc67fcbbc270342532b63f213b6b16707c",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 7457,
+        "pdf_normalized_tokens": 7830,
+        "raw_token_multiset_baseline_coverage": 0.95521,
+        "raw_five_gram_baseline_coverage": 0.937374,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 1.0,
+        "normalized_body_21_character_window_pdf_coverage": 0.98556
+      },
+      "rendered_pages_inspected": [
+        1,
+        5
+      ],
+      "notes": [
+        "The normalized substantive prose from the original Top Level Description.txt is fully covered; PDF reference cards and rendered diagrams change extraction layout."
+      ]
+    },
+    {
+      "id": "PDF13",
+      "attachment_filename": "13-SMT-and-Heterogeneous-Core-Resource-Allocation_-Fundamentals-Evolution-Commercial-State-of-the-Art.pdf",
+      "title": "SMT and Heterogeneous-Core Resource Allocation: Fundamentals, Evolution, Commercial State of the Art, and an Implementation Roadmap",
+      "page_count": 34,
+      "pdf_bytes": 389366,
+      "pdf_sha256": "53acbd256626465f6c7c2e85b4f06c7a32c267bea81d19a8b58a49bdc21aa852",
+      "extracted_text_sha256": "65a30c5f1aebfbc748acef1d79140c8d26aa8ad73ed2da74484d51820672e8a2",
+      "external_uri_annotation_count": 205,
+      "previously_read_reference": {
+        "artifact_name": "smt-and-heterogeneous-core-resource-allocation-fundamentals-evolution-commercial-state-of-.md",
+        "sha256_utf8": "569601a90939fdac2ef089141fa7961b10cb5568726483da2fea0a91c51619ba",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 9812,
+        "pdf_normalized_tokens": 9873,
+        "raw_token_multiset_baseline_coverage": 0.972177,
+        "raw_five_gram_baseline_coverage": 0.943029,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.998642,
+        "normalized_body_21_character_window_pdf_coverage": 0.985792
+      },
+      "rendered_pages_inspected": [],
+      "notes": []
+    },
+    {
+      "id": "PDF14",
+      "attachment_filename": "14-Memory-Dependence-Prediction-and-Load-Store-Queues-in-Out-of-Order-Processors.pdf",
+      "title": "Memory Dependence Prediction and Load–Store Queues in Out-of-Order Processors",
+      "page_count": 33,
+      "pdf_bytes": 377169,
+      "pdf_sha256": "2788d67211d64bbaa9f15037ce27d915f101a703e5cb0e6e924ac33eb84e4944",
+      "extracted_text_sha256": "62d75ffb1a347f03f51c7ba25d2b194a96c0bd11eb4698627ae944f9703033d4",
+      "external_uri_annotation_count": 170,
+      "previously_read_reference": {
+        "artifact_name": "memory-dependence-prediction-and-load-store-queues-in-out-of-order-processors.md",
+        "sha256_utf8": "2582052f7243e086e285e88c9f670a3c89dcc86e04020b4793cd48d923f435d2",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 10628,
+        "pdf_normalized_tokens": 10539,
+        "raw_token_multiset_baseline_coverage": 0.975254,
+        "raw_five_gram_baseline_coverage": 0.949661,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.999047,
+        "normalized_body_21_character_window_pdf_coverage": 0.985244
+      },
+      "rendered_pages_inspected": [],
+      "notes": [
+        "Residual export material includes formula or diagram source/rendering artifacts; these are not revised architectural instructions."
+      ]
+    },
+    {
+      "id": "PDF15",
+      "attachment_filename": "15-L1-Data-Cache-and-Miss-Handling_-Fundamentals-Evolution-State-of-the-Art-and-an-Implementation-Ro.pdf",
+      "title": "L1 Data Cache and Miss Handling: Fundamentals, Evolution, State of the Art, and an Implementation Roadmap",
+      "page_count": 31,
+      "pdf_bytes": 477110,
+      "pdf_sha256": "e5be62782d5e0fc999da6fd25370acedc5d788354782ce90c63c55786b0f3657",
+      "extracted_text_sha256": "c95c41fe48b4d9d29d0d28bc007d941aee9579b22a2e2f8fd107b395393e3ec5",
+      "external_uri_annotation_count": 147,
+      "previously_read_reference": {
+        "artifact_name": "l1-data-cache-and-miss-handling-fundamentals-evolution-state-of-the-art-and-an-implementat.md",
+        "sha256_utf8": "a255fbb186cc0cf9efc554417277c25ab5e0df9f91c4874f3ca34a3c20a96967",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 8990,
+        "pdf_normalized_tokens": 8806,
+        "raw_token_multiset_baseline_coverage": 0.948165,
+        "raw_five_gram_baseline_coverage": 0.896885,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.998428,
+        "normalized_body_21_character_window_pdf_coverage": 0.978029
+      },
+      "rendered_pages_inspected": [],
+      "notes": [
+        "Residual export material includes formula or diagram source/rendering artifacts; these are not revised architectural instructions."
+      ]
+    },
+    {
+      "id": "PDF16",
+      "attachment_filename": "16-Irregular-Memory-Data-Prefetching_-Foundations-Evolution-Modern-CPU-State-of-the-Art-and-an-Imple.pdf",
+      "title": "Irregular-Memory Data Prefetching: Foundations, Evolution, Modern CPU State of the Art, and an Implementation Roadmap",
+      "page_count": 40,
+      "pdf_bytes": 435533,
+      "pdf_sha256": "15d565dd04a3cda68f1d215b7baa02dca6ad567a994e1ea6a233c39876c21295",
+      "extracted_text_sha256": "ae9477eba58c1b9e5e7983969d6628bc2691f8855de1a808526ebe69a188e898",
+      "external_uri_annotation_count": 177,
+      "previously_read_reference": {
+        "artifact_name": "irregular-memory-data-prefetching-foundations-evolution-modern-cpu-state-of-the-art-and-an.md",
+        "sha256_utf8": "6bfec10d528e593a4fbf51f50df6b79925c9fb76fe36609d96f678d6744b99a8",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 10219,
+        "pdf_normalized_tokens": 10218,
+        "raw_token_multiset_baseline_coverage": 0.976123,
+        "raw_five_gram_baseline_coverage": 0.94794,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.99616,
+        "normalized_body_21_character_window_pdf_coverage": 0.986754
+      },
+      "rendered_pages_inspected": [
+        11
+      ],
+      "notes": [
+        "Comparison residuals include clipped characterization/confidence text; identified by complete-body comparison."
+      ]
+    },
+    {
+      "id": "PDF17",
+      "attachment_filename": "17-Address-Translation-and-Virtual-Memory_-Architecture-History-State-of-the-Art-and-an-Implementati.pdf",
+      "title": "Address Translation and Virtual Memory: Architecture, History, State of the Art, and an Implementation Roadmap",
+      "page_count": 28,
+      "pdf_bytes": 325452,
+      "pdf_sha256": "efcbf617872405069b7d1770c5f6eb8109cb352c162471713003555e24d3e79f",
+      "extracted_text_sha256": "77b5ba42da5830a20969a18009d4020f15e55a2e4049bec504326a59cf70a04e",
+      "external_uri_annotation_count": 154,
+      "previously_read_reference": {
+        "artifact_name": "address-translation-and-virtual-memory-architecture-history-state-of-the-art-and-an-implem.md",
+        "sha256_utf8": "62fe9e414e848d34a6c0b06070fde620eb85a0306a9b233d6e0b917d3e464b89",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 9067,
+        "pdf_normalized_tokens": 9134,
+        "raw_token_multiset_baseline_coverage": 0.975736,
+        "raw_five_gram_baseline_coverage": 0.95048,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.99984,
+        "normalized_body_21_character_window_pdf_coverage": 0.982481
+      },
+      "rendered_pages_inspected": [],
+      "notes": []
+    },
+    {
+      "id": "PDF18",
+      "attachment_filename": "18-L2_LLC-Replacement-Admission-and-Capacity-Allocation_-Architecture-State-of-the-Art-and-Implemen.pdf",
+      "title": "L2/LLC Replacement, Admission, and Capacity Allocation: Architecture, State of the Art, and Implementation Roadmap",
+      "page_count": 31,
+      "pdf_bytes": 316733,
+      "pdf_sha256": "f73d1b3be2762694e23dd97504c53460d1ad94f3f5ee1454f393b9aa461a033a",
+      "extracted_text_sha256": "b49044eee58ea14d681530a946423051b1a2f5714ede6dba603dc9302c9c36cd",
+      "external_uri_annotation_count": 208,
+      "previously_read_reference": {
+        "artifact_name": "l2-llc-replacement-admission-and-capacity-allocation-architecture-state-of-the-art-and-imp.md",
+        "sha256_utf8": "a9e456014bb3421e820b724735195ac8ff00b7e7e658796b6a13cedd569d845a",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 9603,
+        "pdf_normalized_tokens": 9784,
+        "raw_token_multiset_baseline_coverage": 0.973758,
+        "raw_five_gram_baseline_coverage": 0.947204,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.999507,
+        "normalized_body_21_character_window_pdf_coverage": 0.972561
+      },
+      "rendered_pages_inspected": [],
+      "notes": []
+    },
+    {
+      "id": "PDF19",
+      "attachment_filename": "19-Memory-Consistency-Atomics-and-Synchronization.pdf",
+      "title": "Memory Consistency, Atomics, and Synchronization",
+      "page_count": 30,
+      "pdf_bytes": 417361,
+      "pdf_sha256": "154d50d493fcce71cd901e8b43cb89290af346eab3008dd30f0b3dd8f7ec4201",
+      "extracted_text_sha256": "fade515a971d0e08e9224c62f91466738a6da89c724c8a24d846884d35246363",
+      "external_uri_annotation_count": 226,
+      "previously_read_reference": {
+        "artifact_name": "memory-consistency-atomics-and-synchronization.md",
+        "sha256_utf8": "f79ae6ec09d5bd0895ff3e87ea03314336912828b105a577f32eb3d7e464d363",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 9970,
+        "pdf_normalized_tokens": 10037,
+        "raw_token_multiset_baseline_coverage": 0.97663,
+        "raw_five_gram_baseline_coverage": 0.950552,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.999132,
+        "normalized_body_21_character_window_pdf_coverage": 0.982677
+      },
+      "rendered_pages_inspected": [],
+      "notes": []
+    },
+    {
+      "id": "PDF20",
+      "attachment_filename": "20-Cache-Coherence-and-Directory-Scalability_-From-Snooping-Buses-to-Scalable-Coherent-Fabrics.pdf",
+      "title": "Cache Coherence and Directory Scalability: From Snooping Buses to Scalable Coherent Fabrics",
+      "page_count": 26,
+      "pdf_bytes": 298875,
+      "pdf_sha256": "ff39524aa6ad21df322bdd8b4b3b2f2b4db4273a26e73bb4a7ea6c6d3ecbcc57",
+      "extracted_text_sha256": "527eef0c83832314718f5199cbbbcf8f5cfcb794ace1957fe374fa5418cba3a1",
+      "external_uri_annotation_count": 197,
+      "previously_read_reference": {
+        "artifact_name": "cache-coherence-and-directory-scalability-from-snooping-buses-to-scalable-coherent-fabrics.md",
+        "sha256_utf8": "a4b8f312554bcfb1155e2d7e5048d63d8124f1fa48b81d6f5a92baaf90143cbe",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 9441,
+        "pdf_normalized_tokens": 9568,
+        "raw_token_multiset_baseline_coverage": 0.980616,
+        "raw_five_gram_baseline_coverage": 0.95223,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.998138,
+        "normalized_body_21_character_window_pdf_coverage": 0.986981
+      },
+      "rendered_pages_inspected": [
+        14
+      ],
+      "notes": [
+        "Comparison residuals include clipped maturity/scalability text; identified by complete-body comparison."
+      ]
+    },
+    {
+      "id": "PDF21",
+      "attachment_filename": "21-On-Chip-Networks-and-Interconnects_-Architecture-State-of-the-Art-Research-Frontiers-and-an-Imple.pdf",
+      "title": "On-Chip Networks and Interconnects: Architecture, State of the Art, Research Frontiers, and an Implementation Roadmap",
+      "page_count": 28,
+      "pdf_bytes": 295935,
+      "pdf_sha256": "066aaaf6b54a9a6548a23fc6c21a0e386e21f38e7c53f5f45cfc69554164f4fb",
+      "extracted_text_sha256": "e066f67bf23c28d9150e58941082011042636ce60717e563d15ed812e414ea3c",
+      "external_uri_annotation_count": 176,
+      "previously_read_reference": {
+        "artifact_name": "on-chip-networks-and-interconnects-architecture-state-of-the-art-research-frontiers-and-an.md",
+        "sha256_utf8": "cff2e2f327d88f289d9f2f827dc069e1735c30135961dfdade567e36a656485a",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 8875,
+        "pdf_normalized_tokens": 8927,
+        "raw_token_multiset_baseline_coverage": 0.978592,
+        "raw_five_gram_baseline_coverage": 0.957746,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.999859,
+        "normalized_body_21_character_window_pdf_coverage": 0.986974
+      },
+      "rendered_pages_inspected": [],
+      "notes": []
+    },
+    {
+      "id": "PDF22",
+      "attachment_filename": "22-Comprehensive-Architecture-Map-for-the-28-CPU-RISC-V-SystemVerilog-Curriculum.pdf",
+      "title": "Comprehensive Architecture Map for the 28-CPU RISC-V SystemVerilog Curriculum",
+      "page_count": 38,
+      "pdf_bytes": 550690,
+      "pdf_sha256": "9c10648e1182ca26540620fe733f253769f262a85f3989a8ad3c351699182528",
+      "extracted_text_sha256": "b5fcca0ba7e5ec47dd0deef3d3b196201d4f3c47b86b587d244741d7e5e88c6b",
+      "external_uri_annotation_count": 183,
+      "previously_read_reference": {
+        "artifact_name": "comprehensive-architecture.md",
+        "sha256_utf8": "206fd752095901b42e4fb7fb8d666b1c59bb8112a853a79aa68624ffb372efa0",
+        "role": "previously read report body"
+      },
+      "comparison": {
+        "result": "aligned_report_body_with_reviewed_export_differences",
+        "baseline_normalized_tokens": 8325,
+        "pdf_normalized_tokens": 8904,
+        "raw_token_multiset_baseline_coverage": 0.964565,
+        "raw_five_gram_baseline_coverage": 0.933093,
+        "substantive_revision_detected": false,
+        "normalized_body_21_character_window_baseline_coverage": 0.997666,
+        "normalized_body_21_character_window_pdf_coverage": 0.963673
+      },
+      "rendered_pages_inspected": [
+        5,
+        8,
+        21
+      ],
+      "notes": [
+        "Later system-architecture tables clip module-name suffixes and interface text; visually confirmed on page 21. CPU2 rows on pages 5 and 8 are intact.",
+        "Canonical stage names and CPU2 architecture/verification obligations agree with the earlier complete report body."
+      ]
+    }
+  ]
+}

@@ -6,9 +6,13 @@ The sequence follows the project's **Comprehensive Architecture Map for the 28-C
 
 ## What is available
 
-**CPU1 is implemented:** a synthesizable multicycle RV32I core, independent SystemVerilog reference model, standalone regression, and UVM environment for Verilator. **CPUs2–28 have individual lessons and verification suite specifications; their RTL and executable suites are still to be implemented.** A plan is never recorded as a passing test. Requesting an unimplemented CPU through `make test CPU=N` fails explicitly.
+**CPU1 and CPU2 are implemented, with recorded passing standalone and UVM campaigns.** CPU1 is the multicycle RV32I baseline; CPU2 adds a five-stage pipeline, operand forwarding, load-use interlocks, precise terminal faults, and cancellation of wrong-path fetches. Both use the independent SystemVerilog architectural reference model on the pinned Verilator toolchain.
 
-The [verification guide](docs/verification.md) defines the common methodology, and every stage links its own named scenarios, checkers, assertions, coverage requirements, and exit criteria. Current execution evidence belongs in [validation](docs/validation.md). No stage is labelled ISA-certified, formally proven, physically implemented, or performance competitive on the basis of these simulations.
+CPU2's fourteen positive UVM runs completed **188 programs and 8,304 checked retirements**. Both intentional checker failures were detected, as were two isolated RTL mutations. The positive campaign hit **69 of 70 defined UVM covergroup bins**; AUIPC remains an open UVM bin despite being checked by the standalone 40-operation suite. Complete functional-cross coverage and formal closure are not claimed.
+
+**CPUs3–28 have individual lessons and verification suite specifications; their RTL and executable suites remain planned.** A plan is never recorded as a passing test. Requesting an unimplemented CPU through `make test CPU=N` fails explicitly. Exercising a named scenario does not establish every coverage bin or formal property in its graduation specification.
+
+The [verification guide](docs/verification.md) defines the common methodology, and every stage links its own named scenarios, checkers, assertions, coverage requirements, and exit criteria. Current execution evidence is separated into [CPU1 validation](docs/validation.md) and [CPU2 validation](docs/cpu02-validation.md), with [machine-readable CPU2 evidence](verification/evidence/cpu02.json). No stage is labelled ISA-certified, formally proven, physically implemented, or performance competitive on the basis of these simulations.
 
 ## Start here
 
@@ -17,13 +21,20 @@ The pinned bootstrap supports glibc-based Linux x86_64, Python 3.12+ with pip, a
 ```sh
 make bootstrap
 make test CPU=1 SEED=1
-make uvm TEST=cpu01_smoke_test SEED=1
-make uvm TEST=cpu01_random_test SEED=42
-make regress
-make coverage
+make uvm CPU=1 TEST=cpu01_smoke_test SEED=1
+make uvm CPU=1 TEST=cpu01_random_test SEED=42
+make regress CPU=1
+make coverage CPU=1
+
+make test CPU=2 SEED=1
+make uvm CPU=2 TEST=cpu02_hazard_test SEED=1
+make regress CPU=2
+make coverage CPU=2
+make report CPU=2
+make regress-all
 ```
 
-Read the [first lab](docs/start-here.md), then the [CPU1 lesson](cores/cpu01/README.md). `make plan CPU=16` prints the vector processor's verification specification. `make help` lists the supported commands.
+Read the [first lab](docs/start-here.md), then the [CPU1 lesson](cores/cpu01/README.md) and [CPU2 pipeline lesson](cores/cpu02/README.md). The validation pages identify which commands have recorded passing runs; listing a command does not claim coverage closure. `make plan CPU=16` prints the vector processor's verification specification. `make help` lists the supported commands.
 
 ## The curriculum
 
@@ -78,12 +89,12 @@ Use the [assessment rubric](docs/assessment.md). Bigger queues and wider issue a
 | Path | Purpose |
 |---|---|
 | `cores/cpuNN/` | A lesson and stage-specific verification specification |
-| `rtl/` | Implemented synthesizable CPU1 modules |
-| `tb/` | Independent RV32I model and fast standalone regression |
+| `rtl/` | Implemented CPU1/CPU2 cores and shared RV32I decoder/ALU |
+| `tb/` | Independent RV32I model and standalone CPU1/CPU2 regressions |
 | `verification/uvm/` | Real UVM classes, interfaces, monitors, coverage, and tests |
-| `verification/cpu01-contract.md` | Executable core's exact memory, reset, trap, and trace contract |
+| `verification/cpu01-contract.md`, `verification/cpu02-contract.md` | Each implemented core's memory, reset, trap, retirement and observation contract |
 | `docs/` | Getting started, architecture, history, verification, evidence, source interpretation |
 | `curriculum/` | Stage and source provenance manifests |
 | `tools/` | Reproducible bootstrap and regression orchestration |
 
-The [source guide](docs/sources.md) records which supplied materials informed each topic and distinguishes normative ISA rules, public implementation evidence, historical mechanisms, and research proposals. Original third-party PDFs are not mirrored in this repository.
+The [source guide](docs/sources.md) records which supplied materials informed each topic and distinguishes normative ISA rules, public implementation evidence, historical mechanisms, and research proposals. The [PDF update audit](docs/source-pdf-update.md) compares all 21 newly attached PDF exports with the previously read source bodies and maps their CPU2 obligations. Original third-party PDFs are not mirrored in this repository.

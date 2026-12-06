@@ -4,6 +4,8 @@ The curriculum uses the project's **Comprehensive Architecture Map for the 28-CP
 
 The complete available report bodies were read, including the 278-page extracted text of Agner Fog's `MICROARCH.pdf`. The source manifest records titles, extracted-text hashes, sizes, and the stages they inform. Format audits distinguish full reports from duplicate exports and heading-only web archives. Original third-party reports and PDFs are not copied into the public repository.
 
+The subsequent project PDF exports were also audited: **21 PDFs, 666 pages**, including the actual canonical architecture map. Their [comparison report](source-pdf-update.md) and [machine-readable inventory](../curriculum/source-pdf-update.json) record file hashes, page counts, extraction comparisons and reviewed differences. The new exports preserve the previously read report bodies; normalization differences and visibly clipped content are documented rather than treated as new architectural requirements.
+
 ## Evidence categories
 
 | Category | What it can support | How the course uses it |
@@ -28,10 +30,10 @@ A patent describes an embodiment, not proof that a named commercial processor im
 | Decoupled fetch and instruction prefetch | 3, 12, 13, 20, 27 | Fetch queues, lookahead, bandwidth, wrong-path work |
 | Decode, fusion, decoded-operation caches | 3, 12, 13, 27 | Avoid repeated decode while retaining architectural boundaries |
 | Register renaming and lifetime | 10, 14, 15, 17, 27 | Remove false dependencies; reclaim state safely |
-| ROB, retirement, recovery, including revised exports | 8–15, 17, 26, 27 | Precise state, commitment, rollback, ownership |
+| ROB, retirement, recovery, including revised exports | 2, 8–15, 17, 26, 27 | Precise-state and ownership principles at CPU2; actual ROB mechanisms at later stages |
 | Scheduling, wakeup, select | 8, 9, 14, 17, 27 | Dynamic readiness and scalable selection |
-| Physical register files and bypass | 10, 14, 16, 17, 27 | Ports, banks, operand transport, timing cost |
-| Scalar execution and AGUs | 1, 3, 7, 14, 24, 27 | Arithmetic semantics, latency, address generation |
+| Physical register files and bypass | 2, 10, 14, 16, 17, 27 | Forwarding at CPU2; physical-register ports, banks and transport at later stages |
+| Scalar execution and AGUs | 1, 2, 3, 7, 14, 24, 27 | Arithmetic semantics, latency, address generation |
 | Memory dependence and LSQs | 9, 11, 15, 17, 27 | Byte forwarding, disambiguation, violation recovery |
 | L1D and miss handling | 3, 11, 20, 27 | Blocking/nonblocking progression and MSHR identity |
 | Address translation and virtual memory | 5, 11, 20, 23, 25 | TLBs, page walks, permission and invalidation |
@@ -48,6 +50,12 @@ A patent describes an embodiment, not proof that a named commercial processor im
 
 The [history guide](history.md) explains the evolution, while [memory and recovery](memory-and-recovery.md) connects ownership and lifetime across apparently different structures. Each lesson includes primary reading links relevant to its mechanism.
 
+## Applying the sources to CPU2
+
+The canonical PDF's CPU2 material on pages5 and8 is intact. It preserves the five-stage in-order pipeline, forwarding, load-use interlock, EX-stage control resolution, flushing and precise-state obligations. The branch-prediction report supplies context for control recovery; it does not require installing a predictor before CPU2's pipeline works. The revised ROB PDF is byte-identical to the previously reviewed thirty-page export. Its commitment and lifetime arguments inform CPU2's age priorities without introducing a ROB into this stage.
+
+The implementation expresses those obligations through youngest-producer forwarding, stable held-stage identity, older-fault priority and wrong-path fetch ownership. The [CPU2 contract](../verification/cpu02-contract.md) states the concrete teaching choices: one response obligation per instruction/data port, joint core/fabric reset, terminal faults and no privileged trap handler. The [verification plan](../cores/cpu02/verification.md) connects them to observable scenarios; [the validation record](cpu02-validation.md) distinguishes executable evidence from unclosed coverage or formal work.
+
 ## Adaptations and corrections
 
 The supplied reports sometimes propose software simulators, C++ reference models, Chisel, x86-specific designs, or broad research staffing plans. The user's project constraint takes precedence: authored hardware and behavioral verification models in this repository are SystemVerilog. Papers and software tools remain references; their implementation language is not a course requirement.
@@ -58,11 +66,11 @@ The original ROB report uses a generic divide-by-zero exception example. RISC-V 
 
 `MICROARCH.pdf` contains material from different historical periods. Read a claim in its generation-specific context. Older predictions and newer chapters need not describe the same design or time horizon. The course uses stable mechanisms and carefully scoped comparisons, not every forecast as a present-day fact.
 
-The topic-named `.webarchive` files contain headings rather than complete research text. Their subjects were matched to the separate full report bodies. They are not cited as if they contained missing technical material. The [format audit](source-format-audit.md) records this distinction and the ROB export comparison.
+The topic-named `.webarchive` files contain headings rather than complete research text. Their subjects were matched to the separate full report bodies. They are not cited as if they contained missing technical material. The [format audit](source-format-audit.md) records this distinction and the earlier ROB export comparison; the [PDF update audit](source-pdf-update.md) records the subsequently attached actual PDFs, including selected visual checks and export clipping.
 
 ## Reproducible references
 
-The [source manifest](../curriculum/sources.json) hashes extracted text so that a future revision can identify which source changed. The RISC-V baseline is pinned to release `20250508`, resolved commit `584390d9d872835b1bc45ab9ea946b56db3ad485`. A version-looking documentation URL can redirect to newer content, so immutable source revisions are preferable when comparing a specification change.
+The [source manifest](../curriculum/sources.json) hashes extracted text so that a future revision can identify which source changed. The machine-readable RISC-V baseline is pinned to release `20250508`, resolved commit `584390d9d872835b1bc45ab9ea946b56db3ad485`. Some lessons retain convenient published chapter links, including `20260120` URLs; those are supplemental reading locations and do not replace the manifest's normative pin. A version-looking documentation URL can redirect to newer content, so compare immutable revisions and explicitly update the pin, contract and tests when adopting a specification change.
 
 Useful primary entry points are the [RISC-V ISA source](https://github.com/riscv/riscv-isa-manual/tree/584390d9d872835b1bc45ab9ea946b56db3ad485), [RISC-V published specifications](https://docs.riscv.org/), [Accellera UVM release](https://accellera.org/downloads/standards/uvm), [Verilator documentation](https://verilator.org/guide/latest/), and [Agner Fog's microarchitecture manual](https://www.agner.org/optimize/microarchitecture.pdf). Tool release hashes and provenance are in [toolchain.md](toolchain.md).
 

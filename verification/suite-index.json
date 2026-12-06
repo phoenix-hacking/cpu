@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy": "A scenario specification is not an executed test. CPU1 evidence covers a subset of graduation requirements. Other CPUs have no executable RTL/suite.",
+  "policy": "A scenario specification is not an executed test. CPU1 and CPU2 have executable standalone and UVM suites with recorded passing campaigns; named-scenario execution does not establish complete functional-bin or formal closure. CPU3–28 remain specified only. Coverage gaps and remaining obligations are recorded in each implemented CPU's validation report.",
   "suites": [
     {
       "cpu": "cpu01",
@@ -40,9 +40,12 @@
         "CPU02-V011",
         "CPU02-V012"
       ],
-      "execution_status": "not_implemented",
+      "execution_status": "partial_scenario_evidence",
       "verification_closure": "not_claimed",
-      "evidence": null
+      "evidence": "verification/evidence/cpu02.json",
+      "standalone_scenario_status": "all_12_named_ids_exercised",
+      "uvm_execution_status": "recorded_passing_campaign",
+      "validation_report": "docs/cpu02-validation.md"
     },
     {
       "cpu": "cpu03",

@@ -3,61 +3,79 @@ SHELL := /bin/sh
 CPU ?= 1
 SEED ?= 1
 JOBS ?= 2
-TEST ?= cpu01_smoke_test
+CORE := $(if $(filter 2 02,$(CPU)),cpu02,cpu01)
+BUILD := build$(if $(filter cpu02,$(CORE)),/cpu02)
+TEST ?= $(CORE)_smoke_test
 VERILATOR ?= $(if $(wildcard .tools/python/verilator/bin/verilator),$(abspath .tools/python/verilator/bin/verilator),verilator)
 VERILATOR_COVERAGE ?= $(if $(findstring /,$(VERILATOR)),$(dir $(VERILATOR))verilator_coverage,verilator_coverage)
 UVM_HOME ?= $(abspath .tools/uvm)
 VERILATOR_SOLVER ?= $(if $(wildcard .tools/python/bin/z3),$(abspath .tools/python/bin/z3),z3) --in
 export VERILATOR_SOLVER
-RTL := rtl/cpu01_pkg.sv rtl/rv32i_decode.sv rtl/rv32i_alu.sv rtl/cpu01_core.sv
-FAST := $(RTL) tb/cpu01_ref_pkg.sv tb/cpu01_tb.sv
-UVM := $(RTL) tb/cpu01_ref_pkg.sv verification/uvm/cpu01_uvm_if.sv verification/uvm/cpu01_program_pkg.sv verification/uvm/cpu01_uvm_pkg.sv verification/uvm/cpu01_uvm_top.sv
+COMMON_RTL := rtl/cpu01_pkg.sv rtl/rv32i_decode.sv rtl/rv32i_alu.sv
+RTL := $(COMMON_RTL) $(if $(filter cpu02,$(CORE)),rtl/cpu02_pkg.sv) rtl/$(CORE)_core.sv
+FAST := $(RTL) tb/cpu01_ref_pkg.sv tb/$(CORE)_tb.sv
+UVM := $(RTL) tb/cpu01_ref_pkg.sv verification/uvm/$(CORE)_uvm_if.sv verification/uvm/cpu01_program_pkg.sv verification/uvm/$(CORE)_uvm_pkg.sv verification/uvm/$(CORE)_uvm_top.sv
+FAST_BIN := $(BUILD)/fast/$(CORE)_tb
+UVM_BIN := $(BUILD)/uvm/$(CORE)_uvm
+UVM_TESTS := smoke random $(if $(filter cpu02,$(CORE)),hazard redirect) fault reset latency
 
-.PHONY: help bootstrap guard lint test fast-regress uvm uvm-regress regress report coverage plan curriculum-check clean
+.PHONY: help bootstrap guard lint test fast-regress uvm uvm-regress rtl-mutation regress regress-all report coverage plan curriculum-check clean
 help:
-	@echo 'make bootstrap          Install pinned optional Linux x86_64 tools locally'
-	@echo 'make test CPU=1 SEED=1   Fast SV regression and independent retirement model'
-	@echo 'make uvm TEST=cpu01_random_test SEED=42   UVM test with assertions/coverage'
-	@echo 'make regress            Fast suite, UVM scenario suite, seeds, checker mutation'
-	@echo 'make coverage           Merge successful UVM coverage and annotate RTL'
-	@echo 'make plan CPU=16         Read that CPU verification suite specification'
-	@echo 'make curriculum-check   Check all 28 lessons and verification plans'
-	@echo 'Only CPU1 currently has executable RTL. Other CPU test requests fail explicitly.'
+	@echo 'make bootstrap          Install pinned Linux x86_64 tools locally'
+	@echo 'make test CPU=2 SEED=1   Fast SV regression and independent retirement model'
+	@echo 'make uvm CPU=2 TEST=cpu02_hazard_test SEED=42   UVM with assertions/coverage'
+	@echo 'make regress CPU=2      Fast suite, UVM scenarios, seeds and mutations'
+	@echo 'make regress-all        Run CPU1 and CPU2 regressions sequentially'
+	@echo 'make coverage CPU=2     Merge successful UVM coverage and annotate source'
+	@echo 'make report CPU=2       Record checked results and source/log hashes'
+	@echo 'make plan CPU=16        Read that CPU verification suite specification'
+	@echo 'make curriculum-check  Check all 28 lessons and verification plans'
+	@echo 'CPU1 and CPU2 have executable RTL. Other CPU test requests fail explicitly.'
 bootstrap:
 	sh tools/bootstrap.sh
 guard:
-	@case '$(CPU)' in 1|01) ;; *) echo 'CPU$(CPU) RTL and executable verification are not implemented. Use make plan CPU=$(CPU).' >&2; exit 2;; esac
+	@case '$(CPU)' in 1|01|2|02) ;; *) echo 'CPU$(CPU) RTL and executable verification are not implemented. Use make plan CPU=$(CPU).' >&2; exit 2;; esac
 lint: guard
-	$(VERILATOR) --lint-only --assert -Wall --top-module cpu01_core $(RTL)
-build/fast/cpu01_tb: $(FAST)
-	@mkdir -p build/fast
-	$(VERILATOR) --binary --timing --assert --trace -Wall -j $(JOBS) --top-module cpu01_tb --Mdir build/fast -o cpu01_tb $(FAST) > build/fast-build.log 2>&1 || { tail -80 build/fast-build.log; exit 1; }
-test: guard lint build/fast/cpu01_tb
-	@mkdir -p build/results
-	@build/fast/cpu01_tb +SEED=$(SEED) > build/results/fast-seed-$(SEED).log 2>&1 || { cat build/results/fast-seed-$(SEED).log; exit 1; }
-	@tail -8 build/results/fast-seed-$(SEED).log
-fast-regress: guard lint build/fast/cpu01_tb
-	sh tools/run-fast-regress.sh
-build/uvm/cpu01_uvm: $(UVM)
+	$(VERILATOR) --lint-only --assert -Wall --top-module $(CORE)_core $(RTL)
+$(FAST_BIN): $(FAST) | guard
+	@mkdir -p $(BUILD)/fast
+	python3 tools/evidence.py begin-build --cpu $(CPU) --tier fast --binary $(FAST_BIN) --verilator '$(VERILATOR)'
+	$(VERILATOR) --binary --timing --assert --trace -Wall -j $(JOBS) --top-module $(CORE)_tb --Mdir $(BUILD)/fast -o $(CORE)_tb $(FAST) > $(BUILD)/fast-build.log 2>&1 || { tail -80 $(BUILD)/fast-build.log; exit 1; }
+	python3 tools/evidence.py finish-build --binary $(FAST_BIN)
+test: guard lint $(FAST_BIN)
+	sh tools/run-fast.sh $(CORE) $(FAST_BIN) $(BUILD)/results/fast-seed-$(SEED).log +SEED=$(SEED)
+fast-regress: guard lint $(FAST_BIN)
+	sh tools/run-fast-regress.sh $(FAST_BIN) $(BUILD)/results
+$(UVM_BIN): $(UVM) | guard
 	@test -f '$(UVM_HOME)/src/uvm_pkg.sv' || { echo 'Missing UVM 2020.3.2. Run make bootstrap or set UVM_HOME.' >&2; exit 2; }
-	@mkdir -p build/uvm
-	$(VERILATOR) --binary --timing --assert --coverage --trace -j $(JOBS) --output-groups 64 --output-groups-size 33554432 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0' -Wno-fatal -Wno-lint -Wno-style -Wno-TIMESCALEMOD +define+UVM_NO_DPI +incdir+$(UVM_HOME)/src $(UVM_HOME)/src/uvm_pkg.sv $(UVM) --top-module cpu01_uvm_top --Mdir build/uvm -o cpu01_uvm > build/uvm-build.log 2>&1 || { tail -80 build/uvm-build.log; exit 1; }
-uvm: guard lint build/uvm/cpu01_uvm
-	sh tools/run-uvm.sh $(TEST) $(SEED)
-uvm-regress: guard lint build/uvm/cpu01_uvm
-	@mkdir -p build/coverage
-	@rm -f build/coverage/*.dat
-	@set -e; for test in cpu01_smoke_test cpu01_random_test cpu01_fault_test cpu01_reset_test cpu01_latency_test; do \
-	  for seed in 1 42; do sh tools/run-uvm.sh $$test $$seed; done; \
+	@mkdir -p $(BUILD)/uvm
+	python3 tools/evidence.py begin-build --cpu $(CPU) --tier uvm --binary $(UVM_BIN) --verilator '$(VERILATOR)' --uvm-home '$(UVM_HOME)'
+	$(VERILATOR) --binary --timing --assert --coverage --trace -j $(JOBS) --output-groups 64 --output-groups-size 33554432 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0' -Wno-fatal -Wno-lint -Wno-style -Wno-TIMESCALEMOD +define+UVM_NO_DPI +incdir+$(UVM_HOME)/src $(UVM_HOME)/src/uvm_pkg.sv $(UVM) --top-module $(CORE)_uvm_top --Mdir $(BUILD)/uvm -o $(CORE)_uvm > $(BUILD)/uvm-build.log 2>&1 || { tail -80 $(BUILD)/uvm-build.log; exit 1; }
+	python3 tools/evidence.py finish-build --binary $(UVM_BIN)
+uvm: guard lint $(UVM_BIN)
+	sh tools/run-uvm.sh $(TEST) $(SEED) $(UVM_BIN) $(BUILD)
+uvm-regress: guard lint $(UVM_BIN)
+	@mkdir -p $(BUILD)/coverage
+	@rm -f $(BUILD)/coverage/*.dat
+	@set -e; for test in $(addprefix $(CORE)_,$(addsuffix _test,$(UVM_TESTS))); do \
+	  for seed in 1 42; do sh tools/run-uvm.sh $$test $$seed $(UVM_BIN) $(BUILD); done; \
 	done
-	sh tools/run-uvm.sh cpu01_mutation_test 1
-regress: fast-regress uvm-regress curriculum-check
-report:
-	python3 tools/report-results.py
-coverage:
-	@test -n "$$(find build/coverage -name '*.dat' -print 2>/dev/null)" || { echo 'Run make uvm-regress first.' >&2; exit 2; }
-	$(VERILATOR_COVERAGE) --write build/coverage-merged.dat build/coverage/*.dat
-	$(VERILATOR_COVERAGE) --annotate build/coverage-annotated build/coverage-merged.dat
+	sh tools/run-uvm.sh $(CORE)_mutation_test 1 $(UVM_BIN) $(BUILD)
+	@if test '$(CORE)' = cpu02; then sh tools/run-uvm.sh cpu02_fetch_identity_mutation_test 1 $(UVM_BIN) $(BUILD); fi
+rtl-mutation: guard
+	@test '$(CORE)' = cpu02 || { echo 'Automated RTL mutations currently target CPU2. CPU1 checker mutation is in uvm-regress.' >&2; exit 2; }
+	python3 tools/check-cpu02-mutations.py --verilator '$(VERILATOR)' --jobs $(JOBS)
+regress: fast-regress uvm-regress $(if $(filter cpu02,$(CORE)),rtl-mutation) curriculum-check
+regress-all:
+	$(MAKE) regress CPU=1
+	$(MAKE) regress CPU=2
+report: guard
+	python3 tools/report-results.py --cpu $(CPU)
+coverage: guard
+	@test -n "$$(find $(BUILD)/coverage -name '*.dat' -print 2>/dev/null)" || { echo 'Run make uvm-regress first.' >&2; exit 2; }
+	python3 tools/evidence.py check-coverage --binary $(UVM_BIN) --directory $(BUILD)/coverage
+	$(VERILATOR_COVERAGE) --write $(BUILD)/coverage-merged.dat $(BUILD)/coverage/*.dat
+	$(VERILATOR_COVERAGE) --annotate $(BUILD)/coverage-annotated $(BUILD)/coverage-merged.dat
 plan:
 	@case '$(CPU)' in ''|*[!0-9]*) echo 'CPU must be 1 through 28' >&2; exit 2;; esac; \
 	  test '$(CPU)' -ge 1 && test '$(CPU)' -le 28 || exit 2; \

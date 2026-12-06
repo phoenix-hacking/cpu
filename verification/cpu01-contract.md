@@ -7,8 +7,8 @@ privileged CSRs, interrupt delivery, debug mode, a boot firmware ABI, or Linux.
 Those are later curriculum milestones. Running this regression does not establish
 architectural certification, formal correctness, or physical signoff.
 
-The normative instruction reference is the [RV32I 2.1 chapter in the pinned
-20260120 ISA release](https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html).
+The normative instruction reference is RV32I 2.1 in the [pinned
+20250508 ISA source release](https://github.com/riscv/riscv-isa-manual/tree/584390d9d872835b1bc45ab9ea946b56db3ad485).
 The following environment choices are explicit so future cores can preserve or
 deliberately replace them.
 

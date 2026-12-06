@@ -48,7 +48,7 @@ The 64-bit external memory response is narrower than four arbitrary 32-bit instr
 
 ## SystemVerilog build and history
 
-Implement `ftq`, `fetch_aligner4`, `prediction_metadata`, `tage_tables`, `folded_history`, `indirect_predictor`, `ras_checkpoint`, and `instruction_prefetcher`. Introduce four-wide rename/commit separately, preserving prefix acceptance and in-bundle youngest-producer rules. Hold memory/cache timing constant during each change.
+Read the FTQ and request ownership records in `cpu12_frontend`, then follow `cpu12_aligner4` into the four decoder lanes. `cpu12_predictor` contains the tagged tables, saved lookup context, indirect-target table and full RAS snapshots. The shared CPU11 backend expands rename/commit to four lanes while preserving prefix acceptance and youngest older producer selection. Hold memory/cache timing constant when changing one of these mechanisms.
 
 The historical analogy is the decoupled-fetch/FDIP research line: prediction runs ahead to expose future instruction addresses. The [1999 scalable-front-end research](https://cseweb.ucsd.edu/~calder/abstracts/ISCA-99-FTB.html) belongs to that lineage; advanced commercial predictor internals are often undisclosed. Treat research ideas and open implementations as sources, not as exact models of a named current product.
 
@@ -57,3 +57,26 @@ The historical analogy is the decoupled-fetch/FDIP research line: prediction run
 Sweep FTQ depth, predictor state, instruction-cache latency, and prefetch degree independently. Report useful instructions delivered per cycle, frontend-empty cycles, direction/BTB/indirect/RAS misses, override frequency and usefulness, prefetch accuracy/timeliness, extra traffic, and stale responses discarded. Separate prediction-only decoupling from the incremental benefit of prefetching.
 
 Complete [verification](verification.md), [assessment](../../docs/assessment.md), and [source attribution](../../docs/sources.md). Show why a larger FTQ can hurt a branch-dense workload, why lookup metadata survives beyond decode, and how a wrong-path instruction-page fault disappears while the corresponding demand-path fault remains precise.
+
+## Run the teaching checks
+
+After the repository toolchain setup, the manifest selects the real CPU12 DUT and the appropriate independent oracle:
+
+```sh
+make CORE=cpu12 lint
+make CORE=cpu12 unit-test
+make CORE=cpu12 fast-regress
+make CORE=cpu12 inherited-test
+make CORE=cpu12 smp-test
+make CORE=cpu12 uvm-regress
+```
+
+The [unit-oracle guide](verification/unit-oracles.md) explains what each mandatory mask proves. Once canonical unit logs exist, `python3 cores/cpu12/verification/report-unit-interactions.py` validates their current source, binary and runner provenance and records measured partial matrices. It leaves the broader curriculum requirements open unless their full products have separate evidence.
+
+### Why an available prefix must sometimes leave early
+
+With a two-entry FTQ, suppose both regions have finished delivery but three instructions remain in the decode queue. Their references prevent the FTQ slots from being freed. Waiting for a fourth instruction would also prevent the predictor from allocating the region that contains it. This is a circular wait, even though no memory request is stuck. The frontend therefore drains its available dispatch prefix whenever the FTQ is full. The four-wide port still accepts four instructions when available; the minimum-size queue campaign checks that a partial tail cannot block progress.
+
+### Separate a fast miss from a backing miss
+
+A fast direction table can disagree with a tagged provider that is correct. If the instruction reaches decode before the backing answer returns, the core still recovers architecturally, but the backing predictor should not allocate a longer-history entry merely because the fast layer missed. Inspect the saved provider/alternate directions at training. The independent predictor test deliberately changes the fast index through another history context and checks that the correct backing decision does not trigger misallocation.

@@ -602,13 +602,23 @@
           "kind": "run",
           "path": "build/cpu07/results/cpu07_reset_test-seed-1.log.run.json",
           "detail": "Canonical uvm run: cpu07_reset_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "tools/check-cpu07-prediction.py",
+          "detail": "Prepared executable validation; source alone does not establish this requirement. Exact current binary/log/transcript evidence is required."
+        },
+        {
+          "kind": "source",
+          "path": "tools/report-checker-negatives.py",
+          "detail": "Prepared executable validation; source alone does not establish this requirement. Exact current binary/log/transcript evidence is required."
         }
       ],
       "required_interactions": [
         "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
       ],
       "open": [
-        "Confirm every negative experiment specified in this stage plan, not only the tests currently declared in the run manifest."
+        "Execute the actual isolated wrong-predictor RTL experiment and validate exact per-case/hart architectural and coherent-memory equality plus observed recovery, then validate the saved-history negative against a passing current-source UVM binary."
       ],
       "inapplicability_reason": null
     },

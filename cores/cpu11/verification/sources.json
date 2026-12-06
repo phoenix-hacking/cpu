@@ -350,6 +350,105 @@
         "WIDTH": 2,
         "ENTRIES": 8
       }
+    },
+    "soc": {
+      "top": "cpu11_snoop_tb",
+      "binary": "cpu11_soc",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu11/rtl/cpu11_frontend.sv",
+        "cores/cpu11/rtl/cpu11_core.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu11/rtl/cpu11_smp.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu06/tb/cpu06_program_pkg.sv",
+        "cores/cpu06/tb/cpu06_ref_pkg.sv",
+        "cores/cpu11/tb/cpu11_smp_ref_pkg.sv",
+        "cores/cpu11/tb/cpu11_snoop_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "marker": "CPU11_SOC_PASS",
+      "minimum": {
+        "events": 20,
+        "owner_checks": 100,
+        "load_checks": 2,
+        "coherence_events": 2,
+        "invalidations": 1,
+        "replays": 1,
+        "held_cycles": 1,
+        "old_loads": 1,
+        "corrected_loads": 2,
+        "old_descendants": 1,
+        "squashed_descendants": 1,
+        "new_descendants": 1,
+        "final_checks": 8,
+        "peer_store_checks": 1,
+        "held_hart_checks": 1
+      },
+      "exact": {
+        "stage": 11,
+        "programs": 1,
+        "peer_stores": 1,
+        "interrupts": 0,
+        "traps": 0
+      },
+      "parameters": {
+        "STAGE": 11,
+        "WIDTH": 2,
+        "ENTRIES": 8
+      }
+    },
+    "frontend": {
+      "top": "cpu11_frontend_irq_tb",
+      "binary": "cpu11_frontend_irq",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_frontend.sv",
+        "cores/cpu11/tb/cpu11_frontend_irq_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU11_FRONTEND_PASS",
+      "minimum": {
+        "checks": 3
+      },
+      "exact": {
+        "irq_cases": 3,
+        "retirement_overlap": 2,
+        "prefix_mask": 6,
+        "committed_fallback": 1
+      }
     }
   },
   "runs": [
@@ -1498,6 +1597,65 @@
         "+MUTATE_RECOVERY"
       ],
       "standalone_fatal": "CPU11_BACKEND_RECOVERY_LEAK"
+    },
+    {
+      "tier": "soc",
+      "name": "soc-p0-seed-1-delay-0",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0",
+        "+POLICY=0"
+      ]
+    },
+    {
+      "tier": "soc",
+      "name": "soc-p0-seed-42-delay-31",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=31",
+        "+POLICY=0"
+      ]
+    },
+    {
+      "tier": "soc",
+      "name": "soc-p1-seed-1-delay-0",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0",
+        "+POLICY=1"
+      ]
+    },
+    {
+      "tier": "soc",
+      "name": "soc-p1-seed-42-delay-31",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=31",
+        "+POLICY=1"
+      ]
+    },
+    {
+      "tier": "soc",
+      "name": "soc-p2-seed-1-delay-0",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0",
+        "+POLICY=2"
+      ]
+    },
+    {
+      "tier": "soc",
+      "name": "soc-p2-seed-42-delay-31",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=31",
+        "+POLICY=2"
+      ]
+    },
+    {
+      "tier": "frontend",
+      "name": "frontend-irq-boundary",
+      "args": []
     }
   ],
   "coverage_sources": [

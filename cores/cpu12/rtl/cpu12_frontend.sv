@@ -155,8 +155,13 @@ module cpu12_frontend #(
   end
 
   always_comb begin : dispatch_selection
+    logic[63:0] interrupt_pc;
+    // The last backend owner can disappear on the edge that registers its
+    // service retirement. Include that visible youngest lane in IRQ mepc.
+    interrupt_pc=committed_pc_q;
+    for(int lane=0;lane<WIDTH;lane++)if(retire_i[lane].valid)interrupt_pc=retire_i[lane].next_pc;
     ftq_full=1;for(int k=0;k<FTQ_ENTRIES;k++)if(!regions_q[k].valid)ftq_full=0;
-    pop_count=0;interrupt_offer=irq_drain_q&&empty_i&&!interrupt_sent_q&&irq_pending_i;
+    interrupt_offer=irq_drain_q&&empty_i&&!interrupt_sent_q&&irq_pending_i;
     dispatch_valid_o=0;
     for(int k=0;k<WIDTH;k++)begin
       dispatch_o[k]=fifo_q[k].uop;
@@ -167,10 +172,15 @@ module cpu12_frontend #(
       end
     end
     if(interrupt_offer&&!redirect_valid_i&&!invalidate_i)begin
-      dispatch_valid_o=1;dispatch_o[0]='0;dispatch_o[0].pc=committed_pc_q;dispatch_o[0].predicted_pc=committed_pc_q;
+      dispatch_valid_o=1;dispatch_o[0]='0;dispatch_o[0].pc=interrupt_pc;dispatch_o[0].predicted_pc=interrupt_pc;
       dispatch_o[0].kind=OP_SERIAL;dispatch_o[0].serializing=1;dispatch_o[0].fault=1;dispatch_o[0].interrupt_taken=1;
       dispatch_o[0].privilege=csr_state_i.privilege;dispatch_o[0].cause={1'b1,irq_cause_i[62:0]};
     end
+  end
+  // Ready affects acceptance only; it must not feed the offered valid/uop
+  // cone through a combined procedural block.
+  always_comb begin : dispatch_acceptance
+    pop_count=0;
     for(int k=0;k<WIDTH;k++)if(!interrupt_offer&&dispatch_valid_o[k]&&dispatch_ready_i[k])pop_count++;
   end
 
@@ -438,7 +448,7 @@ module cpu12_frontend #(
       if(irq_drain_q&&empty_i&&!irq_pending_i&&!interrupt_sent_q)irq_drain_d=0;
       if(invalidate_i)demand_page_valid_d=0;
       event_record=event_value(invalidate_i?FRONT_FENCE:FRONT_RECOVER,0,epoch_q,recover_token_i,predict_pc_q,predict_pc_d);
-      event_record.taken=recover_inclusive_i;event_record.fault=recover_token_i==0;
+      event_record.taken=recover_inclusive_i;event_record.fault=recover_token_i==0;event_record.late=!(redirect_valid_i||invalidate_i);
       events_o[event_count]=event_record;event_count++;
       counters_d.recoveries++;
     end
@@ -573,5 +583,5 @@ module cpu12_frontend #(
   assert property(@(posedge clk_i)disable iff(!rst_ni)fetch_valid_o&&!fetch_ready_i |=> fetch_valid_o&&$stable(fetch_req_o));
   initial assert(WIDTH==4&&FTQ_ENTRIES>=2&&FTQ_ENTRIES<=16&&IC_WORDS>=4&&FETCH_SLOTS>=2&&FETCH_SLOTS<=8)else $fatal(1,"CPU12_FRONTEND_PARAMETERS");
   logic unused_observations;
-  assign unused_observations=^{wake_i,gshare_i,backend_occupancy_i,irq_cause_i,aligned_length,fast_prediction,slow_prediction};
+  assign unused_observations=^{wake_i,gshare_i,backend_occupancy_i,irq_cause_i,fast_prediction,slow_prediction};
 endmodule

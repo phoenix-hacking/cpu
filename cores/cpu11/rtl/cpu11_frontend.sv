@@ -33,7 +33,7 @@ module cpu11_frontend #(
   typedef enum logic[1:0] {IDLE,SEND,WAIT_RSP} fetch_state_t;
   fetch_state_t state_q;
   cpu11_pkg::fetch_req_t request_q;
-  logic[63:0] pc_q,committed_pc_q,epoch_q,next_token_q;
+  logic[63:0] pc_q,committed_pc_q,latest_committed_pc,epoch_q,next_token_q;
   logic context_block_q,irq_drain_q,interrupt_sent_q;
   uop_t fifo_q[DEPTH],decoded,candidate;
   int unsigned count_q,pop_count,retire_count;
@@ -66,6 +66,11 @@ module cpu11_frontend #(
     endcase
   endfunction
   always_comb begin
+    // Service retirement is registered one cycle after the backend removes the
+    // owner. Empty therefore does not imply committed_pc_q already saw the
+    // youngest retirement; bypass this cycle's architectural observation.
+    latest_committed_pc=committed_pc_q;
+    for(int lane=0;lane<WIDTH;lane++)if(retire_i[lane].valid)latest_committed_pc=retire_i[lane].next_pc;
     shifted_word=word_q>>(int'(pc_q[2:0])*8);
     raw=0;candidate_valid=0;second=half_pending_q;
     if(special_valid_q&&special_pc_q==pc_q)begin raw=special_raw_q;candidate_valid=1;end
@@ -92,7 +97,7 @@ module cpu11_frontend #(
     end
     if(interrupt_offer&&!redirect_valid_i)begin
       dispatch_valid_o='0;dispatch_valid_o[0]=1;dispatch_o[0]='0;
-      dispatch_o[0].pc=committed_pc_q;dispatch_o[0].predicted_pc=committed_pc_q;
+      dispatch_o[0].pc=latest_committed_pc;dispatch_o[0].predicted_pc=latest_committed_pc;
       dispatch_o[0].privilege=csr_state_i.privilege;dispatch_o[0].kind=OP_SERIAL;
       dispatch_o[0].fault=1;dispatch_o[0].serializing=1;dispatch_o[0].interrupt_taken=1;
       dispatch_o[0].cause={1'b1,irq_cause_i[62:0]};
@@ -157,7 +162,7 @@ module cpu11_frontend #(
       if(irq_pending_i&&!irq_drain_q)begin irq_drain_q<=1;count_q<=0;context_block_q<=0;end
       if(interrupt_offer&&dispatch_valid_o[0]&&dispatch_ready_i[0])interrupt_sent_q<=1;
       if(irq_drain_q&&empty_i&&!irq_pending_i&&!interrupt_sent_q)begin
-        irq_drain_q<=0;pc_q<=committed_pc_q;epoch_q<=epoch_q+1;
+        irq_drain_q<=0;pc_q<=latest_committed_pc;epoch_q<=epoch_q+1;
         word_valid_q<=0;special_valid_q<=0;half_pending_q<=0;fault_q<=0;
       end
       if(predictor_accept)begin
@@ -221,7 +226,7 @@ module cpu11_frontend #(
         default:state_q<=IDLE;
       endcase
       if(redirect_valid_i||invalidate_i)begin
-        pc_q<=redirect_valid_i?redirect_pc_i:committed_pc_q;epoch_q<=epoch_q+1;count_q<=0;context_block_q<=0;
+        pc_q<=redirect_valid_i?redirect_pc_i:latest_committed_pc;epoch_q<=epoch_q+1;count_q<=0;context_block_q<=0;
         word_valid_q<=0;special_valid_q<=0;half_pending_q<=0;fault_q<=0;context_flushes_o<=context_flushes_o+1;
         if(retire_i[0].trap||irq_drain_q)begin irq_drain_q<=0;interrupt_sent_q<=0;end
       end

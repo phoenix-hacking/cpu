@@ -50,6 +50,12 @@ Redirect combines backend branch/replay with the service's precise trap/context
 redirect. `invalidate_i` marks architectural instruction/translation context
 synchronization. The frontend owns committed-PC tracking, IRQ draining, fault
 injection and inhibition of younger dispatch across serializing instructions.
+Backend emptiness can become true on the same edge that the service registers
+its last retirement prefix. Interrupt injection therefore bypasses the visible
+retirement array, in lane order, into the committed PC before constructing the
+IRQ operation. Otherwise `mepc` could point to the previous instruction. The
+CPU11 frontend boundary bench exercises both retirement widths and an older
+committed-PC fallback.
 
 ## Backend and memory boundary
 

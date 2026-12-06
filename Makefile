@@ -121,6 +121,20 @@ coverage: guard
 	$(VERILATOR_COVERAGE) --write $(BUILD)/coverage-merged.dat $(BUILD)/coverage/*.dat
 	$(VERILATOR_COVERAGE) --annotate $(BUILD)/coverage-annotated $(BUILD)/coverage-merged.dat
 endif
+.PHONY: predictor-mutation
+predictor-mutation:
+	@test '$(CPU_NUMBER)' = 7 || { echo 'The wrong-predictor architectural experiment targets CPU7.' >&2; exit 2; }
+	python3 tools/check-cpu07-prediction.py --verilator '$(VERILATOR)' --jobs $(JOBS)
+ifeq ($(CPU_NUMBER),7)
+regress: predictor-mutation
+endif
+.PHONY: generation-mutation
+generation-mutation:
+	@test '$(CPU_NUMBER)' = 9 || { echo 'The missing-lifetime RTL experiment targets CPU9.' >&2; exit 2; }
+	python3 tools/check-cpu09-generation.py --verilator '$(VERILATOR)' --jobs $(JOBS)
+ifeq ($(CPU_NUMBER),9)
+regress: generation-mutation
+endif
 regress-all:
 	$(MAKE) regress CPU=1
 	$(MAKE) regress CPU=2

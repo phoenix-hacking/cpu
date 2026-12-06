@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-module cpu11_smp_tb #(parameter int STAGE=11,WIDTH=2,ENTRIES=8);
+module cpu11_smp_tb #(parameter int STAGE=11,WIDTH=2,ENTRIES=8,parameter bit EXTERNAL_FINISH=0);
   import cpu05_pkg::*;
   import cpu05_ref_pkg::*;
   import cpu06_pkg::*;
@@ -36,6 +36,7 @@ module cpu11_smp_tb #(parameter int STAGE=11,WIDTH=2,ENTRIES=8);
   logic[1:0] recover_snapshot,inclusive_snapshot;logic[63:0] cutoff_snapshot[2];
   memory_event_t memory_launch[2],memory_completion[2],memory_replay[2],memory_translation[2];
   memory_policy_t memory_policy[2];
+  logic[1:0] cache_offer_valid;data_req_t cache_offer[2];
   bit pending;
   int unsigned delay_count,seed=1,max_delay=7,iterations=16,policy_number=2;
   int unsigned cycles,checks,events,hart_events[2],memory_events,interrupts,user_ecalls;
@@ -58,6 +59,12 @@ module cpu11_smp_tb #(parameter int STAGE=11,WIDTH=2,ENTRIES=8);
       .memory_event_o(memory_launch),.memory_completion_o(memory_completion),.memory_replay_o(memory_replay),.memory_translation_o(memory_translation),.memory_debug_o(),
       .recover_valid_o(recover_valid),.recover_pc_o(recover_pc),.recover_token_o(recover_token),.recover_inclusive_o(recover_inclusive),
       .predictor_debug_o(),.fetches_o(),.dispatch_pairs_o(),.fetch_discards_o(),.service_requests_o(),.context_flushes_o()    );
+`ifndef CPU12_SMP_BENCH
+    for(genvar h=0;h<2;h++)begin: cache_offer_taps
+      assign cache_offer_valid[h]=dut.harts[h].cpu.data_valid;
+      assign cache_offer[h]=dut.harts[h].cpu.data_req;
+    end
+`endif
   end
   if(STAGE==12)begin: stage_12
     cpu12_smp #(.RESET_PC(BASE),.WIDTH(WIDTH),.ENTRIES(ENTRIES),.L1_LINES(CACHE_LINES),.L2_LINES(64)) dut(
@@ -75,6 +82,12 @@ module cpu11_smp_tb #(parameter int STAGE=11,WIDTH=2,ENTRIES=8);
       .memory_event_o(memory_launch),.memory_completion_o(memory_completion),.memory_replay_o(memory_replay),.memory_translation_o(memory_translation),.memory_debug_o(),
       .recover_valid_o(recover_valid),.recover_pc_o(recover_pc),.recover_token_o(recover_token),.recover_inclusive_o(recover_inclusive),
       .predictor_debug_o(),.fetches_o(),.dispatch_pairs_o(),.fetch_discards_o(),.service_requests_o(),.context_flushes_o(),.frontend_debug_o(),.front_event_o()    );
+`ifdef CPU12_SMP_BENCH
+    for(genvar h=0;h<2;h++)begin: cache_offer_taps
+      assign cache_offer_valid[h]=dut.harts[h].cpu.data_valid;
+      assign cache_offer[h]=dut.harts[h].cpu.data_req;
+    end
+`endif
   end
   assign time_value=64'(cycles);
   always @(negedge clk)mem_req_ready=rst_n&&!pending&&!mem_rsp_valid&&(max_delay==0||cycles%7!=2);
@@ -131,6 +144,10 @@ module cpu11_smp_tb #(parameter int STAGE=11,WIDTH=2,ENTRIES=8);
         owners[h].replay(memory_replay[h]);
       end
       #1;
+      // Capture a newly registered cache offer before retiring this edge's
+      // older stores. Its providers were selected from that still-live prefix.
+      // A held offer keeps this snapshot even after an older store retires.
+      for(int h=0;h<2;h++)owners[h].offer(cache_offer_valid[h],cache_offer[h]);
       // A retirement on the serialization edge precedes that newly observed
       // remote write. Future retirements must see its invalidation/replay.
       for(int h=0;h<2;h++)begin
@@ -196,7 +213,7 @@ module cpu11_smp_tb #(parameter int STAGE=11,WIDTH=2,ENTRIES=8);
     require(interrupts==1&&user_ecalls==3&&sfences>=2&&ifences>=2,"IPI and synchronization milestones");
     require(ptw_requests>0&&ledger.atomics==2*iterations&&ledger.interventions>0,"translation and coherent atomics exercised");
     require(owners[0].first()==0&&owners[1].first()==0,"all architectural owners retired or were recovered");
-    $display("CPU11_SMP_PASS stage=%0d programs=1 events=%0d hart0=%0d hart1=%0d checks=%0d memory_events=%0d coherence_events=%0d atomics=%0d interventions=%0d invalidations=%0d interrupts=%0d user_ecalls=%0d sfences=%0d ifences=%0d ptw_requests=%0d external_requests=%0d cycles=%0d owner_checks=%0d load_checks=%0d forwarded_bytes=%0d replays=%0d policy=%0d",STAGE,events,hart_events[0],hart_events[1],checks,memory_events,ledger.checked,ledger.atomics,ledger.interventions,ledger.invalidations,interrupts,user_ecalls,sfences,ifences,ptw_requests,external_requests,cycles,owners[0].checks+owners[1].checks,owners[0].loads+owners[1].loads,owners[0].forwards+owners[1].forwards,owners[0].replays+owners[1].replays,policy_number);
-    $finish;
+    $display("CPU11_SMP_PASS stage=%0d programs=1 events=%0d hart0=%0d hart1=%0d checks=%0d memory_events=%0d coherence_events=%0d atomics=%0d interventions=%0d invalidations=%0d interrupts=%0d user_ecalls=%0d sfences=%0d ifences=%0d ptw_requests=%0d external_requests=%0d cycles=%0d owner_checks=%0d load_checks=%0d forwarded_bytes=%0d replays=%0d offers=%0d held_replays=%0d policy=%0d",STAGE,events,hart_events[0],hart_events[1],checks,memory_events,ledger.checked,ledger.atomics,ledger.interventions,ledger.invalidations,interrupts,user_ecalls,sfences,ifences,ptw_requests,external_requests,cycles,owners[0].checks+owners[1].checks,owners[0].loads+owners[1].loads,owners[0].forwards+owners[1].forwards,owners[0].replays+owners[1].replays,owners[0].offers+owners[1].offers,owners[0].held_replays+owners[1].held_replays,policy_number);
+    if(!EXTERNAL_FINISH)$finish;
   end
 endmodule

@@ -397,7 +397,7 @@
         {
           "kind": "source",
           "path": "cores/cpu01/verification/uvm/cpu01_uvm_pkg.sv",
-          "detail": "cpu01_reset_test executed twelve public-interface reset phases at one/four reset cycles, checking all 24 observations and fresh independent epochs; the source-bound extractor retains exact accepted/pending/response-collision observations."
+          "detail": "Expanded reset campaign targets 17 public-interface boundaries at one/four cycles after at least 62 retirements: each of all 31 writable GPRs is first read at zero and then dirtied with a distinct value. Restart repeats those zero checks. Explicit request acceptance and completed read/write boundaries augment held/pending/response-collision/execute/retirement/halt cases."
         },
         {
           "kind": "source",
@@ -407,76 +407,16 @@
         {
           "kind": "coverage",
           "path": "cores/cpu01/verification/evidence/reset-matrix.json",
-          "detail": "Executed and provenance-validated 24/24 public-interface phase/duration cells, each observed in seeds 1 and 42. This is measured partial interaction evidence; all before/after-handshake and stale-response applicability cells are not yet enumerated."
+          "detail": "The prior 24-cell measurement is retained until regeneration; the expanded source now requires 34 legal phase/duration cells and all-register dirty-to-zero checks, and must pass current-source validation before this requirement can close."
         }
       ],
       "required_interactions": [
         "Controller phase \u00d7 transaction accepted/pending \u00d7 response coincidence \u00d7 reset duration."
       ],
       "open": [
-        "The 24-cell reset phase/duration subset is measured and passing. Enumerate remaining before/after-handshake and stale post-reset response subcases with explicit interface applicability; prove no accepted store duplicates or old response attachment under that full cross.",
-        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Controller phase \u00d7 transaction accepted/pending \u00d7 response coincidence \u00d7 reset duration."
+        "Execute both canonical expanded reset seeds and regenerate/validate all 34 named cells, 68 architectural epochs per seed, and all 31 dirty-to-zero GPR observations. The legal phase/ownership/collision mapping is documented; promote only after current-source evidence passes."
       ],
-      "inapplicability_reason": null,
-      "partial_interaction_evidence": [
-        {
-          "interaction": "Controller phase \u00d7 transaction accepted/pending \u00d7 response coincidence \u00d7 reset duration.",
-          "scope": "Twelve observable reset boundaries by reset duration, with accepted/pending/response-collision guards specific to each boundary. This subset does not assert the entire mandatory cross is closed.",
-          "required_cells": [
-            "data_read_request_held:reset_cycles=1",
-            "data_read_request_held:reset_cycles=4",
-            "data_read_response_collision:reset_cycles=1",
-            "data_read_response_collision:reset_cycles=4",
-            "data_read_response_pending:reset_cycles=1",
-            "data_read_response_pending:reset_cycles=4",
-            "data_write_request_held:reset_cycles=1",
-            "data_write_request_held:reset_cycles=4",
-            "data_write_response_collision:reset_cycles=1",
-            "data_write_response_collision:reset_cycles=4",
-            "data_write_response_pending:reset_cycles=1",
-            "data_write_response_pending:reset_cycles=4",
-            "execute_after_fetch:reset_cycles=1",
-            "execute_after_fetch:reset_cycles=4",
-            "fetch_request_held:reset_cycles=1",
-            "fetch_request_held:reset_cycles=4",
-            "fetch_response_collision:reset_cycles=1",
-            "fetch_response_collision:reset_cycles=4",
-            "fetch_response_pending:reset_cycles=1",
-            "fetch_response_pending:reset_cycles=4",
-            "successful_retirement:reset_cycles=1",
-            "successful_retirement:reset_cycles=4",
-            "terminal_halted:reset_cycles=1",
-            "terminal_halted:reset_cycles=4"
-          ],
-          "hit_cells": [
-            "data_read_request_held:reset_cycles=1",
-            "data_read_request_held:reset_cycles=4",
-            "data_read_response_collision:reset_cycles=1",
-            "data_read_response_collision:reset_cycles=4",
-            "data_read_response_pending:reset_cycles=1",
-            "data_read_response_pending:reset_cycles=4",
-            "data_write_request_held:reset_cycles=1",
-            "data_write_request_held:reset_cycles=4",
-            "data_write_response_collision:reset_cycles=1",
-            "data_write_response_collision:reset_cycles=4",
-            "data_write_response_pending:reset_cycles=1",
-            "data_write_response_pending:reset_cycles=4",
-            "execute_after_fetch:reset_cycles=1",
-            "execute_after_fetch:reset_cycles=4",
-            "fetch_request_held:reset_cycles=1",
-            "fetch_request_held:reset_cycles=4",
-            "fetch_response_collision:reset_cycles=1",
-            "fetch_response_collision:reset_cycles=4",
-            "fetch_response_pending:reset_cycles=1",
-            "fetch_response_pending:reset_cycles=4",
-            "successful_retirement:reset_cycles=1",
-            "successful_retirement:reset_cycles=4",
-            "terminal_halted:reset_cycles=1",
-            "terminal_halted:reset_cycles=4"
-          ],
-          "path": "cores/cpu01/verification/evidence/reset-matrix.json"
-        }
-      ]
+      "inapplicability_reason": null
     },
     {
       "id": "CPU01-G001",

@@ -121,3 +121,28 @@ While the selected hart remains reset, the peer takes a real machine software-in
 Each canonical full-core run requires `warm_resets=2`, `dirty_quiesces=2`, `peer_progress=2`, and three completed boot/program epochs. This is the supported quiesce-then-reset sequence, not abrupt dirty-cache loss. Failed-quiesce retry, phase-targeted probe collisions and every reset/ownership cross remain explicit requirements until separately demonstrated.
 
 The four canonical fast runs (seed 1, seed 42, no stalls, and long delays) passed this extended campaign with 741 architectural events, 64 atomic updates, both dirty quiesces, both individual resets and both peer-load checks per run. The exact current-source run sidecars are mapped in CPU06-V011; its remaining probe/reset interaction cross stays open.
+
+## Actual CPU6 inherited ISA and floating-point corpus
+
+`cpu06_inherited_tb` instantiates the complete `cpu06_core` wrapper. Every instruction passes through the real CPU6 private MSI caches, coherent serialization machinery and shared L2. The unchanged `cpu05_program_pkg::program_image` corpus runs first on hart 0 while hart 1 is held in reset from global reset, then on hart 1 with hart 0 held in reset. Each configuration completes **46 independently checked epochs: all 23 canonical cases on each hart**.
+
+Per hart the corpus includes two integer/smoke, two extended-integer, two atomic, two compressed, five floating-point rounding, two CSR, two load/store and six terminal-fault cases. The frozen corpus includes the BEQ/JAL fixture and independently golden FP overflow/divide-by-zero/invalid cases. The architectural model resets with the actual active `HART_ID`, and explicit observed `mhartid` reads must return zero or one appropriately. The held hart must have no retirement, no private cache owner, machine privilege and zero retired-instruction count.
+
+The checker has three separate byte memories. The ISA model updates architectural bytes at retirement. `coherent_model` updates globally serialized bytes and LR/SC reservations from each real fabric event, independently recomputing AMO values and SC success. A physical memory responder handles delayed external reads and dirty writebacks. A serialized data ticket binds each memory retirement to its actual global transaction, and both memory key sets are compared at the end of every epoch. Private cache bytes and MSI owner compatibility are checked on observed coherence/retirement transitions.
+
+A noninclusive L2 may legally write an older word version while a private dirty owner holds a newer value. The lower writeback checker seeds both halves of each 16-byte line from independent coherent memory, including untouched zero-valued neighbors, then accepts only an established initial or serialized word version; it does not incorrectly require physical backing memory to be the newest coherent copy. Subsequent coherent reads still must return the exact current global value.
+
+| Run | Stimulus |
+|---|---|
+| `inherited-seed-1` | Seed 1, independently randomized service delay up to 7 cycles |
+| `inherited-seed-42` | Seed 42, service delay up to 7 cycles |
+| `inherited-no-stalls` | Seed 1, immediate external acceptance/response policy |
+| `inherited-long-delay` | Seed 20261206, service delay up to 31 cycles |
+
+```sh
+python3 tools/advanced.py inherited-test --cpu 6
+```
+
+The manifest gates exact epoch/profile/rounding/fault masks and terminal traps, plus nonzero actual FP, compressed, atomic, reservation, coherent cache, dirty writeback, held-hart and final-byte checks. Run logs and sidecars under `build/cpu06/results/inherited-*.log.run.json` bind the executable, RTL, canonical corpus, independent models and FP golden assets to the measured run.
+
+This inherited campaign runs one active hart at a time. Simultaneous two-hart instruction execution, M/S/U translation, remote instruction/TLB synchronization and dirty-owner warm reset remain covered by the separate CPU6 core campaign; coherence/litmus protocol stress remains covered by its unit/UVM campaigns. The inherited corpus is a finite ISA/FP regression, not universal IEEE-754 proof, independent ISA certification, exhaustive RVWMO closure or SMP Linux boot evidence.

@@ -48,3 +48,12 @@ accepted backing target. This lets a monitor classify a target-changing override
 against the independently observed eventual control outcome. An override that
 changes history/context but retains its target is counted separately from a
 beneficial or harmful target change.
+
+An IRQ drain cancels decoded queued bytes while allowing already dispatched
+instructions to finish. Its RECOVER record has `late=1`, meaning queue-only
+recovery: a monitor clears queued references and preserves every backend owner.
+The eventual IRQ injection is kind14 with id0 and a unique backend token. It has
+no FTQ byte reference, but its COMMIT and RETIRE must still match that token.
+A monitor must never create or decrement an FTQ slot zero for the interrupt.
+FENCE kind15 follows the same full owner-recovery rules as kind10, preserving
+already committed tokens until their registered observation.

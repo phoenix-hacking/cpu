@@ -14,6 +14,8 @@ interface cpu11_uvm_if(input logic clk);
   logic[63:0] memory_token,recover_token,recover_pc;
   cpu11_pkg::memory_event_t memory_event,memory_completion,memory_replay,memory_translation;
   cpu11_pkg::memory_debug_t memory_debug;
+  logic cache_offer_valid;
+  cpu11_pkg::data_req_t cache_offer;
   cpu11_verif_pkg::front_sample_t front[32];
   logic[63:0] time_value;
   logic cvalid,cready,crvalid,crready,clear_res;

@@ -138,6 +138,70 @@
         "checks": 1
       },
       "exact": {}
+    },
+    "inherited": {
+      "top": "cpu06_inherited_tb",
+      "binary": "cpu06_inherited",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_engine.sv",
+        "cores/cpu05/rtl/cpu05_core.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu06/rtl/cpu06_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu05/tb/cpu05_program_pkg.sv",
+        "cores/cpu06/tb/cpu06_ref_pkg.sv",
+        "cores/cpu06/tb/cpu06_inherited_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "marker": "CPU06_INHERITED_PASS",
+      "minimum": {
+        "events": 1000,
+        "hart0_events": 1,
+        "hart1_events": 1,
+        "checks": 1000,
+        "memory_events": 100,
+        "coherence_events": 100,
+        "bus_checks": 1,
+        "cache_checks": 100,
+        "writeback_checks": 1,
+        "atomics": 1,
+        "sc_successes": 1,
+        "sc_failures": 1,
+        "fp_events": 100,
+        "compressed_events": 1,
+        "held_hart_checks": 1,
+        "final_byte_checks": 1
+      },
+      "exact": {
+        "epochs": 46,
+        "hart0_epochs": 23,
+        "hart1_epochs": 23,
+        "case_mask0": 8388607,
+        "case_mask1": 8388607,
+        "rounding_mask0": 31,
+        "rounding_mask1": 31,
+        "fault_mask0": 63,
+        "fault_mask1": 63,
+        "fp_epochs": 10,
+        "compressed_epochs": 4,
+        "fault_epochs": 12,
+        "trap_events": 46,
+        "hartid_reads": 4
+      }
     }
   },
   "coverage_sources": [
@@ -148,7 +212,8 @@
     "The implemented global memory order is sequentially consistent, a stronger permitted behavior than RVWMO. The bounded named litmus checks do not constitute an exhaustive weak-memory execution-graph checker.",
     "The executed two-hart software uses M/S/U privilege, shared atomics, user mappings and acknowledged MSIP/remote SFENCE.VMA/FENCE.I. An SMP Linux boot is a separate open graduation milestone.",
     "DMA is restricted to the documented uncached window. Abrupt unquiesced hart reset, an arbitrary coherent DMA master and directory/network scaling are outside this implementation; controlled quiesce-before-hart-reset is explicitly specified.",
-    "Progress checks assume responsive memory, eventual response acceptance and released snoop pauses. Formal liveness, full protocol coverage and physical implementation closure are not claimed."
+    "Progress checks assume responsive memory, eventual response acceptance and released snoop pauses. Formal liveness, full protocol coverage and physical implementation closure are not claimed.",
+    "The inherited ISA/FP corpus runs the unchanged 23 canonical CPU5 cases on each actual CPU6 hart, with the peer held in reset from global reset (46 epochs/configuration). It complements simultaneous two-hart software/protocol tests; it does not itself establish concurrent RVWMO closure, an SMP Linux boot or universal IEEE-754 correctness beyond the pinned golden corpus."
   ],
   "runs": [
     {
@@ -299,6 +364,38 @@
       "test": "cpu06_duplicate_response_mutation_test",
       "seed": 1,
       "fatal_id": "CPU06_PROTOCOL"
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-seed-1",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=7"
+      ]
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-seed-42",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=7"
+      ]
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-no-stalls",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0"
+      ]
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-long-delay",
+      "args": [
+        "+SEED=20261206",
+        "+MAX_DELAY=31"
+      ]
     }
   ]
 }

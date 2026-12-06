@@ -6,13 +6,13 @@ package cpu11_smp_ref_pkg;
   // This model never calls the DUT's decoder, LSQ or load-extension helpers.
   class smp_owners;
     typedef struct packed {
-      bit live,complete,launched,pa_known,data_ready,load_started,replay_required,atomic_valid,atomic_sc;
+      bit live,complete,launched,pa_known,data_ready,load_started,replay_required,atomic_valid,atomic_sc,offered;
       uop_t uop;bit[2:0][63:0] source,initial_value;result_t result;
-      bit[63:0] pa,data,word,serial;bit[7:0] mask;bit[7:0][63:0] providers;
+      bit[63:0] pa,data,word,serial;bit[7:0] mask;bit[7:0][63:0] providers;data_req_t offer_payload;
     } entry_t;
     entry_t owner[bit[63:0]];
     rv64_model isa;
-    int checks,allocations,loads,forwards,replays,stale_results,retired_memory,killed;
+    int checks,allocations,loads,forwards,replays,stale_results,retired_memory,killed,offers,held_replays;
     bit[63:0] last_token;
     function new(input rv64_model reference_value);isa=reference_value;last_token=0;endfunction
     function void require(input bit condition,input string message_text);
@@ -82,12 +82,41 @@ package cpu11_smp_ref_pkg;
       if(faulted)return;
       require(pa==e.pa,"independent physical page identity");owner[t].pa=pa;owner[t].pa_known=1;
       owner[t].mask=8'(((1<<(1<<int'(i[13:12])))-1)<<int'(pa[2:0]));
-      if(store(t))foreach(owner[l])if(owner[l].live&&owner[l].load_started&&l>t&&owner[l].pa[63:3]==pa[63:3])begin
+      if(store(t))foreach(owner[l])if(owner[l].live&&(owner[l].load_started||owner[l].offered)&&l>t&&!store(l)&&owner[l].pa[63:3]==pa[63:3])begin
         for(int b=0;b<8;b++)if(owner[t].mask[b]&&t>owner[l].providers[b])owner[l].replay_required=1;
       end
     endfunction
+    function automatic bit[7:0][63:0] select_providers(input bit[63:0] token);
+      bit[7:0][63:0] selected;bit[63:0] byte_address;bit[31:0] i;
+      selected='0;
+      // Independent byte-address intervals and dynamic age, not the DUT's
+      // supplied source token or mask, choose each eligible older writer.
+      for(int b=0;b<8;b++)begin
+        byte_address=(owner[token].pa&~64'd7)+64'(b);
+        foreach(owner[st])if(owner[st].live&&st<token&&ordinary(st)&&store(st)&&owner[st].pa_known)begin
+          i=insn(st);
+          if(byte_address>=owner[st].pa&&byte_address<owner[st].pa+(64'd1<<i[13:12])&&st>selected[b])selected[b]=st;
+        end
+      end
+      return selected;
+    endfunction
+    function void offer(input bit valid,input data_req_t request_value);
+      bit[63:0] t;bit[31:0] i;
+      if(!valid)return;t=request_value.token;
+      require(owner.exists(t)!=0,"cache offer has an exact dynamic owner");
+      if(owner[t].offered)begin
+        require(owner[t].offer_payload==request_value,"held/draining cache offer preserves its original payload");return;
+      end
+      require(owner[t].live&&ordinary(t)&&owner[t].pa_known&&!owner[t].load_started,"new cache offer belongs to a translated live memory instruction");
+      i=insn(t);
+      require(request_value.request.addr==owner[t].pa&&request_value.request.size=={1'b0,i[13:12]}&&
+        request_value.request.kind==(store(t)?MEM_WRITE:MEM_READ),"cache offer address, access kind and width");
+      owner[t].offered=1;owner[t].offer_payload=request_value;
+      if(!store(t))owner[t].providers=select_providers(t);
+      offers++;
+    endfunction
     function void launch(input memory_event_t e,input rv64_memory coherent,input bit[63:0] serial);
-      bit[63:0] t,source,value;bit ready;
+      bit[63:0] t,source,value;bit ready;bit[7:0][63:0] expected_providers;
       if(!e.valid)return;t=e.token;
       require(owner.exists(t)&&owner[t].pa_known&&owner[t].pa==e.pa&&owner[t].mask==e.mask,"launch has exact translated owner and byte mask");
       require(store(t)==e.store,"launch retains instruction direction");
@@ -97,8 +126,11 @@ package cpu11_smp_ref_pkg;
         require(((e.value^(value<<(int'(e.pa[2:0])*8)))&isa.mask64(e.mask))==0,"authorized store data bytes");
       end else begin
         require(!owner[t].load_started,"load launches only once");owner[t].load_started=1;owner[t].word=coherent.read(e.pa&~64'd7);owner[t].serial=serial;
+        expected_providers=owner[t].offered?owner[t].providers:select_providers(t);
+        require(e.byte_source==expected_providers,"independent youngest older byte providers at offer/execute boundary");
         for(int b=0;b<8;b++)begin
-          source=e.byte_source[b];owner[t].providers[b]=source;
+          source=expected_providers[b];owner[t].providers[b]=source;
+          require(e.forward_mask[b]==(source!=0),"known youngest byte provider cannot be silently omitted");
           if(e.forward_mask[b])begin
             require(source!=0&&source<t&&owner.exists(source)&&store(source)&&owner[source].pa_known&&owner[source].pa[63:3]==e.pa[63:3]&&owner[source].mask[b],"forwarded byte belongs to an older matching store");
             value=operand(source,1,ready);require(ready,"forwarded store byte is independently ready");
@@ -110,11 +142,14 @@ package cpu11_smp_ref_pkg;
     endfunction
     function void replay(input memory_event_t e);
       if(!e.valid)return;
-      require(owner.exists(e.token)&&owner[e.token].live&&owner[e.token].load_started,"replay names an executed live load");
-      owner[e.token].replay_required=1;replays++;
+      require(owner.exists(e.token)&&owner[e.token].live&&(owner[e.token].load_started||owner[e.token].offered)&&!store(e.token),"replay names an executed or held live load");
+      require(owner[e.token].replay_required,"independent late-store/probe search requires the replay");
+      foreach(owner[t])if(owner[t].live&&owner[t].replay_required)require(e.token<=t,"replay selects the oldest contaminated reader");
+      if(!owner[e.token].load_started)held_replays++;
+      replays++;
     endfunction
     function void remote_write(input bit[63:0] address);
-      foreach(owner[t])if(owner[t].live&&owner[t].load_started&&owner[t].pa[63:4]==address[63:4])owner[t].replay_required=1;
+      foreach(owner[t])if(owner[t].live&&(owner[t].load_started||owner[t].offered)&&!store(t)&&owner[t].pa[63:4]==address[63:4])owner[t].replay_required=1;
     endfunction
     function void recover(input bit[63:0] cutoff,input bit inclusive);
       foreach(owner[t])if(owner[t].live&&(cutoff==0||t>cutoff||(inclusive&&t==cutoff)))begin owner[t].live=0;killed++;end

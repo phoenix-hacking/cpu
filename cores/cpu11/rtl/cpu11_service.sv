@@ -46,7 +46,9 @@ module cpu11_service #(parameter int WIDTH=2,parameter logic[63:0] HART_ID=0)(
   logic serial_retirement,mret,sret;logic[63:0] trap_target,return_target;logic[31:0] serial_instruction;
   retire_t accepted[WIDTH];uop_t retired_decode[WIDTH];
   for(genvar l=0;l<WIDTH;l++)begin: retirement_decode
+    logic unused_decoded;
     cpu08_decode decoder(.raw_i(retire_i[l].insn),.pc_i(retire_i[l].pc),.csr_i(csr_state_o),.uop_o(retired_decode[l]));
+    assign unused_decoded=^retired_decode[l];
   end
   function automatic logic[7:0] memory_mask(input logic[2:0] size,offset);
     case(size)
@@ -327,5 +329,5 @@ module cpu11_service #(parameter int WIDTH=2,parameter logic[63:0] HART_ID=0)(
   assert property(@(posedge clk_i)disable iff(!rst_ni)data_rsp_valid_o&&!data_rsp_ready_i|=>data_rsp_valid_o&&$stable(data_rsp_o));
   assert property(@(posedge clk_i)disable iff(!rst_ni)serial_result_o.valid&&!serial_result_ready_i|=>serial_result_o.valid&&$stable(serial_result_o));
   logic unused_service;
-  assign unused_service=^{return_target,restarts,serial_instruction,fetch_q,last_fetch_va_q,last_fetch_pa_q,translate_q.va,translate_q.store,translate_q.size,data_q.request,serial_owner_q,retired_decode};
+  assign unused_service=^{return_target,restarts,serial_instruction,fetch_q,last_fetch_va_q,last_fetch_pa_q,translate_q.va,translate_q.store,translate_q.size,data_q.request,serial_owner_q};
 endmodule

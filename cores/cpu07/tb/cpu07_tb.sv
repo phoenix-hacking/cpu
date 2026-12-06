@@ -94,6 +94,14 @@ module cpu07_tb #(parameter bit EXTERNAL_CONTROL = 0);
   logic [63:0] narrow_signature[32];
   logic held_last = 0;
   mem_req_t held_payload;
+  // Optional architectural transcript for the deliberately wrong predictor
+  // experiment. Files contain semantic events and state, never timing/pairing.
+  string arch_trace_prefix;
+  integer arch_trace[2], memory_trace;
+  bit trace_enabled = 0;
+  logic [1:0] observed_prediction_live = 0;
+  logic [63:0] observed_predicted_pc[2];
+  int unsigned observed_wrong_predictions[2], observed_recoveries[2];
 
   function automatic int unsigned random_word();
     random_state ^= random_state << 13;
@@ -160,6 +168,7 @@ module cpu07_tb #(parameter bit EXTERNAL_CONTROL = 0);
 
   task automatic compare_retirement(input int hart_id, input retire_t event_data);
     mem_req_t store_request;
+    retire_t architectural_event;
     logic unused_store_metadata;
     unused_store_metadata = 0;
     if (event_data.valid) begin
@@ -179,6 +188,25 @@ module cpu07_tb #(parameter bit EXTERNAL_CONTROL = 0);
             ((store_request.wdata ^ event_data.mem_wdata) & model[hart_id].byte_mask(event_data.mem_mask)) == 0)
           else $fatal(1, "CPU07_STORE_OWNERSHIP");
       end
+      if (trace_enabled) begin
+        architectural_event = event_data;
+        // Unused payload bits are not architectural state. Preserve every
+        // meaningful field, including order, PC, trap and byte-mask semantics.
+        if (!event_data.rd_write) begin architectural_event.rd = 0; architectural_event.rd_data = 0; end
+        if (!event_data.fp_write) begin architectural_event.fd = 0; architectural_event.fd_data = 0; end
+        if (!event_data.mem_valid) begin
+          architectural_event.mem_write = 0; architectural_event.mem_addr = 0;
+          architectural_event.mem_rdata = 0; architectural_event.mem_wdata = 0;
+          architectural_event.mem_mask = 0;
+        end else begin
+          architectural_event.mem_rdata = event_data.mem_write ? 0 :
+            event_data.mem_rdata & model[hart_id].byte_mask(event_data.mem_mask);
+          architectural_event.mem_wdata = event_data.mem_write ?
+            event_data.mem_wdata & model[hart_id].byte_mask(event_data.mem_mask) : 0;
+        end
+        if (!event_data.trap) begin architectural_event.cause = 0; architectural_event.tval = 0; end
+        $fdisplay(arch_trace[hart_id], "EVENT case=%0d bits=%h", case_number, architectural_event);
+      end
       if (event_data.insn == 32'h10500073 && !event_data.trap) begin
         done[hart_id] = 1;
         done_cycle[hart_id] = 64'(cycles);
@@ -192,10 +220,34 @@ module cpu07_tb #(parameter bit EXTERNAL_CONTROL = 0);
       @(posedge clk);
       if (!rst_n) begin
         cycles = 0; timer = 0; held_last = 0; coherence_order = 0;
+        observed_prediction_live = 0;
+        foreach (observed_wrong_predictions[h]) begin
+          observed_wrong_predictions[h] = 0; observed_recoveries[h] = 0;
+          observed_predicted_pc[h] = 0;
+        end
       end else begin
         cycles++;
         timer++;
         if (!EXTERNAL_CONTROL) begin
+        if (trace_enabled) begin
+          // Observe the actual accepted prediction and its later resolution;
+          // the experiment does not infer redirects from the injected value.
+          for (int h = 0; h < 2; h++) begin
+            if (control.cancel[h] || control.invalidate[h]) observed_prediction_live[h] = 0;
+            else if (control.resolve_valid[h] && observed_prediction_live[h]) begin
+              if (observed_predicted_pc[h] != control.resolve_next[h]) begin
+                observed_wrong_predictions[h]++;
+                assert (control.recovery[h]) else $fatal(1, "CPU07_OBSERVED_RECOVERY_MISSING");
+              end
+              if (control.recovery[h]) observed_recoveries[h]++;
+              observed_prediction_live[h] = 0;
+            end else if (control.lookup_accept[h] && control.prediction[h].valid) begin
+              assert (!observed_prediction_live[h]) else $fatal(1, "CPU07_OBSERVED_PREDICTION_OVERLAP");
+              observed_prediction_live[h] = 1;
+              observed_predicted_pc[h] = control.prediction[h].next_pc;
+            end
+          end
+        end
         if (held_last) assert (req_valid && req == held_payload) else $fatal(1, "CPU07_HELD_MEMORY_REQUEST");
         held_last = req_valid && !req_ready;
         if (held_last) begin held_payload = req; held_requests++; end
@@ -465,11 +517,16 @@ module cpu07_tb #(parameter bit EXTERNAL_CONTROL = 0);
   endtask
 
   task automatic run_case(input int scenario, input bit wide, predicting, use_gshare, both_harts);
+    csr_state_t architectural_csr;
+    logic [63:0] architectural_register;
     @(negedge clk);
     rst_n = 0;
     done = 0; quiesce = 0;
     pending_stores0.delete(); pending_stores1.delete();
     foreach (memory[k]) memory[k] = 0;
+    // Make the optional metamorphic campaign's program stream independent of
+    // any number of memory/prediction cycles in the preceding case.
+    if (trace_enabled) random_state = seed ^ (32'h9e3779b9 * (case_number + 1));
     build_program(0, scenario, 1);
     build_program(1, scenario, both_harts);
     foreach (memory[k]) ledger[k] = memory[k];
@@ -517,6 +574,33 @@ module cpu07_tb #(parameter bit EXTERNAL_CONTROL = 0);
       if (!wide) narrow_chain = done_cycle[0];
       else wide_chain = done_cycle[0];
     end
+    if (trace_enabled) begin
+      for (int h = 0; h < 2; h++) begin
+        architectural_csr = csr_state[h];
+        // Performance counters intentionally change under bad prediction.
+        // minstret is retained; mcycle is the only omitted CSR field.
+        architectural_csr.mcycle = 0;
+        $fwrite(arch_trace[h], "STATE case=%0d events=%0d pc=%h csr=%h registers=",
+          case_number, model[h].events, model[h].pc, architectural_csr);
+        for (int r = 0; r < 32; r++) begin
+          architectural_register = h == 0 ? dut.harts[0].core.engine.x[r] : dut.harts[1].core.engine.x[r];
+          assert (architectural_register == model[h].x[r]) else $fatal(1, "CPU07_FINAL_REGISTER_MISMATCH");
+          $fwrite(arch_trace[h], "%h", architectural_register);
+        end
+        $fwrite(arch_trace[h], "\n");
+        assert (observed_wrong_predictions[h] == observed_recoveries[h] &&
+          64'(observed_recoveries[h]) == debug_state[h].predictor.recoveries)
+          else $fatal(1, "CPU07_RECOVERY_OBSERVATION_MISMATCH");
+      end
+      // The coherent byte ledger includes dirty private-cache bytes that have
+      // not reached backing RAM; its updates are independently checked above.
+      $fwrite(memory_trace, "MEMORY case=%0d bytes=", case_number);
+      foreach (ledger[k]) $fwrite(memory_trace, "%02x", ledger[k]);
+      $fwrite(memory_trace, "\n");
+      $display("CPU07_ARCH_TRACE case=%0d wrong_predictions=%0d observed_recoveries=%0d",
+        case_number, observed_wrong_predictions[0] + observed_wrong_predictions[1],
+        observed_recoveries[0] + observed_recoveries[1]);
+    end
     $display("CPU07_CASE_PASS case=%0d scenario=%0d wide=%0d prediction=%0d gshare=%0d smp=%0d events=%0d pairs=%0d cycles0=%0d cycles1=%0d recoveries=%0d",
       case_number, scenario, wide, predicting, use_gshare, both_harts,
       model[0].events+model[1].events, debug_state[0].pairs+debug_state[1].pairs,
@@ -531,6 +615,15 @@ module cpu07_tb #(parameter bit EXTERNAL_CONTROL = 0);
     void'($value$plusargs("SEED=%d", seed));
     void'($value$plusargs("MAX_DELAY=%d", max_delay));
     no_stalls = $test$plusargs("NO_STALLS");
+    trace_enabled = $value$plusargs("ARCH_TRACE=%s", arch_trace_prefix);
+    if (trace_enabled) begin
+      for (int h = 0; h < 2; h++) begin
+        arch_trace[h] = $fopen($sformatf("%s.hart%0d.trace", arch_trace_prefix, h), "w");
+        assert (arch_trace[h] != 0) else $fatal(1, "CPU07_TRACE_FILE_OPEN");
+      end
+      memory_trace = $fopen({arch_trace_prefix, ".memory.trace"}, "w");
+      assert (memory_trace != 0) else $fatal(1, "CPU07_TRACE_FILE_OPEN");
+    end
     random_state = seed == 0 ? 1 : seed;
     run_case(0, 0, 0, 0, 0);
     run_case(0, 1, 0, 0, 0);
@@ -550,6 +643,10 @@ module cpu07_tb #(parameter bit EXTERNAL_CONTROL = 0);
       cases, total_events, total_pairs, total_predictions, total_recoveries, total_branches,
       total_compressed, total_straddles, total_loads, total_stores, total_m, total_traps, bus_checks, permission_checks,
       held_requests, physical_errors, seed);
+    if (trace_enabled) begin
+      foreach (arch_trace[h]) $fclose(arch_trace[h]);
+      $fclose(memory_trace);
+    end
     $finish;
     end
   end

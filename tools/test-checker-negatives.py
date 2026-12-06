@@ -49,6 +49,11 @@ class ExactCheckerFailures(unittest.TestCase):
             self.uvm(UVM + 'UVM_INFO checker.sv(18) @ 20: scoreboard [CPU01_CHECKED] completed_cases=1\n')
         with self.assertRaises(module.EvidenceError):
             self.standalone(STANDALONE + 'CPU08_UNIT_PASS checks=100\n')
+        # CPU12 executes inherited CPU11 units; their positive marker retains
+        # the unit's CPU11 name and must still disqualify a negative campaign.
+        with self.assertRaises(module.EvidenceError):
+            module.check_negative_log(STANDALONE.replace('CPU08_UNIT_ORDERED_VALUE', 'CPU11_BACKEND_LIFETIME') +
+                                      'CPU11_BACKEND_PASS checks=100\n', 12, 'CPU11_BACKEND_LIFETIME', False)
 
     def test_inconsistent_summary_is_rejected(self):
         with self.assertRaises(module.EvidenceError):

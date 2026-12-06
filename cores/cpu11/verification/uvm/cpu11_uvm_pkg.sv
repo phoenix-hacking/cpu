@@ -38,6 +38,7 @@ package cpu11_uvm_pkg;
     bit[63:0] memory_token,recover_token,recover_pc;
     memory_event_t memory_event,memory_completion,memory_replay,memory_translation;
     memory_debug_t memory_debug;
+    bit cache_offer_valid;data_req_t cache_offer;
     cpu11_verif_pkg::front_sample_t front[32];
     function new(string name="cpu11_observation");super.new(name);endfunction
   endclass
@@ -180,6 +181,11 @@ package cpu11_uvm_pkg;
           // Retirement is registered by service; rename observes that commit.
           observed_ap.write(snapshot);
           #1;snapshot.retire_width=0;
+          // A newly registered request was selected while the pre-edge
+          // architectural owners were still live. Capture that provenance
+          // before retiring a store on the same edge.
+          o=new();o.kind=7;o.cache_offer_valid=vif.cache_offer_valid;o.cache_offer=vif.cache_offer;
+          observed_ap.write(o);
           for(int lane=0;lane<vif.width;lane++)if(vif.retired[lane].valid)begin
             o=new();o.kind=3;o.retirement=vif.retired[lane];o.retire_token=vif.retire_token[lane];
             observed_ap.write(o);snapshot.retire_width++;
@@ -204,20 +210,21 @@ package cpu11_uvm_pkg;
     bit[63:0] expected_word,atomic_word;
     bit atomic_pending,atomic_sc;
     int mutation_mode,completed_cases,compared_events,bus_checks,reset_epochs,word_events,fp_events;
-    int allocations,issue_checks,dependency_checks,completed_results,killed_results,recoveries,dual_retire,quad_retire,cycles;
+    int allocations,issue_checks,operand_checks,cache_offers,held_replays,dependency_checks,completed_results,killed_results,recoveries,dual_retire,quad_retire,cycles;
     int max_occupancy,result_conflicts,authorized_effects,uncached_effects,direct_writes;
     int memory_launches,memory_completions,byte_checks,translations,replays,forwarded,partial_forwards,unknown_bypasses;
     int live_checks,store_checks,replayed_instructions,ftq_allocations,ftq_releases,ftq_dispatches,ftq_retires,stale_front_events;
     bit needs_uncached;
     bit serial_effect_seen[bit[63:0]];
     typedef struct packed {
-      bit live,launched,complete,retired,pa_known,address_ready,data_ready,load_started,needs_replay;
+      bit live,launched,complete,retired,pa_known,address_ready,data_ready,load_started,offered,needs_replay;
       uop_t uop;
       bit[2:0][63:0] source_token,initial_value;
       result_t result;
       bit[63:0] va,pa,store_data;
       bit[7:0] mask;
       bit[7:0][63:0] providers;
+      data_req_t offer_payload;
     } ledger_t;
     ledger_t ledger[bit[63:0]];
     bit[63:0] last_token;
@@ -319,6 +326,7 @@ package cpu11_uvm_pkg;
         end
         5:check_execution(o);
         6:begin check_recovery(o);check_allocation(o);check_frontend(o);end
+        7:check_cache_offer(o);
         default:begin `uvm_fatal("CPU11_MONITOR","Unknown observation kind") return;end
       endcase
     endfunction
@@ -400,8 +408,40 @@ package cpu11_uvm_pkg;
         end
       end
     endfunction
+    function automatic bit[7:0][63:0] select_providers(input bit[63:0] token);
+      bit[7:0][63:0] selected;bit[63:0] byte_address;bit[31:0] i;
+      selected='0;
+      for(int b=0;b<8;b++)begin
+        byte_address=(ledger[token].pa&~64'd7)+64'(b);
+        foreach(ledger[st])if(ledger[st].live&&st<token&&memory_operation(st)&&store_operation(st)&&ledger[st].pa_known)begin
+          i=instruction(st);
+          if(byte_address>=ledger[st].pa&&byte_address<ledger[st].pa+(64'd1<<i[13:12])&&st>selected[b])selected[b]=st;
+        end
+      end
+      return selected;
+    endfunction
+    function void check_cache_offer(cpu11_observation o);
+      bit[63:0] token;bit[31:0] i;
+      if(!o.cache_offer_valid)return;token=o.cache_offer.token;
+      if(!ledger.exists(token))begin `uvm_fatal("CPU11_OFFER_OWNER","Cache request has no dynamic owner") return;end
+      if(ledger[token].offered)begin
+        if(ledger[token].offer_payload!=o.cache_offer)begin `uvm_fatal("CPU11_OFFER_HOLD","Held or draining request changed its original payload") return;end
+        return;
+      end
+      if(!ledger[token].live||!memory_operation(token)||!ledger[token].pa_known||ledger[token].load_started)begin
+        `uvm_fatal("CPU11_OFFER_OWNER","New cache request is not a translated live memory instruction") return;
+      end
+      i=instruction(token);
+      if(o.cache_offer.request.addr!=ledger[token].pa||o.cache_offer.request.size!={1'b0,i[13:12]}||
+        o.cache_offer.request.kind!=(store_operation(token)?MEM_WRITE:MEM_READ))begin
+        `uvm_fatal("CPU11_OFFER_IDENTITY","Cache request differs from independent address, direction or width") return;
+      end
+      ledger[token].offered=1;ledger[token].offer_payload=o.cache_offer;
+      if(!store_operation(token))ledger[token].providers=select_providers(token);
+      cache_offers++;
+    endfunction
     function void check_memory(cpu11_observation o);
-      memory_event_t e;bit[63:0] token,pa,cause,source,youngest;bit faulted;rv64_model translator;
+      memory_event_t e;bit[63:0] token,pa,cause,source,youngest;bit faulted;rv64_model translator;bit[7:0][63:0] expected_providers;
       e=o.memory_translation;
       if(e.valid)begin
         token=e.token;
@@ -414,6 +454,10 @@ package cpu11_uvm_pkg;
         if(!faulted)begin
           if(pa!=e.pa)begin `uvm_fatal("CPU11_TRANSLATION_VALUE","Physical address differs from independent page walk") return;end
           ledger[token].pa=pa;ledger[token].pa_known=1;
+          if(store_operation(token))foreach(ledger[l])if(ledger[l].live&&l>token&&!store_operation(l)&&
+            (ledger[l].load_started||ledger[l].offered)&&ledger[l].pa[63:3]==pa[63:3])begin
+            for(int b=0;b<8;b++)if(ledger[token].mask[b]&&token>ledger[l].providers[b])ledger[l].needs_replay=1;
+          end
         end
         translations++;
       end
@@ -436,8 +480,13 @@ package cpu11_uvm_pkg;
           if(mutation_mode==3&&!mutated&&e.forwarded)begin
             for(int b=0;b<8;b++)if(e.forward_mask[b]&&!mutated)begin e.byte_source[b]=token;mutated=1;end
           end
+          expected_providers=ledger[token].offered?ledger[token].providers:select_providers(token);
+          if(e.byte_source!=expected_providers)begin
+            `uvm_fatal($sformatf("CPU%02d_BYTE_AGE",vif.stage),"Forwarding differs from independent youngest older byte providers at offer/execute") return;
+          end
           for(int b=0;b<8;b++)begin
             source=e.byte_source[b];
+            if(e.forward_mask[b]!=(source!=0))begin `uvm_fatal("CPU11_BYTE_READY","Known youngest provider was silently omitted") return;end
             if(e.forward_mask[b])begin
               if(source==0||source>=token||!ledger.exists(source)||!store_operation(source)||
                 !ledger[source].pa_known||!ledger[source].data_ready||ledger[source].pa[63:3]!=e.pa[63:3]||!ledger[source].mask[b])begin
@@ -472,8 +521,8 @@ package cpu11_uvm_pkg;
       e=o.memory_replay;
       if(e.valid)begin
         token=e.token;
-        if(!ledger.exists(token)||!ledger[token].live||!ledger[token].load_started||store_operation(token)||e.pc!=ledger[token].uop.pc)begin
-          `uvm_fatal("CPU11_REPLAY_OWNER","Replay does not name an executed live load") return;
+        if(!ledger.exists(token)||!ledger[token].live||(!ledger[token].load_started&&!ledger[token].offered)||store_operation(token)||e.pc!=ledger[token].uop.pc)begin
+          `uvm_fatal("CPU11_REPLAY_OWNER","Replay does not name an executed or held live load") return;
         end
         if(e.related_token!=0)begin
           source=e.related_token;
@@ -481,7 +530,12 @@ package cpu11_uvm_pkg;
             `uvm_fatal("CPU11_REPLAY_DEPENDENCE","Replay lacks an older physically overlapping store") return;
           end
         end
-        ledger[token].needs_replay=1;replays++;
+        if(!ledger[token].needs_replay)begin `uvm_fatal("CPU11_REPLAY_DEPENDENCE","Independent late-store search does not require this replay") return;end
+        foreach(ledger[l])if(ledger[l].live&&ledger[l].needs_replay&&l<token)begin
+          `uvm_fatal("CPU11_REPLAY_AGE","Replay did not select the oldest contaminated reader") return;
+        end
+        if(!ledger[token].load_started)held_replays++;
+        replays++;
       end
     endfunction
     function void check_execution(cpu11_observation o);
@@ -505,16 +559,16 @@ package cpu11_uvm_pkg;
           if(ledger[token].source_token[s]!=0)dependency_checks++;
           if(mutation_mode==2&&!mutated&&ledger[token].source_token[s]!=0)begin request.operand[s]^=1;mutated=1;end
           if(request.operand[s]!=expected)begin `uvm_fatal($sformatf("CPU%02d_SOURCE_VALUE",vif.stage),"Operand differs from independent dynamic version") return;end
-          issue_checks++;
+          operand_checks++;
         end
-        ledger[token].launched=1;
+        issue_checks++;ledger[token].launched=1;
       end
       if(o.memory_issue)begin
         token=o.memory_token;
         if(!ledger.exists(token))begin `uvm_fatal("CPU11_MEMORY_ISSUE","Memory issue without lifetime") return;end
         if(ledger[token].live)begin
           if(!memory_operation(token)||ledger[token].launched)begin `uvm_fatal("CPU11_MEMORY_ISSUE","Duplicate memory launch or wrong instruction") return;end
-          ledger[token].launched=1;
+          ledger[token].launched=1;issue_checks++;
         end
       end
       check_memory(o);
@@ -567,18 +621,22 @@ package cpu11_uvm_pkg;
           end
           3:begin
             if(!token_front_live.exists(e.token)||!token_front_live[e.token]||!token_front_committed[e.token]||token_ftq[e.token]!=id)begin `uvm_fatal("CPU12_FTQ_RETIRE","Retirement lost its fetch metadata owner") return;end
-            token_front_live[e.token]=0;ftq[id].outstanding--;ftq_retires++;
+            token_front_live[e.token]=0;if(id!=0)ftq[id].outstanding--;ftq_retires++;
           end
           7:stale_front_events++;
           8,11:begin
             if(!ftq.exists(id)||!ftq[id].active||ftq[id].epoch!=e.epoch)begin `uvm_fatal("CPU12_FTQ_UPDATE","Late update targeted obsolete metadata") return;end
           end
-          10:begin
-            foreach(token_front_live[t])if(token_front_live[t]&&!token_front_committed[t]&&
+          10,15:begin
+            foreach(token_front_live[t])if(!e.late&&token_front_live[t]&&!token_front_committed[t]&&
               (e.fault||t>e.token||(e.taken&&t==e.token)))begin
-              ftq[token_ftq[t]].outstanding--;token_front_live[t]=0;
+              if(token_ftq[t]!=0)ftq[token_ftq[t]].outstanding--;token_front_live[t]=0;
             end
             foreach(ftq[f])ftq[f].queued=0;
+          end
+          14:begin
+            if(id!=0||e.token==0||token_front_live.exists(e.token))begin `uvm_fatal("CPU12_IRQ_OWNER","Interrupt injection has no unique non-FTQ token") return;end
+            token_ftq[e.token]=0;token_front_live[e.token]=1;token_front_committed[e.token]=0;ftq_dispatches++;
           end
           16:begin
             if(!ftq.exists(id)||!ftq[id].active||ftq[id].epoch!=e.epoch)begin `uvm_fatal("CPU12_FTQ_DECODE","Decode has no live generation owner") return;end
@@ -604,7 +662,7 @@ package cpu11_uvm_pkg;
     endfunction
     function void report_phase(uvm_phase phase);
       super.report_phase(phase);
-      `uvm_info($sformatf("CPU%02d_CHECKED",vif.stage),$sformatf("completed_cases=%0d compared_events=%0d bus_checks=%0d reset_epochs=%0d word_events=%0d fp_events=%0d allocations=%0d issue_checks=%0d dependency_checks=%0d completed_results=%0d stale_results=%0d recoveries=%0d dual_retire=%0d quad_retire=%0d cycles=%0d max_occupancy=%0d result_conflicts=%0d authorized_effects=%0d uncached_effects=%0d direct_writes=%0d memory_launches=%0d memory_completions=%0d byte_checks=%0d translations=%0d replays=%0d forwarded=%0d partial_forwards=%0d unknown_bypasses=%0d live_checks=%0d store_checks=%0d replayed_instructions=%0d ftq_allocations=%0d ftq_releases=%0d ftq_dispatches=%0d ftq_retires=%0d stale_front_events=%0d",completed_cases,compared_events,bus_checks,reset_epochs,word_events,fp_events,allocations,issue_checks,dependency_checks,completed_results,killed_results,recoveries,dual_retire,quad_retire,cycles,max_occupancy,result_conflicts,authorized_effects,uncached_effects,direct_writes,memory_launches,memory_completions,byte_checks,translations,replays,forwarded,partial_forwards,unknown_bypasses,live_checks,store_checks,replayed_instructions,ftq_allocations,ftq_releases,ftq_dispatches,ftq_retires,stale_front_events),UVM_LOW)
+      `uvm_info($sformatf("CPU%02d_CHECKED",vif.stage),$sformatf("completed_cases=%0d compared_events=%0d bus_checks=%0d reset_epochs=%0d word_events=%0d fp_events=%0d allocations=%0d issue_checks=%0d operand_checks=%0d cache_offers=%0d held_replays=%0d dependency_checks=%0d completed_results=%0d stale_results=%0d recoveries=%0d dual_retire=%0d quad_retire=%0d cycles=%0d max_occupancy=%0d result_conflicts=%0d authorized_effects=%0d uncached_effects=%0d direct_writes=%0d memory_launches=%0d memory_completions=%0d byte_checks=%0d translations=%0d replays=%0d forwarded=%0d partial_forwards=%0d unknown_bypasses=%0d live_checks=%0d store_checks=%0d replayed_instructions=%0d ftq_allocations=%0d ftq_releases=%0d ftq_dispatches=%0d ftq_retires=%0d stale_front_events=%0d",completed_cases,compared_events,bus_checks,reset_epochs,word_events,fp_events,allocations,issue_checks,operand_checks,cache_offers,held_replays,dependency_checks,completed_results,killed_results,recoveries,dual_retire,quad_retire,cycles,max_occupancy,result_conflicts,authorized_effects,uncached_effects,direct_writes,memory_launches,memory_completions,byte_checks,translations,replays,forwarded,partial_forwards,unknown_bypasses,live_checks,store_checks,replayed_instructions,ftq_allocations,ftq_releases,ftq_dispatches,ftq_retires,stale_front_events),UVM_LOW)
     endfunction
   endclass
   class cpu11_coverage extends uvm_subscriber#(cpu11_observation);
@@ -654,7 +712,8 @@ package cpu11_uvm_pkg;
       retire_t e;
       if(t.kind==5&&t.memory_event.valid)begin
         memory_cg.sample(int'(vif.policy),t.memory_event.store,$countones(t.memory_event.mask),
-          t.memory_event.forward_mask==0?0:(t.memory_event.forward_mask==8'hff ? 2:1),t.memory_event.unknown_older);
+          (t.memory_event.forward_mask&t.memory_event.mask)==0?0:
+          ((t.memory_event.forward_mask&t.memory_event.mask)==t.memory_event.mask?2:1),t.memory_event.unknown_older);
       end
       if(t.kind==6)begin
         int dispatches,responses;

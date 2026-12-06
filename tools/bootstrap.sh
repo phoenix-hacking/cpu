@@ -19,11 +19,28 @@ if [ -f "$uvm_tar" ] && ! printf '%s  %s\n' "$uvm_sha" "$uvm_tar" | sha256sum -c
 fi
 if [ ! -f "$uvm_tar" ]; then
   trap 'rm -f "$uvm_tar.partial"' EXIT HUP INT TERM
-  curl --fail --location --retry 2 \
-    'https://accellera.org/images/downloads/standards/uvm/1800.2-2020.3.2%20Release.gz' \
-    --output "$uvm_tar.partial"
-  printf '%s  %s\n' "$uvm_sha" "$uvm_tar.partial" | sha256sum -c -
-  mv "$uvm_tar.partial" "$uvm_tar"
+  uvm_attempt=1
+  uvm_attempts=4
+  while [ "$uvm_attempt" -le "$uvm_attempts" ]; do
+    rm -f "$uvm_tar.partial"
+    # A temporary HTML/error page can arrive with HTTP 200. Retry the whole
+    # download plus checksum, never promote an unverified body to the cache.
+    if curl --fail --location --connect-timeout 20 --max-time 120 --retry 2 \
+        'https://accellera.org/images/downloads/standards/uvm/1800.2-2020.3.2%20Release.gz' \
+        --output "$uvm_tar.partial" &&
+        printf '%s  %s\n' "$uvm_sha" "$uvm_tar.partial" | sha256sum -c -; then
+      mv "$uvm_tar.partial" "$uvm_tar"
+      break
+    fi
+    rm -f "$uvm_tar.partial"
+    if [ "$uvm_attempt" -eq "$uvm_attempts" ]; then
+      echo "UVM download failed pinned checksum validation after $uvm_attempts attempts; no archive accepted." >&2
+      exit 1
+    fi
+    echo "UVM download attempt $uvm_attempt/$uvm_attempts failed or returned an unverified body; retrying the same pinned release." >&2
+    sleep "$((uvm_attempt * 2))"
+    uvm_attempt=$((uvm_attempt + 1))
+  done
 fi
 printf '%s  %s\n' "$uvm_sha" "$uvm_tar" | sha256sum -c -
 if [ ! -f .tools/uvm/src/uvm_pkg.sv ]; then

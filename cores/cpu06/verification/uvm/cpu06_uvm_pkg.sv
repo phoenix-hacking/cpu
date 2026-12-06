@@ -285,6 +285,7 @@ package cpu06_uvm_pkg;
         if(problem!="")begin
           if(problem.len()>=17&&problem.substr(0,16)=="CPU06_DIRTY_VALUE")`uvm_fatal("CPU06_DIRTY_VALUE",problem)
           else `uvm_fatal("CPU06_PROTOCOL",problem)
+          return;
         end
         must(!serialized[h],"CPU06_PROTOCOL","accepted operation serialized more than once");
         serialized[h]=1;serialized_response[h]=e.response;
@@ -326,9 +327,11 @@ package cpu06_uvm_pkg;
         end
         for(int n=0;n<16;n++)begin
           string problem;
-          problem=ledger.check_entry(t.entries[h][n]);must(problem=="","CPU06_PRIVATE_VALUE",problem);
+          problem=ledger.check_entry(t.entries[h][n]);
+          if(problem!="")begin `uvm_fatal("CPU06_PRIVATE_VALUE",problem) return;end
           for(int m=0;m<16;m++)begin
-            problem=ledger.check_pair(t.entries[h][n],t.entries[1-h][m]);must(problem=="","CPU06_PERMISSION",problem);
+            problem=ledger.check_pair(t.entries[h][n],t.entries[1-h][m]);
+            if(problem!="")begin `uvm_fatal("CPU06_PERMISSION",problem) return;end
           end
         end
       end

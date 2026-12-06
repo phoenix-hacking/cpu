@@ -782,13 +782,23 @@
           "kind": "run",
           "path": "build/cpu09/results/straddle-seed-1.log.run.json",
           "detail": "Canonical uvm run: straddle-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "tools/check-cpu09-generation.py",
+          "detail": "Executable isolated RTL/checker experiment; this source mapping alone gives no executed coverage credit."
+        },
+        {
+          "kind": "source",
+          "path": "tools/report-checker-negatives.py",
+          "detail": "Executable isolated RTL/checker experiment; this source mapping alone gives no executed coverage credit."
         }
       ],
       "required_interactions": [
         "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
       ],
       "open": [
-        "Confirm every negative experiment specified in this stage plan, not only the tests currently declared in the run manifest."
+        "Validate the actual isolated slot-only completion matcher against the unchanged independent ledger at a same-slot/different-owner response while the replacement is incomplete, and validate the premature-map-clear negative using a passing current canonical binary."
       ],
       "inapplicability_reason": null
     },

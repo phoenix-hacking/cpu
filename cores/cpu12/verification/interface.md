@@ -65,6 +65,9 @@ queue references are zero, and its backend-owned references are zero. A raw
 backend commitment marks ownership protected before the privileged service's
 registered architectural retirement releases it. This separation is necessary
 when an older commitment and a younger full recovery occur on the same edge.
+The same service register boundary matters for interrupts: an empty backend may
+coincide with the final visible retirement prefix. IRQ injection uses that
+prefix's youngest next PC, bypassing the older committed-PC register.
 
 A branch redirect retains the exact cutoff token and removes strictly younger
 uncommitted owners. Memory-order replay includes the cutoff. A full recovery

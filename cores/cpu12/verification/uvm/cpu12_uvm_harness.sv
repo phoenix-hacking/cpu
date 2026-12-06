@@ -38,6 +38,8 @@ module cpu12_uvm_harness;
     .memory_event_o(vif.memory_event),.memory_completion_o(vif.memory_completion),.memory_replay_o(vif.memory_replay),.memory_translation_o(vif.memory_translation),
     .memory_debug_o(vif.memory_debug),.recover_valid_o(vif.recover_valid),.recover_pc_o(vif.recover_pc),.recover_token_o(vif.recover_token),.recover_inclusive_o(vif.recover_inclusive),
     .frontend_debug_o(front_debug),.front_event_o(front),.service_requests_o(),.predictor_debug_o(),.fetches_o(),.dispatch_pairs_o(),.fetch_discards_o(),.context_flushes_o());
+  assign vif.cache_offer_valid=dut.data_valid;
+  assign vif.cache_offer=dut.data_req;
   cpu05_l2 l2(.clk_i(clk),.rst_ni(vif.rst_n),.req_valid_i(vif.cvalid),.req_ready_o(vif.cready),.req_i(vif.creq),
     .rsp_valid_o(vif.crvalid),.rsp_ready_i(vif.crready),.rsp_o(vif.crsp),.reservation_clear_i(vif.clear_res),
     .flush_i(1'b0),.flush_done_o(flush_done),.flush_error_o(flush_error),

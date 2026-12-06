@@ -95,7 +95,8 @@ module cpu11_core #(
   end
   logic unused_observations;
   always_comb begin
-    unused_observations=^{unit_owner,translations,prefetch_drops};
+    unused_observations=^{translations,prefetch_drops};
+    for(int p=0;p<FU_COUNT-1;p++)unused_observations^=^unit_owner[p];
     for(int i=0;i<32;i++)unused_observations^=^{x_snapshot[i],f_snapshot[i]};
   end
 endmodule

@@ -281,6 +281,12 @@ module cpu09_backend_unit_tb #(parameter int ENTRIES=8);
           slot=jobs[p].physical_slot;
           if(slot>=0&&dut.rob_q[slot].valid&&dut.rob_q[slot].token!=result_bus[p].token)begin
             stale_reuses++;
+            // Keep the replacement owner incomplete so its done bit cannot
+            // mask a missing lifetime comparison at the result-bus boundary.
+            require(dut.rob_q[slot].accepted&&!dut.rob_q[slot].done,
+              "reused owner must be accepted and incomplete at stale response");
+            $display("CPU09_SLOT_REUSE old_token=%0d slot=%0d new_token=%0d accepted=%0d completed=%0d",
+              result_bus[p].token,slot,dut.rob_q[slot].token,dut.rob_q[slot].accepted,dut.rob_q[slot].done);
             if(mutation=="stale_value")begin
               stale_mutation_pending=1;stale_mutation_value=result_bus[p].value;
             end
@@ -600,7 +606,8 @@ module cpu09_backend_unit_tb #(parameter int ENTRIES=8);
     phase="V009 stale completion after exact ROB-slot reuse";cold_reset();initialize_integer();
     a=jump(64);b=multiply(9,1,2);latency_override[a.pc]=8;latency_override[b.pc]=90;
     t1=a.pc+64;send_pair(a,b);wait_redirect(t1);
-    while(active.size()!=0)tick();commit_ready=0;next_pc=t1;send_one(addi(9,0,99));
+    while(active.size()!=0)tick();commit_ready=0;next_pc=t1;
+    c=addi(9,0,99);latency_override[c.pc]=140;send_one(c);
     before_count=stale_reuses;
     for(int guard=0;guard<300&&stale_reuses==before_count;guard++)tick();
     require(stale_reuses>before_count,"late response reached an index with a different live owner");

@@ -37,7 +37,8 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
   int cycle,accepted,retired,wraps,quad_accept,quad_retire,stale_refills,stale_overrides,decode_corrections,prefetches,drops,refills,recoveries,fences;
   int ledger_live,ledger_max,positive_checks,response_count,coalescing_checks;
   int sequence_id,retire_delay,response_delay,ready_limit,retire_limit,branch_number,good_overrides,bad_overrides,override_count,branch_recoveries;
-  bit branch_campaign;
+  bit branch_campaign,irq_campaign;
+  int irq_cases,irq_retirement_overlap;bit[4:0] irq_prefix_seen;
   bit hold_retirement,hold_responses,drop_prefetch,partial_authorization,manual_flush,fence_flush,block_dispatch;
   logic[63:0] fault_address,expected_retire_pc,manual_target;
   bit fault_enable,fault_seen,check_architecture;
@@ -104,12 +105,16 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
           assert(ftq_live[id_value]&&ftq_queued[id_value]>0&&!token_live[token_value])else $fatal(1,"FRONT_DISPATCH_REFERENCE");
           ftq_queued[id_value]--;ftq_owned[id_value]++;token_live[token_value]=1;token_committed[token_value]=0;token_region[token_value]=e.id;
         end
+        FRONT_IRQ:begin
+          assert(e.id==0&&!token_live[token_value])else $fatal(1,"FRONT_IRQ_OWNER");
+          token_live[token_value]=1;token_committed[token_value]=0;token_region[token_value]=0;
+        end
         FRONT_COMMIT:begin
           assert(token_live[token_value]&&token_region[token_value]==e.id)else $fatal(1,"FRONT_COMMIT_OWNER");token_committed[token_value]=1;
         end
         FRONT_RETIRE:begin
           assert(token_live[token_value]&&token_committed[token_value]&&token_region[token_value]==e.id)else $fatal(1,"FRONT_RETIRE_OWNER");
-          token_live[token_value]=0;ftq_owned[id_value]--;
+          token_live[token_value]=0;if(id_value!=0)ftq_owned[id_value]--;
           if(override_owned[id_value]&&raw_at(e.pc)[6:0]==7'h63)begin
             if(e.next_pc==override_new[id_value]&&override_old[id_value]!=override_new[id_value])good_overrides++;
             if(e.next_pc==override_old[id_value]&&override_old[id_value]!=override_new[id_value])bad_overrides++;
@@ -120,8 +125,8 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
           transport_epoch=e.epoch+1;
           for(int j=1;j<8192;j++)begin
             ftq_queued[j]=0;
-            if(token_live[j]&&!token_committed[j]&&(e.token==0||64'(j)>e.token||(e.taken&&64'(j)==e.token)))begin
-              ftq_owned[int'(token_region[j])]--;token_live[j]=0;
+            if(!e.late&&token_live[j]&&!token_committed[j]&&(e.token==0||64'(j)>e.token||(e.taken&&64'(j)==e.token)))begin
+              if(token_region[j]!=0)ftq_owned[int'(token_region[j])]--;token_live[j]=0;
             end else if(token_live[j]&&token_committed[j])committed_recovery_seen=1;
           end
           recoveries++;if(e.kind==FRONT_FENCE)fences++;
@@ -175,7 +180,12 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
       issue[0].valid=1;issue[0].token=backend[k].token;issue[0].uop=backend[k].uop;issue[0].operand[0]=backend[k].direction?0:1;
       pending_result.valid=1;pending_result.token=backend[k].token;pending_result.next_pc=backend[k].actual;break;
     end
-    empty=backend.size()==0;occupancy=16'(backend.size());
+    // Architectural observations retain committed owners one extra edge in
+    // this BFM, just like the real service boundary. The backend occupancy has
+    // already removed them when deciding whether interrupt drain is complete.
+    occupancy=0;
+    for(int k=0;k<backend.size();k++)if(!backend[k].committed)occupancy++;
+    empty=occupancy==0;
     prefix_limit=block_dispatch?0:ready_limit;if(prefix_limit>16-backend.size())prefix_limit=16-backend.size();
     dispatch_ready=4'((1<<prefix_limit)-1);fetch_ready=rng[0]||rng[2];
     for(int k=0;k<4;k++)begin allocation[k].valid=dispatch_valid[k]&&dispatch_ready[k];allocation[k].token=64'(sequence_id+k);allocation[k].uop=dispatch[k];end
@@ -214,7 +224,7 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
         assert(retire_view[k].pc==expected_retire_pc)else $fatal(1,"FRONT_ARCH_PC expected=%h got=%h",expected_retire_pc,retire_view[k].pc);
         expected_retire_pc=item.actual;
       end
-      if(retire_view[k].trap)begin
+      if(retire_view[k].trap&&!item.uop.interrupt_taken)begin
         assert(retire_view[k].pc==BASE+14&&retire_view[k].tval==BASE+16)else $fatal(1,"FRONT_STRADDLING_FAULT_PC");fault_seen=1;
       end
     end
@@ -236,6 +246,11 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
         if(expected_raw[1:0]!=3)expected_raw[31:16]=0;
         assert(sample_dispatch[k].raw==expected_raw&&sample_dispatch[k].length==(expected_raw[1:0]==3?4:2))
           else $fatal(1,"FRONT_BYTE_ORACLE pc=%h expected=%h got=%h",sample_dispatch[k].pc,expected_raw,sample_dispatch[k].raw);
+      end else if(sample_dispatch[k].interrupt_taken)begin
+        assert(irq_campaign&&empty&&sample_dispatch[k].pc==expected_retire_pc&&sample_dispatch[k].cause==64'h8000_0000_0000_0003)
+          else $fatal(1,"FRONT_IRQ_RETIRE_BOUNDARY expected=%h got=%h",expected_retire_pc,sample_dispatch[k].pc);
+        assert(popped>=1&&popped<=4)else $fatal(1,"FRONT_IRQ_RETIRE_OVERLAP_REQUIRED");
+        irq_cases++;irq_retirement_overlap++;irq_prefix_seen[popped]=1;
       end else begin assert(sample_dispatch[k].tval==fault_address)else $fatal(1,"FRONT_PRECISE_FETCH_FAULT");end
       item='0;item.token=sample_allocation[k].token;item.uop=sample_dispatch[k];item.direction=1;
       if(item.uop.insn[6:0]==7'h63)begin item.direction=cycle<1800?branch_number[0]:rng[9];branch_number++;end
@@ -280,7 +295,23 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
     int before_retire,held_retired;
     if(!$value$plusargs("NEGATIVE=%s",negative_mode))negative_mode="";
     initialize();
-    branch_campaign=$test$plusargs("OVERRIDE");
+    branch_campaign=$test$plusargs("OVERRIDE");irq_campaign=$test$plusargs("IRQ");
+    if(irq_campaign)begin
+      for(int final_prefix=1;final_prefix<=4;final_prefix++)begin
+        if(final_prefix!=1)initialize();
+        hold_retirement=1;retire_delay=0;
+        for(int wait_cycle=0;wait_cycle<200&&backend.size()<final_prefix;wait_cycle++)begin
+          ready_limit=final_prefix-backend.size();tick();
+        end
+        assert(backend.size()==final_prefix)else $fatal(1,"FRONT_IRQ_DRAIN_PRECONDITION");
+        irq_pending=1;irq_cause=3;ready_limit=4;retire_limit=final_prefix;hold_retirement=0;
+        for(int wait_cycle=0;wait_cycle<20&&irq_cases<final_prefix;wait_cycle++)tick();
+        assert(irq_cases==final_prefix)else $fatal(1,"FRONT_IRQ_DRAIN_TIMEOUT");
+      end
+      assert(irq_retirement_overlap==4&&irq_prefix_seen==5'b11110)else $fatal(1,"FRONT_IRQ_BOUNDARY_COVERAGE");
+      $display("CPU12_FRONTEND_PASS irq_cases=%0d retirement_overlap=%0d irq_prefix_mask=%0d ownership_checks=%0d",irq_cases,irq_retirement_overlap,irq_prefix_seen,positive_checks);
+      $finish;
+    end
     if(branch_campaign)begin
       // One conditional at the last slot of its block makes fast/backing region
       // targets directly comparable with independently resolved branch targets.

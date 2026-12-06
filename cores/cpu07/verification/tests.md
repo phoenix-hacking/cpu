@@ -85,6 +85,16 @@ Functional covergroups record workload, width, prediction mode, active-hart coun
 
 Both use UVM factory overrides of the passive monitor. The hardware and reference expectation remain unchanged. The runner accepts a negative experiment only when the exact declared fatal occurs; an unrelated failure, an unexpected pass or reaching `CPU07_MUTATION_MISSED` fails the campaign. Negative runs do not contribute positive coverage.
 
+### Deliberately wrong RTL prediction
+
+`make predictor-mutation CPU=7` compiles two separate copies of the complete CPU7 standalone system. The second build replaces only the predictor's chosen next PC with `lookup_fallthrough_i + 64`; all production RTL and the independent architectural/coherence checkers remain unchanged. Both binaries execute the full 36-case campaign with the same per-case program seeds and no memory stalls. This target is a prerequisite of CPU7's canonical `make regress`.
+
+The optional `+ARCH_TRACE=<prefix>` observer writes separate streams for each hart. Every event is recorded after the independent instruction and store-ownership checks. Meaningful retirement fields remain exact; unused destination payloads and unused memory bytes are normalized to zero. Per-case final state records include all 32 actual GPRs, compared with the independent model, and every exposed CSR except `mcycle`. `minstret` remains part of the comparison. A separate complete coherent-byte snapshot includes dirty cache data rather than assuming backing RAM is up to date.
+
+The Python runner compares the actual files byte for byte, including all 72 per-case/hart streams and all 36 complete coherent-memory snapshots. The observer also tracks each accepted predicted PC to its real resolution, requires the recovery signal on every wrong next PC, and reconciles those observations with the RTL recovery counters. Every prediction-enabled mutant case must exhibit additional real recovery over its clean counterpart. Pairing, cycle counts and the interleaving of the two harts may change; neither may change the per-hart committed results.
+
+`build/cpu07/results/wrong-predictor.json` binds the original source snapshot, exact mutation bytes, compiler/run commands, binaries, logs, per-case observations and transcript hashes. A failed build, a checker failure, a missing case or a semantic mismatch gives no experiment credit. `tools/report-checker-negatives.py --cpu 7` validates these retained artifacts and the exact saved-history UVM rejection before recording the two mandatory checker experiments. The requirements row remains open until this evidence passes; the experiment does not establish the remaining overlap, cross-product or formal obligations.
+
 The positive marker is `UVM_INFO ... [CPU07_CHECKED]` followed by `programs`, `completed`, `reset_epochs`, `events`, `pairs`, `straddles`, `predictions`, `predictor_checks` and `coherence_checks`. The manifest binds the executable, source inputs, exact command, log and coverage file before a report can be generated. See the [shared verification workflow](../../../verification/README.md) for tool pinning and the evidence contract.
 
 ### Integrated coverage applicability and directed closure

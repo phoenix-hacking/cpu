@@ -8,13 +8,17 @@ from pathlib import Path
 import re
 import shlex
 import subprocess
-from evidence import validate_run
+import sys
+from evidence import validate_run, _sources
+from suite_log import validate_suite_log
 
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("destination", nargs="?")
-parser.add_argument("--cpu", type=int, choices=(1, 2), default=1)
+parser.add_argument("--cpu", type=int, choices=(1, 2, 3, 4), default=1)
 args = parser.parse_args()
+if args.cpu >= 3:
+    raise SystemExit(subprocess.call([sys.executable, str(root / "tools/report-cached-results.py"), *sys.argv[1:]]))
 core = f"cpu{args.cpu:02d}"
 prefix = core.upper()
 build = root / ("build" if args.cpu == 1 else "build/cpu02")
@@ -26,6 +30,7 @@ runs = []
 verilator_versions = set()
 uvm_versions = set()
 functional_bins = {}
+excluded_bins = {"ignore": {}, "illegal": {}}
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -45,18 +50,36 @@ def collect_functional_bins(path):
     # Verilator's textual coverage format separates key/value metadata with
     # control characters. Count only this environment's named covergroup bins;
     # library/testbench code coverage is not a processor coverage percentage.
+    seen = set()
     for line in path.read_text().splitlines():
         if not line.startswith("C '"):
             continue
         key, value = line[3:].rsplit("' ", 1)
         fields = dict(part.split("\x02", 1) for part in key.split("\x01") if "\x02" in part)
-        if fields.get("t") == "covergroup" and fields.get("f") == f"verification/uvm/{core}_uvm_pkg.sv":
+        if fields.get("t") == "covergroup" and fields.get("f") == f"cores/{core}/verification/uvm/{core}_uvm_pkg.sv":
             name = fields["h"]
-            functional_bins[name] = functional_bins.get(name, 0) + int(value)
+            count = int(value)
+            kind = fields.get("Bt")
+            if count < 0 or not name or name in seen:
+                raise SystemExit(f"Invalid or duplicate functional coverage bin: {name}")
+            seen.add(name)
+            if kind not in (None, "ignore", "illegal"):
+                raise SystemExit(f"Unknown functional coverage bin type {kind!r}: {name}")
+            if kind == "illegal" and count:
+                raise SystemExit(f"Positive coverage database hit an illegal bin: {name}")
+            if kind is not None:
+                if name in functional_bins or any(name in bins for other, bins in excluded_bins.items() if other != kind):
+                    raise SystemExit(f"Coverage bin classification changed across positive databases: {name}")
+                excluded_bins[kind][name] = excluded_bins[kind].get(name, 0) + count
+                continue
+            if any(name in bins for bins in excluded_bins.values()):
+                raise SystemExit(f"Coverage bin classification changed across positive databases: {name}")
+            functional_bins[name] = functional_bins.get(name, 0) + count
 
 for label in ("seed-1", "seed-42", "no-stalls", "long-delay"):
     path = logdir / f"fast-{label}.log"
     text = path.read_text()
+    validate_suite_log(core, "fast", text)
     provenance = validate_run(path, binary=build / f"fast/{core}_tb")
     if provenance.get("result") != "pass":
         raise SystemExit(f"Standalone provenance does not record a passing run: {path}")
@@ -151,15 +174,8 @@ for name, signature in checker_mutations:
 if list((build / "coverage").glob("*mutation*.dat")):
     raise SystemExit("Mutation coverage must be excluded")
 
-common = ["rtl/cpu01_pkg.sv", "rtl/rv32i_decode.sv", "rtl/rv32i_alu.sv",
-          "tb/cpu01_ref_pkg.sv", "verification/uvm/cpu01_program_pkg.sv"]
-selected = common + [f"rtl/{core}_core.sv", f"tb/{core}_tb.sv",
-                     f"verification/uvm/{core}_uvm_if.sv",
-                     f"verification/uvm/{core}_uvm_pkg.sv",
-                     f"verification/uvm/{core}_uvm_top.sv"]
-if args.cpu == 2:
-    selected.append("rtl/cpu02_pkg.sv")
-source_hashes = {name: digest(root / name) for name in sorted(set(selected))}
+selected = {path for tier in ("fast", "uvm") for path in _sources(args.cpu, tier)}
+source_hashes = {path.relative_to(root).as_posix(): digest(path) for path in sorted(selected)}
 if args.cpu == 2:
     mutation_path = build / "results/rtl-mutations.json"
     mutation_record = json.loads(mutation_path.read_text())
@@ -190,18 +206,23 @@ record = {"schema_version": 2, "cpu": core, "git_revision_at_execution_record": 
           "working_tree_has_uncommitted_changes": dirty,
           "source_sha256": source_hashes,
           "recording_files_sha256": {name: digest(root / name) for name in
-                            ("Makefile", "tools/run-fast.sh", "tools/run-fast-regress.sh", "tools/run-uvm.sh", "tools/report-results.py", "tools/evidence.py")},
+                            ("Makefile", "tools/run-fast.sh", "tools/run-fast-regress.sh", "tools/run-uvm.sh", "tools/report-results.py", "tools/evidence.py", "tools/suite_log.py")},
           "build_manifests": {tier: json.loads((build / f"{tier}/{core}_{'tb' if tier == 'fast' else 'uvm'}.build.json").read_text()) for tier in ("fast", "uvm")},
           "toolchain": {"verilator_observed": sorted(verilator_versions), "uvm_observed": sorted(uvm_versions),
                         "solver_observed": solver_version,
                         "expected_baseline": {"verilator": "5.054", "uvm": "2020.3.2", "z3": "4.15.4"}},
-          "functional_coverage": {"scope": f"Defined covergroup bins in verification/uvm/{core}_uvm_pkg.sv only",
+          "functional_coverage": {"scope": f"Normal defined covergroup bins in cores/{core}/verification/uvm/{core}_uvm_pkg.sv only",
+                                  "bin_policy": "Verilator Bt=ignore and Bt=illegal bins are excluded from goals and recorded separately; any hit illegal bin rejects the report",
                                   "successful_databases": 2 * len(names),
                                   "defined_bins": len(functional_bins),
                                   "hit_bins": sum(count > 0 for count in functional_bins.values()),
-                                  "unhit_bins": sorted(name for name, count in functional_bins.items() if count == 0)},
+                                  "unhit_bins": sorted(name for name, count in functional_bins.items() if count == 0),
+                                  "excluded_bins": {kind: {"defined_bins": len(bins),
+                                                           "hit_bins": sum(count > 0 for count in bins.values()),
+                                                           "bins": dict(sorted(bins.items()))}
+                                                    for kind, bins in excluded_bins.items()}},
           "runs": runs, "verification_closure": "not_claimed",
-          "limitations": f"See docs/{'validation' if args.cpu == 1 else 'cpu02-validation'}.md. CPUs3–28 have no execution evidence."}
+          "limitations": f"See cores/{core}/validation.md. This report covers only this CPU and does not claim complete verification closure."}
 destination.parent.mkdir(parents=True, exist_ok=True)
 destination.write_text(json.dumps(record, indent=2) + "\n")
 print(f"Recorded {len(runs)} regression results in {destination.relative_to(root) if destination.is_relative_to(root) else destination}")

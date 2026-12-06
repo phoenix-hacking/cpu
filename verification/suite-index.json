@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy": "A scenario specification is not an executed test. CPU1 and CPU2 have executable standalone and UVM suites with recorded passing campaigns; named-scenario execution does not establish complete functional-bin or formal closure. CPU3–28 remain specified only. Coverage gaps and remaining obligations are recorded in each implemented CPU's validation report.",
+  "policy": "CPU1 through CPU4 have executable standalone and UVM suites, with additional unit suites for CPU3/CPU4 and executed SoC firmware for CPU4. A scenario specification is not an executed test; named-scenario execution does not establish complete functional-bin or formal closure. CPUs5\u201328 remain specified only. Each implemented CPU owns its contract, tests and evidence under cores/cpuNN/.",
   "suites": [
     {
       "cpu": "cpu01",
@@ -21,7 +21,8 @@
       ],
       "execution_status": "partial_scenario_evidence",
       "verification_closure": "not_claimed",
-      "evidence": "verification/evidence/cpu01.json"
+      "evidence": "cores/cpu01/verification/evidence/summary.json",
+      "validation_report": "cores/cpu01/validation.md"
     },
     {
       "cpu": "cpu02",
@@ -42,10 +43,10 @@
       ],
       "execution_status": "partial_scenario_evidence",
       "verification_closure": "not_claimed",
-      "evidence": "verification/evidence/cpu02.json",
+      "evidence": "cores/cpu02/verification/evidence/summary.json",
       "standalone_scenario_status": "all_12_named_ids_exercised",
       "uvm_execution_status": "recorded_passing_campaign",
-      "validation_report": "docs/cpu02-validation.md"
+      "validation_report": "cores/cpu02/validation.md"
     },
     {
       "cpu": "cpu03",
@@ -64,9 +65,12 @@
         "CPU03-V011",
         "CPU03-V012"
       ],
-      "execution_status": "not_implemented",
+      "execution_status": "partial_scenario_evidence",
       "verification_closure": "not_claimed",
-      "evidence": null
+      "evidence": "cores/cpu03/verification/evidence/summary.json",
+      "validation_report": "cores/cpu03/validation.md",
+      "uvm_execution_status": "recorded_passing_campaign",
+      "standalone_scenario_status": "all_12_named_ids_exercised"
     },
     {
       "cpu": "cpu04",
@@ -85,9 +89,12 @@
         "CPU04-V011",
         "CPU04-V012"
       ],
-      "execution_status": "not_implemented",
+      "execution_status": "partial_scenario_evidence",
       "verification_closure": "not_claimed",
-      "evidence": null
+      "evidence": "cores/cpu04/verification/evidence/summary.json",
+      "validation_report": "cores/cpu04/validation.md",
+      "uvm_execution_status": "recorded_passing_campaign",
+      "standalone_scenario_status": "core_8_ids_plus_platform_4_ids"
     },
     {
       "cpu": "cpu05",

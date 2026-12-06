@@ -6,8 +6,8 @@
 |---|---|---|
 | Verilator | 5.054, upstream tag `v5.054`, commit `bbb60a403932a9f695cb6ff001ceb73de6ad9234` | Compile SystemVerilog, assertions, coverage, timing, UVM |
 | Linux wheel | `verilator-dspsim==5.54.0` | Prebuilt Linux x86_64 distribution used by bootstrap |
-| UVM | Accellera IEEE1800.2 reference implementation 2020.3.2 | Class library |
-| Z3 | `z3-solver==4.15.4.0`, executable reports4.15.4 | Constraint solving |
+| UVM | Accellera IEEE 1800.2 reference implementation 2020.3.2 | Class library |
+| Z3 | `z3-solver==4.15.4.0`, executable reports 4.15.4 | Constraint solving |
 | Python | 3.12+ with pip | Install pinned tool packages; no CPU behavioral model |
 | C++ compiler | Coroutine-capable GCC/Clang | Compile Verilator-generated simulation code |
 
@@ -17,11 +17,13 @@ The Verilator wheel is a **third-party distribution**, not an official Veripool 
 
 ```sh
 make bootstrap
-make regress CPU=1
-make regress CPU=2
+make test CPU=1 SEED=1
+make regress-all
 ```
 
-`CPU=1` is the default. `make regress-all` runs CPU1 followed by CPU2 serially. CPUs3–28 have specifications but no executable targets; inspect one with `make plan CPU=N`.
+`CPU=1` is the default. `make regress-all` runs the CPU1–CPU4 campaigns serially; it can take substantially longer than one standalone test. CPUs5–28 have specifications but no executable targets; inspect one with `make plan CPU=N`. Selecting a planned CPU for a build fails explicitly.
+
+Each CPU keeps its authored RTL, testbench, UVM environment, contract, and evidence in `cores/cpuNN/`. The genuinely shared RV32I decoder and ALU are in `shared/rtl/`. Build dependencies remain explicit: CPU2 reuses CPU1's architectural model, and CPU4 reuses CPU3's cached pipeline and architectural base. Keeping files in a CPU folder does not require duplicating a common mechanism.
 
 `tools/bootstrap.sh` installs into `.tools/`, checks platform and Python prerequisites, and verifies downloaded content. The prebuilt wheels require glibc-compatible x86_64 Linux (manylinux), not musl-based distributions. `tools/requirements-linux-x86_64.txt` pins wheel hashes. The UVM archive's SHA256 is:
 
@@ -47,22 +49,45 @@ make regress CPU=2 \
 ```sh
 make test CPU=2 SEED=1
 make uvm CPU=2 TEST=cpu02_hazard_test SEED=42
-make regress CPU=2
-make coverage CPU=2
-make report CPU=2
+make unit-test CPU=3
+make uvm CPU=3 TEST=cpu03_selfmod_test SEED=42
+make unit-test CPU=4
+make soc-test CPU=4 SEED=37 MAX_DELAY=31
+make regress CPU=4
+make coverage CPU=4
+make report CPU=4
 ```
 
-`test` runs strict RTL lint and the standalone suite. `regress` runs the selected core's standalone and UVM campaigns plus curriculum checks; CPU2 also runs isolated RTL mutations. `coverage` merges successful UVM databases, excluding intentional checker failures. `report` validates complete prerequisite results and emits `summary.json`; it is not a command to run missing tests. See [verification.md](verification.md) for acceptance rules and [the validation records](validation.md) for CPU1 or [CPU2](cpu02-validation.md) for measured results.
+The targets have separate responsibilities:
 
-| Output | CPU1 | CPU2 |
+| Target | Meaning |
+| --- | --- |
+| `test CPU=N SEED=S` | Strict RTL lint, a source-bound standalone build, and one checked seeded run. |
+| `fast-regress CPU=N` | Standalone seeds 1 and 42, seed 1 without background stalls, and seed 20261205 with maximum delay 31. |
+| `unit-test CPU=3` / `CPU=4` | CPU3 compressed/M/cache units or CPU4 CSR/PMP/peripheral/fabric units. |
+| `soc-test CPU=4 SEED=S MAX_DELAY=D` | One run of the protected firmware through the connected SoC. |
+| `soc-regress CPU=4` | SoC configurations `(seed, maximum delay) = (1,7), (37,31), (257,0)`. |
+| `uvm-regress CPU=N` | Selected positive classes at seeds 1 and 42, then the selected checker negatives. |
+| `rtl-mutation CPU=2` | Isolated actual RTL mutations; the other cores' checker negatives do not masquerade as this experiment. |
+| `regress CPU=N` | All required tiers for the chosen CPU and curriculum checks; CPU3 adds units, CPU4 adds units and SoC, and CPU2 adds RTL mutations. |
+| `coverage CPU=N` | Validate and merge successful UVM databases, excluding intentional failures, then annotate source. |
+| `report CPU=N` | Validate already completed prerequisites and produce `summary.json`; it does not run missing tests. |
+
+The selected UVM test defaults to that CPU's smoke test. See [verification.md](verification.md) for acceptance rules and the validation records for [CPU1](../cores/cpu01/validation.md), [CPU2](../cores/cpu02/validation.md), [CPU3](../cores/cpu03/validation.md), and [CPU4](../cores/cpu04/validation.md).
+
+| Output | CPU1 | CPU2–CPU4 (`cpuNN`) |
 |---|---|---|
-| Standalone binary | `build/fast/cpu01_tb` | `build/cpu02/fast/cpu02_tb` |
-| UVM binary | `build/uvm/cpu01_uvm` | `build/cpu02/uvm/cpu02_uvm` |
-| Logs and `summary.json` | `build/results/` | `build/cpu02/results/` |
-| Per-run coverage | `build/coverage/` | `build/cpu02/coverage/` |
-| Merged coverage | `build/coverage-merged.dat` | `build/cpu02/coverage-merged.dat` |
-| Annotated sources | `build/coverage-annotated/` | `build/cpu02/coverage-annotated/` |
-| Standalone waveform | `build/cpu01.vcd` | `build/cpu02/cpu02.vcd` |
+| Standalone binary | `build/fast/cpu01_tb` | `build/cpuNN/fast/cpuNN_tb` |
+| UVM binary | `build/uvm/cpu01_uvm` | `build/cpuNN/uvm/cpuNN_uvm` |
+| Logs and `summary.json` | `build/results/` | `build/cpuNN/results/` |
+| Per-run coverage | `build/coverage/` | `build/cpuNN/coverage/` |
+| Merged coverage | `build/coverage-merged.dat` | `build/cpuNN/coverage-merged.dat` |
+| Annotated sources | `build/coverage-annotated/` | `build/cpuNN/coverage-annotated/` |
+| Standalone waveform | `build/cpu01.vcd` | `build/cpuNN/cpuNN.vcd` |
+
+CPU3/CPU4 unit binaries are `build/cpuNN/unit/cpuNN_unit_tb`. The CPU4 SoC binary is `build/cpu04/soc/cpu04_soc_tb`. Published evidence snapshots live beside each CPU at `cores/cpuNN/verification/evidence/summary.json`; generated working results remain under `build/`.
+
+CPU4's canonical SoC campaign uses `cores/cpu04/firmware/protected_demo.hex`, its assembly listing, manifest, and image-construction utility. The runner rejects a `+FIRMWARE` override because an unrelated image would not match that provenance. A custom firmware experiment needs its own declared workload identity and result record; changing the plusarg alone cannot turn it into the canonical campaign.
 
 ## Build resources and traces
 
@@ -70,14 +95,18 @@ The default `JOBS=2` keeps compiler concurrency modest. UVM generates substantia
 
 Pass `+VCD` to the selected standalone binary to write the waveform listed above. VCD avoids an additional FST compression-library dependency in the baseline. Keep waveforms disabled for normal regressions unless debugging; logging and coverage remain enabled through their respective targets.
 
-Changing a tool binary or its flags is not itself a source dependency tracked by every generated Makefile. Run `make clean` when changing toolchain versions or switching major coverage/trace/build options, then rebuild. This removes the entire `build/` tree, including both cores' results, so preserve evidence you need before cleaning. The CI job starts from a clean checkout.
+Changing a tool binary or its flags is not itself a source dependency tracked by every generated Makefile. Run `make clean` when changing toolchain versions or switching major coverage/trace/build options, then rebuild. This removes the entire `build/` tree, including all cores' results, so preserve evidence you need before cleaning. The CI job starts from a clean checkout.
 
 ## Build and run provenance
 
 The Makefile calls `tools/evidence.py begin-build` before compiling and `finish-build` afterward. Input snapshots are checked for changes before the executable's SHA-256 is recorded in its `.build.json` sidecar. Normal runners validate that build and bind each accepted result to the binary, source inputs, runner scripts, command, log and coverage hashes in a `.run.json` sidecar. Reports and coverage merging reject missing, stale or mixed identities.
 
-An executable created before these hooks, or lacking its manifest, must be rebuilt with `make clean` and the normal targets. Do not manufacture a sidecar to make an unexplained binary acceptable. Development evidence may explicitly disclose a `registration_note` for a previously validated local binary; that is a recorded migration circumstance, not the fresh-build workflow. CI uses the normal before/after build hooks. These records support reproducibility; they are not a cryptographic attestation of compiler behavior or a substitute for the checks themselves.
+An executable created before these hooks, or lacking its manifest, must be rebuilt with the normal targets. Do not manufacture a sidecar to make an unexplained binary acceptable. Historical development records can retain their original paths and circumstances, but they cannot substitute for a fresh current-source run. Moving source into per-CPU folders changes its build identity even when the text is unchanged. The CPU3/CPU4 validation pages therefore distinguish exploratory baseline observations from canonical results produced after the folder migration.
+
+CPU4's SoC build also snapshots the firmware assembly, generated image, manifest, and construction utility. Unit and SoC runners validate their own non-vacuity summaries before recording a passing sidecar; they are not accepted merely because the simulator exited successfully. CI uses the same before/after build hooks. These records support reproducibility; they are not a cryptographic attestation of compiler behavior or a substitute for the checks themselves.
 
 ## Limits
 
-Recent Verilator releases substantially expanded UVM, constrained randomization, and covergroup support; consult the [upstream revision history](https://verilator.org/guide/latest/changes.html) and [UVM tracking issue](https://github.com/verilator/verilator/issues/1538) for feature-specific limitations. This flow verifies the subset actually exercised by this repository. It is not evidence that every UVM feature, assertion construct, four-state behavior, or other simulator workflow is supported.
+The authored CPUs, bus models, architectural oracles, UVM classes, and assertions are SystemVerilog. Assembly firmware and Python construction/build/report utilities support execution and reproducibility; they do not replace a CPU with a software behavioral implementation. Verilator necessarily generates C++ for simulation, and the pinned solver services constrained randomization.
+
+Recent Verilator releases substantially expanded UVM, constrained randomization, and covergroup support; consult the [upstream revision history](https://verilator.org/guide/latest/changes.html) and [UVM tracking issue](https://github.com/verilator/verilator/issues/1538) for feature-specific limitations. This flow verifies the subset actually exercised by this repository. It is not evidence that every UVM feature, assertion construct, four-state behavior, or other simulator workflow is supported. Formal, CDC/RDC, physical UART/PHY, synthesis/PPA, FPGA, and silicon results require additional tools and separately recorded evidence.

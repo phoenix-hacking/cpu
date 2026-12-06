@@ -21,9 +21,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = [
-    "rtl/cpu01_pkg.sv", "rtl/cpu02_pkg.sv", "rtl/rv32i_decode.sv",
-    "rtl/rv32i_alu.sv", "rtl/cpu02_core.sv", "tb/cpu01_ref_pkg.sv",
-    "tb/cpu02_tb.sv",
+    "cores/cpu01/rtl/cpu01_pkg.sv", "cores/cpu02/rtl/cpu02_pkg.sv", "shared/rtl/rv32i_decode.sv",
+    "shared/rtl/rv32i_alu.sv", "cores/cpu02/rtl/cpu02_core.sv", "cores/cpu01/tb/cpu01_ref_pkg.sv",
+    "cores/cpu02/tb/cpu02_tb.sv",
 ]
 MUTATIONS = [
     {
@@ -88,7 +88,7 @@ def main() -> int:
     version = subprocess.run([executable, "--version"], cwd=ROOT, check=True,
                              capture_output=True, text=True).stdout.strip()
     before_hashes = {name: digest(ROOT / name) for name in SOURCES}
-    original = (ROOT / "rtl/cpu02_core.sv").read_text()
+    original = (ROOT / "cores/cpu02/rtl/cpu02_core.sv").read_text()
     output = Path(args.output)
     if not output.is_absolute():
         output = ROOT / output
@@ -110,13 +110,13 @@ def main() -> int:
             name = mutation["id"] if mutation else "baseline"
             directory = ROOT / "build/cpu02/mutations" / name
             directory.mkdir(parents=True, exist_ok=True)
-            core_file = ROOT / "rtl/cpu02_core.sv"
+            core_file = ROOT / "cores/cpu02/rtl/cpu02_core.sv"
             if mutation:
                 if original.count(mutation["before"]) != 1:
                     raise RuntimeError(f"Mutation anchor changed for {name}; review the RTL before updating it")
                 core_file = directory / "cpu02_core.sv"
                 core_file.write_text(original.replace(mutation["before"], mutation["after"], 1))
-            source_paths = [str(core_file) if source == "rtl/cpu02_core.sv" else str(ROOT / source)
+            source_paths = [str(core_file) if source == "cores/cpu02/rtl/cpu02_core.sv" else str(ROOT / source)
                             for source in SOURCES]
             build_command = [executable, "--binary", "--timing", "--assert", "--trace",
                              "-Wall", "-j", str(args.jobs), "--top-module", "cpu02_tb",

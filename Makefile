@@ -3,40 +3,51 @@ SHELL := /bin/sh
 CPU ?= 1
 SEED ?= 1
 JOBS ?= 2
-CORE := $(if $(filter 2 02,$(CPU)),cpu02,cpu01)
-BUILD := build$(if $(filter cpu02,$(CORE)),/cpu02)
+MAX_DELAY ?= 7
+CPU_NUMBER := $(patsubst 0%,%,$(CPU))
+CORE := cpu$(if $(filter 1 2 3 4 5 6 7 8 9,$(CPU_NUMBER)),0)$(CPU_NUMBER)
+BUILD := build$(if $(filter-out cpu01,$(CORE)),/$(CORE))
 TEST ?= $(CORE)_smoke_test
 VERILATOR ?= $(if $(wildcard .tools/python/verilator/bin/verilator),$(abspath .tools/python/verilator/bin/verilator),verilator)
 VERILATOR_COVERAGE ?= $(if $(findstring /,$(VERILATOR)),$(dir $(VERILATOR))verilator_coverage,verilator_coverage)
 UVM_HOME ?= $(abspath .tools/uvm)
 VERILATOR_SOLVER ?= $(if $(wildcard .tools/python/bin/z3),$(abspath .tools/python/bin/z3),z3) --in
 export VERILATOR_SOLVER
-COMMON_RTL := rtl/cpu01_pkg.sv rtl/rv32i_decode.sv rtl/rv32i_alu.sv
-RTL := $(COMMON_RTL) $(if $(filter cpu02,$(CORE)),rtl/cpu02_pkg.sv) rtl/$(CORE)_core.sv
-FAST := $(RTL) tb/cpu01_ref_pkg.sv tb/$(CORE)_tb.sv
-UVM := $(RTL) tb/cpu01_ref_pkg.sv verification/uvm/$(CORE)_uvm_if.sv verification/uvm/cpu01_program_pkg.sv verification/uvm/$(CORE)_uvm_pkg.sv verification/uvm/$(CORE)_uvm_top.sv
+COMMON_RTL := cores/cpu01/rtl/cpu01_pkg.sv shared/rtl/rv32i_decode.sv shared/rtl/rv32i_alu.sv
+CACHED_RTL := cores/cpu01/rtl/cpu01_pkg.sv cores/cpu02/rtl/cpu02_pkg.sv cores/cpu03/rtl/cpu03_pkg.sv $(if $(filter cpu04,$(CORE)),cores/cpu04/rtl/cpu04_pkg.sv) shared/rtl/rv32i_decode.sv shared/rtl/rv32i_alu.sv cores/cpu03/rtl/rv32c_decode.sv cores/cpu03/rtl/rv32m_iterative.sv cores/cpu03/rtl/cpu03_cache.sv cores/cpu03/rtl/cpu03_pipeline.sv cores/cpu03/rtl/cpu03_system.sv
+PLATFORM_RTL := cores/cpu04/rtl/cpu04_csr.sv cores/cpu04/rtl/cpu04_pmp.sv cores/cpu04/rtl/cpu04_peripherals.sv cores/cpu04/rtl/cpu04_fabric.sv cores/cpu04/rtl/cpu04_soc.sv
+RTL := $(if $(filter cpu03 cpu04,$(CORE)),$(CACHED_RTL) $(if $(filter cpu04,$(CORE)),$(PLATFORM_RTL)),$(COMMON_RTL) $(if $(filter cpu02,$(CORE)),cores/cpu02/rtl/cpu02_pkg.sv)) cores/$(CORE)/rtl/$(CORE)_core.sv
+REFERENCE := $(if $(filter cpu03 cpu04,$(CORE)),cores/cpu03/tb/cpu03_ref_pkg.sv $(if $(filter cpu04,$(CORE)),cores/cpu04/tb/cpu04_ref_pkg.sv),cores/cpu01/tb/cpu01_ref_pkg.sv)
+FAST := $(RTL) $(REFERENCE) cores/$(CORE)/tb/$(CORE)_tb.sv
+UVM := $(RTL) $(REFERENCE) cores/$(if $(filter cpu04,$(CORE)),cpu03,$(CORE))/verification/uvm/$(if $(filter cpu04,$(CORE)),cpu03,$(CORE))_uvm_if.sv cores/cpu01/verification/uvm/cpu01_program_pkg.sv $(if $(filter cpu04,$(CORE)),cores/cpu03/verification/uvm/cpu03_uvm_pkg.sv cores/cpu04/verification/uvm/cpu04_state_if.sv) cores/$(CORE)/verification/uvm/$(CORE)_uvm_pkg.sv cores/$(CORE)/verification/uvm/$(CORE)_uvm_top.sv
+UNIT := $(if $(filter cpu04,$(CORE)),cores/cpu04/rtl/cpu04_pkg.sv cores/cpu04/rtl/cpu04_csr.sv cores/cpu04/rtl/cpu04_pmp.sv cores/cpu04/rtl/cpu04_peripherals.sv cores/cpu04/rtl/cpu04_fabric.sv,cores/cpu01/rtl/cpu01_pkg.sv cores/cpu02/rtl/cpu02_pkg.sv cores/cpu03/rtl/cpu03_pkg.sv cores/cpu03/tb/cpu03_ref_pkg.sv cores/cpu03/rtl/rv32c_decode.sv cores/cpu03/rtl/rv32m_iterative.sv cores/cpu03/rtl/cpu03_cache.sv) cores/$(CORE)/tb/$(CORE)_unit_tb.sv
+SOC := $(RTL) $(REFERENCE) cores/$(CORE)/tb/$(CORE)_soc_tb.sv
 FAST_BIN := $(BUILD)/fast/$(CORE)_tb
 UVM_BIN := $(BUILD)/uvm/$(CORE)_uvm
-UVM_TESTS := smoke random $(if $(filter cpu02,$(CORE)),hazard redirect) fault reset latency
+UNIT_BIN := $(BUILD)/unit/$(CORE)_unit_tb
+SOC_BIN := $(BUILD)/soc/$(CORE)_soc_tb
+UVM_TESTS := $(if $(filter cpu03,$(CORE)),smoke random muldiv compressed cache selfmod fault reset latency,$(if $(filter cpu04,$(CORE)),smoke csr pmp interrupt debug reset,smoke random $(if $(filter cpu02,$(CORE)),hazard redirect) fault reset latency))
 
-.PHONY: help bootstrap guard lint test fast-regress uvm uvm-regress rtl-mutation regress regress-all report coverage plan curriculum-check clean
+.PHONY: help bootstrap guard lint test fast-regress unit-test soc-test soc-regress uvm uvm-regress rtl-mutation regress regress-all report coverage plan curriculum-check clean
 help:
 	@echo 'make bootstrap          Install pinned Linux x86_64 tools locally'
 	@echo 'make test CPU=2 SEED=1   Fast SV regression and independent retirement model'
 	@echo 'make uvm CPU=2 TEST=cpu02_hazard_test SEED=42   UVM with assertions/coverage'
 	@echo 'make regress CPU=2      Fast suite, UVM scenarios, seeds and mutations'
-	@echo 'make regress-all        Run CPU1 and CPU2 regressions sequentially'
+	@echo 'make regress-all        Run CPU1 through CPU4 regressions sequentially'
+	@echo 'make unit-test CPU=3    Exhaustive C decode, iterative M and cache ownership tests'
+	@echo 'make soc-test CPU=4     Execute protected MCU firmware against the SoC'
 	@echo 'make coverage CPU=2     Merge successful UVM coverage and annotate source'
 	@echo 'make report CPU=2       Record checked results and source/log hashes'
 	@echo 'make plan CPU=16        Read that CPU verification suite specification'
 	@echo 'make curriculum-check  Check all 28 lessons and verification plans'
-	@echo 'CPU1 and CPU2 have executable RTL. Other CPU test requests fail explicitly.'
+	@echo 'CPU1 through CPU4 have executable RTL. Later CPU requests fail explicitly.'
 bootstrap:
 	sh tools/bootstrap.sh
 guard:
-	@case '$(CPU)' in 1|01|2|02) ;; *) echo 'CPU$(CPU) RTL and executable verification are not implemented. Use make plan CPU=$(CPU).' >&2; exit 2;; esac
+	@case '$(CPU)' in 1|01|2|02|3|03|4|04) ;; *) echo 'CPU$(CPU) RTL and executable verification are not implemented. Use make plan CPU=$(CPU).' >&2; exit 2;; esac
 lint: guard
-	$(VERILATOR) --lint-only --assert -Wall --top-module $(CORE)_core $(RTL)
+	$(VERILATOR) --lint-only --assert -Wall --top-module $(if $(filter cpu04,$(CORE)),cpu04_soc,$(CORE)_core) $(RTL)
 $(FAST_BIN): $(FAST) | guard
 	@mkdir -p $(BUILD)/fast
 	python3 tools/evidence.py begin-build --cpu $(CPU) --tier fast --binary $(FAST_BIN) --verilator '$(VERILATOR)'
@@ -46,6 +57,25 @@ test: guard lint $(FAST_BIN)
 	sh tools/run-fast.sh $(CORE) $(FAST_BIN) $(BUILD)/results/fast-seed-$(SEED).log +SEED=$(SEED)
 fast-regress: guard lint $(FAST_BIN)
 	sh tools/run-fast-regress.sh $(FAST_BIN) $(BUILD)/results
+$(UNIT_BIN): $(UNIT) | guard
+	@mkdir -p $(BUILD)/unit
+	python3 tools/evidence.py begin-build --cpu $(CPU_NUMBER) --tier unit --binary $(UNIT_BIN) --verilator '$(VERILATOR)'
+	$(VERILATOR) --binary --timing --assert --trace -Wall -j $(JOBS) --top-module $(CORE)_unit_tb --Mdir $(BUILD)/unit -o $(CORE)_unit_tb $(UNIT) > $(BUILD)/unit-build.log 2>&1 || { tail -80 $(BUILD)/unit-build.log; exit 1; }
+	python3 tools/evidence.py finish-build --binary $(UNIT_BIN)
+unit-test: guard $(UNIT_BIN)
+	sh tools/run-unit.sh $(CORE) unit $(UNIT_BIN) $(BUILD)/results/unit.log
+SOC_ASSETS := cores/cpu04/firmware/protected_demo.hex cores/cpu04/firmware/protected_demo.S cores/cpu04/firmware/protected_demo.json cores/cpu04/firmware/build_image.py
+$(SOC_BIN): $(SOC) $(SOC_ASSETS) | guard
+	@mkdir -p $(BUILD)/soc
+	python3 tools/evidence.py begin-build --cpu $(CPU_NUMBER) --tier soc --binary $(SOC_BIN) --verilator '$(VERILATOR)'
+	$(VERILATOR) --binary --timing --assert --trace -Wall -j $(JOBS) --top-module $(CORE)_soc_tb --Mdir $(BUILD)/soc -o $(CORE)_soc_tb $(SOC) > $(BUILD)/soc-build.log 2>&1 || { tail -80 $(BUILD)/soc-build.log; exit 1; }
+	python3 tools/evidence.py finish-build --binary $(SOC_BIN)
+soc-test: guard $(SOC_BIN)
+	sh tools/run-unit.sh $(CORE) soc $(SOC_BIN) $(BUILD)/results/soc-seed-$(SEED)-delay-$(MAX_DELAY).log +SEED=$(SEED) +MAX_DELAY=$(MAX_DELAY)
+soc-regress: guard $(SOC_BIN)
+	sh tools/run-unit.sh $(CORE) soc $(SOC_BIN) $(BUILD)/results/soc-seed-1-delay-7.log +SEED=1 +MAX_DELAY=7
+	sh tools/run-unit.sh $(CORE) soc $(SOC_BIN) $(BUILD)/results/soc-seed-37-delay-31.log +SEED=37 +MAX_DELAY=31
+	sh tools/run-unit.sh $(CORE) soc $(SOC_BIN) $(BUILD)/results/soc-seed-257-delay-0.log +SEED=257 +MAX_DELAY=0
 $(UVM_BIN): $(UVM) | guard
 	@test -f '$(UVM_HOME)/src/uvm_pkg.sv' || { echo 'Missing UVM 2020.3.2. Run make bootstrap or set UVM_HOME.' >&2; exit 2; }
 	@mkdir -p $(BUILD)/uvm
@@ -62,13 +92,17 @@ uvm-regress: guard lint $(UVM_BIN)
 	done
 	sh tools/run-uvm.sh $(CORE)_mutation_test 1 $(UVM_BIN) $(BUILD)
 	@if test '$(CORE)' = cpu02; then sh tools/run-uvm.sh cpu02_fetch_identity_mutation_test 1 $(UVM_BIN) $(BUILD); fi
+	@if test '$(CORE)' = cpu03; then sh tools/run-uvm.sh cpu03_stale_refill_mutation_test 1 $(UVM_BIN) $(BUILD); fi
+	@if test '$(CORE)' = cpu04; then sh tools/run-uvm.sh cpu04_denied_store_mutation_test 1 $(UVM_BIN) $(BUILD); sh tools/run-uvm.sh cpu04_duplicate_mmio_mutation_test 1 $(UVM_BIN) $(BUILD); fi
 rtl-mutation: guard
 	@test '$(CORE)' = cpu02 || { echo 'Automated RTL mutations currently target CPU2. CPU1 checker mutation is in uvm-regress.' >&2; exit 2; }
 	python3 tools/check-cpu02-mutations.py --verilator '$(VERILATOR)' --jobs $(JOBS)
-regress: fast-regress uvm-regress $(if $(filter cpu02,$(CORE)),rtl-mutation) curriculum-check
+regress: fast-regress $(if $(filter cpu03 cpu04,$(CORE)),unit-test) $(if $(filter cpu04,$(CORE)),soc-regress) uvm-regress $(if $(filter cpu02,$(CORE)),rtl-mutation) curriculum-check
 regress-all:
 	$(MAKE) regress CPU=1
 	$(MAKE) regress CPU=2
+	$(MAKE) regress CPU=3
+	$(MAKE) regress CPU=4
 report: guard
 	python3 tools/report-results.py --cpu $(CPU)
 coverage: guard

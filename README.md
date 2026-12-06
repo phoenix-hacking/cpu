@@ -6,13 +6,20 @@ The sequence follows the project's **Comprehensive Architecture Map for the 28-C
 
 ## What is available
 
-**CPU1 and CPU2 are implemented, with recorded passing standalone and UVM campaigns.** CPU1 is the multicycle RV32I baseline; CPU2 adds a five-stage pipeline, operand forwarding, load-use interlocks, precise terminal faults, and cancellation of wrong-path fetches. Both use the independent SystemVerilog architectural reference model on the pinned Verilator toolchain.
+**CPU1 through CPU4 have executable SystemVerilog implementations and independent verification suites.** CPU1 is the multicycle RV32I baseline. CPU2 adds a five-stage pipeline, forwarding, interlocks and precise recovery. CPU3 adds RV32M/C, blocking instruction/data caches and instruction synchronization. CPU4 adds M/U privilege, 16 PMP entries, precise traps/interrupts and a protected MCU platform with UART, GPIO, timer and DMA.
 
-CPU2's fourteen positive UVM runs completed **188 programs and 8,304 checked retirements**. Both intentional checker failures were detected, as were two isolated RTL mutations. The positive campaign hit **69 of 70 defined UVM covergroup bins**; AUIPC remains an open UVM bin despite being checked by the standalone 40-operation suite. Complete functional-cross coverage and formal closure are not claimed.
+| Implemented stage | Standalone campaign | Additional executable evidence |
+|---|---|---|
+| [CPU1](cores/cpu01/validation.md) | 31 scenarios × 4 timing/seed configurations; 40 RV32I categories | 10 positive UVM runs and one checker negative |
+| [CPU2](cores/cpu02/validation.md) | 72 scenarios × 4 configurations; pipeline and RV32I checks | 14 positive UVM runs, two checker negatives and two detected RTL mutations |
+| [CPU3](cores/cpu03/validation.md) | 78 scenarios × 4 configurations; 40 RV32I, 8 M and 26 C families | Exhaustive C decode, arithmetic/cache units, 18 positive UVM runs and two checker negatives |
+| [CPU4](cores/cpu04/validation.md) | 42 protected-core scenarios × 4 configurations | 454 unit checks, three executed SoC firmware configurations, 12 positive UVM runs and three checker negatives |
 
-**CPUs3–28 have individual lessons and verification suite specifications; their RTL and executable suites remain planned.** A plan is never recorded as a passing test. Requesting an unimplemented CPU through `make test CPU=N` fails explicitly. Exercising a named scenario does not establish every coverage bin or formal property in its graduation specification.
+The UVM covergroup results are **68/68** for CPU1, **69/70** for CPU2, **62/80** for CPU3 and **53/102** for CPU4. The validation pages retain the unhit ordinary bins and distinguish them from the broader standalone/unit checks. Ignored and illegal bins are reported separately. These are defined UVM goals, not processor-correctness percentages or complete functional-cross/formal closure.
 
-The [verification guide](docs/verification.md) defines the common methodology, and every stage links its own named scenarios, checkers, assertions, coverage requirements, and exit criteria. Current execution evidence is separated into [CPU1 validation](docs/validation.md) and [CPU2 validation](docs/cpu02-validation.md), with [machine-readable CPU2 evidence](verification/evidence/cpu02.json). No stage is labelled ISA-certified, formally proven, physically implemented, or performance competitive on the basis of these simulations.
+**CPUs5–28 have individual lessons and verification suite specifications; their RTL and executable suites remain planned.** A plan is never recorded as a passing test. Requesting an unimplemented CPU through `make test CPU=N` fails explicitly. Exercising a named scenario does not establish every coverage bin or formal property in its graduation specification.
+
+The [verification guide](docs/verification.md) defines the common methodology. Each CPU owns its RTL, tests, UVM environment, contract and evidence in its own folder. Consult the validation records for [CPU1](cores/cpu01/validation.md), [CPU2](cores/cpu02/validation.md), [CPU3](cores/cpu03/validation.md) and [CPU4](cores/cpu04/validation.md) for measured results and remaining obligations. CPU4 executes the included protected bare-metal firmware; an RTOS port remains a graduation exercise. ISA certification, formal closure and physical implementation require separate evidence.
 
 ## Start here
 
@@ -31,7 +38,18 @@ make uvm CPU=2 TEST=cpu02_hazard_test SEED=1
 make regress CPU=2
 make coverage CPU=2
 make report CPU=2
+
+make regress CPU=3
+make coverage CPU=3
+make report CPU=3
+make regress CPU=4
+make coverage CPU=4
+make report CPU=4
 make regress-all
+
+# The same targets are available from a CPU's own folder.
+make -C cores/cpu03 test SEED=42
+make -C cores/cpu04 soc-test
 ```
 
 Read the [first lab](docs/start-here.md), then the [CPU1 lesson](cores/cpu01/README.md) and [CPU2 pipeline lesson](cores/cpu02/README.md). The validation pages identify which commands have recorded passing runs; listing a command does not claim coverage closure. `make plan CPU=16` prints the vector processor's verification specification. `make help` lists the supported commands.
@@ -88,12 +106,16 @@ Use the [assessment rubric](docs/assessment.md). Bigger queues and wider issue a
 
 | Path | Purpose |
 |---|---|
-| `cores/cpuNN/` | A lesson and stage-specific verification specification |
-| `rtl/` | Implemented CPU1/CPU2 cores and shared RV32I decoder/ALU |
-| `tb/` | Independent RV32I model and standalone CPU1/CPU2 regressions |
-| `verification/uvm/` | Real UVM classes, interfaces, monitors, coverage, and tests |
-| `verification/cpu01-contract.md`, `verification/cpu02-contract.md` | Each implemented core's memory, reset, trap, retirement and observation contract |
-| `docs/` | Getting started, architecture, history, verification, evidence, source interpretation |
+| `cores/cpuNN/README.md` | The CPU's lesson and implementation guide |
+| `cores/cpuNN/rtl/` | RTL introduced at that stage; later CPUs reuse earlier modules explicitly |
+| `cores/cpuNN/tb/` | Independent architectural extensions and standalone/unit/SoC tests |
+| `cores/cpuNN/verification/uvm/` | The CPU's UVM classes, interfaces, monitors, assertions, coverage and tests |
+| `cores/cpuNN/verification/` | Implementation contract, executable scenario mapping and recorded evidence |
+| `cores/cpuNN/validation.md` | Measured results and remaining verification/qualification work |
+| `cores/cpu04/firmware/` | Executed protected-platform demonstration and its source/image provenance |
+| `shared/rtl/` | Reused RV32I decoder and ALU |
+| `verification/` | Cross-curriculum verification policy and the 28-stage suite index |
+| `docs/` | Getting started, architecture, history, verification and source interpretation |
 | `curriculum/` | Stage and source provenance manifests |
 | `tools/` | Reproducible bootstrap and regression orchestration |
 

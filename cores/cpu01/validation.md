@@ -1,8 +1,8 @@
 # CPU1 validation record
 
-This records measured CPU1 results from 2026-12-05. The [machine-readable evidence](../verification/evidence/cpu01.json) contains source hashes, test identities, counts, and log hashes. The [GitHub workflow](../.github/workflows/verify.yml) reproduces the regression and preserves its logs and coverage. A workflow definition is not itself evidence of a successful remote run; inspect the actual run for that revision.
+This records measured CPU1 results from 2026-12-05. The [machine-readable evidence](verification/evidence/summary.json) contains source hashes, test identities, counts, and log hashes. The [GitHub workflow](../../.github/workflows/verify.yml) reproduces the regression and preserves its logs and coverage. A workflow definition is not itself evidence of a successful remote run; inspect the actual run for that revision.
 
-CPU2 now has its own [validation report](cpu02-validation.md) and [machine-readable evidence](../verification/evidence/cpu02.json). The historical CPU1 measurements below remain a separate record. Commands without a `CPU` argument select CPU1; the explicit contemporary form is `CPU=1`.
+CPU2 now has its own [validation report](../cpu02/validation.md) and [machine-readable evidence](../cpu02/verification/evidence/summary.json). The historical CPU1 measurements below remain a separate record. Commands without a `CPU` argument select CPU1; the explicit contemporary form is `CPU=1`.
 
 ## Toolchain and commands
 
@@ -76,4 +76,4 @@ These requirements have partial executable evidence, not automatic full graduati
 
 CPU1 uses a terminal teaching execution environment. Privileged CSRs, interrupts, M/C/F/D/V extensions, caches, MMU, SMP and Linux are later curriculum work. No ISA certification, formal proof, four-state X-propagation study, CDC/RDC analysis, synthesis/PPA result, FPGA result, or silicon result is asserted here.
 
-CPU2 implements an overlapping RV32I pipeline with separate instruction/data interfaces and executable verification. Its measured results and remaining obligations belong to [the CPU2 validation record](cpu02-validation.md). CPUs3–28 retain detailed lessons and suite specifications; their RTL and executable verification remain planned.
+CPU2 implements an overlapping RV32I pipeline with separate instruction/data interfaces and executable verification. Its measured results and remaining obligations belong to [the CPU2 validation record](../cpu02/validation.md). CPUs5–28 retain detailed lessons and suite specifications; their RTL and executable verification remain planned.

@@ -1,15 +1,15 @@
 # CPU2 executable standalone regression
 
-This document maps [`tb/cpu02_tb.sv`](../tb/cpu02_tb.sv) to the CPU2 curriculum's
+This document maps [`cores/cpu02/tb/cpu02_tb.sv`](../tb/cpu02_tb.sv) to the CPU2 curriculum's
 stable requirement IDs. The executable suite preserves CPU1's RV32I teaching EEI
 and adds actual pipeline checks. It does **not** claim that the entire future
-UVM/formal graduation plan is closed; see the [full plan](../cores/cpu02/verification.md)
+UVM/formal graduation plan is closed; see the [full plan](../verification.md)
 and the separate UVM results for their scope.
 
 ## Independent checking
 
 The architectural oracle is the **unchanged**
-[`cpu01_ref_pkg::cpu01_reference`](../tb/cpu01_ref_pkg.sv). It executes original
+[`cpu01_ref_pkg::cpu01_reference`](../../cpu01/tb/cpu01_ref_pkg.sv). It executes original
 instructions in program order without calling the DUT decoder, ALU, forwarding,
 or stage-control logic. Every complete retirement record is compared, including
 PC, next PC, original instruction, order, destination write, memory address/masks,
@@ -99,8 +99,8 @@ The repository's CPU2 make targets select this bench. For a direct build:
 mkdir -p build/cpu02/fast
 .tools/python/verilator/bin/verilator --binary --timing --assert --trace -Wall \
   -j 2 --top-module cpu02_tb --Mdir build/cpu02/fast -o cpu02_tb \
-  rtl/cpu01_pkg.sv rtl/cpu02_pkg.sv rtl/rv32i_decode.sv rtl/rv32i_alu.sv \
-  rtl/cpu02_core.sv tb/cpu01_ref_pkg.sv tb/cpu02_tb.sv
+  cores/cpu01/rtl/cpu01_pkg.sv cores/cpu02/rtl/cpu02_pkg.sv shared/rtl/rv32i_decode.sv shared/rtl/rv32i_alu.sv \
+  cores/cpu02/rtl/cpu02_core.sv cores/cpu01/tb/cpu01_ref_pkg.sv cores/cpu02/tb/cpu02_tb.sv
 build/cpu02/fast/cpu02_tb +SEED=1
 build/cpu02/fast/cpu02_tb +SEED=42
 build/cpu02/fast/cpu02_tb +SEED=1 +NO_STALLS
@@ -131,7 +131,7 @@ failed at the intended architectural comparison. Initial review logs are under
 `build/cpu02/results/standalone-review-*.log`; generated build logs are disposable,
 so retain their summaries and source hashes with repository evidence for a release.
 
-The reusable [`check-cpu02-mutations.py`](../tools/check-cpu02-mutations.py)
+The reusable [`check-cpu02-mutations.py`](../../../tools/check-cpu02-mutations.py)
 builds an unmodified baseline and two isolated RTL copies: older-WB forwarding
 priority over younger MEM, and an IF/ID kill incorrectly gated by readiness.
 It requires a successful build followed by a specific architectural or data-side-effect
@@ -144,7 +144,7 @@ python3 tools/check-cpu02-mutations.py
 ```
 
 The default report is `build/cpu02/results/rtl-mutations.json`; the initial
-review snapshot is [cpu02-mutations.json](evidence/cpu02-mutations.json).
+review snapshot is [cpu02-mutations.json](evidence/rtl-mutations.json).
 That snapshot records a passing unmodified baseline and **2/2 detected RTL
 mutations**. Both mutant builds succeeded under `-Wall`; both executions failed
 at `Architectural retirement mismatch`. The report includes the original source

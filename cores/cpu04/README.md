@@ -1,16 +1,30 @@
 # CPU4 — Protected MCU SoC
 
-**Status: curriculum defined; RTL not implemented.** **Prerequisite:** [CPU3](../cpu03/README.md). **Next:** [CPU5](../cpu05/README.md). Follow the [source provenance](../../docs/sources.md) and [common assessment gates](../../docs/assessment.md).
+**Status: RTL and executable verification implemented; full graduation and verification closure are not claimed.** **Prerequisite:** [CPU3](../cpu03/README.md). **Next:** [CPU5](../cpu05/README.md). Follow the [source provenance](../../docs/sources.md) and [common assessment gates](../../docs/assessment.md).
+
+
+## Work in this CPU folder
+
+The [implementation contract](verification/contract.md) defines the supported machine; the [executed-scenario map](verification/tests.md) connects tests to the lesson; the [validation record](validation.md) separates measured results from remaining work.
+
+| Folder | What to inspect |
+|---|---|
+| `rtl/` | The mechanisms introduced by this CPU |
+| `tb/` | Independent SystemVerilog reference and executable tests |
+| `verification/uvm/` | UVM sequences, passive monitors, scoreboards and coverage |
+| `verification/` | Contract, scenario mapping and machine-readable evidence |
 
 ## The previous limitation
 
-CPU3 executes programs efficiently but lacks a complete protected platform. CPU4 must run firmware and an RTOS, handle timer and device events, isolate less-trusted code, and allow a DMA engine to share memory. The hard problem changes from executing one instruction correctly to preserving a coherent machine state while independent agents act.
+CPU3 executes programs efficiently but lacks a complete protected platform. The complete CPU4 graduation target includes firmware and an RTOS. The implemented baseline handles timer and device events, isolates less-trusted code, and allows a DMA engine to share memory. The hard problem changes from executing one instruction correctly to preserving consistent architectural state while independent agents act.
 
 The chosen scope includes machine and user privilege, the required CSR operations, PMP, precise trap entry/return, a timer, interrupt aggregation, UART/GPIO, DMA, interconnect and defined reset behavior. A debug transport is a separate specified feature; debug wires alone do not imply RISC-V Debug Specification compliance.
 
+The current [firmware demonstration](firmware/README.md) executes protected user code, precise traps, timer-driven WFI wakeup, UART output and DMA. It is bare-metal firmware; the RTOS graduation gate below remains open.
+
 ## State, control and a worked trap
 
-Ordinary instructions change general-purpose state. CSR instructions and trap entry additionally change privilege and interrupt-control state. Treat these as architectural operations with explicit ordering. On a trap, capture the faulting or interrupted architectural position, select its cause, record required diagnostic information and redirect to the configured handler. The [privileged architecture](https://docs.riscv.org/reference/isa/v20260120/priv/priv-index.html) governs CSR and trap behavior.
+Ordinary instructions change general-purpose state. CSR instructions and trap entry additionally change privilege and interrupt-control state. Treat these as architectural operations with explicit ordering. On a trap, capture the faulting or interrupted architectural position, select its cause, record required diagnostic information and redirect to the configured handler. The [privileged architecture](https://docs.riscv.org/reference/isa/v20250508/priv/priv-index.html) governs CSR and trap behavior.
 
 Suppose user code executes a load from an allowed buffer, followed by a store into a protected control region. The load retires. The PMP check rejects the store before the device receives it. The handler observes the store's PC and cause; the protected location is unchanged. Returning from the handler must restore the specified privilege/interrupt state, not merely jump to a saved address.
 

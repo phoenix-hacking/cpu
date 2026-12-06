@@ -2,7 +2,7 @@
 
 A load changes character throughout this curriculum. In CPU1 it owns the only outstanding memory transaction. By CPU11 it may wait for translation, merge into a cache miss, consume forwarded store bytes, finish before older instructions, and then be replayed. Later it competes with prefetches and other cores. The common design problem is preserving **identity, permission, ownership, and visibility** while increasing concurrency.
 
-This companion turns six supplied reports into design and verification requirements. The [source review ledger](source-read-memory.md) records the complete reading and qualifications. The later mechanisms below are curriculum work; the executable baseline and its verified scope are documented in the [CPU1 contract](../verification/cpu01-contract.md).
+This companion turns six supplied reports into design and verification requirements. The [source review ledger](source-read-memory.md) records the complete reading and qualifications. The later mechanisms below are curriculum work; the executable baseline and its verified scope are documented in the [CPU1 contract](../cores/cpu01/verification/contract.md).
 
 ## CPU3: a cache miss has a lifetime
 

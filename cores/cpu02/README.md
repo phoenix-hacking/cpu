@@ -1,6 +1,6 @@
 # CPU2 — Five-stage pipeline
 
-**Status: RTL, standalone and UVM suites implemented, with recorded passing campaigns; complete verification closure is not claimed.** CPU2 preserves CPU1's RV32I terminal execution environment while overlapping instructions through five stages. The [validation record](../../docs/cpu02-validation.md) and [execution evidence](../../verification/evidence/cpu02.json) identify measured results and remaining obligations. **Prerequisite:** [CPU1](../cpu01/README.md). **Next:** [CPU3](../cpu03/README.md), which remains planned.
+**Status: RTL, standalone and UVM suites implemented, with recorded passing campaigns; complete verification closure is not claimed.** CPU2 preserves CPU1's RV32I terminal execution environment while overlapping instructions through five stages. The [validation record](validation.md) and [execution evidence](verification/evidence/summary.json) identify measured results and remaining obligations. **Prerequisite:** [CPU1](../cpu01/README.md). **Next:** [CPU3](../cpu03/README.md).
 
 ## Run and inspect the implementation
 
@@ -12,7 +12,7 @@ make coverage CPU=2
 make report CPU=2
 ```
 
-The [core](../../rtl/cpu02_core.sv) uses the shared RV32I decoder and ALU, the [CPU1 retirement record](../../rtl/cpu01_pkg.sv), and a [pipeline observation record](../../rtl/cpu02_pkg.sv). The [standalone testbench](../../tb/cpu02_tb.sv) checks it against the unchanged [sequential SystemVerilog interpreter](../../tb/cpu01_ref_pkg.sv). Read the [CPU2 executable contract](../../verification/cpu02-contract.md) for exact request, reset, fault and observation semantics. Keep the [source provenance](../../docs/sources.md), [actual PDF audit](../../docs/source-pdf-update.md), and [assessment gates](../../docs/assessment.md) alongside this lesson.
+The [core](rtl/cpu02_core.sv) uses the shared RV32I decoder and ALU, the [CPU1 retirement record](../cpu01/rtl/cpu01_pkg.sv), and a [pipeline observation record](rtl/cpu02_pkg.sv). The [standalone testbench](tb/cpu02_tb.sv) checks it against the unchanged [sequential SystemVerilog interpreter](../cpu01/tb/cpu01_ref_pkg.sv). Read the [CPU2 executable contract](verification/contract.md) for exact request, reset, fault and observation semantics. Keep the [source provenance](../../docs/sources.md), [actual PDF audit](../../docs/source-pdf-update.md), and [assessment gates](../../docs/assessment.md) alongside this lesson.
 
 ## The previous bottleneck
 
@@ -66,6 +66,6 @@ Measure IPC, load-use stalls, branch penalty, occupancy and achieved clock timin
 
 Graduate when the CPU1 software/EEI contract is preserved, adversarial control-flow tests pass, and every stage's stall/kill priority can be explained from a waveform. Explain why a load can block its consumer but not necessarily independent work, why correct forwarding chooses the youngest older producer, and why precise exceptions constrain store timing. CPU3 will expose the next bottleneck: frequent trips to slow memory.
 
-The [stage verification plan](verification.md) retains twelve stable scenario IDs. Recorded standalone execution exercises every named ID, the 40 RV32I base operations, and 13 illegal-encoding classes; detailed counts and seeds belong to the [validation record](../../docs/cpu02-validation.md). Named-scenario and operation counts are not complete functional-cross coverage or formal proof. The remaining graduation obligations require explicit evidence.
+The [stage verification plan](verification.md) retains twelve stable scenario IDs. Recorded standalone execution exercises every named ID, the 40 RV32I base operations, and 13 illegal-encoding classes; detailed counts and seeds belong to the [validation record](validation.md). Named-scenario and operation counts are not complete functional-cross coverage or formal proof. The remaining graduation obligations require explicit evidence.
 
 The recorded UVM campaign passed fourteen positive runs at seeds1 and42, completing 188 programs and comparing 8,304 retirements. Both retirement-value and fetch-ownership checker negatives were detected. It hit 69 of 70 defined covergroup bins: `retire_cg.operation.auipc` remains unhit in UVM, while AUIPC is exercised by the standalone suite. These defined bins do not exhaust the planned interaction crosses. The separate RTL-mutation campaign detected both forwarding-priority and kill-versus-stall defects.

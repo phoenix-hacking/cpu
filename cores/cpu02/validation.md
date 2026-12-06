@@ -1,8 +1,8 @@
 # CPU2 validation record
 
-CPU2 implements a five-stage, in-order RV32I pipeline while preserving CPU1's architectural retirement and terminal execution-environment contract. This page records measured execution, the checks supporting it, and the remaining qualification gates. The [machine-readable results](../verification/evidence/cpu02.json) identify source hashes, tool versions, test names, seeds, counts and log hashes. [RTL mutation evidence](../verification/evidence/cpu02-mutations.json) records deliberately broken isolated implementations and their checker failures.
+CPU2 implements a five-stage, in-order RV32I pipeline while preserving CPU1's architectural retirement and terminal execution-environment contract. This page records measured execution, the checks supporting it, and the remaining qualification gates. The [machine-readable results](verification/evidence/summary.json) identify source hashes, tool versions, test names, seeds, counts and log hashes. [RTL mutation evidence](verification/evidence/rtl-mutations.json) records deliberately broken isolated implementations and their checker failures.
 
-The checked implementation and tests are SystemVerilog. Python and shell orchestrate builds and record evidence; they do not implement the CPU or its architectural oracle. Read the [interface contract](../verification/cpu02-contract.md), [lesson](../cores/cpu02/README.md), and [test mapping](../verification/cpu02-tests.md) alongside this record.
+The checked implementation and tests are SystemVerilog. Python and shell orchestrate builds and record evidence; they do not implement the CPU or its architectural oracle. Read the [interface contract](verification/contract.md), [lesson](README.md), and [test mapping](verification/tests.md) alongside this record.
 
 ## Reproduction and toolchain
 
@@ -15,9 +15,9 @@ make coverage CPU=2
 make report CPU=2
 ```
 
-`make regress CPU=2` runs four standalone configurations, the UVM scenarios at seeds 1 and 42, two specific expected-failure UVM checker tests, two actual RTL mutation experiments, and curriculum checks. `make regress-all` also retains CPU1's regression. CPU3–28 requests fail explicitly because those cores are not implemented.
+`make regress CPU=2` runs four standalone configurations, the UVM scenarios at seeds 1 and 42, two specific expected-failure UVM checker tests, two actual RTL mutation experiments, and curriculum checks. `make regress-all` also runs CPU1, CPU3 and CPU4. CPU5–28 requests fail explicitly because those cores are not implemented.
 
-CPU2 logs and reports are under `build/cpu02/results/`; successful coverage databases are under `build/cpu02/coverage/`. RTL mutation build/run logs are under `build/cpu02/mutations/`. The [CI workflow](../.github/workflows/verify.yml) runs CPU1 and CPU2 as separate matrix jobs and preserves logs and coverage artifacts. A workflow definition does not establish that a particular remote run passed; inspect the run associated with its commit.
+CPU2 logs and reports are under `build/cpu02/results/`; successful coverage databases are under `build/cpu02/coverage/`. RTL mutation build/run logs are under `build/cpu02/mutations/`. The [CI workflow](../../.github/workflows/verify.yml) runs CPU1 and CPU2 as separate matrix jobs and preserves logs and coverage artifacts. A workflow definition does not establish that a particular remote run passed; inspect the run associated with its commit.
 
 The build rules snapshot their inputs and validate that they remain unchanged before recording the executable's SHA-256. Every accepted run binds that build to its runner scripts, command, log and coverage hashes. Reporting and coverage merging reject stale or mixed identities. A successful process exit alone cannot pass the standalone or UVM runners: each requires its complete checked-work summary. Checked-in development evidence may name the preceding Git revision with an uncommitted-tree flag; its source hashes identify the exact tested code, while each fresh CI report names the published commit.
 
@@ -109,6 +109,6 @@ The blocking in-order MEM stage prevents younger data operations from passing an
 
 CPU2 preserves the 40-operation RV32I teaching execution environment: no privileged CSR/interrupt implementation, caches, MMU, M/C/F/D/V extensions, SMP or OS boot. The common normative ISA pin remains the manifest's 20250508 release; attachment dates do not silently change it.
 
-The [PDF audit](source-pdf-update.md) checked all 21 newly attached exports, comprising 666 pages, against the previously read source bodies. The canonical CPU2 architecture and verification rows and revised recovery report do not require a different CPU2 architecture. Clipped wide PDF tables are documented, with complete recovered report text retained as the source for truncated content.
+The [PDF audit](../../docs/source-pdf-update.md) checked all 21 newly attached exports, comprising 666 pages, against the previously read source bodies. The canonical CPU2 architecture and verification rows and revised recovery report do not require a different CPU2 architecture. Clipped wide PDF tables are documented, with complete recovered report text retained as the source for truncated content.
 
-No ISA certification, complete functional/code coverage, formal proof, four-state X-propagation analysis, CDC/RDC result, synthesis timing/PPA, FPGA result or silicon result is claimed. Those require separate evidence. CPU3–28 retain their lessons and verification plans and remain unimplemented.
+No ISA certification, complete functional/code coverage, formal proof, four-state X-propagation analysis, CDC/RDC result, synthesis timing/PPA, FPGA result or silicon result is claimed. Those require separate evidence. CPU5–28 retain their lessons and verification plans and remain unimplemented.

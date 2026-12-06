@@ -112,22 +112,63 @@ def _document(path: Path, kind: str) -> dict[str, Any]:
 
 
 def _sources(cpu: int, tier: str) -> list[Path]:
-    if cpu not in (1, 2) or tier not in ("fast", "uvm"):
-        raise EvidenceError("build CPU must be 1 or 2 and tier must be fast or uvm")
+    if cpu not in (1, 2, 3, 4) or tier not in ("fast", "uvm", "unit", "soc"):
+        raise EvidenceError("unsupported build CPU or verification tier")
+    if (tier == "unit" and cpu not in (3, 4)) or (tier == "soc" and cpu != 4):
+        raise EvidenceError("this CPU has no executable suite for the selected tier")
     core = f"cpu{cpu:02d}"
     # These are the compilation units in Makefile FAST/UVM, in compile order.
-    files = ["rtl/cpu01_pkg.sv", "rtl/rv32i_decode.sv", "rtl/rv32i_alu.sv"]
+    if tier == "unit":
+        if cpu == 4:
+            files = ["cores/cpu04/rtl/" + name for name in
+                     ("cpu04_pkg.sv", "cpu04_csr.sv", "cpu04_pmp.sv",
+                      "cpu04_peripherals.sv", "cpu04_fabric.sv")]
+        else:
+            files = ["cores/cpu01/rtl/cpu01_pkg.sv", "cores/cpu02/rtl/cpu02_pkg.sv",
+                     "cores/cpu03/rtl/cpu03_pkg.sv", "cores/cpu03/tb/cpu03_ref_pkg.sv",
+                     "cores/cpu03/rtl/rv32c_decode.sv", "cores/cpu03/rtl/rv32m_iterative.sv",
+                     "cores/cpu03/rtl/cpu03_cache.sv"]
+        files.append(f"cores/{core}/tb/{core}_unit_tb.sv")
+        return [ROOT / name for name in files]
+    if cpu >= 3:
+        files = ["cores/cpu01/rtl/cpu01_pkg.sv", "cores/cpu02/rtl/cpu02_pkg.sv", "cores/cpu03/rtl/cpu03_pkg.sv"]
+        if cpu == 4:
+            files.append("cores/cpu04/rtl/cpu04_pkg.sv")
+        files += ["shared/rtl/rv32i_decode.sv", "shared/rtl/rv32i_alu.sv", "cores/cpu03/rtl/rv32c_decode.sv",
+                  "cores/cpu03/rtl/rv32m_iterative.sv", "cores/cpu03/rtl/cpu03_cache.sv",
+                  "cores/cpu03/rtl/cpu03_pipeline.sv", "cores/cpu03/rtl/cpu03_system.sv"]
+        if cpu == 4:
+            files += ["cores/cpu04/rtl/cpu04_csr.sv", "cores/cpu04/rtl/cpu04_pmp.sv", "cores/cpu04/rtl/cpu04_peripherals.sv",
+                      "cores/cpu04/rtl/cpu04_fabric.sv", "cores/cpu04/rtl/cpu04_soc.sv"]
+        files += [f"cores/{core}/rtl/{core}_core.sv", "cores/cpu03/tb/cpu03_ref_pkg.sv"]
+        if cpu == 4:
+            files.append("cores/cpu04/tb/cpu04_ref_pkg.sv")
+        if tier == "uvm":
+            files += ["cores/cpu03/verification/uvm/cpu03_uvm_if.sv",
+                      "cores/cpu01/verification/uvm/cpu01_program_pkg.sv",
+                      "cores/cpu03/verification/uvm/cpu03_uvm_pkg.sv"]
+            if cpu == 4:
+                files += ["cores/cpu04/verification/uvm/cpu04_state_if.sv", "cores/cpu04/verification/uvm/cpu04_uvm_pkg.sv"]
+            files.append(f"cores/{core}/verification/uvm/{core}_uvm_top.sv")
+        else:
+            suffix = "" if tier == "fast" else f"_{tier}"
+            files.append(f"cores/{core}/tb/{core}{suffix}_tb.sv")
+        if tier == "soc":
+            files += [f"cores/{core}/firmware/{name}" for name in
+                      ("protected_demo.hex", "protected_demo.S", "protected_demo.json", "build_image.py")]
+        return [ROOT / name for name in files]
+    files = ["cores/cpu01/rtl/cpu01_pkg.sv", "shared/rtl/rv32i_decode.sv", "shared/rtl/rv32i_alu.sv"]
     if cpu == 2:
-        files.append("rtl/cpu02_pkg.sv")
-    files.extend([f"rtl/{core}_core.sv", "tb/cpu01_ref_pkg.sv"])
+        files.append("cores/cpu02/rtl/cpu02_pkg.sv")
+    files.extend([f"cores/{core}/rtl/{core}_core.sv", "cores/cpu01/tb/cpu01_ref_pkg.sv"])
     if tier == "fast":
-        files.append(f"tb/{core}_tb.sv")
+        files.append(f"cores/{core}/tb/{core}_tb.sv")
     else:
         files.extend([
-            f"verification/uvm/{core}_uvm_if.sv",
-            "verification/uvm/cpu01_program_pkg.sv",
-            f"verification/uvm/{core}_uvm_pkg.sv",
-            f"verification/uvm/{core}_uvm_top.sv",
+            f"cores/{core}/verification/uvm/{core}_uvm_if.sv",
+            "cores/cpu01/verification/uvm/cpu01_program_pkg.sv",
+            f"cores/{core}/verification/uvm/{core}_uvm_pkg.sv",
+            f"cores/{core}/verification/uvm/{core}_uvm_top.sv",
         ])
     return [ROOT / name for name in files]
 
@@ -342,8 +383,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     begin = commands.add_parser("begin-build", help="snapshot inputs and invalidate an earlier build stamp")
-    begin.add_argument("--cpu", type=int, choices=(1, 2), required=True)
-    begin.add_argument("--tier", choices=("fast", "uvm"), required=True)
+    begin.add_argument("--cpu", type=int, choices=(1, 2, 3, 4), required=True)
+    begin.add_argument("--tier", choices=("fast", "uvm", "unit", "soc"), required=True)
     begin.add_argument("--binary", type=Path, required=True)
     begin.add_argument("--verilator", required=True)
     begin.add_argument("--uvm-home", type=Path)

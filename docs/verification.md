@@ -2,7 +2,7 @@
 
 Verification grows with the architecture. UVM supplies reusable components and test control; it does not supply a CPU correctness oracle or make a design verified by itself. The course combines architectural comparison, passive protocol checking, constrained random stimulus, SystemVerilog assertions, functional coverage, targeted mutations, and explicit completion accounting.
 
-**Implemented RTL, standalone and UVM execution:** CPU1 and CPU2, with recorded passing campaigns. **Specified future suites:** CPUs3–28. Consult the separate [CPU1](validation.md) and [CPU2](cpu02-validation.md) validation records for measured evidence. Each `cores/cpuNN/verification.md` contains stable scenario identifiers and the stimulus, expected behavior, observations and coverage needed for that stage. The [suite index](../verification/suite-index.json) distinguishes executable scenario evidence from graduation closure.
+**Implemented RTL, standalone tests, and UVM environments:** CPU1–CPU4. CPU3 also has arithmetic/compressed/cache units; CPU4 adds CSR/PMP/peripheral units and complete-SoC firmware execution. **Specified future suites:** CPUs5–28. Consult the separate [CPU1](../cores/cpu01/validation.md), [CPU2](../cores/cpu02/validation.md), [CPU3](../cores/cpu03/validation.md), and [CPU4](../cores/cpu04/validation.md) records for measured evidence and remaining obligations. Each `cores/cpuNN/verification.md` contains stable scenario identifiers and the stimulus, expected behavior, observations and coverage needed for that stage. Its `verification/tests.md` maps implemented checks to those requirements. The [suite index](../verification/suite-index.json) distinguishes executable evidence from graduation closure.
 
 ## Independent checks at independent boundaries
 
@@ -21,7 +21,7 @@ flowchart TD
 
 The memory responder and reference model have separate byte memories. The reference model decodes instructions independently of the RTL decoder. A shared trace type is an interface definition; sharing the DUT's execution function would undermine independence. Passive monitors observe transfers, not the driver's intentions.
 
-At CPU1, check complete retirement records and observed memory transactions. CPU2 adds checks at accepted data requests, accepted fetch ownership and pipeline admission/kill boundaries, because several instructions can overlap. At later stages add independent cache, translation, coherence, vector and DRAM observers. A correct retirement result does not excuse a speculative MMIO write, duplicate fabric completion or illegal DRAM command.
+At CPU1, check complete retirement records and observed memory transactions. CPU2 adds accepted data requests, accepted fetch ownership and pipeline admission/kill boundaries because several instructions overlap. CPU3 adds cache ownership, byte-addressed instruction assembly, and physical memory that can lag architectural stores. CPU4 adds complete architectural CSR state, protection before side effects, precise asynchronous events, and independent device/DMA observers. Later stages add translation, coherence, vector and DRAM checks. A correct retirement result does not excuse a speculative MMIO write, duplicate fabric completion or illegal DRAM command.
 
 ## Suite layers
 
@@ -31,6 +31,7 @@ At CPU1, check complete retirement records and observed memory transactions. CPU
 | Protocol and accounting | Valid/ready stability, no lost/duplicate requests, bounded resources, reset cancellation | CPU1 onward |
 | Timing interactions | Backpressure, delayed completion, same-cycle events, reset/fault overlap | CPU1 onward |
 | Pipeline and recovery | Forwarding priority, stalls, redirects, oldest fault, squash immunity | CPU2 onward |
+| Cached instruction/data supply | Dirty ownership, refill completion, errors, compressed boundaries, FENCE.I publication | CPU3 onward |
 | Privilege and translation | Permission, fault attribution, interrupts, invalidation, stale replies | CPU4/5 onward |
 | Shared memory | Ownership, atomics, legal weak-memory outcomes, progress assumptions | CPU6 onward |
 | Speculation and lifetime | Rename/free-list conservation, ROB order, LSQ validation, late results | CPU8–15 onward |
@@ -80,11 +81,35 @@ The instruction monitor independently assigns an ID and PC to each accepted fetc
 
 The two passive one-credit bus monitors process an old response before a new request on the same rising edge, conserving accepted/responded/canceled work independently for instruction and data ports. At completion, every driver-memory byte is compared with the reference's independently computed final state. These boundaries catch errors that retirement-value comparison alone can miss.
 
-`make uvm-regress CPU=2` selects seven positive tests at seeds1 and42 and both checker negatives. The expected-failure policy requires exactly one intended fatal, zero errors and no completed-program summary; negative-test coverage is excluded. The separate `make rtl-mutation CPU=2` target builds isolated forwarding-priority and kill-versus-stall defects against the unchanged reference. Its captured campaign detected both. These DUT mutants and monitor-corruption tests exercise different boundaries; they do not establish universal defect detection. See [CPU2's validation record](cpu02-validation.md) for source-bound results.
+`make uvm-regress CPU=2` selects seven positive tests at seeds1 and42 and both checker negatives. The expected-failure policy requires exactly one intended fatal, zero errors and no completed-program summary; negative-test coverage is excluded. The separate `make rtl-mutation CPU=2` target builds isolated forwarding-priority and kill-versus-stall defects against the unchanged reference. Its captured campaign detected both. These DUT mutants and monitor-corruption tests exercise different boundaries; they do not establish universal defect detection. See [CPU2's validation record](../cores/cpu02/validation.md) for source-bound results.
 
 The recorded CPU2 campaign passed all fourteen positive UVM runs with zero errors and fatals, completing **188 programs and 8,304 compared retirements**. Both checker negatives produced their intended rejection. These results are checked executions under the recorded configuration, not proof over every legal instruction stream or timing schedule.
 
 CPU2's UVM random test is structured random stimulus, not the paired-image metamorphic experiment specified by CPU02-V011. The standalone suite supplies that experiment. Likewise, the four UVM reset trigger classes complement the standalone suite's ten reset-phase scenarios; they are not proof of every simultaneous reset/response/redirect combination.
+
+## CPU3: preserve meaning while ownership moves
+
+CPU3's whole-core suite extends the independent architectural oracle to RV32IMC and Zifencei. Original compressed encodings and instruction lengths survive retirement, and fetch errors preserve the original PC even when the failed half lies in a different cache line. M arithmetic is checked against separately authored full-width SystemVerilog arithmetic, with explicit zero-divisor and signed-overflow cases. The model does not call the DUT decompressor or iterative arithmetic unit.
+
+The external memory agent, architectural reference, and UVM physical-memory prediction have separate storage. A retired store can update architectural bytes while the external copy remains old. Accepted cache writebacks require a retired dirty owner and independently correct data before the endpoint can apply their effects. Successful word responses populate a four-beat ledger; only complete writebacks discharge dirty ownership. A final FENCE.I makes the normal test epilogue's full byte-memory comparison meaningful.
+
+Refill installation has a different obligation: a live miss owner, four successful aligned read responses, and the current independently tracked invalidation generation. An error or invalidation cannot silently turn partial old data into a complete new line. The controlled stale-generation checker negative waits for a real invalidation, then misreports an old generation at an install and requires `CPU03_REFILL_OWNER`. This demonstrates sensitivity of that boundary without claiming that the unmodified cache generated the defect.
+
+The 78-program standalone suite gates all 40 base operations, eight M operations, 26 integer compressed families, 13 adapted illegal-encoding cases, and CPU03-V001–V012. Its separate units exhaust the 49,152 compressed-quadrant halfwords and exercise arithmetic abort/reset plus cache error/reset states. Exhaustive compressed decoding is not exhaustive instruction-stream or cache verification. The UVM environment supplies reusable constrained stimulus, passive monitors, covergroups, and nine positive test classes; its compressed program subset is smaller than the standalone/unit enumeration. [CPU3's test map](../cores/cpu03/verification/tests.md) explains the distinction.
+
+Uncached transactions do not allocate lines. The standalone bench authorizes device requests against an independent execution plan; UVM additionally checks accepted/completed ownership, retired-store effect counts, and final bytes. These checks are needed because duplicate writes can be invisible in a final-memory comparison. The self-modifying-code program executes an old function, changes its bytes through D-cache, runs FENCE.I, and requires the new instruction to execute.
+
+## CPU4: independently check the protected architectural boundary
+
+CPU4's reference extends CPU3 with CSR instruction semantics, WARL policy, machine/user state, PMP, trap entry, MRET, and interrupt eligibility/priority. Physical clock ticks and externally driven time/IRQ inputs enter that model independently of retirement. The testbench compares the entire CSR snapshot every active clock, including counter changes during stalls and debug halt. It never uses a DUT CSR readback as the expected answer.
+
+The 42 protected-core programs exercise actual CSR instructions through the cached pipeline. They check six CSR forms, suppression and read-only legality, counter writes/rollover/inhibition, older-store preservation and younger-store killing around faults, nested software-managed trap state, MRET to user mode, three active PMP range forms, locked/overlapping regions, denied device traffic, DIV/IRQ overlap, enable re-evaluation, synchronous-fault priority, WFI wake, boundary debug, and cold reset. Their non-vacuity gate covers CPU04-V001–V006, V011, and V012. [The scenario map](../cores/cpu04/verification/tests.md) assigns peripheral scenarios V007–V010 to the executables that actually instantiate those devices.
+
+PMP permission is checked before each architectural demand. Whole-line permission additionally decides whether allocation is allowed; a legal small-region access can bypass the cache. The checker must not label that bypass store as a dirty cached line. CPU4 deliberately serializes CSR, MRET, and WFI operations with cache maintenance, so tests of a policy update must describe that real behavior rather than claim a line remained valid across an invalidating transition.
+
+The unit suite drives CSR/PMP and actual peripheral/fabric ports, including FIFO backpressure, timer rollover, DMA descriptor validation, a separate DMA firewall, write errors, reset ownership, and round-robin arbitration. The SoC suite runs the declared bare-metal firmware image through the connected CPU, peripherals, and DMA. It independently verifies architectural events, every-cycle CSR state, expected device reads/effects, DMA payloads, console bytes, actual WFI sleep, and debug stepping. A polling loop can retire a different number of instructions under different delays; fixed architectural/device outcomes remain the comparison target.
+
+The SoC's uncached shared-buffer policy avoids a cache-coherence requirement for this milestone. It does not establish a cached-buffer DMA maintenance experiment, RTOS boot, a standard debug transport, physical UART serialization, or immutable ROM boot. These limits remain graduation work, rather than being counted as passed because the protected firmware completed.
 
 ## Assertions and sampling discipline
 
@@ -100,13 +125,15 @@ For every future assertion, record its reset disable condition, fairness assumpt
 
 Use functional bins for semantic distinctions and crosses for interactions that can break a mechanism. Examples include access size × byte lane × forwarding source, trap class × retirement position × simultaneous redirect, and coherence state × incoming message × output backpressure.
 
-Do not cross every field mechanically. An enormous cross can be expensive and mostly unreachable. Identify legal bins, document exclusions, and keep architectural coverage separate from microarchitectural stress coverage. For CPU1 and CPU2, instruction-operation coverage from the standalone model is a hard gate. UVM covergroups and Verilator code/toggle coverage remain diagnostic evidence, not a declaration of total coverage closure.
+Do not cross every field mechanically. An enormous cross can be expensive and mostly unreachable. Identify legal bins, document exclusions, and keep architectural coverage separate from microarchitectural stress coverage. CPU1/CPU2 base-operation coverage, CPU3 base/M/compressed-family coverage, and CPU4 CSR/trap/PMP/debug/reset categories have explicit standalone gates. UVM covergroups and Verilator code/toggle coverage remain diagnostic evidence, not a declaration of total coverage closure. Synthetic fetch/interrupt events with zero instruction bits cannot earn a legal compressed-family hit.
 
 CPU2 distinguishes a forwarding mux selection from a consumed result. `mem_consumed` and `wb_consumed` count forwarding when `ex_fire` is true; `held_wb_capture` separately counts WB selection while EX is held. Targeted hazard tests require actual consumed MEM and WB forwarding, not only selected mux values during stalls. These counters support a specific mechanism claim while leaving unimplemented planned crosses open.
 
 CPU2's positive UVM campaign hit **69/70 defined covergroup bins**. The sole unhit defined bin is `retire_cg.operation.auipc`; the standalone corpus exercises AUIPC among its 40 operation categories. The UVM gap remains open. These seventy bins are narrower than the stage's full interaction-cross specification, so even filling that bin would not by itself establish graduation closure.
 
-`make coverage CPU=1` and `make coverage CPU=2` merge each core's successful databases and produce annotated source. CPU1 uses `build/coverage-annotated/`; CPU2 uses `build/cpu02/coverage-annotated/`. Review DUT coverage independently of the UVM library and testbench. A merged percentage that includes library code has no useful interpretation as CPU coverage. Coverage gaps must lead to an added scenario, a justified exclusion or an explicitly open requirement.
+The recorded CPU3 campaign hits **62/80 ordinary UVM bins**; CPU4 hits **53/102**, comprising inherited cached-core **37/80** and privileged **16/22**. Their validation pages list the open goals. In particular, the wider standalone/unit instruction coverage does not fill an unhit UVM bin. The report collector uses Verilator's bin-type metadata to exclude `ignore_bins` and `illegal_bins` from the functional-goal denominator. It preserves their names and counts separately and rejects any hit illegal bin. An ignored event is not an uncovered goal, and an illegal event is a failure condition rather than a goal to reach.
+
+`make coverage CPU=N` for N=1–4 merges that core's successful databases and produces annotated source. CPU1 uses `build/coverage-annotated/`; later implemented cores use `build/cpuNN/coverage-annotated/`. CPU4's report distinguishes inherited cached-core covergroups from privileged-state covergroups. Review DUT coverage independently of the UVM library and testbench. A merged percentage that includes library code has no useful interpretation as CPU coverage. Coverage gaps must lead to an added scenario, a justified exclusion or an explicitly open requirement.
 
 ## Non-vacuous completion
 
@@ -114,7 +141,7 @@ A passing test must demonstrate that it checked the intended work. CPU1 requires
 
 CPU2 additionally requires both precomputed expectation queues to drain, no pending accepted data obligation, no unanswered fetch owner, live ordered retirement identities and final byte-memory agreement. Each bus monitor closes its own accounting. A reset begins a new checked epoch only after applying the joint core/fabric cancellation contract; it cannot silently excuse an independently surviving response.
 
-At later stages, completion includes drained committed stores or explicitly captured external effects, no unfinished scoreboard obligations, and a clearly defined end-of-test quiescence rule. Reset can cancel work only in a reset domain that actually owns it; resetting the scoreboard to hide an outstanding response is a checker bug.
+CPU3 additionally requires complete cache ownership and externally published bytes at its fenced epilogue. CPU4 completes at a declared program PC followed by a drained debug halt, rather than interpreting a resumable exception as program termination. Its SoC requires the expected trap counts, copied bytes, console sequence, actual sleep, and completed debug exercise. At later stages retain this principle: committed stores must drain or have explicitly captured effects, and no scoreboard obligation may remain unexplained. Reset can cancel work only in a reset domain that actually owns it; resetting the scoreboard to hide an outstanding response is a checker bug.
 
 ## Scalable verification requirements
 
@@ -124,7 +151,7 @@ At later stages, completion includes drained committed stores or explicitly capt
 
 **SMT and coherence:** use per-hart architectural models plus a separate shared-memory observer. A single sequential interpreter is too strong an oracle for all legal RVWMO executions. Start with precisely defined litmus outcomes from the [RISC-V memory model](https://docs.riscv.org/reference/isa/unpriv/rvwmo.html), then implement independent event-graph/order checks. The absence of a forbidden outcome in random simulation is not proof that it is impossible.
 
-**CSR/platform:** introduce a UVM register model with explicit access policy, reset values, side effects, and predictor rules. Read-clear, write-one-to-clear, privilege, interrupt, and concurrent hardware-update cases need dedicated sequences. CPU1 and CPU2 have no CSR model because they have no CSR interface.
+**CSR/platform:** CPU4 has an independent architectural CSR model and peripheral observers. A future generated UVM register-abstraction layer must retain explicit access policy, reset values, side effects, and predictor rules; using UVM does not itself mean RAL is implemented. Read-clear, write-one-to-clear, privilege, interrupt, and concurrent hardware-update cases need dedicated observations. CPU1 and CPU2 have no CSR implementation because their execution environment is terminal.
 
 **DRAM:** separate the performance policy from a checker that observes commands and verifies timing, bank state, refresh obligations, and request completion. Never reuse the scheduler's legality function as the sole timing oracle.
 
@@ -134,7 +161,9 @@ At later stages, completion includes drained committed stores or explicitly capt
 
 Every result should include the git revision, tool versions, test, seed, configuration, command, counts, pass/fail reason, coverage artifacts, and any waivers. Preserve a failing seed before changing the stimulus. Minimize the program or schedule until the bug is explainable. A new bug gets a directed regression and an invariant when possible.
 
-Use `make regress CPU=1` or `make regress CPU=2` for one core, `make regress-all` for the serial two-core campaign, and `make report CPU=2` for its checked summary at `build/cpu02/results/summary.json`. Build/run provenance binds source inputs, binary, runner scripts, log and coverage hashes. Reporting and merging reject stale or mixed records; the report also rejects missing prerequisites, invalid mutation signatures and stale CPU2 RTL-mutation source hashes. Commands and directories are in [the UVM guide](uvm.md).
+Use `make regress CPU=N` for one implemented core or `make regress-all` for the serial CPU1–CPU4 campaign. CPU3 regression includes its unit suite; CPU4 also includes its three-configuration complete-SoC campaign. `make report CPU=N` validates already executed prerequisites and writes `build/cpuNN/results/summary.json` (CPU1 retains `build/results/`). Maintained snapshots belong in each CPU's `verification/evidence/` folder.
+
+Build/run provenance binds source inputs, binary, runner scripts, command, log, and successful coverage hashes. CPU4 SoC provenance also includes its assembly, generated image, image manifest, and construction utility. The canonical SoC runner rejects an arbitrary firmware override whose source was not in the build contract. Reporting and merging reject stale or mixed records, missing prerequisites, incorrect checker-negative signatures, and stale CPU2 RTL-mutation source hashes. Moving a source file changes that identity even when its contents are unchanged, so the per-CPU folder migration requires fresh builds. Commands and directories are in [the UVM guide](uvm.md).
 
 A stage's verification suite is complete only after its specified scenarios have executable implementations, checked observations, meaningful coverage, and recorded passing evidence on that stage's RTL. The repository's future suite specifications provide that work breakdown; they do not claim it has already happened.
 
@@ -142,4 +171,4 @@ A stage's verification suite is complete only after its specified scenarios have
 
 This project pins Verilator5.054 and Accellera UVM2020.3.2. [Verilator's change history](https://verilator.org/guide/latest/changes.html) documents rapidly evolving UVM, constrained-random, assertion, and covergroup support; [its UVM tracker](https://github.com/verilator/verilator/issues/1538) remains relevant. Run a small capability test before depending on a new language feature, and pin any change that alters seed or sampling behavior.
 
-Verilator is predominantly a two-state simulator. It does not replace four-state X-propagation studies, CDC/RDC analysis, analog/PHY verification, gate-level timing, or physical signoff. Those are additional, explicitly tracked gates when a stage makes the corresponding claims. The CPU1 and CPU2 suites make none of those claims.
+Verilator is predominantly a two-state simulator. It does not replace four-state X-propagation studies, CDC/RDC analysis, analog/PHY verification, gate-level timing, or physical signoff. Those are additional, explicitly tracked gates when a stage makes the corresponding claims. The CPU1–CPU4 suites make none of those claims. The modern techniques exercised here are concrete checks with executable evidence, not a blanket claim of complete UVM support or state-of-the-art verification closure.

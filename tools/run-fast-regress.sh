@@ -7,7 +7,9 @@ if [ -z "$core" ]; then
     case "$(basename "$binary")" in
         cpu01_tb) core=cpu01 ;;
         cpu02_tb) core=cpu02 ;;
-        *) echo 'Provide cpu01 or cpu02 as the third argument for a custom binary name.' >&2; exit 2 ;;
+        cpu03_tb) core=cpu03 ;;
+        cpu04_tb) core=cpu04 ;;
+        *) echo 'Provide cpu01 through cpu04 as the third argument for a custom binary name.' >&2; exit 2 ;;
     esac
 fi
 script_dir=$(CDPATH= cd "$(dirname "$0")" && pwd)

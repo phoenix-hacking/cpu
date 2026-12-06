@@ -1,6 +1,6 @@
 # CPU3 verification plan
 
-**Status:** planned; no CPU3 DUT or executed suite is claimed. [Lesson](README.md). Inherit [CPU2](../cpu02/verification.md) and its CPU1 obligations; extend the independent SV ISA model for M/C and instruction synchronization.
+**Status:** RTL and executable standalone, unit and UVM suites implemented; complete graduation and verification closure remain open. See [executed-scenario mapping](verification/tests.md) and [validation evidence](validation.md). [Lesson](README.md). Inherit [CPU2](../cpu02/verification.md) and its CPU1 obligations; extend the independent SV ISA model for M/C and instruction synchronization.
 
 ## Environment
 
@@ -23,7 +23,7 @@ The [SV/UVM environment](../../docs/uvm.md) adds line-memory agents, cache-state
 
 ## Adversarial campaign and proof targets
 
-Use small direct-mapped and small associative configurations to force index conflicts. Do not test caches only with a working set that fits. Independently randomize refill-beat timing and writeback acceptance, while respecting the declared bus protocol. Cross compressed boundary assembly with cache misses and redirects; cross iterative M completion with memory stalls and reset.
+The executable baseline uses direct-mapped 16-byte lines, with the unit suite reducing the line count to force conflicts. Small associative caches remain a further implementation exercise. Do not test caches only with a working set that fits. Independently randomize refill-beat timing and writeback acceptance, while respecting the declared bus protocol. Cross compressed boundary assembly with cache misses and redirects; cross iterative M completion with memory stalls and reset.
 
 Prove tag validity, refill completeness, dirty-victim preservation, and byte-mask conservation on reduced line/way configurations. If the implementation does not support burst interleaving, constrain that explicitly rather than presenting unsupported interleaving as a DUT failure. Fairness assumptions belong in proof evidence.
 

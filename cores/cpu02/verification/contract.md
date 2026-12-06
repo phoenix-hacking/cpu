@@ -1,8 +1,8 @@
 # CPU2 executable interface and pipeline contract
 
-`cpu02_core` is a synthesizable, five-stage, in-order RV32I processor. The stages are a returned-instruction **IF buffer**, **ID**, **EX**, **MEM**, and **WB**. A separate instruction-fetch controller can own one outstanding read while those stages are occupied. The core reuses CPU1's decoder, ALU, trap constants, and `cpu01_retire_t` interface. Its architectural behavior preserves the [CPU1 contract](cpu01-contract.md); timing and memory-port ownership change.
+`cpu02_core` is a synthesizable, five-stage, in-order RV32I processor. The stages are a returned-instruction **IF buffer**, **ID**, **EX**, **MEM**, and **WB**. A separate instruction-fetch controller can own one outstanding read while those stages are occupied. The core reuses CPU1's decoder, ALU, trap constants, and `cpu01_retire_t` interface. Its architectural behavior preserves the [CPU1 contract](../../cpu01/verification/contract.md); timing and memory-port ownership change.
 
-The [CPU2 lesson](../cores/cpu02/README.md) explains the mechanisms and the [verification plan](../cores/cpu02/verification.md) specifies the graduation requirements. Passing simulations and unresolved gates belong in the repository's validation evidence. This interface document does not claim complete verification closure.
+The [CPU2 lesson](../README.md) explains the mechanisms and the [verification plan](../verification.md) specifies the graduation requirements. Passing simulations and unresolved gates belong in the repository's validation evidence. This interface document does not claim complete verification closure.
 
 ## Architectural scope
 

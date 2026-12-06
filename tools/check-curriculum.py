@@ -18,9 +18,23 @@ if [r["cpu"] for r in suite["suites"]] != expected:
 suite_by_cpu = {r["cpu"]: r for r in suite["suites"]}
 scenarios = 0
 for r in records:
+    owner = Path("cores") / r["id"]
+    if r.get("source_directory") != owner.as_posix():
+        errors.append(f"{r['id']}: source_directory must name its own CPU folder")
     for field in ("lesson", "verification_plan"):
         if not (root / r[field]).is_file():
             errors.append(f"{r['id']}: missing {field}")
+        if not Path(r[field]).is_relative_to(owner):
+            errors.append(f"{r['id']}: {field} must stay inside its own CPU folder")
+    if r["rtl_status"] == "implemented":
+        for relative in (f"rtl/{r['id']}_core.sv", f"tb/{r['id']}_tb.sv",
+                         f"verification/uvm/{r['id']}_uvm_top.sv", "Makefile"):
+            if not (root / owner / relative).is_file():
+                errors.append(f"{r['id']}: missing CPU-local implementation file {relative}")
+        for field in ("implementation_contract", "execution_evidence", "validation_report"):
+            path = r.get(field, "")
+            if not path or not Path(path).is_relative_to(owner) or not (root / path).is_file():
+                errors.append(f"{r['id']}: {field} must exist inside its own CPU folder")
     plan = root / r["verification_plan"]
     if not plan.is_file():
         continue
@@ -35,6 +49,13 @@ for r in records:
     if r["verification_closure"] != "not_claimed":
         errors.append(f"{r['id']}: closure needs a new reviewed evidence policy")
     scenarios += len(ids)
+
+# Keep CPU-specific files beside their lesson. Generic helpers can be shared,
+# while a later CPU may explicitly depend on an earlier CPU's implementation.
+for pattern in ("rtl/cpu*.sv", "tb/cpu*.sv", "verification/uvm/cpu*.sv",
+                "verification/cpu*-contract.md", "verification/evidence/cpu*.json"):
+    for misplaced in root.glob(pattern):
+        errors.append(f"CPU-specific asset is outside its CPU folder: {misplaced.relative_to(root)}")
 
 for folder in (root, root / "docs", root / "cores", root / "verification", root / "curriculum"):
     files = folder.glob("*.md") if folder == root else folder.rglob("*.md")

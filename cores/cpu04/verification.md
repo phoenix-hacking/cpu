@@ -1,10 +1,10 @@
 # CPU4 verification plan
 
-**Status:** planned; no CPU4 DUT or executed suite is claimed. [Lesson](README.md). Inherit [CPU3](../cpu03/verification.md), updating CPU1's teaching trap interface to the chosen machine-privilege contract.
+**Status:** RTL and executable standalone, unit and UVM suites implemented; complete graduation and verification closure remain open. See [executed-scenario mapping](verification/tests.md) and [validation evidence](validation.md). [Lesson](README.md). Inherit [CPU3](../cpu03/verification.md), updating CPU1's teaching trap interface to the chosen machine-privilege contract.
 
 ## Environment
 
-Use SV UVM agents for memory, interrupts, timer, UART/GPIO, DMA, and the selected debug interface. A CSR register abstraction layer models legal accesses and side effects, but privileged instruction checking also uses an independent trap/CSR state model. Passive bus monitoring is essential: a faulting store that leaves the register signature unchanged can still corrupt a device. Shared [UVM](../../docs/uvm.md) and [verification](../../docs/verification.md) rules apply.
+Use SV UVM agents for memory, interrupts, timer, UART/GPIO, DMA, and the selected debug interface. The implemented privileged-instruction checker uses an independent trap/CSR state model. A UVM CSR register abstraction layer for legal accesses and side effects remains a future graduation target. Passive bus monitoring is essential: a faulting store that leaves the register signature unchanged can still corrupt a device. Shared [UVM](../../docs/uvm.md) and [verification](../../docs/verification.md) rules apply.
 
 | ID | Stimulus and required behavior | Checker / assertion or formal obligation | Coverage |
 |---|---|---|---|

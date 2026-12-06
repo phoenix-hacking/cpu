@@ -1,16 +1,28 @@
 # CPU3 — Cached RV32IMC
 
-**Status: curriculum defined; RTL not implemented.** **Prerequisite:** [CPU2](../cpu02/README.md). **Next:** [CPU4](../cpu04/README.md). Use the [source provenance](../../docs/sources.md) and [common assessment gates](../../docs/assessment.md); the assignments here add to all previous correctness obligations.
+**Status: RTL and executable verification implemented; full graduation and verification closure are not claimed.** **Prerequisite:** [CPU2](../cpu02/README.md). **Next:** [CPU4](../cpu04/README.md). Use the [source provenance](../../docs/sources.md) and [common assessment gates](../../docs/assessment.md); the assignments here add to all previous correctness obligations.
+
+
+## Work in this CPU folder
+
+The [implementation contract](verification/contract.md) defines the supported machine; the [executed-scenario map](verification/tests.md) connects tests to the lesson; the [validation record](validation.md) separates measured results from remaining work.
+
+| Folder | What to inspect |
+|---|---|
+| `rtl/` | The mechanisms introduced by this CPU |
+| `tb/` | Independent SystemVerilog reference and executable tests |
+| `verification/uvm/` | UVM sequences, passive monitors, scoreboards and coverage |
+| `verification/` | Contract, scenario mapping and machine-readable evidence |
 
 ## The previous bottleneck
 
 CPU2 can overlap execution but still stalls when instruction or data memory is slow. CPU3 exploits locality with small instruction and data caches. It also introduces multiply/divide and compressed instructions, making memory supply and variable execution latency part of one integrated machine.
 
-Implement these as separate submilestones. First retain RV32I and add a blocking cache. Then integrate M. Finally integrate C and instruction-fetch synchronization. This keeps a failed arithmetic test from being confused with a cache refill or instruction-boundary error.
+Study the implementation as separate submilestones. First retain RV32I and add a blocking cache. Then integrate M. Finally integrate C and instruction-fetch synchronization. This keeps a failed arithmetic test from being confused with a cache refill or instruction-boundary error.
 
 ## Cache state and a worked miss
 
-A cache line contains data, a tag and validity; a writeback data cache also records dirty state. For a proposed 1 KiB direct-mapped cache with 16-byte lines, the address has four offset bits and six index bits. The remaining bits form the tag. These are teaching parameters, not promises about performance.
+A cache line contains data, a tag and validity; a writeback data cache also records dirty state. For the implemented 1 KiB direct-mapped cache with 16-byte lines, the address has four offset bits and six index bits. The remaining bits form the tag. The default implementation has 64 direct-mapped lines per cache. Cache-disable, associativity and line-size sweeps below are further experiments; the executable baseline does not claim those configurations.
 
 Addresses `0x100` and `0x500` have the same index in that configuration. Load `0x100`, store a new word there, then load `0x500`. The second tag lookup misses while the victim is dirty. Preserve the victim's original tag and data, write it back to its original address, then install the requested line. Reconstructing the victim address from the new request would silently corrupt memory.
 
@@ -18,9 +30,9 @@ In a blocking design, accept no second demand that could overwrite miss state. A
 
 ## Arithmetic and instruction boundaries
 
-An iterative divider is a good first M implementation because its state transitions are visible. Separate result correctness from latency. The [M extension](https://docs.riscv.org/reference/isa/v20260120/unpriv/m-st-ext.html) defines divide-by-zero, signed-overflow and remainder behavior; these are ordinary defined instruction results, not invented trap cases.
+An iterative divider is a good first M implementation because its state transitions are visible. Separate result correctness from latency. The [M extension](https://docs.riscv.org/reference/isa/v20250508/unpriv/m-st-ext.html) defines divide-by-zero, signed-overflow and remainder behavior; these are ordinary defined instruction results, not invented trap cases.
 
-The [C extension](https://docs.riscv.org/reference/isa/v20260120/unpriv/c-st-ext.html) permits mixed 16-bit and 32-bit instructions. Keep original instruction length and PC even if a decompressor supplies a normalized internal operation. A 32-bit instruction starting at byte offset 14 of a 16-byte line requires bytes from two lines. A fault fetching the second half belongs to that instruction, not to a fabricated instruction at the second line's address.
+The [C extension](https://docs.riscv.org/reference/isa/v20250508/unpriv/c-st-ext.html) permits mixed 16-bit and 32-bit instructions. Keep original instruction length and PC even if a decompressor supplies a normalized internal operation. A 32-bit instruction starting at byte offset 14 of a 16-byte line requires bytes from two lines. A fault fetching the second half belongs to that instruction, not to a fabricated instruction at the second line's address.
 
 Use an instruction sequence whose compressed arithmetic places a 32-bit branch across a line boundary. Walk the fetch buffer, halfword-valid bits and resulting target. Discard both partial bytes and associated identity after a redirect.
 
@@ -28,7 +40,7 @@ Use an instruction sequence whose compressed arithmetic places a 32-bit branch a
 
 Device addresses bypass ordinary caching because reads and writes can have side effects. A memory region's attributes are part of the request contract. Never let a speculative refill turn an MMIO read into a line-sized series of reads.
 
-Stores to executable memory create a second consistency problem: data-side completion does not automatically update stale instruction representations. Specify a local [Zifencei](https://docs.riscv.org/reference/isa/v20260120/unpriv/zifencei.html) implementation that orders prior instruction-memory stores and clears or refreshes the necessary fetch/cache state. Merely clearing an I-cache valid bit is insufficient if a stale refill can reinstall the old line afterward.
+Stores to executable memory create a second consistency problem: data-side completion does not automatically update stale instruction representations. Specify a local [Zifencei](https://docs.riscv.org/reference/isa/v20250508/unpriv/zifencei.html) implementation that orders prior instruction-memory stores and clears or refreshes the necessary fetch/cache state. Merely clearing an I-cache valid bit is insufficient if a stale refill can reinstall the old line afterward.
 
 The historical cache lesson is that a small fast memory works only because access patterns reuse addresses and nearby data. The project's MICROARCH reading supplies commercial experiments; label those measurements as empirical. CPU3's exact cache geometry is a curriculum design, not a replica of a historical processor.
 

@@ -23,7 +23,7 @@ module cpu11_fullcore_tb #(parameter int STAGE=11,WIDTH=2,ENTRIES=8);
   fp_vectors golden;
   bit memory_busy,core_busy,expected_sc,case_active,case_done,atomic_pending,atomic_sc;
   bit[63:0] expected_word,atomic_word;
-  int delay_count,seed,max_delay,random_state,tests,events,bus_checks,store_checks,dual_retire,quad_retire,all_replays,all_forwards,all_misses,policy_comparisons;
+  int delay_count,seed,max_delay,random_state,tests,events,bus_checks,store_checks,dual_retire,quad_retire,all_replays,all_forwards,all_misses,policy_comparisons,csr_checks;
   string error_text;
   if(STAGE==11)begin: stage_11
     cpu11_core #(.RESET_PC(64'h80000000),.ENTRIES(ENTRIES)) dut(
@@ -152,6 +152,21 @@ module cpu11_fullcore_tb #(parameter int STAGE=11,WIDTH=2,ENTRIES=8);
     while(!case_done&&cycles<250000)begin @(negedge clk);cycles++;end
     if(!case_done)$fatal(1,"CPU11_FULLCORE_TIMEOUT stage=%0d profile=%0d pc=%h occupancy=%0d",STAGE,profile,model.pc,backend_debug.occupancy);
     all_replays+=int'(memory_debug.replays);all_forwards+=int'(memory_debug.forwarded);all_misses+=int'(memory_debug.cache_misses);
+    begin
+      csr_state_t expected_state,observed_state;
+      expected_state=model.state;observed_state=csrs;
+      // Checker sensitivity experiment: corrupt only the independently
+      // sampled observation. The DUT and architectural model stay unchanged.
+      if($test$plusargs("CSR_NEGATIVE"))observed_state.minstret^=64'd1;
+      // The ISA model advances architectural events; cycle scheduling differs
+      // with memory timing and dispatch width. Only mcycle is normalized.
+      // Instret, privilege, trap state, FP flags, PMP and translation state
+      // must agree with the actual exposed DUT registers at this settled edge.
+      expected_state.mcycle=0;observed_state.mcycle=0;
+      if(observed_state!==expected_state)
+        $fatal(1,"CPU11_FULLCORE_CSR stage=%0d profile=%0d policy=%0d mode=%0d/%0d minstret=%0d/%0d mstatus=%h/%h fcsr=%h/%h mepc=%h/%h mcause=%h/%h mtval=%h/%h satp=%h/%h packed_xor=%h",STAGE,profile,policy_number,observed_state.privilege,expected_state.privilege,observed_state.minstret,expected_state.minstret,observed_state.mstatus,expected_state.mstatus,observed_state.fcsr,expected_state.fcsr,observed_state.mepc,expected_state.mepc,observed_state.mcause,expected_state.mcause,observed_state.mtval,expected_state.mtval,observed_state.satp,expected_state.satp,observed_state^expected_state);
+      csr_checks++;
+    end
     if(profile>=8)begin
       if(policy_number==0)baseline[profile-8][variant]=model;
       else if(baseline[profile-8][variant]!=null)begin
@@ -174,7 +189,7 @@ module cpu11_fullcore_tb #(parameter int STAGE=11,WIDTH=2,ENTRIES=8);
   initial begin
     int profile_filter;
     rst_n=0;seed=1;max_delay=7;random_state=1;tests=0;events=0;bus_checks=0;store_checks=0;dual_retire=0;quad_retire=0;
-    all_replays=0;all_forwards=0;all_misses=0;policy_comparisons=0;time_value=0;mrsp='0;mready=0;mrvalid=0;policy=cpu11_pkg::MEM_STORE_SET;
+    all_replays=0;all_forwards=0;all_misses=0;policy_comparisons=0;csr_checks=0;time_value=0;mrsp='0;mready=0;mrvalid=0;policy=cpu11_pkg::MEM_STORE_SET;
     memory_busy=0;core_busy=0;case_active=0;case_done=0;profile_filter=-1;
     void'($value$plusargs("SEED=%d",seed));void'($value$plusargs("MAX_DELAY=%d",max_delay));void'($value$plusargs("PROFILE=%d",profile_filter));
     if($test$plusargs("NO_STALLS"))max_delay=0;
@@ -186,7 +201,8 @@ module cpu11_fullcore_tb #(parameter int STAGE=11,WIDTH=2,ENTRIES=8);
       for(int profile=8;profile<30;profile++)for(int mode=0;mode<3;mode++)
         for(int variant=0;variant<(profile==29?4:1);variant++)run_case(profile,variant,mode);
     end
-    $display("CPU11_FULLCORE_PASS stage=%0d tests=%0d events=%0d bus_checks=%0d store_checks=%0d dual_retire=%0d quad_retire=%0d replays=%0d forwarded=%0d misses=%0d policy_comparisons=%0d seed=%0d max_delay=%0d",STAGE,tests,events,bus_checks,store_checks,dual_retire,quad_retire,all_replays,all_forwards,all_misses,policy_comparisons,seed,max_delay);
+    if(csr_checks==0||csr_checks!=tests)$fatal(1,"CPU11_FULLCORE_CSR_COUNT Every completed case must compare the actual CSR state");
+    $display("CPU11_FULLCORE_PASS stage=%0d tests=%0d events=%0d bus_checks=%0d store_checks=%0d dual_retire=%0d quad_retire=%0d replays=%0d forwarded=%0d misses=%0d policy_comparisons=%0d csr_checks=%0d seed=%0d max_delay=%0d",STAGE,tests,events,bus_checks,store_checks,dual_retire,quad_retire,all_replays,all_forwards,all_misses,policy_comparisons,csr_checks,seed,max_delay);
     $finish;
   end
 endmodule

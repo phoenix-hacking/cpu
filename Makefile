@@ -34,21 +34,24 @@ help:
 	@echo 'make test CPU=2 SEED=1   Fast SV regression and independent retirement model'
 	@echo 'make uvm CPU=2 TEST=cpu02_hazard_test SEED=42   UVM with assertions/coverage'
 	@echo 'make regress CPU=2      Fast suite, UVM scenarios, seeds and mutations'
-	@echo 'make regress-all        Run CPU1 through CPU7 regressions sequentially'
+	@echo 'make regress-all        Run CPU1 through CPU10 regressions sequentially'
 	@echo 'make unit-test CPU=3    Exhaustive C decode, iterative M and cache ownership tests'
 	@echo 'make soc-test CPU=4     Execute protected MCU firmware against the SoC'
 	@echo 'make unit-test CPU=5    RV64, Sv39/PMP/CSR, IEEE FP and L2 unit campaigns'
 	@echo 'make soc-test CPU=5     Execute M/S/U supervisor firmware against the SoC'
 	@echo 'make regress CPU=6      Coherence units, two-hart software and UVM campaigns'
 	@echo 'make regress CPU=7      Pairing/predictor units, dual-issue software and UVM'
+	@echo 'make regress CPU=8      Scoreboard scheduling, ISA/SMP inheritance and UVM'
+	@echo 'make regress CPU=9      Tomasulo producer tags and data-in-ROB recovery'
+	@echo 'make regress CPU=10     Physical registers, tiny-PRF lifetime tests and UVM'
 	@echo 'make coverage CPU=2     Merge successful UVM coverage and annotate source'
 	@echo 'make report CPU=2       Record checked results and source/log hashes'
 	@echo 'make plan CPU=16        Read that CPU verification suite specification'
 	@echo 'make curriculum-check  Check all 28 lessons and verification plans'
-	@echo 'CPU1 through CPU7 have executable RTL. Later CPU requests fail explicitly.'
+	@echo 'CPU1 through CPU10 have executable RTL. Later CPU requests fail explicitly.'
 bootstrap:
 	sh tools/bootstrap.sh
-ifneq ($(filter 5 6 7,$(CPU_NUMBER)),)
+ifneq ($(filter 5 6 7 8 9 10,$(CPU_NUMBER)),)
 include tools/advanced.mk
 else
 guard:
@@ -121,6 +124,9 @@ regress-all:
 	$(MAKE) regress CPU=5
 	$(MAKE) regress CPU=6
 	$(MAKE) regress CPU=7
+	$(MAKE) regress CPU=8
+	$(MAKE) regress CPU=9
+	$(MAKE) regress CPU=10
 plan:
 	@case '$(CPU)' in ''|*[!0-9]*) echo 'CPU must be 1 through 28' >&2; exit 2;; esac; \
 	  test '$(CPU)' -ge 1 && test '$(CPU)' -le 28 || exit 2; \

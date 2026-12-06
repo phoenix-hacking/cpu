@@ -1,6 +1,6 @@
 # CPU9 verification plan
 
-**Status:** planned; no CPU9 DUT or executed suite is claimed. [Lesson](README.md). Inherit [CPU8](../cpu08/verification.md), replacing the baseline one-writer restriction with tagged producer identities while retaining precise retirement and conservative memory scheduling.
+**Status:** executable RTL and simulation suites are implemented. The [test mapping](verification/tests.md) and [validation record](validation.md) identify executed evidence; the remaining crosses and formal/graduation obligations below stay open. [Lesson](README.md). Inherit [CPU8](../cpu08/verification.md), replacing the baseline one-writer restriction with tagged producer identities while retaining precise retirement and conservative memory scheduling.
 
 ## Environment
 

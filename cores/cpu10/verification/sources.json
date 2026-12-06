@@ -1,0 +1,850 @@
+{
+  "schema_version": 1,
+  "cpu": 10,
+  "lint_top": "cpu10_smp",
+  "rtl": [
+    "cores/cpu05/rtl/cpu05_pkg.sv",
+    "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+    "cores/cpu05/rtl/cpu05_fp_execute.sv",
+    "cores/cpu05/rtl/rv64c_decode.sv",
+    "cores/cpu05/rtl/rv64_execute.sv",
+    "cores/cpu05/rtl/cpu05_pmp.sv",
+    "cores/cpu05/rtl/cpu05_csr.sv",
+    "cores/cpu05/rtl/cpu05_mmu.sv",
+    "cores/cpu05/rtl/cpu05_l2.sv",
+    "cores/cpu07/rtl/cpu07_pkg.sv",
+    "cores/cpu07/rtl/cpu07_predictor.sv",
+    "cores/cpu08/rtl/cpu08_pkg.sv",
+    "cores/cpu08/rtl/cpu08_decode.sv",
+    "cores/cpu08/rtl/cpu08_muldiv.sv",
+    "cores/cpu08/rtl/cpu08_execute_units.sv",
+    "cores/cpu08/rtl/cpu08_frontend.sv",
+    "cores/cpu10/rtl/cpu10_backend.sv",
+    "cores/cpu10/rtl/cpu10_core.sv",
+    "cores/cpu06/rtl/cpu06_pkg.sv",
+    "cores/cpu06/rtl/cpu06_l1.sv",
+    "cores/cpu06/rtl/cpu06_fabric.sv",
+    "cores/cpu10/rtl/cpu10_smp.sv"
+  ],
+  "tiers": {
+    "fast": {
+      "top": "cpu10_tb",
+      "binary": "cpu10_fast",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu08/rtl/cpu08_frontend.sv",
+        "cores/cpu10/rtl/cpu10_backend.sv",
+        "cores/cpu10/rtl/cpu10_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu05/tb/cpu05_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_tb.sv",
+        "cores/cpu10/tb/cpu10_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "marker": "CPU08_SCHEDULE_PASS",
+      "minimum": {
+        "events": 1000,
+        "out_of_order": 1,
+        "recoveries": 1,
+        "max_occupancy": 4
+      },
+      "exact": {
+        "stage": 10,
+        "tests": 14
+      }
+    },
+    "inherited": {
+      "top": "cpu08_inherited_tb",
+      "binary": "cpu10_inherited",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu08/rtl/cpu08_frontend.sv",
+        "cores/cpu10/rtl/cpu10_backend.sv",
+        "cores/cpu10/rtl/cpu10_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu05/tb/cpu05_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_inherited_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "marker": "CPU08_INHERITED_PASS",
+      "minimum": {
+        "events": 2800,
+        "bus_checks": 2000
+      },
+      "exact": {
+        "stage": 10,
+        "tests": 23
+      },
+      "parameters": {
+        "STAGE": 10
+      }
+    },
+    "smp": {
+      "top": "cpu08_smp_inherited_tb",
+      "binary": "cpu10_smp",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu08/rtl/cpu08_frontend.sv",
+        "cores/cpu10/rtl/cpu10_backend.sv",
+        "cores/cpu10/rtl/cpu10_core.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu10/rtl/cpu10_smp.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu06/tb/cpu06_program_pkg.sv",
+        "cores/cpu06/tb/cpu06_ref_pkg.sv",
+        "cores/cpu08/tb/cpu08_smp_inherited_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "marker": "CPU08_SMP_INHERITED_PASS",
+      "minimum": {
+        "events": 300,
+        "memory_events": 70,
+        "coherence_events": 300,
+        "atomics": 30,
+        "interventions": 1,
+        "invalidations": 1,
+        "user_ecalls": 3,
+        "sfences": 2,
+        "ifences": 2,
+        "ptw_requests": 1
+      },
+      "exact": {
+        "stage": 10,
+        "programs": 1,
+        "interrupts": 1
+      },
+      "parameters": {
+        "STAGE": 10
+      }
+    },
+    "unit": {
+      "top": "cpu10_backend_tb",
+      "binary": "cpu10_unit",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu10/rtl/cpu10_backend.sv",
+        "cores/cpu10/tb/cpu10_backend_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU10_BACKEND_PASS",
+      "minimum": {
+        "checks": 100000,
+        "allocations": 501,
+        "issues": 500,
+        "completions": 500,
+        "retired": 401,
+        "stale": 1,
+        "recoveries": 11,
+        "killed": 11,
+        "nested_recoveries": 8,
+        "late_reuse": 1,
+        "dual_dispatch": 1,
+        "dual_retire": 1,
+        "integer_allocations": 1,
+        "fp_allocations": 1,
+        "integer_exhaustion": 1,
+        "fp_exhaustion": 1,
+        "old_sources": 1,
+        "held": 1,
+        "result_conflicts": 1,
+        "serial": 1
+      },
+      "exact": {
+        "entries": 8,
+        "integer_regs": 36,
+        "fp_regs": 36,
+        "scenarios": 4095,
+        "snapshot_reuse": 2,
+        "full_queue": 1,
+        "resets": 8,
+        "traps": 12
+      }
+    },
+    "unit-small": {
+      "top": "cpu10_backend_small_tb",
+      "binary": "cpu10_unit-small",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu10/rtl/cpu10_backend.sv",
+        "cores/cpu10/tb/cpu10_backend_tb.sv",
+        "cores/cpu10/tb/cpu10_backend_small_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU10_BACKEND_PASS",
+      "minimum": {
+        "checks": 100000,
+        "allocations": 501,
+        "issues": 500,
+        "completions": 500,
+        "retired": 401,
+        "stale": 1,
+        "recoveries": 11,
+        "killed": 11,
+        "nested_recoveries": 8,
+        "late_reuse": 1,
+        "dual_dispatch": 1,
+        "dual_retire": 1,
+        "integer_allocations": 1,
+        "fp_allocations": 1,
+        "integer_exhaustion": 1,
+        "fp_exhaustion": 1,
+        "old_sources": 1,
+        "held": 1,
+        "result_conflicts": 1,
+        "serial": 1
+      },
+      "exact": {
+        "entries": 8,
+        "integer_regs": 33,
+        "fp_regs": 33,
+        "scenarios": 4095,
+        "snapshot_reuse": 2,
+        "full_queue": 1,
+        "resets": 8,
+        "traps": 12
+      }
+    },
+    "execution": {
+      "top": "cpu08_execute_unit_tb",
+      "binary": "cpu10_execution",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/tb/cpu08_execute_unit_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU08_EXECUTE_PASS",
+      "minimum": {
+        "operations": 3555,
+        "illegal": 3,
+        "holds": 1,
+        "resets": 17,
+        "busy_cycles": 100000,
+        "request_blocks": 1
+      },
+      "exact": {}
+    },
+    "uvm": {
+      "top": "cpu10_uvm_top",
+      "binary": "cpu10_uvm",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu08/rtl/cpu08_frontend.sv",
+        "cores/cpu10/rtl/cpu10_backend.sv",
+        "cores/cpu10/rtl/cpu10_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu05/tb/cpu05_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_program_pkg.sv",
+        "cores/cpu08/verification/uvm/cpu08_uvm_if.sv",
+        "cores/cpu08/verification/uvm/cpu08_uvm_pkg.sv",
+        "cores/cpu10/verification/uvm/cpu10_uvm_pkg.sv",
+        "cores/cpu08/verification/uvm/cpu08_uvm_harness.sv",
+        "cores/cpu10/verification/uvm/cpu10_uvm_top.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "marker": "CPU10_CHECKED",
+      "minimum": {
+        "completed_cases": 1,
+        "compared_events": 1,
+        "bus_checks": 1,
+        "allocations": 1,
+        "issue_checks": 1
+      },
+      "exact": {}
+    }
+  },
+  "runs": [
+    {
+      "tier": "fast",
+      "name": "fast-seed-1-delay-0",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0"
+      ]
+    },
+    {
+      "tier": "fast",
+      "name": "fast-seed-1-delay-7",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=7"
+      ]
+    },
+    {
+      "tier": "fast",
+      "name": "fast-seed-42-delay-7",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=7"
+      ]
+    },
+    {
+      "tier": "fast",
+      "name": "fast-seed-20261205-delay-31",
+      "args": [
+        "+SEED=20261205",
+        "+MAX_DELAY=31"
+      ]
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-seed-1-delay-0",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0"
+      ]
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-seed-1-delay-7",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=7"
+      ]
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-seed-42-delay-7",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=7"
+      ]
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-seed-20261205-delay-31",
+      "args": [
+        "+SEED=20261205",
+        "+MAX_DELAY=31"
+      ]
+    },
+    {
+      "tier": "smp",
+      "name": "smp-seed-1-delay-0",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0"
+      ]
+    },
+    {
+      "tier": "smp",
+      "name": "smp-seed-1-delay-7",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=7"
+      ]
+    },
+    {
+      "tier": "smp",
+      "name": "smp-seed-42-delay-7",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=7"
+      ]
+    },
+    {
+      "tier": "smp",
+      "name": "smp-seed-20261205-delay-31",
+      "args": [
+        "+SEED=20261205",
+        "+MAX_DELAY=31"
+      ]
+    },
+    {
+      "tier": "unit",
+      "name": "unit-seed-1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "tier": "unit",
+      "name": "unit-seed-42",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "tier": "unit",
+      "name": "unit-seed-257",
+      "args": [
+        "+SEED=257"
+      ]
+    },
+    {
+      "tier": "execution",
+      "name": "execution-seed-1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "tier": "execution",
+      "name": "execution-seed-42",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "tier": "unit-small",
+      "name": "unit-small-seed-1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "tier": "unit-small",
+      "name": "unit-small-seed-42",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "tier": "unit-small",
+      "name": "unit-small-seed-257",
+      "args": [
+        "+SEED=257"
+      ]
+    },
+    {
+      "tier": "uvm",
+      "name": "smoke-seed-1",
+      "test": "cpu10_smoke_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "smoke-seed-42",
+      "test": "cpu10_smoke_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "integer-seed-1",
+      "test": "cpu10_integer_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "integer-seed-42",
+      "test": "cpu10_integer_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "atomic-seed-1",
+      "test": "cpu10_atomic_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "atomic-seed-42",
+      "test": "cpu10_atomic_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "compressed-seed-1",
+      "test": "cpu10_compressed_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "compressed-seed-42",
+      "test": "cpu10_compressed_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "fp-seed-1",
+      "test": "cpu10_fp_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 5
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "fp-seed-42",
+      "test": "cpu10_fp_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 5
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "csr-seed-1",
+      "test": "cpu10_csr_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "csr-seed-42",
+      "test": "cpu10_csr_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory-seed-1",
+      "test": "cpu10_memory_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory-seed-42",
+      "test": "cpu10_memory_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "fault-seed-1",
+      "test": "cpu10_fault_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 6
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "fault-seed-42",
+      "test": "cpu10_fault_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 6
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "reset-seed-1",
+      "test": "cpu10_reset_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 3,
+        "reset_epochs": 3
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "reset-seed-42",
+      "test": "cpu10_reset_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 3,
+        "reset_epochs": 3
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "versions-seed-1",
+      "test": "cpu10_versions_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      },
+      "minimum": {
+        "dependency_checks": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "versions-seed-42",
+      "test": "cpu10_versions_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      },
+      "minimum": {
+        "dependency_checks": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "recovery-seed-1",
+      "test": "cpu10_recovery_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      },
+      "minimum": {
+        "recoveries": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "recovery-seed-42",
+      "test": "cpu10_recovery_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      },
+      "minimum": {
+        "recoveries": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "pressure-seed-1",
+      "test": "cpu10_pressure_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      },
+      "minimum": {
+        "max_occupancy": 4,
+        "dual_retire": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "pressure-seed-42",
+      "test": "cpu10_pressure_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      },
+      "minimum": {
+        "max_occupancy": 4,
+        "dual_retire": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "fp_versions-seed-1",
+      "test": "cpu10_fp_versions_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      },
+      "minimum": {
+        "dependency_checks": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "fp_versions-seed-42",
+      "test": "cpu10_fp_versions_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      },
+      "minimum": {
+        "dependency_checks": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "serial-seed-1",
+      "test": "cpu10_serial_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      },
+      "minimum": {
+        "authorized_effects": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "serial-seed-42",
+      "test": "cpu10_serial_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      },
+      "minimum": {
+        "authorized_effects": 1
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "precise-seed-1",
+      "test": "cpu10_precise_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "precise-seed-42",
+      "test": "cpu10_precise_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "straddle-seed-1",
+      "test": "cpu10_straddle_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "straddle-seed-42",
+      "test": "cpu10_straddle_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "arch-checker-negative",
+      "test": "cpu10_arch_mutation_test",
+      "seed": 1,
+      "fatal_id": "CPU10_ARCH_VALUE"
+    },
+    {
+      "tier": "uvm",
+      "name": "source-checker-negative",
+      "test": "cpu10_source_mutation_test",
+      "seed": 1,
+      "fatal_id": "CPU10_SOURCE_VALUE"
+    },
+    {
+      "tier": "unit",
+      "name": "lifetime-unit-checker-negative",
+      "args": [
+        "+SEED=1",
+        "+MUTATE_LIFETIME"
+      ],
+      "standalone_fatal": "CPU10_LIFETIME"
+    },
+    {
+      "tier": "unit",
+      "name": "recovery-leak-unit-checker-negative",
+      "args": [
+        "+SEED=1",
+        "+MUTATE_RECOVERY"
+      ],
+      "standalone_fatal": "CPU10_RECOVERY_LEAK"
+    }
+  ],
+  "coverage_sources": [
+    "cores/cpu08/verification/uvm/cpu08_uvm_pkg.sv"
+  ],
+  "limitations": [
+    "Educational implementation: eight-entry scheduling window, two ALU ports, one genuinely iterative MDU, one FP port, one fair shared result bus. No ASIC frequency, area, power or commercial performance claim.",
+    "Memory, atomic, CSR and MMIO service is restricted to the oldest instruction. This stage has no speculative load-store queue or memory-dependence predictor.",
+    "The complete inherited RV64IMAFDC privilege/translation and coherent two-hart demonstrations are regression gates; Linux userspace boot, external RISC-V certification and formal closure have not been demonstrated.",
+    "The independent FP arithmetic oracle uses the pinned bounded golden corpus, not a universal IEEE model. Shared execution RTL remains SystemVerilog.",
+    "Backend unit tests use synthetic execution payloads to isolate ownership, forwarding and recovery. Full-core retirement tests independently decode and execute actual program bytes.",
+    "Functional covergroups describe explicit environment goals; uncovered bins and unspecified crosses remain open. Passing these goals does not prove all timing interleavings.",
+    "Reset is a joint cold reset of cores, functional units and external memory ownership. External standalone flush is permitted only without an accepted unretired serial side effect."
+  ]
+}

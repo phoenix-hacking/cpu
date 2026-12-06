@@ -1,6 +1,6 @@
 # CPU8 verification plan
 
-**Status:** planned; no CPU8 DUT or executed suite is claimed. [Lesson](README.md). Inherit [CPU7](../cpu07/verification.md) and all privilege, FP, memory-order, and SMP suites. Out-of-order completion must retain precise architectural retirement.
+**Status:** executable RTL and simulation suites are implemented. The [test mapping](verification/tests.md) and [validation record](validation.md) identify executed evidence; the remaining crosses and formal/graduation obligations below stay open. [Lesson](README.md). Inherit [CPU7](../cpu07/verification.md) and all privilege, FP, memory-order, and SMP suites. Out-of-order completion must retain precise architectural retirement.
 
 ## Environment
 

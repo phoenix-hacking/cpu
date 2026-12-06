@@ -1,6 +1,6 @@
 # Working with the UVM environments
 
-Read [the methodology](verification.md) for the verification argument. CPU1–CPU7 have implemented RTL, standalone tests, and UVM environments. Consult the separate [CPU1](../cores/cpu01/validation.md), [CPU2](../cores/cpu02/validation.md), [CPU3](../cores/cpu03/validation.md), and [CPU4](../cores/cpu04/validation.md) records for measured results and remaining obligations. CPU5 adds RV64/FP/translation, CPU6 adds coherent two-hart checking, and CPU7 adds paired retirement and predictor context. CPUs8–28 have planned suites. A runnable environment is not a claim that every planned coverage cross is closed.
+Read [the methodology](verification.md) for the verification argument. CPU1–CPU10 have implemented RTL, standalone tests, and UVM environments. Consult the separate [CPU1](../cores/cpu01/validation.md), [CPU2](../cores/cpu02/validation.md), [CPU3](../cores/cpu03/validation.md), and [CPU4](../cores/cpu04/validation.md) records for measured results and remaining obligations. CPU5 adds RV64/FP/translation, CPU6 adds coherent two-hart checking, and CPU7 adds paired retirement and predictor context. CPUs11–28 have planned suites. A runnable environment is not a claim that every planned coverage cross is closed.
 
 ## Source layout
 
@@ -123,9 +123,9 @@ make coverage CPU=4
 make report CPU=4
 ```
 
-`CPU=1` is the default. `uvm-regress` runs the selected CPU's positive classes at seeds 1 and 42, then its expected-failure checker classes. `report` requires the complete selected-core campaign rather than only UVM: CPU2 includes RTL mutations, CPU3 includes its unit suite, and CPU4 includes both units and the three-configuration SoC firmware campaign. `make regress-all` executes CPU1–CPU7 regressions serially.
+`CPU=1` is the default. `uvm-regress` runs the selected CPU's positive classes at seeds 1 and 42, then its expected-failure checker classes. `report` requires the complete selected-core campaign rather than only UVM: CPU2 includes RTL mutations, CPU3 includes its unit suite, and CPU4 includes both units and the three-configuration SoC firmware campaign. `make regress-all` executes CPU1–CPU10 regressions serially.
 
-| Artifact | CPU1 | CPU2–CPU7 (`cpuNN`) |
+| Artifact | CPU1 | CPU2–CPU10 (`cpuNN`) |
 |---|---|---|
 | Simulator | `build/uvm/cpu01_uvm` | `build/cpuNN/uvm/cpuNN_uvm` |
 | Logs and generated summary | `build/results/` | `build/cpuNN/results/` |
@@ -155,7 +155,7 @@ For a reset test, state which domain resets, which work is canceled, which work 
 
 ## Extend to another CPU
 
-Create that core's synthesizable top, trace adapter, bus agents and independent semantic extensions inside its own `cores/cpuNN/` folder. Reuse architectural checks when their contract is unchanged and add the new stage's microarchitectural monitors. Keep shared dependencies explicit in the build; CPU4 reuses CPU3's engine and reference base rather than copying them. Retain the CPU1–CPU7 regressions as later stages grow. CPUs8–28 specifications are work to implement, not empty runnable pass tests.
+Create that core's synthesizable top, trace adapter, bus agents and independent semantic extensions inside its own `cores/cpuNN/` folder. Reuse architectural checks when their contract is unchanged and add the new stage's microarchitectural monitors. Keep shared dependencies explicit in the build; CPU4 reuses CPU3's engine and reference base rather than copying them. Retain the CPU1–CPU10 regressions as later stages grow. CPUs11–28 specifications are work to implement, not empty runnable pass tests.
 
 For superscalar retirement, sort valid lanes by architectural order and detect duplicate/missing events before stepping the reference. For SMT, allocate a reference context per hart and preserve shared-memory semantics through a separate ordering checker. For vector retirement, define how multi-element effects are serialized for comparison before implementing the monitor.
 
@@ -168,3 +168,17 @@ The flow uses official Accellera UVM 2020.3.2 with `UVM_NO_DPI`. Authored RTL, a
 The default generated-code build uses small compilation groups and two compiler jobs, with optimization reduced for UVM build memory. `JOBS=1` further reduces concurrent compiler memory. The fast RTL regression retains strict `-Wall`; the full UVM compilation suppresses library lint/style warnings. A dedicated RTL lint target prevents that library policy from hiding synthesizable-core warnings.
 
 The framework deliberately uses a documented subset of supported UVM/SV features. It does not claim complete simulator-independent UVM or SystemVerilog compliance. Changes to assertions, functional coverage, factory behavior, or randomization should include a small executable check of the exact feature before being used as a new gate.
+
+## CPU8–CPU10: check dynamic versions at multiple boundaries
+
+The scheduling stages use genuine Accellera UVM classes on the pinned Verilator toolchain. Each stage owns its DUT/top and test classes; the shared environment contains constrained program items, sequencer/driver handshakes, an active randomized memory BFM, passive bus/backend/retirement observations, analysis connections, objections, watchdogs, covergroups and exact expected-failure tests. Processor/reference/checker semantics remain SystemVerilog.
+
+One architectural comparison at retirement is insufficient to explain an out-of-order design. The environment independently reconstructs the youngest live producer of each accepted source, checks its captured identity and readiness at issue, tracks accepted result ownership and branch squash, and requires ordered retirement. The independent ISA interpreter decodes actual program bytes separately. Unit ledgers supply stronger direct control over completion permutations and physical-register pressure, while complete single-/two-hart software checks integration.
+
+The memory checker separates authorized service from retirement. It clones the independent architectural state and a private byte memory to predict a head store, LR/SC or AMO, compares the accepted request, and updates a separate visibility ledger after a successful response. It does not advance the live retirement model early. This matters when `commit_ready_i` stalls a trace after the head effect is already visible.
+
+Covergroups sample execution ports, occupancy, dispatch and retirement width, result contention, source namespace/readiness and ISA behavior. The integer/FP × committed/pending-source cross is explicit. Nonvacuity gates require work in the selected pressure/recovery/reset tests. Ordinary unhit bins remain visible; illegal hits reject a positive run, and negative runs never contribute to merged coverage.
+
+The CPU9/10 unit suites also run targeted map-clear, reused-slot stale-value, premature physical release and recovery-leak checker negatives. Their simulator-stop policy is distinct from UVM's fatal-report/`$finish` policy, and rejects unrelated failures. These demonstrate that named checkers detect named corruptions; they do not establish mutation completeness or formal proof.
+
+See the [CPU8 mapping](../cores/cpu08/verification/tests.md), [CPU9 mapping](../cores/cpu09/verification/tests.md), [CPU10 mapping](../cores/cpu10/verification/tests.md), and [comparative lesson](scheduling-stages.md). Broader industrial verification techniques—external ISA certification, arbitrary-program generators, reduced formal proofs and physical implementation signoff—remain distinct work with distinct evidence requirements.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and validate the CPU5–7 SV/UVM campaigns declared in sources.json.
+"""Build and validate the CPU5–10 SV/UVM campaigns declared in sources.json.
 
 This file orchestrates tools, checks evidence and summarizes coverage. It is
 not a processor, memory-consistency or floating-point reference model.
@@ -119,7 +119,12 @@ def build(data: dict, tier: str, args: argparse.Namespace) -> Path:
     else:
         # DUT lint is strict and separate. These two suppressions apply only to
         # deliberately unused fields in the larger verification packages.
-        command += ["-Wall", "-Wno-UNUSEDSIGNAL", "-Wno-UNUSEDPARAM"]
+        command += ["-Wall", "-Wno-UNUSEDSIGNAL", "-Wno-UNUSEDPARAM", "-Wno-PINCONNECTEMPTY"]
+    parameters = config.get("parameters", {})
+    if any(not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key) or not isinstance(value, int)
+           for key, value in parameters.items()):
+        raise EvidenceError("top-level parameters must be named integer constants")
+    command += [f"-G{key}={value}" for key, value in parameters.items()]
     command += [*config["sources"], "--top-module", config["top"], "--Mdir", relative(mdir), "-o", binary.name]
     log = mdir.parent / f"{tier}-build.log"
     print(f"BUILD CPU{data['cpu']} {tier}", flush=True)
@@ -182,6 +187,20 @@ def validate_log(data: dict, run: dict, text: str, status: int | None = None) ->
     tier = data["tiers"][run["tier"]]
     uvm = run["tier"] == "uvm"
     negative = run.get("fatal_id")
+    standalone_fatal = run.get("standalone_fatal")
+    if standalone_fatal:
+        if uvm or negative or status not in (None, 1):
+            raise EvidenceError("standalone checker negative requires its normal simulator exit 1")
+        fatals = re.findall(r"^\[[0-9]+\] %Fatal: ([^\n]+)$", text, re.M)
+        errors = re.findall(r"^%Error: ([^\n]+)$", text, re.M)
+        if (len(fatals) != 1 or not re.search(rf": {re.escape(standalone_fatal)}(?: |$)", fatals[0])
+                or len(errors) != 1 or not errors[0].endswith(": Verilog $stop")):
+            raise EvidenceError("standalone negative did not fail exclusively at its intended checker")
+        location = re.match(r"([^:]+):([0-9]+):", fatals[0])
+        if (not location or not errors[0].endswith(f"{location[1]}:{location[2]}: Verilog $stop")
+                or tier["marker"] in text or "UVM_FATAL" in text):
+            raise EvidenceError("standalone negative has inconsistent fatal location or a positive marker")
+        return {"expected_fatal": standalone_fatal, "fatal_records": 1}
     if uvm:
         warnings(text)
         severity(text, "ERROR", 0)
@@ -247,7 +266,7 @@ def run_one(data: dict, run: dict, binary: Path) -> None:
     status = execute(command, log, run.get("timeout_seconds", 600))
     try:
         values = validate_log(data, run, log.read_text(), status)
-        record_run(binary, log, coverage, [THIS], "expected_failure" if run.get("fatal_id") else "pass", command)
+        record_run(binary, log, coverage, [THIS], "expected_failure" if run.get("fatal_id") or run.get("standalone_fatal") else "pass", command)
     except EvidenceError:
         if coverage:
             coverage.unlink(missing_ok=True)
@@ -273,7 +292,8 @@ def selected_runs(data: dict, action: str, args: argparse.Namespace) -> list[dic
         return [{"tier": tier, "name": f"{tier}-seed-{args.seed}-delay-{args.max_delay}",
                  "args": [f"+SEED={args.seed}", f"+MAX_DELAY={args.max_delay}"]}]
     tiers = {"fast-regress": {"fast"}, "uvm-regress": {"uvm"}, "soc-regress": {"soc"},
-             "unit-test": {"arch", "fp", "l2", "unit"}, "fp-test": {"fp"},
+             "unit-test": {"arch", "fp", "l2", "unit", "execution", "unit-small"}, "fp-test": {"fp"},
+             "inherited-test": {"inherited"}, "smp-test": {"smp"}, "execution-test": {"execution"},
              "arch-test": {"arch"}, "l2-test": {"l2"}}.get(action)
     if tiers is None:
         raise EvidenceError(f"unknown campaign {action}")
@@ -338,7 +358,7 @@ def report(data: dict) -> None:
         binary = binary_path(cpu, run["tier"], data["tiers"][run["tier"]])
         command, coverage_path = run_command(data, run, binary)
         provenance = validate_run(log, coverage=coverage_path, binary=binary)
-        expected_result = "expected_failure" if run.get("fatal_id") else "pass"
+        expected_result = "expected_failure" if run.get("fatal_id") or run.get("standalone_fatal") else "pass"
         if provenance["result"] != expected_result or provenance["command"] != command:
             raise EvidenceError(f"wrong result or exact command for {run['name']}")
         values = validate_log(data, run, log.read_text())
@@ -400,8 +420,8 @@ def report(data: dict) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("lint", "build", "test", "fast-regress", "unit-test", "arch-test", "fp-test", "l2-test",
-                                          "soc-test", "soc-regress", "uvm", "uvm-regress", "regress", "coverage", "report"))
-    parser.add_argument("--cpu", type=int, required=True, choices=(5, 6, 7))
+                                          "soc-test", "soc-regress", "inherited-test", "smp-test", "execution-test", "uvm", "uvm-regress", "regress", "coverage", "report"))
+    parser.add_argument("--cpu", type=int, required=True, choices=(5, 6, 7, 8, 9, 10))
     parser.add_argument("--tier")
     parser.add_argument("--verilator", default=str(ROOT / ".tools/python/verilator/bin/verilator"))
     parser.add_argument("--verilator-coverage")

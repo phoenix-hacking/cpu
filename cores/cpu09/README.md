@@ -1,55 +1,169 @@
 # CPU9 — Tomasulo + ROB
 
-**Status:** curriculum defined; this stage's RTL and verification suite are not implemented yet. Prerequisite: [CPU8](../cpu08/README.md). Next: [CPU10](../cpu10/README.md).
+**Implementation:** SystemVerilog Tomasulo backend with speculative values in
+the reorder buffer, connected to the shared processor frontend and separate
+CPU9 core/SMP wrappers. The [backend evidence](verification/backend.md) records
+the executed unit campaigns. The [validation report](validation.md) records
+56 passing declared runs, including four expected checker rejections. The
+[verification plan](verification.md) retains open graduation obligations, and
+the [manifest](verification/sources.json) defines the reproducible campaign.
 
-## Replace ambiguous names with producer identities
+Prerequisite: [CPU8](../cpu08/README.md). Next: [CPU10](../cpu10/README.md).
 
-CPU8 stalls repeated writers to one architectural register. CPU9 permits multiple in-flight versions by assigning each producer a unique ROB identity. Reservation stations retain either an operand value or the tag of the producer they are waiting for. Results are stored in the ROB and broadcast with that tag; retirement copies the oldest completed result to architectural state.
+## Replace register names with producer identities
 
-This is an implicit-renaming, data-in-ROB teaching design. The register map points to the newest outstanding producer for each architectural destination. It is distinct from CPU10's separate physical register file: a ROB entry here owns speculative result data as well as retirement metadata.
+CPU8 permits only one outstanding writer to an architectural register. CPU9
+permits multiple versions by assigning each producer a unique lifetime token.
+A waiting instruction retains either a captured operand value or the identity
+of the older producer it needs. A broadcast carries that identity with its
+value. It can satisfy only consumers of that specific dynamic instruction.
 
-## Worked dependency graph
+The architectural register file still changes in program order. Completed
+results wait in the ROB until their instructions reach the head. The producer
+map names the newest outstanding writer, while already dispatched consumers
+keep the identity they captured earlier.
+
+| Stage | Name tracking | Speculative result storage | Remaining limitation |
+|---|---|---|---|
+| CPU8 | One pending writer per architectural destination | Ordered completion entry | A second writer waits even when it has no true data dependence |
+| CPU9 | Multiple writers identified by ROB lifetime tokens | ROB entry | Holding and broadcasting values in the ROB increases its storage and wiring work |
+| CPU10 | Architectural names map to physical registers | Separate physical register file | Physical registers must be reclaimed according to their actual lifetime |
+
+This stage's reservation stations are the operand/readiness fields attached to
+ROB entries. There is no separate physical register file. Integer and FP maps
+are distinct: integer x0 is constant, while FP f0 is writable.
+
+## Follow four instructions all the way to retirement
+
+Initialize x1=6, x2=7, x3=4 and x4=10:
 
 ```asm
-mul  x5, x1, x2      # producer A
-add  x6, x5, x3      # consumer B
-addi x5, x0, 99      # producer C
-sub  x7, x5, x4      # consumer D
+mul  x5, x1, x2      # A: 42, deliberately slow
+add  x6, x5, x3      # B: consumes A, produces 46
+addi x5, x0, 99      # C: new x5 version
+sub  x7, x5, x4      # D: consumes C, produces 89
 ```
 
-At rename, A becomes the producer of `x5`. B captures A's tag as its first source. C then becomes the newest `x5` producer. D captures C's tag. If C finishes first, it wakes D but not B. B still waits for A, even though the architectural register name is identical. This removes the WAW constraint between A/C and the WAR constraint between B/C while preserving the true RAW dependencies A→B and C→D.
+A becomes the mapped producer of x5. B captures A's identity. C then replaces
+the map entry for x5, and D captures C's identity. If C completes first, its
+broadcast wakes D; B still needs A. The WAW relationship between A and C and
+the WAR relationship between B and C no longer force execution ordering. The
+actual data dependences A→B and C→D remain.
 
-When A retires, update architectural `x5` with A's value. Clear the map's `x5` entry only if it still names A; in this example it names C, so clearing it would lose the newer version. When C later retires, its value becomes architectural. No consumer must change identity because an older producer happened to retire.
+When A retires, architectural x5 becomes 42. The map still names C, so A must
+not clear it. When C retires, architectural x5 becomes 99. The final state is
+x5=99, x6=46 and x7=89. The unit campaign checks these distinct values and
+requires a younger writer to remain mapped while its older writer retires.
 
-ROB tags must distinguish reused entries. A bare circular slot index can match a late broadcast from a squashed instruction after the slot is allocated again. Add a generation/epoch or prove that reuse cannot occur until every old producer response is drained.
+Dual dispatch applies the same rule within a bundle: lane 1 sees the map after
+accepted lane 0. If only one ROB entry is free, the backend accepts lane 0 and
+holds lane 1. It never allocates the second lane alone.
 
-## Reservation stations and result delivery
+## Readiness, issue and result delivery are separate events
 
-Each reservation-station entry contains validity, age, operation, destination tag, two source tags/values/readiness bits, and recovery metadata. A result broadcast compares against waiting source tags and captures matching values. The selector grants only operations whose operands and required unit/port are available. Keep selection fair among continuously ready eligible instructions.
+The default backend has eight ROB entries, two ALU request lanes, and one lane
+each for multiply/divide, FP and serialized memory/CSR service. Each ROB entry
+retains up to three source values or identities, accommodating FP operations
+with three sources.
 
-Start with one common result bus. If an add and multiply finish together, an arbiter chooses one; the other unit holds its result until accepted. A bus match cannot mark a source ready without capturing the corresponding value. Make simultaneous dispatch and broadcast explicit: a newly dispatched consumer must either receive the current broadcast or observe a durable completed value in the ROB.
+The selector chooses old ready instructions and reserves a held request. A
+receiver can accept that request later; its operands, operation and lifetime
+token stay stable while blocked. Available ALU ports receive work before
+already busy ports are given another reservation. This avoids binding a ready
+branch behind a busy ALU when the other compatible ALU can accept it.
 
-The [original Tomasulo paper](https://ieeexplore.ieee.org/abstract/document/5392028) motivates tags, reservation stations, and broadcasting. [BOOM's ROB documentation](https://docs.boom-core.org/en/latest/sections/reorder-buffer.html) provides a modern comparison for precise retirement, although BOOM's normal value storage is a PRF. The historical Model 91 was not this precise RISC-V/Linux design.
+Five result producers share one round-robin common bus. A unit that loses
+arbitration holds its result. A matching source captures both value and
+readiness. Dispatch on the broadcast edge sees the newly completed ROB value;
+dispatch after completion sees its durable copy; dispatch on the retirement
+edge sees the updated committed value. The unit suite exercises all three
+boundaries explicitly.
 
-## Commit, branches, and memory
+The [original Tomasulo paper](https://ieeexplore.ieee.org/abstract/document/5392028)
+provides the historical context for tagged operands and broadcasting. The
+precise ROB and RISC-V behavior here are course design choices, not a replica
+of that historical processor. [BOOM's ROB documentation](https://docs.boom-core.org/en/latest/sections/reorder-buffer.html)
+is a useful modern comparison for retirement, while its normal value storage
+uses a separate physical register file.
 
-The ROB allocates in program order and retires a ready oldest prefix. Faults are recorded where discovered and taken only at the head. Store entries carry address/data/fault status, but a separate ordered store path controls their visibility. FP result and accrued-flag updates follow the same precision rule as integer destinations.
+## Recover without losing older work
 
-Begin conservatively by waiting for the branch to reach retirement after all older instructions commit, then discard younger work and fetch its resolved successor. To recover earlier, implement branch checkpoints or an ordered map reconstruction that preserves older surviving instructions. The reconstruction must select the newest surviving writer for each destination. If flushing all speculative work instead, restart at the committed boundary and re-execute discarded older instructions; jumping straight to the branch target would skip their effects. Flush younger reservation stations, ROB entries, memory requests, and predictor metadata together; reused branch-mask identities must not match old work.
+An incorrectly predicted control transfer redirects as soon as its result is
+accepted. The backend keeps that branch and every older instruction, removes
+younger entries, and reconstructs both producer maps in surviving program
+order. This is a bounded ordered scan, not a checkpoint or constant-time
+recovery mechanism. A later resolution of an older branch can discard a
+younger branch's previously recovered path.
 
-Memory remains conservative. A load does not bypass an unresolved older store, and matching older stores must provide their committed/validated data before the load can retire. This machine can execute register operations out of order without having a speculative LSQ. Keep MMIO at a safe non-speculative boundary. CPU11 changes this memory policy under explicit violation detection.
+Each allocation gets a nonzero 64-bit lifetime token independent of the
+circular ROB index. Redirects do not reset the token sequence. An old multiply
+can therefore return after its ROB slot has another owner without changing
+that owner's value. A response must match a live accepted incomplete producer
+before it may write back. The unit campaign deliberately creates that physical
+slot reuse and checks the new owner remains intact.
 
-## SystemVerilog lab sequence
+Retirement consumes up to two completed oldest instructions. A fault or serial
+instruction retires alone. Faults wait until the head, suppress their own
+destination and FP flag effects, and remove younger work. Memory, atomics,
+MMIO and CSR service issue only at the oldest instruction, so this stage has
+no speculative LSQ or memory dependence predictor. Younger arithmetic can
+still execute around that head operation's latency.
 
-1. Implement `rob_data`, `producer_map`, and generation-qualified tags; verify allocation, wraparound, and retirement independently.
-2. Implement a small `reservation_station` and a one-bus `result_arbiter`; use randomized unit completion delays.
-3. Add dual dispatch with youngest-older intra-bundle dependencies and atomic resource reservation.
-4. Connect exception and branch recovery, then inherit the complete CPU8 privilege, FP, translation, and SMP suites.
+The processor uses backend-owned recovery. A standalone external `flush_i`
+requires no accepted unretired head serial transaction; the backend asserts
+that precondition. Reset jointly clears backend, functional units and external
+transaction ownership. It does not promise that a warm backend-only reset can
+erase an already visible memory effect.
 
-Keep an SV reference model that executes architectural instructions in order and an independent tag-lifetime scoreboard that sees internal events. The architectural model finds wrong results; the lifetime checker often explains them much earlier.
+## Find the implementation and run the checks
 
-## Measurement and graduation
+| File | What to study |
+|---|---|
+| [cpu09_backend.sv](rtl/cpu09_backend.sv) | ROB data, maps, captured operands, arbitration, retirement and recovery |
+| [cpu09_core.sv](rtl/cpu09_core.sv) | CPU9 backend connected to the shared frontend/execution boundary |
+| [cpu09_smp.sv](rtl/cpu09_smp.sv) | Separate CPU9 two-hart coherent platform wrapper |
+| [cpu09_backend_unit_tb.sv](tb/cpu09_backend_unit_tb.sv) | Independent dynamic-version model, variable-latency units and all twelve requirement families |
+| [cpu09_backend_tiny_tb.sv](tb/cpu09_backend_tiny_tb.sv) | The same campaign with four ROB entries |
+| [Backend contract and evidence](verification/backend.md) | Exact event ordering, requirement mapping, observed counts and checker-negative modes |
+| [Shared frontend contract](../cpu08/verification/frontend-contract.md) | Fetch, execution, privilege, translation and platform boundaries |
 
-Compare a repeated-register kernel against the same dependency graph written with more architectural registers. CPU8 may show different WAW stalls; correct renaming should reduce that difference. Measure bus utilization, waiting operands, ROB-full stalls, ready-but-not-selected instructions, and head-of-ROB blocking. Add a second result bus only as an ablation, including its extra comparisons and wiring cost.
+From the repository root, after installing the [pinned toolchain](../../docs/toolchain.md):
 
-Complete [verification](verification.md) and [assessment](../../docs/assessment.md). Explain why C's broadcast cannot satisfy B in the example, why a map entry cannot be cleared unconditionally at retirement, and why two result buses may improve throughput without shortening a serial dependency chain. See [sources](../../docs/sources.md) for provenance.
+```sh
+make lint CPU=9 JOBS=1
+make unit-test CPU=9 JOBS=1
+make inherited-test CPU=9 JOBS=1
+make smp-test CPU=9 JOBS=1
+make uvm-regress CPU=9 JOBS=1
+```
+
+The direct backend preflight passed four- and eight-entry configurations at
+seeds 1, 42 and 257. Each run executed all twelve named families, including
+nested redirects, an old result reaching its reused slot, four simultaneous
+result contenders and a broadcast waking five waiting operands. Unit FP
+packets carry opaque values and flags to check ownership; they do not replace
+the separate numerical FP oracle. Direct unit results alone do not establish
+complete processor/UVM coverage or formal closure.
+
+## Experiments and graduation
+
+Compare the worked repeated-register graph with an equivalent graph using
+distinct destination names. Keep program semantics, unit latency and memory
+response timing fixed. Observe CPU8's WAW stalls, CPU9's overlapping versions,
+ROB occupancy, head blocking and common-bus conflicts. A second result bus is
+an optional experiment whose extra comparisons and delivery paths must also
+be checked; it cannot shorten a true serial dependence chain by itself.
+
+Explain why C's broadcast cannot wake B, why A's retirement cannot erase C's
+map entry, and why an early branch redirect must preserve older unfinished
+work. Use the [verification requirements](verification.md) and
+[assessment](../../docs/assessment.md) to distinguish executed scenario goals
+from unclosed formal or coverage obligations.
+
+The supplied *Instruction Scheduling: Wake-Up and Select* and *ROB Retirement
+and Recovery* reports inform this lesson's separation of readiness, selection,
+result delivery and commitment. The architecture map preserves CPU9 as the
+data-in-ROB step before CPU10's explicit physical registers. Their titles,
+extracted-source hashes and stage mappings are recorded in the
+[source manifest](../../curriculum/sources.json), with the source-to-technology
+connections in the [source guide](../../docs/sources.md).

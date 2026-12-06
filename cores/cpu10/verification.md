@@ -1,6 +1,6 @@
 # CPU10 verification plan
 
-**Status:** planned; no CPU10 DUT or executed suite is claimed. [Lesson](README.md). Inherit [CPU9](../cpu09/verification.md), replacing data-in-ROB storage checks with explicit PRF ownership while retaining dependency and precise-retirement obligations.
+**Status:** executable RTL and simulation suites are implemented. The [test mapping](verification/tests.md) and [validation record](validation.md) identify executed evidence; the remaining crosses and formal/graduation obligations below stay open. [Lesson](README.md). Inherit [CPU9](../cpu09/verification.md), replacing data-in-ROB storage checks with explicit PRF ownership while retaining dependency and precise-retirement obligations.
 
 ## Environment
 

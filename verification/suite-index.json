@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy": "CPU1 through CPU7 have executable standalone and Accellera UVM suites. CPU3 through CPU7 add unit campaigns; CPU4 and CPU5 execute supplied platform firmware. A scenario specification is not an executed test; partial scenario evidence does not establish all functional crosses, formal proof, OS graduation or physical qualification. CPUs8\u201328 remain specified only. Each implemented CPU owns its contract, tests and evidence under cores/cpuNN/.",
+  "policy": "CPU1 through CPU10 have executable standalone and Accellera UVM suites. CPU3 through CPU10 add unit campaigns; CPU4 and CPU5 execute supplied platform firmware, and CPU6 onward preserve actual coherent-hart software. A scenario specification is not an executed test; partial scenario evidence does not establish all functional crosses, formal proof, OS graduation or physical qualification. CPUs11\u201328 remain specified only. Each implemented CPU owns its contract, tests and evidence under cores/cpuNN/.",
   "suites": [
     {
       "cpu": "cpu01",
@@ -192,9 +192,12 @@
         "CPU08-V011",
         "CPU08-V012"
       ],
-      "execution_status": "not_implemented",
+      "execution_status": "partial_scenario_evidence",
       "verification_closure": "not_claimed",
-      "evidence": null
+      "evidence": "cores/cpu08/verification/evidence/summary.json",
+      "validation_report": "cores/cpu08/validation.md",
+      "uvm_execution_status": "recorded_passing_campaign",
+      "standalone_scenario_status": "backend_12_families_and_inherited_isa_smp_programs"
     },
     {
       "cpu": "cpu09",
@@ -213,9 +216,12 @@
         "CPU09-V011",
         "CPU09-V012"
       ],
-      "execution_status": "not_implemented",
+      "execution_status": "partial_scenario_evidence",
       "verification_closure": "not_claimed",
-      "evidence": null
+      "evidence": "cores/cpu09/verification/evidence/summary.json",
+      "validation_report": "cores/cpu09/validation.md",
+      "uvm_execution_status": "recorded_passing_campaign",
+      "standalone_scenario_status": "backend_12_families_and_inherited_isa_smp_programs"
     },
     {
       "cpu": "cpu10",
@@ -234,9 +240,12 @@
         "CPU10-V011",
         "CPU10-V012"
       ],
-      "execution_status": "not_implemented",
+      "execution_status": "partial_scenario_evidence",
       "verification_closure": "not_claimed",
-      "evidence": null
+      "evidence": "cores/cpu10/verification/evidence/summary.json",
+      "validation_report": "cores/cpu10/validation.md",
+      "uvm_execution_status": "recorded_passing_campaign",
+      "standalone_scenario_status": "backend_12_families_and_inherited_isa_smp_programs"
     },
     {
       "cpu": "cpu11",

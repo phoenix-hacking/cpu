@@ -1,0 +1,1672 @@
+{
+  "schema_version": 1,
+  "cpu": 12,
+  "lint_top": "cpu12_smp",
+  "rtl": [
+    "cores/cpu05/rtl/cpu05_pkg.sv",
+    "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+    "cores/cpu05/rtl/cpu05_fp_execute.sv",
+    "cores/cpu05/rtl/rv64c_decode.sv",
+    "cores/cpu05/rtl/rv64_execute.sv",
+    "cores/cpu05/rtl/cpu05_pmp.sv",
+    "cores/cpu05/rtl/cpu05_csr.sv",
+    "cores/cpu05/rtl/cpu05_mmu.sv",
+    "cores/cpu05/rtl/cpu05_l2.sv",
+    "cores/cpu07/rtl/cpu07_pkg.sv",
+    "cores/cpu07/rtl/cpu07_predictor.sv",
+    "cores/cpu08/rtl/cpu08_pkg.sv",
+    "cores/cpu08/rtl/cpu08_decode.sv",
+    "cores/cpu08/rtl/cpu08_muldiv.sv",
+    "cores/cpu08/rtl/cpu08_execute_units.sv",
+    "cores/cpu11/rtl/cpu11_pkg.sv",
+    "cores/cpu11/rtl/cpu11_backend.sv",
+    "cores/cpu11/rtl/cpu11_csr.sv",
+    "cores/cpu11/rtl/cpu11_lsq.sv",
+    "cores/cpu11/rtl/cpu11_dcache.sv",
+    "cores/cpu11/rtl/cpu11_service.sv",
+    "cores/cpu11/rtl/cpu11_frontend.sv",
+    "cores/cpu11/rtl/cpu11_core.sv",
+    "cores/cpu12/rtl/cpu12_pkg.sv",
+    "cores/cpu12/rtl/cpu12_predictor.sv",
+    "cores/cpu12/rtl/cpu12_aligner4.sv",
+    "cores/cpu12/rtl/cpu12_frontend.sv",
+    "cores/cpu12/rtl/cpu12_core.sv",
+    "cores/cpu06/rtl/cpu06_pkg.sv",
+    "cores/cpu06/rtl/cpu06_l1.sv",
+    "cores/cpu06/rtl/cpu06_fabric.sv",
+    "cores/cpu12/rtl/cpu12_smp.sv"
+  ],
+  "tiers": {
+    "fast": {
+      "top": "cpu12_tb",
+      "binary": "cpu12_fast",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu11/rtl/cpu11_frontend.sv",
+        "cores/cpu11/rtl/cpu11_core.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu12/rtl/cpu12_frontend.sv",
+        "cores/cpu12/rtl/cpu12_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu05/tb/cpu05_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_program_pkg.sv",
+        "cores/cpu11/tb/cpu11_program_pkg.sv",
+        "cores/cpu11/tb/cpu11_fullcore_tb.sv",
+        "cores/cpu12/tb/cpu12_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "marker": "CPU11_FULLCORE_PASS",
+      "minimum": {
+        "events": 1000,
+        "bus_checks": 1,
+        "store_checks": 1,
+        "policy_comparisons": 50
+      },
+      "exact": {
+        "stage": 12,
+        "tests": 75
+      }
+    },
+    "inherited": {
+      "top": "cpu12_inherited_tb",
+      "binary": "cpu12_inherited",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu11/rtl/cpu11_frontend.sv",
+        "cores/cpu11/rtl/cpu11_core.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu12/rtl/cpu12_frontend.sv",
+        "cores/cpu12/rtl/cpu12_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu05/tb/cpu05_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_program_pkg.sv",
+        "cores/cpu11/tb/cpu11_program_pkg.sv",
+        "cores/cpu11/tb/cpu11_fullcore_tb.sv",
+        "cores/cpu12/tb/cpu12_inherited_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "marker": "CPU11_FULLCORE_PASS",
+      "minimum": {
+        "events": 1000,
+        "bus_checks": 1,
+        "store_checks": 1
+      },
+      "exact": {
+        "stage": 12,
+        "tests": 23
+      }
+    },
+    "uvm": {
+      "top": "cpu12_uvm_top",
+      "binary": "cpu12_uvm",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu11/rtl/cpu11_frontend.sv",
+        "cores/cpu11/rtl/cpu11_core.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu12/rtl/cpu12_frontend.sv",
+        "cores/cpu12/rtl/cpu12_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu05/tb/cpu05_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_program_pkg.sv",
+        "cores/cpu11/tb/cpu11_program_pkg.sv",
+        "cores/cpu11/verification/uvm/cpu11_verif_pkg.sv",
+        "cores/cpu11/verification/uvm/cpu11_uvm_if.sv",
+        "cores/cpu11/verification/uvm/cpu11_uvm_pkg.sv",
+        "cores/cpu12/verification/uvm/cpu12_uvm_pkg.sv",
+        "cores/cpu12/verification/uvm/cpu12_uvm_harness.sv",
+        "cores/cpu12/verification/uvm/cpu12_uvm_top.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "marker": "CPU12_CHECKED",
+      "minimum": {
+        "completed_cases": 1,
+        "compared_events": 1,
+        "bus_checks": 1,
+        "allocations": 1,
+        "issue_checks": 1
+      }
+    },
+    "cache": {
+      "top": "cpu11_cache_tb",
+      "binary": "cpu12_cache",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/tb/cpu11_cache_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU11_CACHE_PASS",
+      "minimum": {
+        "checks": 1,
+        "merge": 1,
+        "hit_under_miss": 1,
+        "partial_kill": 1,
+        "held": 1,
+        "pressure": 1,
+        "errors": 1
+      },
+      "exact": {
+        "generations": 8,
+        "write_races": 8,
+        "resets": 2
+      }
+    },
+    "lsq": {
+      "top": "cpu11_lsq_tb",
+      "binary": "cpu12_lsq",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/tb/cpu11_lsq_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU11_LSQ_PASS",
+      "minimum": {
+        "checks": 1,
+        "violations": 4,
+        "snoop_replays": 1,
+        "partial": 1,
+        "full_forward": 1,
+        "unknown": 1,
+        "learned_wait": 1,
+        "stale_lfst": 1,
+        "aging": 1,
+        "collisions": 1,
+        "held": 1,
+        "return_races": 1
+      },
+      "exact": {
+        "policies": 3,
+        "readiness": 2,
+        "aliases": 2,
+        "permissions": 2,
+        "serial": 3,
+        "random": 80,
+        "widths": 435,
+        "width_cells": 28,
+        "overlaps": 3
+      }
+    },
+    "unit": {
+      "top": "cpu11_backend_wide_tb",
+      "binary": "cpu12_unit",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_backend.sv",
+        "cores/cpu11/tb/cpu11_backend_tb.sv",
+        "cores/cpu11/tb/cpu11_backend_wide_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU11_BACKEND_PASS",
+      "minimum": {
+        "checks": 10000,
+        "allocations": 501,
+        "retired": 401,
+        "stale": 1,
+        "recoveries": 11,
+        "killed": 11,
+        "inclusive_replays": 1,
+        "replay_descendants": 2,
+        "integer_exhaustion": 1,
+        "fp_exhaustion": 1,
+        "old_sources": 1,
+        "held": 1,
+        "result_conflicts": 1,
+        "serial": 1,
+        "dual_dispatch": 1,
+        "dual_retire": 1,
+        "wide_dispatch": 1,
+        "wide_retire": 1
+      },
+      "exact": {
+        "width": 4,
+        "fault_lanes": 15,
+        "prefixes": 31,
+        "scenarios": 4095,
+        "priorities": 3
+      }
+    },
+    "smp": {
+      "top": "cpu12_smp_tb",
+      "binary": "cpu12_smp",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu11/rtl/cpu11_frontend.sv",
+        "cores/cpu11/rtl/cpu11_core.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu12/rtl/cpu12_frontend.sv",
+        "cores/cpu12/rtl/cpu12_core.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu12/rtl/cpu12_smp.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu06/tb/cpu06_program_pkg.sv",
+        "cores/cpu06/tb/cpu06_ref_pkg.sv",
+        "cores/cpu11/tb/cpu11_smp_ref_pkg.sv",
+        "cores/cpu11/tb/cpu11_smp_tb.sv",
+        "cores/cpu12/tb/cpu12_smp_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "marker": "CPU11_SMP_PASS",
+      "minimum": {
+        "events": 300,
+        "memory_events": 70,
+        "coherence_events": 300,
+        "atomics": 30,
+        "interventions": 1,
+        "invalidations": 1,
+        "user_ecalls": 3,
+        "sfences": 2,
+        "ifences": 2,
+        "ptw_requests": 1,
+        "owner_checks": 1,
+        "load_checks": 1
+      },
+      "exact": {
+        "stage": 12,
+        "programs": 1,
+        "interrupts": 1
+      }
+    },
+    "wide": {
+      "top": "cpu12_aligner_tb",
+      "binary": "cpu12_wide",
+      "sources": [
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu12/tb/cpu12_aligner_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU12_ALIGNER_PASS",
+      "minimum": {
+        "cases": 1666
+      },
+      "exact": {
+        "layouts": 128,
+        "length_masks": 16,
+        "offsets": 8,
+        "fault_lanes": 4,
+        "permissions": 768
+      }
+    },
+    "predictor": {
+      "top": "cpu12_predictor_tb",
+      "binary": "cpu12_predictor",
+      "sources": [
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/tb/cpu12_predictor_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU12_PREDICTOR_PASS",
+      "minimum": {
+        "checks": 1802,
+        "metadata": 434
+      },
+      "exact": {
+        "saved_context": 64,
+        "ras": 144,
+        "indirect": 8,
+        "provider_mask": 15,
+        "counter_mask": 255,
+        "ras_cross_mask": 68719476735,
+        "backing_context": 1
+      }
+    },
+    "frontend": {
+      "top": "cpu12_frontend_tb",
+      "binary": "cpu12_frontend",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/rtl/cpu12_frontend.sv",
+        "cores/cpu12/tb/cpu12_frontend_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU12_FRONTEND_PASS",
+      "minimum": {
+        "ownership_checks": 1001
+      }
+    }
+  },
+  "runs": [
+    {
+      "tier": "fast",
+      "name": "fast-seed-1",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=7"
+      ]
+    },
+    {
+      "tier": "fast",
+      "name": "fast-seed-42",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=7"
+      ]
+    },
+    {
+      "tier": "fast",
+      "name": "fast-no-stalls",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0"
+      ]
+    },
+    {
+      "tier": "fast",
+      "name": "fast-long-delay",
+      "args": [
+        "+SEED=20261206",
+        "+MAX_DELAY=31"
+      ]
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-seed-1",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=7",
+        "+INHERITED"
+      ]
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-seed-42",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=7",
+        "+INHERITED"
+      ]
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-no-stalls",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0",
+        "+INHERITED"
+      ]
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-long-delay",
+      "args": [
+        "+SEED=20261206",
+        "+MAX_DELAY=31",
+        "+INHERITED"
+      ]
+    },
+    {
+      "tier": "uvm",
+      "name": "smoke-seed-1",
+      "test": "cpu12_smoke_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "smoke-seed-42",
+      "test": "cpu12_smoke_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "integer-seed-1",
+      "test": "cpu12_integer_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "integer-seed-42",
+      "test": "cpu12_integer_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "atomic-seed-1",
+      "test": "cpu12_atomic_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "atomic-seed-42",
+      "test": "cpu12_atomic_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "compressed-seed-1",
+      "test": "cpu12_compressed_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "compressed-seed-42",
+      "test": "cpu12_compressed_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "fp-seed-1",
+      "test": "cpu12_fp_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 5
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "fp-seed-42",
+      "test": "cpu12_fp_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 5
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "csr-seed-1",
+      "test": "cpu12_csr_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "csr-seed-42",
+      "test": "cpu12_csr_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory-seed-1",
+      "test": "cpu12_memory_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory-seed-42",
+      "test": "cpu12_memory_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "fault-seed-1",
+      "test": "cpu12_fault_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 6
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "fault-seed-42",
+      "test": "cpu12_fault_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 6
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "reset-seed-1",
+      "test": "cpu12_reset_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 3
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "reset-seed-42",
+      "test": "cpu12_reset_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 3
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "versions-seed-1",
+      "test": "cpu12_versions_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "versions-seed-42",
+      "test": "cpu12_versions_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "recovery-seed-1",
+      "test": "cpu12_recovery_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "recovery-seed-42",
+      "test": "cpu12_recovery_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "pressure-seed-1",
+      "test": "cpu12_pressure_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "pressure-seed-42",
+      "test": "cpu12_pressure_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "fp_versions-seed-1",
+      "test": "cpu12_fp_versions_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "fp_versions-seed-42",
+      "test": "cpu12_fp_versions_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "serial-seed-1",
+      "test": "cpu12_serial_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "serial-seed-42",
+      "test": "cpu12_serial_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "precise-seed-1",
+      "test": "cpu12_precise_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "precise-seed-42",
+      "test": "cpu12_precise_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "straddle-seed-1",
+      "test": "cpu12_straddle_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "straddle-seed-42",
+      "test": "cpu12_straddle_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "independent-p0-seed-1",
+      "test": "cpu12_independent_p0_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "independent-p0-seed-42",
+      "test": "cpu12_independent_p0_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "independent-p1-seed-1",
+      "test": "cpu12_independent_p1_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "independent-p1-seed-42",
+      "test": "cpu12_independent_p1_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "independent-p2-seed-1",
+      "test": "cpu12_independent_p2_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "independent-p2-seed-42",
+      "test": "cpu12_independent_p2_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "violation-p0-seed-1",
+      "test": "cpu12_violation_p0_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "violation-p0-seed-42",
+      "test": "cpu12_violation_p0_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "violation-p1-seed-1",
+      "test": "cpu12_violation_p1_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "violation-p1-seed-42",
+      "test": "cpu12_violation_p1_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "violation-p2-seed-1",
+      "test": "cpu12_violation_p2_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "violation-p2-seed-42",
+      "test": "cpu12_violation_p2_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "byte_forward-p0-seed-1",
+      "test": "cpu12_byte_forward_p0_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "byte_forward-p0-seed-42",
+      "test": "cpu12_byte_forward_p0_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "byte_forward-p1-seed-1",
+      "test": "cpu12_byte_forward_p1_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "byte_forward-p1-seed-42",
+      "test": "cpu12_byte_forward_p1_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "byte_forward-p2-seed-1",
+      "test": "cpu12_byte_forward_p2_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "byte_forward-p2-seed-42",
+      "test": "cpu12_byte_forward_p2_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "split_ready-p0-seed-1",
+      "test": "cpu12_split_ready_p0_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "split_ready-p0-seed-42",
+      "test": "cpu12_split_ready_p0_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "split_ready-p1-seed-1",
+      "test": "cpu12_split_ready_p1_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "split_ready-p1-seed-42",
+      "test": "cpu12_split_ready_p1_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "split_ready-p2-seed-1",
+      "test": "cpu12_split_ready_p2_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "split_ready-p2-seed-42",
+      "test": "cpu12_split_ready_p2_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "store_sets-p0-seed-1",
+      "test": "cpu12_store_sets_p0_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "store_sets-p0-seed-42",
+      "test": "cpu12_store_sets_p0_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "store_sets-p1-seed-1",
+      "test": "cpu12_store_sets_p1_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "store_sets-p1-seed-42",
+      "test": "cpu12_store_sets_p1_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "store_sets-p2-seed-1",
+      "test": "cpu12_store_sets_p2_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "store_sets-p2-seed-42",
+      "test": "cpu12_store_sets_p2_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "ordering-p0-seed-1",
+      "test": "cpu12_ordering_p0_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "ordering-p0-seed-42",
+      "test": "cpu12_ordering_p0_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "ordering-p1-seed-1",
+      "test": "cpu12_ordering_p1_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "ordering-p1-seed-42",
+      "test": "cpu12_ordering_p1_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "ordering-p2-seed-1",
+      "test": "cpu12_ordering_p2_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "ordering-p2-seed-42",
+      "test": "cpu12_ordering_p2_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "mshr-p0-seed-1",
+      "test": "cpu12_mshr_p0_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "mshr-p0-seed-42",
+      "test": "cpu12_mshr_p0_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "mshr-p1-seed-1",
+      "test": "cpu12_mshr_p1_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "mshr-p1-seed-42",
+      "test": "cpu12_mshr_p1_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "mshr-p2-seed-1",
+      "test": "cpu12_mshr_p2_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "mshr-p2-seed-42",
+      "test": "cpu12_mshr_p2_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory_recovery-p0-seed-1",
+      "test": "cpu12_memory_recovery_p0_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory_recovery-p0-seed-42",
+      "test": "cpu12_memory_recovery_p0_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory_recovery-p1-seed-1",
+      "test": "cpu12_memory_recovery_p1_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory_recovery-p1-seed-42",
+      "test": "cpu12_memory_recovery_p1_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory_recovery-p2-seed-1",
+      "test": "cpu12_memory_recovery_p2_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory_recovery-p2-seed-42",
+      "test": "cpu12_memory_recovery_p2_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory_fault-p0-seed-1",
+      "test": "cpu12_memory_fault_p0_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory_fault-p0-seed-42",
+      "test": "cpu12_memory_fault_p0_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory_fault-p1-seed-1",
+      "test": "cpu12_memory_fault_p1_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory_fault-p1-seed-42",
+      "test": "cpu12_memory_fault_p1_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory_fault-p2-seed-1",
+      "test": "cpu12_memory_fault_p2_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "memory_fault-p2-seed-42",
+      "test": "cpu12_memory_fault_p2_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "aliases-p0-seed-1",
+      "test": "cpu12_aliases_p0_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "aliases-p0-seed-42",
+      "test": "cpu12_aliases_p0_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "aliases-p1-seed-1",
+      "test": "cpu12_aliases_p1_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "aliases-p1-seed-42",
+      "test": "cpu12_aliases_p1_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "aliases-p2-seed-1",
+      "test": "cpu12_aliases_p2_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "aliases-p2-seed-42",
+      "test": "cpu12_aliases_p2_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "wide_versions-seed-1",
+      "test": "cpu12_wide_versions_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "wide_versions-seed-42",
+      "test": "cpu12_wide_versions_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "branch_positions-seed-1",
+      "test": "cpu12_branch_positions_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "branch_positions-seed-42",
+      "test": "cpu12_branch_positions_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "wide_straddle-seed-1",
+      "test": "cpu12_wide_straddle_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "wide_straddle-seed-42",
+      "test": "cpu12_wide_straddle_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "lookahead-seed-1",
+      "test": "cpu12_lookahead_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "lookahead-seed-42",
+      "test": "cpu12_lookahead_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 2
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "wide_fault-seed-1",
+      "test": "cpu12_wide_fault_test",
+      "seed": 1,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "wide_fault-seed-42",
+      "test": "cpu12_wide_fault_test",
+      "seed": 42,
+      "exact": {
+        "completed_cases": 4
+      }
+    },
+    {
+      "tier": "uvm",
+      "name": "arch-checker-negative",
+      "test": "cpu12_arch_mutation_test",
+      "seed": 1,
+      "fatal_id": "CPU12_ARCH_VALUE"
+    },
+    {
+      "tier": "uvm",
+      "name": "source-checker-negative",
+      "test": "cpu12_source_mutation_test",
+      "seed": 1,
+      "fatal_id": "CPU12_SOURCE_VALUE"
+    },
+    {
+      "tier": "uvm",
+      "name": "byte_age-checker-negative",
+      "test": "cpu12_byte_age_mutation_test",
+      "seed": 1,
+      "fatal_id": "CPU12_BYTE_AGE"
+    },
+    {
+      "tier": "uvm",
+      "name": "replay-checker-negative",
+      "test": "cpu12_replay_mutation_test",
+      "seed": 1,
+      "fatal_id": "CPU12_REPLAY_CUTOFF"
+    },
+    {
+      "tier": "uvm",
+      "name": "ftq-checker-negative",
+      "test": "cpu12_ftq_mutation_test",
+      "seed": 1,
+      "fatal_id": "CPU12_FTQ_REUSE"
+    },
+    {
+      "tier": "cache",
+      "name": "cache-seed-1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "tier": "cache",
+      "name": "cache-seed-42",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "tier": "lsq",
+      "name": "lsq-seed-1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "tier": "lsq",
+      "name": "lsq-seed-42",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "tier": "unit",
+      "name": "unit-seed-1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "tier": "unit",
+      "name": "unit-seed-42",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "tier": "lsq",
+      "name": "byte-overlap-unit-negative",
+      "args": [
+        "+SEED=1",
+        "+MUTATE_OVERLAP"
+      ],
+      "standalone_fatal": "CPU11_LSQ_OVERLAP"
+    },
+    {
+      "tier": "lsq",
+      "name": "lfst-lifetime-unit-negative",
+      "args": [
+        "+SEED=1",
+        "+MUTATE_LFST"
+      ],
+      "standalone_fatal": "CPU11_LSQ_LFST_LIFETIME"
+    },
+    {
+      "tier": "smp",
+      "name": "smp-p0-seed-1-delay-0",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0",
+        "+POLICY=0"
+      ]
+    },
+    {
+      "tier": "smp",
+      "name": "smp-p0-seed-42-delay-31",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=31",
+        "+POLICY=0"
+      ]
+    },
+    {
+      "tier": "smp",
+      "name": "smp-p1-seed-1-delay-0",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0",
+        "+POLICY=1"
+      ]
+    },
+    {
+      "tier": "smp",
+      "name": "smp-p1-seed-42-delay-31",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=31",
+        "+POLICY=1"
+      ]
+    },
+    {
+      "tier": "smp",
+      "name": "smp-p2-seed-1-delay-0",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0",
+        "+POLICY=2"
+      ]
+    },
+    {
+      "tier": "smp",
+      "name": "smp-p2-seed-42-delay-31",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=31",
+        "+POLICY=2"
+      ]
+    },
+    {
+      "tier": "unit",
+      "name": "lifetime-unit-negative",
+      "args": [
+        "+SEED=1",
+        "+MUTATE_LIFETIME"
+      ],
+      "standalone_fatal": "CPU11_BACKEND_LIFETIME"
+    },
+    {
+      "tier": "unit",
+      "name": "recovery-leak-unit-negative",
+      "args": [
+        "+SEED=1",
+        "+MUTATE_RECOVERY"
+      ],
+      "standalone_fatal": "CPU11_BACKEND_RECOVERY_LEAK"
+    },
+    {
+      "tier": "wide",
+      "name": "wide-directed",
+      "args": []
+    },
+    {
+      "tier": "predictor",
+      "name": "predictor-directed",
+      "args": []
+    },
+    {
+      "tier": "frontend",
+      "name": "frontend-directed",
+      "args": [],
+      "minimum": {
+        "ownership_checks": 1001,
+        "four_wide_dispatch": 1,
+        "four_wide_retire": 1,
+        "stale_refills": 1,
+        "stale_predictions": 1,
+        "prefetch": 1
+      },
+      "exact": {
+        "prefixes": 31,
+        "epochs": 15
+      }
+    },
+    {
+      "tier": "frontend",
+      "name": "early-ftq-reuse-negative",
+      "args": [
+        "+NEGATIVE=early_ftq_reuse"
+      ],
+      "standalone_fatal": "FRONT_FTQ_EARLY_REUSE"
+    },
+    {
+      "tier": "frontend",
+      "name": "obsolete-refill-negative",
+      "args": [
+        "+NEGATIVE=obsolete_refill"
+      ],
+      "standalone_fatal": "FRONT_OBSOLETE_REFILL"
+    },
+    {
+      "tier": "frontend",
+      "name": "frontend-overrides",
+      "args": [
+        "+OVERRIDE"
+      ],
+      "minimum": {
+        "accepted": 1,
+        "beneficial": 1,
+        "harmful": 1,
+        "recoveries": 1,
+        "ownership_checks": 1001
+      }
+    }
+  ],
+  "coverage_sources": [
+    "cores/cpu11/verification/uvm/cpu11_uvm_pkg.sv",
+    "cores/cpu12/verification/uvm/cpu12_uvm_pkg.sv"
+  ],
+  "limitations": [
+    "Educational RTL with bounded resources; this campaign makes no frequency, area, power or commercial performance claim.",
+    "Exact physical byte forwarding and replay are mandatory under all three memory policies; policy affects waiting, never architectural correctness.",
+    "The clean speculative read cache supports multiple queued/merged miss consumers above a blocking lower transport. The inherited MSI fabric owns dirty data and global atomic serialization.",
+    "Functional bin closure is separate from all mandatory interactions, formal proofs, independent ISA certification, Linux userspace qualification and physical implementation. requirements.json retains open obligations.",
+    "The independent floating-point oracle is the pinned finite golden corpus. It is not universal IEEE-754 proof.",
+    "Cold reset jointly resets external memory ownership. Supported warm per-hart reset requires coherent quiescence."
+  ]
+}

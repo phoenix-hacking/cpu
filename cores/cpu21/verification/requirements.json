@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "cpu": 21,
+  "requirements": [
+    {
+      "id": "CPU21-V001",
+      "title": "Sweep addresses across every channel/rank/bank/row/column boundary and burst split.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu21/verification.md",
+          "detail": "Independent map/decode model proves unique byte mapping and correct inverse reconstruction."
+        }
+      ],
+      "required_interactions": [
+        "Each field boundary \u00d7 interleave selection \u00d7 alignment \u00d7 line crossing."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU21-V002",
+      "title": "Alternate row hits/conflicts and inject one-cycle-early ACT/PRE/RD/WR commands in negative tests.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu21/verification.md",
+          "detail": "Command-history checker validates row state, tRCD/tRP/tRAS and declared recovery intervals."
+        }
+      ],
+      "required_interactions": [
+        "Exactly legal/one early/one late \u00d7 command pair \u00d7 all banks \u00d7 row state."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU21-V003",
+      "title": "Activate multiple banks near rank and bank-group timing limits.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu21/verification.md",
+          "detail": "Independent sliding-window checker enforces tRRD/tFAW and selected inter-bank/group command constraints."
+        }
+      ],
+      "required_interactions": [
+        "Four-activate window boundaries \u00d7 bank-group relation \u00d7 same/different rank."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU21-V004",
+      "title": "Keep demand queues busy across refresh deadlines and allowed deferral limits.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu21/verification.md",
+          "detail": "Refresh-debt/deadline oracle requires eligible REF commands and verifies no reads/writes violate refresh exclusion."
+        }
+      ],
+      "required_interactions": [
+        "Idle/busy \u00d7 deferral minimum/maximum \u00d7 rank/bank mode \u00d7 refresh overlap."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU21-V005",
+      "title": "Alternate reads and writes, then force long write batches with waiting reads.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu21/verification.md",
+          "detail": "Turnaround checker validates selected bus timing; bounded-age policy checker prevents unbounded read delay."
+        }
+      ],
+      "required_interactions": [
+        "Read-to-write/write-to-read \u00d7 batch boundary \u00d7 rank change \u00d7 oldest waiting request."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU21-V006",
+      "title": "Fill all request/response queues and reorder completions across channels.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu21/verification.md",
+          "detail": "Identity ledger enforces accepted = completed + live + declared errors; no drop/duplicate or response-ID confusion."
+        }
+      ],
+      "required_interactions": [
+        "Queue full/empty \u00d7 same-address dependency \u00d7 channels completing simultaneously."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU21-V007",
+      "title": "Send sustained row hits competing with an old row-miss request.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu21/verification.md",
+          "detail": "Age/fairness checker counts eligible service opportunities and enforces the documented intervention bound."
+        }
+      ],
+      "required_interactions": [
+        "Row-hit pressure \u00d7 age threshold \u00b11 \u00d7 refresh pressure \u00d7 QoS class."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU21-V008",
+      "title": "Mix partial writes, merged reads, and split bursts to overlapping addresses.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu21/verification.md",
+          "detail": "Byte reference model checks data and masks at legal observation points; merging preserves read/write dependencies."
+        }
+      ],
+      "required_interactions": [
+        "Every byte-enable class \u00d7 overlap offset \u00d7 burst crossing \u00d7 read-after-write."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU21-V009",
+      "title": "Reset during activation, burst transfer, refresh, and response backpressure.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu21/verification.md",
+          "detail": "Reset contract checks drain/reinitialization outcomes and rejects late old-epoch completions."
+        }
+      ],
+      "required_interactions": [
+        "Each controller phase \u00d7 acknowledged/unacknowledged write \u00d7 retained/reinitialized memory."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU21-V010",
+      "title": "Load valid and deliberately inconsistent timing/geometry configurations.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu21/verification.md",
+          "detail": "Configuration validator rejects impossible/unsupported combinations before traffic; checker uses identical pinned units, independent logic."
+        }
+      ],
+      "required_interactions": [
+        "Timing unit conversion \u00d7 minimum/maximum geometry \u00d7 illegal negative or inconsistent parameter."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU21-V011",
+      "title": "Combine vector streams with random scalar reads and coherence writebacks.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu21/verification.md",
+          "detail": "Independent metrics reconcile command utilization with completed bytes and per-class latency; bounded tests drain."
+        }
+      ],
+      "required_interactions": [
+        "Traffic mix \u00d7 channel count \u00d7 open/closed page \u00d7 below/near saturation."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU21-V012",
+      "title": "Mutate a timing comparison, suppress refresh, corrupt an ID, and remove age intervention.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu21/verification.md",
+          "detail": "Timing, refresh, data/identity, and fairness checkers each detect the targeted mutant."
+        }
+      ],
+      "required_interactions": [
+        "Every mutant caught; FR-FCFS/bounded-age ablation records throughput and p99 latency."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU21-G001",
+      "title": "Complete inherited suites and all stage graduation obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu21/verification.md",
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        }
+      ],
+      "required_interactions": [],
+      "open": [
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

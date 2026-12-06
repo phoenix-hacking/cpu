@@ -166,3 +166,9 @@ interrupt wakeup, devices, and DMA. It does **not** establish an RTOS boot,
 context-switching kernel, privilege-security certification, formal proof,
 architectural certification, or an FPGA timing result. These remain separate
 graduation gates and should not be inferred from the passing regressions.
+
+## Inherited UVM instruction and trap closure
+
+`cpu04_csr_test` preserves the four CSR programs and adds the 26 inherited compressed instruction families, an M/arithmetic program, the byte-lane/cache program and five precise synchronous-fault programs. The compressed breakpoint contributes a real breakpoint trap; the other directed fault cases exercise instruction access, load alignment, load access, store alignment and machine ECALL. Trap handling uses real `mtvec`/`mepc`/`mcause`/`mtval` CSR instructions and MRET. A fixed resume address avoids returning into the failing instruction-cache line.
+
+The inherited arithmetic/cache streams remove only their CPU3 terminal sequence before installing CPU4's normal stopping boundary. Every retirement remains checked by the CPU4 privilege-aware independent model, and the memory agent retains separate architectural and backing bytes. The [requirements ledger](requirements.json) keeps each full graduation cross explicit.

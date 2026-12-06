@@ -129,3 +129,13 @@ formal proof, FPGA timing result, or multiprocessor coherence claim. CPU3 uses
 terminal teaching traps; machine/user protection and resumable traps begin in
 CPU4. Cache geometry and measured cycle counts describe this implementation,
 not a commercial-core performance prediction.
+
+## Directed UVM family closure
+
+`cpu03_compressed_test` retains its eight mixed compressed stress streams and adds one executable program for each of the 26 compressed families. Each uses an independently interpreted encoding, valid stack/data/link setup, and the normal retirement/cache checks. C.EBREAK terminates according to the CPU3 contract. Arithmetic streams now include PC-relative AUIPC and a taken branch that must skip an illegal word. These additions exercise actual instructions; they do not sample a covergroup directly from the selected scenario name.
+
+The [requirements ledger](requirements.json) retains the broader per-family, operand, timing, reset and fault crosses even when all defined UVM bins are hit.
+
+## Executed checker-negative graduation gate
+
+The exact required checker experiments are recorded in [checker-negatives.json](evidence/checker-negatives.json). Each is paired with a passing unmutated run of the same source-bound binary. The extractor rejects multiple actual fatal records even if the UVM summary says one, unrelated failures, positive completion markers, and retained negative-run coverage. Regenerate the record with `python3 tools/report-checker-negatives.py --cpu 3` from the repository root after the canonical regression. This closes only the specific checker-sensitivity obligation; the [requirements ledger](requirements.json) separately retains every mandatory scenario, interaction cross and formal/graduation obligation.

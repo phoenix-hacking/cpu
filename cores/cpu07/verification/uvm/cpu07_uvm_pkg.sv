@@ -391,7 +391,13 @@ package cpu07_uvm_pkg;
     endgroup
     covergroup pairing_cg with function sample(int reason);
       option.per_instance=1;
-      reason:coverpoint reason {bins reason[]={[0:7]};}
+      // The integrated core ties both fault inputs low and resources ready
+      // high. Those unit-only outcomes must never appear on this interface.
+      reason:coverpoint reason {
+        bins reason[]={0,1,4,5,6};
+        illegal_bins tied_off[]={2,3,7};
+        illegal_bins invalid[]={[8:15]};
+      }
     endgroup
     covergroup reset_cg with function sample(bit aborted);
       option.per_instance=1;
@@ -405,7 +411,11 @@ package cpu07_uvm_pkg;
       if(sample.kind==RUN_BEGIN)run_cg.sample(sample.scenario,sample.dual,sample.predict?(sample.gshare?2:1):0,sample.smp);
       if(sample.kind==RUN_END)reset_cg.sample(sample.aborted);
       if(sample.kind==PREDICTOR)begin
-        if(sample.candidates[0])pairing_cg.sample(int'(sample.pair_reason));
+        if(sample.candidates[0])begin
+          if(!(int'(sample.pair_reason) inside {0,1,4,5,6}))
+            `uvm_fatal("CPU07_PAIR_REASON","Unit-only or invalid reason escaped tied-off integration inputs")
+          pairing_cg.sample(int'(sample.pair_reason));
+        end
         if(sample.accept)predictor_cg.sample(int'(sample.prediction.index),int'(sample.prediction.history),sample.prediction.hit,sample.prediction.taken,int'(sample.after_state.ras_count));
       end
       if(sample.kind==RETIRE)begin

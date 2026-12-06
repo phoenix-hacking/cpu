@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "cpu": 20,
+  "requirements": [
+    {
+      "id": "CPU20-V001",
+      "title": "Execute hand-computed RRIP traces, including all-equal priorities and repeated saturation.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu20/verification.md",
+          "detail": "Independent metadata model checks exact insertion/hit/aging/victim rules and valid-way handling."
+        }
+      ],
+      "required_interactions": [
+        "Every RRPV \u00d7 hit/miss/invalidate \u00d7 tie case \u00d7 empty/full set."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU20-V002",
+      "title": "Train signature-based insertion across reuse, dead lines, coherence invalidations, and index collisions.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu20/verification.md",
+          "detail": "Training oracle updates the originating line signature only for declared eligible outcomes; no speculative double training."
+        }
+      ],
+      "required_interactions": [
+        "Confidence boundary \u00d7 reused/dead \u00d7 signature alias \u00d7 domain policy."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU20-V003",
+      "title": "Change cache partitions with active lines and competing harts.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu20/verification.md",
+          "detail": "Capacity/QoS model checks legal victim sets and transition policy without losing dirty data."
+        }
+      ],
+      "required_interactions": [
+        "Quota minimum/maximum \u00d7 occupancy above/below new quota \u00d7 dirty victim \u00d7 active owner."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU20-V004",
+      "title": "Issue strides near page/address boundaries, with MMIO and permission-restricted regions nearby.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu20/verification.md",
+          "detail": "Candidate/address oracle checks overflow and translation/attribute filtering; hints do not raise spurious architectural traps."
+        }
+      ],
+      "required_interactions": [
+        "Positive/negative/zero stride \u00d7 overflow \u00d7 page crossing \u00d7 normal/device memory."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU20-V005",
+      "title": "Exercise temporal and irregular predictors with cycles, stale entries, and untrusted addresses.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu20/verification.md",
+          "detail": "Bounded-work/permission model limits helper requests and rejects stale domain/version references."
+        }
+      ],
+      "required_interactions": [
+        "History hit/miss \u00d7 pointer cycle \u00d7 budget exhaustion \u00d7 revoked mapping."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU20-V006",
+      "title": "Delay, merge, and evict prefetches before and after demand arrival.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu20/verification.md",
+          "detail": "Independent timestamps classify useful, late, unused, and pollution events under explicit denominators."
+        }
+      ],
+      "required_interactions": [
+        "Prefetch/demand order \u00d7 fill/evict order \u00d7 merged request \u00d7 phase change."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU20-V007",
+      "title": "Saturate speculative requests while demand, page walks, and coherence responses need resources.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu20/verification.md",
+          "detail": "Reservation and bounded-service assertions protect mandatory progress; accounting includes canceled and merged requests."
+        }
+      ],
+      "required_interactions": [
+        "All speculative producers active \u00d7 MSHR boundary \u00d7 each mandatory class blocked."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU20-V008",
+      "title": "Complete an old page walk after SFENCE.VMA and a mapping/permission change.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu20/verification.md",
+          "detail": "Generation-aware oracle forbids stale installation and verifies new accesses use new mappings/permissions."
+        }
+      ],
+      "required_interactions": [
+        "Fence scope \u00d7 walk level \u00d7 huge/base page \u00d7 old response arrival order."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU20-V009",
+      "title": "Reuse ASIDs and context slots, merge duplicate walks, and split huge-page mappings.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu20/verification.md",
+          "detail": "TLB/PWC key model checks context, page size, privilege and generation; merged requester results remain distinct."
+        }
+      ],
+      "required_interactions": [
+        "ASID reuse \u00d7 global mapping \u00d7 page size \u00d7 duplicate requester cancellation."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU20-V010",
+      "title": "Attempt speculative access to inaccessible or device mappings while real accesses occur nearby.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu20/verification.md",
+          "detail": "Permission and side-effect oracle checks no forbidden device transaction; demand faults retain precise cause/address."
+        }
+      ],
+      "required_interactions": [
+        "Read/write/execute permission \u00d7 privilege \u00d7 prefetch/walk/demand \u00d7 access type."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU20-V011",
+      "title": "Reset or disable predictors while lines, training records, and walks remain active.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu20/verification.md",
+          "detail": "Reset/disable model preserves committed memory and cancels or drains work without stale training or installation."
+        }
+      ],
+      "required_interactions": [
+        "Reset phase \u00d7 outstanding producer \u00d7 policy enable transition \u00d7 late response."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU20-V012",
+      "title": "Mutate RRPV saturation, feedback attribution, demand reservation, and walk generation comparison.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu20/verification.md",
+          "detail": "Policy, accounting, progress, and permission checkers independently reject their target mutant."
+        }
+      ],
+      "required_interactions": [
+        "All mutations detected; ablations have identical architectural outputs and recorded traffic metrics."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU20-G001",
+      "title": "Complete inherited suites and all stage graduation obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu20/verification.md",
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        }
+      ],
+      "required_interactions": [],
+      "open": [
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

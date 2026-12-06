@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "cpu": 28,
+  "requirements": [
+    {
+      "id": "CPU28-V001",
+      "title": "Replace code at the same virtual/physical address while old metadata fills are delayed.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu28/verification.md",
+          "detail": "Code-version/decode oracle rejects old entries and late fills after required instruction/translation synchronization."
+        }
+      ],
+      "required_interactions": [
+        "Same/different address \u00d7 version wrap \u00d7 fill stage \u00d7 decode-configuration change."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU28-V002",
+      "title": "Destroy and reuse process/VM/domain identities with persistent predictor and metadata state.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu28/verification.md",
+          "detail": "Domain-generation model prevents cross-domain reuse and enforces declared structural/history sharing policy."
+        }
+      ],
+      "required_interactions": [
+        "Identity reuse \u00d7 same code hash/PC \u00d7 private/shared metadata \u00d7 delayed helper result."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU28-V003",
+      "title": "Seal regions with writable CPU aliases, device mappings and in-flight writes.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu28/verification.md",
+          "detail": "Permission/lifecycle oracle allows immutable optimization only after all required revocation/drain conditions complete."
+        }
+      ],
+      "required_interactions": [
+        "Writer type \u00d7 alias count \u00d7 seal phase \u00d7 permission/translation cache state."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU28-V004",
+      "title": "Revoke immutability while untracked/shared copies and DMA readers/writers exist.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu28/verification.md",
+          "detail": "Revocation ledger reaches every dependent copy, waits for acknowledgements, then advances version before mutation."
+        }
+      ],
+      "required_interactions": [
+        "Copy location \u00d7 revocation phase \u00d7 late access/fill \u00d7 notification backpressure."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU28-V005",
+      "title": "Request lifetime-based dirty discard for valid, invalid and ambiguously owned ranges.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu28/verification.md",
+          "detail": "Ownership/disposability model rejects unproven discard and preserves all live committed data."
+        }
+      ],
+      "required_interactions": [
+        "Dirty/clean \u00d7 explicit contract present/absent \u00d7 shared mapping \u00d7 crash/reuse."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU28-V006",
+      "title": "Run helper slices with cycles, invalid pointers, revoked mappings and exhausted budgets.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu28/verification.md",
+          "detail": "Bounded helper oracle checks permission/context/version and prohibits architectural retirement or speculative visible stores."
+        }
+      ],
+      "required_interactions": [
+        "Depth/request/cycle limit \u00b11 \u00d7 pointer cycle \u00d7 fault kind \u00d7 demand-pressure reservation."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU28-V007",
+      "title": "Exercise hash/copy/compression descriptors with overlap, boundary sizes and malformed formats.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu28/verification.md",
+          "detail": "Independent content reference checks exact output or declared error, byte bounds and exactly one completion."
+        }
+      ],
+      "required_interactions": [
+        "Operation \u00d7 zero/tiny/max length \u00d7 overlap class \u00d7 page/stride/alignment boundary."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU28-V008",
+      "title": "Overflow profile counters and queues while sampling, filtering and context switches occur.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu28/verification.md",
+          "detail": "Event-accounting model checks declared exact/approximate behavior, lost-event reporting and domain attribution."
+        }
+      ],
+      "required_interactions": [
+        "Counter width boundary \u00d7 sample rate \u00d7 overflow mode \u00d7 context reuse."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU28-V009",
+      "title": "Write every tracked granule immediately before/during/after a snapshot epoch swap.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu28/verification.md",
+          "detail": "Versioned byte/dirty model proves no write omitted from all required snapshots; duplicates follow the declared contract."
+        }
+      ],
+      "required_interactions": [
+        "Epoch boundary \u00d7 CPU/DMA writer \u00d7 partial granule \u00d7 concurrent clear/scan."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU28-V010",
+      "title": "Run bounded near-memory traversals with cycles, remote faults and protection changes.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu28/verification.md",
+          "detail": "Traversal reference enforces node/work limit, visibility, permission and defined partial-result/error behavior."
+        }
+      ],
+      "required_interactions": [
+        "Graph shape \u00d7 bound edge \u00d7 fault depth \u00d7 NUMA/tier location."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU28-V011",
+      "title": "Run cold/warm complete workflows and crash/reset during each persistent-state phase.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu28/verification.md",
+          "detail": "Semantic artifact/result oracle compares enabled/disabled builds; restart model rejects stale state and resolves accepted offloads."
+        }
+      ],
+      "required_interactions": [
+        "Workflow phase \u00d7 warmness \u00d7 crash point \u00d7 VM/process reuse \u00d7 mechanism combination."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU28-V012",
+      "title": "Mutate version/domain checks, alias revocation, helper bounds and dirty-epoch handoff.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu28/verification.md",
+          "detail": "Lifecycle, permission, bounded-progress and snapshot checkers independently detect the targeted mutants."
+        }
+      ],
+      "required_interactions": [
+        "All mutations detected; every individual and combined ablation preserves semantic outputs."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU28-G001",
+      "title": "Complete inherited suites and all stage graduation obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu28/verification.md",
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        }
+      ],
+      "required_interactions": [],
+      "open": [
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

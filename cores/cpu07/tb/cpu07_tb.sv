@@ -379,6 +379,19 @@ module cpu07_tb #(parameter bit EXTERNAL_CONTROL = 0);
         emit32(temporary, ej(5, second_function-temporary)); emit32(temporary, ei('h67, 0, 0, 1, 0));
         temporary = second_function;
         emit32(temporary, ei('h13, 15, 0, 15, 3)); emit16(temporary, 16'h8282); // C.JR x5.
+        // Exercise every finite RAS depth and overflow in the real core.
+        // Each nested frame saves the architectural link in a different GPR;
+        // correctness remains independent of whether the predictor retains it.
+        emit32(cursor, ej(1, start+'ha00-cursor));
+        for(int depth=0;depth<9;depth++)begin
+          temporary=start+'ha00+depth*'h40;
+          if(depth<8)begin
+            emit32(temporary, ei('h13, 8+depth, 0, 1, 0));
+            emit32(temporary, ej(1, start+'ha00+(depth+1)*'h40-temporary));
+            emit32(temporary, ei('h13, 1, 0, 8+depth, 0));
+          end
+          emit32(temporary, ei('h67, 0, 0, 1, 0));
+        end
       end
       9: begin
         emit32(cursor, ei('h13, 7, 0, 0, 16)); loop_pc = cursor;
@@ -387,6 +400,13 @@ module cpu07_tb #(parameter bit EXTERNAL_CONTROL = 0);
           repeat (6) emit32(cursor, ei('h13, 0, 0, 0, 0));
         end
         emit32(cursor, ei('h13, 7, 0, 7, -1)); emit32(cursor, eb(1, 7, 0, loop_pc-cursor));
+        // A binary de Bruijn pattern visits every four-bit committed history.
+        // The skipped instruction makes taken/not-taken behavior observable to
+        // the architectural PC oracle; history is never sampled synthetically.
+        for(int k=0;k<32;k++)begin
+          emit32(cursor, eb(((16'h09af>>(15-k%16))&16'h1)!=0?0:1, 0, 0, 8));
+          emit32(cursor, ei('h13, 8, 0, 8, 1));
+        end
       end
       10: begin
         while (cursor % 8 != 0) emit16(cursor, 16'h0001);

@@ -61,3 +61,20 @@ physical write to be observed. Dirty-line evictions compare against the
 visibility ledger, while an outstanding direct store compares against its
 independently predicted effect. Actual device semantics are exercised by the
 separate platform/SMP demonstrations.
+
+## Precise-state and late-completion checker negatives
+
+The unit bench independently tracks the circular slot associated with each accepted allocation, alongside its lifetime token. An accepted killed response must have a known historical owner. The positive unit campaign additionally requires at least one such response to arrive while the same circular slot holds a different live token.
+
+Two unit observation modes exercise the graduation checks:
+
+| Mode | Corrupted observation | Required rejection |
+|---|---|---|
+| `+MUTATE_EARLY_WRITE` | A younger completed operation appears to update the architectural register snapshot before the oldest instruction retires | `CPU08_UNIT_PRECISE_STATE` |
+| `+MUTATE_STALE_COMPLETION` | After real kill/late-return/slot-reuse events, the old response value replaces the new owner's observed retirement value | `CPU08_UNIT_ORDERED_VALUE` |
+
+The independent committed values, dynamic source graph and expected results stay unchanged. The modes demonstrate sensitivity of the normal precise-state and retirement-value checkers. They are observation mutations, with exact failure policies in the stage manifest; they do not claim injected RTL defects or arbitrary-latency formal proof. The [requirements ledger](requirements.json) retains the full planned interaction cross.
+
+## Executed checker-negative graduation gate
+
+The exact required checker experiments are recorded in [checker-negatives.json](evidence/checker-negatives.json). Each is paired with a passing unmutated run of the same source-bound binary. The extractor rejects multiple actual fatal records even if the UVM summary says one, unrelated failures, positive completion markers, and retained negative-run coverage. Regenerate the record with `python3 tools/report-checker-negatives.py --cpu 8` from the repository root after the canonical regression. This closes only the specific checker-sensitivity obligation; the [requirements ledger](requirements.json) separately retains every mandatory scenario, interaction cross and formal/graduation obligation.

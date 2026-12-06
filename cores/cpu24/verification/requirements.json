@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "cpu": 24,
+  "requirements": [
+    {
+      "id": "CPU24-V001",
+      "title": "Migrate workloads with dirty scalar, FP, vector and control state between compatible core types.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu24/verification.md",
+          "detail": "Architectural snapshot/retirement model checks full state continuity and numerical equivalence."
+        }
+      ],
+      "required_interactions": [
+        "Both directions \u00d7 scalar/FP/vector active \u00d7 nonzero vstart where supported \u00d7 interrupt coincidence."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU24-V002",
+      "title": "Request migration to cores with incompatible ISA, VLEN, ELEN or required privilege features.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu24/verification.md",
+          "detail": "Capability/policy oracle rejects or pins the task before execution; no truncated state transfer."
+        }
+      ],
+      "required_interactions": [
+        "Each incompatibility independently \u00d7 live vector state \u00d7 affinity change \u00d7 capability enumeration."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU24-V003",
+      "title": "Run mixed-core atomics, locks and vector/scalar memory traffic.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu24/verification.md",
+          "detail": "Inherited coherence/RVWMO oracle checks one coherent order and legal atomic outcomes independent of core speed."
+        }
+      ],
+      "required_interactions": [
+        "Core type pair \u00d7 SMT sibling \u00d7 shared/false-shared line \u00d7 VM context."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU24-V004",
+      "title": "Request power-down with dirty caches, outstanding probes, DMA and pending interrupts.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu24/verification.md",
+          "detail": "Quiescence property requires resolved/retained work before isolation and acknowledgement; no live transaction is abandoned."
+        }
+      ],
+      "required_interactions": [
+        "Every power-state transition \u00d7 resource busy mask \u00d7 interrupt arrival \u00d7 wakeup."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU24-V005",
+      "title": "Vary modeled clock enables and reset ordering across island interfaces.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu24/verification.md",
+          "detail": "Handshake-stability assertions and separate CDC/RDC obligations check crossings; simulation results do not stand in for static crossing proof."
+        }
+      ],
+      "required_interactions": [
+        "Source/destination stopped/running \u00d7 reset order \u00d7 boundary FIFO near full."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU24-V006",
+      "title": "Run all supported matrix numeric formats on corner values and random tiles.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu24/verification.md",
+          "detail": "Independent arithmetic model checks exact integer overflow or specified FP rounding/NaN/subnormal/accumulation semantics."
+        }
+      ],
+      "required_interactions": [
+        "Format \u00d7 sign/extreme/zero \u00d7 overflow/underflow \u00d7 accumulation length."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU24-V007",
+      "title": "Issue zero, tiny, odd and maximum shapes with nonunit strides and partial tiles.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu24/verification.md",
+          "detail": "Descriptor/reference model verifies dimension bounds, address overflow, edge masking and exact output extent."
+        }
+      ],
+      "required_interactions": [
+        "Dimension boundary \u00d7 tile remainder \u00d7 stride/alignment \u00d7 address wrap negative case."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU24-V008",
+      "title": "Use overlapping buffers, scratchpad bank conflicts and concurrent context queues.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu24/verification.md",
+          "detail": "Declared aliasing policy is enforced; per-context scratchpad/accumulator model prevents cross-command contamination."
+        }
+      ],
+      "required_interactions": [
+        "Overlap class \u00d7 bank collision \u00d7 context reuse \u00d7 queued/preempted command."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU24-V009",
+      "title": "Revoke IOMMU permissions while a matrix DMA is in flight.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu24/verification.md",
+          "detail": "DMA ownership oracle checks allowed completion/abort behavior and no write to a newly assigned domain."
+        }
+      ],
+      "required_interactions": [
+        "Read/write phase \u00d7 page boundary \u00d7 revocation timing \u00d7 context identity."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU24-V010",
+      "title": "Preempt, fault and reset at every matrix tile/progress boundary.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu24/verification.md",
+          "detail": "Progress model checks saved state or defined partial result, exactly one terminal outcome, and safe resume/abort."
+        }
+      ],
+      "required_interactions": [
+        "Preemption mode \u00d7 accumulator phase \u00d7 DMA outstanding \u00d7 scratchpad retention."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU24-V011",
+      "title": "Delay result writes and completion interrupts independently.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu24/verification.md",
+          "detail": "Ordering checker forbids completion before the defined visible-write point; CPU polling and interrupts observe the same completed descriptor."
+        }
+      ],
+      "required_interactions": [
+        "Last write delay \u00d7 interrupt/poll path \u00d7 cache state \u00d7 reordered channel response."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU24-V012",
+      "title": "Mutate capability matching, quiescence, numeric rounding and completion ordering.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu24/verification.md",
+          "detail": "Migration, power, arithmetic and visibility checkers each catch their target mutant."
+        }
+      ],
+      "required_interactions": [
+        "All mutations detected; small/large workload ablations include packing and DMA overhead."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU24-G001",
+      "title": "Complete inherited suites and all stage graduation obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu24/verification.md",
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        }
+      ],
+      "required_interactions": [],
+      "open": [
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

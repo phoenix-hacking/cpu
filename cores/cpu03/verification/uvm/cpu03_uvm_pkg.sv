@@ -580,6 +580,8 @@ package cpu03_uvm_pkg;
     function void arithmetic(cpu03_case item,int n);
       item.half(16'h0085); // C.ADDI x1,1: also activates the length-negative oracle.
       item.li(2,scenario=="random"?item.operand:32'h80000000);item.li(3,scenario=="random"?item.operand2:32'hffffffff);item.li(10,32'h4000);
+      item.emit(32'h00001e97); // AUIPC x29,1, independently checked at this PC.
+      item.emit(b_insn(8,0,0,0));item.emit(32'hffffffff);
       for(int k=0;k<n;k++)begin
         item.emit(r_insn(1,3,2,k%8,4+k%5));
         item.emit(i_insn(k*13,1,k%4==0?4:0,1));
@@ -621,6 +623,24 @@ package cpu03_uvm_pkg;
       end
       item.finish_program();
     endfunction
+    function void compressed_family_body(cpu03_case item,int family);
+      bit [15:0] examples[26];
+      examples='{16'h0040,16'h4004,16'hc004,16'h0485,16'h2009,16'h4485,
+        16'h6141,16'h6485,16'h8005,16'h8405,16'h8805,16'h8c05,
+        16'h8c25,16'h8c45,16'h8c65,16'ha009,16'hc009,16'he009,
+        16'h0486,16'h4482,16'h8282,16'h84aa,16'h9002,16'h9282,
+        16'h94aa,16'hc026};
+      if(family<0 || family>=26) `uvm_fatal("C_FAMILY","Invalid directed compressed family")
+      item.li(2,32'h8000);item.li(8,32'h8000);item.li(9,7);item.li(10,9);
+      item.word_at(32'h8000,32'hcafebabe);
+      if(family==16)item.li(8,0);
+      if(family==20 || family==23)item.li(5,item.cursor+10);
+      item.half(examples[family]);
+    endfunction
+    function void compressed_family_program(cpu03_case item,int family);
+      compressed_family_body(item,family);
+      if(family!=22)item.finish_program();
+    endfunction
     function void selfmod_program(cpu03_case item);
       item.li(10,32'h100);item.emit(32'h0f8000ef); // pc8 -> 0x100, link x1.
       item.li(11,32'h00700f93);item.emit(s_insn(0,11,10,2));
@@ -631,13 +651,15 @@ package cpu03_uvm_pkg;
     virtual task body();
       cpu03_case item;
       int count;
-      count=scenario=="smoke"?2:scenario=="random"?16:scenario=="muldiv"?12:scenario=="reset"?5:scenario=="fault"?4:8;
+      count=scenario=="smoke"?2:scenario=="random"?16:scenario=="muldiv"?12:scenario=="reset"?5:scenario=="fault"?4:scenario=="compressed"?34:8;
       for(int n=0;n<count;n++)begin
         item=cpu03_case::type_id::create($sformatf("%s_%0d",scenario,n));
         start_item(item);
         if(!item.randomize()) `uvm_fatal("RANDOMIZE","Cached-core scenario randomization failed")
         if(scenario=="cache" || scenario=="latency" || scenario=="reset")cache_program(item,n%2);
-        else if(scenario=="compressed")compressed_program(item,n);
+        else if(scenario=="compressed")begin
+          if(n<8)compressed_program(item,n);else compressed_family_program(item,n-8);
+        end
         else if(scenario=="selfmod")selfmod_program(item);
         else arithmetic(item,scenario=="random"?24:8);
         if(scenario=="muldiv")begin

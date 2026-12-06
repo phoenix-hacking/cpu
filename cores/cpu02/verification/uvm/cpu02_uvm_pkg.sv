@@ -628,6 +628,8 @@ package cpu02_uvm_pkg;
       item.image.push_back(i_insn(0,25,0,26,'h67));
       item.image.push_back(32'hffffffff);
       item.image.push_back(32'h0ff0000f);
+      item.image.push_back(32'h00001e97); // AUIPC x29,1 is checked at its actual PC.
+      item.image.push_back(i_insn(-17,29,0,30));
       item.image.push_back(i_insn(99,0,0,0));
     endfunction
     task body();

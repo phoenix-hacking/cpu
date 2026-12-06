@@ -112,7 +112,7 @@ def _document(path: Path, kind: str) -> dict[str, Any]:
 
 
 def _sources(cpu: int, tier: str) -> list[Path]:
-    if cpu in (5, 6, 7, 8, 9, 10):
+    if cpu in (5, 6, 7, 8, 9, 10, 11, 12):
         manifest = ROOT / f"cores/cpu{cpu:02d}/verification/sources.json"
         try:
             document = json.loads(manifest.read_text())
@@ -400,8 +400,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     begin = commands.add_parser("begin-build", help="snapshot inputs and invalidate an earlier build stamp")
-    begin.add_argument("--cpu", type=int, choices=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10), required=True)
-    begin.add_argument("--tier", choices=("fast", "uvm", "unit", "soc", "arch", "fp", "l2", "inherited", "smp", "execution", "unit-small"), required=True)
+    begin.add_argument("--cpu", type=int, choices=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12), required=True)
+    begin.add_argument("--tier", choices=("fast", "uvm", "unit", "soc", "arch", "fp", "l2", "inherited", "smp", "execution", "unit-small", "lsq", "cache", "frontend", "predictor", "wide"), required=True)
     begin.add_argument("--binary", type=Path, required=True)
     begin.add_argument("--verilator", required=True)
     begin.add_argument("--uvm-home", type=Path)

@@ -1,0 +1,811 @@
+{
+  "schema_version": 1,
+  "cpu": 2,
+  "requirements": [
+    {
+      "id": "CPU02-V001",
+      "title": "Back-to-back ALU producer/consumer at dependency distances 1\u20134, both sources, and both register aliases.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_hazard_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_hazard_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/tb/cpu02_tb.sv",
+          "detail": "cores/cpu02/verification/tests.md: `dependency_distance_*_source_*`: all distances 1\u20134 and both source positions, distinct values, same-register operands, and x0 writes. Explicit 4\u00d72 counters must be nonzero. `wb_operand_survives_unrelated_mem_wait` additionally requires WB forwarding into stalled EX and verifies the value survives after WB drains."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/verification.md",
+          "detail": "Independent checker/formal obligation: Independent expected-value ledger; youngest eligible older producer must supply each source."
+        }
+      ],
+      "required_interactions": [
+        "Source port \u00d7 distance \u00d7 producer stage \u00d7 ALU class."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Source port \u00d7 distance \u00d7 producer stage \u00d7 ALU class."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-V002",
+      "title": "Two successive writers to one register followed by a consumer while both results are forwardable.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_hazard_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_hazard_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/tb/cpu02_tb.sv",
+          "detail": "cores/cpu02/verification/tests.md: `youngest_of_two_writers_both_sources`: repeated different values to one register, followed by a two-source consumer. Debug coverage requires simultaneous matching MEM/WB producers on each source; architectural checking verifies youngest value selection."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/verification.md",
+          "detail": "Independent checker/formal obligation: Check consumer receives newest older value; reduced proof of forwarding priority using arbitrary distinct producer values."
+        }
+      ],
+      "required_interactions": [
+        "Both match / one match / neither \u00d7 destination zero \u00d7 stall."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Both match / one match / neither \u00d7 destination zero \u00d7 stall."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-V003",
+      "title": "Load immediately followed by arithmetic, branch, address generation, and store-data consumption under variable response latency.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_hazard_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_hazard_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/tb/cpu02_tb.sv",
+          "detail": "cores/cpu02/verification/tests.md: `load_use_consumer_*`: delayed-load consumers in arithmetic rs1/rs2, branch comparison, another load's address, and store data. A real load-interlock event is required."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/verification.md",
+          "detail": "Independent checker/formal obligation: Consumer cannot use unavailable load data; eventual retirement matches ISA model without duplicate issue."
+        }
+      ],
+      "required_interactions": [
+        "Consumer kind \u00d7 source port \u00d7 hit/long wait \u00d7 dependency distance."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Consumer kind \u00d7 source port \u00d7 hit/long wait \u00d7 dependency distance."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-V004",
+      "title": "Delay store address and store data with separate preceding producers; forward each independently.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_hazard_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_hazard_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/tb/cpu02_tb.sv",
+          "detail": "cores/cpu02/verification/tests.md: `store_address_and_data_forwarding`: independently produced address/data, byte update followed by a word reload, and hand-calculated lane result; bus permission checking prevents duplicate/incorrect writes."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/verification.md",
+          "detail": "Independent checker/formal obligation: Byte-memory scoreboard checks address/data from the intended instructions and exactly one accepted write."
+        }
+      ],
+      "required_interactions": [
+        "Address dependency \u00d7 data dependency \u00d7 simultaneous forwarding \u00d7 backpressure."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Address dependency \u00d7 data dependency \u00d7 simultaneous forwarding \u00d7 backpressure."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-V005",
+      "title": "Resolve taken branches with younger register writes, stores, illegal words, and faulting fetches in every reachable pipeline position.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_redirect_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_redirect_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/tb/cpu02_tb.sv",
+          "detail": "cores/cpu02/verification/tests.md: `taken_branch_kills_younger_*`: younger register write, store, illegal encoding, and instruction-fetch error. Killed words cannot retire/trap or issue a data side effect."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/verification.md",
+          "detail": "Independent checker/formal obligation: All younger architectural effects suppressed; target instruction retires once; wrong-path faults never trap."
+        }
+      ],
+      "required_interactions": [
+        "Killed class \u00d7 stage \u00d7 branch condition \u00d7 memory acceptance state."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Killed class \u00d7 stage \u00d7 branch condition \u00d7 memory acceptance state."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-V006",
+      "title": "Cause a load fault with older completions and younger valid instructions; vary fault response timing.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_fault_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/tb/cpu02_tb.sv",
+          "detail": "cores/cpu02/verification/tests.md: `older_load_fault_younger_*`: long-latency older access fault with younger branch, store, or illegal instruction. Older register state survives; no younger store request is permitted."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/verification.md",
+          "detail": "Independent checker/formal obligation: Precise-state reference checks oldest fault PC and older-only effects; no younger store escapes."
+        }
+      ],
+      "required_interactions": [
+        "Fault type \u00d7 older writeback coincidence \u00d7 younger instruction class."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Fault type \u00d7 older writeback coincidence \u00d7 younger instruction class."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-V007",
+      "title": "Coincide branch redirect, load wait, stage backpressure, and writeback.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_redirect_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_redirect_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/tb/cpu02_tb.sv",
+          "detail": "cores/cpu02/verification/tests.md: `dual_backpressure_then_branch_redirect`: independently held I/D requests and delayed load, then dependent redirect. Both request-stall counters must increment and the final value is checked by hand and model."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/verification.md",
+          "detail": "Independent checker/formal obligation: Explicit event-priority checker; killed valid bits cannot be preserved merely because a stage stalls."
+        }
+      ],
+      "required_interactions": [
+        "Redirect \u00d7 stage-stall vector \u00d7 valid vector; reachable combinations documented."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Redirect \u00d7 stage-stall vector \u00d7 valid vector; reachable combinations documented."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-V008",
+      "title": "Return an accepted wrong-path instruction response after a redirect; reuse the fetch buffer and accept a replacement request on the old response's completion edge.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_redirect_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_redirect_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/tb/cpu02_tb.sv",
+          "detail": "cores/cpu02/verification/tests.md: `redirect_with_immutable_held_fetch` and `accepted_late_wrong_path_fetch`: held and already-accepted wrong-path fetches return late, including an injected fetch error. Nonzero held-request redirect/discard events are mandatory."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/verification.md",
+          "detail": "Independent checker/formal obligation: Request-ownership and dynamic-identity ledger; discarded responses cannot populate target instruction state. Apply the declared one-credit data and joint-reset contracts."
+        }
+      ],
+      "required_interactions": [
+        "Old/discarded/current ownership \u00d7 buffer reuse \u00d7 held request \u00d7 response/replacement coincidence."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Old/discarded/current ownership \u00d7 buffer reuse \u00d7 held request \u00d7 response/replacement coincidence."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-V009",
+      "title": "Stress shared stage/ALU resources and independently stalled instruction/data ports with alternating loads, stores, jumps, and arithmetic.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_latency_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/tb/cpu02_tb.sv",
+          "detail": "cores/cpu02/verification/tests.md: `mixed_memory_fence_resource_pressure`: repeated store/FENCE/load/arithmetic/store/jump sequences with delayed data completion. Actual simultaneous I/D ownership is required."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/verification.md",
+          "detail": "Independent checker/formal obligation: Resource grants exclusive; stalled instruction identity/control and offered bus payload remain stable. Any retained EX operand refresh must come from its correct older producer."
+        }
+      ],
+      "required_interactions": [
+        "Contending classes \u00d7 resource owner \u00d7 grant loser \u00d7 WB drain during EX stall."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Contending classes \u00d7 resource owner \u00d7 grant loser \u00d7 WB drain during EX stall."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-V010",
+      "title": "Branch comparisons depend on an ALU or load; JALR depends on a newly written target register.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_redirect_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_redirect_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/tb/cpu02_tb.sv",
+          "detail": "cores/cpu02/verification/tests.md: `jalr_new_target_source_*` and `branch_new_alu_value_signed_and_unsigned`: ALU/load-produced JALR targets, rd=rs1, low-bit clearing, signed versus unsigned branch tests, and untaken misaligned hypothetical targets. Inherited cases add all branch predicates and taken misalignment traps."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/verification.md",
+          "detail": "Independent checker/formal obligation: ISA next-PC oracle verifies forwarded comparison/target values and link write at the proper boundary."
+        }
+      ],
+      "required_interactions": [
+        "Control kind \u00d7 source producer \u00d7 taken/untaken \u00d7 alignment fault."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Control kind \u00d7 source producer \u00d7 taken/untaken \u00d7 alignment fault."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-V011",
+      "title": "Run the same generated program with randomized bubble/stall patterns and compare retirement streams.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_latency_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/tb/cpu02_tb.sv",
+          "detail": "cores/cpu02/verification/tests.md: `metamorphic_fast_image` versus `metamorphic_delayed_identical_image`: one stored byte image, two timing schedules, exact equality of every DUT retirement event and event count. Each run also passes the independent model and memory checks."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/verification.md",
+          "detail": "Independent checker/formal obligation: Metamorphic architectural equivalence: PC, instruction, result, memory and trap traces agree despite timing changes."
+        }
+      ],
+      "required_interactions": [
+        "Empty/full pipeline \u00d7 stall location \u00d7 instruction mix \u00d7 signature."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Empty/full pipeline \u00d7 stall location \u00d7 instruction mix \u00d7 signature."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-V012",
+      "title": "Reset with each stage occupied, accepted memory outstanding, and a simultaneous redirect/writeback.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/tb/cpu02_tb.sv",
+          "detail": "cores/cpu02/verification/tests.md: Ten reset/restart cases: held I request, pending I response, occupied ID/EX/MEM/WB, held D request, pending D response, occupied returned-word IF buffer, and active redirect. Reset is asserted at the observed phase before another active edge; each fresh image must restart with zero prior architectural/counter state."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu02/verification.md",
+          "detail": "Independent checker/formal obligation: Reset contract plus ownership tracker prevents post-reset ghost retirement and stale writes."
+        }
+      ],
+      "required_interactions": [
+        "Occupied-stage mask \u00d7 request acceptance \u00d7 reset/redirect coincidence."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Occupied-stage mask \u00d7 request acceptance \u00d7 reset/redirect coincidence."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-G001",
+      "title": "Supported ISA, platform and configuration contract",
+      "status": "checked",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu02/verification/contract.md",
+          "detail": "Stage-specific supported implementation and explicit limits."
+        }
+      ],
+      "required_interactions": [
+        "Document the implemented ISA, reset/fault policy, ownership, and unsupported features before claiming compatibility."
+      ],
+      "open": [],
+      "inapplicability_reason": null,
+      "documentary": true
+    },
+    {
+      "id": "CPU02-G002",
+      "title": "Inherited and stage executable regressions",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_smoke_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_random_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_random_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_hazard_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_hazard_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_redirect_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_redirect_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_fault_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_latency_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        }
+      ],
+      "required_interactions": [
+        "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
+      ],
+      "open": [
+        "Regenerate all source-bound campaign evidence for the final source snapshot; ordinary-bin preflights alone do not replace complete inherited/unit/platform tiers."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-G003",
+      "title": "Required checker-negative experiments",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_smoke_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_random_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_random_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_hazard_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_hazard_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_redirect_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_redirect_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_fault_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_latency_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        }
+      ],
+      "required_interactions": [
+        "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
+      ],
+      "open": [
+        "Confirm every negative experiment specified in this stage plan, not only the tests currently declared in the run manifest."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-G004",
+      "title": "Mandatory scenario and interaction closure",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_smoke_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_random_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_random_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_hazard_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_hazard_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_redirect_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_redirect_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_fault_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_latency_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        }
+      ],
+      "required_interactions": [
+        "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
+      ],
+      "open": [
+        "All Vxxx required interactions must be enumerated and either executed with independent checking or reviewed as impossible under the supported contract."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-G005",
+      "title": "Reproduce failure and repair",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_smoke_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_random_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_random_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_hazard_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_hazard_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_redirect_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_redirect_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_fault_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_latency_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        }
+      ],
+      "required_interactions": [
+        "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+      ],
+      "open": [
+        "Confirm the complete final source-bound failure/repair artifacts, including exact checker signatures and current source fingerprints."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-G006",
+      "title": "Controlled mechanism and resource-limit experiment",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_smoke_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_random_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_random_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_hazard_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_hazard_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_redirect_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_redirect_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_fault_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_latency_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        }
+      ],
+      "required_interactions": [
+        "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+      ],
+      "open": [
+        "Review the raw controlled-baseline and stress-limit evidence for this CPU; cycle counts from differently delayed streams are not a controlled speedup."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-G007",
+      "title": "Stage-specific graduation and adversarial obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_smoke_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_random_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_random_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_hazard_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_hazard_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_redirect_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_redirect_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_fault_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_latency_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        }
+      ],
+      "required_interactions": [
+        "## Recovery, formal, and coverage closure\n\nCross each hazard class with a redirect or fault at a reachable nearby age. Independently delay instruction and data channels so that tests do not accidentally assume lockstep progress. Use very small queues and distinct instruction identities to make reuse frequent. A progress assertion requires a stated bound or fairness assumption for external memory; it cannot assume an arbitrarily stalled bus will finish.\n\nReduced formal targets include no double retirement, no younger effect after a fault, forwarding priority, and preservation of stalled state. Cover valid antecedents and reset exit. Deliberately mutate one forwarding priority and one kill-versus-stall rule in controlled checker-validation experiments; both must be detected.\n\nGraduate only when inherited ISA cases and all mandatory stage bins pass with archived configuration, seed, command, and trace evidence. Explain unreachable crosses, review coverage exclusions, and report gate status according to [assessment](../../docs/assessment.md). A throughput increase is accepted only with the same committed program result. See [sources](../../docs/sources.md) for architectural and historical authority."
+      ],
+      "open": [
+        "Every obligation in the original stage closure section remains in scope. The Vxxx mapping and successful defined covergroups do not by themselves discharge this text."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU02-G008",
+      "title": "Reduced formal safety, nonvacuity and progress qualification",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/fast-seed-1.log.run.json",
+          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_smoke_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_random_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_random_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_hazard_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_hazard_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_redirect_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_redirect_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_fault_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu02/results/cpu02_latency_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu02_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        }
+      ],
+      "required_interactions": [
+        "The stage still owes per-bin functional-cross closure, reviewed unreachable combinations, formal evidence and physical timing evidence before graduation. An observed instruction sequence, a passing assertion on that sequence, and a proof over all allowed sequences are different evidence. The [PDF audit](../../docs/source-pdf-update.md) confirms these CPU2 obligations against the actual canonical and revised recovery PDFs.",
+        "Reduced formal targets include no double retirement, no younger effect after a fault, forwarding priority, and preservation of stalled state. Cover valid antecedents and reset exit. Deliberately mutate one forwarding priority and one kill-versus-stall rule in controlled checker-validation experiments; both must be detected."
+      ],
+      "open": [
+        "No executed formal proof harness/results are present for these obligations. Simulation assertions and finite randomized delays remain simulation evidence."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

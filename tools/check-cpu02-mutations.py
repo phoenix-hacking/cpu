@@ -15,9 +15,12 @@ import json
 import os
 from pathlib import Path
 import re
+import resource
 import shutil
 import subprocess
 import sys
+
+from suite_log import validate_suite_log
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = [
@@ -59,13 +62,15 @@ def digest(path: Path) -> str:
 
 
 def run_logged(command: list[str], log: Path, timeout: int) -> tuple[int, str]:
+    def no_core() -> None:
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     with log.open("w") as stream:
         stream.write("COMMAND " + json.dumps(command) + "\n")
         stream.flush()
         try:
             process = subprocess.run(command, cwd=ROOT, stdout=stream,
                                      stderr=subprocess.STDOUT, timeout=timeout,
-                                     check=False)
+                                     check=False, preexec_fn=no_core)
         except subprocess.TimeoutExpired as exc:
             raise RuntimeError(f"Command timed out; this is not a detected mutation: {log}") from exc
     return process.returncode, log.read_text(errors="replace")
@@ -101,6 +106,8 @@ def main() -> int:
         "verilator": version,
         "seed": args.seed,
         "source_sha256": before_hashes,
+        "runner_sha256": {name: digest(ROOT / name) for name in
+                          ("tools/check-cpu02-mutations.py", "tools/suite_log.py")},
         "semantics": "SV DUT and unchanged independent SV reference; Python orchestrates isolated builds only",
         "cases": [],
     }
@@ -136,22 +143,34 @@ def main() -> int:
                 "run_log": str(run_log.relative_to(ROOT)),
                 "build_command": build_command,
                 "run_command": run_command,
+                "binary": str((directory / "obj/cpu02_tb").relative_to(ROOT)),
+                "binary_sha256": digest(directory / "obj/cpu02_tb"),
+                "build_log_sha256": digest(build_log),
+                "run_log_sha256": digest(run_log),
+                "compiled_core": str(core_file.relative_to(ROOT)),
                 "compiled_core_sha256": digest(core_file),
             }
             if mutation is None:
+                validate_suite_log("cpu02", "fast", run_text)
                 summary = re.search(r"^PASS CPU02 tests=.*$", run_text, re.MULTILINE)
                 if run_code != 0 or summary is None:
                     raise RuntimeError(f"Unmodified CPU2 failed; mutations cannot establish checker quality. See {run_log}")
                 result.update(status="passed", summary=summary.group(0))
                 print(result["summary"], flush=True)
             else:
-                marker = next((item for item in mutation["markers"] if item in run_text), None)
-                if run_code == 0 or marker is None or "PASS CPU02 tests=" in run_text:
+                fatals = re.findall(r"^\[[0-9]+\] %Fatal: ([^\n]+)$", run_text, re.M)
+                errors = re.findall(r"^%Error: ([^\n]+)$", run_text, re.M)
+                marker = next((item for item in mutation["markers"]
+                               if len(fatals) == 1 and item in fatals[0]), None)
+                location = re.match(r"([^:]+):([0-9]+):", fatals[0]) if len(fatals) == 1 else None
+                if (run_code != 1 or marker is None or "PASS CPU02 tests=" in run_text or
+                        not location or len(errors) != 1 or
+                        not errors[0].endswith(f"{location[1]}:{location[2]}: Verilog $stop")):
                     raise RuntimeError(f"Mutation {name} was not rejected by its intended checker. See {run_log}")
                 diagnostic = next(line for line in run_text.splitlines() if marker in line)
                 result.update(status="detected", requirement=mutation["requirement"],
                               description=mutation["description"], checker_marker=marker,
-                              diagnostic=diagnostic)
+                              diagnostic=diagnostic, fatal_records=1)
                 print(f"PASS CPU02 RTL mutation {name}: {marker}", flush=True)
             report["cases"].append(result)
             output.write_text(json.dumps(report, indent=2) + "\n")
@@ -160,7 +179,7 @@ def main() -> int:
             raise RuntimeError("Production sources changed during the campaign; rerun for one coherent source snapshot")
         report.update(status="passed", production_sources_unchanged=True,
                       mutations_detected=2, mutations_attempted=2)
-    except (RuntimeError, OSError, subprocess.SubprocessError) as exc:
+    except (RuntimeError, ValueError, OSError, subprocess.SubprocessError) as exc:
         report.update(status="failed", failure=str(exc),
                       production_sources_unchanged=all(digest(ROOT / name) == value
                                                        for name, value in before_hashes.items()))

@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "cpu": 18,
+  "requirements": [
+    {
+      "id": "CPU18-V001",
+      "title": "Read and then write the same initially uncached line from every tile, including partial stores.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu18/verification.md",
+          "detail": "Permission oracle checks single-writer/multiple-reader ownership and exact byte contents; assertions prevent grant before required data/acks."
+        }
+      ],
+      "required_interactions": [
+        "Initial clean/dirty state \u00d7 requester/home relation \u00d7 byte mask \u00d7 all eight agents."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU18-V002",
+      "title": "Send competing GetM requests while a GetS transition is incomplete.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu18/verification.md",
+          "detail": "Home serialization scoreboard assigns an order and checks every grant against it; at most one incompatible writable copy exists."
+        }
+      ],
+      "required_interactions": [
+        "Two/three requesters \u00d7 data-before-ack/ack-before-data \u00d7 queued/retried conflict."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU18-V003",
+      "title": "Forward a dirty owner line directly and through the home under independent delays.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu18/verification.md",
+          "detail": "Versioned byte model requires latest data; memory is intentionally stale to catch wrong-source reads."
+        }
+      ],
+      "required_interactions": [
+        "Owner/requester/home distinct/coincident \u00d7 dirty bytes \u00d7 forwarding route."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU18-V004",
+      "title": "Race PutM or PutS with probes and replacement of the same line.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu18/verification.md",
+          "detail": "Dirty-data conservation checks exactly one responsible copy or transfer; duplicate responses cannot create duplicate completion."
+        }
+      ],
+      "required_interactions": [
+        "Eviction/probe arrival order \u00d7 clean/dirty \u00d7 local transaction occupancy."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU18-V005",
+      "title": "Reorder, delay, and duplicate stale acknowledgements at the protocol boundary.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu18/verification.md",
+          "detail": "Acknowledgement-set scoreboard counts unique expected sources for the current transaction generation only."
+        }
+      ],
+      "required_interactions": [
+        "Last ack early/late \u00d7 duplicate source \u00d7 stale generation \u00d7 missing required source."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU18-V006",
+      "title": "Fill directory MSHRs and endpoint buffers while probes and writebacks need service.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu18/verification.md",
+          "detail": "Conservation assertions and a progress watchdog under bounded external delivery detect cyclic resource blocking."
+        }
+      ],
+      "required_interactions": [
+        "Each buffer full \u00d7 message class \u00d7 same/different line \u00d7 reserved-response capacity."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU18-V007",
+      "title": "Wrap transaction IDs and reuse entries while old responses are delayed.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu18/verification.md",
+          "detail": "Full-identity scoreboard rejects stale data/acks and proves no live ID alias; bound assumptions on epoch reuse explicitly."
+        }
+      ],
+      "required_interactions": [
+        "ID wrap \u00d7 slot reuse \u00d7 delayed message type \u00d7 home index collision."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU18-V008",
+      "title": "Run RVWMO litmus families, AMOs, and LR/SC across tiles and sibling harts.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu18/verification.md",
+          "detail": "Allowed-outcome oracle separates coherence order from architectural order; AMOs have one linearization and SC follows reservation rules."
+        }
+      ],
+      "required_interactions": [
+        "Acquire/release/fence \u00d7 shared line \u00d7 false sharing \u00d7 interrupt/replay."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU18-V009",
+      "title": "Reset the system at each transient phase and exercise any supported tile-reset handshake.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu18/verification.md",
+          "detail": "Reset contract requires quiescence, completion, or declared error for every accepted operation; no dirty line disappears silently."
+        }
+      ],
+      "required_interactions": [
+        "Reset scope \u00d7 dirty owner \u00d7 pending probe/ack/data \u00d7 late old response."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU18-V010",
+      "title": "Sweep physical addresses across slice and home-map boundaries.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu18/verification.md",
+          "detail": "Independent address decoder checks unique home selection and no aliasing; all copies of one line use the same authority."
+        }
+      ],
+      "required_interactions": [
+        "Every home \u00d7 boundary address \u00d7 interleave/hash collision \u00d7 cache-set conflict."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU18-V011",
+      "title": "Evict LLC data and directory metadata separately with private copies present.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu18/verification.md",
+          "detail": "Inclusion-policy oracle checks preserved tracking or completed recall; mutation dropping the sharer record must fail."
+        }
+      ],
+      "required_interactions": [
+        "Data-only/metadata eviction \u00d7 clean/dirty private state \u00d7 recall backpressure."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU18-V012",
+      "title": "Delete an ack dependency, corrupt an owner field, and inject a duplicate dirty completion in mutation builds.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu18/verification.md",
+          "detail": "SWMR, current-data, and exactly-one-terminal-outcome checkers each reject the corresponding fault."
+        }
+      ],
+      "required_interactions": [
+        "Each mutant detected at three-agent and reference scale with deterministic seeds."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU18-G001",
+      "title": "Complete inherited suites and all stage graduation obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu18/verification.md",
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        }
+      ],
+      "required_interactions": [],
+      "open": [
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

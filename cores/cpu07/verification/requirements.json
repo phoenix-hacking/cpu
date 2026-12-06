@@ -1,0 +1,960 @@
+{
+  "schema_version": 1,
+  "cpu": 7,
+  "requirements": [
+    {
+      "id": "CPU07-V001",
+      "title": "Issue independent pairs from every implemented instruction class and structural resource combination.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_pairing_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_pairing_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_tb.sv",
+          "detail": "cores/cpu07/verification/tests.md: Thirty simple ALU encoding templates crossed with all older destinations and four alias placements; all eight rejection reasons Mixed-unit pairing is intentionally serialized"
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/verification.md",
+          "detail": "Independent checker/formal obligation: Pairing oracle checks accepted lanes have all required exclusive/shared resources and preserve order."
+        }
+      ],
+      "required_interactions": [
+        "Older class \u00d7 younger class \u00d7 accepted 0/1/2 \u00d7 resource conflict."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Older class \u00d7 younger class \u00d7 accepted 0/1/2 \u00d7 resource conflict."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-V002",
+      "title": "Older destination aliases each younger source, including load, branch, store-address, and store-data dependencies.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_pairing_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_pairing_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_tb.sv",
+          "detail": "cores/cpu07/verification/tests.md: Older destination versus each used younger source; x0 exclusions Same-cycle dependent forwarding is not implemented"
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/verification.md",
+          "detail": "Independent checker/formal obligation: Value/age checker enforces defined same-bundle bypass or pair rejection; never use stale ARF data."
+        }
+      ],
+      "required_interactions": [
+        "Dependency source \u00d7 producer class \u00d7 bypass/reject \u00d7 destination zero."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Dependency source \u00d7 producer class \u00d7 bypass/reject \u00d7 destination zero."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-V003",
+      "title": "Pair same-destination writers and older-read/younger-write combinations.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_pairing_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_pairing_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_tb.sv",
+          "detail": "cores/cpu07/verification/tests.md: WAW rejection and permitted WAR; RV64 OP/OP-32 function-field enumeration Younger-wins WAW policy is not implemented"
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/verification.md",
+          "detail": "Independent checker/formal obligation: Explicit WAW/WAR policy checked against sequential ISA state; no hidden younger-wins fault-order bug."
+        }
+      ],
+      "required_interactions": [
+        "Alias kind \u00d7 write-port conflict \u00d7 older fault \u00d7 policy result."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Alias kind \u00d7 write-port conflict \u00d7 older fault \u00d7 policy result."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-V004",
+      "title": "Place conditional branches and JAL/JALR in either or both lanes with both direction outcomes.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_prediction_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_prediction_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_tb.sv",
+          "detail": "cores/cpu07/tb/cpu07_tb.sv branch loops/skipped stores, nested x1/x5 calls and wrong-path physical fetch fault; ordered architectural stream and forbidden-store ledger."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/verification.md",
+          "detail": "Independent checker/formal obligation: Earliest control transfer masks younger instructions; older instruction survives younger redirect."
+        }
+      ],
+      "required_interactions": [
+        "Branch lane \u00d7 branch pair \u00d7 outcome \u00d7 target alignment."
+      ],
+      "open": [
+        "The group scheduler serializes control flow; two accepted control transfers and partially completed mixed groups are not implemented. Review each unreachable combination explicitly.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Branch lane \u00d7 branch pair \u00d7 outcome \u00d7 target alignment."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-V005",
+      "title": "Fault either lane while the other succeeds; inject interrupts at partial completion/retirement.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_fault_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_tb.sv",
+          "detail": "cores/cpu07/verification/tests.md: Explicit fault inputs reject either lane with oldest-fault priority Arbitrary partially complete mixed-unit bundles"
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/verification.md",
+          "detail": "Independent checker/formal obligation: Retirement prefix and precise-state checker prohibits younger effects beyond oldest fault."
+        }
+      ],
+      "required_interactions": [
+        "Fault lane \u00d7 other-lane class \u00d7 completed mask \u00d7 interrupt coincidence."
+      ],
+      "open": [
+        "Add reachable interrupt/fault coincidences at group boundaries; overlapping mixed-unit partial-completion cases require a future implementation.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Fault lane \u00d7 other-lane class \u00d7 completed mask \u00d7 interrupt coincidence."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-V006",
+      "title": "Backpressure different pipeline resources with one valid lane and two valid lanes.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_pairing_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_pairing_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_tb.sv",
+          "detail": "cores/cpu07/verification/tests.md: Invalid lane masks and unavailable resource input Every future pipeline stall combination"
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/verification.md",
+          "detail": "Independent checker/formal obligation: Per-lane valid/identity stability; acceptance cannot consume resources for an unaccepted instruction."
+        }
+      ],
+      "required_interactions": [
+        "Valid mask \u00d7 stall source \u00d7 accepted prefix \u00d7 redirect."
+      ],
+      "open": [
+        "Integrated pairing ties fault0/fault1 low and resources_ready high; reasons 2/3/7 are now illegal integration observations with independent exhaustive unit checks. Other reachable resource/valid/redirect crosses still require explicit bins.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Valid mask \u00d7 stall source \u00d7 accepted prefix \u00d7 redirect."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-V007",
+      "title": "Train bimodal counters with strongly biased, alternating, loop-exit, and colliding-PC patterns.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_prediction_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_prediction_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_tb.sv",
+          "detail": "cores/cpu07/verification/tests.md: Taken/not-taken saturation, alternating outcomes and BTB-index collisions Complete direction/target coverage crosses"
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/verification.md",
+          "detail": "Independent checker/formal obligation: Independent predictor transition checker plus architectural branch resolution; counters saturate correctly."
+        }
+      ],
+      "required_interactions": [
+        "Counter state \u00d7 actual outcome \u00d7 alias class \u00d7 prediction result."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Counter state \u00d7 actual outcome \u00d7 alias class \u00d7 prediction result."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-V008",
+      "title": "Train gshare with correlated branches; delay retirement and squash wrong paths.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_prediction_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_prediction_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_tb.sv",
+          "detail": "cores/cpu07/verification/tests.md: Four-bit gshare with delayed resolution, saved-index comparison, cancellation and stale-token rejection Multiple unresolved or nested speculative branches"
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/verification.md",
+          "detail": "Independent checker/formal obligation: Saved lookup-index/history checker verifies training context and speculative-history repair."
+        }
+      ],
+      "required_interactions": [
+        "History pattern \u00d7 update latency \u00d7 correct/miss \u00d7 nested redirect."
+      ],
+      "open": [
+        "Only one live predictor context is implemented; nested unresolved speculative branch coverage cannot be claimed. Exercise all reachable saved-history/latency/recovery combinations.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): History pattern \u00d7 update latency \u00d7 correct/miss \u00d7 nested redirect."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-V009",
+      "title": "Exercise BTB misses, tag aliases, wrong types/targets, and branch positions inside mixed-length fetch groups.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_prediction_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_prediction_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_tb.sv",
+          "detail": "cores/cpu07/verification/tests.md: Full-PC BTB tags, halfword PCs, false control entry removal and changed targets Two control-flow instructions in an accepted group"
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/verification.md",
+          "detail": "Independent checker/formal obligation: Next-PC/branch-position oracle treats direction and target failures separately."
+        }
+      ],
+      "required_interactions": [
+        "BTB hit/miss \u00d7 tag/type \u00d7 branch offset \u00d7 C/32-bit length."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): BTB hit/miss \u00d7 tag/type \u00d7 branch offset \u00d7 C/32-bit length."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-V010",
+      "title": "Nested calls/returns, alternate link register, RAS overflow/underflow, and wrong-path calls.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_prediction_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_prediction_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_tb.sv",
+          "detail": "cores/cpu07/verification/tests.md: Eight-entry RAS overflow/underflow, full-content rollback, x1/x5 hints and coroutine pop/push Deep speculative call chains beyond one live context"
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/verification.md",
+          "detail": "Independent checker/formal obligation: RAS action/recovery model checks hints, fallthrough PC length, and safe fallback on missing prediction."
+        }
+      ],
+      "required_interactions": [
+        "Push/pop/pop-plus-push \u00d7 depth boundary \u00d7 redirect \u00d7 link register."
+      ],
+      "open": [
+        "New nested architectural calls target all eight RAS depths and overflow; execute them and retain push/pop/pop-plus-push by redirect/link-register observations.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Push/pop/pop-plus-push \u00d7 depth boundary \u00d7 redirect \u00d7 link register."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-V011",
+      "title": "Compete two memory/FP requests for a single port/unit while another pipeline result completes.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_memory_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_memory_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_tb.sv",
+          "detail": "cores/cpu07/verification/tests.md: Memory/FP/M/CSR classes excluded from the two simple ALU lanes Multiple functional-unit completion arbitration"
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/verification.md",
+          "detail": "Independent checker/formal obligation: Grant exclusivity and value retention; no accepted lane silently disappears when resource availability changes."
+        }
+      ],
+      "required_interactions": [
+        "Request classes \u00d7 granted lane \u00d7 completion coincidence \u00d7 backpressure."
+      ],
+      "open": [
+        "Memory/FP/M/CSR classes are serialized. Two-unit same-group completion arbitration is outside this implementation and needs reviewed applicability, not invented passing events.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Request classes \u00d7 granted lane \u00d7 completion coincidence \u00d7 backpressure."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-V012",
+      "title": "Reset or redirect with partially occupied bundles and outstanding fetch/data/predictor responses.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_reset_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_tb.sv",
+          "detail": "cores/cpu07/verification/tests.md: Cancel/invalidate/reset with a live prediction; late/duplicate token attempts Independent reset domains and deeper queues"
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/verification.md",
+          "detail": "Independent checker/formal obligation: Generation and reset-domain ledger prevents old lane/BTB response reuse and ghost retirement."
+        }
+      ],
+      "required_interactions": [
+        "Valid mask \u00d7 response type \u00d7 reset/redirect \u00d7 slot reuse."
+      ],
+      "open": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Valid mask \u00d7 response type \u00d7 reset/redirect \u00d7 slot reuse."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-G001",
+      "title": "Supported ISA, platform and configuration contract",
+      "status": "checked",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu07/verification/contract.md",
+          "detail": "Stage-specific supported implementation and explicit limits."
+        }
+      ],
+      "required_interactions": [
+        "Document the implemented ISA, reset/fault policy, ownership, and unsupported features before claiming compatibility."
+      ],
+      "open": [],
+      "inapplicability_reason": null,
+      "documentary": true
+    },
+    {
+      "id": "CPU07-G002",
+      "title": "Inherited and stage executable regressions",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_smoke_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_smoke_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_pairing_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_pairing_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_prediction_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_prediction_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_memory_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_memory_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_fault_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_reset_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/inherited-seed-1-delay-0.log.run.json",
+          "detail": "Actual CPU7 inherited integration using independent RV64 architecture and memory/coherence oracles. Newly added; requires executed source-bound evidence."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/smp-seed-1-delay-0.log.run.json",
+          "detail": "Actual CPU7 smp integration using independent RV64 architecture and memory/coherence oracles. Newly added; requires executed source-bound evidence."
+        }
+      ],
+      "required_interactions": [
+        "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
+      ],
+      "open": [
+        "Regenerate all source-bound campaign evidence for the final source snapshot; ordinary-bin preflights alone do not replace complete inherited/unit/platform tiers."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-G003",
+      "title": "Required checker-negative experiments",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_smoke_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_smoke_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_pairing_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_pairing_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_prediction_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_prediction_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_memory_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_memory_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_fault_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_reset_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        }
+      ],
+      "required_interactions": [
+        "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
+      ],
+      "open": [
+        "Confirm every negative experiment specified in this stage plan, not only the tests currently declared in the run manifest."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-G004",
+      "title": "Mandatory scenario and interaction closure",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_smoke_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_smoke_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_pairing_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_pairing_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_prediction_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_prediction_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_memory_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_memory_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_fault_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_reset_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        }
+      ],
+      "required_interactions": [
+        "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
+      ],
+      "open": [
+        "All Vxxx required interactions must be enumerated and either executed with independent checking or reviewed as impossible under the supported contract."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-G005",
+      "title": "Reproduce failure and repair",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_smoke_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_smoke_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_pairing_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_pairing_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_prediction_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_prediction_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_memory_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_memory_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_fault_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_reset_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        }
+      ],
+      "required_interactions": [
+        "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+      ],
+      "open": [
+        "Confirm the complete final source-bound failure/repair artifacts, including exact checker signatures and current source fingerprints."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-G006",
+      "title": "Controlled mechanism and resource-limit experiment",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_smoke_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_smoke_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_pairing_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_pairing_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_prediction_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_prediction_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_memory_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_memory_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_fault_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_reset_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        }
+      ],
+      "required_interactions": [
+        "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+      ],
+      "open": [
+        "Review the raw controlled-baseline and stress-limit evidence for this CPU; cycle counts from differently delayed streams are not a controlled speedup."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-G007",
+      "title": "Stage-specific graduation and adversarial obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_smoke_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_smoke_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_pairing_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_pairing_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_prediction_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_prediction_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_memory_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_memory_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_fault_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_reset_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/inherited-seed-1-delay-0.log.run.json",
+          "detail": "Actual CPU7 inherited integration using independent RV64 architecture and memory/coherence oracles. Newly added; requires executed source-bound evidence."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/smp-seed-1-delay-0.log.run.json",
+          "detail": "Actual CPU7 smp integration using independent RV64 architecture and memory/coherence oracles. Newly added; requires executed source-bound evidence."
+        }
+      ],
+      "required_interactions": [
+        "## Closure\n\nGenerate programs with deliberately high pairability and programs with a controlled dependency every other instruction. Random programs dominated by branches or cache misses may never exercise sustained two-lane acceptance. Cross pairing decisions with same-cycle faults and backpressure; retain separate predictor-only tests and architectural integration tests.\n\nReduced formal targets are contiguous-prefix acceptance/retirement, exclusive resource grants, forwarding priority across lanes, and preservation of older work on younger redirects. A predictor may be arbitrarily wrong in architectural proofs; correctness cannot depend on a minimum prediction accuracy. Progress requires fair functional units and memory.\n\nGraduate with inherited privilege/SMP tests, all mandatory pairing/prediction bins, and [assessment evidence](../../docs/assessment.md). Demonstrate that a deliberately wrong predictor leaves the architectural result unchanged, while a broken squash or saved-history index is detected. Report lane utilization, architectural IPC, and direction/target miss rates separately. Cite [sources](../../docs/sources.md) for the ISA and prediction mechanisms."
+      ],
+      "open": [
+        "Every obligation in the original stage closure section remains in scope. The Vxxx mapping and successful defined covergroups do not by themselves discharge this text."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-G008",
+      "title": "Reduced formal safety, nonvacuity and progress qualification",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_smoke_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_smoke_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_pairing_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_pairing_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_prediction_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_prediction_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_memory_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_memory_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_fault_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_reset_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        }
+      ],
+      "required_interactions": [
+        "Reduced formal targets are contiguous-prefix acceptance/retirement, exclusive resource grants, forwarding priority across lanes, and preservation of older work on younger redirects. A predictor may be arbitrarily wrong in architectural proofs; correctness cannot depend on a minimum prediction accuracy. Progress requires fair functional units and memory."
+      ],
+      "open": [
+        "No executed formal proof harness/results are present for these obligations. Simulation assertions and finite randomized delays remain simulation evidence."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU07-G009",
+      "title": "External firmware and OS qualification",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/fast-seed-1.log.run.json",
+          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/unit.log.run.json",
+          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_smoke_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_smoke_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_pairing_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_pairing_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_prediction_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_prediction_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_memory_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_memory_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_fault_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_fault_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/cpu07_reset_test-seed-1.log.run.json",
+          "detail": "Canonical uvm run: cpu07_reset_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/inherited-seed-1-delay-0.log.run.json",
+          "detail": "Actual CPU7 inherited integration using independent RV64 architecture and memory/coherence oracles. Newly added; requires executed source-bound evidence."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu07/results/smp-seed-1-delay-0.log.run.json",
+          "detail": "Actual CPU7 smp integration using independent RV64 architecture and memory/coherence oracles. Newly added; requires executed source-bound evidence."
+        }
+      ],
+      "required_interactions": [
+        "Reproducible configured SBI/Linux boot through userspace; for CPU6 and later include secondary-hart startup and synchronization."
+      ],
+      "open": [
+        "Only the bounded source-driven M/S/U teaching firmware has executed. Complete SBI/Linux/userspace qualification remains open and separate from hardware simulation coverage."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

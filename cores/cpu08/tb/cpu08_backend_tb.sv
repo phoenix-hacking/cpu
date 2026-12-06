@@ -31,8 +31,13 @@ module cpu08_backend_tb;
     logic[2:0][63:0] operand,producer;
     result_t expected;
     logic issued,done;
+    logic [$clog2(ENTRIES)-1:0] slot;
   } record_t;
   record_t ledger[$];
+  record_t history[logic[63:0]];
+  int model_head,stale_reuse;
+  bit mutate_stale,mutate_early,mutation_used;
+  logic [63:0] stale_target,stale_value;
   uop_t feed[$];
   logic[63:0] architectural_x[32],architectural_f[32],shadow_x[32],shadow_f[32];
   result_t jobs[FU_COUNT];
@@ -99,7 +104,15 @@ module cpu08_backend_tb;
     record_t e;
     if(!event_value.valid)return;
     if(ledger.size()==0)$fatal(1,"CPU08_UNIT_EMPTY_RETIRE");
-    e=ledger.pop_front();
+    e=ledger.pop_front();model_head=(model_head+1)%ENTRIES;
+    if(mutate_stale&&!mutation_used&&stale_target!=0&&e.token==stale_target)begin
+      // Substitute a genuine killed producer's late value only in the observed
+      // new owner's retirement, after exact circular-slot reuse was observed.
+      if(event_value.rd_write)event_value.rd_data=stale_value;
+      else if(event_value.fp_write)event_value.fd_data=stale_value;
+      else $fatal(1,"CPU08_STALE_MUTATION_TARGET_HAS_NO_DESTINATION");
+      mutation_used=1;
+    end
     if(!e.done||event_value.order!=order_expected||event_value.pc!=e.u.pc||event_value.insn!=e.u.raw||
        event_value.trap!=e.expected.fault||event_value.next_pc!=e.expected.next_pc)
       $fatal(1,"CPU08_UNIT_RETIRE_ORDER pc=%h expected=%h done=%b order=%0d",event_value.pc,e.u.pc,e.done,event_value.order);
@@ -130,6 +143,10 @@ module cpu08_backend_tb;
     int accepted,index,branch_index,valid_count;
     record_t e;
     uop_t ignored;
+    bit early_write,early_fp;
+    logic [4:0] early_destination;
+    logic [63:0] early_value;
+    early_write=0;early_fp=0;early_destination=0;early_value=0;
     @(negedge clk);
     dv=0;di[0]='0;di[1]='0;
     if(feed.size()>0)begin dv[0]=1;di[0]=feed[0];end
@@ -155,11 +172,29 @@ module cpu08_backend_tb;
       if(rq[p].valid&&!rr[p])begin result_wait[p]++;if(result_wait[p]>FU_COUNT+1)$fatal(1,"CPU08_UNIT_RESULT_FAIRNESS");end
       if(rq[p].valid&&rr[p])begin
         index=locate(rq[p].token);
-        if(index<0)stales++;
-        else begin
+        if(index<0)begin
+          stales++;
+          if(!history.exists(rq[p].token))$fatal(1,"CPU08_UNIT_UNKNOWN_STALE_OWNER");
+          for(int j=0;j<ledger.size();j++)if(ledger[j].slot==history[rq[p].token].slot)begin
+            stale_reuse++;
+            if(mutate_stale&&!mutation_used&&stale_target==0&&ledger[j].u.destination_valid&&
+               ledger[j].expected.value!=rq[p].value)begin
+              stale_target=ledger[j].token;stale_value=rq[p].value;
+              $display("CPU08_STALE_REUSE old_token=%0d new_token=%0d slot=%0d",rq[p].token,stale_target,ledger[j].slot);
+            end
+          end
+        end else begin
           if(!ledger[index].issued||ledger[index].done)$fatal(1,"CPU08_UNIT_COMPLETION_IDENTITY");
           ledger[index].done=1;completions++;
-          if(index!=0)out_of_order++;
+          if(index!=0)begin
+            out_of_order++;
+            if(mutate_early&&!mutation_used&&ledger[index].u.destination_valid&&
+               ledger[index].expected.value!=(ledger[index].u.destination_fp?
+                 architectural_f[ledger[index].u.destination]:architectural_x[ledger[index].u.destination]))begin
+              early_write=1;early_fp=ledger[index].u.destination_fp;
+              early_destination=ledger[index].u.destination;early_value=ledger[index].expected.value;
+            end
+          end
           if(ledger[index].u.kind==OP_CONTROL&&ledger[index].expected.next_pc!=ledger[index].u.predicted_pc)
             branch_index=index;
         end
@@ -209,6 +244,7 @@ module cpu08_backend_tb;
         if(!allocation[lane].valid||allocation[lane].uop!==di[lane]||allocation[lane].token<=last_token)
           $fatal(1,"CPU08_UNIT_ALLOCATION_IDENTITY");
         e='0;e.token=allocation[lane].token;e.u=di[lane];last_token=e.token;
+        e.slot=$clog2(ENTRIES)'((model_head+ledger.size())%ENTRIES);
         for(int s=0;s<3;s++)begin
           if(e.u.source_used[s])begin
             e.operand[s]=e.u.source_fp[s]?shadow_f[e.u.source_reg[s]]:shadow_x[e.u.source_reg[s]];
@@ -226,14 +262,23 @@ module cpu08_backend_tb;
           if(e.u.destination_fp)shadow_f[e.u.destination]=e.expected.value;
           else if(e.u.destination!=0)shadow_x[e.u.destination]=e.expected.value;
         end
-        ledger.push_back(e);allocations++;accepted++;
+        ledger.push_back(e);history[e.token]=e;allocations++;accepted++;
       end else if(allocation[lane].valid)$fatal(1,"CPU08_UNIT_GHOST_ALLOCATION");
     end
     repeat(accepted)ignored=feed.pop_front();
     #1;
     if(int'(debug.occupancy)!=ledger.size())$fatal(1,"CPU08_UNIT_QUEUE_COUNT got=%0d expected=%0d",debug.occupancy,ledger.size());
     for(int r=0;r<32;r++)begin
-      if(x[r]!=architectural_x[r]||f[r]!=architectural_f[r])$fatal(1,"CPU08_UNIT_PRECISE_STATE reg=%0d",r);
+      logic [63:0] observed_x,observed_f;
+      observed_x=x[r];observed_f=f[r];
+      if(early_write&&r==int'(early_destination))begin
+        // Simulate an out-of-order architectural write at the observation
+        // boundary; the independent committed register image stays unchanged.
+        if(early_fp)observed_f=early_value;else observed_x=early_value;
+        mutation_used=1;
+      end
+      if(observed_x!=architectural_x[r]||observed_f!=architectural_f[r])
+        $fatal(1,"CPU08_UNIT_PRECISE_STATE reg=%0d",r);
       checks++;
     end
   endtask
@@ -249,7 +294,7 @@ module cpu08_backend_tb;
     live=ledger.size()!=0;for(int p=0;p<FU_COUNT;p++)live|=job_active[p];
     if(live)reset_overlaps++;
     @(negedge clk);rst_n=0;dv=0;ir=0;flush=0;commit_ready=0;
-    ledger.delete();feed.delete();order_expected=0;last_token=0;pc_allocator=64'h80000000;
+    ledger.delete();history.delete();feed.delete();model_head=0;order_expected=0;last_token=0;pc_allocator=64'h80000000;
     for(int r=0;r<32;r++)begin architectural_x[r]=0;architectural_f[r]=0;shadow_x[r]=0;shadow_f[r]=0;end
     for(int p=0;p<FU_COUNT;p++)begin jobs[p]='0;rq[p]='0;job_active[p]=0;job_left[p]=0;result_wait[p]=0;held_valid[p]=0;held[p]='0;end
     repeat(4)@(negedge clk);
@@ -260,6 +305,8 @@ module cpu08_backend_tb;
     uop_t u;
     logic[63:0] protected_value;
     int old_ooo,old_stales;
+    mutate_stale=$test$plusargs("MUTATE_STALE_COMPLETION");mutate_early=$test$plusargs("MUTATE_EARLY_WRITE");
+    if(mutate_stale&&mutate_early)$fatal(1,"CPU08_MUTATION_SELECT_ONE");
     seed=1;void'($value$plusargs("SEED=%d",seed));random_state=32'(seed==0?1:seed);
     rst_n=0;dv=0;di[0]='0;di[1]='0;ir=0;flush=0;commit_ready=0;
     cycles=0;checks=0;allocations=0;issues=0;completions=0;retirements=0;out_of_order=0;dependencies=0;
@@ -306,8 +353,9 @@ module cpu08_backend_tb;
     repeat(8)step();reset_machine();
     feed.push_back(operation(OP_ALU,0,0,0,7));feed.push_back(operation(OP_FP,0,0,0,5,1));drain();
     if(reset_overlaps==0||x[0]!=0||f[0]!=5)$fatal(1,"CPU08_UNIT_RESET_NAMESPACE_NONVACUITY");phases++;
-    if(phases!=12||held_issue_checks==0)$fatal(1,"CPU08_UNIT_MISSING_PHASE");
-    $display("CPU08_UNIT_PASS checks=%0d phases=%0d allocations=%0d issues=%0d completions=%0d retirements=%0d out_of_order=%0d dependencies=%0d waw_waits=%0d full_waits=%0d conflicts=%0d stale=%0d redirects=%0d traps=%0d serial=%0d resets=%0d held=%0d seed=%0d",checks,phases,allocations,issues,completions,retirements,out_of_order,dependencies,waw_waits,full_waits,conflicts,stales,redirects,traps,serial_issues,reset_overlaps,held_issue_checks,seed);
+    if(phases!=12||held_issue_checks==0||stale_reuse==0)$fatal(1,"CPU08_UNIT_MISSING_PHASE");
+    if((mutate_stale||mutate_early)&&!mutation_used)$fatal(1,"CPU08_UNIT_MUTATION_MISSED");
+    $display("CPU08_UNIT_PASS checks=%0d phases=%0d allocations=%0d issues=%0d completions=%0d retirements=%0d out_of_order=%0d dependencies=%0d waw_waits=%0d full_waits=%0d conflicts=%0d stale=%0d redirects=%0d traps=%0d serial=%0d resets=%0d held=%0d stale_reuse=%0d seed=%0d",checks,phases,allocations,issues,completions,retirements,out_of_order,dependencies,waw_waits,full_waits,conflicts,stales,redirects,traps,serial_issues,reset_overlaps,held_issue_checks,stale_reuse,seed);
     $finish;
   end
 endmodule

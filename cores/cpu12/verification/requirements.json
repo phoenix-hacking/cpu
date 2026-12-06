@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "cpu": 12,
+  "requirements": [
+    {
+      "id": "CPU12-V001",
+      "title": "Fill/drain/wrap FTQ while prediction, prefetch scanning, demand consumption, and retirement advance at different rates.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/tb/cpu12_frontend_tb.sv",
+          "detail": "Ownership ledger prevents overwrite until all required metadata consumers finish; no omitted/duplicated region."
+        }
+      ],
+      "required_interactions": [
+        "Occupancy \u00d7 each cursor relation \u00d7 wrap \u00d7 backpressure source."
+      ],
+      "open": [
+        "Execute the directed scenario campaign and inherited full-core suites; preserve per-cell evidence and resolve uncovered feasible interactions."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-V002",
+      "title": "Fetch four mixed 16-/32-bit instructions across lines with zero, one, or several branches.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/tb/cpu12_aligner_tb.sv",
+          "detail": "Independent aligner/PC oracle selects earliest taken control transfer and masks the remaining suffix."
+        }
+      ],
+      "required_interactions": [
+        "Length pattern \u00d7 branch position/count \u00d7 line crossing \u00d7 outcome."
+      ],
+      "open": [
+        "Execute the directed scenario campaign and inherited full-core suites; preserve per-cell evidence and resolve uncovered feasible interactions."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-V003",
+      "title": "Delay backing prediction; make it agree, beneficially override, or incorrectly override fast prediction.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/tb/cpu12_frontend_tb.sv",
+          "detail": "Generation-qualified correction checker accepts only the current region and preserves older work."
+        }
+      ],
+      "required_interactions": [
+        "Override class \u00d7 latency \u00d7 FTQ reuse \u00d7 younger depth."
+      ],
+      "open": [
+        "Execute the directed scenario campaign and inherited full-core suites; preserve per-cell evidence and resolve uncovered feasible interactions."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-V004",
+      "title": "Train TAGE provider/alternate, tag misses, usefulness aging, allocation, and history folding with controlled patterns.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/tb/cpu12_predictor_tb.sv",
+          "detail": "Independent table/history transition model checks declared algorithm and saved lookup context."
+        }
+      ],
+      "required_interactions": [
+        "Provider length \u00d7 tag hit/miss \u00d7 usefulness state \u00d7 allocation/aging."
+      ],
+      "open": [
+        "Execute the directed scenario campaign and inherited full-core suites; preserve per-cell evidence and resolve uncovered feasible interactions."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-V005",
+      "title": "Nest branches, squash wrong-path history, and commit branches long after lookup; include general exception flush.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/tb/cpu12_predictor_tb.sv",
+          "detail": "Speculative/committed history oracle restores raw/folded history consistently and excludes discarded-path updates under policy."
+        }
+      ],
+      "required_interactions": [
+        "Recovery cause \u00d7 nesting \u00d7 update stage \u00d7 history wrap."
+      ],
+      "open": [
+        "Execute the directed scenario campaign and inherited full-core suites; preserve per-cell evidence and resolve uncovered feasible interactions."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-V006",
+      "title": "Exercise indirect jumps with one/many correlated targets and BTB tag/branch-type aliases.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/tb/cpu12_predictor_tb.sv",
+          "detail": "Architectural target oracle plus predictor monitor separates direction, presence, direct, and indirect errors."
+        }
+      ],
+      "required_interactions": [
+        "Target fanout \u00d7 context \u00d7 BTB/indirect hit \u00d7 target mismatch."
+      ],
+      "open": [
+        "Execute the directed scenario campaign and inherited full-core suites; preserve per-cell evidence and resolve uncovered feasible interactions."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-V007",
+      "title": "RAS overflow/underflow, recursion, alternate-link-register hints, coroutine actions, and wrong-path returns.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/tb/cpu12_predictor_tb.sv",
+          "detail": "RAS checkpoint/action model verifies repair and safe fallback without architectural dependence on prediction."
+        }
+      ],
+      "required_interactions": [
+        "Action \u00d7 depth boundary \u00d7 checkpoint age \u00d7 redirect."
+      ],
+      "open": [
+        "Execute the directed scenario campaign and inherited full-core suites; preserve per-cell evidence and resolve uncovered feasible interactions."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-V008",
+      "title": "Decode discovers a branch omitted by BTB while younger prefetches and instruction responses are outstanding.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/tb/cpu12_frontend_tb.sv",
+          "detail": "Post-fetch correction/epoch checker removes wrong-path delivery and accepts only matching-generation results."
+        }
+      ],
+      "required_interactions": [
+        "Omitted branch type \u00d7 response order \u00d7 prefetched-region count."
+      ],
+      "open": [
+        "Execute the directed scenario campaign and inherited full-core suites; preserve per-cell evidence and resolve uncovered feasible interactions."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-V009",
+      "title": "Repeated FTQ candidates share cache lines or outstanding misses; saturate prefetch resources before demand arrives.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/tb/cpu12_frontend_tb.sv",
+          "detail": "Request-coalescing/priority ledger prevents duplicates and reserves defined demand/progress capacity."
+        }
+      ],
+      "required_interactions": [
+        "Resident/outstanding/new \u00d7 queue full \u00d7 demand arrival \u00d7 arbitration."
+      ],
+      "open": [
+        "Execute the directed scenario campaign and inherited full-core suites; preserve per-cell evidence and resolve uncovered feasible interactions."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-V010",
+      "title": "Prefetch crosses unmapped, non-executable, or device pages; later demand either arrives or is squashed.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/tb/cpu12_frontend_tb.sv",
+          "detail": "Permission/device oracle: prefetch causes no architectural trap or side-effect MMIO; demand reports its own precise fault."
+        }
+      ],
+      "required_interactions": [
+        "Page condition \u00d7 prefetch/demand \u00d7 translation policy \u00d7 eventual path."
+      ],
+      "open": [
+        "Execute the directed scenario campaign and inherited full-core suites; preserve per-cell evidence and resolve uncovered feasible interactions."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-V011",
+      "title": "Race SFENCE.VMA/FENCE.I and ASID changes with walks, refills, and FTQ entries.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/tb/cpu12_frontend_tb.sv",
+          "detail": "Translation/code epoch checker prevents stale executable installation after required synchronization."
+        }
+      ],
+      "required_interactions": [
+        "Fence type \u00d7 representation \u00d7 phase \u00d7 context change."
+      ],
+      "open": [
+        "Execute the directed scenario campaign and inherited full-core suites; preserve per-cell evidence and resolve uncovered feasible interactions."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-V012",
+      "title": "Four-wide rename/retire encounters intra-bundle dependencies, resource shortages, and faults in every lane.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/rtl/cpu11_backend.sv",
+          "detail": "Prefix-transaction/precise-state checker preserves youngest-older mapping and stops at oldest fault."
+        }
+      ],
+      "required_interactions": [
+        "Lane \u00d7 accepted prefix \u00d7 alias graph \u00d7 shortage/fault."
+      ],
+      "open": [
+        "Execute the directed scenario campaign and inherited full-core suites; preserve per-cell evidence and resolve uncovered feasible interactions."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-V013",
+      "title": "Sweep lookahead control near min/max thresholds with oscillating confidence and MSHR pressure.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/tb/cpu12_frontend_tb.sv",
+          "detail": "Controller bounds and progress checker; policy changes cannot alter architectural results or overflow queues."
+        }
+      ],
+      "required_interactions": [
+        "Degree \u00d7 pressure \u00d7 confidence \u00d7 timely/late/useless prefetch."
+      ],
+      "open": [
+        "Execute the directed scenario campaign and inherited full-core suites; preserve per-cell evidence and resolve uncovered feasible interactions."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-V014",
+      "title": "Reset with all FTQ consumers active and early/late predictor responses returning after reuse.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/tb/cpu12_frontend_tb.sv",
+          "detail": "Reset identity ledger invalidates delivery/training ownership consistently and blocks ghost corrections."
+        }
+      ],
+      "required_interactions": [
+        "Active cursor set \u00d7 response type \u00d7 epoch mismatch \u00d7 reset duration."
+      ],
+      "open": [
+        "Execute the directed scenario campaign and inherited full-core suites; preserve per-cell evidence and resolve uncovered feasible interactions."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-G001",
+      "title": "Inherited RV64IMAFDC, M/S/U, Sv39/PMP and coherent two-hart verification",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/rtl/cpu12_smp.sv",
+          "detail": "Integrated WIDTH=4 CPU11 memory/privilege backend and CPU6 fabric."
+        }
+      ],
+      "required_interactions": [
+        "architectural suite",
+        "memory speculation",
+        "coherence",
+        "translation and precise exceptions",
+        "interrupts and quiesced reset"
+      ],
+      "open": [
+        "Execute complete inherited stage suites with CPU12 as DUT."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-G002",
+      "title": "Nonvacuous ownership and stale-observation checker negatives",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/tb/cpu12_frontend_tb.sv",
+          "detail": "+NEGATIVE=early_ftq_reuse and +NEGATIVE=obsolete_refill must fail their exact named checker."
+        }
+      ],
+      "required_interactions": [
+        "positive control",
+        "early FTQ reuse rejection",
+        "obsolete refill rejection"
+      ],
+      "open": [
+        "Run positive and expected-failure campaigns."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU12-G003",
+      "title": "Predictor-only versus full-core measurement and ablation",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu12/rtl/cpu12_core.sv",
+          "detail": "prediction_enable_i and PREFETCH_ENABLE allow independent ablation; public frontend/predictor counters include traffic, timeliness and stalls."
+        }
+      ],
+      "required_interactions": [
+        "FTQ depth sweep",
+        "cache latency sweep",
+        "prediction disabled/enabled",
+        "prefetch disabled/enabled",
+        "same workload and memory timing"
+      ],
+      "open": [
+        "Run and archive matched measurements; avoid estimating speedup from the existence of a queue."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

@@ -47,6 +47,8 @@ module cpu05_arch_unit_tb;
   int delay_count,response_delay=3;
   logic[63:0] inject_error_address=64'hffffffffffffffff;
   int memory_reads,cycles;
+  bit mutate_tlb_permission,permission_boundary,tlb_mutation_used;
+  logic [63:0] prior_allowed_pa;
   cpu05_mmu mmu(.clk_i(clk),.rst_ni(rst_n),.valid_i(tv),.ready_o(tr),.va_i(tva),
     .store_i(ts),.execute_i(te),.privilege_i(tp),.csr_i(translation_state),.sfence_i(tf),
     .valid_o(ov),.ready_i(1'b1),.pa_o(opa),.fault_o(ofault),.cause_o(ocause),
@@ -108,12 +110,24 @@ module cpu05_arch_unit_tb;
   task automatic translation(input logic[63:0] va,input logic st,ex,input logic[1:0] mode,
     input logic bad,input logic[63:0] cause,pa);
     int timeout;
+    logic observed_fault;
+    logic [63:0] observed_pa,observed_cause;
     @(negedge clk); tva=va;ts=st;te=ex;tp=mode;tv=1;
     do @(posedge clk);while(!tr);
     @(negedge clk);tv=0; timeout=0;
     while(!ov && timeout<1000)begin @(negedge clk);timeout++;end
-    check(timeout<1000 && ofault==bad && (bad?ocause==cause:opa==pa),
-      $sformatf("translation VA=%h got PA=%h fault=%0d cause=%0d expected PA=%h fault=%0d cause=%0d",va,opa,ofault,ocause,pa,bad,cause));
+    observed_fault=ofault;observed_pa=opa;observed_cause=ocause;
+    if(mutate_tlb_permission&&permission_boundary&&!tlb_mutation_used)begin
+      // The prior translation was executable. Repeat that observed permission
+      // after X was revoked and SFENCE.VMA completed, leaving the oracle intact.
+      observed_fault=0;observed_pa=prior_allowed_pa;observed_cause=0;tlb_mutation_used=1;
+    end
+    if(permission_boundary)begin
+      checks++;
+      if(!(timeout<1000&&observed_fault==bad&&(bad?observed_cause==cause:observed_pa==pa)))
+        $fatal(1,"CPU05_TLB_PERMISSION stale permission survived the independently expected post-fence denial");
+    end else check(timeout<1000 && observed_fault==bad && (bad?observed_cause==cause:observed_pa==pa),
+      $sformatf("translation VA=%h got PA=%h fault=%0d cause=%0d expected PA=%h fault=%0d cause=%0d",va,observed_pa,observed_fault,observed_cause,pa,bad,cause));
     translation_checks++;
     @(negedge clk);
   endtask
@@ -123,6 +137,7 @@ module cpu05_arch_unit_tb;
     check(allow==expected,$sformatf("PMP addr=%h bytes=%0d mode=%0d write=%0d execute=%0d",addr,count,mode,wr,ex));pmp_checks++;
   endtask
   initial begin
+    mutate_tlb_permission=$test$plusargs("MUTATE_TLB_PERMISSION");
     instruction=0;operand_a=0;operand_b=0;compressed=0;csr_addr=0;
     pcfg=0;paddr=0;address=0;bytes=1;write_access=0;execute_access=0;privilege=PRIV_M;
     translation_state='0; translation_state.satp=64'h8000000000000001;
@@ -211,7 +226,9 @@ module cpu05_arch_unit_tb;
     translation(64'h40001234,1,0,PRIV_S,0,0,64'h80002234);
     check(hits==1,"DTLB hit after walk");translation_checks++;
     translation(64'h40001234,0,1,PRIV_S,0,0,64'h80002234);
-    memory[64'h3008]=64'h200008c7;fence();translation(64'h40001234,0,1,PRIV_S,1,12,0);
+    prior_allowed_pa=opa;
+    memory[64'h3008]=64'h200008c7;fence();permission_boundary=1;
+    translation(64'h40001234,0,1,PRIV_S,1,12,0);permission_boundary=0;
     memory[64'h3008]=64'h200008cb;fence();translation(64'h40001234,1,0,PRIV_S,1,15,0);
     memory[64'h3008]=64'h20000849;fence();translation(64'h40001234,0,0,PRIV_S,1,13,0);
     translation_state.mstatus[19]=1;translation(64'h40001234,0,0,PRIV_S,0,0,64'h80002234);
@@ -245,6 +262,7 @@ module cpu05_arch_unit_tb;
     translation(64'h40001234,0,0,PRIV_S,0,0,64'h80006234);
     translation_state.satp[59:44]=0;translation(64'h40001234,0,0,PRIV_S,0,0,64'h80004234);
     translation(64'hfffffffffffffffe,0,0,PRIV_M,0,0,64'hfffffffffffffffe);
+    if(mutate_tlb_permission&&!tlb_mutation_used)$fatal(1,"CPU05_TLB_MUTATION_MISSED");
     $display("CHECKED CPU05_ARCH checks=%0d integer=%0d compressed=%0d compressed_legal=%0d csr=%0d pmp=%0d translation=%0d walks=%0d hits=%0d restarts=%0d memory_reads=%0d",checks,integer_checks,compressed_checks,compressed_legal,csr_checks,pmp_checks,translation_checks,walk_count,hits,restart_count,memory_reads);
     $finish;
   end

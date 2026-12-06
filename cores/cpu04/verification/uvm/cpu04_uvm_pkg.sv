@@ -89,14 +89,18 @@ package cpu04_uvm_pkg;
       bit [1:0] mode;
       p=item.instruction?0:1;
       if(item.accepted)begin
-        if(item.identity!=next_bus_identity[p])
+        if(item.identity!=next_bus_identity[p])begin
           `uvm_fatal((item.write_access && item.address >= 32'h10000000 ? "CPU04_MMIO_OWNER" : "CPU04_BUS_OWNER"),"Duplicate or skipped external transaction identity")
+          return;
+        end
         next_bus_identity[p]++;
         if(item.write_access && item.address>=32'h10000000)begin
           mode=privileged_reference.arch.mstatus[17]?privileged_reference.arch.mstatus[12:11]:privileged_reference.arch.privilege;
           for(int lane=0;lane<4;lane++)if(item.strobes[lane] &&
-              !privileged_reference.pmp_allow(item.address+32'(lane),1,1,0,mode))
+              !privileged_reference.pmp_allow(item.address+32'(lane),1,1,0,mode))begin
             `uvm_fatal("CPU04_DENIED_STORE",$sformatf("Denied MMIO byte %08h reached the external port",item.address+32'(lane)))
+            return;
+          end
         end
       end
       super.write_cbus(item);
@@ -287,14 +291,55 @@ package cpu04_uvm_pkg;
       item.irq_external=variant%4==2 || variant%4==3;
       item.irq_after_cycle=5000;item.irq_duration=1000;
     endfunction
+    function void inherited_program(cpu03_case item,int variant);
+      setup_handler(item);
+      if(variant<26)begin
+        compressed_family_body(item,variant);
+        // The teaching exception handler advances four bytes. Pad C.EBREAK
+        // so its return lands on the following full instruction.
+        if(variant==22)item.half(16'h0001);
+      end else begin
+        if(variant==26)arithmetic(item,8);else cache_program(item,0);
+        item.cursor-=8; // Replace the terminal CPU3 FENCE.I/ECALL with our stop.
+      end
+      end_program(item);
+    endfunction
+    function void synchronous_fault_program(cpu03_case item,int variant);
+      int saved;
+      // Recover to a known executable address. Incrementing a faulting fetch
+      // PC could simply reaccess the same failing instruction-cache line.
+      item.li(1,32'h180);item.emit(csr('h305,1,1,0));
+      saved=item.cursor;item.cursor='h180;
+      item.emit(csr('h342,2,0,20));item.emit(csr('h343,2,0,21));
+      item.li(22,32'h100);item.emit(csr('h341,1,22,0));item.emit(32'h30200073);
+      item.cursor=saved;item.li(10,32'h5000);item.li(11,32'h13579bdf);
+      case(variant)
+        0:begin
+          item.li(5,32'h400);item.emit(i_insn(0,5,0,0,'h67));
+          item.fetch_fault=1;item.fetch_fault_address=32'h400;
+          item.fetch_fault_pc=32'h400;item.fetch_fault_tval=32'h400;
+        end
+        1:item.emit(i_insn(1,10,2,12,'h03));
+        2:begin
+          item.data_fault=1;item.data_fault_address=32'h5008;item.data_fault_pc=item.cursor;
+          item.emit(i_insn(0,10,2,12,'h03));
+        end
+        3:item.emit(s_insn(1,11,10,2));
+        4:item.emit(32'h00000073);
+        default: `uvm_fatal("CPU04_FAULT_CASE","Unknown synchronous fault case")
+      endcase
+      item.cursor='h100;end_program(item);
+    endfunction
     virtual task body();
       cpu03_case item;
       int count;
-      count=scenario=="smoke"?2:scenario=="reset"?3:4;
+      count=scenario=="smoke"?2:scenario=="reset"?3:scenario=="csr"?37:4;
       for(int n=0;n<count;n++)begin
         item=cpu03_case::type_id::create($sformatf("cpu04_%s_%0d",scenario,n));
         start_item(item);if(!item.randomize()) `uvm_fatal("RANDOMIZE","CPU4 randomization failed")
-        if(scenario=="pmp")pmp_program(item,n);
+        if(scenario=="csr" && n>=32)synchronous_fault_program(item,n-32);
+        else if(scenario=="csr" && n>=4)inherited_program(item,n-4);
+        else if(scenario=="pmp")pmp_program(item,n);
         else if(scenario=="interrupt")interrupt_program(item,n);
         else csr_program(item,n);
         if(scenario=="debug")item.debug_stress=1;

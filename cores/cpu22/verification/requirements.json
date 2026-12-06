@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "cpu": 22,
+  "requirements": [
+    {
+      "id": "CPU22-V001",
+      "title": "Create readers in several domains, then request exclusive ownership from another.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu22/verification.md",
+          "detail": "Global/domain and local/agent sharer models preserve all live copies and grant write permission only after complete invalidation."
+        }
+      ],
+      "required_interactions": [
+        "One/many local sharers \u00d7 one/many domains \u00d7 requester/home relation."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU22-V002",
+      "title": "Read a line whose requester, home, and dirty owner are all different domains.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu22/verification.md",
+          "detail": "Latest-version data model rejects stale DRAM or wrong-owner data; exactly one coherent response completes the request."
+        }
+      ],
+      "required_interactions": [
+        "All identity permutations \u00d7 direct/forwarded data route \u00d7 dirty-byte patterns."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU22-V003",
+      "title": "Issue simultaneous remote writers while a local read transition is active.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu22/verification.md",
+          "detail": "Global serialization oracle checks a unique per-line ownership order and no conflicting permissions."
+        }
+      ],
+      "required_interactions": [
+        "Writer domains \u00d7 local transient phase \u00d7 ack/data reordering \u00d7 retry path."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU22-V004",
+      "title": "Replace local and global directory entries with live copies or transactions.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu22/verification.md",
+          "detail": "Tracking-conservation property requires completed recall or retained metadata; no false-negative sharer transition."
+        }
+      ],
+      "required_interactions": [
+        "Hierarchy level \u00d7 clean/dirty \u00d7 active/inactive entry \u00d7 recall backpressure."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU22-V005",
+      "title": "Sweep home and memory-controller mappings across domain boundaries.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu22/verification.md",
+          "detail": "Independent address/topology model checks unique authority, correct destination, and preserved full transaction identity."
+        }
+      ],
+      "required_interactions": [
+        "All home/controller pairs \u00d7 boundary addresses \u00d7 remapped page \u00d7 hash collision."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU22-V006",
+      "title": "Migrate pages while readers, dirty writers, and TLB misses are active.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu22/verification.md",
+          "detail": "Page/version oracle verifies coherent copy, access exclusion, mapping update, shootdown completion, and safe old-page reuse."
+        }
+      ],
+      "required_interactions": [
+        "Dirty-owner domain \u00d7 migration phase \u00d7 late walk/response \u00d7 permission change."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU22-V007",
+      "title": "Run remote lock, AMO, LR/SC and cross-address RVWMO litmus tests.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu22/verification.md",
+          "detail": "Architectural memory-order oracle checks allowed outcomes and one AMO linearization despite hierarchical forwarding."
+        }
+      ],
+      "required_interactions": [
+        "Domain distance \u00d7 acquire/release/fence \u00d7 false sharing \u00d7 sibling-hart contender."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU22-V008",
+      "title": "Boot with the declared core/hart/cache/domain topology and vary allocation policy.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu22/verification.md",
+          "detail": "Topology scoreboard compares enumerated resources and address ranges; placement observations match selected policy semantics."
+        }
+      ],
+      "required_interactions": [
+        "Local/interleave/bind policy \u00d7 first touch \u00d7 existing/new page \u00d7 every domain."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU22-V009",
+      "title": "Fill local/global transaction and network queues simultaneously.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu22/verification.md",
+          "detail": "Combined dependency obligations and bounded-service watchdog check that probes, data and aggregate acknowledgements can progress."
+        }
+      ],
+      "required_interactions": [
+        "Every hierarchy queue full \u00d7 each return-message class \u00d7 remote writeback."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU22-V010",
+      "title": "Reset the system or perform an explicitly supported quiesced domain reset.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu22/verification.md",
+          "detail": "Dirty-data/reset ledger resolves every accepted transaction; unsupported live removal must be rejected."
+        }
+      ],
+      "required_interactions": [
+        "Reset scope \u00d7 remote dirty owner \u00d7 partial ack aggregation \u00d7 late epoch response."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU22-V011",
+      "title": "Measure fixed placement and migration on stable and phase-changing workloads.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu22/verification.md",
+          "detail": "Passive counters independently compute locality, remote bytes, migration count, and latency; completion data remains identical."
+        }
+      ],
+      "required_interactions": [
+        "Locality ratio \u00d7 domain size \u00d7 migration threshold \u00d7 oscillating/stable phase."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU22-V012",
+      "title": "Mutate a global sharer bit, early aggregate ack, home-map field, and migration shootdown check.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu22/verification.md",
+          "detail": "Permission, acknowledgement, routing, and stale-mapping checkers each detect their corresponding mutation."
+        }
+      ],
+      "required_interactions": [
+        "Every mutation caught at reduced and reference topology sizes with preserved trace."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU22-G001",
+      "title": "Complete inherited suites and all stage graduation obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu22/verification.md",
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        }
+      ],
+      "required_interactions": [],
+      "open": [
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

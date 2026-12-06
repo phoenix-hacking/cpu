@@ -66,6 +66,11 @@ package cpu05_program_pkg;
       for(int n=0;n<32;n++)emit(rr(0,2,1,n%8,3+n%24));
       literal(29,data_base);emit(ss(0,3,29,3));emit(ri(0,29,3,4,3));
       emit(32'h0000000f);emit(32'h0000100f);
+      // Both transfers skip a real illegal instruction; retirement checks PC
+      // sequencing as well as the surviving result.
+      emit(32'h00000463);emit(32'hffffffff); // BEQ x0,x0,+8.
+      emit(32'h0080006f);emit(32'hffffffff); // JAL x0,+8.
+      emit(ri(17,4,0,5));
     endfunction
     function void integer_suite();
       bit[63:0] a,b;
@@ -160,6 +165,31 @@ package cpu05_program_pkg;
         emit(instruction);emit(csr(1,0,2,28));emit(csr(1,0,1,0));
       end
       $fclose(list_fd);
+      // Select externally computed flag cases from the pinned corpus instead
+      // of relying on one incidental row per operation to reach every flag.
+      // Cover binary32/binary64 and the same requested rounding mode. The
+      // architectural reference still verifies result bits and accrued CSRs.
+      for(int precision=0;precision<2;precision++)begin
+        bit [2:0] seen;
+        int flag_index;
+        seen=0;name=precision==0?"f32_div.hex":"f64_div.hex";
+        fd=$fopen({"cores/cpu05/verification/vectors/fp/",name},"r");
+        if(fd==0)$fatal(1,"Missing FP flag corpus");
+        while($fgets(line,fd)!=0)begin
+          n=$sscanf(line,"%h %h %h %h %h %h %h %h %h %h",instruction,a,b,c,x,rm,expected,flags,int_result,illegal);
+          if(n!=10 || illegal)$fatal(1,"Malformed FP flag corpus");
+          flag_index=flags==5?0:flags==8?1:flags==16?2:-1;
+          if(rm==3'(round_index) && flag_index>=0)begin
+            if(!seen[flag_index])begin
+              float_literal(1,a);float_literal(2,b);float_literal(3,c);literal(1,x);
+              emit(instruction);emit(csr(1,0,2,28));emit(csr(1,0,1,0));
+              seen[flag_index]=1;
+            end
+          end
+        end
+        $fclose(fd);
+        if(seen!=3'b111)$fatal(1,"FP flag corpus misses a required rounding/flag case");
+      end
       float_literal(1,64'h3ff0000000000000);float_literal(2,64'hbff0000000000000);
       emit(rr('h11,2,1,0,3,'h53));emit(rr('h15,2,1,0,4,'h53));
       emit(rr('h71,0,1,1,5,'h53));emit(rr('h71,0,1,0,6,'h53));

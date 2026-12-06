@@ -144,6 +144,7 @@ package cpu06_uvm_pkg;
       super.build_phase(phase);
       if(!uvm_config_db#(virtual cpu06_uvm_if)::get(this,"","vif",vif))`uvm_fatal("CPU06_CONFIG","missing interface")
     endfunction
+    virtual function void publish(cpu06_observation t);observed.write(t);endfunction
     task run_phase(uvm_phase phase);
       forever begin
         cpu06_observation t;
@@ -161,9 +162,30 @@ package cpu06_uvm_pkg;
         for(int h=0;h<2;h++)begin
           t.retirements[h]=vif.retirement[h];for(int n=0;n<16;n++)t.entries[h][n]=vif.entries[h][n];
         end
-        observed.write(t);
+        publish(t);
       end
     endtask
+  endclass
+
+  // Resend one actually completed response at the passive observer boundary.
+  // No second request or serialization event is fabricated to legitimize it.
+  class cpu06_duplicate_response_monitor extends cpu06_monitor;
+    `uvm_component_utils(cpu06_duplicate_response_monitor)
+    bit duplicated;
+    function new(string name,uvm_component parent);super.new(name,parent);endfunction
+    virtual function void publish(cpu06_observation t);
+      observed.write(t);
+      if(t.reset_n&&!duplicated)for(int h=0;h<3;h++)begin
+        if(t.completed[h]&&!t.accepted[h]&&!duplicated)begin
+          cpu06_observation repeated;
+          repeated=cpu06_observation::type_id::create("duplicate_completion");
+          repeated.reset_n=1;repeated.core_mode=t.core_mode;
+          repeated.time_value=t.time_value;repeated.irqs=t.irqs;
+          repeated.completed[h]=1;repeated.responses[h]=t.responses[h];
+          duplicated=1;observed.write(repeated);
+        end
+      end
+    endfunction
   endclass
 
   class cpu06_scoreboard extends uvm_component;
@@ -241,7 +263,10 @@ package cpu06_uvm_pkg;
       end
       for(int h=0;h<3;h++)begin
         if(t.completed[h])begin
-          must(pending[h]&&t.responses[h].id==accepted[h].id,"CPU06_PROTOCOL","response has no matching accepted owner");
+          if(!(pending[h]&&t.responses[h].id==accepted[h].id))begin
+            must(0,"CPU06_PROTOCOL","response has no matching accepted owner");return;
+          end
+          checks++;
           must(serialized[h]&&t.responses[h]==serialized_response[h],"CPU06_PROTOCOL","delivered response differs from its checked serialization result");
           pending[h]=0;serialized[h]=0;
         end
@@ -568,6 +593,14 @@ package cpu06_uvm_pkg;
     function new(string name,uvm_component parent);super.new(name,parent);endfunction
     function void build_phase(uvm_phase phase);
       cpu06_scoreboard::type_id::set_type_override(cpu06_permission_scoreboard::get_type());super.build_phase(phase);
+    endfunction
+  endclass
+  class cpu06_duplicate_response_mutation_test extends cpu06_coherence_test;
+    `uvm_component_utils(cpu06_duplicate_response_mutation_test)
+    function new(string name,uvm_component parent);super.new(name,parent);endfunction
+    function void build_phase(uvm_phase phase);
+      cpu06_monitor::type_id::set_type_override(cpu06_duplicate_response_monitor::get_type());
+      super.build_phase(phase);
     endfunction
   endclass
 endpackage

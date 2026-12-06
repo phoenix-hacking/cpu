@@ -1,0 +1,80 @@
+{
+  "cells": {
+    "bad_compressed_length:CPU03_DIFF": 1,
+    "stale_refill_installation:CPU03_REFILL_OWNER": 1
+  },
+  "cpu": 3,
+  "defined": 2,
+  "experiments": [
+    {
+      "actual_fatal_records": 1,
+      "cell": "bad_compressed_length:CPU03_DIFF",
+      "experiment": "bad_compressed_length",
+      "fatal": "CPU03_DIFF",
+      "negative": {
+        "build_fingerprint": "563da895507035dac9a74d9b0d8b26c2a2ee64982ab0575a6f65f23125d20a45",
+        "log": "build/cpu03/results/cpu03_mutation_test-seed-1.log",
+        "log_sha256": "57bfdf605a559100757f10b5b6e77a91ed256ddc06921d45048bc7674c809d81",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu03/results/cpu03_mutation_test-seed-1.log.run.json",
+        "run_provenance_sha256": "49060ef7ccd320f3a62860dc296d34762d1a5262e343f41d53b2e04ede7072b9"
+      },
+      "positive": {
+        "build_fingerprint": "563da895507035dac9a74d9b0d8b26c2a2ee64982ab0575a6f65f23125d20a45",
+        "log": "build/cpu03/results/cpu03_smoke_test-seed-1.log",
+        "log_sha256": "1f254a3eee4cc745622283a9a95222020cc40e0d6f8e68e056dcdf868f80f087",
+        "result": "pass",
+        "run_provenance": "build/cpu03/results/cpu03_smoke_test-seed-1.log.run.json",
+        "run_provenance_sha256": "3d56300ba4439fedeec17710d3d892bf61495cbcdc03f2f3df8ed61fbdb17cf3"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "stale_refill_installation:CPU03_REFILL_OWNER",
+      "experiment": "stale_refill_installation",
+      "fatal": "CPU03_REFILL_OWNER",
+      "negative": {
+        "build_fingerprint": "563da895507035dac9a74d9b0d8b26c2a2ee64982ab0575a6f65f23125d20a45",
+        "log": "build/cpu03/results/cpu03_stale_refill_mutation_test-seed-1.log",
+        "log_sha256": "0f05605221e0501c0f4046702f7fa835976abccd66a5ca3b4f954160bfb757fc",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu03/results/cpu03_stale_refill_mutation_test-seed-1.log.run.json",
+        "run_provenance_sha256": "9f21961654357d06df6198669245761ec370dcbe00fdac002918f9e1a263e036"
+      },
+      "positive": {
+        "build_fingerprint": "563da895507035dac9a74d9b0d8b26c2a2ee64982ab0575a6f65f23125d20a45",
+        "log": "build/cpu03/results/cpu03_smoke_test-seed-1.log",
+        "log_sha256": "1f254a3eee4cc745622283a9a95222020cc40e0d6f8e68e056dcdf868f80f087",
+        "result": "pass",
+        "run_provenance": "build/cpu03/results/cpu03_smoke_test-seed-1.log.run.json",
+        "run_provenance_sha256": "3d56300ba4439fedeec17710d3d892bf61495cbcdc03f2f3df8ed61fbdb17cf3"
+      }
+    }
+  ],
+  "hit": 2,
+  "reproduce": "python3 tools/report-checker-negatives.py --cpu 3",
+  "schema_version": 1,
+  "scope": "Exact required checker-negative experiments, each paired with a passing unmutated run. No RTL mutation, full scenario-cross, formal or graduation claim.",
+  "source_hashes": {
+    "cores/cpu01/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+    "cores/cpu01/verification/uvm/cpu01_program_pkg.sv": "a6e6bbf793f62b273b4cd329ebb0062e1ebdedf824b16e5c569645976dd3261c",
+    "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+    "cores/cpu03/rtl/cpu03_cache.sv": "5015078f52a0ce39e38623292ac98417aadb1fc21aa5076eaaded59342b99257",
+    "cores/cpu03/rtl/cpu03_core.sv": "c34c93479464ff6dfadc972723ca0b8981435e31c9a470adc79ac1d2ea4c0ed9",
+    "cores/cpu03/rtl/cpu03_pipeline.sv": "b5d122be0b888055171635347c0fd682097ca733f66c72e7747e064c5d784831",
+    "cores/cpu03/rtl/cpu03_pkg.sv": "bf7748c6616fb89de72a5e951aecb45db72d8bb56b3ac2fa744c00a259a86e95",
+    "cores/cpu03/rtl/cpu03_system.sv": "c5e29156d2290d079494b56b0ec57f4baa4c4dcbe8e9bb357018ee7a967d65b1",
+    "cores/cpu03/rtl/rv32c_decode.sv": "f61f49bdb6f7afcd0714fb0c5f453453d942378a4be7640b817b4fbb74df714c",
+    "cores/cpu03/rtl/rv32m_iterative.sv": "80bdb18463165ddbfe2286be4bbb2656918c3b2bf01052726ec78d5344387a01",
+    "cores/cpu03/tb/cpu03_ref_pkg.sv": "d3914a13685c2c9e680b22eef0139d7128ad52aab0feb8b3e0ae39fd78b2336f",
+    "cores/cpu03/verification.md": "23a959cddd3359d9a384bc431b87c13f6733c5c7d3fab07dbe8578be38c3e100",
+    "cores/cpu03/verification/uvm/cpu03_uvm_if.sv": "a2e96e24f4c7f4ce8e1675337d96439a82c74a7a457ecd5824524b5f16497de9",
+    "cores/cpu03/verification/uvm/cpu03_uvm_pkg.sv": "007a85eb89fc1001f421fa73053f541177656e65dcdb2839a236c2ddd403c1bb",
+    "cores/cpu03/verification/uvm/cpu03_uvm_top.sv": "2f381e285ede8fd70bc395204ffe0e90f5dd5f5677efa4533dff20d6ff61b380",
+    "shared/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+    "shared/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+    "tools/report-checker-negatives.py": "68331f0dac5d7d8902537ae75fc1335a07a8c4ed39b6c462be437d3ba7560238"
+  },
+  "status": "pass",
+  "unhit": []
+}

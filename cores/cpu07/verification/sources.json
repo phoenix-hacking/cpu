@@ -135,6 +135,100 @@
         "coherence_checks": 1
       },
       "exact": {}
+    },
+    "inherited": {
+      "top": "cpu07_inherited_tb",
+      "binary": "cpu07_inherited",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_engine.sv",
+        "cores/cpu05/rtl/cpu05_core.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu06/rtl/cpu06_core.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_pairing.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu07/rtl/cpu07_core.sv",
+        "cores/cpu07/rtl/cpu07_soc.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu05/tb/cpu05_program_pkg.sv",
+        "cores/cpu07/tb/cpu07_inherited_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "marker": "CPU07_INHERITED_PASS",
+      "minimum": {
+        "events": 2800,
+        "bus_checks": 2000
+      },
+      "exact": {
+        "stage": 7,
+        "tests": 23
+      }
+    },
+    "smp": {
+      "top": "cpu07_smp_inherited_tb",
+      "binary": "cpu07_smp",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_engine.sv",
+        "cores/cpu05/rtl/cpu05_core.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu06/rtl/cpu06_core.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_pairing.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu07/rtl/cpu07_core.sv",
+        "cores/cpu07/rtl/cpu07_soc.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu06/tb/cpu06_program_pkg.sv",
+        "cores/cpu06/tb/cpu06_ref_pkg.sv",
+        "cores/cpu07/tb/cpu07_smp_inherited_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "marker": "CPU07_SMP_INHERITED_PASS",
+      "minimum": {
+        "events": 300,
+        "memory_events": 70,
+        "coherence_events": 300,
+        "atomics": 30,
+        "interventions": 1,
+        "invalidations": 1,
+        "user_ecalls": 3,
+        "sfences": 2,
+        "ifences": 2,
+        "ptw_requests": 1
+      },
+      "exact": {
+        "stage": 7,
+        "programs": 1,
+        "interrupts": 1
+      }
     }
   },
   "coverage_sources": [
@@ -288,6 +382,122 @@
       "test": "cpu07_saved_history_mutation_test",
       "seed": 1,
       "fatal_id": "CPU07_PREDICTOR_CONTEXT"
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-seed-1-delay-0",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0"
+      ]
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-seed-1-delay-7",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=7"
+      ]
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-seed-42-delay-7",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=7"
+      ]
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-seed-20261205-delay-31",
+      "args": [
+        "+SEED=20261205",
+        "+MAX_DELAY=31"
+      ]
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-single-no-prediction",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0",
+        "+DUAL=0",
+        "+PREDICT=0"
+      ],
+      "exact": {
+        "dual": 0,
+        "prediction": 0
+      }
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-bimodal",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=13",
+        "+GSHARE=0"
+      ],
+      "exact": {
+        "gshare": 0
+      }
+    },
+    {
+      "tier": "smp",
+      "name": "smp-seed-1-delay-0",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0"
+      ]
+    },
+    {
+      "tier": "smp",
+      "name": "smp-seed-1-delay-7",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=7"
+      ]
+    },
+    {
+      "tier": "smp",
+      "name": "smp-seed-42-delay-7",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=7"
+      ]
+    },
+    {
+      "tier": "smp",
+      "name": "smp-seed-20261205-delay-31",
+      "args": [
+        "+SEED=20261205",
+        "+MAX_DELAY=31"
+      ]
+    },
+    {
+      "tier": "smp",
+      "name": "smp-single-no-prediction",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=0",
+        "+DUAL=0",
+        "+PREDICT=0"
+      ],
+      "exact": {
+        "dual": 0,
+        "prediction": 0
+      }
+    },
+    {
+      "tier": "smp",
+      "name": "smp-bimodal",
+      "args": [
+        "+SEED=42",
+        "+MAX_DELAY=13",
+        "+GSHARE=0"
+      ],
+      "exact": {
+        "gshare": 0
+      }
     }
   ]
 }

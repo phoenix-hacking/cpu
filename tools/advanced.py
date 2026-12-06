@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and validate the CPU5–10 SV/UVM campaigns declared in sources.json.
+"""Build and validate the CPU5–12 SV/UVM campaigns declared in sources.json.
 
 This file orchestrates tools, checks evidence and summarizes coverage. It is
 not a processor, memory-consistency or floating-point reference model.
@@ -133,7 +133,7 @@ def build(data: dict, tier: str, args: argparse.Namespace) -> Path:
         raise EvidenceError(f"CPU{data['cpu']} {tier} build failed ({status}):\n" + tail(log))
     finish_build(binary)
     # Generated C++/objects/PCH are reproducible and much larger than the SV.
-    # Keeping just the executable and stamps makes a seven-CPU campaign fit
+    # Keeping just the executable and stamps makes a multi-CPU campaign fit
     # modest development workspaces. KEEP_GENERATED=1 retains debugging files.
     if os.environ.get("KEEP_GENERATED") != "1":
         keep = {binary.name, binary.name + ".inputs.json", binary.name + ".build.json"}
@@ -292,7 +292,8 @@ def selected_runs(data: dict, action: str, args: argparse.Namespace) -> list[dic
         return [{"tier": tier, "name": f"{tier}-seed-{args.seed}-delay-{args.max_delay}",
                  "args": [f"+SEED={args.seed}", f"+MAX_DELAY={args.max_delay}"]}]
     tiers = {"fast-regress": {"fast"}, "uvm-regress": {"uvm"}, "soc-regress": {"soc"},
-             "unit-test": {"arch", "fp", "l2", "unit", "execution", "unit-small"}, "fp-test": {"fp"},
+             "unit-test": {"arch", "fp", "l2", "unit", "execution", "unit-small",
+                           "lsq", "cache", "frontend", "predictor", "wide"}, "fp-test": {"fp"},
              "inherited-test": {"inherited"}, "smp-test": {"smp"}, "execution-test": {"execution"},
              "arch-test": {"arch"}, "l2-test": {"l2"}}.get(action)
     if tiers is None:
@@ -421,7 +422,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("lint", "build", "test", "fast-regress", "unit-test", "arch-test", "fp-test", "l2-test",
                                           "soc-test", "soc-regress", "inherited-test", "smp-test", "execution-test", "uvm", "uvm-regress", "regress", "coverage", "report"))
-    parser.add_argument("--cpu", type=int, required=True, choices=(5, 6, 7, 8, 9, 10))
+    parser.add_argument("--cpu", type=int, required=True, choices=(5, 6, 7, 8, 9, 10, 11, 12))
     parser.add_argument("--tier")
     parser.add_argument("--verilator", default=str(ROOT / ".tools/python/verilator/bin/verilator"))
     parser.add_argument("--verilator-coverage")

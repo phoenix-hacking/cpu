@@ -1,6 +1,6 @@
 # CPU11 verification plan
 
-**Status:** planned; no CPU11 DUT or executed suite is claimed. [Lesson](README.md). Inherit [CPU10](../cpu10/verification.md) and all CPU6 coherence/RVWMO scenarios. Conservative scheduling remains a required reference configuration.
+**Status:** integrated RTL and an executable suite exist. This document preserves the original fourteen requirement groups; current evidence and explicit remaining work are in [verification/requirements.json](verification/requirements.json). [Lesson](README.md). Inherit [CPU10](../cpu10/verification.md) and all CPU6 coherence/RVWMO scenarios. Conservative scheduling remains a required reference configuration.
 
 ## Environment
 

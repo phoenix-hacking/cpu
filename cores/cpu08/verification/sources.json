@@ -190,7 +190,8 @@
         "stale": 1,
         "redirects": 1,
         "serial": 1,
-        "out_of_order": 1
+        "out_of_order": 1,
+        "stale_reuse": 1
       },
       "exact": {}
     },
@@ -720,6 +721,24 @@
       "test": "cpu08_source_mutation_test",
       "seed": 1,
       "fatal_id": "CPU08_SOURCE_VALUE"
+    },
+    {
+      "tier": "unit",
+      "name": "stale-completion-mutation",
+      "args": [
+        "+SEED=1",
+        "+MUTATE_STALE_COMPLETION"
+      ],
+      "standalone_fatal": "CPU08_UNIT_ORDERED_VALUE"
+    },
+    {
+      "tier": "unit",
+      "name": "early-write-mutation",
+      "args": [
+        "+SEED=1",
+        "+MUTATE_EARLY_WRITE"
+      ],
+      "standalone_fatal": "CPU08_UNIT_PRECISE_STATE"
     }
   ],
   "coverage_sources": [

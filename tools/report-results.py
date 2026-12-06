@@ -153,6 +153,8 @@ for name in names:
         runs.append(run)
 
 checker_mutations = [(f"{core}_mutation_test", f"{prefix}_DIFF")]
+if args.cpu == 1:
+    checker_mutations.append(("cpu01_duplicate_retirement_mutation_test", "CPU01_DUPLICATE_RETIRE"))
 if args.cpu == 2:
     checker_mutations.append(("cpu02_fetch_identity_mutation_test", "CPU02_FETCH_OWNER"))
 for name, signature in checker_mutations:

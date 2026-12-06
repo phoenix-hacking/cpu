@@ -1,0 +1,73 @@
+{
+  "cells": {
+    "corrupted_load:CPU01_DIFF": 1,
+    "duplicate_retirement:CPU01_DUPLICATE_RETIRE": 1
+  },
+  "cpu": 1,
+  "defined": 2,
+  "experiments": [
+    {
+      "actual_fatal_records": 1,
+      "cell": "corrupted_load:CPU01_DIFF",
+      "experiment": "corrupted_load",
+      "fatal": "CPU01_DIFF",
+      "negative": {
+        "build_fingerprint": "89d82aa6be223737d3a8a44ea6699e8048b411755a8b7fde60a5c6b411cbccac",
+        "log": "build/results/cpu01_mutation_test-seed-1.log",
+        "log_sha256": "7804342f32cf7f326b54ef0e0caa56c3a0a88a7c09a5ba127ea7af0703a12fe0",
+        "result": "expected_failure",
+        "run_provenance": "build/results/cpu01_mutation_test-seed-1.log.run.json",
+        "run_provenance_sha256": "8e312c4483e6d7c5d4e022d3fcf9ad87df511bb6101b41ca53ea8d90a6a48e9f"
+      },
+      "positive": {
+        "build_fingerprint": "89d82aa6be223737d3a8a44ea6699e8048b411755a8b7fde60a5c6b411cbccac",
+        "log": "build/results/cpu01_smoke_test-seed-1.log",
+        "log_sha256": "f218b58c45fb7a72989e8e5d7b803d6966359bfc96b2e814793ede9500148685",
+        "result": "pass",
+        "run_provenance": "build/results/cpu01_smoke_test-seed-1.log.run.json",
+        "run_provenance_sha256": "840a6952a2ef63161b3d66c214c3ea7ab27ba1a0cf17a47655d00e522e47d7ca"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "duplicate_retirement:CPU01_DUPLICATE_RETIRE",
+      "experiment": "duplicate_retirement",
+      "fatal": "CPU01_DUPLICATE_RETIRE",
+      "negative": {
+        "build_fingerprint": "89d82aa6be223737d3a8a44ea6699e8048b411755a8b7fde60a5c6b411cbccac",
+        "log": "build/results/cpu01_duplicate_retirement_mutation_test-seed-1.log",
+        "log_sha256": "52cb2456c47dec13db01d83e388722ee52b16615c24e23b2254260e596e91003",
+        "result": "expected_failure",
+        "run_provenance": "build/results/cpu01_duplicate_retirement_mutation_test-seed-1.log.run.json",
+        "run_provenance_sha256": "5a7df6a1d6a341ad6d6c22c69f78a883bcb478496d17cc1462f70fda5a880179"
+      },
+      "positive": {
+        "build_fingerprint": "89d82aa6be223737d3a8a44ea6699e8048b411755a8b7fde60a5c6b411cbccac",
+        "log": "build/results/cpu01_smoke_test-seed-1.log",
+        "log_sha256": "f218b58c45fb7a72989e8e5d7b803d6966359bfc96b2e814793ede9500148685",
+        "result": "pass",
+        "run_provenance": "build/results/cpu01_smoke_test-seed-1.log.run.json",
+        "run_provenance_sha256": "840a6952a2ef63161b3d66c214c3ea7ab27ba1a0cf17a47655d00e522e47d7ca"
+      }
+    }
+  ],
+  "hit": 2,
+  "reproduce": "python3 tools/report-checker-negatives.py --cpu 1",
+  "schema_version": 1,
+  "scope": "Exact required checker-negative experiments, each paired with a passing unmutated run. No RTL mutation, full scenario-cross, formal or graduation claim.",
+  "source_hashes": {
+    "cores/cpu01/rtl/cpu01_core.sv": "447aeebf5a8c7856a567b19dd465e1a73ee2603c04ff52b082ebb7245a6bc9d4",
+    "cores/cpu01/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+    "cores/cpu01/tb/cpu01_ref_pkg.sv": "7854f42a3a61b79174abd99df5553c4a9f58e7ee34b71cf775f2cebb518dcf1c",
+    "cores/cpu01/verification.md": "2ed64748076399f42d8d0bbef9413673a9a29fc938908c5b28c0b9b4d8785ffe",
+    "cores/cpu01/verification/uvm/cpu01_program_pkg.sv": "a6e6bbf793f62b273b4cd329ebb0062e1ebdedf824b16e5c569645976dd3261c",
+    "cores/cpu01/verification/uvm/cpu01_uvm_if.sv": "f17c588a017f081db1db2749627ac909eb7cbea0748cb1464fc34fe9122dbb92",
+    "cores/cpu01/verification/uvm/cpu01_uvm_pkg.sv": "7382edd0ab271b38fb531b02b45c484483320e7d3cfda31d9b0f5d57ede50e61",
+    "cores/cpu01/verification/uvm/cpu01_uvm_top.sv": "36d6e3714078dfb1f75de79414853828a5a2e88d8310284fd4d5991381867306",
+    "shared/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+    "shared/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+    "tools/report-checker-negatives.py": "68331f0dac5d7d8902537ae75fc1335a07a8c4ed39b6c462be437d3ba7560238"
+  },
+  "status": "pass",
+  "unhit": []
+}

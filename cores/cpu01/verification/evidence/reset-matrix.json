@@ -1,0 +1,72 @@
+{
+  "cells": {
+    "data_read_request_held:reset_cycles=1": 2,
+    "data_read_request_held:reset_cycles=4": 2,
+    "data_read_response_collision:reset_cycles=1": 2,
+    "data_read_response_collision:reset_cycles=4": 2,
+    "data_read_response_pending:reset_cycles=1": 2,
+    "data_read_response_pending:reset_cycles=4": 2,
+    "data_write_request_held:reset_cycles=1": 2,
+    "data_write_request_held:reset_cycles=4": 2,
+    "data_write_response_collision:reset_cycles=1": 2,
+    "data_write_response_collision:reset_cycles=4": 2,
+    "data_write_response_pending:reset_cycles=1": 2,
+    "data_write_response_pending:reset_cycles=4": 2,
+    "execute_after_fetch:reset_cycles=1": 2,
+    "execute_after_fetch:reset_cycles=4": 2,
+    "fetch_request_held:reset_cycles=1": 2,
+    "fetch_request_held:reset_cycles=4": 2,
+    "fetch_response_collision:reset_cycles=1": 2,
+    "fetch_response_collision:reset_cycles=4": 2,
+    "fetch_response_pending:reset_cycles=1": 2,
+    "fetch_response_pending:reset_cycles=4": 2,
+    "successful_retirement:reset_cycles=1": 2,
+    "successful_retirement:reset_cycles=4": 2,
+    "terminal_halted:reset_cycles=1": 2,
+    "terminal_halted:reset_cycles=4": 2
+  },
+  "cpu": 1,
+  "defined": 24,
+  "hit": 24,
+  "reproduce": "python3 cores/cpu01/verification/report-reset-matrix.py",
+  "runs": [
+    {
+      "build_fingerprint": "89d82aa6be223737d3a8a44ea6699e8048b411755a8b7fde60a5c6b411cbccac",
+      "completed_programs": 24,
+      "log": "build/results/cpu01_reset_test-seed-1.log",
+      "log_sha256": "c801e66db6e5eb6668cd667e33a19d155f7dbe922c39de554b67b098b5d920c1",
+      "observed_cells": 24,
+      "reset_epochs": 48,
+      "run_provenance": "build/results/cpu01_reset_test-seed-1.log.run.json",
+      "run_provenance_sha256": "3d08fa078b3438bff5a466e4a44f2bf5189307eafdefc476b7c2818e49e2c16a",
+      "seed": 1
+    },
+    {
+      "build_fingerprint": "89d82aa6be223737d3a8a44ea6699e8048b411755a8b7fde60a5c6b411cbccac",
+      "completed_programs": 24,
+      "log": "build/results/cpu01_reset_test-seed-42.log",
+      "log_sha256": "19333b309ce2d95251d71e37619e095fe90956322d4553f3784d5556d7773d8d",
+      "observed_cells": 24,
+      "reset_epochs": 48,
+      "run_provenance": "build/results/cpu01_reset_test-seed-42.log.run.json",
+      "run_provenance_sha256": "aeb0928cdf6674dadf1031d4d4c3514d046e9bf76f28648bf63cd4d8756a737a",
+      "seed": 42
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Measured partial CPU01-V012 interaction: 12 public-interface reset boundaries by one/four-cycle duration; full graduation status remains separate.",
+  "source_hashes": {
+    "cores/cpu01/rtl/cpu01_core.sv": "447aeebf5a8c7856a567b19dd465e1a73ee2603c04ff52b082ebb7245a6bc9d4",
+    "cores/cpu01/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+    "cores/cpu01/tb/cpu01_ref_pkg.sv": "7854f42a3a61b79174abd99df5553c4a9f58e7ee34b71cf775f2cebb518dcf1c",
+    "cores/cpu01/verification/report-reset-matrix.py": "82b10b4e790fd6fbe2d4a6854159ccc1c43689fd2aaf7e0d40da924dcea036ce",
+    "cores/cpu01/verification/uvm/cpu01_program_pkg.sv": "a6e6bbf793f62b273b4cd329ebb0062e1ebdedf824b16e5c569645976dd3261c",
+    "cores/cpu01/verification/uvm/cpu01_uvm_if.sv": "f17c588a017f081db1db2749627ac909eb7cbea0748cb1464fc34fe9122dbb92",
+    "cores/cpu01/verification/uvm/cpu01_uvm_pkg.sv": "7382edd0ab271b38fb531b02b45c484483320e7d3cfda31d9b0f5d57ede50e61",
+    "cores/cpu01/verification/uvm/cpu01_uvm_top.sv": "36d6e3714078dfb1f75de79414853828a5a2e88d8310284fd4d5991381867306",
+    "shared/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+    "shared/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616"
+  },
+  "status": "pass",
+  "unhit": []
+}

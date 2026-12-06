@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "cpu": 17,
+  "requirements": [
+    {
+      "id": "CPU17-V001",
+      "title": "Run different programs at identical PCs with colliding local transaction numbers.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu17/verification.md",
+          "detail": "Full hart/epoch identity scoreboard checks destinations, memory responses, and independent precise prefixes."
+        }
+      ],
+      "required_interactions": [
+        "Same/different PC \u00d7 same/different local tag \u00d7 scalar/FP/vector result \u00d7 simultaneous completion."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU17-V002",
+      "title": "Trap or interrupt both harts in the same cycle at different instruction ages.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu17/verification.md",
+          "detail": "Per-hart privileged reference checks cause, PC, state and retirement boundary without cross-hart blocking requirements."
+        }
+      ],
+      "required_interactions": [
+        "Trap/trap, trap/interrupt, interrupt/interrupt \u00d7 privilege modes \u00d7 outstanding vector work."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU17-V003",
+      "title": "Squash one hart while the other retires and reuses freed shared entries.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu17/verification.md",
+          "detail": "Cancellation mask must affect only matching hart and younger age; stale writeback cannot match reused identity."
+        }
+      ],
+      "required_interactions": [
+        "Recovering hart 0/1 \u00d7 branch/value/load replay \u00d7 same-cycle allocation/free/writeback."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU17-V004",
+      "title": "Let one hart consume all capacity above the sibling reservation.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu17/verification.md",
+          "detail": "Independent allocator counts enforce minimum reservations, total capacity, and no double allocation."
+        }
+      ],
+      "required_interactions": [
+        "ROB/IQ/PRF/LSQ/MSHR/vector queue \u00d7 below/at/above quota \u00d7 inactive/active sibling."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU17-V005",
+      "title": "Block one hart on memory and keep the other requesting fetch/issue/commit.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu17/verification.md",
+          "detail": "Bounded-service properties under explicit fair downstream assumptions; never infer starvation from a fixed arbitrary timeout alone."
+        }
+      ],
+      "required_interactions": [
+        "Every arbiter \u00d7 continuous contention \u00d7 finite resource release \u00d7 each requesting hart served."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU17-V006",
+      "title": "Alternate vector beats from both harts, then fault one at nonzero vstart.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu17/verification.md",
+          "detail": "Per-hart element/context models check masks, flags, partial progress, and no corruption of sibling vector state."
+        }
+      ],
+      "required_interactions": [
+        "Same vector register number \u00d7 lane/bank conflict \u00d7 fault index \u00d7 both harts dirty."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU17-V007",
+      "title": "Run acquire/release, AMOs and LR/SC communication across sibling harts.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu17/verification.md",
+          "detail": "Memory-order oracle checks legal outcomes and reservation invalidation; each AMO has exactly one linearization event."
+        }
+      ],
+      "required_interactions": [
+        "Same/different cache line \u00d7 contention \u00d7 coherence probe \u00d7 scalar/vector memory interaction."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU17-V008",
+      "title": "Switch security domains and enable/disable SMT at declared quiescent boundaries.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu17/verification.md",
+          "detail": "Policy model checks required flush/partition state and disabled-hart inactivity; retained architectural state follows the contract."
+        }
+      ],
+      "required_interactions": [
+        "Mode transition \u00d7 outstanding work \u00d7 same predictor index \u00d7 allowed/forbidden sharing."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU17-V009",
+      "title": "Reset one architectural context if supported, and separately reset the whole core.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu17/verification.md",
+          "detail": "Reset reference distinguishes per-hart from shared-resource reset; no surviving sibling request is silently lost."
+        }
+      ],
+      "required_interactions": [
+        "Reset scope \u00d7 queue occupancy \u00d7 old response arrival \u00d7 pending interrupt."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU17-V010",
+      "title": "Stress coherent responses, demand misses, runahead and both harts under near-full buffers.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu17/verification.md",
+          "detail": "End-to-end transaction scoreboard and resource dependency assertions establish progress without dropped probes."
+        }
+      ],
+      "required_interactions": [
+        "Traffic class \u00d7 hart \u00d7 all finite queues near full \u00d7 delayed response."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU17-V011",
+      "title": "Execute solo and paired kernels with known complementary or competing resource demand.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu17/verification.md",
+          "detail": "Independent event accounting checks per-hart counters sum consistently with shared events under documented attribution."
+        }
+      ],
+      "required_interactions": [
+        "Compute/branch/vector/latency/bandwidth pair matrix; weighted speedup and max slowdown recorded."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU17-V012",
+      "title": "Mutate hart tags, resource release accounting, and fetch fairness priority.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu17/verification.md",
+          "detail": "Identity, conservation, and bounded-service checkers must each detect their targeted mutation."
+        }
+      ],
+      "required_interactions": [
+        "Every mutant detected with preserved deterministic seed and the expected failing requirement."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU17-G001",
+      "title": "Complete inherited suites and all stage graduation obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu17/verification.md",
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        }
+      ],
+      "required_interactions": [],
+      "open": [
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

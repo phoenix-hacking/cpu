@@ -31,6 +31,8 @@ The [TestFloat notice](vectors/fp/TESTFLOAT-LICENSE.txt) and [SoftFloat notice](
 
 `cpu05_ref_pkg::fp_vectors` loads the same externally sourced corpus into an independent lookup keyed by instruction operation, operands and rounding mode. The whole-core program generator chooses entries from every operation family and all five rounding modes, then loads the operands through real FP/integer instructions. The retirement checker compares results and flags; CSR reads check accrued flags and ordering. FP sign manipulation, comparison, classification and moves additionally have independently written SV bit semantics.
 
+The whole-core rounding programs also scan the pinned F32/F64 divide files for one overflow-plus-inexact (`fflags=5`), divide-by-zero (`8`) and invalid (`16`) row at each selected rounding mode. They load those exact operands through real instructions, execute the vector's instruction, read accrued flags and clear them before the next case. Missing classes are fatal during fixture construction. The expected result and flags still come from the separately generated corpus; the stimulus never uses the DUT result to choose or accept a row. These six additional cases per rounding program close the previously absent flag classes in CPU5 and the stages reusing this program package.
+
 **The core oracle is bounded to that corpus for general FP arithmetic.** An unknown arithmetic input is a fatal missing-oracle error. It is never treated as correct by accepting the DUT value. This provides strong repeatable independent examples; it is not an unrestricted floating-point ISA simulator or exhaustive proof of IEEE arithmetic. Expand the corpus and the coverage plan together when adding random arithmetic operands.
 
 ## Recreate the corpus

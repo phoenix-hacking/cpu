@@ -28,13 +28,13 @@ UNIT_BIN := $(BUILD)/unit/$(CORE)_unit_tb
 SOC_BIN := $(BUILD)/soc/$(CORE)_soc_tb
 UVM_TESTS := $(if $(filter cpu03,$(CORE)),smoke random muldiv compressed cache selfmod fault reset latency,$(if $(filter cpu04,$(CORE)),smoke csr pmp interrupt debug reset,smoke random $(if $(filter cpu02,$(CORE)),hazard redirect) fault reset latency))
 
-.PHONY: help bootstrap guard lint test fast-regress unit-test soc-test soc-regress uvm uvm-regress rtl-mutation regress regress-all report coverage plan curriculum-check clean
+.PHONY: coverage-audit graduation help bootstrap guard lint test fast-regress unit-test soc-test soc-regress uvm uvm-regress rtl-mutation regress regress-all report coverage plan curriculum-check clean
 help:
 	@echo 'make bootstrap          Install pinned Linux x86_64 tools locally'
 	@echo 'make test CPU=2 SEED=1   Fast SV regression and independent retirement model'
 	@echo 'make uvm CPU=2 TEST=cpu02_hazard_test SEED=42   UVM with assertions/coverage'
 	@echo 'make regress CPU=2      Fast suite, UVM scenarios, seeds and mutations'
-	@echo 'make regress-all        Run CPU1 through CPU10 regressions sequentially'
+	@echo 'make regress-all        Run CPU1 through CPU12 regressions sequentially'
 	@echo 'make unit-test CPU=3    Exhaustive C decode, iterative M and cache ownership tests'
 	@echo 'make soc-test CPU=4     Execute protected MCU firmware against the SoC'
 	@echo 'make unit-test CPU=5    RV64, Sv39/PMP/CSR, IEEE FP and L2 unit campaigns'
@@ -44,14 +44,18 @@ help:
 	@echo 'make regress CPU=8      Scoreboard scheduling, ISA/SMP inheritance and UVM'
 	@echo 'make regress CPU=9      Tomasulo producer tags and data-in-ROB recovery'
 	@echo 'make regress CPU=10     Physical registers, tiny-PRF lifetime tests and UVM'
+	@echo 'make regress CPU=11     Memory speculation, byte forwarding, replay and UVM'
+	@echo 'make regress CPU=12     Four-wide FTQ, prediction, prefetch and UVM'
 	@echo 'make coverage CPU=2     Merge successful UVM coverage and annotate source'
 	@echo 'make report CPU=2       Record checked results and source/log hashes'
 	@echo 'make plan CPU=16        Read that CPU verification suite specification'
 	@echo 'make curriculum-check  Check all 28 lessons and verification plans'
-	@echo 'CPU1 through CPU10 have executable RTL. Later CPU requests fail explicitly.'
+	@echo 'make coverage-audit     Audit every unique CPU requirement and open interaction'
+	@echo 'make graduation CPU=11  Require complete current evidence for every stage obligation'
+	@echo 'CPU1 through CPU12 have executable RTL. Later CPU requests fail explicitly.'
 bootstrap:
 	sh tools/bootstrap.sh
-ifneq ($(filter 5 6 7 8 9 10,$(CPU_NUMBER)),)
+ifneq ($(filter 5 6 7 8 9 10 11 12,$(CPU_NUMBER)),)
 include tools/advanced.mk
 else
 guard:
@@ -101,6 +105,7 @@ uvm-regress: guard lint $(UVM_BIN)
 	  for seed in 1 42; do sh tools/run-uvm.sh $$test $$seed $(UVM_BIN) $(BUILD); done; \
 	done
 	sh tools/run-uvm.sh $(CORE)_mutation_test 1 $(UVM_BIN) $(BUILD)
+	@if test '$(CORE)' = cpu01; then sh tools/run-uvm.sh cpu01_duplicate_retirement_mutation_test 1 $(UVM_BIN) $(BUILD); fi
 	@if test '$(CORE)' = cpu02; then sh tools/run-uvm.sh cpu02_fetch_identity_mutation_test 1 $(UVM_BIN) $(BUILD); fi
 	@if test '$(CORE)' = cpu03; then sh tools/run-uvm.sh cpu03_stale_refill_mutation_test 1 $(UVM_BIN) $(BUILD); fi
 	@if test '$(CORE)' = cpu04; then sh tools/run-uvm.sh cpu04_denied_store_mutation_test 1 $(UVM_BIN) $(BUILD); sh tools/run-uvm.sh cpu04_duplicate_mmio_mutation_test 1 $(UVM_BIN) $(BUILD); fi
@@ -127,6 +132,8 @@ regress-all:
 	$(MAKE) regress CPU=8
 	$(MAKE) regress CPU=9
 	$(MAKE) regress CPU=10
+	$(MAKE) regress CPU=11
+	$(MAKE) regress CPU=12
 plan:
 	@case '$(CPU)' in ''|*[!0-9]*) echo 'CPU must be 1 through 28' >&2; exit 2;; esac; \
 	  test '$(CPU)' -ge 1 && test '$(CPU)' -le 28 || exit 2; \
@@ -135,3 +142,10 @@ curriculum-check:
 	sh tools/check-curriculum.sh
 clean:
 	rm -rf build
+
+coverage-audit:
+	python3 tools/coverage-audit.py
+	python3 tools/test-coverage-audit.py
+	python3 tools/test-checker-negatives.py
+graduation:
+	python3 tools/coverage-audit.py --cpu $(CPU_NUMBER) --require-closed

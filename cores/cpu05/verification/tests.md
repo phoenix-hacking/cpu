@@ -21,6 +21,7 @@ The memory agent and scoreboard have separate byte stores. The passive monitor o
 |---|---|---|
 | `cpu05_word_mutation_test` | A word-operation destination's high sign bit | `CPU05_WORD_EXT` |
 | `cpu05_fp_round_mutation_test` | One FP result's low bit | `CPU05_FP_ROUND` |
+| Architecture unit `+MUTATE_TLB_PERMISSION` | A prior allowed executable translation replayed after its PTE lost X and SFENCE.VMA completed | `CPU05_TLB_PERMISSION` |
 
 These runs contribute no successful coverage. The runner requires the exact fatal ID, zero unrelated UVM errors, one fatal summary and no positive completion record. Their purpose is to establish that a real corrupted observed value reaches the independent checker.
 
@@ -40,3 +41,7 @@ These runs contribute no successful coverage. The runner requires the exact fata
 | V019: reset ownership | UVM resets overlapping accepted external memory work | All active-subsystem/reset-phase crosses; independently surviving warm-reset domains |
 
 Named requirement IDs remain stable in the [full plan](../verification.md). This mapping records partial evidence within those requirements instead of turning a listed test class into a claim that every coverage cross or formal obligation passed.
+
+The TLB permission negative runs the normal architecture unit and changes only its observed translation response at the directed permission-revocation boundary. It reuses the prior allowed physical translation while the independent expectation remains an instruction page fault. The runner requires exactly `CPU05_TLB_PERMISSION`, its matching stop record, simulator exit 1 and no normal completion marker. Other failures do not satisfy the experiment.
+
+The [requirements ledger](requirements.json) retains every planned interaction and graduation obligation; measured ordinary UVM bins are a separate result.

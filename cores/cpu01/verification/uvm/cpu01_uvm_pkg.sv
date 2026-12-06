@@ -19,6 +19,7 @@ package cpu01_uvm_pkg;
     constraint legal_delays {request_delay inside {[0:12]}; response_delay inside {[0:24]};}
     bit [31:0] image[$];
     bit fetch_fault, data_fault, reset_during_request;
+    int unsigned reset_phase, reset_duration = 3;
     bit [31:0] fault_address;
     int unsigned minimum_events = 2;
     function new(string name="cpu01_case"); super.new(name); endfunction
@@ -129,13 +130,14 @@ package cpu01_uvm_pkg;
         `uvm_fatal("NO_VIF","Retirement monitor needs interface")
     endfunction
     virtual function void transform(cpu01_retire_item item); endfunction
+    virtual function void publish(cpu01_retire_item item);ap.write(item);endfunction
     task run_phase(uvm_phase phase);
       cpu01_retire_item item;
       forever begin
         @(posedge vif.clk);#1;
         if(vif.rst_n && vif.retired.valid) begin
           item=cpu01_retire_item::type_id::create("item");item.value=vif.retired;
-          transform(item);ap.write(item);
+          transform(item);publish(item);
         end
       end
     endtask
@@ -147,9 +149,21 @@ package cpu01_uvm_pkg;
     bit corrupted;
     function new(string name,uvm_component parent);super.new(name,parent);endfunction
     virtual function void transform(cpu01_retire_item item);
-      if(item.value.rd_we && !corrupted) begin
+      if(item.value.rd_we && item.value.mem_rmask!=0 && !corrupted) begin
         item.value.rd_wdata ^= 32'h1;corrupted=1;
       end
+    endfunction
+  endclass
+
+  // Repeat one genuine observed retirement on the normal analysis boundary.
+  // The reference/checker must reject the duplicate before consuming a fetch.
+  class cpu01_duplicate_monitor extends cpu01_retire_monitor;
+    `uvm_component_utils(cpu01_duplicate_monitor)
+    bit duplicated;
+    function new(string name,uvm_component parent);super.new(name,parent);endfunction
+    virtual function void publish(cpu01_retire_item item);
+      ap.write(item);
+      if(!duplicated)begin duplicated=1;ap.write(item);end
     endfunction
   endclass
 
@@ -164,6 +178,10 @@ package cpu01_uvm_pkg;
     cpu01_bus_item fetch_responses[$];
     cpu01_bus_item data_responses[$];
     int unsigned compared, cases_completed, case_events, epochs;
+    int unsigned reset_zero_checks,reset_dirty_checks,reset_prefix_epochs;
+    bit [31:0] epoch_zero_reads,epoch_dirty_writes;
+    bit have_last_order;
+    bit [63:0] last_order;
     function new(string name,uvm_component parent);
       super.new(name,parent);start_export=new("start_export",this);
       done_export=new("done_export",this);retire_export=new("retire_export",this);
@@ -173,7 +191,7 @@ package cpu01_uvm_pkg;
       // The endpoint and fabric reset together. Completed observations from
       // an interrupted epoch must not be paired with the restarted program.
       current=item;reference=new();fetch_responses.delete();data_responses.delete();
-      case_events=0;epochs++;
+      case_events=0;epochs++;have_last_order=0;epoch_zero_reads=0;epoch_dirty_writes=0;
       foreach(item.image[i]) reference.put_word(4*i,item.image[i]);
     endfunction
     function void write_bus(cpu01_bus_item item);
@@ -187,6 +205,11 @@ package cpu01_uvm_pkg;
       bit [31:0] model_pc, model_instruction, data_address, data_beat;
       int signed store_offset;
       if(reference==null || current==null) `uvm_fatal("NO_PROGRAM","Retirement before reset/image setup")
+      if(have_last_order && item.value.order<=last_order)begin
+        `uvm_fatal("CPU01_DUPLICATE_RETIRE","Retirement order repeated or moved backwards within one reset epoch")
+        return;
+      end
+      last_order=item.value.order;have_last_order=1;
       // Snapshot the independent fetch before step can advance PC or modify
       // reference memory (including a store to the instruction's own word).
       // Fetch-fault retirement has insn=0, so the trace is never the oracle.
@@ -229,6 +252,24 @@ package cpu01_uvm_pkg;
       if(item.value !== expected)
         `uvm_fatal("CPU01_DIFF",$sformatf("case=%s order=%0d expected=%p observed=%p",
                     current.get_name(),expected.order,expected,item.value))
+      if(current.reset_during_request && model_pc<248)begin
+        int regno;
+        regno=int'(model_pc/4)%31+1;
+        if(!item.value.rd_we || int'(item.value.rd_addr)!=regno ||
+           item.value.rd_wdata!=(model_pc<124?32'b0:32'(regno)))begin
+          `uvm_fatal("CPU01_RESET_GPR","Reset prefix did not expose zero state followed by distinct dirty registers")
+          return;
+        end
+        if(model_pc<124)begin epoch_zero_reads[regno]=1;reset_zero_checks++;end
+        else begin epoch_dirty_writes[regno]=1;reset_dirty_checks++;end
+        if(model_pc==244)begin
+          if(epoch_zero_reads!=32'hfffffffe || epoch_dirty_writes!=32'hfffffffe)
+            `uvm_fatal("CPU01_RESET_GPR","Reset prefix omitted an architectural register")
+          reset_prefix_epochs++;
+          `uvm_info("CPU01_RESET_PRELUDE",$sformatf("epoch=%0d zero_registers=%08h dirty_registers=%08h",
+            epochs,epoch_zero_reads,epoch_dirty_writes),UVM_LOW)
+        end
+      end
       if(expected.mem_rmask!=0 || expected.mem_wmask!=0 ||
          (expected.trap && (expected.cause==5 || expected.cause==7))) begin
         if(data_responses.size()!=1) `uvm_fatal("BUS_RETIRE","Memory retirement lacks exactly one bus response")
@@ -265,6 +306,9 @@ package cpu01_uvm_pkg;
     function void report_phase(uvm_phase phase);
       `uvm_info("CPU01_CHECKED",$sformatf("completed_cases=%0d compared_retirements=%0d reset_epochs=%0d",
         cases_completed,compared,epochs),UVM_LOW)
+      if(reset_prefix_epochs!=0)
+        `uvm_info("CPU01_RESET_GPRS",$sformatf("prefix_epochs=%0d zero_checks=%0d dirty_checks=%0d",
+          reset_prefix_epochs,reset_zero_checks,reset_dirty_checks),UVM_LOW)
     endfunction
   endclass
 
@@ -327,59 +371,114 @@ package cpu01_uvm_pkg;
     virtual cpu01_uvm_if vif;
     uvm_analysis_port#(cpu01_case) start_ap,done_ap;
     bit [7:0] memory[REF_MEM_BYTES];
+    bit [33:0] observed_reset_phases;
+    covergroup reset_cg with function sample(int unsigned phase_id,int unsigned duration);
+      option.per_instance=1;
+      phase:coverpoint phase_id {bins phases[]={[0:16]};}
+      length:coverpoint duration {bins one={1};bins four={4};}
+      phase_length:cross phase,length;
+    endgroup
     function new(string name,uvm_component parent);
-      super.new(name,parent);start_ap=new("start_ap",this);done_ap=new("done_ap",this);
+      super.new(name,parent);start_ap=new("start_ap",this);done_ap=new("done_ap",this);reset_cg=new();
     endfunction
     function void build_phase(uvm_phase phase);
       super.build_phase(phase);
       if(!uvm_config_db#(virtual cpu01_uvm_if)::get(this,"","vif",vif))
         `uvm_fatal("NO_VIF","Driver needs interface")
     endfunction
-    task initialize_case(cpu01_case item);
-      vif.rst_n=0;vif.req_ready=0;vif.rsp_valid=0;vif.rsp_error=0;vif.rsp_rdata=0;
+    task initialize_case(cpu01_case item,bit interrupted=0,bit response_collision=0,bit request_collision=0);
+      vif.rst_n=0;
+      // On an acceptance collision the endpoint's ready remains asserted
+      // across the reset edge. Reset takes priority at both endpoints.
+      if(!request_collision)vif.req_ready=0;
+      // A collision keeps the already offered response visible on the first
+      // reset edge. It must neither retire nor acquire a new-epoch owner.
+      if(!response_collision)begin vif.rsp_valid=0;vif.rsp_error=0;vif.rsp_rdata=0;end
       foreach(memory[i]) memory[i]=0;
       foreach(item.image[i]) for(int b=0;b<4;b++) memory[4*i+b]=item.image[i][8*b+:8];
-      repeat(3) @(negedge vif.clk);
+      repeat(interrupted?item.reset_duration:3) @(negedge vif.clk);
+      vif.req_ready=0;vif.rsp_valid=0;vif.rsp_error=0;vif.rsp_rdata=0;
+      if(vif.retired!='0 || vif.halted || vif.instret!=0 || vif.cycles!=0 ||
+         vif.trap_pc!=0 || vif.trap_cause!=0 || vif.trap_value!=0 ||
+         vif.req_valid || vif.rsp_ready)
+        `uvm_fatal("CPU01_RESET_STATE","Reset retained trace, trap, counter, halt, or bus ownership state")
       start_ap.write(item);vif.rst_n=1;
     endtask
     task execute_case(cpu01_case item);
-      bit pending,saved_write,saved_error,did_reset;
+      bit pending,saved_write,saved_error,saved_instruction,did_reset;
+      bit reset_now,fetch_completed,data_read_completed,data_write_completed;
       bit [31:0] address,write_data;
       bit [3:0] strobes;
       int unsigned request_left,response_left,cycles;
       pending=0;did_reset=0;cycles=0;
       request_left=item.request_delay;response_left=0;
       @(negedge vif.clk);initialize_case(item);
-      while(!vif.halted) begin
+      while(!vif.halted || (item.reset_during_request && !did_reset)) begin
         if(cycles++>200000) `uvm_fatal("WATCHDOG",$sformatf("Program %s did not halt",item.get_name()))
         vif.req_ready=!pending && request_left==0;
         vif.rsp_valid=pending && response_left==0;
         vif.rsp_error=saved_error;vif.rsp_rdata=0;
         if(pending && !saved_error && !saved_write)
           for(int b=0;b<4;b++) vif.rsp_rdata[8*b+:8]=memory[address+b];
+        // Observe public handshakes and the single-cycle gap after a completed
+        // instruction fetch. No private state is used to choose a reset phase.
+        reset_now=0;
+        // Every reset target is armed only after the independently checked
+        // program has read all reset GPR values and dirtied x1 through x31.
+        if(item.reset_during_request && !did_reset && vif.instret>=62)case(item.reset_phase)
+          0:reset_now=vif.req_valid&&vif.req_instr&&!vif.req_ready;
+          1:reset_now=pending&&saved_instruction&&!vif.rsp_valid;
+          2:reset_now=pending&&saved_instruction&&vif.rsp_valid&&vif.rsp_ready;
+          3:reset_now=fetch_completed&&!vif.req_valid&&!vif.rsp_ready&&!vif.halted;
+          4:reset_now=vif.req_valid&&!vif.req_instr&&!vif.req_write&&!vif.req_ready;
+          5:reset_now=vif.req_valid&&!vif.req_instr&&vif.req_write&&!vif.req_ready;
+          6:reset_now=pending&&!saved_instruction&&!saved_write&&!vif.rsp_valid;
+          7:reset_now=pending&&!saved_instruction&&saved_write&&!vif.rsp_valid;
+          8:reset_now=pending&&!saved_instruction&&!saved_write&&vif.rsp_valid&&vif.rsp_ready;
+          9:reset_now=pending&&!saved_instruction&&saved_write&&vif.rsp_valid&&vif.rsp_ready;
+          10:reset_now=vif.retired.valid&&!vif.retired.trap;
+          11:reset_now=vif.halted;
+          12:reset_now=vif.req_valid&&vif.req_instr&&vif.req_ready;
+          13:reset_now=vif.req_valid&&!vif.req_instr&&!vif.req_write&&vif.req_ready;
+          14:reset_now=vif.req_valid&&!vif.req_instr&&vif.req_write&&vif.req_ready;
+          15:reset_now=data_read_completed&&vif.retired.valid&&vif.retired.mem_rmask!=0;
+          16:reset_now=data_write_completed&&vif.retired.valid&&vif.retired.mem_wmask!=0;
+          default:`uvm_fatal("CPU01_RESET_PHASE","Unknown directed reset phase")
+        endcase
+        if(reset_now)begin
+          reset_cg.sample(item.reset_phase,item.reset_duration);
+          observed_reset_phases[item.reset_phase*2+(item.reset_duration==4)]=1;
+          `uvm_info("CPU01_RESET_PHASE",$sformatf("phase=%0d duration=%0d pending=%0b response_collision=%0b request_collision=%0b armed_retirements=%0d",
+            item.reset_phase,item.reset_duration,pending,vif.rsp_valid&&vif.rsp_ready,
+            vif.req_valid&&vif.req_ready,vif.instret),UVM_LOW)
+          initialize_case(item,1,vif.rsp_valid&&vif.rsp_ready,vif.req_valid&&vif.req_ready);
+          pending=0;did_reset=1;fetch_completed=0;data_read_completed=0;data_write_completed=0;
+          request_left=item.request_delay;response_left=0;
+          continue;
+        end
+        fetch_completed=0;data_read_completed=0;data_write_completed=0;
         @(posedge vif.clk);
         if(vif.req_valid && !vif.req_ready && request_left!=0) request_left--;
         if(pending && response_left!=0) response_left--;
         if(vif.req_valid && vif.req_ready) begin
           pending=1;address=vif.req_addr;write_data=vif.req_wdata;strobes=vif.req_wstrb;
-          saved_write=vif.req_write;
+          saved_write=vif.req_write;saved_instruction=vif.req_instr;
           saved_error=address>REF_MEM_BYTES-4 || (address==item.fault_address &&
             (vif.req_instr ? item.fetch_fault : item.data_fault));
           response_left=item.response_delay;
         end
         if(vif.rsp_valid && vif.rsp_ready) begin
+          fetch_completed=saved_instruction&&!saved_error;
+          data_read_completed=!saved_instruction&&!saved_write&&!saved_error;
+          data_write_completed=!saved_instruction&&saved_write&&!saved_error;
           if(!saved_error && saved_write)
             for(int b=0;b<4;b++) if(strobes[b]) memory[address+b]=write_data[8*b+:8];
           pending=0;request_left=item.request_delay;
         end
         @(negedge vif.clk);
-        if(item.reset_during_request && !did_reset && pending) begin
-          // Reset both endpoint and memory fabric: canceled responses cannot leak
-          // into the next epoch. The program image is deliberately reloaded.
-          initialize_case(item);pending=0;did_reset=1;
-          request_left=item.request_delay;response_left=0;
-        end
       end
+      if(item.reset_during_request&&!did_reset)
+        `uvm_fatal("CPU01_RESET_MISSED","Directed reset phase was never reached")
       if(pending)
         `uvm_fatal("DRIVER_PENDING","Core halted while its accepted memory request was unanswered")
       vif.req_ready=0;vif.rsp_valid=0;
@@ -451,6 +550,17 @@ package cpu01_uvm_pkg;
         if(!item.randomize()) `uvm_fatal("RANDOMIZE","Constraint solving failed; install/configure Z3")
         if(latency_stress) begin item.request_delay=31;item.response_delay=63;end
         item.reset_during_request=reset_stress;
+        if(reset_stress)begin
+          item.request_delay=5;item.response_delay=7;
+          item.reset_phase=n/2;item.reset_duration=(n%2)?4:1;
+          item.minimum_events=63;
+          // These first 31 real instructions expose each reset GPR value to
+          // the independent ISA scoreboard before any nonzero overwrite.
+          for(int r=1;r<32;r++)item.image.push_back(i_insn(0,r,0,r));
+          // Distinct nonzero values make failure to reset a register visible
+          // when the same prefix runs in the restarted architectural epoch.
+          for(int r=1;r<32;r++)item.image.push_back(i_insn(r,0,0,r));
+        end
         item.image.push_back(32'h000010b7); // lui x1,1 -> data at 0x1000
         item.image.push_back({item.operand[31:12],5'd2,7'h37});
         item.image.push_back(i_insn(int'(item.operand[11:0]),2,0,2));
@@ -532,6 +642,8 @@ package cpu01_uvm_pkg;
       seq=cpu01_program_sequence::type_id::create("seq");
       seq.programs=programs;seq.faults=faults;seq.reset_stress=reset_stress;seq.latency_stress=latency_stress;
       seq.start(env.memory_agent.sequencer);
+      if(reset_stress && env.memory_agent.driver.observed_reset_phases!=34'h3ffffffff)
+        `uvm_fatal("CPU01_RESET_MATRIX","The 17 reset phases by 2 reset durations were not all exercised")
       phase.drop_objection(this);
     endtask
   endclass
@@ -549,7 +661,7 @@ package cpu01_uvm_pkg;
   endclass
   class cpu01_reset_test extends cpu01_base_test;
     `uvm_component_utils(cpu01_reset_test)
-    function new(string name,uvm_component parent);super.new(name,parent);programs=12;reset_stress=1;endfunction
+    function new(string name,uvm_component parent);super.new(name,parent);programs=34;reset_stress=1;endfunction
   endclass
   class cpu01_latency_test extends cpu01_base_test;
     `uvm_component_utils(cpu01_latency_test)
@@ -560,6 +672,14 @@ package cpu01_uvm_pkg;
     function new(string name,uvm_component parent);super.new(name,parent);programs=1;endfunction
     function void build_phase(uvm_phase phase);
       cpu01_retire_monitor::type_id::set_type_override(cpu01_corrupt_monitor::get_type());
+      super.build_phase(phase);
+    endfunction
+  endclass
+  class cpu01_duplicate_retirement_mutation_test extends cpu01_base_test;
+    `uvm_component_utils(cpu01_duplicate_retirement_mutation_test)
+    function new(string name,uvm_component parent);super.new(name,parent);programs=1;endfunction
+    function void build_phase(uvm_phase phase);
+      cpu01_retire_monitor::type_id::set_type_override(cpu01_duplicate_monitor::get_type());
       super.build_phase(phase);
     endfunction
   endclass

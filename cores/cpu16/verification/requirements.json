@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "cpu": 16,
+  "requirements": [
+    {
+      "id": "CPU16-V001",
+      "title": "Generate supported and unsupported vtype/AVL settings including zero and boundary lengths.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification.md",
+          "detail": "Independent configuration model checks vl selection constraints, vill handling, and legal register-group alignment."
+        }
+      ],
+      "required_interactions": [
+        "AVL 0,1,VLMAX-1,VLMAX,VLMAX+1,2VLMAX \u00d7 SEW \u00d7 LMUL \u00d7 supported/illegal."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU16-V002",
+      "title": "Execute arithmetic with all, none, alternating, and random mask bits under both mask/tail policies.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification.md",
+          "detail": "Element model checks active results and undisturbed preservation; agnostic elements are checked only against permitted choices."
+        }
+      ],
+      "required_interactions": [
+        "Mask pattern \u00d7 vl tail length \u00d7 policy \u00d7 destination/source overlap."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU16-V003",
+      "title": "Randomize VRF bank conflicts while varying lane count at a fixed architectural VLEN.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification.md",
+          "detail": "Result scoreboard and bank exclusivity assertions detect dropped/duplicated writes; physical scheduling must not alter semantics."
+        }
+      ],
+      "required_interactions": [
+        "One/two/all lane conflicts \u00d7 read/write \u00d7 widening operation \u00d7 backpressure."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU16-V004",
+      "title": "Fault each active element of a page-crossing vector load and restart with nonzero vstart.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification.md",
+          "detail": "Partial-progress model checks fault PC/cause and restart index; younger retirement remains blocked as required."
+        }
+      ],
+      "required_interactions": [
+        "Fault index first/middle/last \u00d7 permission/page/access fault \u00d7 mask enabled/disabled \u00d7 restart."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU16-V005",
+      "title": "Exercise unit-stride, strided, indexed ordered/unordered, and segment memory operations.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification.md",
+          "detail": "Byte-level memory and element-identity models check accesses, overlap order where specified, and fault-only-first rules."
+        }
+      ],
+      "required_interactions": [
+        "Access class \u00d7 positive/negative/zero stride \u00d7 cache/page crossing \u00d7 aliasing \u00d7 legal mask."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU16-V006",
+      "title": "Drive FP specials, rounding ties, cancellation, subnormals, infinities, and signaling/quiet NaNs.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification.md",
+          "detail": "Independent bit-accurate SV arithmetic model checks results, canonical NaN policy, accrued flags, and single-rounding FMA."
+        }
+      ],
+      "required_interactions": [
+        "Operand class \u00d7 rounding mode \u00d7 opcode \u00d7 masked/unmasked; explicit cases distinguish FMA from mul+add."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU16-V007",
+      "title": "Run ordered/unordered reductions, slides, gathers, compress, and cross-lane permutations.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification.md",
+          "detail": "Architectural reference checks specified reduction order and legal nondeterminism; multiset equality alone is insufficient."
+        }
+      ],
+      "required_interactions": [
+        "Lane-boundary crossing \u00d7 vl short/full \u00d7 destination overlap \u00d7 all-zero mask."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU16-V008",
+      "title": "Enable chaining; squash a producer after some consumers have executed.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification.md",
+          "detail": "Prediction/epoch ancestry monitor rejects writes and flags from canceled vector descendants."
+        }
+      ],
+      "required_interactions": [
+        "Producer beat first/middle/last \u00d7 branch/value/memory replay \u00d7 scalar/vector consumer."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU16-V009",
+      "title": "Context-switch two Linux-style vector contexts with different vl, vtype, vstart and register patterns.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification.md",
+          "detail": "Saved-state reference and privilege model check complete restoration and absence of previous-context observations."
+        }
+      ],
+      "required_interactions": [
+        "Clean/dirty/off state \u00d7 interrupt/trap/yield \u00d7 nonzero vstart \u00d7 different configuration."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU16-V010",
+      "title": "Backpressure memory and completion ports; reset with partial vector stores and outstanding loads.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification.md",
+          "detail": "Visibility model follows the declared reset boundary; stale responses cannot write new vector context or complete a new instruction."
+        }
+      ],
+      "required_interactions": [
+        "Reset at every sequencer state \u00d7 outstanding element count \u00d7 response after reset."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU16-V011",
+      "title": "Saturate scalar, vector, translation and coherence resources concurrently.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification.md",
+          "detail": "No-deadlock obligations require fair downstream service; reservations protect demand/probe progress."
+        }
+      ],
+      "required_interactions": [
+        "Queue empty/full \u00d7 scalar/vector request \u00d7 probe/PTW arbitration; bounded progress witnesses."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU16-V012",
+      "title": "Mutate mask suppression, element index, vstart update, and an FP flag gate.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification.md",
+          "detail": "Each seeded mutation must fail a named independent element, exception, or flag checker."
+        }
+      ],
+      "required_interactions": [
+        "All mutation classes detected; cross-configuration architectural traces agree for shared supported programs."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU16-G001",
+      "title": "Complete inherited suites and all stage graduation obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification.md",
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        }
+      ],
+      "required_interactions": [],
+      "open": [
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "cpu": 19,
+  "requirements": [
+    {
+      "id": "CPU19-V001",
+      "title": "Send packets between every ordered source/destination pair, including self and boundary ports.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu19/verification.md",
+          "detail": "Independent coordinate routing model rejects illegal turns, off-mesh outputs, and incorrect delivery."
+        }
+      ],
+      "required_interactions": [
+        "All 256 source/destination pairs \u00d7 each message class \u00d7 every legal turn/hop distance."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU19-V002",
+      "title": "Mix one-flit and maximum-length packets; stall between every adjacent pair of flits.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu19/verification.md",
+          "detail": "Framing checker enforces one header/tail sequence and exact reconstructed payload; body flits retain the header route/identity."
+        }
+      ],
+      "required_interactions": [
+        "Length \u00d7 stall position \u00d7 interleaved VC \u00d7 malformed header/tail negative cases."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU19-V003",
+      "title": "Randomize link pipeline and credit-return delay with nearly full input buffers.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu19/verification.md",
+          "detail": "Capacity conservation includes occupied, reserved, in-flight and available resources; no underflow/overflow or double credit."
+        }
+      ],
+      "required_interactions": [
+        "Every credit count boundary \u00d7 send/return simultaneous \u00d7 all link directions."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU19-V004",
+      "title": "Compete for virtual channels and release a tail on the same cycle as a new allocation.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu19/verification.md",
+          "detail": "Ownership model checks unique allocation, no premature release, and stable packet route until tail acceptance."
+        }
+      ],
+      "required_interactions": [
+        "Allocate/free coincidence \u00d7 packet length \u00d7 blocked output \u00d7 VC reuse."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU19-V005",
+      "title": "Drive persistent contenders toward one output while periodically releasing the sink.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu19/verification.md",
+          "detail": "Bounded-service property uses accepted service opportunities and declared fairness assumptions, not unconditional cycle progress."
+        }
+      ],
+      "required_interactions": [
+        "All input priority rotations \u00d7 eligible contender count \u00d7 long/short packet mix."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU19-V006",
+      "title": "Place a blocked packet ahead of traffic to a free destination, with one and multiple VCs.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu19/verification.md",
+          "detail": "Scoreboard checks correctness and independent counters quantify head-of-line blocking; no bypass violates packet ordering."
+        }
+      ],
+      "required_interactions": [
+        "Blocked/free destination pair \u00d7 VC partition \u00d7 buffer depth \u00d7 packet length."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU19-V007",
+      "title": "Saturate requests while dirty-owner data, invalidation acks, and writebacks must return.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu19/verification.md",
+          "detail": "Protocol/network dependency obligations plus bounded-delivery watchdog establish reserved progress paths."
+        }
+      ],
+      "required_interactions": [
+        "Every coherence class \u00d7 full request buffers \u00d7 pending home transaction \u00d7 response backpressure."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU19-V008",
+      "title": "Apply endpoint backpressure and inject invalid destination/type combinations.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu19/verification.md",
+          "detail": "Acceptance/terminal-outcome ledger ensures no dropped message; malformed inputs follow declared error behavior."
+        }
+      ],
+      "required_interactions": [
+        "Endpoint full \u00d7 error type \u00d7 valid traffic adjacent to rejected packet."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU19-V009",
+      "title": "Reset or retrain at every link/VC state and delay old flits and credits past restart.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu19/verification.md",
+          "detail": "Epoch/reset model prevents stale packet delivery and reinitializes matching credit capacity at both ends."
+        }
+      ],
+      "required_interactions": [
+        "Reset scope \u00d7 flit phase \u00d7 outstanding credits \u00d7 asymmetric readiness."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU19-V010",
+      "title": "Wrap network and coherence transaction IDs under out-of-order packet completion.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu19/verification.md",
+          "detail": "End-to-end full-identity scoreboard prevents reuse collisions; coherence IDs survive serialization and reassembly."
+        }
+      ],
+      "required_interactions": [
+        "ID wrap \u00d7 same payload/address \u00d7 different source/domain \u00d7 delayed completion."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU19-V011",
+      "title": "Sweep load through saturation on synthetic patterns and actual coherent SMP traffic.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu19/verification.md",
+          "detail": "Accepted-minus-completed accounting equals live work; all bounded tests drain, and metric counters match passive monitors."
+        }
+      ],
+      "required_interactions": [
+        "Uniform/hotspot/transpose/local \u00d7 below/near/above saturation \u00d7 all links occupied."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU19-V012",
+      "title": "Mutate credit return, tail release, route computation, and response-class separation.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu19/verification.md",
+          "detail": "Credit, framing, route, and progress checkers must each reject their assigned mutation."
+        }
+      ],
+      "required_interactions": [
+        "Every mutant caught with bounded run, preserved traffic trace, and named failing checker."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU19-G001",
+      "title": "Complete inherited suites and all stage graduation obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu19/verification.md",
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        }
+      ],
+      "required_interactions": [],
+      "open": [
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

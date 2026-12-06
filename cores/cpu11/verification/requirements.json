@@ -1,0 +1,575 @@
+{
+  "schema_version": 1,
+  "cpu": 11,
+  "requirements": [
+    {
+      "id": "CPU11-V001",
+      "title": "Independent loads and policy equivalence",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/tb/cpu11_lsq_tb.sv",
+          "detail": "Three explicit policy cases plus the independent byte model; complete cores compare final integer/FP/CSR/memory state under all three policies."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/lsq-seed-1.log.run.json",
+          "detail": "Independent byte-address, lifetime, policy, translation and replay checks; 435 legal width/offset cases with exact result checks."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/cache-seed-1.log.run.json",
+          "detail": "Independent lower-acceptance memory snapshots; hit-under-miss, merge/kill, held requests, old-generation drains, local-store and snoop races."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/fast-seed-1-delay-7.log.run.json",
+          "detail": "75 complete-core programs, 7329 retired instructions, 50 exact cross-policy final architectural comparisons, 66 replays and 225 forwarding events."
+        }
+      ],
+      "required_interactions": [
+        "Policy \u00d7 unresolved-store count \u00d7 load hit/miss \u00d7 address relationship."
+      ],
+      "open": [
+        "Execute and bind the complete mapped current-source campaign, then record measured cells for each mandatory interaction; unit or functional-bin success alone does not close the full product."
+      ],
+      "inapplicability_reason": null,
+      "original_coverage": "Policy \u00d7 unresolved-store count \u00d7 load hit/miss \u00d7 address relationship.",
+      "original_stimulus": "Ready independent loads pass older unresolved unrelated stores under blind/predicted policies.",
+      "original_checker_obligation": "Byte-age oracle validates results and exact later disambiguation; conservative policy produces equivalent architecture.",
+      "measured_subset_plan": [
+        "policy \u00d7 unresolved address \u00d7 physical independence",
+        "cache hit/miss \u00d7 unknown older store"
+      ]
+    },
+    {
+      "id": "CPU11-V002",
+      "title": "Exact late-store replay and descendant squash",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/tb/cpu11_backend_tb.sv",
+          "detail": "LSQ late physical aliases trigger exact oldest load recovery; backend independently reclaims a replayed completed value and completed dependent chain."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/lsq-seed-1.log.run.json",
+          "detail": "Independent byte-address, lifetime, policy, translation and replay checks; 435 legal width/offset cases with exact result checks."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/unit-seed-1.log.run.json",
+          "detail": "Independent PRF/dynamic-version oracle; inclusive replay removes a completed producer and completed dependent; all retirement fault positions and branch/replay priorities."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/fast-seed-1-delay-7.log.run.json",
+          "detail": "75 complete-core programs, 7329 retired instructions, 50 exact cross-policy final architectural comparisons, 66 replays and 225 forwarding events."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/byte-overlap-unit-negative.log.run.json",
+          "detail": "Independent missed-overlap observation mutation is detected by the normal exact replay guard.",
+          "result": "expected_failure"
+        }
+      ],
+      "required_interactions": [
+        "Detection latency \u00d7 dependent depth \u00d7 load completion state \u00d7 recovery boundary."
+      ],
+      "open": [
+        "Execute and bind the complete mapped current-source campaign, then record measured cells for each mandatory interaction; unit or functional-bin success alone does not close the full product."
+      ],
+      "inapplicability_reason": null,
+      "original_coverage": "Detection latency \u00d7 dependent depth \u00d7 load completion state \u00d7 recovery boundary.",
+      "original_stimulus": "Older store resolves after younger load and dependent arithmetic execute with stale data.",
+      "original_checker_obligation": "Violation/recovery ledger requires repair before load retirement and removal of all contaminated descendants.",
+      "measured_subset_plan": [
+        "late resolution \u00d7 completed versus returning load",
+        "inclusive cutoff \u00d7 dependent completion",
+        "retirement readiness \u00d7 recovery edge"
+      ]
+    },
+    {
+      "id": "CPU11-V003",
+      "title": "Youngest older byte forwarding",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/tb/cpu11_lsq_tb.sv",
+          "detail": "Independent byte-address oracle checks 435 legal aligned store/load/offset cases, signed and unsigned extension, word-plus-byte 4433aa11 and younger-writer exclusion."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/lsq-seed-1.log.run.json",
+          "detail": "Independent byte-address, lifetime, policy, translation and replay checks; 435 legal width/offset cases with exact result checks."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/fast-seed-1-delay-7.log.run.json",
+          "detail": "75 complete-core programs, 7329 retired instructions, 50 exact cross-policy final architectural comparisons, 66 replays and 225 forwarding events."
+        }
+      ],
+      "required_interactions": [
+        "Width pair \u00d7 overlap mask \u00d7 producer age \u00d7 merge/stall policy."
+      ],
+      "open": [
+        "Execute and bind the complete mapped current-source campaign, then record measured cells for each mandatory interaction; unit or functional-bin success alone does not close the full product."
+      ],
+      "inapplicability_reason": null,
+      "original_coverage": "Width pair \u00d7 overlap mask \u00d7 producer age \u00d7 merge/stall policy.",
+      "original_stimulus": "Several older stores overlap one load; include the word-plus-byte `0x4433aa11` example.",
+      "original_checker_obligation": "Per-byte youngest-older oracle checks fast forwarding or safe slow/stall path; never select younger-than-load data.",
+      "measured_subset_plan": [
+        "store width \u00d7 load type \u00d7 aligned byte offsets",
+        "no overlap/partial/full requested coverage",
+        "multiple older producers \u00d7 younger excluded producer"
+      ]
+    },
+    {
+      "id": "CPU11-V004",
+      "title": "Independent store address and data readiness",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/tb/cpu11_lsq_tb.sv",
+          "detail": "Address-ready/data-late match waits while unrelated load completes; data-ready/address-late alias triggers recovery."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/lsq-seed-1.log.run.json",
+          "detail": "Independent byte-address, lifetime, policy, translation and replay checks; 435 legal width/offset cases with exact result checks."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/fast-seed-1-delay-7.log.run.json",
+          "detail": "75 complete-core programs, 7329 retired instructions, 50 exact cross-policy final architectural comparisons, 66 replays and 225 forwarding events."
+        }
+      ],
+      "required_interactions": [
+        "Address-first/data-first/same-cycle \u00d7 alias \u00d7 source latency."
+      ],
+      "open": [
+        "Execute and bind the complete mapped current-source campaign, then record measured cells for each mandatory interaction; unit or functional-bin success alone does not close the full product."
+      ],
+      "inapplicability_reason": null,
+      "original_coverage": "Address-first/data-first/same-cycle \u00d7 alias \u00d7 source latency.",
+      "original_stimulus": "Store address/data become ready in both orders; matching load waits for data while unrelated loads proceed.",
+      "original_checker_obligation": "Independent readiness/forwarding checker prevents use of uninitialized data and unnecessary baseline-required serialization.",
+      "measured_subset_plan": [
+        "address-first/data-first \u00d7 alias",
+        "matching versus unrelated load \u00d7 data readiness"
+      ]
+    },
+    {
+      "id": "CPU11-V005",
+      "title": "Physical aliases and translation faults",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/tb/cpu11_lsq_tb.sv",
+          "detail": "Independent supplied translation map checks different VA/same PA, same offset/different PA, load permission fault and late aliasing store permission fault; whole-core Sv39 fixtures check the actual walker."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/lsq-seed-1.log.run.json",
+          "detail": "Independent byte-address, lifetime, policy, translation and replay checks; 435 legal width/offset cases with exact result checks."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/fast-seed-1-delay-7.log.run.json",
+          "detail": "75 complete-core programs, 7329 retired instructions, 50 exact cross-policy final architectural comparisons, 66 replays and 225 forwarding events."
+        }
+      ],
+      "required_interactions": [
+        "Virtual/physical alias class \u00d7 translation timing \u00d7 access permission."
+      ],
+      "open": [
+        "Execute and bind the complete mapped current-source campaign, then record measured cells for each mandatory interaction; unit or functional-bin success alone does not close the full product."
+      ],
+      "inapplicability_reason": null,
+      "original_coverage": "Virtual/physical alias class \u00d7 translation timing \u00d7 access permission.",
+      "original_stimulus": "Distinct VAs alias one PA; different PAs share page-offset bits; translation faults race with forwarding.",
+      "original_checker_obligation": "Physical-address/permission oracle validates final alias decision and precise fault priority.",
+      "measured_subset_plan": [
+        "virtual/physical alias class \u00d7 final permission",
+        "translation fault \u00d7 completed speculative load"
+      ]
+    },
+    {
+      "id": "CPU11-V006",
+      "title": "Store Set learning merging aging and collisions",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/tb/cpu11_lsq_tb.sv",
+          "detail": "Tagged learning is observed as an actual wait; alternating stores train/merge, colliding PCs train new tags and allocation aging releases obsolete prediction."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/lsq-seed-1.log.run.json",
+          "detail": "Independent byte-address, lifetime, policy, translation and replay checks; 435 legal width/offset cases with exact result checks."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/fast-seed-1-delay-7.log.run.json",
+          "detail": "75 complete-core programs, 7329 retired instructions, 50 exact cross-policy final architectural comparisons, 66 replays and 225 forwarding events."
+        }
+      ],
+      "required_interactions": [
+        "SSIT hit/tag/collision \u00d7 LFST occupancy \u00d7 true/false wait \u00d7 violation."
+      ],
+      "open": [
+        "Execute and bind the complete mapped current-source campaign, then record measured cells for each mandatory interaction; unit or functional-bin success alone does not close the full product."
+      ],
+      "inapplicability_reason": null,
+      "original_coverage": "SSIT hit/tag/collision \u00d7 LFST occupancy \u00d7 true/false wait \u00d7 violation.",
+      "original_stimulus": "Store-Set learning, merging, reset/aging, PC collisions, alternating producers, and changed dependence patterns.",
+      "original_checker_obligation": "Predictor-policy model plus exact LSQ checker; wrong predictions affect timing only.",
+      "measured_subset_plan": [
+        "SSIT tags/collisions \u00d7 trained wait",
+        "alternating store PCs \u00d7 set merging",
+        "aging \u00d7 changed physical dependence"
+      ]
+    },
+    {
+      "id": "CPU11-V007",
+      "title": "LFST exact dynamic producer lifetime",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/tb/cpu11_lsq_tb.sv",
+          "detail": "A load waits for a learned producer; that producer is killed and its physical queue slot reused with a new token; the old waiting load must release. Checker negative mutates the observed release."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/lsq-seed-1.log.run.json",
+          "detail": "Independent byte-address, lifetime, policy, translation and replay checks; 435 legal width/offset cases with exact result checks."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/unit-seed-1.log.run.json",
+          "detail": "Independent PRF/dynamic-version oracle; inclusive replay removes a completed producer and completed dependent; all retirement fault positions and branch/replay priorities."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/lfst-lifetime-unit-negative.log.run.json",
+          "detail": "Independent stale-LFST release observation mutation is detected by the normal exact-token liveness guard.",
+          "result": "expected_failure"
+        }
+      ],
+      "required_interactions": [
+        "Squash/retire \u00d7 slot wrap \u00d7 predictor generation \u00d7 waiting-load count."
+      ],
+      "open": [
+        "Execute and bind the complete mapped current-source campaign, then record measured cells for each mandatory interaction; unit or functional-bin success alone does not close the full product."
+      ],
+      "inapplicability_reason": null,
+      "original_coverage": "Squash/retire \u00d7 slot wrap \u00d7 predictor generation \u00d7 waiting-load count.",
+      "original_stimulus": "Squash or retire a predicted producer, reuse its SQ slot, then dispatch waiting loads.",
+      "original_checker_obligation": "Dynamic-generation dependency ledger rejects stale LFST links and guarantees loads can be released safely.",
+      "measured_subset_plan": [
+        "killed producer \u00d7 slot reuse \u00d7 captured token",
+        "retired producer \u00d7 stale LFST identity"
+      ]
+    },
+    {
+      "id": "CPU11-V008",
+      "title": "MSHR merge kill drain and generation reuse",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/tb/cpu11_cache_tb.sv",
+          "detail": "Independent transaction model captures data at lower acceptance and checks merged surviving waiters, partial kills, output stalls, held lower requests, MSHR pressure and invalidation-before-refill/new waiter races."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/cache-seed-1.log.run.json",
+          "detail": "Independent lower-acceptance memory snapshots; hit-under-miss, merge/kill, held requests, old-generation drains, local-store and snoop races."
+        }
+      ],
+      "required_interactions": [
+        "Waiter count \u00d7 killed subset \u00d7 refill timing \u00d7 MSHR pressure."
+      ],
+      "open": [
+        "Execute and bind the complete mapped current-source campaign, then record measured cells for each mandatory interaction; unit or functional-bin success alone does not close the full product."
+      ],
+      "inapplicability_reason": null,
+      "original_coverage": "Waiter count \u00d7 killed subset \u00d7 refill timing \u00d7 MSHR pressure.",
+      "original_stimulus": "Merge multiple loads into one MSHR; squash some waiters, keep others, and reuse returned resources.",
+      "original_checker_obligation": "MSHR owner/waiter model ensures each surviving request receives its own result once and no stale refill attaches.",
+      "measured_subset_plan": [
+        "merged waiters \u00d7 partial/all kill \u00d7 refill timing",
+        "generation change \u00d7 same address \u00d7 late refill",
+        "response stalls \u00d7 physical transport ownership"
+      ]
+    },
+    {
+      "id": "CPU11-V009",
+      "title": "Coherent authoritative dirty data and clean replicas",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/tb/cpu11_cache_tb.sv",
+          "detail": "Cache unit distinguishes old refill generations from new loads after local/remote writes; real two-hart MSI fabric and independent global coherence oracle cover dirty ownership, interventions and writebacks."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/cache-seed-1.log.run.json",
+          "detail": "Independent lower-acceptance memory snapshots; hit-under-miss, merge/kill, held requests, old-generation drains, local-store and snoop races."
+        }
+      ],
+      "required_interactions": [
+        "Event combination \u00d7 line state \u00d7 channel blockage \u00d7 arbitration."
+      ],
+      "open": [
+        "Execute and bind the complete mapped current-source campaign, then record measured cells for each mandatory interaction; unit or functional-bin success alone does not close the full product."
+      ],
+      "inapplicability_reason": null,
+      "original_coverage": "Event combination \u00d7 line state \u00d7 channel blockage \u00d7 arbitration.",
+      "original_stimulus": "Dirty eviction, refill, store drain, and coherence probe contend for one line with blocked writeback.",
+      "original_checker_obligation": "Authoritative-data and transient-state scoreboard preserves dirty bytes, ownership, and progress dependencies.",
+      "measured_subset_plan": [
+        "dirty eviction/refill \u00d7 remote store/probe",
+        "writeback blockage \u00d7 owner and progress",
+        "local store \u00d7 old refill \u00d7 new consumer"
+      ]
+    },
+    {
+      "id": "CPU11-V010",
+      "title": "Coherent reader order and replay",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/tb/cpu11_lsq_tb.sv",
+          "detail": "Same-line completed readers recover from the oldest dynamic token on a snoop; full SMP observer relates physical bytes and retirement to serialized global coherent events."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/lsq-seed-1.log.run.json",
+          "detail": "Independent byte-address, lifetime, policy, translation and replay checks; 435 legal width/offset cases with exact result checks."
+        }
+      ],
+      "required_interactions": [
+        "Load order \u00d7 observed values \u00d7 probe position \u00d7 fence variant."
+      ],
+      "open": [
+        "Execute and bind the complete mapped current-source campaign, then record measured cells for each mandatory interaction; unit or functional-bin success alone does not close the full product."
+      ],
+      "inapplicability_reason": null,
+      "original_coverage": "Load order \u00d7 observed values \u00d7 probe position \u00d7 fence variant.",
+      "original_stimulus": "Reorder same-address loads while remote writes/probes make their values observable.",
+      "original_checker_obligation": "RVWMO/event-graph checker and replay monitor detect forbidden RAR outcomes, not merely store\u2192load violations.",
+      "measured_subset_plan": [
+        "reader age \u00d7 probe position",
+        "load observed values \u00d7 remote write \u00d7 fence"
+      ]
+    },
+    {
+      "id": "CPU11-V011",
+      "title": "Head-only serial and device effects",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/tb/cpu11_lsq_tb.sv",
+          "detail": "Unit checks fence/serial barrier, speculative MMIO load inhibition and head-only store authorization. Full-core inherited atomic/MMIO and real SMP programs check reservations and global side effects."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/lsq-seed-1.log.run.json",
+          "detail": "Independent byte-address, lifetime, policy, translation and replay checks; 435 legal width/offset cases with exact result checks."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/fast-seed-1-delay-7.log.run.json",
+          "detail": "75 complete-core programs, 7329 retired instructions, 50 exact cross-policy final architectural comparisons, 66 replays and 225 forwarding events."
+        }
+      ],
+      "required_interactions": [
+        "Memory operation \u00d7 queue occupancy \u00d7 speculation state \u00d7 remote invalidation."
+      ],
+      "open": [
+        "Execute and bind the complete mapped current-source campaign, then record measured cells for each mandatory interaction; unit or functional-bin success alone does not close the full product."
+      ],
+      "inapplicability_reason": null,
+      "original_coverage": "Memory operation \u00d7 queue occupancy \u00d7 speculation state \u00d7 remote invalidation.",
+      "original_stimulus": "Fences, AMOs, LR/SC, and MMIO enter a full speculative LSQ.",
+      "original_checker_obligation": "Ordering/reservation/device oracle prevents premature visibility and exactly-once side-effect errors.",
+      "measured_subset_plan": [
+        "fence/AMO/LR-SC/MMIO \u00d7 speculative queue occupancy",
+        "remote invalidation \u00d7 reservation outcome",
+        "device request \u00d7 exact head authorization"
+      ]
+    },
+    {
+      "id": "CPU11-V012",
+      "title": "Simultaneous recovery and completion priorities",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/tb/cpu11_backend_tb.sv",
+          "detail": "LSQ test aligns late store translation and wrong-load data return; backend checks both branch/replay age orders plus replay and returning branch around a completed head fault."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/lsq-seed-1.log.run.json",
+          "detail": "Independent byte-address, lifetime, policy, translation and replay checks; 435 legal width/offset cases with exact result checks."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/unit-seed-1.log.run.json",
+          "detail": "Independent PRF/dynamic-version oracle; inclusive replay removes a completed producer and completed dependent; all retirement fault positions and branch/replay priorities."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/fast-seed-1-delay-7.log.run.json",
+          "detail": "75 complete-core programs, 7329 retired instructions, 50 exact cross-policy final architectural comparisons, 66 replays and 225 forwarding events."
+        }
+      ],
+      "required_interactions": [
+        "Recovery causes \u00d7 detecting ages \u00d7 completion/retire coincidence."
+      ],
+      "open": [
+        "Execute and bind the complete mapped current-source campaign, then record measured cells for each mandatory interaction; unit or functional-bin success alone does not close the full product."
+      ],
+      "inapplicability_reason": null,
+      "original_coverage": "Recovery causes \u00d7 detecting ages \u00d7 completion/retire coincidence.",
+      "original_stimulus": "Coincide store-address resolution, load return, branch miss, and head fault.",
+      "original_checker_obligation": "Age/event-priority model chooses a safe recovery boundary; no simultaneous retire escapes a discovered violation.",
+      "measured_subset_plan": [
+        "store resolution \u00d7 load return",
+        "branch age \u00d7 replay cutoff",
+        "head fault \u00d7 ready retirement \u00d7 returning younger result"
+      ]
+    },
+    {
+      "id": "CPU11-V013",
+      "title": "Optional search filter and banking safeguards",
+      "status": "not_applicable",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/tb/cpu11_lsq_tb.sv",
+          "detail": "No Bloom filter, partial-address correctness shortcut or banked search is enabled. Exact physical search remains exercised by every byte-age and replay check."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu11/rtl/cpu11_lsq.sv",
+          "detail": "Exact full physical address/byte search has no optional filter or banking parameter."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/lsq-seed-1.log.run.json",
+          "detail": "Independent byte-address, lifetime, policy, translation and replay checks; 435 legal width/offset cases with exact result checks."
+        }
+      ],
+      "required_interactions": [
+        "Filter collision \u00d7 removal \u00d7 saturation policy \u00d7 bank conflict."
+      ],
+      "open": [],
+      "inapplicability_reason": "The optional filter/banked LSQ optimization is disabled; there is no filter state whose false-negative behavior can be exercised.",
+      "underlying_behavior_evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/tb/cpu11_lsq_tb.sv",
+          "detail": "Independent byte-address and replay shadow checks remain mandatory."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu11/rtl/cpu11_lsq.sv",
+          "detail": "Always-on exact full physical byte search; no optional filter or banking."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/lsq-seed-1.log.run.json",
+          "detail": "Current-source positive run: all435 width/offset cases, 5late-store violations,1snoop replay and the independent byte-address oracle."
+        }
+      ],
+      "original_coverage": "Filter collision \u00d7 removal \u00d7 saturation policy \u00d7 bank conflict.",
+      "original_stimulus": "If search filters/banking are enabled, collide hashes, remove one of several contributors, and wrap counters.",
+      "original_checker_obligation": "Exact shadow search proves filter has no false negatives; false positives only add work.",
+      "measured_subset_plan": [
+        "Filter collision \u00d7 removal \u00d7 saturation policy \u00d7 bank conflict."
+      ]
+    },
+    {
+      "id": "CPU11-V014",
+      "title": "Reset flush and outstanding obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/tb/cpu11_cache_tb.sv",
+          "detail": "Cache reset jointly cancels its provider; killed consumers retain held/accepted physical drain obligations. LSQ held transport returns across slot reuse; backend flush/recovery preserves architectural state and live PRF ownership."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/lsq-seed-1.log.run.json",
+          "detail": "Independent byte-address, lifetime, policy, translation and replay checks; 435 legal width/offset cases with exact result checks."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/unit-seed-1.log.run.json",
+          "detail": "Independent PRF/dynamic-version oracle; inclusive replay removes a completed producer and completed dependent; all retirement fault positions and branch/replay priorities."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/cache-seed-1.log.run.json",
+          "detail": "Independent lower-acceptance memory snapshots; hit-under-miss, merge/kill, held requests, old-generation drains, local-store and snoop races."
+        },
+        {
+          "kind": "run",
+          "path": "build/cpu11/results/fast-seed-1-delay-7.log.run.json",
+          "detail": "75 complete-core programs, 7329 retired instructions, 50 exact cross-policy final architectural comparisons, 66 replays and 225 forwarding events."
+        }
+      ],
+      "required_interactions": [
+        "Store commit state \u00d7 MSHR/replay occupancy \u00d7 reset policy \u00d7 late response."
+      ],
+      "open": [
+        "Execute and bind the complete mapped current-source campaign, then record measured cells for each mandatory interaction; unit or functional-bin success alone does not close the full product."
+      ],
+      "inapplicability_reason": null,
+      "original_coverage": "Store commit state \u00d7 MSHR/replay occupancy \u00d7 reset policy \u00d7 late response.",
+      "original_stimulus": "Reset or full-flush with committed stores, speculative stores, outstanding misses, and replayed loads.",
+      "original_checker_obligation": "Separate committed obligation ledger from killed speculative state; no wrong-path store drains or committed store vanishes.",
+      "measured_subset_plan": [
+        "cold reset \u00d7 pending transport",
+        "full flush \u00d7 speculative queue \u00d7 late response",
+        "warm per-hart reset \u00d7 coherent quiescence"
+      ]
+    },
+    {
+      "id": "CPU11-G001",
+      "title": "Reduced formal memory ownership and replay proofs",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu11/verification/contract.md",
+          "detail": "Specifies lifetime, byte selection, recovery edge and drain obligations; runtime assertions are not an unbounded proof."
+        }
+      ],
+      "required_interactions": [
+        "bounded configurations \u00d7 forwarding priority \u00d7 violation-before-retire",
+        "MSHR consumer/transport ownership \u00d7 kill/refill/coherence"
+      ],
+      "open": [
+        "No source-bound reduced formal proof of the complete CPU11 memory/coherence state product has been executed."
+      ],
+      "inapplicability_reason": null,
+      "original_coverage": ""
+    }
+  ]
+}

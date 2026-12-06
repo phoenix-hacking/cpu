@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "cpu": 25,
+  "requirements": [
+    {
+      "id": "CPU25-V001",
+      "title": "Flip protected header/payload/CRC bits and inject malformed lengths.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu25/verification.md",
+          "detail": "Independent CRC/framing checker rejects corrupt packets before endpoint side effects; document polynomial coverage assumptions."
+        }
+      ],
+      "required_interactions": [
+        "Bit position class \u00d7 packet length \u00d7 header/payload \u00d7 CRC detect/undetected-pattern limits."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU25-V002",
+      "title": "Lose the acknowledgement after a side-effecting atomic packet was accepted.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu25/verification.md",
+          "detail": "Duplicate-delivery oracle observes exactly one endpoint effect and correct acknowledgement regeneration on replay."
+        }
+      ],
+      "required_interactions": [
+        "Ack loss/reorder \u00d7 retry count \u00d7 atomic type \u00d7 endpoint backpressure."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU25-V003",
+      "title": "Wrap sequence numbers with a full replay window and delayed old packets.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu25/verification.md",
+          "detail": "Window/generation model forbids live sequence alias and validates duplicate-history lifetime."
+        }
+      ],
+      "required_interactions": [
+        "Wrap boundary \u00d7 window occupancy \u00d7 oldest/newest ack \u00d7 old-generation arrival."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU25-V004",
+      "title": "Drop and reorder packets and acknowledgements under the declared transport ordering contract.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu25/verification.md",
+          "detail": "Delivery ledger checks allowed ordering, eventual replay under bounded faults, and no missing/duplicate delivery."
+        }
+      ],
+      "required_interactions": [
+        "Loss burst \u00d7 packet size \u00d7 ordered/independent stream \u00d7 ack coalescing if supported."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU25-V005",
+      "title": "Inject persistent corruption or link disappearance until retry budget expires.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu25/verification.md",
+          "detail": "Error-outcome model requires bounded explicit failure/containment; no successful completion for undelivered work."
+        }
+      ],
+      "required_interactions": [
+        "Failure phase \u00d7 retry limit \u00b11 \u00d7 dirty remote state \u00d7 error-report backpressure."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU25-V006",
+      "title": "Reset only one endpoint with accepted but unacknowledged packets.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu25/verification.md",
+          "detail": "Reset handshake/generation oracle prevents re-execution after forgotten history and resolves outstanding ownership explicitly."
+        }
+      ],
+      "required_interactions": [
+        "Reset side \u00d7 accepted/not accepted \u00d7 retained/lost replay state \u00d7 retrain phase."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU25-V007",
+      "title": "Drive coherence requests, probes, data and writebacks through a full replay window.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu25/verification.md",
+          "detail": "Inherited coherent-memory oracle and combined dependency checks require progress or a specified terminal link fault."
+        }
+      ],
+      "required_interactions": [
+        "Traffic class \u00d7 full replay/endpoint queue \u00d7 dirty owner \u00d7 response reservation."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU25-V008",
+      "title": "Exercise sideband health, initialization and recovery while the data path is blocked.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu25/verification.md",
+          "detail": "Sideband state/RAL model checks legal transitions and required management progress independent of data queues."
+        }
+      ],
+      "required_interactions": [
+        "Link state \u00d7 control event \u00d7 blocked data direction \u00d7 simultaneous peer events."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU25-V009",
+      "title": "Vary endpoint clocks and reset sequencing at crossing FIFOs.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu25/verification.md",
+          "detail": "Handshake and FIFO conservation assertions check simulated behavior; independent CDC/RDC evidence covers metastability assumptions."
+        }
+      ],
+      "required_interactions": [
+        "Clock ratio/stop-resume \u00d7 full/empty FIFO \u00d7 reset order \u00d7 pointer wrap."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU25-V010",
+      "title": "Move protected pages between tiers while caches and DMA retain references.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu25/verification.md",
+          "detail": "Migration/version model requires current data, revocation and invalidation before old-tier reuse."
+        }
+      ],
+      "required_interactions": [
+        "Tier direction \u00d7 dirty owner \u00d7 IOMMU reference \u00d7 link error during migration."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU25-V011",
+      "title": "Measure useful payload and latency under mixed workloads and controlled retry rates.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu25/verification.md",
+          "detail": "Independent accounting reconciles transmitted/replayed/delivered bytes and one completion per accepted request."
+        }
+      ],
+      "required_interactions": [
+        "Link width/latency \u00d7 load \u00d7 corruption rate \u00d7 latency-sensitive/bandwidth mix."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU25-V012",
+      "title": "Mutate duplicate suppression, replay release, generation check and link-error propagation.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu25/verification.md",
+          "detail": "Exactly-once, replay conservation, reset identity and failure-outcome checkers reject the target mutants."
+        }
+      ],
+      "required_interactions": [
+        "Each mutant detected; full inherited coherence/VM tests cross the modeled link."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU25-G001",
+      "title": "Complete inherited suites and all stage graduation obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu25/verification.md",
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        }
+      ],
+      "required_interactions": [],
+      "open": [
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

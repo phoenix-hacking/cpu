@@ -53,7 +53,7 @@ The width comparison is controlled most directly by the no-stalls configuration.
 
 ## Inherited checks and remaining gates
 
-Keep the CPU5 architectural, privilege, translation and FP suites and CPU6 coherence/atomic suites in the regression dependency chain. The CPU7 standalone interpreter intentionally covers its generated integer/control programs, not all legal RV64 instructions. UVM execution, coverage measurements and checker-negative evidence are recorded separately in the maintained validation report after their campaigns run.
+The CPU7 manifest now runs the inherited RV64 integer/M/A/C/F/D/CSR/fault corpus and actual M/S/U coherent two-hart program on `cpu07_core`/`cpu07_soc` themselves. Keep the deeper CPU5 arithmetic/translation and CPU6 protocol units in the regression dependency chain as well. The CPU7 standalone interpreter intentionally covers its generated integer/control programs, not all legal RV64 instructions. UVM execution, coverage measurements and checker-negative evidence are recorded separately in the maintained validation report after their campaigns run.
 
 Full CPU07-V004/V005/V006/V008/V011/V012 graduation still needs overlapping pipeline groups, partial completions and deeper recovery interactions. Supervisor/SMP Linux, all inherited extension coverage, formal proofs, clock-domain implementation and physical timing remain independent gates. A passing stage-specific executable milestone does not remove these requirements.
 
@@ -74,7 +74,7 @@ The declared positive campaign runs each test with seeds 1 and 42. It contains 5
 
 The passive monitor samples candidate and predictor controls before the active edge, then checks their resulting state after the edge. This preserves the ownership relationship between a saved lookup and the state it changes. The scoreboard independently checks pairing legality, lookup history and index, direction-counter training, token identity, committed/speculative history, RAS depth and return targets. Each hart's architectural stream passes through the independently decoded integer reference in lane order. A separate physical-address ledger checks coherent values at serialization and matches each visible store to its retirement.
 
-Functional covergroups record workload, width, prediction mode, active-hart count, retirement lane, instruction length and class, fetch-word straddling, trap status, saved predictor index/history, BTB hit, predicted direction, RAS depth, pairing reason and interrupted reset. The mixed-length scenario also requires exactly 48 retired word-straddling instructions per active hart. Defined bins remain explicit even when the current integrated policy cannot hit them; the generated report lists unhit goals. For example, the standalone pairing unit accepts explicit fault/resource inputs that the current integrated core handles by serializing or filtering candidates. Its direct unit evidence does not artificially count as an integrated UVM covergroup hit.
+Functional covergroups record workload, width, prediction mode, active-hart count, retirement lane, instruction length and class, fetch-word straddling, trap status, saved predictor index/history, BTB hit, predicted direction, RAS depth, pairing reason and interrupted reset. The mixed-length scenario also requires exactly 48 retired word-straddling instructions per active hart. All reachable integrated goals remain ordinary bins. Fault/resource reason values whose inputs are statically tied off are prohibited by illegal bins and an explicit checker fatal, with their separate exhaustive unit evidence retained below.
 
 ### Checker-negative experiments
 
@@ -87,8 +87,26 @@ Both use UVM factory overrides of the passive monitor. The hardware and referenc
 
 The positive marker is `UVM_INFO ... [CPU07_CHECKED]` followed by `programs`, `completed`, `reset_epochs`, `events`, `pairs`, `straddles`, `predictions`, `predictor_checks` and `coherence_checks`. The manifest binds the executable, source inputs, exact command, log and coverage file before a report can be generated. See the [shared verification workflow](../../../verification/README.md) for tool pinning and the evidence contract.
 
-### Reading the recorded coverage gaps
+### Integrated coverage applicability and directed closure
 
-The maintained campaign records 86 of 98 ordinary UVM bins hit, with no ignored or illegal bins defined. The twelve open goals are explicit older-fault, younger-fault and resource-unavailable pairing reasons; lookup histories 8, 9 and 12; and RAS depths 3 through 8. The integrated core filters or serializes the first three conditions, while the current directed instruction programs do not produce the latter nine lookup states.
+The prior campaign measured 86/98 ordinary bins. This revision adds real instruction streams for the nine reachable missing predictor states: a de Bruijn conditional-outcome sequence visits every four-bit history, and nested architectural calls visit RAS depths zero through eight and overflow while preserving return links in ordinary registers. These programs pass through the actual fetch/predict/execute/retire path and the independent predictor and architectural checkers. They do not directly assign predictor state or synthesize coverage samples.
 
-The unit suite separately drives the pairing fault/resource inputs and deep RAS transitions. Those results remain unit evidence; they do not increment the integrated UVM bins. Additional directed instruction workloads and future pipeline resource/fault injection should close the remaining integration goals. None of these bins has been removed or reclassified to present the milestone as full verification closure.
+The other three prior goals are impossible on this integrated port wiring. `cpu07_core` passes constant zero to both pairing fault inputs and constant one to `resources_ready_i`. The resulting applicability decision was reviewed against those RTL connections and the raw reason observation, not inferred from lack of coverage.
+
+| Reason | Integrated classification | Separate unit evidence |
+|---|---|---|
+| 0 accept; 1 missing; 4 class; 5 RAW; 6 WAW | Ordinary reachable bins, all remain required | Independently enumerated pairing model |
+| 2 older fault; 3 younger fault; 7 resource unavailable | Illegal at this integrated boundary; `CPU07_PAIR_REASON` is fatal if any appears | Explicit fault/resource inputs exercised among all eight unit rejection/acceptance reasons |
+| 8–15 | Invalid enumeration; illegal and fatal | No defined legal pairing reason |
+
+This changes the ordinary denominator from 98 to 95 and adds eleven illegal bins. It does not count a unit observation as an integrated covergroup hit. The current source-bound validation report supplies the measured hit count, and every illegal bin must remain zero. A future integration that makes fault/resource inputs dynamic must restore the corresponding reachable goals and add actual stimulus.
+
+The [requirements ledger](requirements.json) retains the original pairing, recovery, predictor and inherited-platform interactions. Full cross/formal/OS closure is separate from closing the defined integrated bins.
+
+## Inherited behavior on the actual CPU7 implementation
+
+`cpu07_inherited_tb.sv` executes all 23 inherited RV64 program selections, including the independently sourced FP flag cases, through a CPU7 core with the normal two-lane retirement stream. The independent RV64 interpreter checks both lanes in order; a separate memory agent checks accepted core/external transfers and physical writebacks.
+
+`cpu07_smp_inherited_tb.sv` runs the real M/S/U program on `cpu07_soc`: both harts execute coherent AMOs, translation, privilege transitions, a machine software IPI, acknowledged remote SFENCE.VMA/FENCE.I and old/new data/code signatures. Each hart has an independent architecture model and per-hart memory-retirement tickets; a separate global coherence ledger checks serialized data and permissions. The CPU7 wrapper does not expose independent hart reset, so that unsupported operation is not inferred from CPU6's reset tests.
+
+Each tier runs four timing/seed configurations, a one-lane/prediction-disabled baseline and a bimodal-prediction configuration. These runs belong to CPU7's own manifest and evidence; passing a CPU5 or CPU6 instance is no longer used as a substitute for this integration evidence. The larger overlapping-pipeline and mixed-lane graduation requirements remain open architecture work.

@@ -1,0 +1,71 @@
+{
+  "cells": {
+    "out_of_order_architectural_write:CPU08_UNIT_PRECISE_STATE": 1,
+    "stale_completion_after_slot_reuse:CPU08_UNIT_ORDERED_VALUE": 1
+  },
+  "cpu": 8,
+  "defined": 2,
+  "experiments": [
+    {
+      "actual_fatal_records": 1,
+      "cell": "out_of_order_architectural_write:CPU08_UNIT_PRECISE_STATE",
+      "experiment": "out_of_order_architectural_write",
+      "fatal": "CPU08_UNIT_PRECISE_STATE",
+      "negative": {
+        "build_fingerprint": "4c6213a18a95e02126ae273506016315d0722f726cca31d4a81249f75e2b83a1",
+        "log": "build/cpu08/results/early-write-mutation.log",
+        "log_sha256": "b2f28c912c3edae97a3432e92e941fc1ce9ea81721f664a74925d7a27383b74b",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu08/results/early-write-mutation.log.run.json",
+        "run_provenance_sha256": "082d16c5c72dbacc5150de3c16781a3ba89e35a34a6c47723d9097d17bd5d843"
+      },
+      "positive": {
+        "build_fingerprint": "4c6213a18a95e02126ae273506016315d0722f726cca31d4a81249f75e2b83a1",
+        "log": "build/cpu08/results/unit-seed-1.log",
+        "log_sha256": "5e350447e0098a801a158ae06cf390a9c42910090117b3b72b021f8f0901b89a",
+        "result": "pass",
+        "run_provenance": "build/cpu08/results/unit-seed-1.log.run.json",
+        "run_provenance_sha256": "534882dab017964e70a442f4d50e9410fdce1010a68476d9912e493f6790fe74"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "stale_completion_after_slot_reuse:CPU08_UNIT_ORDERED_VALUE",
+      "experiment": "stale_completion_after_slot_reuse",
+      "fatal": "CPU08_UNIT_ORDERED_VALUE",
+      "negative": {
+        "build_fingerprint": "4c6213a18a95e02126ae273506016315d0722f726cca31d4a81249f75e2b83a1",
+        "log": "build/cpu08/results/stale-completion-mutation.log",
+        "log_sha256": "95deeb280ea3911446179e5e0cf2d4e6ba5565318462e86beadcad1a54e78ebe",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu08/results/stale-completion-mutation.log.run.json",
+        "run_provenance_sha256": "1232cf0b52ae87d1fb86935c3e474bd527dd75aec49cc920c9d72da14a31f380"
+      },
+      "positive": {
+        "build_fingerprint": "4c6213a18a95e02126ae273506016315d0722f726cca31d4a81249f75e2b83a1",
+        "log": "build/cpu08/results/unit-seed-1.log",
+        "log_sha256": "5e350447e0098a801a158ae06cf390a9c42910090117b3b72b021f8f0901b89a",
+        "result": "pass",
+        "run_provenance": "build/cpu08/results/unit-seed-1.log.run.json",
+        "run_provenance_sha256": "534882dab017964e70a442f4d50e9410fdce1010a68476d9912e493f6790fe74"
+      }
+    }
+  ],
+  "hit": 2,
+  "reproduce": "python3 tools/report-checker-negatives.py --cpu 8",
+  "schema_version": 1,
+  "scope": "Exact required checker-negative experiments, each paired with a passing unmutated run. No RTL mutation, full scenario-cross, formal or graduation claim.",
+  "source_hashes": {
+    "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu08/rtl/cpu08_backend.sv": "17d64a4e8c1c8291cf0297a968a683ec1914955322786214da715de2507eff8c",
+    "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+    "cores/cpu08/tb/cpu08_backend_tb.sv": "c78a794f8c4444ca79d6c5f888d13954557d43116d0ec9f311cb74d14ed48812",
+    "cores/cpu08/verification.md": "e571fe1456a7436b16bd1cca0da6d703edc1daff1d2aaca68cfa5e988933315a",
+    "cores/cpu08/verification/sources.json": "9365a67e69a68d3a60980bb8adf6474c614a5021ff794cbec690e94f31ebf687",
+    "tools/advanced.mk": "fc2a1bf3313920d3d4cf85fe7020356a57d5d135e8f98aca216f6176720d2e29",
+    "tools/advanced.py": "dc2f000fee860efd35f8ae3543afce58d4647383bc3a612c8f361129030f5535",
+    "tools/report-checker-negatives.py": "68331f0dac5d7d8902537ae75fc1335a07a8c4ed39b6c462be437d3ba7560238"
+  },
+  "status": "pass",
+  "unhit": []
+}

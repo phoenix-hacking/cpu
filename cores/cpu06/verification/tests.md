@@ -36,7 +36,7 @@ intermediates by default. Simulator and solver versions come from the pinned
 | Actual core integration | `cpu06_core`, two CPU5 harts, SV-built M/S/U program, delayed physical memory | Per-hart architectural interpreters, coherent byte ledger, serialization-to-retirement tickets, user-code/mapping signatures and required IPI/fence milestones |
 | UVM protocol | Three sequencers/drivers, constrained-random data/gaps/response holds, independent class memory BFM, passive TLM monitor | Accepted-request/response ownership, independent coherence model, private permission/value invariants, functional covergroups and expected bus-error checks |
 | UVM core | Same UVM memory/monitor/scoreboard with two real cores controlling the ports | Every retirement, shared-memory ordering tickets, complete old/new signatures and per-program M/S/U/IPI/fence completion gates |
-| Checker negatives | Factory-overridden passive observations; legal positive traffic and unmodified DUT | Ordinary checker must reject stale dirty response data (`CPU06_DIRTY_VALUE`) and an incompatible retained sharer after ownership transfer (`CPU06_PERMISSION`) |
+| Checker negatives | Factory-overridden passive observations; legal positive traffic and unmodified DUT | Ordinary checker must reject stale dirty response data (`CPU06_DIRTY_VALUE`) an incompatible retained sharer after ownership transfer (`CPU06_PERMISSION`), and a duplicated real response (`CPU06_PROTOCOL`) |
 
 `cpu06_ref_pkg.sv` does not call the DUT's AMO, cache or permission helpers.
 Expected old memory words and SC outcomes come from its own ledger. The
@@ -80,6 +80,7 @@ CPU5's `l2-test`/regression target and documented with that stage.
 | `cpu06_reset_test` | Joint reset after an external request is accepted, then actual two-hart execution | Active driver reports one aborted transaction, old endpoint state is canceled, new epoch completes architecturally |
 | `cpu06_dirty_data_mutation_test` | Corrupt one observed dirty-intervention word | Expected `CPU06_DIRTY_VALUE` fatal from the normal ledger |
 | `cpu06_permission_mutation_test` | Retain an observed Shared copy after another hart becomes Modified | Expected `CPU06_PERMISSION` fatal from the normal permission checker |
+| `cpu06_duplicate_response_mutation_test` | Republish a genuinely completed response without a second request or serialization event | Expected `CPU06_PROTOCOL` fatal from the normal accepted-owner checker |
 
 The manifest runs every positive class with seeds 1 and 42 and each negative
 once. The top module contains clock/configuration and DUT wiring; UVM class
@@ -108,3 +109,15 @@ establish exhaustive transient-state coverage, duplicate-response negative
 injection, all litmus relations, selective ASID shootdowns, formal fairness,
 an SMP Linux boot or a physical timing target. The reset negative/positive
 scope and DMA aperture are part of the [implementation contract](contract.md).
+
+The duplicate-response test uses a factory override of the passive monitor. It first publishes the genuine observed completion, then emits a second completion with the same response identity and no new accepted owner. The ordinary scoreboard must reject it. This isolates response ownership sensitivity without changing the DUT or authorizing a fabricated request. The [requirements ledger](requirements.json) keeps late-response channels and the remaining coherence/litmus/reset crosses open until they have their own executed evidence.
+
+## Supported individual-hart reset and restart
+
+The full-core bench extends the original M/S/U multicore program with a reset/restart of hart 1 and then hart 0. Before each reset, a real interrupt wakes the target; after the handler returns, it increments and stores its finish-marker value before WFI, deliberately creating a dirty private owner whose bytes have changed. Placing that store after the handler's SFENCE and return-fetch translation prevents the page walk from evicting the intended dirty target. The bench requests quiescence and checks that every private entry becomes Invalid without an error before asserting that hart's reset. The shared fabric, L2, physical memory and independent global byte/serialization ledgers continue running.
+
+While the selected hart remains reset, the peer takes a real machine software-interrupt handler and retires a load of the target's finish marker. The observed loaded value must equal the independently retained newest dirty value. A trap-entry record alone cannot satisfy peer progress. Required observations also include preserved coherent bytes and shared L2 counters, and reset architectural state only for the target. The target then reboots through the same real M/S/U software. Its independently modeled architectural epoch restarts while the shared model retains all prior data. Cumulative atomic work must rise by exactly one hart's configured iteration count on each restart.
+
+Each canonical full-core run requires `warm_resets=2`, `dirty_quiesces=2`, `peer_progress=2`, and three completed boot/program epochs. This is the supported quiesce-then-reset sequence, not abrupt dirty-cache loss. Failed-quiesce retry, phase-targeted probe collisions and every reset/ownership cross remain explicit requirements until separately demonstrated.
+
+The four canonical fast runs (seed 1, seed 42, no stalls, and long delays) passed this extended campaign with 741 architectural events, 64 atomic updates, both dirty quiesces, both individual resets and both peer-load checks per run. The exact current-source run sidecars are mapped in CPU06-V011; its remaining probe/reset interaction cross stays open.

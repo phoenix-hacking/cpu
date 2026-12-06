@@ -1,6 +1,6 @@
 # CPU12 verification plan
 
-**Status:** planned; no CPU12 DUT or executed suite is claimed. [Lesson](README.md). Inherit [CPU11](../cpu11/verification.md), retaining the complete memory/coherence/privilege contract while widening and decoupling instruction supply.
+**Status:** integrated RTL and independent unit campaigns are implemented; executed closure is tracked per requirement in [requirements.json](verification/requirements.json). An open requirement is not a completed verification claim. [Lesson](README.md). Inherit [CPU11](../cpu11/verification.md), retaining the complete memory/coherence/privilege contract while widening and decoupling instruction supply.
 
 ## Environment
 
@@ -22,6 +22,15 @@ Use [SV/UVM](../../docs/uvm.md) virtual sequences to control predictor outcomes,
 | CPU12-V012 | Four-wide rename/retire encounters intra-bundle dependencies, resource shortages, and faults in every lane. | Prefix-transaction/precise-state checker preserves youngest-older mapping and stops at oldest fault. | Lane × accepted prefix × alias graph × shortage/fault. |
 | CPU12-V013 | Sweep lookahead control near min/max thresholds with oscillating confidence and MSHR pressure. | Controller bounds and progress checker; policy changes cannot alter architectural results or overflow queues. | Degree × pressure × confidence × timely/late/useless prefetch. |
 | CPU12-V014 | Reset with all FTQ consumers active and early/late predictor responses returning after reuse. | Reset identity ledger invalidates delivery/training ownership consistently and blocks ghost corrections. | Active cursor set × response type × epoch mismatch × reset duration. |
+
+## Current independent unit campaigns
+
+- `cpu12_aligner_tb`: byte-level oracle; all 128 offset × length-pattern cells, every fault lane and 768 permission holes.
+- `cpu12_predictor_tb`: integer table reference, saved-context folds, provider/alternate/allocation/aging, all 36 RAS action × depth cells, indirect contexts, earliest taken selection and backing invalidation.
+- `cpu12_frontend_tb`: public-event ownership ledger, byte/architectural-PC oracle, accepted prefixes, delayed transport, committed-before-observed recovery, fence epochs, nonbinding drops, lookahead pressure and precise straddling faults.
+- Shared UVM core/SMP campaigns and generic WIDTH=4 backend tests supply architectural integration and rename/retirement obligations.
+
+The current prefetch policy deliberately stays within a demand-authorized page. Cross-page prefetch walk allocation is outside that policy; permission checks and nonbinding behavior still apply to every issued candidate, while demand page crossing is binding and precise. A core cold reset resets its service/transport jointly; the coherent platform requires quiescence for a running hart reset. See [interface](verification/interface.md) and [public events](verification/events.md).
 
 ## Closure
 

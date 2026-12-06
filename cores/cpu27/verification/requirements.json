@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "cpu": 27,
+  "requirements": [
+    {
+      "id": "CPU27-V001",
+      "title": "Complete a producer before, during and after its consumer moves from backing to active storage.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu27/verification.md",
+          "detail": "No-lost-wakeup property requires the live consumer to observe true readiness; same-cycle promotion/completion is merged correctly."
+        }
+      ],
+      "required_interactions": [
+        "Completion/promotion ordering \u00d7 operand index \u00d7 producer latency \u00d7 queue slot."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU27-V002",
+      "title": "Coincide promotion, completion, branch squash, replay and interrupt selection.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu27/verification.md",
+          "detail": "Age/epoch oracle resolves priority and prevents a squashed entry or stale result from reappearing."
+        }
+      ],
+      "required_interactions": [
+        "Every event pair and reachable triple \u00d7 older/younger relation \u00d7 active/backing location."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU27-V003",
+      "title": "Retire up to eight instructions with an exception or unvalidated operation at each prefix position.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu27/verification.md",
+          "detail": "Commit oracle accepts only a contiguous eligible age prefix; precise trap state matches the sequential model."
+        }
+      ],
+      "required_interactions": [
+        "Commit count 0\u20138 \u00d7 blocking position \u00d7 SMT hart \u00d7 wrap boundary."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU27-V004",
+      "title": "Fill the backing window with long chains and continual ready younger work.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu27/verification.md",
+          "detail": "Bounded promotion/service checker prevents starvation under declared readiness and resource assumptions."
+        }
+      ],
+      "required_interactions": [
+        "Age bucket \u00d7 ready/not ready \u00d7 active-space pressure \u00d7 promotion policy."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU27-V005",
+      "title": "Release physical registers while checkpoints, unissued consumers or replay references remain.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu27/verification.md",
+          "detail": "Independent ownership ledger forbids freeing any live reference; reference-count conservation includes simultaneous events."
+        }
+      ],
+      "required_interactions": [
+        "Reference type \u00d7 count boundary \u00d7 overwrite \u00d7 last-consumer/recovery coincidence."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU27-V006",
+      "title": "Recover branches and memory-order violations spanning both scheduler levels and vector work.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu27/verification.md",
+          "detail": "Architectural/recovery model restores maps and removes precisely younger work without losing surviving dependencies."
+        }
+      ],
+      "required_interactions": [
+        "Recovery source \u00d7 checkpoint depth \u00d7 queue location \u00d7 partial vector progress."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU27-V007",
+      "title": "Wrap ROB, dependency-index, physical-tag and generation fields at maximum configured capacity.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu27/verification.md",
+          "detail": "Identity oracle forbids live alias and stale completion acceptance; circular-age comparisons remain consistent."
+        }
+      ],
+      "required_interactions": [
+        "Each wrap boundary \u00d7 outstanding old event \u00d7 capacity 384/512 or declared reduced variants."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU27-V008",
+      "title": "Stress operand banks, wakeup fanout and bypass collisions across all issue ports.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu27/verification.md",
+          "detail": "Operand provenance checker verifies correct value/producer and legal resource arbitration; no silent missed writeback."
+        }
+      ],
+      "required_interactions": [
+        "Bank/port conflict \u00d7 source count \u00d7 fanout boundary \u00d7 mixed operation latency."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU27-V009",
+      "title": "Run two-hart competing workloads with quotas and checkpoint pressure.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu27/verification.md",
+          "detail": "Per-hart identity and resource-conservation models preserve isolation and documented fairness across both windows."
+        }
+      ],
+      "required_interactions": [
+        "Hart pair \u00d7 quota edge \u00d7 long miss \u00d7 branch/vector mix."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU27-V010",
+      "title": "Reset or disable research mechanisms with entries in every structure.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu27/verification.md",
+          "detail": "Reset/configuration contract cancels or drains accepted work and prevents stale promotion or register release afterward."
+        }
+      ],
+      "required_interactions": [
+        "Structure occupancy \u00d7 reset phase \u00d7 late completion \u00d7 mechanism-enable transition."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU27-V011",
+      "title": "Compare independent capacity and mechanism ablations under fixed workloads and constraints.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu27/verification.md",
+          "detail": "Retirement outputs match; independent metrics reconcile instruction counts, promotion and occupancy; timing/area evidence is separate."
+        }
+      ],
+      "required_interactions": [
+        "ROB/IQ/PRF sweep \u00d7 each mechanism off/on \u00d7 compute/branch/memory/vector/SMT workload."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU27-V012",
+      "title": "Mutate promotion wakeup merge, checkpoint reference tracking, age comparison and generation match.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu27/verification.md",
+          "detail": "Readiness, lifetime, precise-commit and identity checkers each detect the assigned mutation."
+        }
+      ],
+      "required_interactions": [
+        "Every mutant detected at reduced wrap-friendly and large target configurations."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU27-G001",
+      "title": "Complete inherited suites and all stage graduation obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu27/verification.md",
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        }
+      ],
+      "required_interactions": [],
+      "open": [
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

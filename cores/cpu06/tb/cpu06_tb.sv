@@ -32,7 +32,8 @@ module cpu06_tb;
   int unsigned cycles,checks,events,hart_events[2],memory_events,interrupts,user_ecalls;
   int unsigned sfences,ifences,ptw_requests,external_requests;
   logic [3:0] modes[2];
-  bit finished;
+  bit finished,restart_phase;
+  int unsigned warm_resets,dirty_quiesces,peer_progress;
   cpu06_core #(.RESET_PC(BASE),.L1_LINES(CACHE_LINES),.L2_LINES(64)) dut(
     .clk_i(clk),.rst_ni(rst_n),.irq_i(irq),.time_i(time_value),.hart_reset_i(hart_reset),
     .quiesce_i(quiesce),.quiesce_done_o(quiesce_done),.quiesce_error_o(quiesce_error),
@@ -47,6 +48,25 @@ module cpu06_tb;
     (max_delay==0||cycles%7!=2);
   task automatic require(input bit condition,input string why);
     checks++;if(!condition)$fatal(1,"CPU06_CORE_CHECK %s",why);
+  endtask
+  task automatic load_reset_image(input rv64_memory memory);
+    load_image(memory,int'(iterations));
+    // After an interrupt, repeat the real finish-marker store before WFI.
+    // The handler's SFENCE makes the return fetch walk again; that walk can
+    // evict its acknowledgment line. Storing after the return translation
+    // leaves a genuine dirty owner at the supported quiesce boundary.
+    memory.write(FINISH0+12,{32'b0,ref_jump(4,0)},4);
+    memory.write(FINISH0+16,{32'b0,i_type(1,5,0,5)},4);
+    memory.write(FINISH0+20,{32'b0,ref_jump(-16,0)},4);
+    memory.write(FINISH1+12,{32'b0,ref_jump(4,0)},4);
+    memory.write(FINISH1+16,{32'b0,i_type(1,5,0,5)},4);
+    memory.write(FINISH1+20,{32'b0,ref_jump(-16,0)},4);
+    // The surviving hart reads both finish markers through the real coherent
+    // fabric before returning. Those retirements prove dirty data survived
+    // quiescence and that ordinary peer execution continued during reset.
+    memory.write(M_VECTOR+36,{32'b0,i_type(24,21,3,30,7'h03)},4);
+    memory.write(M_VECTOR+40,{32'b0,i_type(32,21,3,31,7'h03)},4);
+    memory.write(M_VECTOR+44,64'h30200073,4);
   endtask
   always @(posedge clk)begin
     if(!rst_n)begin cycles=0;pending=0;mem_rsp_valid<=0;mem_rsp<='0;end
@@ -71,7 +91,8 @@ module cpu06_tb;
       end
       for(int h=0;h<2;h++)begin
         bit [11:0] pins;
-        pins=irq[h];pins[3]|=msip[h];reference_model[h].tick(time_value,pins);
+        pins=irq[h];pins[3]|=msip[h];
+        if(!hart_reset[h])reference_model[h].tick(time_value,pins);
       end
       #1;
       if(ev.valid)begin
@@ -94,7 +115,7 @@ module cpu06_tb;
         end
       end
       for(int h=0;h<2;h++)begin
-        if(dut.reservation_clear[h])ledger.reserved[h]=0;
+        if(dut.reservation_clear[h]||hart_reset[h])ledger.reserved[h]=0;
         if(retire[h].valid)begin
           string mismatch;
           if(retire[h].mem_valid)begin
@@ -110,7 +131,7 @@ module cpu06_tb;
           events++;hart_events[h]++;modes[h][retire[h].privilege]=1;
           if(retire[h].trap)begin
             if(retire[h].interrupt_taken)begin
-              interrupts++;require(h==1&&retire[h].cause==64'h8000000000000003,"expected machine software IPI");
+              interrupts++;require((restart_phase||h==1)&&retire[h].cause==64'h8000000000000003,"expected machine software IPI");
             end else begin
               user_ecalls++;require(retire[h].privilege==PRIV_U&&retire[h].cause==8,"expected delegated user ECALL");
             end
@@ -129,6 +150,74 @@ module cpu06_tb;
       if(!finished&&halted==2'b11&&coherent_bytes.read(RECORD+24)==1&&coherent_bytes.read(RECORD+32)==1)finished=1;
     end
   end
+  // Reset only an explicitly quiesced hart. The peer, fabric, L2 and backing
+  // memory remain live; their independent ledgers are deliberately retained.
+  task automatic restart_one_hart(input int h);
+    int peer,watchdog,dirty_before,retired_before,peer_before,interrupts_before;
+    logic [63:0] preserved_counter,prior_l2_accesses,marker_address,marker_before,preserved_marker;
+    bit peer_read_marker;
+    peer=1-h;dirty_before=0;
+    marker_address=RECORD+24+64'(8*h);marker_before=coherent_bytes.read(marker_address);
+    require(halted[h]&&!ticket[h].valid,"restart begins at a drained WFI boundary");
+    // The actual interrupt return resumes a store/WFI loop. Its marker store
+    // follows the post-SFENCE fetch walk and leaves a dirty reset target.
+    interrupts_before=int'(interrupts);watchdog=0;
+    @(negedge clk);irq[h][3]=1;
+    do begin @(posedge clk);#2;watchdog++;
+      require(watchdog<100000,"target prepares dirty state before quiesce");
+    end while(int'(interrupts)==interrupts_before);
+    @(negedge clk);irq[h][3]=0;
+    do begin @(posedge clk);#2;watchdog++;
+      require(watchdog<100000,"target finishes its dirty-state preparation handler");
+    end while(!(halted[h]&&!ticket[h].valid));
+    for(int n=0;n<CACHE_LINES;n++)if(cache_state[h][n].state==MSI_M)dirty_before++;
+    require(dirty_before>0,$sformatf("directed hart %0d reset begins with a real dirty owner",h));
+    preserved_marker=coherent_bytes.read(marker_address);
+    require(preserved_marker==marker_before+1,"dirty reset target has a newly changed marker value");
+    preserved_counter=coherent_bytes.read(RECORD);prior_l2_accesses=l2_hits+l2_misses;
+    retired_before=int'(hart_events[h]);peer_before=int'(hart_events[peer]);
+    @(negedge clk);quiesce[h]=1;watchdog=0;
+    do begin @(posedge clk);#2;watchdog++;
+      require(watchdog<100000,"hart quiesce makes progress");
+    end while(!quiesce_done[h]&&!quiesce_error[h]);
+    require(quiesce_done[h]&&!quiesce_error[h],"dirty quiesce completes successfully");
+    for(int n=0;n<CACHE_LINES;n++)require(cache_state[h][n].state==MSI_I,"quiesce releases every private owner");
+    dirty_quiesces++;
+    @(negedge clk);hart_reset[h]=1;reference_model[h].reset(BASE,64'(h));ledger.reserved[h]=0;
+    // Wake the peer with a legal machine software interrupt while the selected
+    // hart remains reset. Its real trap handler runs on the still-live fabric.
+    interrupts_before=int'(interrupts);irq[peer][3]=1;watchdog=0;
+    do begin @(posedge clk);#2;watchdog++;
+      require(watchdog<100000,"peer progresses while the other hart remains reset");
+    end while(int'(interrupts)==interrupts_before);
+    @(negedge clk);irq[peer][3]=0;
+    peer_read_marker=0;
+    do begin @(posedge clk);#2;watchdog++;
+      require(watchdog<100000,"peer reads preserved dirty bytes while the target remains reset");
+      if(retire[peer].valid&&!retire[peer].trap&&retire[peer].mem_valid&&
+         !retire[peer].mem_write&&retire[peer].mem_addr==marker_address)begin
+        require(retire[peer].rd_data==preserved_marker,"peer observes the target's newest dirty value after quiesce/reset");
+        peer_read_marker=1;
+      end
+    end while(!peer_read_marker);
+    require(hart_events[peer]>32'(peer_before),"peer retired a checked load during single-hart reset");peer_progress++;
+    require(coherent_bytes.read(RECORD)==preserved_counter,"hart reset preserves coherent shared bytes");
+    require(l2_hits+l2_misses>=prior_l2_accesses,"hart reset does not reset shared L2 state");
+    require(csr_state[h].privilege==PRIV_M&&csr_state[h].minstret==0,"reset clears only the selected hart architectural epoch");
+    @(negedge clk);quiesce[h]=0;
+    @(negedge clk);hart_reset[h]=0;watchdog=0;
+    do begin @(posedge clk);#2;watchdog++;
+      require(watchdog<150000,"restarted hart completes its real boot and shared program");
+    end while(!(halted[h]&&hart_events[h]>32'(retired_before+50)&&!ticket[h].valid));
+    require(coherent_bytes.read(RECORD)==preserved_counter+64'(iterations),"restarted hart contributes exactly its atomic iterations");
+    warm_resets++;
+    // Let the surviving peer return to its quiescent software boundary before
+    // choosing it as the next reset target.
+    do begin @(posedge clk);#2;watchdog++;
+      require(watchdog<150000,"peer completes its interrupt handler");
+    end while(!(halted[peer]&&!ticket[peer].valid));
+  endtask
+
   initial begin
     void'($value$plusargs("SEED=%d",seed));void'($value$plusargs("MAX_DELAY=%d",max_delay));
     if($test$plusargs("NO_STALLS"))max_delay=0;
@@ -136,7 +225,7 @@ module cpu06_tb;
     irq=0;hart_reset=0;quiesce=0;checks=0;events=0;memory_events=0;interrupts=0;user_ecalls=0;
     sfences=0;ifences=0;ptw_requests=0;external_requests=0;have_memory_retirement=0;last_memory_retirement=0;finished=0;
     physical=new();architecture=new();coherent_bytes=new();
-    load_image(physical,int'(iterations));load_image(architecture,int'(iterations));load_image(coherent_bytes,int'(iterations));
+    load_reset_image(physical);load_reset_image(architecture);load_reset_image(coherent_bytes);
     ledger=new(coherent_bytes);
     for(int h=0;h<2;h++)begin
       reference_model[h]=new(architecture);reference_model[h].reset(BASE,64'(h));
@@ -152,7 +241,10 @@ module cpu06_tb;
     require(interrupts==1&&user_ecalls==3&&sfences>=2&&ifences>=2,"IPI and synchronization milestones");
     require(ptw_requests>0&&ledger.atomics==2*iterations&&ledger.interventions>0,"translation and coherent atomics exercised");
     require(!ticket[0].valid&&!ticket[1].valid,"all memory retirements accounted for");
-    $display("CPU06_CORE_PASS programs=1 events=%0d hart0=%0d hart1=%0d checks=%0d memory_events=%0d coherence_events=%0d atomics=%0d interventions=%0d invalidations=%0d interrupts=%0d user_ecalls=%0d sfences=%0d ifences=%0d ptw_requests=%0d external_requests=%0d cycles=%0d",events,hart_events[0],hart_events[1],checks,memory_events,ledger.checked,ledger.atomics,ledger.interventions,ledger.invalidations,interrupts,user_ecalls,sfences,ifences,ptw_requests,external_requests,cycles);
+    restart_phase=1;restart_one_hart(1);restart_one_hart(0);
+    require(warm_resets==2&&dirty_quiesces==2&&peer_progress==2,"both dirty-owner reset/restart directions executed");
+    require(coherent_bytes.read(RECORD)==64'(4*iterations),"cold boot and both warm restarts preserve cumulative atomic work");
+    $display("CPU06_CORE_PASS programs=3 events=%0d hart0=%0d hart1=%0d checks=%0d memory_events=%0d coherence_events=%0d atomics=%0d interventions=%0d invalidations=%0d interrupts=%0d user_ecalls=%0d sfences=%0d ifences=%0d ptw_requests=%0d external_requests=%0d cycles=%0d warm_resets=%0d dirty_quiesces=%0d peer_progress=%0d",events,hart_events[0],hart_events[1],checks,memory_events,ledger.checked,ledger.atomics,ledger.interventions,ledger.invalidations,interrupts,user_ecalls,sfences,ifences,ptw_requests,external_requests,cycles,warm_resets,dirty_quiesces,peer_progress);
     $finish;
   end
 endmodule

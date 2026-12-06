@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "cpu": 13,
+  "requirements": [
+    {
+      "id": "CPU13-V001",
+      "title": "Generate every supported fusion pattern and near-match varying registers, immediates, lengths, and opcode fields.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu13/verification.md",
+          "detail": "Independent eligibility/semantics oracle accepts only declared patterns and checks both architectural results."
+        }
+      ],
+      "required_interactions": [
+        "Pattern \u00d7 valid/near-match \u00d7 alias restriction \u00d7 compressed length."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU13-V002",
+      "title": "Execute LUI/ADDI fusion with observations after first/second instruction, including debug single-step if supported.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu13/verification.md",
+          "detail": "Original-boundary model checks intermediate state and two instruction retirements despite one execution operation."
+        }
+      ],
+      "required_interactions": [
+        "Observation boundary \u00d7 fusion enabled/disabled \u00d7 destination zero \u00d7 immediate sign."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU13-V003",
+      "title": "Enter directly at the second instruction of a previously fused pair, including branch/exception return targets.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu13/verification.md",
+          "detail": "Fetch-PC and decode oracle forbids replay of the pair's first instruction or captured prior rename operands."
+        }
+      ],
+      "required_interactions": [
+        "Entry point \u00d7 target source \u00d7 op-cache hit/miss \u00d7 source register value."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU13-V004",
+      "title": "Place instruction-fetch faults, illegal instructions, branches, and privilege boundaries within/next to candidate pairs.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu13/verification.md",
+          "detail": "Precise-fault checker rejects unsafe fusion and preserves older-only effects."
+        }
+      ],
+      "required_interactions": [
+        "Boundary type \u00d7 first/second member \u00d7 fault phase \u00d7 cache state."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU13-V005",
+      "title": "Reuse cached decoded groups with different dynamic register mappings and operand values.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu13/verification.md",
+          "detail": "Rename-independent cache-content checker plus ISA trace comparison; no cached physical producer IDs reused."
+        }
+      ],
+      "required_interactions": [
+        "Group \u00d7 dynamic map change \u00d7 branch epoch \u00d7 repeated execution."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU13-V006",
+      "title": "Alternate cached and ordinary decode sources under backpressure and same-cycle hit/fill/redirect.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu13/verification.md",
+          "detail": "Unique-delivery ledger ensures each dynamic instruction is accepted exactly once and in order."
+        }
+      ],
+      "required_interactions": [
+        "Source transition \u00d7 stall \u00d7 redirect \u00d7 partial group."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU13-V007",
+      "title": "Exercise fragmented groups, branches in every slot, immediate-heavy groups, and same-set conflicts.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu13/verification.md",
+          "detail": "Entry validity/packing checker validates PCs, offsets, payload ownership, and replacement without corruption."
+        }
+      ],
+      "required_interactions": [
+        "Occupancy \u00d7 branch slot \u00d7 group size \u00d7 victim/way."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU13-V008",
+      "title": "If partial-hit merging/compaction is enabled, fill disjoint/overlapping paths through one granule.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu13/verification.md",
+          "detail": "Independent slot-coverage model proves no duplicated or omitted architectural instruction after merge."
+        }
+      ],
+      "required_interactions": [
+        "Partial mask overlap \u00d7 fill order \u00d7 entry point \u00d7 compaction outcome."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU13-V009",
+      "title": "Modify code and execute required FENCE.I while old decoded fill/loop-buffer/instruction responses are pending.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu13/verification.md",
+          "detail": "Code-version ledger invalidates all executable representations; stale fill cannot reinstall old semantics."
+        }
+      ],
+      "required_interactions": [
+        "Representation \u00d7 fence phase \u00d7 modified instruction length \u00d7 fill arrival."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU13-V010",
+      "title": "Remap same VA, execute physical synonyms, revoke execute permission, and switch ASIDs/security contexts.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu13/verification.md",
+          "detail": "Translation/permission/code identity oracle checks hit validity and fault behavior independently of cache tag match."
+        }
+      ],
+      "required_interactions": [
+        "Homonym/synonym \u00d7 context \u00d7 permission \u00d7 cache state."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU13-V011",
+      "title": "Compare fusion off/on crossed with op-cache off/on over randomized legal programs and exception schedules.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu13/verification.md",
+          "detail": "Metamorphic architectural trace equality; instruction and internal-operation counters checked against distinct definitions."
+        }
+      ],
+      "required_interactions": [
+        "Four modes \u00d7 instruction family \u00d7 trap/debug event \u00d7 hit rate."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU13-V012",
+      "title": "Reset or context-flush during lookup, fill, replacement, and source handoff; return stale fill afterward.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu13/verification.md",
+          "detail": "Representation ownership/reset ledger prevents executable stale entries and ghost queue output."
+        }
+      ],
+      "required_interactions": [
+        "Cache phase \u00d7 old epoch \u00d7 source \u00d7 reset/flush type."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU13-G001",
+      "title": "Complete inherited suites and all stage graduation obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu13/verification.md",
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        }
+      ],
+      "required_interactions": [],
+      "open": [
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

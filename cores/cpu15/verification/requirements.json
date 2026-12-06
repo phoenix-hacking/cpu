@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "cpu": 15,
+  "requirements": [
+    {
+      "id": "CPU15-V001",
+      "title": "Force a constant-load prediction to change from 7 to 9 after its consumers execute, including a dependent store.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification.md",
+          "detail": "Sequential SV ISA model checks retired registers; memory scoreboard rejects any store derived from the invalid prediction."
+        }
+      ],
+      "required_interactions": [
+        "Cross correct/wrong prediction \u00d7 dependent ALU/branch/address/store \u00d7 validation before/after consumer completion."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU15-V002",
+      "title": "Drive confidence through reset, training, saturation, mismatch, replacement, and domain switch.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification.md",
+          "detail": "Independent saturating-counter model compares lookup eligibility and updates only on permitted validated events."
+        }
+      ],
+      "required_interactions": [
+        "Every confidence boundary and table hit/miss/alias/replacement bin; mutate update-on-squash to require failure."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU15-V003",
+      "title": "Return a value equal to prediction while an older store or coherence probe creates an ordering violation.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification.md",
+          "detail": "LSQ ordering oracle requires replay despite value equality; no retirement until both value and order validate."
+        }
+      ],
+      "required_interactions": [
+        "Cross value equal/unequal \u00d7 store violation/probe/fence \u00d7 replay reason."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU15-V004",
+      "title": "Enter runahead with a ROB-head miss; complete the trigger in each controller state.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification.md",
+          "detail": "Shadow checkpoint equality after restore; pseudo-retirement cannot advance architectural instruction count."
+        }
+      ],
+      "required_interactions": [
+        "Entry/explore/drain/restore crossed with trigger return and finite response backpressure."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU15-V005",
+      "title": "Build chained poisoned address, branch, and arithmetic consumers plus independent loads.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification.md",
+          "detail": "Independent dependency graph checks poison propagation and absence of requests from invalid addresses."
+        }
+      ],
+      "required_interactions": [
+        "Depth 1/2/many \u00d7 consumer kind \u00d7 independent request present/absent; mutate one poison edge."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU15-V006",
+      "title": "Execute runahead stores followed by same-address and partial-overlap exploratory loads.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification.md",
+          "detail": "Byte-wise temporary-store model checks communication; architectural memory remains unchanged by runahead stores."
+        }
+      ],
+      "required_interactions": [
+        "All byte enables and overlap classes \u00d7 valid/poisoned store data \u00d7 eviction of temporary entry."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU15-V007",
+      "title": "Fill exploration MSHRs and hold responses while the trigger and a demand request need service.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification.md",
+          "detail": "Reservation invariant and bounded-service property under a stated fair memory assumption."
+        }
+      ],
+      "required_interactions": [
+        "Empty/near-full/full budgets \u00d7 demand/trigger/exploration arbitration; cover demand progress at maximum exploration pressure."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU15-V008",
+      "title": "Overlap a branch recovery, failed value prediction, trap, interrupt, and trigger return.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification.md",
+          "detail": "Age-priority recovery model selects the precise restart; every canceled identity becomes ineligible to retire."
+        }
+      ],
+      "required_interactions": [
+        "Pairwise event coincidences plus one all-events case at oldest/younger positions."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU15-V009",
+      "title": "Reuse predictor, ROB, and physical-register indices after squash and epoch rollover.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification.md",
+          "detail": "Full-identity scoreboard discards late results; prove no live or unvalidated instance aliases a reused tag."
+        }
+      ],
+      "required_interactions": [
+        "Minimum-width counters wrap with old response outstanding; epoch exhaustion invokes specified drain/flush."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU15-V010",
+      "title": "Switch trust domains after training and request prediction disable through privileged control.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification.md",
+          "detail": "Policy model checks no forbidden cross-domain hit/training; control takes effect at its documented boundary."
+        }
+      ],
+      "required_interactions": [
+        "Same PC across domains \u00d7 tag collision \u00d7 enabled/disabled \u00d7 speculative access classification."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU15-V011",
+      "title": "Assert reset during prediction validation, pseudo-retirement, or checkpoint restoration.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification.md",
+          "detail": "Reset epoch invalidates pending completions; reset memory contract distinguishes committed from exploratory stores."
+        }
+      ],
+      "required_interactions": [
+        "Every controller state \u00d7 reset with/without outstanding memory \u00d7 delayed pre-reset response."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU15-V012",
+      "title": "Run four mechanism ablations with identical workloads and inject a missing validation gate.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification.md",
+          "detail": "Golden architectural traces agree across all correct variants; mutation must trigger a specific retirement/visibility checker."
+        }
+      ],
+      "required_interactions": [
+        "Track useful/late/useless fills, prediction coverage/accuracy, replay count, and every scenario ID exercised."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU15-G001",
+      "title": "Complete inherited suites and all stage graduation obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification.md",
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        }
+      ],
+      "required_interactions": [],
+      "open": [
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

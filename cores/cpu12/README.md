@@ -1,6 +1,6 @@
 # CPU12 — Four-wide decoupled frontend
 
-**Status:** curriculum defined; this stage's RTL and verification suite are not implemented yet. Prerequisite: [CPU11](../cpu11/README.md). Next: [CPU13](../cpu13/README.md).
+**Status:** integrated RTL and independent verification campaigns are implemented; execution and remaining closure obligations are recorded in [requirements.json](verification/requirements.json). Open requirements are not marked complete. Prerequisite: [CPU11](../cpu11/README.md). Next: [CPU13](../cpu13/README.md).
 
 ## Supply the execution engine continuously
 
@@ -33,6 +33,18 @@ Begin with next-line prefetch, then FTQ-directed candidates. Coalesce resident/o
 Use an explicit translation policy. The initial prefetcher may stay within a translated page; an extension performs permission-aware page-crossing translation with independently tagged outstanding walks. `SFENCE.VMA`, context changes, and `FENCE.I` must prevent stale translations or code bytes from becoming executable through a late prefetch response.
 
 Deeper runahead can improve timeliness and worsen pollution simultaneously. Let occupancy, branch confidence, MSHR pressure, and useful/late-prefetch counters control a bounded lookahead window. Confidence measures likely path correctness; utility measures whether fetching that line helps. They are related but not identical.
+
+## Implemented SystemVerilog structure
+
+| Module | Responsibility |
+|---|---|
+| `cpu12_aligner4` | Four real mixed-length decoder inputs from an authorized 32-byte window; precise missing-halfword faults. |
+| `cpu12_predictor` | Multi-position tagged BTB, fast direction, tagged geometric-history backing prediction, tagged indirect targets, complete RAS/history checkpoints. |
+| `cpu12_frontend` | Separate FTQ prediction/prefetch/demand/retirement lifetimes, four-wide decode buffering, exact token recovery and bounded nonbinding prefetch. |
+| `cpu12_core` | Four-wide CPU11 PRF/backend, LSQ and nonblocking data cache with the inherited execution/privilege service. |
+| `cpu12_smp` | Two CPU12 harts on the inherited coherent fabric, DMA and quiesced reset interface. |
+
+The 64-bit external memory response is narrower than four arbitrary 32-bit instructions. Four-wide instruction supply is delivered from the buffered window; cache misses and refill bandwidth remain visible limitations. The initial FTQ has eight 16-byte regions; the backend default has sixteen entries. Neither width increase duplicates the execution-port mix. Exact parameter bounds, training policy, page restriction, reset assumptions and public ownership events are specified in the [interface contract](verification/interface.md).
 
 ## SystemVerilog build and history
 

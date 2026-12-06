@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "cpu": 26,
+  "requirements": [
+    {
+      "id": "CPU26-V001",
+      "title": "Inject every single-bit and every double-bit pattern for each selected finite SECDED codeword layout.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu26/verification.md",
+          "detail": "Independent algebraic decoder checks single correction and double detection; assert corrected data equals original for promised cases."
+        }
+      ],
+      "required_interactions": [
+        "Data/check bit \u00d7 codeword type \u00d7 read/write/partial-write path \u00d7 syndrome class."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU26-V002",
+      "title": "Inject odd/even-weight errors into parity-protected tags/control fields.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu26/verification.md",
+          "detail": "Parity oracle checks its declared detection limits and verifies the specified fail-stop/retry path without claiming correction."
+        }
+      ],
+      "required_interactions": [
+        "Protected field \u00d7 odd/even weight \u00d7 active/inactive entry \u00d7 error response."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU26-V003",
+      "title": "Corrupt clean and dirty cache lines beyond correction, including dirty remote owners.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu26/verification.md",
+          "detail": "Latest-data/poison ledger forbids stale refills and ordinary success with poisoned data; containment reaches defined software boundary."
+        }
+      ],
+      "required_interactions": [
+        "Clean/dirty \u00d7 owner/home/requester location \u00d7 poison transfer \u00d7 consumer kind."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU26-V004",
+      "title": "Race scrub reads/writes with stores, evictions, probes and another correction.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu26/verification.md",
+          "detail": "Versioned byte model prevents stale scrub overwrite and duplicate/missed reporting; arbitration preserves coherence."
+        }
+      ],
+      "required_interactions": [
+        "Scrub phase \u00d7 concurrent event \u00d7 same/different codeword \u00d7 corrected-data reuse."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU26-V005",
+      "title": "Corrupt ROB, rename, PRF and recovery metadata at allocation, completion and commit.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu26/verification.md",
+          "detail": "Architectural oracle checks no wrong destination/value commits; each protected field follows documented recovery or fail-stop policy."
+        }
+      ],
+      "required_interactions": [
+        "Structure \u00d7 field type \u00d7 pipeline phase \u00d7 older exception/branch recovery."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU26-V006",
+      "title": "Corrupt directory owner/sharer/transaction metadata during remote transfers.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu26/verification.md",
+          "detail": "Permission/data-conservation oracle detects conflicting ownership or lost dirty data; errors cannot be converted to successful grants."
+        }
+      ],
+      "required_interactions": [
+        "Metadata field \u00d7 stable/transient state \u00d7 interdomain transaction \u00d7 ack phase."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU26-V007",
+      "title": "Combine packet corruption/retry with poisoned memory and DMA completion.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu26/verification.md",
+          "detail": "End-to-end error identity survives transport and IOMMU contexts; exactly one correct terminal error or recovery is reported."
+        }
+      ],
+      "required_interactions": [
+        "Link/memory fault pair \u00d7 retry count \u00d7 guest/device identity \u00d7 error backpressure."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU26-V008",
+      "title": "Generate repeated errors while reading/clearing logs and filling report queues.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu26/verification.md",
+          "detail": "RAL/telemetry predictor checks defined first/multiple-error, overflow, clear and interrupt semantics without dropping required attribution."
+        }
+      ],
+      "required_interactions": [
+        "Error severity \u00d7 overflow boundary \u00d7 read/clear coincidence \u00d7 guest visibility."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU26-V009",
+      "title": "Attempt unauthorized debug/test operations before and after boot/authentication transitions.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu26/verification.md",
+          "detail": "Authorization-before-effect assertion prevents halt/register/memory side effects; permitted access matches declared policy."
+        }
+      ],
+      "required_interactions": [
+        "Operation \u00d7 authorization state \u00d7 reset/lock transition \u00d7 domain target."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU26-V010",
+      "title": "Run paired domain-switch/SMT/speculation scenarios with controlled secret changes.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu26/verification.md",
+          "detail": "Information-flow checker compares declared public observations under explicit assumptions; unexpected cross-domain state exposure fails."
+        }
+      ],
+      "required_interactions": [
+        "Sharing policy \u00d7 predictor/cache/scratchpad state \u00d7 domain reuse \u00d7 observer class."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU26-V011",
+      "title": "Reset during correction, poison reporting, MBIST and debug state changes.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu26/verification.md",
+          "detail": "Reset/test-mode model resolves outstanding errors and prevents test state or old-epoch transactions leaking into normal operation."
+        }
+      ],
+      "required_interactions": [
+        "Reset scope \u00d7 test phase \u00d7 error queue full \u00d7 retained/nonretained state."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU26-V012",
+      "title": "Mutate ECC decode, scrub version check, poison propagation and debug authorization.",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu26/verification.md",
+          "detail": "Coding, latest-data, containment and authorization checkers must each catch their target mutation."
+        }
+      ],
+      "required_interactions": [
+        "Every mutant detected; injected faults have reproducible site/mask/event and classified outcomes."
+      ],
+      "open": [
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+      ],
+      "inapplicability_reason": null
+    },
+    {
+      "id": "CPU26-G001",
+      "title": "Complete inherited suites and all stage graduation obligations",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu26/verification.md",
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        }
+      ],
+      "required_interactions": [],
+      "open": [
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+      ],
+      "inapplicability_reason": null
+    }
+  ]
+}

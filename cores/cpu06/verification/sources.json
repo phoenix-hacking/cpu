@@ -50,7 +50,7 @@
       ],
       "marker": "CPU06_CORE_PASS",
       "minimum": {
-        "programs": 1,
+        "programs": 3,
         "events": 100,
         "hart0": 1,
         "hart1": 1,
@@ -64,7 +64,10 @@
         "user_ecalls": 3,
         "sfences": 2,
         "ifences": 2,
-        "ptw_requests": 1
+        "ptw_requests": 1,
+        "warm_resets": 2,
+        "dirty_quiesces": 2,
+        "peer_progress": 2
       },
       "exact": {}
     },
@@ -289,6 +292,13 @@
       "test": "cpu06_permission_mutation_test",
       "seed": 1,
       "fatal_id": "CPU06_PERMISSION"
+    },
+    {
+      "tier": "uvm",
+      "name": "cpu06_duplicate_response_mutation_test-seed-1",
+      "test": "cpu06_duplicate_response_mutation_test",
+      "seed": 1,
+      "fatal_id": "CPU06_PROTOCOL"
     }
   ]
 }

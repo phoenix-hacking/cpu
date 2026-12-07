@@ -11,15 +11,17 @@
 
 The [original GitHub formal job](https://github.com/phoenix-hacking/cpu/actions/runs/47898076010) passed all 14 actual-RTL safety cases and 84 required covers for source commit `dc5e12b21c01aa01a37cae22d5a92645c276796c`. Its full raw artifact has been inspected, including the original backend's 275 assertions per case at bound 18. Current local graduation requires its own complete source/tool/command-bound formal validation; a remote job label alone is insufficient.
 
-## Coverage reporting and remaining qualification
+## Last completed coverage checkpoint
+
+The figures in this section were recorded at `ae86d025d460a7737cc095ce12128c4f720e9336`, before the CPU13-only UVM smoke stimulus and its per-program fusion guard changed. The updated UVM source requires a fresh 428-outcome UVM campaign and regenerated coverage. The original 751 canonical commands remain unchanged; eight supplemental omission tests now check the new guard separately. The other 323 canonical outcomes and the formal case sources are unaffected by this UVM-source change.
 
 The portable coverage checkpoint successfully processed **all 408 canonical positive UVM databases**, retaining **106,474 counters across 153 source files**. The [coverage report](verification/evidence/coverage-report.json) records every input hash, the checked annotation-source mappings and the reporting tool's identity. Native batched merging produced a byte-identical raw merged database to the previous one-database-at-a-time merge. Reversing only the annotation file's source-path mappings reproduced that raw database byte for byte.
 
 `make coverage CPU=13` now resolves source names from the original build's checkout against the recorded RTL and UVM dependency hashes. It checks the pinned Verilator standard source separately; the historical build snapshot did not independently hash that standard source. Raw databases, run stamps, counter values, zero bins and coverage goals remain unchanged. A separate annotation input makes the report usable outside the original GitHub runner directory. The adapter requires the exact canonical positive-UVM inventory and emits its success record only after merging and annotation succeed.
 
-The current ordinary functional-bin result is **132/134**, with **zero illegal-bin hits**. The two remaining ordinary bins are `fusion_cg.accepted_boundary.first` and `fusion_cg.accepted_boundary.second`. Successful test outcomes do not close these unhit goals.
+That checkpoint's ordinary functional-bin result is **132/134**, with **zero illegal-bin hits**. The two remaining ordinary bins are `fusion_cg.accepted_boundary.first` and `fusion_cg.accepted_boundary.second`. Successful test outcomes do not close these unhit goals.
 
-Current-source revalidation accepted **747/751 canonical outcomes**: 690 positives and all 57 expected checker failures. The four completed seed-1 layout runs each contain their entire ordered 6,144-cell product. The remaining runs are `align-branch-matrix-seed-42-f0c0`, `align-branch-matrix-seed-42-f1c0`, `align-branch-matrix-seed-42-f0c1` and `align-branch-matrix-seed-42-f1c1`; their interrupted partial logs have no passing provenance and receive no completion credit.
+The checkpoint revalidated **747/751 canonical outcomes**: 690 positives and all 57 expected checker failures. The four completed seed-1 layout runs each contain their entire ordered 6,144-cell product. The remaining runs are `align-branch-matrix-seed-42-f0c0`, `align-branch-matrix-seed-42-f1c0`, `align-branch-matrix-seed-42-f1c1` and `align-branch-matrix-seed-42-f0c1`; their interrupted partial logs have no passing provenance and receive no completion credit.
 
 The local formal checkpoint revalidated **13/14 safety cases and 78/84 covers**, and all 17 existing formal acceptance tests passed. `fusion-backend-kill-second` still needs a complete safety result and its six covers. Its interrupted step-17 log has no terminal success and is not counted. The final G001 gate remains open until these obligations, both unhit functional bins and the complete aggregate validation pass.
 

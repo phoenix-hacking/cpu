@@ -189,6 +189,7 @@ qualification:
 	$(MAKE) regress CPU=13
 	$(MAKE) coverage CPU=13
 	$(MAKE) report CPU=13
+	python3 tools/test-cpu13-fusion-smoke.py
 	bash cores/cpu13/verification/formal/bootstrap.sh
 	python3 cores/cpu13/verification/formal/run.py --timeout 3600
 	python3 cores/cpu13/verification/formal/test_runner.py

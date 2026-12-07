@@ -74,7 +74,7 @@ package cpu13_base_uvm_pkg;
     mem_req_t pending;
     mem_rsp_t response;
     bit memory_busy;
-    int delay_count;
+    int delay_count,fusion_smoke_programs;
     function new(string name,uvm_component parent);super.new(name,parent);start_ap=new("start_ap",this);endfunction
     function void build_phase(uvm_phase phase);
       super.build_phase(phase);
@@ -83,6 +83,26 @@ package cpu13_base_uvm_pkg;
     task cold_start(cpu13_base_program_item item_data);
       @(negedge vif.clk);vif.rst_n=0;vif.active=0;vif.done=0;vif.commit_ready=0;vif.prediction_enable=1;
       item_data.image_data=new(int'(item_data.profile),item_data.variant);
+      if(item_data.profile==0)begin
+        int skip_program;
+        fusion_smoke_programs++;skip_program=0;
+        // This explicit checker-negative control must fail the independent
+        // per-program nonvacuity gate whenever fusion is enabled.
+        void'($value$plusargs("CPU13_FUSION_SKIP_PROGRAM=%d",skip_program));
+        if(skip_program!=fusion_smoke_programs)begin
+          // Inherited literal() loads from a pool, so it cannot exercise LUI /
+          // ADDI fusion. Preserve the original smoke body and append two pairs
+          // before its terminal event; one can remain inside a dispatch group.
+          item_data.image_data.cursor=item_data.image_data.finish_pc;
+          item_data.image_data.instructions--;
+          item_data.image_data.emit(32'h812342b7); // LUI x5, negative upper value
+          item_data.image_data.emit(ri(-17,5,0,5));
+          item_data.image_data.emit(32'h00001337); // LUI x6, positive upper value
+          item_data.image_data.emit(ri(-1,6,0,6));
+          item_data.image_data.finish_pc=item_data.image_data.cursor;
+          item_data.image_data.emit(32'h00100073);
+        end
+      end
       if(item_data.profile==12)begin
         // Exercise the L2's uncached forwarding path with byte-backed device
         // space. Actual peripheral protocols remain the SMP/platform campaign.
@@ -230,6 +250,8 @@ package cpu13_base_uvm_pkg;
     int max_occupancy,result_conflicts,authorized_effects,uncached_effects,direct_writes;
     int memory_launches,memory_completions,byte_checks,translations,replays,forwarded,partial_forwards,unknown_bypasses;
     int live_checks,store_checks,replayed_instructions,ftq_allocations,ftq_releases,ftq_dispatches,ftq_retires,stale_front_events;
+    int fusion_pairs_epoch,fusion_members_epoch[2];
+    bit check_fusion_smoke;
     bit needs_uncached;
     bit cache_accepted[bit[63:0]];
     data_req_t lower_owned[bit[63:0]];
@@ -265,6 +287,8 @@ package cpu13_base_uvm_pkg;
       expected_effect='0;core_busy=0;atomic_pending=0;ledger.delete();serial_effect_seen.delete();last_token=0;
       cache_accepted.delete();lower_owned.delete();
       ftq.delete();token_ftq.delete();token_front_live.delete();token_front_committed.delete();
+      check_fusion_smoke=p.profile==0&&mutation_mode==0;
+      fusion_pairs_epoch=0;for(int member=0;member<2;member++)fusion_members_epoch[member]=0;
       if(p.profile==12||p.profile==20)needs_uncached=1;
       if(p.restart)reset_epochs++;
     endfunction
@@ -331,6 +355,15 @@ package cpu13_base_uvm_pkg;
           compared_events++;
           if(got.trap)begin
             if(got.pc!=image_data.finish_pc||got.cause!=image_data.finish_cause)begin `uvm_fatal("CPU11_EARLY_TRAP","Unexpected terminal event") return;end
+            if(check_fusion_smoke)begin
+              if(vif.fusion_enable&&(fusion_pairs_epoch==0||fusion_members_epoch[0]==0||fusion_members_epoch[1]==0))begin
+                `uvm_fatal("CPU13_FUSION_EMPTY","Smoke program did not independently check an accepted pair and both member completions") return;
+              end
+              if(!vif.fusion_enable&&(fusion_pairs_epoch!=0||fusion_members_epoch[0]!=0||fusion_members_epoch[1]!=0))begin
+                `uvm_fatal("CPU13_FUSION_DISABLED","Disabled fusion produced an accepted pair or member completion") return;
+              end
+              `uvm_info("CPU13_FUSION_EXERCISED",$sformatf("program=%0d fusion=%0d pairs=%0d first=%0d second=%0d",completed_cases+1,vif.fusion_enable,fusion_pairs_epoch,fusion_members_epoch[0],fusion_members_epoch[1]),UVM_LOW)
+            end
             completed_cases++;vif.done=1;
           end
         end
@@ -413,6 +446,7 @@ package cpu13_base_uvm_pkg;
       ledger[a].fused=1;ledger[b].fused=1;
       ledger[a].fused_expected=upper;ledger[b].fused_expected=upper+{{52{j[31]}},j[31:20]};
       ledger[a].launched=1;ledger[b].launched=1;issue_checks+=2;dependency_checks++;operand_checks++;
+      fusion_pairs_epoch++;
     endfunction
     function void accept_result(input result_t result_data);
       bit[63:0] token;token=result_data.token;
@@ -623,7 +657,12 @@ package cpu13_base_uvm_pkg;
       responses=0;
       for(int p=0;p<FU_COUNT;p++)if(o.completed[p].valid&&o.result_ready[p])begin accept_result(o.completed[p]);responses++;end
       if(o.memory_result.valid&&o.memory_ready)begin accept_result(o.memory_result);responses++;end
-      for(int p=0;p<2;p++)if(o.fusion_results[p].valid&&o.fusion_result_ready[p])begin accept_result(o.fusion_results[p]);responses++;end
+      for(int p=0;p<2;p++)if(o.fusion_results[p].valid&&o.fusion_result_ready[p])begin
+        accept_result(o.fusion_results[p]);responses++;
+        token=o.fusion_results[p].token;
+        if(ledger.exists(token)&&ledger[token].live&&ledger[token].fused&&ledger[token].complete)
+          fusion_members_epoch[p]++;
+      end
       if(responses>1)begin `uvm_fatal("CPU11_RESULT_WIDTH","More than one result accepted on shared bus") return;end
       for(int p=0;p<FU_COUNT;p++)if(o.issued[p].valid&&o.issue_ready[p])begin
         request=o.issued[p];token=request.token;

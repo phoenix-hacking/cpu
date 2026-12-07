@@ -306,6 +306,23 @@ def experiments(record: dict) -> dict:
             'defined': len(cells), 'hit': len(cells), 'unhit': [], 'cells': cells, 'observations': observed, 'runs': runs}
 
 
+def fusion_smoke_guards() -> tuple[dict, str]:
+    """Require already executed per-program guard controls; never simulate here."""
+    path = ROOT/'cores/cpu13/verification/evidence/fusion-smoke-guards.json'
+    checksum = q.digest(path)
+    subprocess.run([sys.executable, str(ROOT/'tools/test-cpu13-fusion-smoke.py'), '--validate'],
+                   cwd=ROOT, check=True, timeout=300)
+    record = q.load(path)
+    require(q.digest(path) == checksum, 'fusion smoke guard certificate changed during validation')
+    require(record.get('schema_version') == 1 and record.get('cpu') == 13 and
+            record.get('status') == 'pass' and record.get('positive_runs') == 8 and
+            record.get('positive_programs') == 16 and record.get('expected_guard_failures') == 8,
+            'all eight smoke controls, sixteen programs and eight exact fusion guard rejections are mandatory')
+    require(isinstance(record.get('source_hashes'), dict) and record['source_hashes'],
+            'fusion smoke guard source identities are missing')
+    return record, checksum
+
+
 def records() -> tuple[dict[str, dict], dict[str, str]]:
     folder = 'cores/cpu13/verification'
     all_runs = campaign(13)
@@ -317,6 +334,7 @@ def records() -> tuple[dict[str, dict], dict[str, str]]:
     output[f'{folder}/evidence/inherited.json'] = inherited(all_runs)
     output[f'{folder}/evidence/checker-negatives.json'] = negatives(all_runs)
     output[f'{folder}/evidence/decode-experiments.json'] = experiments(all_runs)
+    guards, guard_digest = fusion_smoke_guards()
     subprocess.run([sys.executable, str(ROOT/f'{folder}/formal/run.py'), '--validate'],
                    cwd=ROOT, check=True, timeout=300)
     proof = q.load(ROOT/f'{folder}/formal/evidence.json')
@@ -334,16 +352,26 @@ def records() -> tuple[dict[str, dict], dict[str, str]]:
     for path, value in proof['source_hashes'].items():
         require(path not in sources or sources[path] == value, 'simulation/formal source snapshot collision: '+path)
         sources[path] = value
+    for path, value in guards['source_hashes'].items():
+        require(path not in sources or sources[path] == value,
+                'simulation/fusion-smoke source snapshot collision: '+path)
+        sources[path] = value
+    guard_path = f'{folder}/evidence/fusion-smoke-guards.json'
+    require(guard_path not in sources or sources[guard_path] == guard_digest,
+            'fusion smoke guard certificate identity collision')
+    sources[guard_path] = guard_digest
     sources[f'{folder}/formal/evidence.json'] = q.digest(ROOT/f'{folder}/formal/evidence.json')
     sources[q.relative(THIS)] = q.digest(THIS)
     cells['actual_rtl_formal'] = 1
+    cells['fusion_smoke_nonvacuity'] = 1
     gate = f'{folder}/evidence/graduation.json'
     output[gate] = {'schema_version': 1, 'cpu': 13, 'status': 'pass', 'source_hashes': sources,
-        'scope': 'Complete declared CPU13 finite curriculum obligations, inherited campaigns, original UVM bins, checker controls, all actual-RTL bounded proofs and four-mode measurements. General verification closure is not claimed.',
+        'scope': 'Complete declared CPU13 finite curriculum obligations, inherited campaigns, original UVM bins, checker controls, per-program fusion nonvacuity guards, all actual-RTL bounded proofs and four-mode measurements. General verification closure is not claimed.',
         'defined': len(cells), 'hit': len(cells), 'unhit': [], 'cells': cells,
         'canonical_outcomes': all_runs['defined'], 'positive_runs': all_runs['positive_runs'],
         'checker_negatives': all_runs['checker_negatives'], 'safety_cases': proof['safety_cases'],
-        'reached_covers': proof['reached_covers'], 'optional_disabled': ['CPU13-V008']}
+        'reached_covers': proof['reached_covers'], 'fusion_smoke_programs': guards['positive_programs'],
+        'fusion_guard_negatives': guards['expected_guard_failures'], 'optional_disabled': ['CPU13-V008']}
     bindings['CPU13-G001'] = gate
     for path, value in sources.items():
         require(q.digest(q.local(path)) == value, 'qualification input changed during validation: '+path)

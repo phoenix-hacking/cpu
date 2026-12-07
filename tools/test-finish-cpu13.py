@@ -18,6 +18,7 @@ import itertools
 import json
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -471,6 +472,131 @@ class RequirementBinding(unittest.TestCase):
             self.check()
 
 
+class FusionGuardAcceptance(unittest.TestCase):
+    """The final gate revalidates existing guard evidence and cannot waive it."""
+    def setUp(self):
+        self.record = {'schema_version': 1, 'cpu': 13, 'status': 'pass',
+                       'positive_runs': 8, 'positive_programs': 16, 'expected_guard_failures': 8,
+                       'source_hashes': {'tools/test-cpu13-fusion-smoke.py': 'a'*64}}
+
+    def check(self):
+        with patch.object(finish.subprocess, 'run') as run, \
+                patch.object(q, 'digest', return_value='b'*64), \
+                patch.object(q, 'load', return_value=self.record):
+            result = finish.fusion_smoke_guards()
+            run.assert_called_once_with(
+                [finish.sys.executable, str(ROOT/'tools/test-cpu13-fusion-smoke.py'), '--validate'],
+                cwd=ROOT, check=True, timeout=300)
+            return result
+
+    def test_complete_guard_record_is_revalidated_without_simulation(self):
+        self.assertEqual(self.check(), (self.record, 'b'*64))
+
+    def test_nonpassing_guard_record_is_rejected(self):
+        self.record['status'] = 'partial'
+        with self.assertRaisesRegex(q.EvidenceError, 'eight exact fusion guard rejections are mandatory'):
+            self.check()
+
+    def test_missing_or_partial_guard_counts_are_rejected(self):
+        for key in ('positive_runs', 'positive_programs', 'expected_guard_failures'):
+            value = self.record[key]
+            for missing in (True, False):
+                with self.subTest(key=key, missing=missing):
+                    if missing:
+                        self.record.pop(key)
+                    else:
+                        self.record[key] = value - 1
+                    with self.assertRaisesRegex(q.EvidenceError, 'eight exact fusion guard rejections are mandatory'):
+                        self.check()
+                    self.record[key] = value
+
+    def test_missing_guard_source_identities_are_rejected(self):
+        self.record['source_hashes'] = {}
+        with self.assertRaisesRegex(q.EvidenceError, 'guard source identities are missing'):
+            self.check()
+
+    def test_missing_guard_certificate_is_rejected(self):
+        with patch.object(finish.subprocess, 'run'), \
+                patch.object(q, 'digest', return_value='b'*64), \
+                patch.object(q, 'load', side_effect=FileNotFoundError('missing guard certificate')), \
+                self.assertRaises(FileNotFoundError):
+            finish.fusion_smoke_guards()
+
+    def test_stale_guard_revalidation_failure_is_not_replaced_by_pass_label(self):
+        with patch.object(finish.subprocess, 'run',
+                          side_effect=subprocess.CalledProcessError(1, ['guard', '--validate'])), \
+                patch.object(q, 'digest', return_value='b'*64), \
+                patch.object(q, 'load', return_value=self.record) as load, \
+                self.assertRaises(subprocess.CalledProcessError):
+            finish.fusion_smoke_guards()
+        load.assert_not_called()
+
+
+class FusionGuardStampAcceptance(unittest.TestCase):
+    """Exercise supplemental acceptance after the generic run-stamp boundary."""
+    @classmethod
+    def setUpClass(cls):
+        cls.guard = finish.module('fusion_guard_stamp_checks', ROOT/'tools/test-cpu13-fusion-smoke.py')
+
+    def setUp(self):
+        self.stack = ExitStack()
+        self.addCleanup(self.stack.close)
+        directory = self.stack.enter_context(tempfile.TemporaryDirectory(prefix='cpu13-guard-stamp-'))
+        self.stack.enter_context(patch.object(self.guard, 'DIRECTORY', Path(directory)))
+        self.run = next(run for run in MANIFEST['runs'] if run['name'] == 'smoke-seed-1-f1c0')
+        self.binary = finish.advanced.binary_path(13, 'uvm', MANIFEST['tiers']['uvm'])
+        self.control = {'run_provenance_sha256': 'a'*64}
+        self.configure(1)
+
+    def configure(self, skipped):
+        self.skipped = skipped
+        _, command, self.log, _ = self.guard.guard_configuration(MANIFEST, self.run, self.binary, skipped)
+        self.log.write_text('UVM_FATAL fixture.sv(1) @ 100: reporter [CPU13_FUSION_EMPTY] omitted stimulus\n'
+                            'UVM_WARNING : 0\nUVM_ERROR : 0\nUVM_FATAL : 1\n')
+        Path(str(self.log)+'.run.json').write_text('{"scope":"acceptance fixture, not execution evidence"}\n')
+        self.stamp = {'cpu': 13, 'tier': 'uvm', 'result': 'expected_failure',
+                      'command': command, 'coverage': None, 'coverage_sha256': None,
+                      'binary_sha256': 'b'*64, 'build_fingerprint': 'c'*64,
+                      'runner_hashes': {finish.advanced.relative(path): q.digest(path)
+                          for path in [*self.guard.RUNNERS, Path(self.guard.evidence.__file__).resolve()]},
+                      'guard_execution': {'policy': self.guard.POLICY, 'completed': True,
+                          'skipped_program': skipped, 'positive_control': self.run['name'],
+                          'positive_provenance_sha256': self.control['run_provenance_sha256'],
+                          'timeout_seconds': 600, 'elapsed_seconds': 1.0, 'exit_code': 0}}
+
+    def check(self):
+        # Only generic stamp/build I/O is replaced; exact UVM log acceptance,
+        # per-program parsing, command construction and source checks are real.
+        with patch.object(self.guard, 'validate_run', return_value=self.stamp):
+            return self.guard.validate_guard(MANIFEST, self.run, self.binary, self.skipped, self.control)
+
+    def test_complete_first_program_guard_stamp_is_accepted(self):
+        self.assertEqual(self.check()['observations']['expected_fatal'], 'CPU13_FUSION_EMPTY')
+
+    def test_omitting_any_mandatory_runner_identity_is_rejected(self):
+        for path in list(self.stamp['runner_hashes']):
+            with self.subTest(path=path):
+                checksum = self.stamp['runner_hashes'].pop(path)
+                with self.assertRaisesRegex(q.EvidenceError, 'current helper/validator source identity'):
+                    self.check()
+                self.stamp['runner_hashes'][path] = checksum
+
+    def test_failed_process_is_not_credited_from_an_intended_fatal_log(self):
+        self.stamp['guard_execution']['exit_code'] = 1
+        with self.assertRaisesRegex(q.EvidenceError, 'completion/control/exit identity'):
+            self.check()
+
+    def test_partial_fatal_log_without_final_summary_is_rejected(self):
+        self.log.write_text('UVM_FATAL fixture.sv(1) @ 100: reporter [CPU13_FUSION_EMPTY] omitted stimulus\n')
+        with self.assertRaisesRegex(q.EvidenceError, 'UVM_WARNING summary'):
+            self.check()
+
+    def test_second_program_rejection_requires_first_program_success(self):
+        self.configure(2)
+        with self.assertRaisesRegex(q.EvidenceError, 'missing or extra smoke program observations'):
+            self.check()
+
+
 class AggregateAcceptance(unittest.TestCase):
     """The aggregate must preserve simulation/proof provenance agreement."""
     def setUp(self):
@@ -483,25 +609,49 @@ class AggregateAcceptance(unittest.TestCase):
         self.proof = {'kind': 'actual_rtl_bounded_formal', 'status': 'pass',
                       'safety_cases': 14, 'reached_covers': 84,
                       'source_hashes': {self.source: self.checksum}}
+        self.guard_source = 'tools/test-cpu13-fusion-smoke.py'
+        self.guards = {'schema_version': 1, 'cpu': 13, 'status': 'pass',
+                       'positive_runs': 8, 'positive_programs': 16, 'expected_guard_failures': 8,
+                       'source_hashes': {self.source: self.checksum,
+                                         self.guard_source: q.digest(ROOT/self.guard_source)}}
+        self.change_guard_certificate = False
+        self.change_guard_after_validation = False
 
     def check(self):
         name = 'cores/cpu13/verification/formal/evidence.json'
+        guard_name = 'cores/cpu13/verification/evidence/fusion-smoke-guards.json'
         original_digest, original_local = q.digest, q.local
         with tempfile.TemporaryDirectory(prefix='cpu13-aggregate-gate-') as directory, ExitStack() as stack:
             proof_file = Path(directory)/'evidence.json'
             proof_file.write_text(json.dumps(self.proof))
+            guard_file = Path(directory)/'guards.json'
+            guard_file.write_text(json.dumps(self.guards))
+            def load(path):
+                if path == ROOT/name:
+                    return copy.deepcopy(self.proof)
+                if path == ROOT/guard_name:
+                    return copy.deepcopy(self.guards)
+                return ORIGINAL_LOAD(path)
+            def digest(path):
+                if path == ROOT/guard_name:
+                    value = original_digest(guard_file)
+                    if self.change_guard_certificate:
+                        guard_file.write_text(guard_file.read_text() + '\n')
+                    return value
+                return original_digest(proof_file if path == ROOT/name else path)
+            def validate(command, **kwargs):
+                if self.change_guard_after_validation and command[1].endswith('/formal/run.py'):
+                    guard_file.write_text(guard_file.read_text() + '\n')
             stack.enter_context(patch.object(finish, 'campaign', return_value=self.canonical))
             stack.enter_context(patch.object(q, 'matrices', return_value={'CPU13-V001': self.matrix}))
             stack.enter_context(patch.object(finish, 'inherited', return_value=self.inherited))
             stack.enter_context(patch.object(finish, 'negatives', return_value=self.matrix))
             stack.enter_context(patch.object(finish, 'experiments', return_value=self.matrix))
-            stack.enter_context(patch.object(finish.subprocess, 'run'))
-            stack.enter_context(patch.object(q, 'load', side_effect=lambda p:
-                copy.deepcopy(self.proof) if p == ROOT/name else ORIGINAL_LOAD(p)))
-            stack.enter_context(patch.object(q, 'digest', side_effect=lambda p:
-                original_digest(proof_file if p == ROOT/name else p)))
+            stack.enter_context(patch.object(finish.subprocess, 'run', side_effect=validate))
+            stack.enter_context(patch.object(q, 'load', side_effect=load))
+            stack.enter_context(patch.object(q, 'digest', side_effect=digest))
             stack.enter_context(patch.object(q, 'local', side_effect=lambda p:
-                proof_file if p == name else original_local(p)))
+                proof_file if p == name else guard_file if p == guard_name else original_local(p)))
             return finish.records()
 
     def test_consistent_gate_inputs_bind_sources_and_full_formal_inventory(self):
@@ -509,6 +659,31 @@ class AggregateAcceptance(unittest.TestCase):
         gate = output[bindings['CPU13-G001']]
         self.assertEqual((gate['safety_cases'], gate['reached_covers']), (14, 84))
         self.assertEqual(gate['source_hashes'][self.source], self.checksum)
+        self.assertEqual(gate['canonical_outcomes'], self.canonical['defined'])
+        self.assertEqual(gate['checker_negatives'], self.canonical['checker_negatives'])
+        self.assertEqual((gate['fusion_smoke_programs'], gate['fusion_guard_negatives']), (16, 8))
+        self.assertEqual(gate['cells']['fusion_smoke_nonvacuity'], 1)
+        self.assertIn('cores/cpu13/verification/evidence/fusion-smoke-guards.json', gate['source_hashes'])
+
+    def test_guard_certificate_cannot_use_another_rtl_snapshot(self):
+        self.guards['source_hashes'][self.source] = 'f'*64
+        with self.assertRaisesRegex(q.EvidenceError, 'simulation/fusion-smoke source snapshot collision'):
+            self.check()
+
+    def test_stale_guard_helper_source_is_rejected_by_final_rehash(self):
+        self.guards['source_hashes'][self.guard_source] = 'f'*64
+        with self.assertRaisesRegex(q.EvidenceError, 'qualification input changed during validation'):
+            self.check()
+
+    def test_guard_certificate_changed_during_aggregation_is_rejected(self):
+        self.change_guard_certificate = True
+        with self.assertRaisesRegex(q.EvidenceError, 'guard certificate changed during validation'):
+            self.check()
+
+    def test_guard_certificate_replaced_after_revalidation_is_rejected(self):
+        self.change_guard_after_validation = True
+        with self.assertRaisesRegex(q.EvidenceError, 'qualification input changed during validation'):
+            self.check()
 
     def test_simulation_certificate_cannot_overwrite_another_source_identity(self):
         self.inherited['source_hashes'][self.source] = 'f'*64

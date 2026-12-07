@@ -23,6 +23,14 @@ The positive seeds are 1 and 42. The new exact negative observations are synchro
 
 [matrix-domains.json](matrix-domains.json) defines each finite Cartesian product, its causal exclusions, compiled witness source and canonical positive runs. Every configured seed independently covers the whole assigned product. The additional real-context groups are also documented in [context-domains.json](context-domains.json). [oracle-boundaries.md](oracle-boundaries.md) distinguishes independent architectural checking, fresh-decoder equivalence, supplied byte authorization and actual translation/protection execution.
 
+## Supplemental per-program fusion guards
+
+The canonical manifest remains 751 outcomes: 694 positives and 57 exact negatives. Its eight smoke controls cover seeds 1/42 and all four feature modes, with two independently checked programs per control. CPU13's smoke stimulus appends two eligible LUI/ADDI pairs before the inherited terminal event. For each fusion-enabled program, the scoreboard requires an accepted pair and live, independently checked completion on both member ports. Disabled runs require zero fusion events. Counters reset for every program; a first program's activity cannot satisfy the second program's gate.
+
+The [supplemental helper](../../../tools/test-cpu13-fusion-smoke.py) first revalidates those eight canonical controls and their sixteen `CPU13_FUSION_EXERCISED` observations. It then executes or revalidates eight omission negatives: seeds 1/42 × decoded cache off/on × omission from program 1/2, with fusion enabled. `+CPU13_FUSION_SKIP_PROGRAM=1` or `=2` removes only the appended pairs from that program. Each negative must reach exactly `CPU13_FUSION_EMPTY`, produce no normal `CPU13_CHECKED` completion marker, and have the expected process exit. A program-2 rejection additionally requires the successful program-1 observation.
+
+Every negative uses the corresponding canonical smoke options and current binary. Only its coverage output path is redirected to a private discard file before the omission argument is added. That file is deleted on completion or failure, and the rejection is recorded without positive coverage. The separate `evidence/fusion-smoke-guards.json` certificate binds source, binary, positive-control, command, log and result identities. These eight supplementary negatives do not alter the 751-outcome manifest or replace any original checker control. Final graduation requires the helper's `--validate` check and binds the certificate into G001.
+
 ## Reproduction
 
 ```sh
@@ -31,9 +39,11 @@ make lint CPU=13 JOBS=1
 make regress CPU=13 JOBS=1 CPU13_WORKERS=2
 make coverage CPU=13
 make report CPU=13
+python3 tools/test-cpu13-fusion-smoke.py
+python3 tools/test-cpu13-fusion-smoke.py --validate
 bash cores/cpu13/verification/formal/bootstrap.sh
 ```
 
-The formal README specifies the complete safety/cover entrypoint and its pinned tool regression. `tools/finish-cpu13.py --write --bind` accepts graduation only after every canonical simulation, inherited baseline bin, exact negative, finite interaction, required proof and measured configuration revalidates against the current sources. `tools/finish-cpu13.py` then recomputes those records again and rejects stale or edited certificates.
+The formal README specifies the complete safety/cover entrypoint and its pinned tool regression. `tools/finish-cpu13.py --write --bind` accepts graduation only after every canonical simulation, inherited baseline bin, exact negative, supplemental fusion guard, finite interaction, required proof and measured configuration revalidates against the current sources. `tools/finish-cpu13.py` then recomputes those records again and rejects stale or edited certificates. `make qualification CPU=13 JOBS=1 CPU13_WORKERS=2` runs the complete sequence, including formal execution and final graduation validation.
 
 The GitHub CPU13 workflow partitions the same manifest into disjoint, exhaustive simulation groups. Its aggregate job downloads the raw artifacts, checks their current provenance, merges positive coverage and executes the same qualification gates. A passing subset never creates a complete-stage certificate.

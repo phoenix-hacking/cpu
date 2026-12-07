@@ -61,10 +61,10 @@ bootstrap:
 ifeq ($(CPU_NUMBER),13)
 include tools/cpu13.mk
 # Complete CPU13 campaigns need an explicit host budget for the exhaustive
-# inherited layout products. Individual targets retain their original runner;
-# the resumer preserves the same binaries, commands and acceptance obligations.
+# inherited layout products. Coverage has a reporting-only adapter for source
+# paths from another checkout. Both preserve the original simulation evidence.
 CPU13_ORIGINAL_RUNNER := $(ADVANCED)
-ADVANCED = $(if $(filter regress,$@),python3 tools/cpu13-resume.py --jobs $(JOBS) --workers $(CPU13_WORKERS),$(CPU13_ORIGINAL_RUNNER))
+ADVANCED = $(if $(filter regress,$@),python3 tools/cpu13-resume.py --jobs $(JOBS) --workers $(CPU13_WORKERS),$(if $(filter coverage,$@),python3 tools/cpu13-coverage.py --verilator-coverage '$(VERILATOR_COVERAGE)',$(CPU13_ORIGINAL_RUNNER)))
 else ifneq ($(filter 5 6 7 8 9 10 11 12,$(CPU_NUMBER)),)
 include tools/advanced.mk
 else
@@ -177,6 +177,7 @@ coverage-audit:
 	python3 tools/test-finish-stage.py
 	python3 tools/test-finish-cpu13.py
 	python3 tools/test-cpu13-resume.py
+	python3 tools/test-cpu13-coverage.py
 	python3 tools/cpu13-teaching-trace.py --check
 	python3 cores/cpu12/verification/test-report-frontend-experiments.py
 ifeq ($(CPU_NUMBER),13)
@@ -193,6 +194,7 @@ qualification:
 	python3 cores/cpu13/verification/formal/test_runner.py
 	python3 tools/test-finish-cpu13.py
 	python3 tools/test-cpu13-resume.py
+	python3 tools/test-cpu13-coverage.py
 	python3 tools/finish-cpu13.py --write --bind
 	$(MAKE) graduation CPU=13
 else

@@ -92,6 +92,7 @@ jobs:
           make report CPU=13
           python3 tools/test-finish-cpu13.py
           python3 tools/test-cpu13-resume.py
+          python3 tools/test-cpu13-coverage.py
           python3 tools/finish-cpu13.py --write --bind
           python3 tools/finish-cpu13.py
           make curriculum-check
@@ -103,6 +104,8 @@ jobs:
           path: |
             build/cpu13/results/
             build/cpu13/coverage-merged.dat
+            build/cpu13/coverage-annotation.dat
+            build/cpu13/coverage-report.json
             build/cpu13/coverage-annotated/
             cores/cpu13/verification/evidence/
             cores/cpu13/verification/requirements.json

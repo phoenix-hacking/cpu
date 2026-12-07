@@ -141,14 +141,14 @@ module cpu11_service #(parameter int WIDTH=2,parameter logic[63:0] HART_ID=0)(
     access_bytes=access_execute?5'd2:(5'd1<<size_q);
     translated_pa=bypass_translation_q?bypass_pa_q:mmu_pa;
     req_valid_o=mmu_memory_valid||bus_state_q==BUS_SEND;req_o=mmu_memory_valid?mmu_request:request_q;req_o.id=next_id_q;
-    mmu_memory_ready=req_ready_i&&mmu_memory_valid;rsp_ready_o=mmu_response_ready||bus_state_q==BUS_WAIT;
+    mmu_memory_ready=req_ready_i&&mmu_memory_valid;rsp_ready_o=(mmu_response_ready&&!mmu_flush)||bus_state_q==BUS_WAIT;
     translations_o=tlb_hits+walks;
   end
   cpu05_mmu mmu(.clk_i,.rst_ni,.valid_i(mmu_valid),.ready_o(mmu_ready),.va_i(va_q),
     .store_i(store_q),.execute_i(access_execute),.privilege_i(effective_privilege),.csr_i(csr_state_o),.sfence_i(mmu_flush),
     .valid_o(mmu_result),.ready_i(mmu_result_ready),.pa_o(mmu_pa),.fault_o(mmu_fault),.cause_o(mmu_cause),
     .mem_valid_o(mmu_memory_valid),.mem_ready_i(mmu_memory_ready),.mem_req_o(mmu_request),
-    .mem_valid_i(rsp_valid_i),.mem_ready_o(mmu_response_ready),.mem_rsp_i(rsp_i),.hits_o(tlb_hits),.walks_o(walks),.restarts_o(restarts));
+    .mem_valid_i(rsp_valid_i&&!mmu_flush),.mem_ready_o(mmu_response_ready),.mem_rsp_i(rsp_i),.hits_o(tlb_hits),.walks_o(walks),.restarts_o(restarts));
   cpu05_pmp protection(.cfg_i(csr_state_o.pmpcfg),.addr_i(csr_state_o.pmpaddr),.privilege_i(effective_privilege),
     .address_i(translated_pa),.bytes_i(access_bytes),.write_i(store_q),.execute_i(access_execute),.allow_o(pmp_allow));
   cpu05_pmp word_protection(.cfg_i(csr_state_o.pmpcfg),.addr_i(csr_state_o.pmpaddr),.privilege_i(effective_privilege),

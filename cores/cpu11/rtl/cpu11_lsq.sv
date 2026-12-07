@@ -60,10 +60,12 @@ module cpu11_lsq #(
     replay_valid_o=0;replay_token_o=0;replay_pc_o=0;violation_store=0;violation_pc=0;overlap=0;
     // A held request is conservatively considered executed on a resolving
     // address edge. It remains a transport obligation even if not accepted yet.
+    // Translation/alignment faults complete without a physical observation and
+    // must not be reclassified as readers by later stores or coherence probes.
     if(translate_rsp_valid_i&&!translate_rsp_i.fault)
       for(int st=0;st<ENTRIES;st++)if(q[st].valid&&q[st].store&&q[st].token==translate_rsp_i.token&&
         live_i[st].valid&&live_i[st].token==q[st].token&&!q[st].pa_valid)
-        for(int ld=0;ld<ENTRIES;ld++)if(q[ld].valid&&!q[ld].store&&live_i[ld].valid&&live_i[ld].token==q[ld].token&&
+        for(int ld=0;ld<ENTRIES;ld++)if(q[ld].valid&&!q[ld].store&&!q[ld].fault&&live_i[ld].valid&&live_i[ld].token==q[ld].token&&
           (q[ld].executed||(rv_q&&req_q.token==q[ld].token))&&q[ld].token>q[st].token&&
           q[ld].pa[63:3]==translate_rsp_i.pa[63:3])begin
           overlap=0;for(int by=0;by<8;by++)if(q[st].mask[by]&&q[st].token>q[ld].byte_source[by])overlap=1;
@@ -72,7 +74,7 @@ module cpu11_lsq #(
             violation_store=q[st].token;violation_pc=q[st].uop.pc;
           end
         end
-    if(snoop_valid_i)for(int ld=0;ld<ENTRIES;ld++)if(q[ld].valid&&!q[ld].store&&live_i[ld].valid&&live_i[ld].token==q[ld].token&&
+    if(snoop_valid_i)for(int ld=0;ld<ENTRIES;ld++)if(q[ld].valid&&!q[ld].store&&!q[ld].fault&&live_i[ld].valid&&live_i[ld].token==q[ld].token&&
       (q[ld].executed||(rv_q&&req_q.token==q[ld].token))&&q[ld].pa[63:4]==snoop_addr_i[63:4])
       if(!replay_valid_o||q[ld].token<replay_token_o)begin
         replay_valid_o=1;replay_token_o=q[ld].token;replay_pc_o=q[ld].uop.pc;violation_store=0;

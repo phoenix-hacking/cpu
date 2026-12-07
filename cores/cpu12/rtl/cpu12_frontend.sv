@@ -80,6 +80,7 @@ module cpu12_frontend #(
   logic[63:0] correction_pc,correction_region;
   history_t correction_context;
   int demand_region,offer_slot[4];
+  int unsigned event_count_used;
   uop_t lane_decoded[4];
   logic prediction_lookup,prediction_accept,slow_valid,repair,repair_committed;
   cpu12_pkg::prediction_t fast_prediction,slow_prediction,allocation_prediction;
@@ -259,7 +260,8 @@ module cpu12_frontend #(
   always_comb begin : transition
     int event_count,free_region,region_slot,owner_slot,flight_slot,occupancy,flight_count,cache_slot;
     int selected_region,prefetch_distance,oldest_region,retire_owner;
-    logic freeze_decode,internal_repair,kill,duplicate,demand_selected,make_request,front_flush,unused_temps;
+    logic freeze_decode,internal_repair,kill,demand_selected,make_request,front_flush,unused_temps;
+    logic[1:0] candidate_class;logic[63:0] candidate_token;
     logic[63:0] selected_address,selected_pc,selected_id,repair_region;
     history_t selected_context;
     front_event_t event_record;
@@ -277,8 +279,8 @@ module cpu12_frontend #(
     for(int k=0;k<WIDTH;k++)training[k]='0;
     event_count=0;free_region=-1;region_slot=-1;owner_slot=-1;flight_slot=-1;occupancy=0;flight_count=0;cache_slot=0;
     selected_region=-1;prefetch_distance=0;oldest_region=-1;retire_owner=-1;
-    freeze_decode=0;internal_repair=0;kill=0;duplicate=0;demand_selected=0;make_request=0;front_flush=0;
-    selected_address=0;selected_pc=0;selected_id=0;repair_region=0;selected_context='0;event_record='0;retired_owner='0;
+    freeze_decode=0;internal_repair=0;kill=0;demand_selected=0;make_request=0;front_flush=0;
+    selected_address=0;selected_pc=0;selected_id=0;repair_region=0;selected_context='0;event_record='0;retired_owner='0;candidate_class=0;candidate_token=0;
     repair=0;repair_committed=0;repair_context='0;
     prediction_lookup=0;prediction_accept=0;allocation_prediction=fast_prediction;
     counters_d.cycles++;
@@ -458,7 +460,8 @@ module cpu12_frontend #(
     region_slot=-1;
     for(int k=0;k<FTQ_ENTRIES;k++)if(regions_d[k].valid&&regions_d[k].delivered&&regions_d[k].references==0&&region_slot<0)region_slot=k;
     if(region_slot>=0)begin
-      events_o[event_count]=event_value(FRONT_FREE,regions_d[region_slot].id,regions_d[region_slot].epoch,0,regions_d[region_slot].prediction.pc,0);event_count++;
+      event_record=event_value(FRONT_FREE,regions_d[region_slot].id,regions_d[region_slot].epoch,0,regions_d[region_slot].prediction.pc,0);
+      event_record.value=64'(region_slot);events_o[event_count]=event_record;event_count++;
       regions_d[region_slot].valid=0;
     end
     occupancy=0;free_region=-1;
@@ -480,16 +483,33 @@ module cpu12_frontend #(
       regions_d[free_region].references=0;regions_d[free_region].prefetch_cursor=0;regions_d[free_region].fault_address=0;regions_d[free_region].fault_cause=0;regions_d[free_region].fault_tval=0;regions_d[free_region].id=next_id_q;regions_d[free_region].epoch=epoch_q;
       regions_d[free_region].cursor=predict_pc_q;regions_d[free_region].prediction=allocation_prediction;
       predict_pc_d=allocation_prediction.next_pc;next_id_d=next_id_q+1;allocate_cursor_d=(free_region+1)%FTQ_ENTRIES;
-      events_o[event_count]=event_value(FRONT_ALLOC,next_id_q,epoch_q,0,predict_pc_q,predict_pc_d);event_count++;
+      event_record=event_value(FRONT_ALLOC,next_id_q,epoch_q,0,predict_pc_q,predict_pc_d);
+      event_record.value=64'(free_region);events_o[event_count]=event_record;event_count++;
       counters_d.predictions++;occupancy++;
     end else if(free_region<0)counters_d.ftq_stalls++;
 
     flight_count=0;for(int k=0;k<FETCH_SLOTS;k++)if(flights_d[k].valid)flight_count++;
     if(!held_d.valid&&flight_count<FETCH_SLOTS&&!front_flush&&!internal_repair&&!sleep_i&&!irq_pending_i&&!irq_drain_d&&!context_block_d)begin
+      // Classify demand before physical arbitration. A resident or already
+      // accepted word consumes no new request slot and cannot veto independent
+      // prefetch work. A genuinely new demand retains absolute priority.
       if(need_fetch&&demand_region>=0&&fifo_count_d<FIFO_DEPTH)begin
         selected_region=demand_region;selected_address=need_address;selected_pc=aligned_pc[aligned_count<4?aligned_count:0];
-        selected_id=regions_q[demand_region].id;demand_selected=1;make_request=1;
-      end else if(prefetch_enable_i&&flight_count<FETCH_SLOTS-1&&int'(memory_pressure_i)<FETCH_SLOTS&&degree_q!=0)begin
+        selected_id=regions_q[demand_region].id;demand_selected=1;candidate_class=0;candidate_token=next_fetch_q;
+        cache_slot=cache_index(selected_address);
+        if(cache_d[cache_slot].valid&&cache_d[cache_slot].address=={selected_address[63:3],3'b0}&&cache_d[cache_slot].epoch==epoch_q&&cache_d[cache_slot].authorized[selected_address[2:1]])begin
+          candidate_class=1;candidate_token=0;
+        end
+        for(int k=0;k<FETCH_SLOTS;k++)if(flights_d[k].valid&&flights_d[k].request.epoch==epoch_q&&
+          {flights_d[k].request.address[63:3],3'b0}=={selected_address[63:3],3'b0})begin
+          candidate_class=2;candidate_token=flights_d[k].request.token;counters_d.coalesced++;
+          if(flights_d[k].request.prefetch)counters_d.prefetch_late++;
+        end
+        event_record=event_value(FRONT_PROBE,selected_id,epoch_q,candidate_token,selected_address,selected_pc);
+        event_record.provider=candidate_class;event_record.mask=16'(flight_count);events_o[event_count]=event_record;event_count++;
+        make_request=candidate_class==0;
+      end
+      if(!make_request&&prefetch_enable_i&&flight_count<FETCH_SLOTS-1&&int'(memory_pressure_i)<FETCH_SLOTS&&degree_q!=0)begin
         oldest_region=-1;
         for(int k=0;k<FTQ_ENTRIES;k++)if(regions_d[k].valid&&!regions_d[k].delivered&&
           (oldest_region<0||regions_d[k].id<regions_d[oldest_region].id))oldest_region=k;
@@ -500,29 +520,37 @@ module cpu12_frontend #(
           prefetch_distance=int'(regions_d[selected_region].id-regions_d[oldest_region].id);
           if(prefetch_distance<=int'(degree_q))begin
             selected_address={regions_d[selected_region].prediction.pc[63:4],4'b0}+64'(regions_d[selected_region].prefetch_cursor)*8;
-            selected_pc=regions_d[selected_region].prediction.pc;selected_id=regions_d[selected_region].id;
-            regions_d[selected_region].prefetch_cursor++;
-            if(demand_page_valid_d&&selected_address[63:12]==demand_page_d)make_request=1;
-            else begin
-              counters_d.prefetch_drops++;events_o[event_count]=event_value(FRONT_DROP,selected_id,epoch_q,0,selected_address,0);event_count++;
+            selected_pc=regions_d[selected_region].prediction.pc;selected_id=regions_d[selected_region].id;demand_selected=0;
+            candidate_class=3;candidate_token=0;
+            // Before the first successful demand response there is no page
+            // authority. Preserve the candidate so it can be scanned later.
+            if(demand_page_valid_d)begin
+              regions_d[selected_region].prefetch_cursor++;
+              if(selected_address[63:12]==demand_page_d)begin
+                candidate_class=0;candidate_token=next_fetch_q;cache_slot=cache_index(selected_address);
+                if(cache_d[cache_slot].valid&&cache_d[cache_slot].address=={selected_address[63:3],3'b0}&&cache_d[cache_slot].epoch==epoch_q&&cache_d[cache_slot].authorized[selected_address[2:1]])begin
+                  candidate_class=1;candidate_token=0;counters_d.prefetch_hits++;
+                end
+                for(int k=0;k<FETCH_SLOTS;k++)if(flights_d[k].valid&&flights_d[k].request.epoch==epoch_q&&
+                  {flights_d[k].request.address[63:3],3'b0}=={selected_address[63:3],3'b0})begin
+                  candidate_class=2;candidate_token=flights_d[k].request.token;counters_d.coalesced++;
+                end
+                make_request=candidate_class==0;
+              end else begin
+                counters_d.prefetch_drops++;event_record=event_value(FRONT_DROP,selected_id,epoch_q,0,selected_address,0);
+                event_record.prefetch=1;events_o[event_count]=event_record;event_count++;
+              end
             end
+            event_record=event_value(FRONT_PROBE,selected_id,epoch_q,candidate_token,selected_address,selected_pc);
+            event_record.prefetch=1;event_record.provider=candidate_class;event_record.mask=16'(flight_count);
+            events_o[event_count]=event_record;event_count++;
           end
         end
       end
       if(make_request)begin
-        duplicate=0;cache_slot=cache_index(selected_address);
-        if(cache_d[cache_slot].valid&&cache_d[cache_slot].address=={selected_address[63:3],3'b0}&&cache_d[cache_slot].epoch==epoch_q&&cache_d[cache_slot].authorized[selected_address[2:1]])begin
-          duplicate=1;if(!demand_selected)counters_d.prefetch_hits++;
-        end
-        for(int k=0;k<FETCH_SLOTS;k++)if(flights_d[k].valid&&flights_d[k].request.epoch==epoch_q&&
-          {flights_d[k].request.address[63:3],3'b0}=={selected_address[63:3],3'b0})begin
-          duplicate=1;counters_d.coalesced++;if(demand_selected&&flights_d[k].request.prefetch)counters_d.prefetch_late++;
-        end
-        if(!duplicate)begin
-          held_d='0;held_d.valid=1;held_d.region=selected_id;held_d.request.pc=selected_pc;held_d.request.address=selected_address;
-          held_d.request.epoch=epoch_q;held_d.request.token=next_fetch_q;held_d.request.prefetch=!demand_selected;held_d.request.size=3;
-          next_fetch_d=next_fetch_q+1;
-        end
+        held_d='0;held_d.valid=1;held_d.region=selected_id;held_d.request.pc=selected_pc;held_d.request.address=selected_address;
+        held_d.request.epoch=epoch_q;held_d.request.token=next_fetch_q;held_d.request.prefetch=!demand_selected;held_d.request.size=3;
+        next_fetch_d=next_fetch_q+1;
       end
     end
     if(counters_q.cycles[4:0]==31)begin
@@ -539,7 +567,7 @@ module cpu12_frontend #(
     predictor_debug_o.resolutions=full_predictor_debug.training;predictor_debug_o.recoveries=counters_q.recoveries;
     predictor_debug_o.stale_resolutions=counters_q.stale_overrides;predictor_debug_o.history=full_predictor_debug.speculative.history[3:0];
     predictor_debug_o.ras_count=full_predictor_debug.speculative.ras_count;predictor_debug_o.ras_underflows=full_predictor_debug.ras_underflows;predictor_debug_o.ras_overflows=full_predictor_debug.ras_overflows;
-    unused_temps=^{cache_slot,retired_owner};
+    event_count_used=event_count;unused_temps=^{cache_slot,retired_owner};
     fetches_o=counters_q.refills;dispatch_pairs_o=counters_q.quad_dispatch;fetch_discards_o=counters_q.stale_refills;context_flushes_o=counters_q.recoveries;
   end
 
@@ -567,6 +595,7 @@ module cpu12_frontend #(
       for(int k=0;k<OWNERS;k++)owners_q[k]<=owners_d[k];
       if(fetch_rsp_valid_i)for(int k=0;k<FETCH_SLOTS;k++)if(flights_q[k].valid&&flights_q[k].request.token==fetch_rsp_i.token&&flights_q[k].request.epoch==fetch_rsp_i.epoch)
         assert(flights_q[k].request.address==fetch_rsp_i.address)else $fatal(1,"CPU12_FETCH_ADDRESS_OWNER");
+      assert(event_count_used<=FRONT_EVENTS)else $fatal(1,"CPU12_FRONT_EVENT_OVERFLOW");
       assert(fifo_count_d<=FIFO_DEPTH)else $fatal(1,"CPU12_DECODE_FIFO_RANGE");
       assert(next_id_q!=0&&next_fetch_q!=0&&epoch_q!=64'hffff_ffff_ffff_ffff)else $fatal(1,"CPU12_FRONTEND_LIFETIME_EXHAUSTED");
       for(int k=1;k<WIDTH;k++)assert(!dispatch_ready_i[k]||dispatch_ready_i[k-1])else $fatal(1,"CPU12_DISPATCH_PREFIX");

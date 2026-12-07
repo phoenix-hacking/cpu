@@ -1,6 +1,6 @@
 # CPU12 — Four-wide decoupled frontend
 
-**Status:** integrated RTL and independent verification campaigns are implemented. The [validation record](validation.md) documents 146 accepted outcomes and 126/126 ordinary UVM bins in the surviving GitHub campaign, followed by a reporting failure. All 17 [graduation requirements](verification/requirements.json) remain open. The [publication record](../../docs/cpu11-cpu12-publication.md) distinguishes this checkpoint from the lost final qualification. Prerequisite: [CPU11](../cpu11/README.md). Next: [CPU13](../cpu13/README.md).
+**Status:** the integrated RTL has passed all 17 declared finite [graduation requirements](verification/requirements.json), with 199 canonical outcomes, 126/126 ordinary UVM bins, complete declared frontend/predictor/backend products and 384 full-core measurement rows. Read the [validation record](validation.md), [qualification method](../../docs/cpu11-cpu12-qualification.md), and [publication history](../../docs/cpu11-cpu12-publication.md) for the source-bound results and their limits. Prerequisite: [CPU11](../cpu11/README.md). Next: [CPU13](../cpu13/README.md).
 
 ## Supply the execution engine continuously
 
@@ -56,6 +56,8 @@ The historical analogy is the decoupled-fetch/FDIP research line: prediction run
 
 Sweep FTQ depth, predictor state, instruction-cache latency, and prefetch degree independently. Report useful instructions delivered per cycle, frontend-empty cycles, direction/BTB/indirect/RAS misses, override frequency and usefulness, prefetch accuracy/timeliness, extra traffic, and stale responses discarded. Separate prediction-only decoupling from the incremental benefit of prefetching.
 
+The recorded [full-core experiment](verification/evidence/frontend-experiments.json) holds each workload and memory-timing configuration fixed while varying FTQ depth 2/8, prefetch disabled/enabled and prediction disabled/enabled. Eight programs, three response delays and two seeds produce 384 observations. Complete architectural state agrees across the 24 configurations for each program/seed group. The measurements retain improvements and regressions; separate predictor-only traces report accuracy without using it as an IPC estimate.
+
 Complete [verification](verification.md), [assessment](../../docs/assessment.md), and [source attribution](../../docs/sources.md). Show why a larger FTQ can hurt a branch-dense workload, why lookup metadata survives beyond decode, and how a wrong-path instruction-page fault disappears while the corresponding demand-path fault remains precise.
 
 ## Run the teaching checks
@@ -69,9 +71,12 @@ make CPU=12 fast-regress
 make CPU=12 inherited-test
 make CPU=12 smp-test
 make CPU=12 uvm-regress
+# Complete all original and added tiers, bind evidence, and require graduation.
+make qualification CPU=12 JOBS=1
+make graduation CPU=12
 ```
 
-The [unit-oracle guide](verification/unit-oracles.md) explains what each mandatory mask proves. Once canonical unit logs exist, `python3 cores/cpu12/verification/report-unit-interactions.py` validates their current source, binary and runner provenance and records measured partial matrices. It leaves the broader curriculum requirements open unless their full products have separate evidence.
+The [unit-oracle guide](verification/unit-oracles.md) explains what each mandatory mask proves. Once canonical unit logs exist, `python3 cores/cpu12/verification/report-unit-interactions.py` validates their current source, binary and runner provenance and records measured partial matrices. This subset report does not establish the broader obligations. Their complete finite products and additional graduation gates are validated separately by `tools/finish-stage.py` and the source-bound certificates linked in the validation record.
 
 ### Why an available prefix must sometimes leave early
 

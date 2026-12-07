@@ -9,7 +9,7 @@
 | UVM | Accellera IEEE 1800.2 reference implementation 2020.3.2 | Class library |
 | Z3 | `z3-solver==4.15.4.0`, executable reports 4.15.4 | Constraint solving |
 | Python | 3.12+ with pip | Install pinned tool packages; no CPU behavioral model |
-| C++ compiler | Coroutine-capable GCC/Clang | Compile Verilator-generated simulation code |
+| C++ compiler | Coroutine-capable GCC for the CPU11/CPU12 staged profile; compatible GCC/Clang for earlier profiles | Compile Verilator-generated simulation code |
 
 The Verilator wheel is a **third-party distribution**, not an official Veripool binary release. Its [maintainer page](https://pypi.org/project/verilator-dspsim/5.54.0/) describes its provenance. [Upstream installation instructions](https://verilator.org/guide/latest/install.html) provide the alternative source build. UVM is downloaded from [Accellera's release page](https://accellera.org/downloads/standards/uvm), not a moving GitHub branch.
 
@@ -21,7 +21,7 @@ make test CPU=1 SEED=1
 make regress-all
 ```
 
-`CPU=1` is the default. `make regress-all` runs the CPU1–CPU12 campaigns serially; it can take substantially longer than one standalone test. CPU11 and CPU12 are [recovered implementation checkpoints with open graduation requirements](cpu11-cpu12-publication.md). CPUs13–28 have specifications but no executable targets; inspect one with `make plan CPU=N`. Selecting a planned CPU for a build fails explicitly.
+`CPU=1` is the default. `make regress-all` runs the CPU1–CPU12 campaigns serially; it can take substantially longer than one standalone test. CPU11 and CPU12 additionally have [complete finite qualification targets](cpu11-cpu12-qualification.md), including CPU11 bounded formal checks and CPU12 matched frontend measurements. CPUs13–28 have specifications but no executable targets; inspect one with `make plan CPU=N`. Selecting a planned CPU for a build fails explicitly.
 
 Each CPU keeps its authored RTL, testbench, UVM environment, contract, and evidence in `cores/cpuNN/`. The genuinely shared RV32I decoder and ALU are in `shared/rtl/`. Build dependencies remain explicit: CPU2 reuses CPU1's architectural model, and CPU4 reuses CPU3's cached pipeline and architectural base. Keeping files in a CPU folder does not require duplicating a common mechanism.
 
@@ -72,6 +72,8 @@ The targets have separate responsibilities:
 | `regress CPU=N` | All required tiers for the chosen CPU and curriculum checks; CPU3 adds units, CPU4 adds units and SoC, and CPU2 adds RTL mutations. |
 | `coverage CPU=N` | Validate and merge successful UVM databases, excluding intentional failures, then annotate source. |
 | `report CPU=N` | Validate already completed prerequisites and produce `summary.json`; it does not run missing tests. |
+| `qualification CPU=11` / `CPU=12` | Execute the complete campaign and additional stage gates, recompute finite certificates and bind requirements after all pass. |
+| `graduation CPU=N` | Require closed requirements and current execution evidence; CPU11/CPU12 additionally recompute their complete qualification from raw products. |
 
 The selected UVM test defaults to that CPU's smoke test. See [verification.md](verification.md) for acceptance rules and the validation records for [CPU1](../cores/cpu01/validation.md), [CPU2](../cores/cpu02/validation.md), [CPU3](../cores/cpu03/validation.md), and [CPU4](../cores/cpu04/validation.md).
 
@@ -85,7 +87,7 @@ The selected UVM test defaults to that CPU's smoke test. See [verification.md](v
 | Annotated sources | `build/coverage-annotated/` | `build/cpuNN/coverage-annotated/` |
 | Standalone waveform (CPU1–CPU4) | `build/cpu01.vcd` | `build/cpuNN/cpuNN.vcd` for CPU2–CPU4 |
 
-CPU3/CPU4 unit binaries are `build/cpuNN/unit/cpuNN_unit_tb`. The CPU4 SoC binary is `build/cpu04/soc/cpu04_soc_tb`. Published evidence snapshots live beside each CPU at `cores/cpuNN/verification/evidence/summary.json`; generated working results remain under `build/`.
+CPU3/CPU4 unit binaries are `build/cpuNN/unit/cpuNN_unit_tb`. The CPU4 SoC binary is `build/cpu04/soc/cpu04_soc_tb`. Published evidence lives beside each CPU under `cores/cpuNN/verification/evidence/`; CPU11/CPU12 use `canonical-campaign.json` plus per-scenario and gate certificates. Generated working results remain under `build/`. CPU11 formal models, logs and witnesses are under `build/cpu11/formal/`, with the compact certificate in `cores/cpu11/verification/formal/evidence.json`.
 
 CPU4's canonical SoC campaign uses `cores/cpu04/firmware/protected_demo.hex`, its assembly listing, manifest, and image-construction utility. The runner rejects a `+FIRMWARE` override because an unrelated image would not match that provenance. A custom firmware experiment needs its own declared workload identity and result record; changing the plusarg alone cannot turn it into the canonical campaign.
 
@@ -93,11 +95,7 @@ CPU4's canonical SoC campaign uses `cores/cpu04/firmware/protected_demo.hex`, it
 
 Each advanced CPU declares ordered sources, asset dependencies, exact commands, minimum checked work and negative fatal IDs in `cores/cpuNN/verification/sources.json`. `tools/advanced.py` uses the same evidence hooks as CPU1–CPU4. It adds `arch-test`, `fp-test` and `l2-test` for CPU5; `unit-test CPU=5` runs all three. CPU5's `soc-regress` executes supervisor firmware at the three standard timing configurations. CPU6/CPU7 have their own protocol/predictor unit campaigns and full-core programs. CPU8–CPU10 add `inherited-test`, `smp-test` and `execution-test`; their `unit-test` targets include the scheduler/renaming configurations and iterative execution checks. Each stage selects its own UVM test classes and top, with shared components and source dependencies listed explicitly.
 
-CPU11 and CPU12 also use these manifest-driven commands. Their recovered
-manifests include memory-speculation, cache, frontend, and coherent integration
-campaigns; consult the [CPU11](../cores/cpu11/verification/tests.md) and
-[CPU12](../cores/cpu12/verification/tests.md) test maps for the declared tiers.
-Successful execution does not close their remaining graduation requirements.
+CPU11 and CPU12 also use these manifest-driven commands. Their current manifests preserve the original 137/146 canonical runs and extend them to 160/199 outcomes across 17/29 compiled tiers. Consult the [CPU11](../cores/cpu11/verification/tests.md) and [CPU12](../cores/cpu12/verification/tests.md) test maps for their memory, frontend, predictor, service, coherent and measurement campaigns. `make regress` executes the declared simulation runs; `make qualification` additionally recomputes the complete finite products and stage gates and binds requirements only after all have passed.
 
 ```sh
 make unit-test CPU=5
@@ -115,11 +113,33 @@ The committed FP golden corpus has separate pinned Berkeley TestFloat/SoftFloat 
 
 ## Build resources and traces
 
-The default `JOBS=2` keeps compiler concurrency modest. UVM generates substantially more C++ than the small CPU alone. The Makefile bounds generated compilation groups and compiles them at `-O0` to reduce memory demand. A larger machine can increase `JOBS`; a smaller machine can use `JOBS=1`. Budget several GiB of free disk per UVM build for generated sources, objects and logs, with additional space for waveforms and isolated mutation builds.
+The default `JOBS=2` limits compiler concurrency; use `JOBS=1` on a memory-constrained machine. UVM generates substantially more C++ than a small standalone core. The earlier UVM profiles bound generated compilation groups and use `-O0`. CPU11/CPU12 use the separate staged profile described below. Budget several GiB of free disk during a large build, plus space for retained logs, waveforms, coverage and isolated mutation experiments. Successful advanced builds remove reproducible C++/object/PCH intermediates while retaining executable and provenance.
 
 CPU1–CPU4 standalone benches accept `+VCD` to write the waveform listed above. CPU5–CPU12 default campaigns use checked transaction logs; waveform experiments require explicit dump instrumentation and a trace-enabled build. VCD avoids an additional FST compression-library dependency in the baseline. Keep waveforms disabled for normal regressions unless debugging; logging and coverage remain enabled through their respective targets.
 
 Changing a tool binary or its flags is not itself a source dependency tracked by every generated Makefile. Run `make clean` when changing toolchain versions or switching major coverage/trace/build options, then rebuild. This removes the entire `build/` tree, including all cores' results, so preserve evidence you need before cleaning. The CI job starts from a clean checkout.
+
+## CPU11/CPU12 staged compilation
+
+The recorded profile is `cpu11-12-staged-split500-o1-gc10-32768-v1` in `tools/advanced.py`. Verilator first generates code with `--cc --exe --main --output-split-cfuncs 500`, then exits before a separate Make invocation compiles and links it. This releases the elaborated Verilator model before the host compiler needs memory. Assertions and timing remain enabled; the UVM build retains coverage and tracing.
+
+The host build uses `OPT_FAST=-O1`, `OPT_SLOW=-O0` and GCC garbage-collection parameters `--param=ggc-min-expand=10 --param=ggc-min-heapsize=32768`. These GCC options make a coroutine-capable GCC compiler the supported host compiler for this profile. The build log records the profile and exact generation/link commands. A different host profile requires a separately recorded build; source-bound stamped binaries are never adopted from unexplained outputs.
+
+## CPU11 bounded formal tools
+
+The formal bootstrap is separate from simulation bootstrap:
+
+```sh
+bash cores/cpu11/verification/formal/bootstrap.sh
+python3 cores/cpu11/verification/formal/run.py --timeout 3600
+python3 cores/cpu11/verification/formal/run.py --validate
+```
+
+Its [hash-pinned requirements](../cores/cpu11/verification/formal/requirements-linux-x86_64.txt) target CPython 3.12 on Linux x86-64. They include YoWASP Yosys/Slang/SMTBMC `0.71.0.0.post1285`, its pinned WebAssembly runtime, and the `yices-solver==2.6.5.post24` distribution providing native Yices 2.6.5. Z3 continues to service simulation constrained randomization; native Yices runs the formal SMTBMC queries.
+
+The runner records tool and source hashes, exact reviewed frontend transformations, generated SMT models, safety/cover logs and concrete VCD witnesses. Each of eight bounded cases must pass safety and reach all four required covers. The 3,600-second limit applies to each tool invocation and changes no proof bound or assumption. The [formal guide](../cores/cpu11/verification/formal/README.md) defines the checked configurations and limits.
+
+`make qualification CPU=11 JOBS=1` invokes formal bootstrap and the full proof gate after the simulation campaign. `make qualification CPU=12 JOBS=1` instead derives its inherited and frontend-measurement gates from CPU12's own executed campaign. Both conclude by requiring fresh graduation validation.
 
 ## Build and run provenance
 
@@ -133,4 +153,4 @@ CPU4's SoC build also snapshots the firmware assembly, generated image, manifest
 
 The authored CPUs, bus models, architectural oracles, UVM classes, and assertions are SystemVerilog. Assembly firmware and Python construction/build/report utilities support execution and reproducibility; they do not replace a CPU with a software behavioral implementation. Verilator necessarily generates C++ for simulation, and the pinned solver services constrained randomization.
 
-Recent Verilator releases substantially expanded UVM, constrained randomization, and covergroup support; consult the [upstream revision history](https://verilator.org/guide/latest/changes.html) and [UVM tracking issue](https://github.com/verilator/verilator/issues/1538) for feature-specific limitations. This flow verifies the subset actually exercised by this repository. It is not evidence that every UVM feature, assertion construct, four-state behavior, or other simulator workflow is supported. Formal, CDC/RDC, physical UART/PHY, synthesis/PPA, FPGA, and silicon results require additional tools and separately recorded evidence.
+Recent Verilator releases substantially expanded UVM, constrained randomization, and covergroup support; consult the [upstream revision history](https://verilator.org/guide/latest/changes.html) and [UVM tracking issue](https://github.com/verilator/verilator/issues/1538) for feature-specific limitations. This flow verifies the subset actually exercised by this repository. It is not evidence that every UVM feature, assertion construct, four-state behavior, or other simulator workflow is supported. CPU11 adds the separately recorded bounded formal flow described above. CDC/RDC, physical UART/PHY, synthesis/PPA, FPGA, silicon and broader formal claims require their own tools and evidence.

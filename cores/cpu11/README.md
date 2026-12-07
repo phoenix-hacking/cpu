@@ -1,6 +1,6 @@
 # CPU11 — Memory-speculative OoO
 
-**Status:** integrated SystemVerilog RTL and executable verification are available as a recovered checkpoint; graduation remains open. Read the [verified CI results and missing later fixes](validation.md), [publication record](../../docs/cpu11-cpu12-publication.md), and [requirement matrix](verification/requirements.json). Prerequisite: [CPU10](../cpu10/README.md). Next: [CPU12](../cpu12/README.md).
+**Status:** the integrated SystemVerilog implementation has passed its declared finite graduation contract: 160 canonical outcomes, 95/95 ordinary UVM bins, 3,420 matrix cells, eight bounded safety cases and 32 reached covers. All 15 applicable [requirement rows](verification/requirements.json) are checked; the optional banking/filter experiment is the sole inapplicable row. Read the [validation record](validation.md), [qualification method](../../docs/cpu11-cpu12-qualification.md), and [publication history](../../docs/cpu11-cpu12-publication.md) for evidence and limits. Prerequisite: [CPU10](../cpu10/README.md). Next: [CPU12](../cpu12/README.md).
 
 ## Remove unnecessary memory waiting
 
@@ -67,7 +67,7 @@ Read the [implementation contract](verification/contract.md) before changing any
 
 ## Incremental exercises
 
-Start by tracing those logical responsibilities inside the implemented modules. Run the independent LSQ and cache units with tiny resources, then compare conservative, blind and Store-Set execution on the full processor. The backend unit independently checks both `WIDTH=2` and `WIDTH=4`, including every fault lane, resource prefix, and a replayed result whose dependent already completed. Reduced formal proofs of complete memory/coherence interactions remain a separate graduation obligation; simulation success is not a substitute.
+Start by tracing those logical responsibilities inside the implemented modules. Run the independent LSQ and cache units with tiny resources, then compare conservative, blind and Store-Set execution on the full processor. The backend unit independently checks both `WIDTH=2` and `WIDTH=4`, including every fault lane, resource prefix, and a replayed result whose dependent already completed. The separate [bounded formal campaign](verification/formal/README.md) checks the actual reduced LSQ, backend and cache configurations, including forwarding, replay before retirement and consumer/transport ownership. Its finite assumptions and bounds are explicit; the simulation products check additional geometries and integration behavior.
 
 Use a simple full-younger-squash recovery baseline before selective replay. A filtered/banked LSQ is optional here; if adding a Bloom filter, retain exact queue state and prove no false negatives. Clearing one ordinary Bloom bit on a retiring entry can hide another live address that hashed to the same bit.
 
@@ -78,6 +78,16 @@ Compare conservative, blind, and Store-Set policies with identical queues. Measu
 The historical progression runs from waiting for addresses to speculative disambiguation and learned producer relationships; it is not a claim that all modern vendors use identical Store Sets. Complete [verification](verification.md) and [assessment](../../docs/assessment.md), with [source provenance](../../docs/sources.md). Explain why the forwarding example needs byte age, how a poisoned consumer is removed, and why a coherent nonblocking cache can still implement an illegal memory-order outcome.
 
 ## Run and inspect
+
+Run the complete qualification from the repository root:
+
+```sh
+make bootstrap
+make qualification CPU=11 JOBS=1
+make graduation CPU=11
+```
+
+The qualification target preserves the original 137-run baseline, executes all 160 current outcomes and formal cases, and binds requirement statuses only after every applicable gate passes. Graduation revalidates the existing local run products; a committed summary alone cannot replace missing logs, binaries or proof witnesses.
 
 The repository runner owns reproducible Verilator commands, seeds, exact counters and source hashes. See [verification/tests.md](verification/tests.md) for unit and integrated tiers, negative controls, and the mapping to all fourteen original CPU11 requirements. All architectural programs run in SystemVerilog against the independent inherited reference; UVM adds constrained stimulus, protocol and ownership monitors, scoreboard analysis and functional coverage.
 

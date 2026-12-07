@@ -26,19 +26,19 @@ crossed with every fault, redirect, dependency and resource conflict.
 ## Commands
 
 ```sh
-make coverage-audit             # Preserve all 28 stages and report open work
-make graduation CPU=11          # Fail if any CPU11 graduation obligation is open
+make coverage-audit             # Preserve all 28 stages and report their status
+make qualification CPU=11 JOBS=1 # Execute and bind the complete finite contract
+make qualification CPU=12 JOBS=1
+make graduation CPU=11          # Revalidate current evidence for every obligation
+make graduation CPU=12
 python3 tools/coverage-audit.py --cpu 11 --cpu 12 --validate-evidence \
   --json build/requirements.json
 python3 tools/test-coverage-audit.py
 ```
 
-`coverage-audit` validates the complete matrix and reports its status from a clean checkout.
-`--validate-evidence` additionally checks the locally executed build and run records;
-run the corresponding regression first. `graduation` is a
-strict gate: an open requirement blocks completion. Integration CI records the
-matrix alongside executable results so a passing simulation job cannot silently
-promote a stage to complete.
+`coverage-audit` validates the requirement schema and original scenario inventory from a clean checkout. `--validate-evidence` additionally checks the available current-source evidence. `graduation` is a strict gate: an open requirement, missing raw execution product or stale certificate blocks completion. CPU11 and CPU12 graduation also reruns the complete evidence recomputation, including canonical commands, raw positive coverage, exact finite witnesses and their stage-specific formal or measurement gates.
+
+The CPU11/CPU12 CI jobs execute the full canonical campaigns, regenerate the reports and certificates, bind requirement rows only after every gate passes, and require `make graduation`. CI archives the underlying results and coverage together with formal models/logs/witnesses where applicable. Other stages retain their explicitly reported status; a successful simulation job alone does not promote them to complete.
 
 ## Evidence rules
 
@@ -82,3 +82,9 @@ The standalone unit suites test reduced resource configurations and artificial
 collision timing. Full-core suites use actual instruction bytes, the independent
 SystemVerilog ISA model, and the inherited coherent software. Those layers
 answer different questions and both remain required.
+
+## Completion scope and metadata
+
+CPU11 has 15 checked applicable rows and one original optional exclusion; CPU12 has all 17 rows checked. Their [qualification method](cpu11-cpu12-qualification.md) preserves the original baseline runs and acceptance contracts, requires the original UVM coverage sources, and validates each positive matrix run independently. CPU11's bounded proof gate and CPU12's inherited/measurement gates remain distinct from ordinary-bin closure.
+
+A finite `graduation_status: checked` records that these declared obligations passed. The curriculum's broader `verification_closure: not_claimed` remains unchanged: arbitrary-program correctness, unbounded proof, external certification, OS boot and physical signoff need their own evidence.

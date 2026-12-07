@@ -96,7 +96,7 @@ def main() -> int:
                      'CPU11-V002': ['accepted_prefix'], 'CPU11-V012': ['retirement_fault_lane', 'accepted_prefix']}.get(row['id'])
             if names:
                 row['partial_interaction_evidence'] = [{'path': str(output.relative_to(ROOT)), 'matrices': names,
-                    'detail': 'Executed bounded products/marginals only; the complete original mandatory interaction remains open.'}]
+                    'detail': 'Executed bounded products/marginals only; this subset report does not establish the complete original mandatory interaction.'}]
         requirements_path.write_text(json.dumps(requirements, indent=2) + '\n')
         print(f'PASS CPU11 unit witnesses: {len(cells)} measured cells, both seeds, six validated canonical runs; full requirement closure not claimed')
         return 0

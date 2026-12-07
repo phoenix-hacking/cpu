@@ -2269,6 +2269,1173 @@
           "witness_source": "cores/cpu12/tb/cpu12_frontend_owner_matrix_tb.sv"
         }
       ]
+    },
+    "CPU12-V001": {
+      "interaction": "Occupancy \u00d7 each cursor relation \u00d7 wrap \u00d7 backpressure source.",
+      "groups": [
+        {
+          "name": "joint-cursors",
+          "description": "One simultaneous pre-edge snapshot checks the complete ordered R/D/F/P pattern: bits are (R<D,D<F,F<P), with R the oldest live identity, D the oldest undelivered identity, F the oldest undelivered identity with an unfinished two-candidate scan, and P the next allocation identity. Empty cursors use P. Every expected identity, reference, completed scan and wrap is reconstructed from accepted public events. Scanner capacity is independently checked against accepted physical transport records; successful demand-page authority comes from the selected accepted response. Physical wrap includes same-slot search-around (new slot <= previous slot). Each pressure names actual withheld work and may coexist with another pressure. Normal progression and genuine correction/cancellation transients are included. Legal exclusions are derived for the actual cold-reset FTQ8/BACKING4 tier in owner-matrix.md; no queue, cursor or reference state is deposited.",
+          "axes": {
+            "occupancy": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8"
+            ],
+            "pattern": [
+              "000",
+              "001",
+              "010",
+              "011",
+              "100",
+              "101",
+              "110",
+              "111"
+            ],
+            "wrap": [
+              "0",
+              "1"
+            ],
+            "backpressure": [
+              "fetch",
+              "provider",
+              "dispatch",
+              "retirement"
+            ]
+          },
+          "exclusions": [
+            {
+              "cell": "occupancy=0,pattern=000,wrap=0,backpressure=dispatch",
+              "reason": "A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=000,wrap=0,backpressure=retirement",
+              "reason": "A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=000,wrap=1,backpressure=dispatch",
+              "reason": "A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=000,wrap=1,backpressure=retirement",
+              "reason": "A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=001,wrap=0,backpressure=fetch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=001,wrap=0,backpressure=provider",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=001,wrap=0,backpressure=dispatch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=001,wrap=0,backpressure=retirement",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=001,wrap=1,backpressure=fetch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=001,wrap=1,backpressure=provider",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=001,wrap=1,backpressure=dispatch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=001,wrap=1,backpressure=retirement",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=010,wrap=0,backpressure=fetch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=010,wrap=0,backpressure=provider",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=010,wrap=0,backpressure=dispatch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=010,wrap=0,backpressure=retirement",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=010,wrap=1,backpressure=fetch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=010,wrap=1,backpressure=provider",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=010,wrap=1,backpressure=dispatch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=010,wrap=1,backpressure=retirement",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=011,wrap=0,backpressure=fetch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=011,wrap=0,backpressure=provider",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=011,wrap=0,backpressure=dispatch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=011,wrap=0,backpressure=retirement",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=011,wrap=1,backpressure=fetch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=011,wrap=1,backpressure=provider",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=011,wrap=1,backpressure=dispatch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=011,wrap=1,backpressure=retirement",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=100,wrap=0,backpressure=fetch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=100,wrap=0,backpressure=provider",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=100,wrap=0,backpressure=dispatch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=100,wrap=0,backpressure=retirement",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=100,wrap=1,backpressure=fetch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=100,wrap=1,backpressure=provider",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=100,wrap=1,backpressure=dispatch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=100,wrap=1,backpressure=retirement",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=101,wrap=0,backpressure=fetch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=101,wrap=0,backpressure=provider",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=101,wrap=0,backpressure=dispatch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=101,wrap=0,backpressure=retirement",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=101,wrap=1,backpressure=fetch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=101,wrap=1,backpressure=provider",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=101,wrap=1,backpressure=dispatch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=101,wrap=1,backpressure=retirement",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=110,wrap=0,backpressure=fetch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=110,wrap=0,backpressure=provider",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=110,wrap=0,backpressure=dispatch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=110,wrap=0,backpressure=retirement",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=110,wrap=1,backpressure=fetch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=110,wrap=1,backpressure=provider",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=110,wrap=1,backpressure=dispatch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=110,wrap=1,backpressure=retirement",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=111,wrap=0,backpressure=fetch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=111,wrap=0,backpressure=provider",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=111,wrap=0,backpressure=dispatch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=111,wrap=0,backpressure=retirement",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=111,wrap=1,backpressure=fetch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=111,wrap=1,backpressure=provider",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero."
+            },
+            {
+              "cell": "occupancy=0,pattern=111,wrap=1,backpressure=dispatch",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=0,pattern=111,wrap=1,backpressure=retirement",
+              "reason": "At zero live FTQ occupancy R, D and F all equal the next-allocation sentinel P, so every joint relation bit must be zero. A queued dispatch or retained backend retirement owner necessarily holds a live FTQ reference; that stalled boundary cannot coexist with zero occupancy in this non-interrupt fixture."
+            },
+            {
+              "cell": "occupancy=1,pattern=000,wrap=0,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=1,pattern=000,wrap=0,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=1,pattern=000,wrap=0,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=1,pattern=000,wrap=0,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=1,pattern=000,wrap=1,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=1,pattern=000,wrap=1,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=1,pattern=000,wrap=1,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=1,pattern=000,wrap=1,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=1,pattern=011,wrap=0,backpressure=fetch",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=011,wrap=0,backpressure=provider",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=011,wrap=0,backpressure=dispatch",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=011,wrap=0,backpressure=retirement",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=011,wrap=1,backpressure=fetch",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=011,wrap=1,backpressure=provider",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=011,wrap=1,backpressure=dispatch",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=011,wrap=1,backpressure=retirement",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=101,wrap=0,backpressure=fetch",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=101,wrap=0,backpressure=provider",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=101,wrap=0,backpressure=dispatch",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=101,wrap=0,backpressure=retirement",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=101,wrap=1,backpressure=fetch",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=101,wrap=1,backpressure=provider",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=101,wrap=1,backpressure=dispatch",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=101,wrap=1,backpressure=retirement",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=110,wrap=0,backpressure=fetch",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=110,wrap=0,backpressure=provider",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=110,wrap=0,backpressure=dispatch",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=110,wrap=0,backpressure=retirement",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=110,wrap=1,backpressure=fetch",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=110,wrap=1,backpressure=provider",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=110,wrap=1,backpressure=dispatch",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=110,wrap=1,backpressure=retirement",
+              "reason": "The joint pattern contains 2 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=111,wrap=0,backpressure=fetch",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=111,wrap=0,backpressure=provider",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=111,wrap=0,backpressure=dispatch",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=111,wrap=0,backpressure=retirement",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=111,wrap=1,backpressure=fetch",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=111,wrap=1,backpressure=provider",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=111,wrap=1,backpressure=dispatch",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=1,pattern=111,wrap=1,backpressure=retirement",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 1 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=2,pattern=000,wrap=0,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=2,pattern=000,wrap=0,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=2,pattern=000,wrap=0,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=2,pattern=000,wrap=0,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=2,pattern=000,wrap=1,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=2,pattern=000,wrap=1,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=2,pattern=000,wrap=1,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=2,pattern=000,wrap=1,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=2,pattern=111,wrap=0,backpressure=fetch",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 2 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=2,pattern=111,wrap=0,backpressure=provider",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 2 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=2,pattern=111,wrap=0,backpressure=dispatch",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 2 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=2,pattern=111,wrap=0,backpressure=retirement",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 2 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=2,pattern=111,wrap=1,backpressure=fetch",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 2 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=2,pattern=111,wrap=1,backpressure=provider",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 2 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=2,pattern=111,wrap=1,backpressure=dispatch",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 2 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=2,pattern=111,wrap=1,backpressure=retirement",
+              "reason": "The joint pattern contains 3 strict identity intervals, each requiring a distinct live region; occupancy 2 cannot supply those owners."
+            },
+            {
+              "cell": "occupancy=3,pattern=000,wrap=0,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=3,pattern=000,wrap=0,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=3,pattern=000,wrap=0,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=3,pattern=000,wrap=0,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=3,pattern=000,wrap=1,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=3,pattern=000,wrap=1,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=3,pattern=000,wrap=1,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=3,pattern=000,wrap=1,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=4,pattern=000,wrap=0,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=4,pattern=000,wrap=0,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=4,pattern=000,wrap=0,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=4,pattern=000,wrap=0,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=4,pattern=000,wrap=1,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=4,pattern=000,wrap=1,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=4,pattern=000,wrap=1,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=4,pattern=000,wrap=1,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=5,pattern=000,wrap=0,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=5,pattern=000,wrap=0,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=5,pattern=000,wrap=0,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=5,pattern=000,wrap=0,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=5,pattern=000,wrap=1,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=5,pattern=000,wrap=1,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=5,pattern=000,wrap=1,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=5,pattern=000,wrap=1,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=6,pattern=000,wrap=0,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=6,pattern=000,wrap=0,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=6,pattern=000,wrap=0,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=6,pattern=000,wrap=0,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=6,pattern=000,wrap=1,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=6,pattern=000,wrap=1,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=6,pattern=000,wrap=1,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=6,pattern=000,wrap=1,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=6,pattern=010,wrap=0,backpressure=fetch",
+              "reason": "In this cold-reset BACKING4 tier, no physical wrap limits total allocations A to eight. The correction needed to exceed five scanned live regions itself frees one, leaving at most one prior release. Its retained prefix requires at least 2*(i-1) scans, while its accepted four-cycle lookup and the initial lack of demand-page authority permit at most i+1; for the smallest possible i=5 that is eight required versus six available. Earlier cancellation cannot bypass the eager-release budget. See the full timing derivation in owner-matrix.md."
+            },
+            {
+              "cell": "occupancy=6,pattern=010,wrap=0,backpressure=provider",
+              "reason": "In this cold-reset BACKING4 tier, no physical wrap limits total allocations A to eight. The correction needed to exceed five scanned live regions itself frees one, leaving at most one prior release. Its retained prefix requires at least 2*(i-1) scans, while its accepted four-cycle lookup and the initial lack of demand-page authority permit at most i+1; for the smallest possible i=5 that is eight required versus six available. Earlier cancellation cannot bypass the eager-release budget. See the full timing derivation in owner-matrix.md."
+            },
+            {
+              "cell": "occupancy=6,pattern=010,wrap=0,backpressure=dispatch",
+              "reason": "In this cold-reset BACKING4 tier, no physical wrap limits total allocations A to eight. The correction needed to exceed five scanned live regions itself frees one, leaving at most one prior release. Its retained prefix requires at least 2*(i-1) scans, while its accepted four-cycle lookup and the initial lack of demand-page authority permit at most i+1; for the smallest possible i=5 that is eight required versus six available. Earlier cancellation cannot bypass the eager-release budget. See the full timing derivation in owner-matrix.md."
+            },
+            {
+              "cell": "occupancy=6,pattern=010,wrap=0,backpressure=retirement",
+              "reason": "In this cold-reset BACKING4 tier, no physical wrap limits total allocations A to eight. The correction needed to exceed five scanned live regions itself frees one, leaving at most one prior release. Its retained prefix requires at least 2*(i-1) scans, while its accepted four-cycle lookup and the initial lack of demand-page authority permit at most i+1; for the smallest possible i=5 that is eight required versus six available. Earlier cancellation cannot bypass the eager-release budget. See the full timing derivation in owner-matrix.md."
+            },
+            {
+              "cell": "occupancy=7,pattern=000,wrap=0,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=7,pattern=000,wrap=0,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=7,pattern=000,wrap=0,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=7,pattern=000,wrap=0,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=7,pattern=000,wrap=1,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=7,pattern=000,wrap=1,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=7,pattern=000,wrap=1,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=7,pattern=000,wrap=1,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=7,pattern=010,wrap=0,backpressure=fetch",
+              "reason": "In this cold-reset BACKING4 tier, no physical wrap limits total allocations A to eight. The correction needed to exceed five scanned live regions itself frees one, leaving at most one prior release. Its retained prefix requires at least 2*(i-1) scans, while its accepted four-cycle lookup and the initial lack of demand-page authority permit at most i+1; for the smallest possible i=5 that is eight required versus six available. Earlier cancellation cannot bypass the eager-release budget. See the full timing derivation in owner-matrix.md."
+            },
+            {
+              "cell": "occupancy=7,pattern=010,wrap=0,backpressure=provider",
+              "reason": "In this cold-reset BACKING4 tier, no physical wrap limits total allocations A to eight. The correction needed to exceed five scanned live regions itself frees one, leaving at most one prior release. Its retained prefix requires at least 2*(i-1) scans, while its accepted four-cycle lookup and the initial lack of demand-page authority permit at most i+1; for the smallest possible i=5 that is eight required versus six available. Earlier cancellation cannot bypass the eager-release budget. See the full timing derivation in owner-matrix.md."
+            },
+            {
+              "cell": "occupancy=7,pattern=010,wrap=0,backpressure=dispatch",
+              "reason": "In this cold-reset BACKING4 tier, no physical wrap limits total allocations A to eight. The correction needed to exceed five scanned live regions itself frees one, leaving at most one prior release. Its retained prefix requires at least 2*(i-1) scans, while its accepted four-cycle lookup and the initial lack of demand-page authority permit at most i+1; for the smallest possible i=5 that is eight required versus six available. Earlier cancellation cannot bypass the eager-release budget. See the full timing derivation in owner-matrix.md."
+            },
+            {
+              "cell": "occupancy=7,pattern=010,wrap=0,backpressure=retirement",
+              "reason": "In this cold-reset BACKING4 tier, no physical wrap limits total allocations A to eight. The correction needed to exceed five scanned live regions itself frees one, leaving at most one prior release. Its retained prefix requires at least 2*(i-1) scans, while its accepted four-cycle lookup and the initial lack of demand-page authority permit at most i+1; for the smallest possible i=5 that is eight required versus six available. Earlier cancellation cannot bypass the eager-release budget. See the full timing derivation in owner-matrix.md."
+            },
+            {
+              "cell": "occupancy=8,pattern=000,wrap=0,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=8,pattern=000,wrap=0,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=8,pattern=000,wrap=0,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=8,pattern=000,wrap=0,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=8,pattern=000,wrap=1,backpressure=fetch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=8,pattern=000,wrap=1,backpressure=provider",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=8,pattern=000,wrap=1,backpressure=dispatch",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=8,pattern=000,wrap=1,backpressure=retirement",
+              "reason": "A live FTQ identity is strictly older than P, so R<P and at least one adjacent relation bit must be strict."
+            },
+            {
+              "cell": "occupancy=8,pattern=010,wrap=0,backpressure=fetch",
+              "reason": "R=D<F=P permits at most five scanned uncancelled regions at degree<=4. A correction can add cancelled younger live entries, but eagerly frees one and suppresses allocation on that edge, limiting occupancy to seven. A subsequent allocation creates an unfinished scan and restores F<P."
+            },
+            {
+              "cell": "occupancy=8,pattern=010,wrap=0,backpressure=provider",
+              "reason": "R=D<F=P permits at most five scanned uncancelled regions at degree<=4. A correction can add cancelled younger live entries, but eagerly frees one and suppresses allocation on that edge, limiting occupancy to seven. A subsequent allocation creates an unfinished scan and restores F<P."
+            },
+            {
+              "cell": "occupancy=8,pattern=010,wrap=0,backpressure=dispatch",
+              "reason": "R=D<F=P permits at most five scanned uncancelled regions at degree<=4. A correction can add cancelled younger live entries, but eagerly frees one and suppresses allocation on that edge, limiting occupancy to seven. A subsequent allocation creates an unfinished scan and restores F<P."
+            },
+            {
+              "cell": "occupancy=8,pattern=010,wrap=0,backpressure=retirement",
+              "reason": "R=D<F=P permits at most five scanned uncancelled regions at degree<=4. A correction can add cancelled younger live entries, but eagerly frees one and suppresses allocation on that edge, limiting occupancy to seven. A subsequent allocation creates an unfinished scan and restores F<P."
+            },
+            {
+              "cell": "occupancy=8,pattern=010,wrap=1,backpressure=fetch",
+              "reason": "R=D<F=P permits at most five scanned uncancelled regions at degree<=4. A correction can add cancelled younger live entries, but eagerly frees one and suppresses allocation on that edge, limiting occupancy to seven. A subsequent allocation creates an unfinished scan and restores F<P."
+            },
+            {
+              "cell": "occupancy=8,pattern=010,wrap=1,backpressure=provider",
+              "reason": "R=D<F=P permits at most five scanned uncancelled regions at degree<=4. A correction can add cancelled younger live entries, but eagerly frees one and suppresses allocation on that edge, limiting occupancy to seven. A subsequent allocation creates an unfinished scan and restores F<P."
+            },
+            {
+              "cell": "occupancy=8,pattern=010,wrap=1,backpressure=dispatch",
+              "reason": "R=D<F=P permits at most five scanned uncancelled regions at degree<=4. A correction can add cancelled younger live entries, but eagerly frees one and suppresses allocation on that edge, limiting occupancy to seven. A subsequent allocation creates an unfinished scan and restores F<P."
+            },
+            {
+              "cell": "occupancy=8,pattern=010,wrap=1,backpressure=retirement",
+              "reason": "R=D<F=P permits at most five scanned uncancelled regions at degree<=4. A correction can add cancelled younger live entries, but eagerly frees one and suppresses allocation on that edge, limiting occupancy to seven. A subsequent allocation creates an unfinished scan and restores F<P."
+            }
+          ],
+          "cells": [
+            "occupancy=0,pattern=000,wrap=0,backpressure=fetch",
+            "occupancy=0,pattern=000,wrap=0,backpressure=provider",
+            "occupancy=0,pattern=000,wrap=1,backpressure=fetch",
+            "occupancy=0,pattern=000,wrap=1,backpressure=provider",
+            "occupancy=1,pattern=001,wrap=0,backpressure=fetch",
+            "occupancy=1,pattern=001,wrap=0,backpressure=provider",
+            "occupancy=1,pattern=001,wrap=0,backpressure=dispatch",
+            "occupancy=1,pattern=001,wrap=0,backpressure=retirement",
+            "occupancy=1,pattern=001,wrap=1,backpressure=fetch",
+            "occupancy=1,pattern=001,wrap=1,backpressure=provider",
+            "occupancy=1,pattern=001,wrap=1,backpressure=dispatch",
+            "occupancy=1,pattern=001,wrap=1,backpressure=retirement",
+            "occupancy=1,pattern=010,wrap=0,backpressure=fetch",
+            "occupancy=1,pattern=010,wrap=0,backpressure=provider",
+            "occupancy=1,pattern=010,wrap=0,backpressure=dispatch",
+            "occupancy=1,pattern=010,wrap=0,backpressure=retirement",
+            "occupancy=1,pattern=010,wrap=1,backpressure=fetch",
+            "occupancy=1,pattern=010,wrap=1,backpressure=provider",
+            "occupancy=1,pattern=010,wrap=1,backpressure=dispatch",
+            "occupancy=1,pattern=010,wrap=1,backpressure=retirement",
+            "occupancy=1,pattern=100,wrap=0,backpressure=fetch",
+            "occupancy=1,pattern=100,wrap=0,backpressure=provider",
+            "occupancy=1,pattern=100,wrap=0,backpressure=dispatch",
+            "occupancy=1,pattern=100,wrap=0,backpressure=retirement",
+            "occupancy=1,pattern=100,wrap=1,backpressure=fetch",
+            "occupancy=1,pattern=100,wrap=1,backpressure=provider",
+            "occupancy=1,pattern=100,wrap=1,backpressure=dispatch",
+            "occupancy=1,pattern=100,wrap=1,backpressure=retirement",
+            "occupancy=2,pattern=001,wrap=0,backpressure=fetch",
+            "occupancy=2,pattern=001,wrap=0,backpressure=provider",
+            "occupancy=2,pattern=001,wrap=0,backpressure=dispatch",
+            "occupancy=2,pattern=001,wrap=0,backpressure=retirement",
+            "occupancy=2,pattern=001,wrap=1,backpressure=fetch",
+            "occupancy=2,pattern=001,wrap=1,backpressure=provider",
+            "occupancy=2,pattern=001,wrap=1,backpressure=dispatch",
+            "occupancy=2,pattern=001,wrap=1,backpressure=retirement",
+            "occupancy=2,pattern=010,wrap=0,backpressure=fetch",
+            "occupancy=2,pattern=010,wrap=0,backpressure=provider",
+            "occupancy=2,pattern=010,wrap=0,backpressure=dispatch",
+            "occupancy=2,pattern=010,wrap=0,backpressure=retirement",
+            "occupancy=2,pattern=010,wrap=1,backpressure=fetch",
+            "occupancy=2,pattern=010,wrap=1,backpressure=provider",
+            "occupancy=2,pattern=010,wrap=1,backpressure=dispatch",
+            "occupancy=2,pattern=010,wrap=1,backpressure=retirement",
+            "occupancy=2,pattern=011,wrap=0,backpressure=fetch",
+            "occupancy=2,pattern=011,wrap=0,backpressure=provider",
+            "occupancy=2,pattern=011,wrap=0,backpressure=dispatch",
+            "occupancy=2,pattern=011,wrap=0,backpressure=retirement",
+            "occupancy=2,pattern=011,wrap=1,backpressure=fetch",
+            "occupancy=2,pattern=011,wrap=1,backpressure=provider",
+            "occupancy=2,pattern=011,wrap=1,backpressure=dispatch",
+            "occupancy=2,pattern=011,wrap=1,backpressure=retirement",
+            "occupancy=2,pattern=100,wrap=0,backpressure=fetch",
+            "occupancy=2,pattern=100,wrap=0,backpressure=provider",
+            "occupancy=2,pattern=100,wrap=0,backpressure=dispatch",
+            "occupancy=2,pattern=100,wrap=0,backpressure=retirement",
+            "occupancy=2,pattern=100,wrap=1,backpressure=fetch",
+            "occupancy=2,pattern=100,wrap=1,backpressure=provider",
+            "occupancy=2,pattern=100,wrap=1,backpressure=dispatch",
+            "occupancy=2,pattern=100,wrap=1,backpressure=retirement",
+            "occupancy=2,pattern=101,wrap=0,backpressure=fetch",
+            "occupancy=2,pattern=101,wrap=0,backpressure=provider",
+            "occupancy=2,pattern=101,wrap=0,backpressure=dispatch",
+            "occupancy=2,pattern=101,wrap=0,backpressure=retirement",
+            "occupancy=2,pattern=101,wrap=1,backpressure=fetch",
+            "occupancy=2,pattern=101,wrap=1,backpressure=provider",
+            "occupancy=2,pattern=101,wrap=1,backpressure=dispatch",
+            "occupancy=2,pattern=101,wrap=1,backpressure=retirement",
+            "occupancy=2,pattern=110,wrap=0,backpressure=fetch",
+            "occupancy=2,pattern=110,wrap=0,backpressure=provider",
+            "occupancy=2,pattern=110,wrap=0,backpressure=dispatch",
+            "occupancy=2,pattern=110,wrap=0,backpressure=retirement",
+            "occupancy=2,pattern=110,wrap=1,backpressure=fetch",
+            "occupancy=2,pattern=110,wrap=1,backpressure=provider",
+            "occupancy=2,pattern=110,wrap=1,backpressure=dispatch",
+            "occupancy=2,pattern=110,wrap=1,backpressure=retirement",
+            "occupancy=3,pattern=001,wrap=0,backpressure=fetch",
+            "occupancy=3,pattern=001,wrap=0,backpressure=provider",
+            "occupancy=3,pattern=001,wrap=0,backpressure=dispatch",
+            "occupancy=3,pattern=001,wrap=0,backpressure=retirement",
+            "occupancy=3,pattern=001,wrap=1,backpressure=fetch",
+            "occupancy=3,pattern=001,wrap=1,backpressure=provider",
+            "occupancy=3,pattern=001,wrap=1,backpressure=dispatch",
+            "occupancy=3,pattern=001,wrap=1,backpressure=retirement",
+            "occupancy=3,pattern=010,wrap=0,backpressure=fetch",
+            "occupancy=3,pattern=010,wrap=0,backpressure=provider",
+            "occupancy=3,pattern=010,wrap=0,backpressure=dispatch",
+            "occupancy=3,pattern=010,wrap=0,backpressure=retirement",
+            "occupancy=3,pattern=010,wrap=1,backpressure=fetch",
+            "occupancy=3,pattern=010,wrap=1,backpressure=provider",
+            "occupancy=3,pattern=010,wrap=1,backpressure=dispatch",
+            "occupancy=3,pattern=010,wrap=1,backpressure=retirement",
+            "occupancy=3,pattern=011,wrap=0,backpressure=fetch",
+            "occupancy=3,pattern=011,wrap=0,backpressure=provider",
+            "occupancy=3,pattern=011,wrap=0,backpressure=dispatch",
+            "occupancy=3,pattern=011,wrap=0,backpressure=retirement",
+            "occupancy=3,pattern=011,wrap=1,backpressure=fetch",
+            "occupancy=3,pattern=011,wrap=1,backpressure=provider",
+            "occupancy=3,pattern=011,wrap=1,backpressure=dispatch",
+            "occupancy=3,pattern=011,wrap=1,backpressure=retirement",
+            "occupancy=3,pattern=100,wrap=0,backpressure=fetch",
+            "occupancy=3,pattern=100,wrap=0,backpressure=provider",
+            "occupancy=3,pattern=100,wrap=0,backpressure=dispatch",
+            "occupancy=3,pattern=100,wrap=0,backpressure=retirement",
+            "occupancy=3,pattern=100,wrap=1,backpressure=fetch",
+            "occupancy=3,pattern=100,wrap=1,backpressure=provider",
+            "occupancy=3,pattern=100,wrap=1,backpressure=dispatch",
+            "occupancy=3,pattern=100,wrap=1,backpressure=retirement",
+            "occupancy=3,pattern=101,wrap=0,backpressure=fetch",
+            "occupancy=3,pattern=101,wrap=0,backpressure=provider",
+            "occupancy=3,pattern=101,wrap=0,backpressure=dispatch",
+            "occupancy=3,pattern=101,wrap=0,backpressure=retirement",
+            "occupancy=3,pattern=101,wrap=1,backpressure=fetch",
+            "occupancy=3,pattern=101,wrap=1,backpressure=provider",
+            "occupancy=3,pattern=101,wrap=1,backpressure=dispatch",
+            "occupancy=3,pattern=101,wrap=1,backpressure=retirement",
+            "occupancy=3,pattern=110,wrap=0,backpressure=fetch",
+            "occupancy=3,pattern=110,wrap=0,backpressure=provider",
+            "occupancy=3,pattern=110,wrap=0,backpressure=dispatch",
+            "occupancy=3,pattern=110,wrap=0,backpressure=retirement",
+            "occupancy=3,pattern=110,wrap=1,backpressure=fetch",
+            "occupancy=3,pattern=110,wrap=1,backpressure=provider",
+            "occupancy=3,pattern=110,wrap=1,backpressure=dispatch",
+            "occupancy=3,pattern=110,wrap=1,backpressure=retirement",
+            "occupancy=3,pattern=111,wrap=0,backpressure=fetch",
+            "occupancy=3,pattern=111,wrap=0,backpressure=provider",
+            "occupancy=3,pattern=111,wrap=0,backpressure=dispatch",
+            "occupancy=3,pattern=111,wrap=0,backpressure=retirement",
+            "occupancy=3,pattern=111,wrap=1,backpressure=fetch",
+            "occupancy=3,pattern=111,wrap=1,backpressure=provider",
+            "occupancy=3,pattern=111,wrap=1,backpressure=dispatch",
+            "occupancy=3,pattern=111,wrap=1,backpressure=retirement",
+            "occupancy=4,pattern=001,wrap=0,backpressure=fetch",
+            "occupancy=4,pattern=001,wrap=0,backpressure=provider",
+            "occupancy=4,pattern=001,wrap=0,backpressure=dispatch",
+            "occupancy=4,pattern=001,wrap=0,backpressure=retirement",
+            "occupancy=4,pattern=001,wrap=1,backpressure=fetch",
+            "occupancy=4,pattern=001,wrap=1,backpressure=provider",
+            "occupancy=4,pattern=001,wrap=1,backpressure=dispatch",
+            "occupancy=4,pattern=001,wrap=1,backpressure=retirement",
+            "occupancy=4,pattern=010,wrap=0,backpressure=fetch",
+            "occupancy=4,pattern=010,wrap=0,backpressure=provider",
+            "occupancy=4,pattern=010,wrap=0,backpressure=dispatch",
+            "occupancy=4,pattern=010,wrap=0,backpressure=retirement",
+            "occupancy=4,pattern=010,wrap=1,backpressure=fetch",
+            "occupancy=4,pattern=010,wrap=1,backpressure=provider",
+            "occupancy=4,pattern=010,wrap=1,backpressure=dispatch",
+            "occupancy=4,pattern=010,wrap=1,backpressure=retirement",
+            "occupancy=4,pattern=011,wrap=0,backpressure=fetch",
+            "occupancy=4,pattern=011,wrap=0,backpressure=provider",
+            "occupancy=4,pattern=011,wrap=0,backpressure=dispatch",
+            "occupancy=4,pattern=011,wrap=0,backpressure=retirement",
+            "occupancy=4,pattern=011,wrap=1,backpressure=fetch",
+            "occupancy=4,pattern=011,wrap=1,backpressure=provider",
+            "occupancy=4,pattern=011,wrap=1,backpressure=dispatch",
+            "occupancy=4,pattern=011,wrap=1,backpressure=retirement",
+            "occupancy=4,pattern=100,wrap=0,backpressure=fetch",
+            "occupancy=4,pattern=100,wrap=0,backpressure=provider",
+            "occupancy=4,pattern=100,wrap=0,backpressure=dispatch",
+            "occupancy=4,pattern=100,wrap=0,backpressure=retirement",
+            "occupancy=4,pattern=100,wrap=1,backpressure=fetch",
+            "occupancy=4,pattern=100,wrap=1,backpressure=provider",
+            "occupancy=4,pattern=100,wrap=1,backpressure=dispatch",
+            "occupancy=4,pattern=100,wrap=1,backpressure=retirement",
+            "occupancy=4,pattern=101,wrap=0,backpressure=fetch",
+            "occupancy=4,pattern=101,wrap=0,backpressure=provider",
+            "occupancy=4,pattern=101,wrap=0,backpressure=dispatch",
+            "occupancy=4,pattern=101,wrap=0,backpressure=retirement",
+            "occupancy=4,pattern=101,wrap=1,backpressure=fetch",
+            "occupancy=4,pattern=101,wrap=1,backpressure=provider",
+            "occupancy=4,pattern=101,wrap=1,backpressure=dispatch",
+            "occupancy=4,pattern=101,wrap=1,backpressure=retirement",
+            "occupancy=4,pattern=110,wrap=0,backpressure=fetch",
+            "occupancy=4,pattern=110,wrap=0,backpressure=provider",
+            "occupancy=4,pattern=110,wrap=0,backpressure=dispatch",
+            "occupancy=4,pattern=110,wrap=0,backpressure=retirement",
+            "occupancy=4,pattern=110,wrap=1,backpressure=fetch",
+            "occupancy=4,pattern=110,wrap=1,backpressure=provider",
+            "occupancy=4,pattern=110,wrap=1,backpressure=dispatch",
+            "occupancy=4,pattern=110,wrap=1,backpressure=retirement",
+            "occupancy=4,pattern=111,wrap=0,backpressure=fetch",
+            "occupancy=4,pattern=111,wrap=0,backpressure=provider",
+            "occupancy=4,pattern=111,wrap=0,backpressure=dispatch",
+            "occupancy=4,pattern=111,wrap=0,backpressure=retirement",
+            "occupancy=4,pattern=111,wrap=1,backpressure=fetch",
+            "occupancy=4,pattern=111,wrap=1,backpressure=provider",
+            "occupancy=4,pattern=111,wrap=1,backpressure=dispatch",
+            "occupancy=4,pattern=111,wrap=1,backpressure=retirement",
+            "occupancy=5,pattern=001,wrap=0,backpressure=fetch",
+            "occupancy=5,pattern=001,wrap=0,backpressure=provider",
+            "occupancy=5,pattern=001,wrap=0,backpressure=dispatch",
+            "occupancy=5,pattern=001,wrap=0,backpressure=retirement",
+            "occupancy=5,pattern=001,wrap=1,backpressure=fetch",
+            "occupancy=5,pattern=001,wrap=1,backpressure=provider",
+            "occupancy=5,pattern=001,wrap=1,backpressure=dispatch",
+            "occupancy=5,pattern=001,wrap=1,backpressure=retirement",
+            "occupancy=5,pattern=010,wrap=0,backpressure=fetch",
+            "occupancy=5,pattern=010,wrap=0,backpressure=provider",
+            "occupancy=5,pattern=010,wrap=0,backpressure=dispatch",
+            "occupancy=5,pattern=010,wrap=0,backpressure=retirement",
+            "occupancy=5,pattern=010,wrap=1,backpressure=fetch",
+            "occupancy=5,pattern=010,wrap=1,backpressure=provider",
+            "occupancy=5,pattern=010,wrap=1,backpressure=dispatch",
+            "occupancy=5,pattern=010,wrap=1,backpressure=retirement",
+            "occupancy=5,pattern=011,wrap=0,backpressure=fetch",
+            "occupancy=5,pattern=011,wrap=0,backpressure=provider",
+            "occupancy=5,pattern=011,wrap=0,backpressure=dispatch",
+            "occupancy=5,pattern=011,wrap=0,backpressure=retirement",
+            "occupancy=5,pattern=011,wrap=1,backpressure=fetch",
+            "occupancy=5,pattern=011,wrap=1,backpressure=provider",
+            "occupancy=5,pattern=011,wrap=1,backpressure=dispatch",
+            "occupancy=5,pattern=011,wrap=1,backpressure=retirement",
+            "occupancy=5,pattern=100,wrap=0,backpressure=fetch",
+            "occupancy=5,pattern=100,wrap=0,backpressure=provider",
+            "occupancy=5,pattern=100,wrap=0,backpressure=dispatch",
+            "occupancy=5,pattern=100,wrap=0,backpressure=retirement",
+            "occupancy=5,pattern=100,wrap=1,backpressure=fetch",
+            "occupancy=5,pattern=100,wrap=1,backpressure=provider",
+            "occupancy=5,pattern=100,wrap=1,backpressure=dispatch",
+            "occupancy=5,pattern=100,wrap=1,backpressure=retirement",
+            "occupancy=5,pattern=101,wrap=0,backpressure=fetch",
+            "occupancy=5,pattern=101,wrap=0,backpressure=provider",
+            "occupancy=5,pattern=101,wrap=0,backpressure=dispatch",
+            "occupancy=5,pattern=101,wrap=0,backpressure=retirement",
+            "occupancy=5,pattern=101,wrap=1,backpressure=fetch",
+            "occupancy=5,pattern=101,wrap=1,backpressure=provider",
+            "occupancy=5,pattern=101,wrap=1,backpressure=dispatch",
+            "occupancy=5,pattern=101,wrap=1,backpressure=retirement",
+            "occupancy=5,pattern=110,wrap=0,backpressure=fetch",
+            "occupancy=5,pattern=110,wrap=0,backpressure=provider",
+            "occupancy=5,pattern=110,wrap=0,backpressure=dispatch",
+            "occupancy=5,pattern=110,wrap=0,backpressure=retirement",
+            "occupancy=5,pattern=110,wrap=1,backpressure=fetch",
+            "occupancy=5,pattern=110,wrap=1,backpressure=provider",
+            "occupancy=5,pattern=110,wrap=1,backpressure=dispatch",
+            "occupancy=5,pattern=110,wrap=1,backpressure=retirement",
+            "occupancy=5,pattern=111,wrap=0,backpressure=fetch",
+            "occupancy=5,pattern=111,wrap=0,backpressure=provider",
+            "occupancy=5,pattern=111,wrap=0,backpressure=dispatch",
+            "occupancy=5,pattern=111,wrap=0,backpressure=retirement",
+            "occupancy=5,pattern=111,wrap=1,backpressure=fetch",
+            "occupancy=5,pattern=111,wrap=1,backpressure=provider",
+            "occupancy=5,pattern=111,wrap=1,backpressure=dispatch",
+            "occupancy=5,pattern=111,wrap=1,backpressure=retirement",
+            "occupancy=6,pattern=001,wrap=0,backpressure=fetch",
+            "occupancy=6,pattern=001,wrap=0,backpressure=provider",
+            "occupancy=6,pattern=001,wrap=0,backpressure=dispatch",
+            "occupancy=6,pattern=001,wrap=0,backpressure=retirement",
+            "occupancy=6,pattern=001,wrap=1,backpressure=fetch",
+            "occupancy=6,pattern=001,wrap=1,backpressure=provider",
+            "occupancy=6,pattern=001,wrap=1,backpressure=dispatch",
+            "occupancy=6,pattern=001,wrap=1,backpressure=retirement",
+            "occupancy=6,pattern=010,wrap=1,backpressure=fetch",
+            "occupancy=6,pattern=010,wrap=1,backpressure=provider",
+            "occupancy=6,pattern=010,wrap=1,backpressure=dispatch",
+            "occupancy=6,pattern=010,wrap=1,backpressure=retirement",
+            "occupancy=6,pattern=011,wrap=0,backpressure=fetch",
+            "occupancy=6,pattern=011,wrap=0,backpressure=provider",
+            "occupancy=6,pattern=011,wrap=0,backpressure=dispatch",
+            "occupancy=6,pattern=011,wrap=0,backpressure=retirement",
+            "occupancy=6,pattern=011,wrap=1,backpressure=fetch",
+            "occupancy=6,pattern=011,wrap=1,backpressure=provider",
+            "occupancy=6,pattern=011,wrap=1,backpressure=dispatch",
+            "occupancy=6,pattern=011,wrap=1,backpressure=retirement",
+            "occupancy=6,pattern=100,wrap=0,backpressure=fetch",
+            "occupancy=6,pattern=100,wrap=0,backpressure=provider",
+            "occupancy=6,pattern=100,wrap=0,backpressure=dispatch",
+            "occupancy=6,pattern=100,wrap=0,backpressure=retirement",
+            "occupancy=6,pattern=100,wrap=1,backpressure=fetch",
+            "occupancy=6,pattern=100,wrap=1,backpressure=provider",
+            "occupancy=6,pattern=100,wrap=1,backpressure=dispatch",
+            "occupancy=6,pattern=100,wrap=1,backpressure=retirement",
+            "occupancy=6,pattern=101,wrap=0,backpressure=fetch",
+            "occupancy=6,pattern=101,wrap=0,backpressure=provider",
+            "occupancy=6,pattern=101,wrap=0,backpressure=dispatch",
+            "occupancy=6,pattern=101,wrap=0,backpressure=retirement",
+            "occupancy=6,pattern=101,wrap=1,backpressure=fetch",
+            "occupancy=6,pattern=101,wrap=1,backpressure=provider",
+            "occupancy=6,pattern=101,wrap=1,backpressure=dispatch",
+            "occupancy=6,pattern=101,wrap=1,backpressure=retirement",
+            "occupancy=6,pattern=110,wrap=0,backpressure=fetch",
+            "occupancy=6,pattern=110,wrap=0,backpressure=provider",
+            "occupancy=6,pattern=110,wrap=0,backpressure=dispatch",
+            "occupancy=6,pattern=110,wrap=0,backpressure=retirement",
+            "occupancy=6,pattern=110,wrap=1,backpressure=fetch",
+            "occupancy=6,pattern=110,wrap=1,backpressure=provider",
+            "occupancy=6,pattern=110,wrap=1,backpressure=dispatch",
+            "occupancy=6,pattern=110,wrap=1,backpressure=retirement",
+            "occupancy=6,pattern=111,wrap=0,backpressure=fetch",
+            "occupancy=6,pattern=111,wrap=0,backpressure=provider",
+            "occupancy=6,pattern=111,wrap=0,backpressure=dispatch",
+            "occupancy=6,pattern=111,wrap=0,backpressure=retirement",
+            "occupancy=6,pattern=111,wrap=1,backpressure=fetch",
+            "occupancy=6,pattern=111,wrap=1,backpressure=provider",
+            "occupancy=6,pattern=111,wrap=1,backpressure=dispatch",
+            "occupancy=6,pattern=111,wrap=1,backpressure=retirement",
+            "occupancy=7,pattern=001,wrap=0,backpressure=fetch",
+            "occupancy=7,pattern=001,wrap=0,backpressure=provider",
+            "occupancy=7,pattern=001,wrap=0,backpressure=dispatch",
+            "occupancy=7,pattern=001,wrap=0,backpressure=retirement",
+            "occupancy=7,pattern=001,wrap=1,backpressure=fetch",
+            "occupancy=7,pattern=001,wrap=1,backpressure=provider",
+            "occupancy=7,pattern=001,wrap=1,backpressure=dispatch",
+            "occupancy=7,pattern=001,wrap=1,backpressure=retirement",
+            "occupancy=7,pattern=010,wrap=1,backpressure=fetch",
+            "occupancy=7,pattern=010,wrap=1,backpressure=provider",
+            "occupancy=7,pattern=010,wrap=1,backpressure=dispatch",
+            "occupancy=7,pattern=010,wrap=1,backpressure=retirement",
+            "occupancy=7,pattern=011,wrap=0,backpressure=fetch",
+            "occupancy=7,pattern=011,wrap=0,backpressure=provider",
+            "occupancy=7,pattern=011,wrap=0,backpressure=dispatch",
+            "occupancy=7,pattern=011,wrap=0,backpressure=retirement",
+            "occupancy=7,pattern=011,wrap=1,backpressure=fetch",
+            "occupancy=7,pattern=011,wrap=1,backpressure=provider",
+            "occupancy=7,pattern=011,wrap=1,backpressure=dispatch",
+            "occupancy=7,pattern=011,wrap=1,backpressure=retirement",
+            "occupancy=7,pattern=100,wrap=0,backpressure=fetch",
+            "occupancy=7,pattern=100,wrap=0,backpressure=provider",
+            "occupancy=7,pattern=100,wrap=0,backpressure=dispatch",
+            "occupancy=7,pattern=100,wrap=0,backpressure=retirement",
+            "occupancy=7,pattern=100,wrap=1,backpressure=fetch",
+            "occupancy=7,pattern=100,wrap=1,backpressure=provider",
+            "occupancy=7,pattern=100,wrap=1,backpressure=dispatch",
+            "occupancy=7,pattern=100,wrap=1,backpressure=retirement",
+            "occupancy=7,pattern=101,wrap=0,backpressure=fetch",
+            "occupancy=7,pattern=101,wrap=0,backpressure=provider",
+            "occupancy=7,pattern=101,wrap=0,backpressure=dispatch",
+            "occupancy=7,pattern=101,wrap=0,backpressure=retirement",
+            "occupancy=7,pattern=101,wrap=1,backpressure=fetch",
+            "occupancy=7,pattern=101,wrap=1,backpressure=provider",
+            "occupancy=7,pattern=101,wrap=1,backpressure=dispatch",
+            "occupancy=7,pattern=101,wrap=1,backpressure=retirement",
+            "occupancy=7,pattern=110,wrap=0,backpressure=fetch",
+            "occupancy=7,pattern=110,wrap=0,backpressure=provider",
+            "occupancy=7,pattern=110,wrap=0,backpressure=dispatch",
+            "occupancy=7,pattern=110,wrap=0,backpressure=retirement",
+            "occupancy=7,pattern=110,wrap=1,backpressure=fetch",
+            "occupancy=7,pattern=110,wrap=1,backpressure=provider",
+            "occupancy=7,pattern=110,wrap=1,backpressure=dispatch",
+            "occupancy=7,pattern=110,wrap=1,backpressure=retirement",
+            "occupancy=7,pattern=111,wrap=0,backpressure=fetch",
+            "occupancy=7,pattern=111,wrap=0,backpressure=provider",
+            "occupancy=7,pattern=111,wrap=0,backpressure=dispatch",
+            "occupancy=7,pattern=111,wrap=0,backpressure=retirement",
+            "occupancy=7,pattern=111,wrap=1,backpressure=fetch",
+            "occupancy=7,pattern=111,wrap=1,backpressure=provider",
+            "occupancy=7,pattern=111,wrap=1,backpressure=dispatch",
+            "occupancy=7,pattern=111,wrap=1,backpressure=retirement",
+            "occupancy=8,pattern=001,wrap=0,backpressure=fetch",
+            "occupancy=8,pattern=001,wrap=0,backpressure=provider",
+            "occupancy=8,pattern=001,wrap=0,backpressure=dispatch",
+            "occupancy=8,pattern=001,wrap=0,backpressure=retirement",
+            "occupancy=8,pattern=001,wrap=1,backpressure=fetch",
+            "occupancy=8,pattern=001,wrap=1,backpressure=provider",
+            "occupancy=8,pattern=001,wrap=1,backpressure=dispatch",
+            "occupancy=8,pattern=001,wrap=1,backpressure=retirement",
+            "occupancy=8,pattern=011,wrap=0,backpressure=fetch",
+            "occupancy=8,pattern=011,wrap=0,backpressure=provider",
+            "occupancy=8,pattern=011,wrap=0,backpressure=dispatch",
+            "occupancy=8,pattern=011,wrap=0,backpressure=retirement",
+            "occupancy=8,pattern=011,wrap=1,backpressure=fetch",
+            "occupancy=8,pattern=011,wrap=1,backpressure=provider",
+            "occupancy=8,pattern=011,wrap=1,backpressure=dispatch",
+            "occupancy=8,pattern=011,wrap=1,backpressure=retirement",
+            "occupancy=8,pattern=100,wrap=0,backpressure=fetch",
+            "occupancy=8,pattern=100,wrap=0,backpressure=provider",
+            "occupancy=8,pattern=100,wrap=0,backpressure=dispatch",
+            "occupancy=8,pattern=100,wrap=0,backpressure=retirement",
+            "occupancy=8,pattern=100,wrap=1,backpressure=fetch",
+            "occupancy=8,pattern=100,wrap=1,backpressure=provider",
+            "occupancy=8,pattern=100,wrap=1,backpressure=dispatch",
+            "occupancy=8,pattern=100,wrap=1,backpressure=retirement",
+            "occupancy=8,pattern=101,wrap=0,backpressure=fetch",
+            "occupancy=8,pattern=101,wrap=0,backpressure=provider",
+            "occupancy=8,pattern=101,wrap=0,backpressure=dispatch",
+            "occupancy=8,pattern=101,wrap=0,backpressure=retirement",
+            "occupancy=8,pattern=101,wrap=1,backpressure=fetch",
+            "occupancy=8,pattern=101,wrap=1,backpressure=provider",
+            "occupancy=8,pattern=101,wrap=1,backpressure=dispatch",
+            "occupancy=8,pattern=101,wrap=1,backpressure=retirement",
+            "occupancy=8,pattern=110,wrap=0,backpressure=fetch",
+            "occupancy=8,pattern=110,wrap=0,backpressure=provider",
+            "occupancy=8,pattern=110,wrap=0,backpressure=dispatch",
+            "occupancy=8,pattern=110,wrap=0,backpressure=retirement",
+            "occupancy=8,pattern=110,wrap=1,backpressure=fetch",
+            "occupancy=8,pattern=110,wrap=1,backpressure=provider",
+            "occupancy=8,pattern=110,wrap=1,backpressure=dispatch",
+            "occupancy=8,pattern=110,wrap=1,backpressure=retirement",
+            "occupancy=8,pattern=111,wrap=0,backpressure=fetch",
+            "occupancy=8,pattern=111,wrap=0,backpressure=provider",
+            "occupancy=8,pattern=111,wrap=0,backpressure=dispatch",
+            "occupancy=8,pattern=111,wrap=0,backpressure=retirement",
+            "occupancy=8,pattern=111,wrap=1,backpressure=fetch",
+            "occupancy=8,pattern=111,wrap=1,backpressure=provider",
+            "occupancy=8,pattern=111,wrap=1,backpressure=dispatch",
+            "occupancy=8,pattern=111,wrap=1,backpressure=retirement"
+          ],
+          "runs": [
+            "owner-cursors-seed-1",
+            "owner-cursors-seed-42"
+          ],
+          "witness_source": "cores/cpu12/tb/cpu12_frontend_owner_matrix_tb.sv"
+        }
+      ]
     }
   }
 }

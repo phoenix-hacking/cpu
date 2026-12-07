@@ -35,6 +35,55 @@ the relevant actual execution and independent checks have succeeded. The
 source-bound reports distinguish the local products from natural execution;
 no local product replaces the inherited full-core suite.
 
+## Joint cursors and accepted backing owners
+
+The V001 product observes all four cursors on the same pre-edge snapshot.
+R is the oldest live FTQ identity, D the oldest undelivered identity, F the
+oldest undelivered identity whose two candidate scans have not finished, and
+P the next allocation identity. Each empty cursor uses P. The independent
+event ledger reconstructs the complete relation pattern `(R<D, D<F, F<P)`
+and crosses it with live occupancy, physical wrap and an actual stalled fetch,
+provider, dispatch or retirement boundary. Pairwise comparisons do not replace
+this joint product. A selected physical slot less than or equal to the last
+allocated slot records circular search wrap, including same-slot reuse.
+
+The scan model consumes actual candidate observations, accepted responses,
+page authority and physical ownership. It independently binds the reported
+flight count to the accepted transport ledger. Passive comparisons with the
+RTL state verify this event reconstruction; they cannot create a witness.
+Pressure means a real offered request held by ready, a mature accepted
+provider obligation deliberately withheld, an actual blocked dispatch offer,
+or the oldest uncommitted backend owner ready to retire while commit is held.
+
+There are 396 legal joint cells. The difficult `010` pattern means that the
+oldest live owner is still undelivered but every remaining undelivered region
+has finished scanning. A real construction retains four JAL owners while four
+younger regions finish their scans, retires that exact prefix, accepts and
+scans a fifth region, and then observes its actual backing correction cancel
+three younger regions. The immediate free leaves seven owners; one further
+reclaim leaves six. Four compressed instructions in the oldest partial region
+supply real queued or backend references for dispatch/retirement pressure.
+The [owner-matrix analysis](owner-matrix.md) gives the structural and
+latency-four cold-history reasons for excluded cases. Driver timeouts are not
+used to establish impossibility.
+
+V003 compiles eight distinct backing latencies, one through eight. The 203
+legal cells comprise 157 agreement, beneficial/harmful override and
+recovery-stale cells plus 46 consumed-stale cells. Every selected response has
+an actual accepted token, epoch, PC and compiled due cycle. Younger depth is
+the live owner count on the return edge, and reuse requires an actual new
+owner in the same physical slot. Legal predictor table preparation controls
+the prediction class; it never deposits an FTQ owner or a pipeline response.
+
+Consumed-stale cases first create an actual decoded reference. The retained
+case checks that the older response cannot change subsequent dispatch; the
+reuse case executes, resolves and retires the old target before replacing its
+physical slot, while preserving real younger owners. Recovery-stale cases
+instead apply an actual recovery before the old return. Both must leave the
+current owner and control flow intact. Class/latency/reuse/depth combinations
+that cannot fit the accepted-lookup, decode, retirement and replacement timing
+are explicitly excluded in the same complete latency groups.
+
 ## Four-lane layout and omitted controls
 
 The layout product contains 6,144 legal tuples: all sixteen length patterns,
@@ -144,7 +193,9 @@ prediction disabled/enabled, and fixed external response delays 0/7/31, with
 both canonical seeds. Every retirement is checked by the independent SV ISA
 model. Complete emitted CSR, integer/FP register and architectural byte states
 are compared across timing and frontend configurations; only `mcycle` is
-normalized.
+normalized. The raw retirement-record count includes the one checked terminal
+trap. Architectural IPC excludes that terminal event; the original event
+count is retained as a separate observation.
 
 `report-frontend-experiments.py` keeps these actual-core observations separate
 from eight predictor-only traces and their exact outcome denominators. It

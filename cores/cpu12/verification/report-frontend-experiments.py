@@ -144,10 +144,15 @@ def recompute():
                 require(key not in observed, f'{name}: duplicate measured tuple {key}')
                 require(row['ftq'] == ftq and row['prefetch'] == prefetch and row['seed'] == seed and row['variant'] == 0,
                         f'{name}: measured configuration differs from compiled configuration')
-                require(row['cycles'] > 0 and row['retired'] > 0 and row['requests'] > 0, f'{name}: vacuous measurement')
+                require(row['cycles'] > 0 and row['retired'] > 1 and row['requests'] > 0, f'{name}: vacuous measurement')
                 require(row['max_ftq'] <= ftq, f'{name}: impossible FTQ occupancy')
                 require(prefetch != 0 or row['prefetch_requests'] == 0, f'{name}: disabled prefetch generated a request')
-                row['ipc'] = row['retired'] / row['cycles']
+                # The SV fixture counts every checked retirement record and
+                # stops at its one validated terminal trap. That final record
+                # is not an architecturally retired instruction.
+                row['architectural_instructions'] = row['retired'] - 1
+                row['ipc'] = row['architectural_instructions'] / row['cycles']
+                row['retirement_event_rate'] = row['retired'] / row['cycles']
                 observed[key] = row
             elif line.startswith('CPU12_ARCH '):
                 key, state = architecture(line.partition(' ')[2]);require(key not in arch, f'{name}: duplicate state {key}');arch[key] = state
@@ -157,6 +162,8 @@ def recompute():
                 f'{name}: expected every workload/prediction/latency observation and full snapshot')
         for key in sorted(expected):
             profile, prediction, latency = key
+            require(observed[key]['retired'] == int(arch[key]['order'], 16),
+                    f'{name}: measurement retirement count differs from its checked architectural snapshot')
             full_key = f'workload={profile},ftq={ftq},prefetch={prefetch},prediction={prediction},latency={latency},seed={seed}'
             measurements[full_key] = observed[key]
             snapshot = {'state': arch[key], 'memory': mem[key]}
@@ -206,6 +213,11 @@ def recompute():
                 'compared': ['complete normalized exposed CSR state', 'all 32 integer and 32 FP registers', 'exact architectural byte map', 'terminal PC and retirement count'],
                 'normalization': 'Only mcycle; every retirement is separately compared with the independent SV ISA model.'},
             'memory_timing': 'Every accepted external response receives exactly 0,7,31 modeled delay cycles; request stalls use the same seeded generator per workload.',
+            'counter_conventions': {
+                'retired': 'Checked retirement records, including the single validated terminal trap in each program.',
+                'architectural_instructions': 'retired minus the single terminal trap; the SV fixture rejects every earlier trap.',
+                'ipc': 'architectural_instructions divided by observed cycles; cycles include terminal-trap processing.',
+                'retirement_event_rate': 'All checked retirement records divided by observed cycles; distinct from architectural IPC.'},
             'measurements': measurements, 'predictor_only': predictor, 'predictor_trace_catalog': PREDICTOR_TRACES, 'runs': runs,
             'limits': 'These are bounded RTL simulator measurements, not silicon frequency/area/power estimates. Predictor-only accuracy and full-core IPC are reported separately.',
             'reproduce': 'python3 cores/cpu12/verification/report-frontend-experiments.py'}

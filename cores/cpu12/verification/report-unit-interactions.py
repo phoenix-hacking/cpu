@@ -140,7 +140,7 @@ def main() -> int:
         ):
             matrices[matrix] = measured_mask(metrics["predictor"], field, labels)
             matrices[matrix].update({"kind": "marginal_states", "runs": ["predictor"],
-                "scope": description + " No joint provider/tag/usefulness/allocation coverage is inferred."})
+                "scope": description + " No joint provider/tag/usefulness/allocation coverage is inferred by this subset report."})
         positive(metrics["predictor"], "backing_context", "saved_context", "metadata", "ras", "indirect")
         epoch_labels = ("held_response_scenario_completed", "response_edge_scenario_completed",
                         "context_code_change_scenario_completed", "stale_refill_observed")
@@ -171,7 +171,7 @@ def main() -> int:
             source_hashes[relative(path)] = digest(path)
         record = {"schema_version": 1, "cpu": 12, "status": "pass", "partial_only": True,
             "full_requirement_closure": False,
-            "scope": "Measured bounded subproducts, marginals and scenario witnesses; all larger mandatory curriculum interaction products remain open.",
+            "scope": "Measured bounded subproducts, marginals and scenario witnesses; this subset report does not establish larger mandatory curriculum interaction products.",
             "defined": len(flat), "hit": sum(value > 0 for value in flat.values()), "unhit": [cell for cell, value in flat.items() if value <= 0],
             "source_hashes": source_hashes, "script_identity": {"path": relative(SCRIPT), "sha256": digest(SCRIPT)},
             "cells": flat, "matrices": matrices, "runs": runs,

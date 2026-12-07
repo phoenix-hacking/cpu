@@ -53,6 +53,11 @@ class ExperimentReporterTests(unittest.TestCase):
 
     def test_complete_product(self):
         r=self.run_report();self.assertEqual((r['defined'],r['hit']),(192,192));self.assertEqual(len(r['measurements']),384);self.assertEqual(r['architectural_equivalence']['matched_groups'],16)
+    def test_ipc_excludes_terminal_trap(self):
+        r=self.run_report();row=r['measurements']['workload=8,ftq=2,prefetch=0,prediction=0,latency=0,seed=1']
+        self.assertEqual(row['architectural_instructions'],3);self.assertEqual(row['ipc'],0.3);self.assertEqual(row['retirement_event_rate'],0.4)
+    def test_measurement_retirement_count_matches_snapshot(self):self.logs[self.base]=self.logs[self.base].replace('retired=4','retired=5',1);self.reject()
+    def test_terminal_trap_alone_is_vacuous(self):self.logs[self.base]=self.logs[self.base].replace('retired=4','retired=1',1);self.reject()
     def test_missing_measurement(self):self.logs[self.base]=self.logs[self.base].replace('CPU12_EXPERIMENT ','REMOVED ',1);self.reject()
     def test_duplicate_measurement(self):self.logs[self.base]+=next(x for x in self.logs[self.base].splitlines()if x.startswith('CPU12_EXPERIMENT'))+'\n';self.reject()
     def test_missing_architecture(self):self.logs[self.base]=self.logs[self.base].replace('CPU12_ARCH ','REMOVED ',1);self.reject()

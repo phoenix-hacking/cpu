@@ -152,11 +152,11 @@ At that return boundary, the independent physical-slot ledger counts live younge
 identities and determines whether the original slot now belongs to a later owner.
 A reused-slot witness requires the replacement identity to be real and newer.
 
-The domain contains **203 cells**, each required in both seed1 and seed42 runs.
+The domain contains **203 cells**, each required in both seed 1 and seed 42 runs.
 Classes are agreement, beneficial override, harmful override, recovery-stale and
-consumed-stale. The first four classes contribute157 cells; explicit
-consumption/retirement races contribute46. Per-latency totals are3,9,15,21,27,33,44
-and51. The normal run-marker minima are lower bounds; the qualification validator
+consumed-stale. The first four classes contribute 157 cells; explicit
+consumption/retirement races contribute 46. Per-latency totals are 3, 9, 15, 21, 27, 33, 44
+and 51. The normal run-marker minima are lower bounds; the qualification validator
 requires exact equality with every declared legal cell in each run.
 
 Accepted beneficial and harmful overrides are followed through actual execution
@@ -170,9 +170,9 @@ keeps its own instruction and predicted target despite the old stale return.
 For a latencyL lookup, at most L-1 younger allocations can precede its return.
 Recovery-stale uses one earlier recovery edge, reducing that limit to L-2;
 physical reuse additionally requires a new younger owner. Consumed-stale first
-becomes possible at latency2 because the warm-cache target decodes at accept+1.
+becomes possible at latency 2 because the warm-cache target decodes at accept+1.
 Its reused-slot construction needs the real issue/result/commit/retirement chain:
-the target retires at accept+6, making latency7 the first checked reuse boundary.
+the target retires at accept+6, making latency 7 the first checked reuse boundary.
 These causal distinctions are recorded per excluded tuple in the domain file.
 They are not substituted with a common stale-case bound.
 

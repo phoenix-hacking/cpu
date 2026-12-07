@@ -82,6 +82,7 @@ incomplete seeds or replace a product with marginal coverage.
 | `CPU12-V012` | 832 | Lane 0..3 × accepted prefix 0..4 × eight integer/FP alias graphs × six shortage/fault conditions, with explicit incompatible-resource exclusions. |
 | `CPU12-V013` | 240 | Degree 0..4 × external pressure 2/3 × accepted-flight count 2/3 × confidence 0..3 × timely/late/useless same-request outcome. |
 | `CPU12-V014` | 147 | Actual backing age 0..8 × response class × active consumers × current/obsolete epoch × cold-reset duration 1/2/4. |
+| **Total** | **9,544** | **All 14 original finite interaction requirements; each configured positive covers its whole group.** |
 
 [The preparation and ownership notes](matrix-preparation.md) distinguish
 natural execution from explicitly prepared legal local transitions.
@@ -182,11 +183,16 @@ fixtures test report parsing only and never count as processor evidence.
 ## Exact checker negatives: G002
 
 Each negative corrupts a sampled observation while retaining the same actual
-DUT and independent positive oracle. The normal runner requires a nonzero
-exit and the exact configured fatal; a missing intended failure, unrelated
-failure or successful finish is rejected. The qualification gate also requires
-its current same-binary positive control. Expected-failure runs are excluded
-from positive raw coverage and matrix closure.
+DUT and independent positive oracle. Standalone negatives must exit with
+status 1, exactly one configured simulator fatal and its matching Verilog
+`$stop`. The pinned UVM fatal action calls `$finish`, so UVM negatives instead
+require normal exit status 0, the exact configured `UVM_FATAL` identifier and
+the required severity summary. The runner rejects missing intended failures,
+unrelated simulator/UVM failures and any completed-positive campaign marker.
+
+The qualification gate also requires the current positive control built from
+the same binary. Expected-failure runs are excluded from positive raw coverage
+and matrix closure.
 
 | Canonical negative | Tier | Required checker identifier |
 |---|---|---|

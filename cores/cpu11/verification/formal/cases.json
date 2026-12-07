@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "scope": "Bounded actual-RTL reduced configurations; no unbounded whole-core theorem",
+  "cases": [
+    {"name":"forward-full","top":"cpu11_formal_forward","rtl":"cpu11_lsq","parameters":{"FULL_OLDER":1,"SLOT_SWAP":0},"bound":16,"covers":4,"group":"forwarding_and_retirement"},
+    {"name":"forward-partial-swapped","top":"cpu11_formal_forward","rtl":"cpu11_lsq","parameters":{"FULL_OLDER":0,"SLOT_SWAP":1},"bound":16,"covers":4,"group":"forwarding_and_retirement"},
+    {"name":"replay-readers","top":"cpu11_formal_replay","rtl":"cpu11_lsq","parameters":{"FAULTS":0},"bound":24,"covers":4,"group":"forwarding_and_retirement"},
+    {"name":"replay-faulted-readers","top":"cpu11_formal_replay","rtl":"cpu11_lsq","parameters":{"FAULTS":3},"bound":24,"covers":4,"group":"forwarding_and_retirement"},
+    {"name":"retire-oldest-cutoff","top":"cpu11_formal_retire","rtl":"cpu11_backend","parameters":{"SELECT_NEWEST":0},"bound":16,"covers":4,"group":"forwarding_and_retirement"},
+    {"name":"retire-newest-cutoff","top":"cpu11_formal_retire","rtl":"cpu11_backend","parameters":{"SELECT_NEWEST":1},"bound":16,"covers":4,"group":"forwarding_and_retirement"},
+    {"name":"cache-context-invalidation","top":"cpu11_formal_cache","rtl":"cpu11_dcache","parameters":{"INVALIDATE":1,"SNOOP":0},"bound":28,"covers":4,"group":"cache_ownership"},
+    {"name":"cache-coherence-snoop","top":"cpu11_formal_cache","rtl":"cpu11_dcache","parameters":{"INVALIDATE":1,"SNOOP":1},"bound":28,"covers":4,"group":"cache_ownership"}
+  ]
+}

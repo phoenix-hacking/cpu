@@ -40,6 +40,13 @@ module cpu12_uvm_harness;
     .frontend_debug_o(front_debug),.front_event_o(front),.service_requests_o(),.predictor_debug_o(),.fetches_o(),.dispatch_pairs_o(),.fetch_discards_o(),.context_flushes_o());
   assign vif.cache_offer_valid=dut.data_valid;
   assign vif.cache_offer=dut.data_req;
+  assign vif.cache_offer_ready=dut.data_ready;
+  assign vif.lower_offer_valid=dut.lower_valid;
+  assign vif.lower_offer_ready=dut.lower_ready;
+  assign vif.lower_offer=dut.lower_req;
+  assign vif.lower_response_valid=dut.lower_rsp_valid;
+  assign vif.lower_response_ready=dut.lower_rsp_ready;
+  assign vif.lower_response=dut.lower_rsp;
   cpu05_l2 l2(.clk_i(clk),.rst_ni(vif.rst_n),.req_valid_i(vif.cvalid),.req_ready_o(vif.cready),.req_i(vif.creq),
     .rsp_valid_o(vif.crvalid),.rsp_ready_i(vif.crready),.rsp_o(vif.crsp),.reservation_clear_i(vif.clear_res),
     .flush_i(1'b0),.flush_done_o(flush_done),.flush_error_o(flush_error),

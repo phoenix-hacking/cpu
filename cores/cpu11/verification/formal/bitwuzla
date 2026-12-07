@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""CLI adapter for the pinned official Bitwuzla SMT-LIB parser.
+
+No hardware/proof behavior is implemented here. The parser consumes SMTBMC's
+standard SMT-LIB stream and the solver prints the SAT/UNSAT/model responses.
+"""
+import sys
+import bitwuzla
+
+if sys.argv[1:] == ['--version']:
+    print('Bitwuzla ' + bitwuzla.version())
+elif sys.argv[1:] == ['--help']:
+    print('Bitwuzla Python parser adapter: --lang smt2; --version')
+elif sys.argv[1:] == ['--lang', 'smt2']:
+    parser = bitwuzla.Parser(bitwuzla.TermManager(), bitwuzla.Options())
+    # Parser.parse(filename) consumes to EOF. Feed complete SMT-LIB commands
+    # incrementally so SMTBMC can query the same live solver via push/pop.
+    command = ''
+    depth = 0
+    quoted = False
+    string = False
+    for line in sys.stdin:
+        for char in line:
+            if char == ';' and not quoted and not string:
+                break
+            command += char
+            if char == '|' and not string:
+                quoted = not quoted
+            elif char == '"' and not quoted:
+                string = not string
+            elif not quoted and not string:
+                if char == '(':
+                    depth += 1
+                elif char == ')':
+                    depth -= 1
+                    if depth == 0:
+                        parser.parse(command, False, False)
+                        command = ''
+        command += '\n'
+    if depth or quoted or string:
+        raise SystemExit('incomplete SMT-LIB command')
+else:
+    raise SystemExit('unsupported solver options: ' + repr(sys.argv[1:]))

@@ -38,6 +38,13 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
   int ledger_live,ledger_max,positive_checks,response_count,coalescing_checks;
   int sequence_id,retire_delay,response_delay,ready_limit,retire_limit,branch_number,good_overrides,bad_overrides,override_count,branch_recoveries;
   bit branch_campaign,irq_campaign;
+  int branch_outcome_override=-1;
+  logic[63:0] matrix_taken_pc;
+  int response_order_mode=0;
+  int fetch_ready_override=-1,pf_region_limit=-1,pf_region_count,response_order_checks;
+  logic[63:0] pf_limit_origin,indirect_target=BASE+128;
+  bit pf_region_seen[64];
+  int matrix_cells;
   int irq_cases,irq_retirement_overlap;bit[4:0] irq_prefix_seen;
   bit hold_retirement,hold_responses,drop_prefetch,partial_authorization,manual_flush,fence_flush,block_dispatch;
   logic[63:0] fault_address,expected_retire_pc,manual_target;
@@ -68,6 +75,7 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
   endfunction
   function automatic logic[63:0] actual_next(input uop_t u,input bit taken);
     logic unused_uop;unused_uop=^u;
+    if(u.insn[6:0]==7'h67)return indirect_target;
     if(u.insn[6:0]==7'h6f)return u.pc+{{43{u.insn[31]}},u.insn[31],u.insn[19:12],u.insn[20],u.insn[30:21],1'b0};
     if(u.insn[6:0]==7'h63&&taken)return u.pc+{{51{u.insn[31]}},u.insn[31],u.insn[7],u.insn[30:25],u.insn[11:8],1'b0};
     return u.pc+64'(u.length);
@@ -177,7 +185,7 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
         redirect=1;redirect_pc=backend[k].actual;recover_token=backend[k].token;inclusive=0;branch_recoveries++;
       end
     for(int k=0;k<backend.size();k++)if(!backend[k].issued&&backend[k].uop.kind==OP_CONTROL)begin
-      issue[0].valid=1;issue[0].token=backend[k].token;issue[0].uop=backend[k].uop;issue[0].operand[0]=backend[k].direction?0:1;
+      issue[0].valid=1;issue[0].token=backend[k].token;issue[0].uop=backend[k].uop;issue[0].operand[0]=backend[k].uop.insn[6:0]==7'h67?indirect_target:(backend[k].direction?0:1);
       pending_result.valid=1;pending_result.token=backend[k].token;pending_result.next_pc=backend[k].actual;break;
     end
     // Architectural observations retain committed owners one extra edge in
@@ -187,11 +195,31 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
     for(int k=0;k<backend.size();k++)if(!backend[k].committed)occupancy++;
     empty=occupancy==0;
     prefix_limit=block_dispatch?0:ready_limit;if(prefix_limit>16-backend.size())prefix_limit=16-backend.size();
-    dispatch_ready=4'((1<<prefix_limit)-1);fetch_ready=rng[0]||rng[2];
+    dispatch_ready=4'((1<<prefix_limit)-1);fetch_ready=fetch_ready_override<0?(rng[0]||rng[2]):1'(fetch_ready_override);
+    if(pf_region_limit>=0&&fetch_req.prefetch&&fetch_req.address>=pf_limit_origin+64'((pf_region_limit+1)*16))fetch_ready=0;
     for(int k=0;k<4;k++)begin allocation[k].valid=dispatch_valid[k]&&dispatch_ready[k];allocation[k].token=64'(sequence_id+k);allocation[k].uop=dispatch[k];end
     rsp_valid=0;fetch_rsp='0;response_slot=-1;
-    if(!hold_responses)for(int k=0;k<32;k++)if(transit[k].valid&&transit[k].due<=cycle)begin response_slot=k;if(rng[3])break;end
+    if(!hold_responses)begin
+      if(response_order_mode==0)begin
+        for(int k=0;k<32;k++)if(transit[k].valid&&transit[k].due<=cycle)begin response_slot=k;if(rng[3])break;end
+      end else begin
+        // Choose an owner across ALL accepted requests, then wait for that
+        // exact owner's original due time. Selecting only mature owners can
+        // silently turn a requested descending order back into oldest-first.
+        for(int k=0;k<32;k++)if(transit[k].valid&&(response_slot<0||
+          (response_order_mode==1?transit[k].request.token<transit[response_slot].request.token:
+                                  transit[k].request.token>transit[response_slot].request.token)))response_slot=k;
+        if(response_slot>=0&&transit[response_slot].due>cycle)response_slot=-1;
+      end
+    end
     if(response_slot>=0)begin
+      if(response_order_mode!=0)begin
+        for(int k=0;k<32;k++)if(transit[k].valid)begin
+          assert(response_order_mode==1?transit[response_slot].request.token<=transit[k].request.token:transit[response_slot].request.token>=transit[k].request.token)
+            else $fatal(1,"CPU12_RESPONSE_OWNER_ORDER");
+          response_order_checks++;
+        end
+      end
       rsp_valid=1;fetch_rsp.address=transit[response_slot].request.address;fetch_rsp.epoch=transit[response_slot].request.epoch;
       fetch_rsp.token=transit[response_slot].request.token;fetch_rsp.size=partial_authorization?1:3;
       fetch_rsp.word=transit[response_slot].payload;
@@ -253,7 +281,7 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
         irq_cases++;irq_retirement_overlap++;irq_prefix_seen[popped]=1;
       end else begin assert(sample_dispatch[k].tval==fault_address)else $fatal(1,"FRONT_PRECISE_FETCH_FAULT");end
       item='0;item.token=sample_allocation[k].token;item.uop=sample_dispatch[k];item.direction=1;
-      if(item.uop.insn[6:0]==7'h63)begin item.direction=cycle<1800?branch_number[0]:rng[9];branch_number++;end
+      if(item.uop.insn[6:0]==7'h63)begin item.direction=branch_outcome_override>=0?(branch_outcome_override!=0&&item.uop.pc==matrix_taken_pc):(cycle<1800?branch_number[0]:rng[9]);branch_number++;end
       item.actual=actual_next(sample_dispatch[k],item.direction);
       backend.push_back(item);pushed++;accepted++;
     end
@@ -261,6 +289,10 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
     for(int k=0;k<4;k++)begin pending_retire[k]=newly_retired[k];pending_token[k]=newly_token[k];end
     if(response_slot>=0&&rsp_ready)begin transit[response_slot].valid=0;response_count++;if(partial_authorization)partial_seen=1;end
     if(sample_fetch)begin
+      if(sample_request.prefetch&&sample_request.address>=pf_limit_origin+16&&sample_request.address<pf_limit_origin+1024)begin
+        int region_number;region_number=int'((sample_request.address-pf_limit_origin)/16);
+        if(!pf_region_seen[region_number])begin pf_region_seen[region_number]=1;pf_region_count++;end
+      end
       transport_slot=-1;
       for(int k=0;k<32;k++)begin
         if(!transit[k].valid&&transport_slot<0)transport_slot=k;
@@ -284,6 +316,7 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
     fetch_ready=0;rsp_valid=0;fetch_rsp='0;dispatch_ready=0;commit_valid=0;csr='0;csr.privilege=PRIV_M;csr.mstatus[14:13]=2'b11;issue_ready='1;result_ready='1;
     empty=1;occupancy=0;pending_result='0;sequence_id=1;expected_retire_pc=BASE;manual_target=BASE;rng=32'h1234_5678;
     hold_retirement=0;hold_responses=0;drop_prefetch=0;partial_authorization=0;manual_flush=0;fence_flush=0;block_dispatch=0;
+    fetch_ready_override=-1;pf_region_limit=-1;pf_region_count=0;pf_limit_origin=BASE+8192;for(int n=0;n<64;n++)pf_region_seen[n]=0;
     fault_enable=0;fault_address=0;fault_seen=0;check_architecture=1;response_delay=3;retire_delay=12;ready_limit=4;retire_limit=4;
     for(int k=0;k<32;k++)transit[k]='0;
     for(int k=0;k<4;k++)begin retire_view[k]='0;retire_token[k]=0;commit_token[k]=0;allocation[k]='0;pending_retire[k]='0;pending_token[k]=0;end
@@ -291,10 +324,104 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
     for(int j=0;j<8192;j++)begin ftq_live[j]=0;ftq_queued[j]=0;ftq_owned[j]=0;token_live[j]=0;token_committed[j]=0;token_region[j]=0;ftq_epoch[j]=0;override_owned[j]=0;override_old[j]=0;override_new[j]=0;end
     backend.delete();ledger_live=0;last_alloc=0;transport_epoch=0;make_program();repeat(3)@(posedge clk);
   endtask
+  // All 16 length patterns, 16 branch-position masks, eight starting
+  // halfword offsets and both resolved directions. Each cell executes the
+  // real frontend; PC and bytes are checked by the ordinary independent BFMs.
+  task automatic layout_matrix;
+    int start,position,total_end,required_retire,before_retired,before_checks,cell_checks;
+    logic[15:0] short_instruction;logic[31:0] long_instruction;
+    logic[63:0] start_pc;
+    for(int lengths_value=0;lengths_value<16;lengths_value++)
+      for(int branches_value=0;branches_value<16;branches_value++)
+        for(int offset_value=0;offset_value<8;offset_value++)
+          for(int outcome=0;outcome<=4;outcome++)if(outcome==0||branches_value[outcome-1])begin
+            cell_checks=0;total_end=offset_value*2;
+            for(int lane=0;lane<4;lane++)total_end+=lengths_value[lane]?4:2;
+            // Every legal tuple is checked with a resolved conditional and a
+            // direct selected branch. Earlier conditional branches stay NT.
+            for(int control=0;control<2;control++)begin
+              initialize();prediction=0;prefetch=1;branch_outcome_override=outcome;
+              start=offset_value*2;position=start;matrix_taken_pc=~64'b0;
+              for(int b=0;b<8192;b++)memory_bytes[b]=b%2==0?8'h01:8'h00;
+              for(int lane=0;lane<4;lane++)begin
+                if(branches_value[lane])begin
+                  long_instruction=32'h04000063;short_instruction=16'hc021;
+                  if(outcome==lane+1)begin
+                    matrix_taken_pc=BASE+64'(position);
+                    if(control!=0)begin long_instruction=encode_jal(64);short_instruction=16'ha081;end
+                  end
+                end else begin long_instruction=32'h00100093;short_instruction=16'h0085;end
+                memory_bytes[position]=lengths_value[lane]?long_instruction[7:0]:short_instruction[7:0];
+                memory_bytes[position+1]=lengths_value[lane]?long_instruction[15:8]:short_instruction[15:8];
+                if(lengths_value[lane])begin memory_bytes[position+2]=long_instruction[23:16];memory_bytes[position+3]=long_instruction[31:24];end
+                position+=lengths_value[lane]?4:2;
+              end
+              start_pc=BASE+64'(start);manual_target=start_pc;flush_to(start_pc,1);
+              expected_retire_pc=start_pc;before_retired=retired;before_checks=positive_checks;
+              // Include the first target instruction: a result at the selected
+              // control alone would not check repaired target byte delivery.
+              required_retire=outcome!=0?outcome+1:4;
+              retire_delay=3;retire_limit=1;response_delay=1;
+              for(int n=0;n<400&&retired-before_retired<required_retire;n++)begin
+                ready_limit=required_retire-(retired-before_retired)-backend.size();
+                if(ready_limit<0)ready_limit=0;if(ready_limit>4)ready_limit=4;
+                tick();
+              end
+              assert(retired-before_retired==required_retire&&positive_checks>before_checks)
+                else $fatal(1,"CPU12_LAYOUT_MATRIX_PROGRESS lengths=%0d branches=%0d start=%0d outcome=%0d control=%0d retired=%0d/%0d",lengths_value,branches_value,offset_value,outcome,control,retired-before_retired,required_retire);
+              if(outcome!=0)assert(expected_retire_pc==matrix_taken_pc+66)
+                else $fatal(1,"CPU12_LAYOUT_MATRIX_TARGET");
+              cell_checks+=positive_checks-before_checks;
+            end
+            $display("CPU12_MATRIX id=CPU12-V002 group=layout cell=lengths=%0d,branches=%0d,start=%0d,cross=%0d,outcome=%0d checks=%0d",lengths_value,branches_value,offset_value,total_end>16,outcome,cell_checks);
+            matrix_cells++;
+          end
+    branch_outcome_override=-1;
+    assert(matrix_cells==6144)else $fatal(1,"CPU12_LAYOUT_MATRIX_INVENTORY");
+    $display("CPU12_LAYOUT_MATRIX_PASS cells=%0d checks=%0d",matrix_cells,positive_checks);
+  endtask
+  task automatic omitted_branch_matrix;
+    int before_checks,before_correction,before_order,before_retired,required_retire,budget;
+    logic[31:0] branch_encoding;
+    for(int kind=0;kind<5;kind++)for(int order_value=1;order_value<=2;order_value++)for(int regions=0;regions<4;regions++)begin
+      initialize();prediction=1;prefetch=1;response_order_mode=order_value;fetch_ready_override=1;
+      ready_limit=0;hold_retirement=1;response_delay=1;pf_limit_origin=BASE+32;pf_region_limit=regions;
+      branch_outcome_override=1;matrix_taken_pc=BASE+32;indirect_target=BASE+128;
+      for(int b=0;b<8192;b++)memory_bytes[b]=b%2==0?8'h01:8'h00;
+      case(kind)
+        0:branch_encoding=32'h06000063; // BEQ +96
+        1:branch_encoding=encode_jal(96);
+        2:branch_encoding=encode_jal(96)|32'h00000080;
+        3:branch_encoding=32'h00008067;
+        default:branch_encoding=32'h00050067;
+      endcase
+      put32(32,branch_encoding);before_checks=positive_checks;before_correction=decode_corrections;before_order=response_order_checks;before_retired=retired;
+      // Sixteen warmup halfwords fill the real decode FIFO. Candidate branch
+      // bytes and the requested exact number of younger prefetch regions can
+      // then arrive while branch decode remains externally backpressured.
+      budget=0;
+      while(budget<600&&(pf_region_count<regions||debug_state.decoded<16))begin tick();budget++;end
+      repeat(20)tick();
+      assert(pf_region_count==regions&&debug_state.decoded==16&&decode_corrections==before_correction)
+        else $fatal(1,"CPU12_OMITTED_PREFETCH_PRECONDITION kind=%0d order=%0d regions=%0d actual=%0d corrections=%0d",kind,order_value,regions,pf_region_count,decode_corrections-before_correction);
+      assert(response_order_checks>before_order)else $fatal(1,"CPU12_OMITTED_OWNER_ORDER_VACUOUS");
+      pf_region_limit=-1;hold_retirement=0;retire_delay=1;retire_limit=1;required_retire=18;
+      for(int n=0;n<600&&retired-before_retired<required_retire;n++)begin
+        ready_limit=required_retire-(retired-before_retired)-backend.size();if(ready_limit>4)ready_limit=4;if(ready_limit<0)ready_limit=0;tick();
+      end
+      assert(retired-before_retired==required_retire&&expected_retire_pc==BASE+130&&decode_corrections>before_correction)
+        else $fatal(1,"CPU12_OMITTED_PREFIX_TARGET kind=%0d count=%0d pc=%h",kind,retired-before_retired,expected_retire_pc);
+      $display("CPU12_MATRIX id=CPU12-V008 group=omitted cell=type=%0d,order=%0d,regions=%0d checks=%0d",kind,order_value,regions,positive_checks-before_checks);matrix_cells++;
+    end
+    assert(matrix_cells==40)else $fatal(1,"CPU12_OMITTED_INVENTORY");
+    $display("CPU12_OMITTED_MATRIX_PASS cells=%0d checks=%0d order_checks=%0d",matrix_cells,positive_checks,response_order_checks);
+  endtask
   initial begin : campaign
     int before_retire,held_retired;
     if(!$value$plusargs("NEGATIVE=%s",negative_mode))negative_mode="";
     initialize();
+    if($test$plusargs("MATRIX_LAYOUT"))begin layout_matrix();$finish;end
+    if($test$plusargs("MATRIX_OMITTED"))begin omitted_branch_matrix();$finish;end
     branch_campaign=$test$plusargs("OVERRIDE");irq_campaign=$test$plusargs("IRQ");
     if(irq_campaign)begin
       for(int final_prefix=1;final_prefix<=4;final_prefix++)begin

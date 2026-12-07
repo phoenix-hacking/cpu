@@ -104,13 +104,13 @@ module cpu11_lsq_tb #(parameter int ENTRIES=8,SSIT_ENTRIES=8,AGING_INTERVAL=32);
     expected_replay=0;violator=0;
     if(tx_rsp_valid&&!tx_rsp.fault&&is_live(tx_rsp.token)&&ledger[tx_rsp.token].store)begin
       s=ledger[tx_rsp.token];
-      foreach(ledger[lt])if(ledger[lt].alive&&!ledger[lt].store&&(ledger[lt].executed||ledger[lt].offered)&&lt>s.token)begin
+      foreach(ledger[lt])if(ledger[lt].alive&&!ledger[lt].store&&!ledger[lt].fault&&(ledger[lt].executed||ledger[lt].offered)&&lt>s.token)begin
         r=ledger[lt];overlap=0;
         for(int by=0;by<8;by++)if((r.pa&~64'd7)+64'(by)>=s.pa&&(r.pa&~64'd7)+64'(by)<s.pa+(64'd1<<s.f3[1:0])&&s.token>r.providers[by])overlap=1;
         if(overlap&&(expected_replay==0||lt<expected_replay))begin expected_replay=lt;violator=s.token;end
       end
     end
-    if(snoop)foreach(ledger[lt])if(ledger[lt].alive&&!ledger[lt].store&&(ledger[lt].executed||ledger[lt].offered)&&ledger[lt].pa[63:4]==snoop_addr[63:4])
+    if(snoop)foreach(ledger[lt])if(ledger[lt].alive&&!ledger[lt].store&&!ledger[lt].fault&&(ledger[lt].executed||ledger[lt].offered)&&ledger[lt].pa[63:4]==snoop_addr[63:4])
       if(expected_replay==0||lt<expected_replay)begin expected_replay=lt;violator=0;end
     observed_replay=replay?replay_token:0;
     if(mutate_overlap&&!mutated&&expected_replay!=0)begin observed_replay=0;mutated=1;end
@@ -260,6 +260,16 @@ module cpu11_lsq_tb #(parameter int ENTRIES=8,SSIT_ENTRIES=8,AGING_INTERVAL=32);
     old_issues=violations;live[0].source_ready[0]=1;await_done(a);
     require(violations==old_issues,"CPU11_LSQ_FAULT_ALIAS","permission failure has no physical store");permission_cases++;clear_live();
     add(0,0,3,64'h80000068,64'h2000,64'h80000100,0,1,1,0,2,0,a);ledger[a].fault=1;ledger[a].cause=13;ledger[a].tval=64'h2000;await_done(a);permission_cases++;clear_live();
+    // A permission-faulted younger load has no physical observation. Retain its
+    // precise fault while an older physical alias resolves and a snoop arrives.
+    add(0,1,3,64'h8000006c,64'h1000,64'h80000100,64'h5678,0,1,0,0,0,a);
+    add(1,0,3,64'h80000070,64'h2000,64'h80000100,0,1,1,0,0,0,b);
+    ledger[b].fault=1;ledger[b].cause=13;ledger[b].tval=64'h2000;
+    await_done(b);old_issues=violations;old_waits=snoop_replays;
+    live[0].source_ready[0]=1;idle(8);snoop=1;snoop_addr=64'h80000100;tick();snoop=0;
+    require(ledger[b].alive&&ledger[b].done&&violations==old_issues&&snoop_replays==old_waits,
+      "CPU11_LSQ_FAULTED_READER","faulted instruction never read memory; its exception survives store/snoop");
+    clear_live();
     // Store resolution and an already accepted wrong load return on one edge.
     add(0,1,3,64'h80000070,64'h1000,64'h80000200,64'h7788,0,1,0,0,0,a);
     add(1,0,3,64'h80000074,64'h2000,64'h80000200,0,1,1,0,0,12,b);

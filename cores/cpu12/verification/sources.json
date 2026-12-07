@@ -546,6 +546,315 @@
         "interrupts": 0,
         "traps": 0
       }
+    },
+    "align-branch-matrix": {
+      "top": "cpu12_frontend_tb",
+      "binary": "cpu12_align_branch_matrix",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/rtl/cpu12_frontend.sv",
+        "cores/cpu12/tb/cpu12_frontend_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU12_LAYOUT_MATRIX_PASS",
+      "minimum": {
+        "checks": 1
+      },
+      "exact": {
+        "cells": 6144
+      }
+    },
+    "service-matrix": {
+      "top": "cpu12_service_matrix_tb",
+      "binary": "cpu12_service_matrix",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/tb/cpu12_service_matrix_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU12_SERVICE_MATRIX_PASS",
+      "minimum": {
+        "checks": 1,
+        "bus_checks": 1,
+        "fetch_checks": 1
+      },
+      "exact": {
+        "cells": 57,
+        "satp_cases": 9
+      }
+    },
+    "ablation-ftq2-pf0": {
+      "top": "cpu12_ablation_tb",
+      "binary": "cpu12_ablation_ftq2_pf0",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu11/rtl/cpu11_frontend.sv",
+        "cores/cpu11/rtl/cpu11_core.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu12/rtl/cpu12_frontend.sv",
+        "cores/cpu12/rtl/cpu12_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu05/tb/cpu05_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_program_pkg.sv",
+        "cores/cpu11/tb/cpu11_program_pkg.sv",
+        "cores/cpu12/tb/cpu12_ablation_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "parameters": {
+        "FTQ": 2,
+        "PREFETCH": 0
+      },
+      "marker": "CPU12_ABLATION_PASS",
+      "minimum": {
+        "events": 1,
+        "bus_checks": 1,
+        "store_checks": 1
+      },
+      "exact": {
+        "ftq": 2,
+        "prefetch": 0,
+        "tests": 48,
+        "csr_checks": 48
+      }
+    },
+    "ablation-ftq2-pf1": {
+      "top": "cpu12_ablation_tb",
+      "binary": "cpu12_ablation_ftq2_pf1",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu11/rtl/cpu11_frontend.sv",
+        "cores/cpu11/rtl/cpu11_core.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu12/rtl/cpu12_frontend.sv",
+        "cores/cpu12/rtl/cpu12_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu05/tb/cpu05_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_program_pkg.sv",
+        "cores/cpu11/tb/cpu11_program_pkg.sv",
+        "cores/cpu12/tb/cpu12_ablation_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "parameters": {
+        "FTQ": 2,
+        "PREFETCH": 1
+      },
+      "marker": "CPU12_ABLATION_PASS",
+      "minimum": {
+        "events": 1,
+        "bus_checks": 1,
+        "store_checks": 1
+      },
+      "exact": {
+        "ftq": 2,
+        "prefetch": 1,
+        "tests": 48,
+        "csr_checks": 48
+      }
+    },
+    "ablation-ftq8-pf0": {
+      "top": "cpu12_ablation_tb",
+      "binary": "cpu12_ablation_ftq8_pf0",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu11/rtl/cpu11_frontend.sv",
+        "cores/cpu11/rtl/cpu11_core.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu12/rtl/cpu12_frontend.sv",
+        "cores/cpu12/rtl/cpu12_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu05/tb/cpu05_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_program_pkg.sv",
+        "cores/cpu11/tb/cpu11_program_pkg.sv",
+        "cores/cpu12/tb/cpu12_ablation_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "parameters": {
+        "FTQ": 8,
+        "PREFETCH": 0
+      },
+      "marker": "CPU12_ABLATION_PASS",
+      "minimum": {
+        "events": 1,
+        "bus_checks": 1,
+        "store_checks": 1
+      },
+      "exact": {
+        "ftq": 8,
+        "prefetch": 0,
+        "tests": 48,
+        "csr_checks": 48
+      }
+    },
+    "ablation-ftq8-pf1": {
+      "top": "cpu12_ablation_tb",
+      "binary": "cpu12_ablation_ftq8_pf1",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu11/rtl/cpu11_frontend.sv",
+        "cores/cpu11/rtl/cpu11_core.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu12/rtl/cpu12_frontend.sv",
+        "cores/cpu12/rtl/cpu12_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu05/tb/cpu05_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_program_pkg.sv",
+        "cores/cpu11/tb/cpu11_program_pkg.sv",
+        "cores/cpu12/tb/cpu12_ablation_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "parameters": {
+        "FTQ": 8,
+        "PREFETCH": 1
+      },
+      "marker": "CPU12_ABLATION_PASS",
+      "minimum": {
+        "events": 1,
+        "bus_checks": 1,
+        "store_checks": 1
+      },
+      "exact": {
+        "ftq": 8,
+        "prefetch": 1,
+        "tests": 48,
+        "csr_checks": 48
+      }
+    },
+    "predictor-matrix": {
+      "top": "cpu12_predictor_matrix_tb",
+      "binary": "cpu12_predictor_matrix",
+      "sources": [
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/tb/cpu12_predictor_matrix_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU12_PREDICTOR_MATRIX_PASS",
+      "minimum": {
+        "checks": 10000
+      },
+      "exact": {
+        "matrix_cells": 1108,
+        "experiment_rows": 8
+      }
     }
   },
   "runs": [
@@ -1860,6 +2169,124 @@
         "retirement_overlap": 4,
         "irq_prefix_mask": 30
       }
+    },
+    {
+      "tier": "align-branch-matrix",
+      "name": "align-branch-matrix-seed-1",
+      "args": [
+        "+SEED=1",
+        "+MATRIX_LAYOUT"
+      ]
+    },
+    {
+      "tier": "align-branch-matrix",
+      "name": "align-branch-matrix-seed-42",
+      "args": [
+        "+SEED=42",
+        "+MATRIX_LAYOUT"
+      ]
+    },
+    {
+      "tier": "service-matrix",
+      "name": "service-matrix-seed-1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "tier": "service-matrix",
+      "name": "service-matrix-seed-42",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "name": "ablation-ftq2-pf0-seed-1",
+      "tier": "ablation-ftq2-pf0",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "name": "ablation-ftq2-pf0-seed-42",
+      "tier": "ablation-ftq2-pf0",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "name": "ablation-ftq2-pf1-seed-1",
+      "tier": "ablation-ftq2-pf1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "name": "ablation-ftq2-pf1-seed-42",
+      "tier": "ablation-ftq2-pf1",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "name": "ablation-ftq8-pf0-seed-1",
+      "tier": "ablation-ftq8-pf0",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "name": "ablation-ftq8-pf0-seed-42",
+      "tier": "ablation-ftq8-pf0",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "name": "ablation-ftq8-pf1-seed-1",
+      "tier": "ablation-ftq8-pf1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "name": "ablation-ftq8-pf1-seed-42",
+      "tier": "ablation-ftq8-pf1",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "name": "predictor-matrix-seed-1",
+      "tier": "predictor-matrix",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "name": "predictor-matrix-seed-42",
+      "tier": "predictor-matrix",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "name": "predictor-matrix-negative-metadata",
+      "tier": "predictor-matrix",
+      "args": [
+        "+SEED=1",
+        "+MATRIX_NEGATIVE=metadata"
+      ],
+      "standalone_fatal": "PREDICTOR_LOOKUP_METADATA"
+    },
+    {
+      "name": "predictor-matrix-negative-restore",
+      "tier": "predictor-matrix",
+      "args": [
+        "+SEED=1",
+        "+MATRIX_NEGATIVE=restore"
+      ],
+      "standalone_fatal": "PREDICTOR_MATRIX_RESTORE"
     }
   ],
   "coverage_sources": [

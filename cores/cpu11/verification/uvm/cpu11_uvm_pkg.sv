@@ -38,7 +38,9 @@ package cpu11_uvm_pkg;
     bit[63:0] memory_token,recover_token,recover_pc;
     memory_event_t memory_event,memory_completion,memory_replay,memory_translation;
     memory_debug_t memory_debug;
-    bit cache_offer_valid;data_req_t cache_offer;
+    bit cache_offer_valid,cache_offer_ready;data_req_t cache_offer;
+    bit lower_offer_valid,lower_offer_ready,lower_response_valid,lower_response_ready;
+    data_req_t lower_offer;data_rsp_t lower_response;
     cpu11_verif_pkg::front_sample_t front[32];
     function new(string name="cpu11_observation");super.new(name);endfunction
   endclass
@@ -177,6 +179,12 @@ package cpu11_uvm_pkg;
           if(vif.cvalid&&vif.cready)begin o=new();o.kind=1;o.request=vif.creq;observed_ap.write(o);end
           if(vif.crvalid&&vif.crready)begin o=new();o.kind=2;o.response=vif.crsp;observed_ap.write(o);end
           if(vif.mvalid&&vif.mready)begin o=new();o.kind=4;o.request=vif.mreq;observed_ap.write(o);end
+          // Sample the actual accepted cache and lower transport handshakes on
+          // the active clock edge, independently of the post-edge offer sample.
+          o=new();o.kind=8;o.cache_offer_valid=vif.cache_offer_valid;o.cache_offer_ready=vif.cache_offer_ready;o.cache_offer=vif.cache_offer;
+          o.lower_offer_valid=vif.lower_offer_valid;o.lower_offer_ready=vif.lower_offer_ready;o.lower_offer=vif.lower_offer;
+          o.lower_response_valid=vif.lower_response_valid;o.lower_response_ready=vif.lower_response_ready;o.lower_response=vif.lower_response;
+          observed_ap.write(o);
           // Check old live ownership, accepted execution and LSQ events first.
           // Retirement is registered by service; rename observes that commit.
           observed_ap.write(snapshot);
@@ -215,6 +223,9 @@ package cpu11_uvm_pkg;
     int memory_launches,memory_completions,byte_checks,translations,replays,forwarded,partial_forwards,unknown_bypasses;
     int live_checks,store_checks,replayed_instructions,ftq_allocations,ftq_releases,ftq_dispatches,ftq_retires,stale_front_events;
     bit needs_uncached;
+    bit cache_accepted[bit[63:0]];
+    data_req_t lower_owned[bit[63:0]];
+    int cache_accepts,lower_accepts,lower_returns;
     bit serial_effect_seen[bit[63:0]];
     typedef struct packed {
       bit live,launched,complete,retired,pa_known,address_ready,data_ready,load_started,offered,needs_replay;
@@ -244,6 +255,7 @@ package cpu11_uvm_pkg;
       image_data=p.image_data;model=new(image_data.memory,golden);model.reset(64'h80000000,0);
       visible=new();foreach(image_data.memory.bytes[a])visible.bytes[a]=image_data.memory.bytes[a];
       expected_effect='0;core_busy=0;atomic_pending=0;ledger.delete();serial_effect_seen.delete();last_token=0;
+      cache_accepted.delete();lower_owned.delete();
       ftq.delete();token_ftq.delete();token_front_live.delete();token_front_committed.delete();
       if(p.profile==12||p.profile==20)needs_uncached=1;
       if(p.restart)reset_epochs++;
@@ -327,6 +339,7 @@ package cpu11_uvm_pkg;
         5:check_execution(o);
         6:begin check_recovery(o);check_allocation(o);check_frontend(o);end
         7:check_cache_offer(o);
+        8:check_transport(o);
         default:begin `uvm_fatal("CPU11_MONITOR","Unknown observation kind") return;end
       endcase
     endfunction
@@ -419,6 +432,33 @@ package cpu11_uvm_pkg;
         end
       end
       return selected;
+    endfunction
+    function void check_transport(cpu11_observation o);
+      bit[63:0] token;
+      if(o.cache_offer_valid&&o.cache_offer_ready)begin
+        token=o.cache_offer.token;
+        if(!ledger.exists(token)||!ledger[token].offered||cache_accepted.exists(token))begin
+          `uvm_fatal("CPU11_CACHE_ACCEPT_OWNER","Accepted cache request lacks a unique observed dynamic offer") return;
+        end
+        if(ledger[token].offer_payload!=o.cache_offer)begin
+          `uvm_fatal("CPU11_CACHE_ACCEPT_FIELDS","Accepted payload differs from its observed held offer") return;
+        end
+        cache_accepted[token]=1;cache_accepts++;
+      end
+      if(o.lower_response_valid&&o.lower_response_ready)begin
+        token=o.lower_response.token;
+        if(!lower_owned.exists(token))begin
+          `uvm_fatal("CPU11_LOWER_RESPONSE_OWNER","Response has no accepted physical owner") return;
+        end
+        lower_owned.delete(token);lower_returns++;
+      end
+      if(o.lower_offer_valid&&o.lower_offer_ready)begin
+        token=o.lower_offer.token;
+        if(lower_owned.exists(token))begin
+          `uvm_fatal("CPU11_LOWER_ACCEPT_OWNER","Physical token accepted twice before response") return;
+        end
+        lower_owned[token]=o.lower_offer;lower_accepts++;
+      end
     endfunction
     function void check_cache_offer(cpu11_observation o);
       bit[63:0] token;bit[31:0] i;

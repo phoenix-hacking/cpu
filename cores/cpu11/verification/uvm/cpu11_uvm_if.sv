@@ -14,8 +14,11 @@ interface cpu11_uvm_if(input logic clk);
   logic[63:0] memory_token,recover_token,recover_pc;
   cpu11_pkg::memory_event_t memory_event,memory_completion,memory_replay,memory_translation;
   cpu11_pkg::memory_debug_t memory_debug;
-  logic cache_offer_valid;
+  logic cache_offer_valid,cache_offer_ready;
   cpu11_pkg::data_req_t cache_offer;
+  logic lower_offer_valid,lower_offer_ready,lower_response_valid,lower_response_ready;
+  cpu11_pkg::data_req_t lower_offer;
+  cpu11_pkg::data_rsp_t lower_response;
   cpu11_verif_pkg::front_sample_t front[32];
   logic[63:0] time_value;
   logic cvalid,cready,crvalid,crready,clear_res;
@@ -28,6 +31,8 @@ interface cpu11_uvm_if(input logic clk);
   assert property(@(posedge clk)disable iff(!rst_n)cvalid&&!cready|=>cvalid&&$stable(creq))else $fatal(1,"CPU11_CORE_HOLD");
   assert property(@(posedge clk)disable iff(!rst_n)mvalid&&!mready|=>mvalid&&$stable(mreq))else $fatal(1,"CPU11_MEMORY_HOLD");
   assert property(@(posedge clk)disable iff(!rst_n)mrvalid&&!mrready|=>mrvalid&&$stable(mrsp))else $fatal(1,"CPU11_AGENT_HOLD");
+  assert property(@(posedge clk)disable iff(!rst_n)cache_offer_valid&&!cache_offer_ready|=>cache_offer_valid&&$stable(cache_offer))else $fatal(1,"CPU11_CACHE_OFFER_HOLD");
+  assert property(@(posedge clk)disable iff(!rst_n)lower_offer_valid&&!lower_offer_ready|=>lower_offer_valid&&$stable(lower_offer))else $fatal(1,"CPU11_LOWER_OFFER_HOLD");
   for(genvar l=0;l<4;l++)begin: retirement_contract
     assert property(@(posedge clk)disable iff(!rst_n)retired[l].valid&&retired[l].trap|->
       !retired[l].rd_write&&!retired[l].fp_write&&!retired[l].mem_write&&retired[l].mem_mask==0)

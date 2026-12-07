@@ -24,6 +24,22 @@ from evidence import (EvidenceError, ROOT, _sources, _stored_path, _tool_info, b
 
 THIS = Path(__file__).resolve()
 ALLOWED_WARNINGS = {"NO_DPI_USED", "NO_VISIT_CHECK"}
+STAGED_PROFILE = "cpu11-12-staged-split500-o1-gc10-32768-v1"
+
+
+def generation_options(cpu: int) -> list[str]:
+    # Release Verilator's elaborated model before starting the C++ compiler.
+    # These host options do not remove assertions, timing or coverage.
+    return (["--cc", "--exe", "--main", "--output-split-cfuncs", "500"]
+            if cpu in (11, 12) else ["--binary"])
+
+
+def staged_link_command(directory: Path, top: str, jobs: int) -> list[str]:
+    if jobs < 1 or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", top):
+        raise EvidenceError("invalid staged build top or job count")
+    return ["make", "-C", str(directory), "-f", f"V{top}.mk", "-j", str(jobs),
+            "OPT_FAST=-O1", "OPT_SLOW=-O0",
+            "CXXFLAGS=--param=ggc-min-expand=10 --param=ggc-min-heapsize=32768"]
 
 
 def relative(path: Path) -> str:
@@ -111,7 +127,7 @@ def build(data: dict, tier: str, args: argparse.Namespace) -> Path:
     captured = json.loads(Path(str(binary) + ".inputs.json").read_text())
     if captured["inputs"]["source_hashes"].get(relative(manifest_path)) != data["_manifest_sha256"]:
         raise EvidenceError("build input snapshot does not match the manifest used for the compiler command")
-    command = [args.verilator, "--binary", "--timing", "--assert", "-j", str(args.jobs)]
+    command = [args.verilator, *generation_options(data["cpu"]), "--timing", "--assert", "-j", str(args.jobs)]
     if tier == "uvm":
         command += ["--coverage", "--trace", "--output-groups", "64", "--output-groups-size", "33554432",
                     "-MAKEFLAGS", "OPT_FAST=-O0 OPT_SLOW=-O0", "-Wno-fatal", "-Wno-lint", "-Wno-style",
@@ -131,6 +147,20 @@ def build(data: dict, tier: str, args: argparse.Namespace) -> Path:
     status = execute(command, log, 3600)
     if status:
         raise EvidenceError(f"CPU{data['cpu']} {tier} build failed ({status}):\n" + tail(log))
+    if data["cpu"] in (11, 12):
+        makefile = mdir / f"V{config['top']}.mk"
+        if not makefile.is_file():
+            raise EvidenceError("native generation did not produce its declared makefile")
+        link = staged_link_command(mdir, config["top"], args.jobs)
+        link_log = mdir.parent / f"{tier}-link.log"
+        status = execute(link, link_log, 7200)
+        with log.open("a") as stream:
+            stream.write("\nHOST_PROFILE " + STAGED_PROFILE + "\n")
+            stream.write("GENERATION_COMMAND " + json.dumps(command) + "\n")
+            stream.write("LINK_COMMAND " + json.dumps(link) + "\n")
+            stream.write(link_log.read_text())
+        if status:
+            raise EvidenceError(f"CPU{data['cpu']} {tier} staged link failed ({status}):\n" + tail(log))
     finish_build(binary)
     # Generated C++/objects/PCH are reproducible and much larger than the SV.
     # Keeping just the executable and stamps makes a multi-CPU campaign fit

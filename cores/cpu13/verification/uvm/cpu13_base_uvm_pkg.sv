@@ -89,19 +89,21 @@ package cpu13_base_uvm_pkg;
         // This explicit checker-negative control must fail the independent
         // per-program nonvacuity gate whenever fusion is enabled.
         void'($value$plusargs("CPU13_FUSION_SKIP_PROGRAM=%d",skip_program));
+        // Inherited literal() loads from a pool, so it cannot exercise LUI /
+        // ADDI fusion. Keep each appended pair within one authorized eight-byte
+        // fetch word so short dispatch groups can allocate its members together.
+        // The same alignment padding remains in the deliberate omission tests.
+        item_data.image_data.cursor=item_data.image_data.finish_pc;
+        item_data.image_data.instructions--;
+        if(item_data.image_data.cursor[2])item_data.image_data.emit(32'h00000013);
         if(skip_program!=fusion_smoke_programs)begin
-          // Inherited literal() loads from a pool, so it cannot exercise LUI /
-          // ADDI fusion. Preserve the original smoke body and append two pairs
-          // before its terminal event; one can remain inside a dispatch group.
-          item_data.image_data.cursor=item_data.image_data.finish_pc;
-          item_data.image_data.instructions--;
           item_data.image_data.emit(32'h812342b7); // LUI x5, negative upper value
           item_data.image_data.emit(ri(-17,5,0,5));
           item_data.image_data.emit(32'h00001337); // LUI x6, positive upper value
           item_data.image_data.emit(ri(-1,6,0,6));
-          item_data.image_data.finish_pc=item_data.image_data.cursor;
-          item_data.image_data.emit(32'h00100073);
         end
+        item_data.image_data.finish_pc=item_data.image_data.cursor;
+        item_data.image_data.emit(32'h00100073);
       end
       if(item_data.profile==12)begin
         // Exercise the L2's uncached forwarding path with byte-backed device
@@ -357,7 +359,7 @@ package cpu13_base_uvm_pkg;
             if(got.pc!=image_data.finish_pc||got.cause!=image_data.finish_cause)begin `uvm_fatal("CPU11_EARLY_TRAP","Unexpected terminal event") return;end
             if(check_fusion_smoke)begin
               if(vif.fusion_enable&&(fusion_pairs_epoch==0||fusion_members_epoch[0]==0||fusion_members_epoch[1]==0))begin
-                `uvm_fatal("CPU13_FUSION_EMPTY","Smoke program did not independently check an accepted pair and both member completions") return;
+                `uvm_fatal("CPU13_FUSION_EMPTY",$sformatf("Smoke program=%0d lacks checked fusion activity: pairs=%0d first=%0d second=%0d allocated=%0d issued=%0d completed=%0d",completed_cases+1,fusion_pairs_epoch,fusion_members_epoch[0],fusion_members_epoch[1],vif.fusion_debug.allocated_pairs,vif.fusion_debug.issued_pairs,vif.fusion_debug.completed_members)) return;
               end
               if(!vif.fusion_enable&&(fusion_pairs_epoch!=0||fusion_members_epoch[0]!=0||fusion_members_epoch[1]!=0))begin
                 `uvm_fatal("CPU13_FUSION_DISABLED","Disabled fusion produced an accepted pair or member completion") return;

@@ -1,0 +1,519 @@
+{
+  "cells": {
+    "architectural_retirement_value:CPU12_ARCH_VALUE": 1,
+    "early_ftq_reuse:FRONT_FTQ_EARLY_REUSE": 1,
+    "integrated_ftq_lifetime:CPU12_FTQ_REUSE": 1,
+    "matrix_aligned_bytes:CPU12_LAYOUT_ALIGNED_BYTES": 1,
+    "matrix_backing_lookup_owner:CPU12_BACKING_ACCEPTED_LOOKUP_OWNER": 1,
+    "matrix_frontend_arbitration:CPU12_ARBITRATION_OFFER": 1,
+    "matrix_frontend_checkpoint_mapping:CPU12_FRONTEND_CHECKPOINT_MAPPING": 1,
+    "matrix_predictor_metadata:PREDICTOR_LOOKUP_METADATA": 1,
+    "matrix_predictor_restore:PREDICTOR_MATRIX_RESTORE": 1,
+    "matrix_prefetch_controller:CPU12_CONTROL_TRANSITION": 1,
+    "obsolete_refill:FRONT_OBSOLETE_REFILL": 1,
+    "per_byte_overlap:CPU11_LSQ_OVERLAP": 1,
+    "physical_register_lifetime:CPU11_BACKEND_LIFETIME": 1,
+    "producer_source_value:CPU12_SOURCE_VALUE": 1,
+    "recovery_free_list:CPU11_BACKEND_RECOVERY_LEAK": 1,
+    "replay_cutoff:CPU12_REPLAY_CUTOFF": 1,
+    "store_set_lifetime:CPU11_LSQ_LFST_LIFETIME": 1,
+    "youngest_byte_age:CPU12_BYTE_AGE": 1
+  },
+  "cpu": 12,
+  "defined": 18,
+  "experiments": [
+    {
+      "actual_fatal_records": 1,
+      "cell": "architectural_retirement_value:CPU12_ARCH_VALUE",
+      "experiment": "architectural_retirement_value",
+      "fatal": "CPU12_ARCH_VALUE",
+      "negative": {
+        "build_fingerprint": "b8332f1d87a5b4f058bb47c614a8b57d2ffcc3f4df4d1d281a71c817fb624bcb",
+        "log": "build/cpu12/results/arch-checker-negative.log",
+        "log_sha256": "9c46ad06365bab508a32903675554ed8ba28898272f05ffad004bfbf660b367f",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/arch-checker-negative.log.run.json",
+        "run_provenance_sha256": "675802049c091e1fe429f77e885643ba8643cb805c515894811bb5d4df4fc685"
+      },
+      "positive": {
+        "build_fingerprint": "b8332f1d87a5b4f058bb47c614a8b57d2ffcc3f4df4d1d281a71c817fb624bcb",
+        "log": "build/cpu12/results/versions-seed-1.log",
+        "log_sha256": "1e393ae404a974f46ad93904c30688ff1aabd499db1499d6627b6d0fd6def060",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/versions-seed-1.log.run.json",
+        "run_provenance_sha256": "3bc4999106a6baf2b72d4c17afd95bd076b4b814bf7764d709ed0b63a1515996"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "producer_source_value:CPU12_SOURCE_VALUE",
+      "experiment": "producer_source_value",
+      "fatal": "CPU12_SOURCE_VALUE",
+      "negative": {
+        "build_fingerprint": "b8332f1d87a5b4f058bb47c614a8b57d2ffcc3f4df4d1d281a71c817fb624bcb",
+        "log": "build/cpu12/results/source-checker-negative.log",
+        "log_sha256": "1d5959a87f8bf4396886cd8c2b3c3202b702f5b091fa0804f5fd724ef28dbe42",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/source-checker-negative.log.run.json",
+        "run_provenance_sha256": "af52885df2db226a2102f93956175268845b80617e73f030320d0e4acf030ec7"
+      },
+      "positive": {
+        "build_fingerprint": "b8332f1d87a5b4f058bb47c614a8b57d2ffcc3f4df4d1d281a71c817fb624bcb",
+        "log": "build/cpu12/results/versions-seed-1.log",
+        "log_sha256": "1e393ae404a974f46ad93904c30688ff1aabd499db1499d6627b6d0fd6def060",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/versions-seed-1.log.run.json",
+        "run_provenance_sha256": "3bc4999106a6baf2b72d4c17afd95bd076b4b814bf7764d709ed0b63a1515996"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "youngest_byte_age:CPU12_BYTE_AGE",
+      "experiment": "youngest_byte_age",
+      "fatal": "CPU12_BYTE_AGE",
+      "negative": {
+        "build_fingerprint": "b8332f1d87a5b4f058bb47c614a8b57d2ffcc3f4df4d1d281a71c817fb624bcb",
+        "log": "build/cpu12/results/byte_age-checker-negative.log",
+        "log_sha256": "19b729c210c3e0bd4f6de5c525b268666d9da7cd15138820136f21394abda6fc",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/byte_age-checker-negative.log.run.json",
+        "run_provenance_sha256": "99c61431568a0b77e37e99721e3d63af6d7667345af7e657dfbe57625ea3051f"
+      },
+      "positive": {
+        "build_fingerprint": "b8332f1d87a5b4f058bb47c614a8b57d2ffcc3f4df4d1d281a71c817fb624bcb",
+        "log": "build/cpu12/results/byte_forward-p1-seed-1.log",
+        "log_sha256": "64db9f2b1aaf4c1b3b8f2f14d05905aa6d103f2b5be5355fc8ff0e5cca34c2b6",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/byte_forward-p1-seed-1.log.run.json",
+        "run_provenance_sha256": "cfeca277223ca756afe49d71adea87c7202ff9bad55e0294224c3460d859cb16"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "replay_cutoff:CPU12_REPLAY_CUTOFF",
+      "experiment": "replay_cutoff",
+      "fatal": "CPU12_REPLAY_CUTOFF",
+      "negative": {
+        "build_fingerprint": "b8332f1d87a5b4f058bb47c614a8b57d2ffcc3f4df4d1d281a71c817fb624bcb",
+        "log": "build/cpu12/results/replay-checker-negative.log",
+        "log_sha256": "6ac93b52d0b32499b3d8647f2f40a5946cc68213752e352d4f6ca7cee76bea22",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/replay-checker-negative.log.run.json",
+        "run_provenance_sha256": "78d354346fd556152ab1c6dfafa15e9cd970b417eaddbab61b163e76703bf083"
+      },
+      "positive": {
+        "build_fingerprint": "b8332f1d87a5b4f058bb47c614a8b57d2ffcc3f4df4d1d281a71c817fb624bcb",
+        "log": "build/cpu12/results/violation-p1-seed-1.log",
+        "log_sha256": "ba1a9edeb73ad471cd1780071c23212a062b96ff22924100dcd72ee22fb33df1",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/violation-p1-seed-1.log.run.json",
+        "run_provenance_sha256": "279ed0fc53d90fa6bc9cf35e3813cf343f10829d54c98109683b3064492294e8"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "integrated_ftq_lifetime:CPU12_FTQ_REUSE",
+      "experiment": "integrated_ftq_lifetime",
+      "fatal": "CPU12_FTQ_REUSE",
+      "negative": {
+        "build_fingerprint": "b8332f1d87a5b4f058bb47c614a8b57d2ffcc3f4df4d1d281a71c817fb624bcb",
+        "log": "build/cpu12/results/ftq-checker-negative.log",
+        "log_sha256": "7d772885f19bf018323c223df6652e4e615223feb0d41b2dd54485abbdb363cf",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/ftq-checker-negative.log.run.json",
+        "run_provenance_sha256": "5bac92f0f0cfdb43ee63641c5995ecb03837efdeab8a28ecc3c1d6a95538f2d5"
+      },
+      "positive": {
+        "build_fingerprint": "b8332f1d87a5b4f058bb47c614a8b57d2ffcc3f4df4d1d281a71c817fb624bcb",
+        "log": "build/cpu12/results/wide_versions-seed-1.log",
+        "log_sha256": "7036ccbebc1af76452076fda423c77c5b24635923574f20eabc7a820c1ea161f",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/wide_versions-seed-1.log.run.json",
+        "run_provenance_sha256": "0053f4c83c0bb13e7842243cdbd32148339addce0b945fb76f4a157e7f3bef00"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "per_byte_overlap:CPU11_LSQ_OVERLAP",
+      "experiment": "per_byte_overlap",
+      "fatal": "CPU11_LSQ_OVERLAP",
+      "negative": {
+        "build_fingerprint": "27c15c2495c796085cb22dbc984427a8e55466514754c4af794b222b291aef85",
+        "log": "build/cpu12/results/byte-overlap-unit-negative.log",
+        "log_sha256": "d4004436a8bad4abf3c893181993ed99a48f3e2be199c78089b30d09d1fab0b6",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/byte-overlap-unit-negative.log.run.json",
+        "run_provenance_sha256": "edc63cba86c188e9816e3119a1fe9c4ceaf4c03a7197a1c82c01d8af4b21145c"
+      },
+      "positive": {
+        "build_fingerprint": "27c15c2495c796085cb22dbc984427a8e55466514754c4af794b222b291aef85",
+        "log": "build/cpu12/results/lsq-seed-1.log",
+        "log_sha256": "af92cce4126f687b9316f09797bf4e72b42af15a67fa6499e2e3762dab96142f",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/lsq-seed-1.log.run.json",
+        "run_provenance_sha256": "908a99e99a1faffea3f6d5f5b09d9861598d6162b5a2f22fe02e1a05a8d52eab"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "store_set_lifetime:CPU11_LSQ_LFST_LIFETIME",
+      "experiment": "store_set_lifetime",
+      "fatal": "CPU11_LSQ_LFST_LIFETIME",
+      "negative": {
+        "build_fingerprint": "27c15c2495c796085cb22dbc984427a8e55466514754c4af794b222b291aef85",
+        "log": "build/cpu12/results/lfst-lifetime-unit-negative.log",
+        "log_sha256": "86f2d70aa178ebe0621dee2888b285cc2080325200a38fbd3f3b80afa9a17b60",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/lfst-lifetime-unit-negative.log.run.json",
+        "run_provenance_sha256": "2c857bed3a4a84ee010ed778be98a62629e09c18d2cc1467b380bee5236b440a"
+      },
+      "positive": {
+        "build_fingerprint": "27c15c2495c796085cb22dbc984427a8e55466514754c4af794b222b291aef85",
+        "log": "build/cpu12/results/lsq-seed-1.log",
+        "log_sha256": "af92cce4126f687b9316f09797bf4e72b42af15a67fa6499e2e3762dab96142f",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/lsq-seed-1.log.run.json",
+        "run_provenance_sha256": "908a99e99a1faffea3f6d5f5b09d9861598d6162b5a2f22fe02e1a05a8d52eab"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "physical_register_lifetime:CPU11_BACKEND_LIFETIME",
+      "experiment": "physical_register_lifetime",
+      "fatal": "CPU11_BACKEND_LIFETIME",
+      "negative": {
+        "build_fingerprint": "bef3659087e979c268f21efbed5f4756a9eff4d32f4416a593433b967122f8ad",
+        "log": "build/cpu12/results/lifetime-unit-negative.log",
+        "log_sha256": "a15488fc13a485e75d4df4791c9832a222eaa6472b86460f9724b02edc078a90",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/lifetime-unit-negative.log.run.json",
+        "run_provenance_sha256": "adae8333983bcbb942d638bdbe722bf65870598fdc6c214794350318728c35b3"
+      },
+      "positive": {
+        "build_fingerprint": "bef3659087e979c268f21efbed5f4756a9eff4d32f4416a593433b967122f8ad",
+        "log": "build/cpu12/results/unit-seed-1.log",
+        "log_sha256": "3e5b00961badf69d9ec1cb3869b36e1c6db81fa986b931d80ffff94640da5f7e",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/unit-seed-1.log.run.json",
+        "run_provenance_sha256": "1394f37a583bb1567b1c729c476bdcb6749843cc57e4c7984457374ad4bff60c"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "recovery_free_list:CPU11_BACKEND_RECOVERY_LEAK",
+      "experiment": "recovery_free_list",
+      "fatal": "CPU11_BACKEND_RECOVERY_LEAK",
+      "negative": {
+        "build_fingerprint": "bef3659087e979c268f21efbed5f4756a9eff4d32f4416a593433b967122f8ad",
+        "log": "build/cpu12/results/recovery-leak-unit-negative.log",
+        "log_sha256": "3c515f8c0e5d613f4300e341afb25bf01bbadb671e10ff42a7f656f0e937c37a",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/recovery-leak-unit-negative.log.run.json",
+        "run_provenance_sha256": "e9fabec6fd414aa6edfb398e6ac0bfb250c893e86c5c6f264d7dfd672b58bd28"
+      },
+      "positive": {
+        "build_fingerprint": "bef3659087e979c268f21efbed5f4756a9eff4d32f4416a593433b967122f8ad",
+        "log": "build/cpu12/results/unit-seed-1.log",
+        "log_sha256": "3e5b00961badf69d9ec1cb3869b36e1c6db81fa986b931d80ffff94640da5f7e",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/unit-seed-1.log.run.json",
+        "run_provenance_sha256": "1394f37a583bb1567b1c729c476bdcb6749843cc57e4c7984457374ad4bff60c"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "early_ftq_reuse:FRONT_FTQ_EARLY_REUSE",
+      "experiment": "early_ftq_reuse",
+      "fatal": "FRONT_FTQ_EARLY_REUSE",
+      "negative": {
+        "build_fingerprint": "55f488159ca8895bb8de4a76343aa19c7b1cd62fbbd0035479a95ec2909f6d95",
+        "log": "build/cpu12/results/early-ftq-reuse-negative.log",
+        "log_sha256": "45159a87a11791947baf00cb9eb9e9021b8dc8044c62fd526d5bba5b4c7a6d63",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/early-ftq-reuse-negative.log.run.json",
+        "run_provenance_sha256": "cd38543dc8ef76be9f5093fb5cb311b6f0f55a424eca2c9497d3dcce33c117ea"
+      },
+      "positive": {
+        "build_fingerprint": "55f488159ca8895bb8de4a76343aa19c7b1cd62fbbd0035479a95ec2909f6d95",
+        "log": "build/cpu12/results/frontend-directed.log",
+        "log_sha256": "279a48e7e35379f7122d0a8761e207eaffc235ac9e1e9e0a1d71adc579f624a6",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/frontend-directed.log.run.json",
+        "run_provenance_sha256": "030e98ea91699f39b114a3dee56189f05cc1aa36e239ae59d7a7b43cd9412c0c"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "obsolete_refill:FRONT_OBSOLETE_REFILL",
+      "experiment": "obsolete_refill",
+      "fatal": "FRONT_OBSOLETE_REFILL",
+      "negative": {
+        "build_fingerprint": "55f488159ca8895bb8de4a76343aa19c7b1cd62fbbd0035479a95ec2909f6d95",
+        "log": "build/cpu12/results/obsolete-refill-negative.log",
+        "log_sha256": "cc8069d818151b5e735ab0142a074c8a19f8f2d39a71ff13997a4683575ddf22",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/obsolete-refill-negative.log.run.json",
+        "run_provenance_sha256": "0717ce2ee3bea9139038c77d4ae796749a8ec5fa709cd8ca89b0397349fdddcc"
+      },
+      "positive": {
+        "build_fingerprint": "55f488159ca8895bb8de4a76343aa19c7b1cd62fbbd0035479a95ec2909f6d95",
+        "log": "build/cpu12/results/frontend-directed.log",
+        "log_sha256": "279a48e7e35379f7122d0a8761e207eaffc235ac9e1e9e0a1d71adc579f624a6",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/frontend-directed.log.run.json",
+        "run_provenance_sha256": "030e98ea91699f39b114a3dee56189f05cc1aa36e239ae59d7a7b43cd9412c0c"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "matrix_predictor_metadata:PREDICTOR_LOOKUP_METADATA",
+      "experiment": "matrix_predictor_metadata",
+      "fatal": "PREDICTOR_LOOKUP_METADATA",
+      "negative": {
+        "build_fingerprint": "3059e13b6026d7f0b690cfbb6812c5b444a7b74bbb74f4cc784501e25f3bcb1a",
+        "log": "build/cpu12/results/predictor-matrix-negative-metadata.log",
+        "log_sha256": "1924bc18b79038d8894ab76c171929953ecdfa9e254e0f5ba222171be06f749a",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/predictor-matrix-negative-metadata.log.run.json",
+        "run_provenance_sha256": "11aec88090205051e1bcc71880d6a419c8d5d4ae21931c54c61de154e30b8aa3"
+      },
+      "positive": {
+        "build_fingerprint": "3059e13b6026d7f0b690cfbb6812c5b444a7b74bbb74f4cc784501e25f3bcb1a",
+        "log": "build/cpu12/results/predictor-matrix-seed-1.log",
+        "log_sha256": "bb3f805e657a70ed7b799055564595865c217ed105a40e6ffb5eeb03654e62bc",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/predictor-matrix-seed-1.log.run.json",
+        "run_provenance_sha256": "bf844f06c90ed64b4592cafdacdaa5f615f4fa85495a88d9ede98d1af5a39401"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "matrix_predictor_restore:PREDICTOR_MATRIX_RESTORE",
+      "experiment": "matrix_predictor_restore",
+      "fatal": "PREDICTOR_MATRIX_RESTORE",
+      "negative": {
+        "build_fingerprint": "3059e13b6026d7f0b690cfbb6812c5b444a7b74bbb74f4cc784501e25f3bcb1a",
+        "log": "build/cpu12/results/predictor-matrix-negative-restore.log",
+        "log_sha256": "aebcdc1bd818b78c8c79dceeb605e331b5d5502d9358d7dfa32fcde9354290d2",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/predictor-matrix-negative-restore.log.run.json",
+        "run_provenance_sha256": "8b9124f6bd8bbb54bb18a22afaca48951750408779d3315872476b9bf84d3796"
+      },
+      "positive": {
+        "build_fingerprint": "3059e13b6026d7f0b690cfbb6812c5b444a7b74bbb74f4cc784501e25f3bcb1a",
+        "log": "build/cpu12/results/predictor-matrix-seed-1.log",
+        "log_sha256": "bb3f805e657a70ed7b799055564595865c217ed105a40e6ffb5eeb03654e62bc",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/predictor-matrix-seed-1.log.run.json",
+        "run_provenance_sha256": "bf844f06c90ed64b4592cafdacdaa5f615f4fa85495a88d9ede98d1af5a39401"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "matrix_aligned_bytes:CPU12_LAYOUT_ALIGNED_BYTES",
+      "experiment": "matrix_aligned_bytes",
+      "fatal": "CPU12_LAYOUT_ALIGNED_BYTES",
+      "negative": {
+        "build_fingerprint": "aede2129341bc832d02b6b097156a58a5e7e9e876087fbc415dad8048d6b61da",
+        "log": "build/cpu12/results/matrix-byte-negative.log",
+        "log_sha256": "b165f03cb6521484ea0010891335bec16a612eb460f6ff00e1977fe2f4ecd20e",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/matrix-byte-negative.log.run.json",
+        "run_provenance_sha256": "1475ba72019cc82f377297745ad93e176286b5dcca93ecf7196ddac45aa6aa0c"
+      },
+      "positive": {
+        "build_fingerprint": "aede2129341bc832d02b6b097156a58a5e7e9e876087fbc415dad8048d6b61da",
+        "log": "build/cpu12/results/align-branch-matrix-seed-1.log",
+        "log_sha256": "1e3ed455a2e242e8776412bafdc90bd3717f5ba794f01db091697c7fa3e96734",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/align-branch-matrix-seed-1.log.run.json",
+        "run_provenance_sha256": "e1dd3699b27204f81dd652b95e19ca164b5b1d792b28bdb65955c3abccabc3ed"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "matrix_prefetch_controller:CPU12_CONTROL_TRANSITION",
+      "experiment": "matrix_prefetch_controller",
+      "fatal": "CPU12_CONTROL_TRANSITION",
+      "negative": {
+        "build_fingerprint": "aede2129341bc832d02b6b097156a58a5e7e9e876087fbc415dad8048d6b61da",
+        "log": "build/cpu12/results/matrix-control-negative.log",
+        "log_sha256": "8e0c0eb55e2988b256a6827212addf6b693a8fa066b0e98e2332a6d58a62309f",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/matrix-control-negative.log.run.json",
+        "run_provenance_sha256": "a0e12f8e81f00a2df2b44e00e387b72d6e265d90a1cadb828b22e37de32c3f4c"
+      },
+      "positive": {
+        "build_fingerprint": "aede2129341bc832d02b6b097156a58a5e7e9e876087fbc415dad8048d6b61da",
+        "log": "build/cpu12/results/frontend-control-matrix-seed-1.log",
+        "log_sha256": "019141f68ad86a4bf248a2aec9b027081e122a1b39ceeb0bfb0d0c33308f5f4d",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/frontend-control-matrix-seed-1.log.run.json",
+        "run_provenance_sha256": "ce8a73b90fd6f1c3c3d9be7589a7ad9e9acecf72c52dd3087de7d87b7a3af242"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "matrix_frontend_checkpoint_mapping:CPU12_FRONTEND_CHECKPOINT_MAPPING",
+      "experiment": "matrix_frontend_checkpoint_mapping",
+      "fatal": "CPU12_FRONTEND_CHECKPOINT_MAPPING",
+      "negative": {
+        "build_fingerprint": "aede2129341bc832d02b6b097156a58a5e7e9e876087fbc415dad8048d6b61da",
+        "log": "build/cpu12/results/matrix-mapping-negative.log",
+        "log_sha256": "ede6bf4d202d5088dafaa15fb2df1663fa64145fd9d276c6b834680f38d4b10f",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/matrix-mapping-negative.log.run.json",
+        "run_provenance_sha256": "918a5b8f10062293af76e9970d49b023c9832b90f389d5767268537ff8c17f3a"
+      },
+      "positive": {
+        "build_fingerprint": "aede2129341bc832d02b6b097156a58a5e7e9e876087fbc415dad8048d6b61da",
+        "log": "build/cpu12/results/frontend-mapping-matrix-seed-1.log",
+        "log_sha256": "b5ab73873cd2f995b052e9f938e46421a02702e088c042d0e4f9b169844a0c02",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/frontend-mapping-matrix-seed-1.log.run.json",
+        "run_provenance_sha256": "743f9cba34df463f1f42ba74a4f1aae8dfcb60b3630b81401b5e5fb07bbb2609"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "matrix_frontend_arbitration:CPU12_ARBITRATION_OFFER",
+      "experiment": "matrix_frontend_arbitration",
+      "fatal": "CPU12_ARBITRATION_OFFER",
+      "negative": {
+        "build_fingerprint": "aede2129341bc832d02b6b097156a58a5e7e9e876087fbc415dad8048d6b61da",
+        "log": "build/cpu12/results/matrix-arbitration-negative.log",
+        "log_sha256": "825e7c1de3303aaeb560c0045f3c9bc1d45ceca6681d21b5f1ba748b394a5e70",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/matrix-arbitration-negative.log.run.json",
+        "run_provenance_sha256": "fd32d23884583b4b10a6224889e003c0b0a39485ffa0cfbad9d266109df3aee8"
+      },
+      "positive": {
+        "build_fingerprint": "aede2129341bc832d02b6b097156a58a5e7e9e876087fbc415dad8048d6b61da",
+        "log": "build/cpu12/results/frontend-arbitration-matrix-seed-1.log",
+        "log_sha256": "60f9fdbfc71b7c63cbc53997a19382e2811d19ae4023619eb88c02e8e3c55db1",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/frontend-arbitration-matrix-seed-1.log.run.json",
+        "run_provenance_sha256": "373464ea7018011b0594003b1d95daef8fc8188e926c812d16efdf66628d512a"
+      }
+    },
+    {
+      "actual_fatal_records": 1,
+      "cell": "matrix_backing_lookup_owner:CPU12_BACKING_ACCEPTED_LOOKUP_OWNER",
+      "experiment": "matrix_backing_lookup_owner",
+      "fatal": "CPU12_BACKING_ACCEPTED_LOOKUP_OWNER",
+      "negative": {
+        "build_fingerprint": "42eb969174f85364f5c92d81a957b3fd8d7fdd30371e763b0f70d6c8964d7735",
+        "log": "build/cpu12/results/matrix-lookup-negative.log",
+        "log_sha256": "3f72d62353712d162bd7d149c323221568842b071a13af07cc04b731a5371415",
+        "result": "expected_failure",
+        "run_provenance": "build/cpu12/results/matrix-lookup-negative.log.run.json",
+        "run_provenance_sha256": "acba55c9b217ecea67ed0cb87567e63aad4b585d295e664988766c5d81939b3b"
+      },
+      "positive": {
+        "build_fingerprint": "42eb969174f85364f5c92d81a957b3fd8d7fdd30371e763b0f70d6c8964d7735",
+        "log": "build/cpu12/results/frontend-reset-matrix-seed-1.log",
+        "log_sha256": "28e25951c4c7310dbe61bb33268aeb2bf301b226e7f784970aa8188d4a977d41",
+        "result": "pass",
+        "run_provenance": "build/cpu12/results/frontend-reset-matrix-seed-1.log.run.json",
+        "run_provenance_sha256": "c5819c42b16b2728e919452c583a551d5f974c497279e1051def06a0334dc866"
+      }
+    }
+  ],
+  "hit": 18,
+  "reproduce": "python3 tools/report-checker-negatives.py --cpu 12",
+  "schema_version": 1,
+  "scope": "Exact required checker-negative experiments, each paired with a passing unmutated run. No RTL mutation, full scenario-cross, formal or graduation claim.",
+  "source_hashes": {
+    "cores/cpu05/rtl/cpu05_csr.sv": "60ce7dbeb73d8d36f8d879978331211581ce3dd136b7fc3b2bb7ec3019278690",
+    "cores/cpu05/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+    "cores/cpu05/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+    "cores/cpu05/rtl/cpu05_l2.sv": "ff8110c9923714ac4444afb87e64ed5561f55722e84f6eb7683ae334318222bd",
+    "cores/cpu05/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+    "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu05/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+    "cores/cpu05/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+    "cores/cpu05/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+    "cores/cpu05/tb/cpu05_program_pkg.sv": "453d982da1dead10c8628f1a25d7b20547defc726dd7c08b35ad9772244533ca",
+    "cores/cpu05/tb/cpu05_ref_pkg.sv": "3ceb717d21ba781e2e3a4572c3e6f0792b53c77ebdd89eacd2eedd99c94948bc",
+    "cores/cpu05/verification/generate-fp-vectors.py": "ae80ef81050117e8d1f05ab0238ea3bef8a4f7de25a735a4d895902f66a63977",
+    "cores/cpu05/verification/vectors/fp/SOFTFLOAT-LICENSE.txt": "145ea96b4a4a04a1a7738d2a2bf9e830f861971e69606187b018d9e8fc0b95c7",
+    "cores/cpu05/verification/vectors/fp/TESTFLOAT-LICENSE.txt": "862c7f1238c07addea5e7af00ae4a9b6e59150029091c4261c896bcdce02a059",
+    "cores/cpu05/verification/vectors/fp/f32_add.hex": "63dab1e461a1b2f51120c68a8b6e62f0203525248d2cddac7ef15e4df282979d",
+    "cores/cpu05/verification/vectors/fp/f32_div.hex": "0c8a1f0ee86d121fd06351912c370775925944959fb0d55d1fcefa4ea86a84ec",
+    "cores/cpu05/verification/vectors/fp/f32_eq.hex": "f2d96161191515da3a4ec02c162854d4ef93894cb9e3e72aabe6d87faa79bd67",
+    "cores/cpu05/verification/vectors/fp/f32_le.hex": "8d6f47380fc0eb5531924a9d6d4396738b389a996975dd4062c86b150763cf63",
+    "cores/cpu05/verification/vectors/fp/f32_lt.hex": "e18afe4e32f2e3e0c3e6851f7955f99ecdf6be9c28856681c6454e907d7ff80a",
+    "cores/cpu05/verification/vectors/fp/f32_mul.hex": "1e5e254e9220a58a41746630857481dec33b3157dbc5e45624f33c0e114255bb",
+    "cores/cpu05/verification/vectors/fp/f32_mulAdd.hex": "2042da8490d310991bef901700096da2c0132bd7de3fb1e4c18c448cc325e661",
+    "cores/cpu05/verification/vectors/fp/f32_sqrt.hex": "0c458001f5f4b65053817483f5799e7de04e34429823a0ce4c5f4fba13b29098",
+    "cores/cpu05/verification/vectors/fp/f32_sub.hex": "8871b2bb859df522a2b8e170a36092d7fc112102a383f4000847824c822f2933",
+    "cores/cpu05/verification/vectors/fp/f32_to_f64.hex": "f924100e2e9fed14d1eb47d8fe2503ae20b5669d6fc8e8943912b7e3c076542d",
+    "cores/cpu05/verification/vectors/fp/f32_to_i32.hex": "d4d79e10b967f16e4cc34a6128fde01ded6fa1af4c602509097ac2285a7c8633",
+    "cores/cpu05/verification/vectors/fp/f32_to_i64.hex": "58cea4ec3b5bfb4b25722340a94bd11e0a19c4c3ed8cdcfcd373ceae84027e8f",
+    "cores/cpu05/verification/vectors/fp/f32_to_ui32.hex": "e4d0e00379756cb23b8f39a98ff47158514a287a50bb8d786f596d2a19e42d95",
+    "cores/cpu05/verification/vectors/fp/f32_to_ui64.hex": "04705f4c2aebd28e863851fd54ff5ee450fe0a6b979aae25ca43e4623db0d3e3",
+    "cores/cpu05/verification/vectors/fp/f64_add.hex": "f081627d164ce0a60602f2410f8d7896ea69561d5a0f52e7240187159042ff06",
+    "cores/cpu05/verification/vectors/fp/f64_div.hex": "aa6f6b71e4ed08d4f107b40d5316091248cbfe2fd9ee9d5010c2496683f5e689",
+    "cores/cpu05/verification/vectors/fp/f64_eq.hex": "acc475f21df278e9bcda99b212b61bbb8a2ae59df923db1a87efb4ade5021e6b",
+    "cores/cpu05/verification/vectors/fp/f64_le.hex": "8e2c3d8c8a029c375d975d4592b4d45367e3e790fb3c5daf0d4fc990275376bd",
+    "cores/cpu05/verification/vectors/fp/f64_lt.hex": "2de630e96274f43481faea928b36f3b646a71e019621d4719b45f3b25b13697c",
+    "cores/cpu05/verification/vectors/fp/f64_mul.hex": "6e011f494166a618e9c295b3e04f2338c27333476187d56216db9cb0042e44fb",
+    "cores/cpu05/verification/vectors/fp/f64_mulAdd.hex": "128987d293d24d1ef4538a6cf6be280bfca6c885388f3f5787df60a3b006d574",
+    "cores/cpu05/verification/vectors/fp/f64_sqrt.hex": "a2e0158b4744791c47aade42425e63eb031b0b11c0a415a3849c3b823712e0ae",
+    "cores/cpu05/verification/vectors/fp/f64_sub.hex": "859b4132cc6b73466ff7a2bd737efac7a444172db2c8e5b9db53e8d23c8fb1e7",
+    "cores/cpu05/verification/vectors/fp/f64_to_f32.hex": "338b43dd2537ca938a38dff507d087315e46f7f26a5ec52d7fab922b7578dadb",
+    "cores/cpu05/verification/vectors/fp/f64_to_i32.hex": "6212a329aba98693a7ee6ea6d79cc72831aada1d451ee36befc8a24dbfaa0a82",
+    "cores/cpu05/verification/vectors/fp/f64_to_i64.hex": "a0493f6472088ce9da16ad7d52c3ef9ea2af03c03228fb673bee2f01adb26db2",
+    "cores/cpu05/verification/vectors/fp/f64_to_ui32.hex": "bf72b04ed3ffa4f99f75c61d4de242eb83ad5182abd88fa1b4960d2211e33584",
+    "cores/cpu05/verification/vectors/fp/f64_to_ui64.hex": "b07d7be0a3d74390e22fa3db66e1803723b6267b874067cbc5beb34e64d0a76d",
+    "cores/cpu05/verification/vectors/fp/i32_to_f32.hex": "4c7034a21efd64320b38bb7dbd2806046c26b89120bb2493690f9e09ca9437b6",
+    "cores/cpu05/verification/vectors/fp/i32_to_f64.hex": "ac44c278a34014eb12640096558df93014a5aee2be92e594906fec581b3c1982",
+    "cores/cpu05/verification/vectors/fp/i64_to_f32.hex": "c93b12accf6b491fe34d4afbe9bcb72e0df035f518e4245d53f365400e930772",
+    "cores/cpu05/verification/vectors/fp/i64_to_f64.hex": "ada946e61295b2ce8ac0ec1187ef3e0adfd9e1d2dd7f104efc233320e97cb665",
+    "cores/cpu05/verification/vectors/fp/index.txt": "04cffb335f087ec1b92300e5555ddd2cf5b98ee496b823ef20e999e63209c899",
+    "cores/cpu05/verification/vectors/fp/manifest.json": "69a8ee8befbbfb59c9d27f562dceaae5b92371f08ec95230563e4757addbaefe",
+    "cores/cpu05/verification/vectors/fp/ui32_to_f32.hex": "bcffbcf422684d03fdcc7824327c29965f62ea7f83ac359e73650cfade4a2883",
+    "cores/cpu05/verification/vectors/fp/ui32_to_f64.hex": "eae76e30cf4df90cd0e18d470a44a054a052c5eb4f1b698ccea328891bf4e06e",
+    "cores/cpu05/verification/vectors/fp/ui64_to_f32.hex": "806a7e10c393b864ed62a3e42557875d1067561b368960f1021e8ba16dc34c93",
+    "cores/cpu05/verification/vectors/fp/ui64_to_f64.hex": "cc3798db8b98afa4a43bcee0bea5965366eb59736a7b89fcda5f213534a8c0d7",
+    "cores/cpu07/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+    "cores/cpu07/rtl/cpu07_predictor.sv": "8cfdf40cea414627bcc7025888fc40b2eefb7600964d33874b49c8613baf8178",
+    "cores/cpu08/rtl/cpu08_decode.sv": "1230a21f4e39d1d7a71f0f1d6ff1c3a224be7ef685299a4a51d5e294737da293",
+    "cores/cpu08/rtl/cpu08_execute_units.sv": "f853df9e27856d5e4b2767c4de3bbdd91a11895c5732df19f6e8b26a3e4e9385",
+    "cores/cpu08/rtl/cpu08_muldiv.sv": "92979f6f955273934c2926b33d0c0065b05059ded39ca80552d1b50a657c7186",
+    "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+    "cores/cpu08/tb/cpu08_program_pkg.sv": "a6c360ef816ba348e27b7bbaca91e7dc89a6bf8e7dbeda39fd71416b71c0c03d",
+    "cores/cpu11/rtl/cpu11_backend.sv": "8696a49d00ecf72babdbe53554a2117ea3591e6a11ff1bafd2c6d84c3ec63013",
+    "cores/cpu11/rtl/cpu11_core.sv": "1a22838dfecce7b8ece0b5ea1e383b549c3e6160b10f6adf3aa3a0da41b283de",
+    "cores/cpu11/rtl/cpu11_csr.sv": "574e14add3d74ec7dcb50ec738e15f6e01aeaef142983e645e4b157ade759d0b",
+    "cores/cpu11/rtl/cpu11_dcache.sv": "c17bd0c43a2f8fa1e04ab00b61db9aebe77ef8a8c597bbaebf2a653c83c66da4",
+    "cores/cpu11/rtl/cpu11_frontend.sv": "df5a81dc976f8dfd92f3324eaaa5ecd45f569f5c5d65780e46e5dd5d2d451d60",
+    "cores/cpu11/rtl/cpu11_lsq.sv": "be94c3a20b3a0c4ac24f2704437bbf49c60e97ba6ea168692fb7725ffe6ee187",
+    "cores/cpu11/rtl/cpu11_pkg.sv": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4",
+    "cores/cpu11/rtl/cpu11_service.sv": "d7efd3167837100d24a3f29e99c004b51c289c55f136d120391e9ad9e3038107",
+    "cores/cpu11/tb/cpu11_backend_tb.sv": "32b85b584a528a3a1d11c51c281aec2ba81e99712aa9630398ecce50f55d646c",
+    "cores/cpu11/tb/cpu11_backend_wide_tb.sv": "db840e4278a310318f0f7dd4e6ca1c6786a68878ac3f72b698359d5951b36d13",
+    "cores/cpu11/tb/cpu11_lsq_tb.sv": "88ba6e13b362b82753ff302b920b7e91e0a658eb237a197b8001ea133e316260",
+    "cores/cpu11/tb/cpu11_program_pkg.sv": "1c8cfa2a8f433cad4324cea4a6ca62e73362d6400ede0a42801cebe9497d2c3a",
+    "cores/cpu11/verification/uvm/cpu11_uvm_if.sv": "afa2661dcb0b0424d11569e7c6bcc13cfaea26024d4909be0d47c11bbc935846",
+    "cores/cpu11/verification/uvm/cpu11_uvm_pkg.sv": "84a566fed87b0298b4b25c68962570afa4eaea1c8192538af8c9eb748608166a",
+    "cores/cpu11/verification/uvm/cpu11_verif_pkg.sv": "4efbc69f98bec94126cc21248aa9aba2a093579bdd980b66db9447276703668e",
+    "cores/cpu12/rtl/cpu12_aligner4.sv": "a77989188f008f93fb7cf6d05078b6f16d8a3a25d59ce9f994e3a3eebc47ffc8",
+    "cores/cpu12/rtl/cpu12_core.sv": "b8df8227772783f2767673ab577027d97044a65d595a59b3ea76a40ee9622ac1",
+    "cores/cpu12/rtl/cpu12_frontend.sv": "4232ac0a735e204a6cac9d9901f1cf8a934f6a2587651141ccea57f5c2ff2e5e",
+    "cores/cpu12/rtl/cpu12_pkg.sv": "46b1a45a1b3268bdd251275c67df53359018848348c4f7ab3dec0b6d62abbdfa",
+    "cores/cpu12/rtl/cpu12_predictor.sv": "5d6cb9f86decfcd71e849b4b06410e372252f2e35b526beb3d32d4b449bc64fa",
+    "cores/cpu12/tb/cpu12_frontend_tb.sv": "19f7b8653ce01c3c682fe67483694f138b7abb90793f0b018de4a52fcee06bfd",
+    "cores/cpu12/tb/cpu12_predictor_matrix_tb.sv": "9ead328612ad229b8a3126755d9d8626be3631229396b229154f9a78ea155fb0",
+    "cores/cpu12/verification.md": "70cfa4fb9ce4c56d641553a722c63242c082844259b41b9e63e1c826ccff101a",
+    "cores/cpu12/verification/sources.json": "63a6f6f9dce873c4ec51a006e28093acf763ac130b8f4078feaffe9441e54d5d",
+    "cores/cpu12/verification/uvm/cpu12_uvm_harness.sv": "1eda2b75b6dd2845be7bff9c40e7aa7d592b1a15ce703302dfbd9174211de5b6",
+    "cores/cpu12/verification/uvm/cpu12_uvm_pkg.sv": "e593ffc8d7ed81d0d36b331668638d4d1a27ab60d59c2cea8b46ed4f4c316ddd",
+    "cores/cpu12/verification/uvm/cpu12_uvm_top.sv": "98facc291f757f93c2f320aeeb15f4a0d5264ffcd439f28aecf649add23ca447",
+    "tools/advanced.mk": "fc2a1bf3313920d3d4cf85fe7020356a57d5d135e8f98aca216f6176720d2e29",
+    "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+    "tools/report-checker-negatives.py": "b05d03e5dc40665ecdf17cd8b347b4ab78ff6a358b4cb98e8f76839307e05811"
+  },
+  "status": "pass",
+  "unhit": []
+}

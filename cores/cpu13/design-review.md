@@ -21,6 +21,8 @@ The compressed [solver waveform](verification/teaching/fusion-late-step.vcd.gz),
 | 50 ns | Single-step high; retirement token 1 present and token 2 absent; first-boundary cover reached | Only the LUI's architectural boundary is offered for retirement. |
 | 60 ns | First-retired flag high, second-retired flag low, retired count 1, only second owner live | The intermediate architectural boundary has been preserved. |
 
+The displayed time spacing is the solver waveform's presentation of bounded steps, not a measured CPU clock period or timing result. Interpret the table after reset; pre-reset outputs are unconstrained.
+
 The solver chose zero immediates in this witness: raw encodings `0x000002b7` and `0x00028293`. Both arithmetic values are therefore zero. The waveform demonstrates separate ownership and retirement, not distinct nonzero arithmetic results. It ends after the first retirement; the second retirement is a separate formal cover and is also checked by the directed and full-core simulations. The numerical example above is an explanatory example, not a transcription of this waveform.
 
 Re-extract and verify every table input from the preserved waveform with:

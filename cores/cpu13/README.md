@@ -64,4 +64,4 @@ make qualification CPU=13 JOBS=1 CPU13_WORKERS=2
 make graduation CPU=13
 ```
 
-These commands execute the currently declared manifest; passing them alone does not claim completion of all stage-specific proof and interaction obligations. The requirement ledger stays open until the corresponding checks have actually run.
+`qualification` executes or revalidates the complete canonical campaign, positive coverage, feature products, measurements and all bounded proofs before binding the requirement ledger. `graduation` recomputes the stored results and rejects missing or stale evidence. The scope remains the declared finite curriculum contract.

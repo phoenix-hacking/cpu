@@ -176,6 +176,9 @@ def matrices(cpu: int) -> dict[str, dict]:
     domain_path = folder / 'matrix-domains.json'
     domains = load(domain_path)
     reqs = load(folder / 'requirements.json')['requirements']
+    exclusions = {r['id'] for r in reqs if r['status'] == 'not_applicable'}
+    if exclusions != ({'CPU11-V013'} if cpu == 11 else set()):
+        raise EvidenceError('only the original optional CPU11 banking/filter scenario may be inapplicable')
     required = {r['id']: r for r in reqs if '-V' in r['id'] and r['status'] != 'not_applicable'}
     if domains.get('cpu') != cpu or domains.get('schema_version') != 1 or set(domains.get('requirements', {})) != set(required):
         raise EvidenceError('matrix inventory must preserve every applicable original scenario')

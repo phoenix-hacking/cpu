@@ -1,6 +1,7 @@
 `timescale 1ns/1ps
 // Actual LSQ: an older address resolves after retained younger readers.
-module cpu11_formal_replay #(parameter int FAULTS=0)(input logic clk,input logic[63:0] memory_word,input logic[1:0] store_delay);
+module cpu11_formal_replay #(parameter int FAULTS=0)(input logic clk,input logic[63:0] memory_word,input logic[1:0] store_delay,
+  output logic[3:0] formal_seen=0);
   import cpu05_pkg::*; import cpu08_pkg::*; import cpu11_pkg::*;
   logic [5:0] cycle=0;
   wire rst_n=cycle!=0;
@@ -13,7 +14,18 @@ module cpu11_formal_replay #(parameter int FAULTS=0)(input logic clk,input logic
   logic [63:0] issue_token,replay_token,replay_pc;
   logic [1:0] observed_load=0,observed_fault=0;
   logic saw_store_replay=0,saw_snoop_replay=0;
+  logic[3:0] formal_cover;
   wire snoop=cycle==20;
+  always_comb begin
+    if(FAULTS!=3)begin
+      formal_cover[0]=saw_store_replay;formal_cover[1]=saw_snoop_replay;
+      formal_cover[2]=replay&&result.valid;formal_cover[3]=cycle>=22&&observed_load!=0;
+    end else begin
+      formal_cover[0]=observed_fault==3;formal_cover[1]=cycle==20&&!replay;
+      formal_cover[2]=xrv&&xrsp.token==1&&!replay;formal_cover[3]=cycle>=22&&observed_load==0;
+    end
+  end
+  always_ff @(posedge clk)if(rst_n)formal_seen<=formal_seen|formal_cover;
   always_comb begin
     for(int i=0;i<3;i++)begin
       owners[i]='0;owners[i].valid=rst_n;owners[i].token=64'(i+1);
@@ -53,13 +65,7 @@ module cpu11_formal_replay #(parameter int FAULTS=0)(input logic clk,input logic
         assert(!observed_fault[replay_token-2]);
         assert(replay_pc==64'h100+4*(replay_token-1));
       end
-      if(FAULTS!=3)begin
-        cover(saw_store_replay);cover(saw_snoop_replay);
-        cover(replay&&result.valid);cover(cycle>=22&&observed_load!=0);
-      end else begin
-        cover(observed_fault==3);cover(cycle==20&&!replay);
-        cover(xrv&&xrsp.token==1&&!replay);cover(cycle>=22&&observed_load==0);
-      end
+      cover(formal_cover[0]);cover(formal_cover[1]);cover(formal_cover[2]);cover(formal_cover[3]);
     end
   end
   cpu11_lsq #(.ENTRIES(3),.SSIT_ENTRIES(2),.AGING_INTERVAL(8)) dut(

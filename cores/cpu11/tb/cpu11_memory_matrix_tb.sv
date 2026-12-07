@@ -378,7 +378,7 @@ module cpu11_memory_matrix_tb #(parameter int ENTRIES=8,SSIT_ENTRIES=8,AGING_INT
     end
   endtask
   task automatic reader_matrix();
-    logic[63:0] a,b,start,oldr;int phase;
+    logic[63:0] a,b,start,old_replays,first_issued;int budget;
     for(int ordering=0;ordering<2;ordering++)for(int values=0;values<2;values++)for(int probe=0;probe<3;probe++)for(int fence_kind=0;fence_kind<3;fence_kind++)begin
       prepare_case();start=checks;memory_latency=24;
       put_word(64'h80000108,(values!=0)?64'h8877665544332211:64'hfedcba9876543210);
@@ -386,18 +386,28 @@ module cpu11_memory_matrix_tb #(parameter int ENTRIES=8,SSIT_ENTRIES=8,AGING_INT
         live[0]='0;live[0].valid=1;live[0].token=next_token++;live[0].uop.kind=OP_SERIAL;
         live[0].uop.insn=fence_kind==1?32'h0000000f:32'h12000073;
       end
-      tx_block=probe==0;
+      tx_block=probe==0||fence_kind!=0;
       add(1,0,3,64'h80008000,64'h1000,64'h80000100,0,1,1,0,(ordering!=0)?8:0,0,a);
       add(2,0,3,64'h80008004,64'h1008,64'h80000108,0,1,1,0,(ordering!=0)?0:8,0,b);
       if(fence_kind!=0)begin idle(8);require(!ledger[a].issued&&!ledger[b].issued,"CPU11_MATRIX_READER_FENCE","live fence holds younger memory");live[0]='0;end
-      if(probe==0)idle(5);
-      if(probe==1)begin phase=0;while(!lower_pending)begin tick();phase++;require(phase<80,"CPU11_MATRIX_READER_PENDING","actual miss accepted");end end
-      if(probe==2)begin await_done(a);await_done(b);end
-      oldr=snoop_replays;snoop=1;snoop_addr=64'h80000100;tick();snoop=0;
-      require(probe==0?snoop_replays==oldr:snoop_replays==oldr+1,"CPU11_MATRIX_READER_PROBE","probe replays only actual reader/held-offer owners");
-      if(probe==2)require(last_cutoff==a,"CPU11_MATRIX_READER_AGE","oldest dynamic reader wins despite completion order");
-      tx_block=0;clear_live();
-      witness("CPU11-V010","reader-order",$sformatf("order=%0d,values=%0d,probe=%0d,fence=%0d",ordering,values,probe,fence_kind),start);
+      old_replays=snoop_replays;
+      if(probe==0)begin
+        idle(4);snoop=1;snoop_addr=64'h80000100;tick();snoop=0;
+        require(snoop_replays==old_replays&&ledger[a].alive&&ledger[b].alive,"CPU11_MATRIX_READER_PREISSUE","probe before either physical observation needs no repair");
+      end
+      tx_block=0;first_issued=0;budget=0;
+      while(!ledger[a].issued||!ledger[b].issued)begin
+        tick();budget++;require(budget<80,"CPU11_MATRIX_READER_ISSUE","both reader orders become physical observations");
+        if(first_issued==0)begin if(ledger[a].issued)first_issued=a;else if(ledger[b].issued)first_issued=b;end
+      end
+      require(first_issued==(ordering==0?a:b),"CPU11_MATRIX_READER_ORDER","requested load execution order is actually observed");
+      if(probe==1)require(!ledger[a].done&&!ledger[b].done,"CPU11_MATRIX_READER_OUTSTANDING","probe meets outstanding exact readers");
+      else begin await_done(a);await_done(b);end
+      if(probe!=0)begin
+        snoop=1;snoop_addr=64'h80000100;tick();snoop=0;
+        require(snoop_replays==old_replays+1&&last_cutoff==a&&!ledger[a].alive&&!ledger[b].alive,"CPU11_MATRIX_READER_AGE","probe repairs oldest dynamic reader independent of execution/response order");
+      end
+      witness("CPU11-V010","reader-order",$sformatf("order=%0d,values=%0d,probe=%0d,fence=%0d",ordering,values,probe,fence_kind),start);clear_live();
     end
   endtask
   task automatic irreversible_matrix();

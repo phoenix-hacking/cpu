@@ -1,6 +1,7 @@
 `timescale 1ns/1ps
 // Replay arrives at the real backend while two ALUs complete and head work retires.
-module cpu11_formal_retire #(parameter int SELECT_NEWEST=0)(input logic clk,input logic request_replay,commit_ready);
+module cpu11_formal_retire #(parameter int SELECT_NEWEST=0)(input logic clk,input logic request_replay,commit_ready,
+  output logic[3:0] formal_seen=0);
   import cpu05_pkg::*;import cpu08_pkg::*;import cpu11_pkg::*;
   logic [5:0] cycle=0;
   wire rst_n=cycle!=0;
@@ -14,6 +15,14 @@ module cpu11_formal_retire #(parameter int SELECT_NEWEST=0)(input logic clk,inpu
   logic [63:0] replay_token,redirect_pc,redirect_token,x[32],f[32];
   logic [3:0] live_count;
   logic head_done;
+  logic[3:0] formal_cover;
+  always_comb begin
+    formal_cover[0]=replay&&head_done&&commit_ready;
+    formal_cover[1]=replay&&live_count>1;
+    formal_cover[2]=retired[0].valid&&!replay;
+    formal_cover[3]=replay&&(results[0].valid||results[1].valid);
+  end
+  always_ff @(posedge clk)if(rst_n)formal_seen<=formal_seen|formal_cover;
   always_comb begin
     dispatch_valid=rst_n?2'b11:2'b00;
     for(int lane=0;lane<2;lane++)begin
@@ -50,10 +59,7 @@ module cpu11_formal_retire #(parameter int SELECT_NEWEST=0)(input logic clk,inpu
       end
       if(cycle>1&&$past(replay))
         for(int i=0;i<4;i++)if(owners[i].valid)assert(owners[i].token<$past(replay_token));
-      cover(replay&&head_done&&commit_ready);
-      cover(replay&&live_count>1);
-      cover(retired[0].valid&&!replay);
-      cover(replay&&(results[0].valid||results[1].valid));
+      cover(formal_cover[0]);cover(formal_cover[1]);cover(formal_cover[2]);cover(formal_cover[3]);
     end
   end
   cpu11_backend #(.ENTRIES(4),.WIDTH(2),.INTEGER_REGS(33),.FP_REGS(33)) dut(

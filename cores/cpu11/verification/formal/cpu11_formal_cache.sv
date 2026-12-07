@@ -1,6 +1,7 @@
 `timescale 1ns/1ps
 // Actual two-MSHR clean cache with arbitrary words, kill masks and stalls.
-module cpu11_formal_cache #(parameter int INVALIDATE=1, SNOOP=0)(input logic clk,input logic[63:0] old_word,new_word,input logic[1:0] kill_mask,input logic output_ready);
+module cpu11_formal_cache #(parameter int INVALIDATE=1, SNOOP=0)(input logic clk,input logic[63:0] old_word,new_word,input logic[1:0] kill_mask,input logic output_ready,
+  output logic[3:0] formal_seen=0);
   import cpu05_pkg::*; import cpu08_pkg::*; import cpu11_pkg::*;
   logic [5:0] cycle=0;
   wire rst_n=cycle!=0;
@@ -17,6 +18,14 @@ module cpu11_formal_cache #(parameter int INVALIDATE=1, SNOOP=0)(input logic clk
   logic [3:0] external_delay=0;
   logic [63:0] external_token=0,external_word=0;
   logic [3:0] phase=0;
+  logic[3:0] formal_cover;
+  always_comb begin
+    formal_cover[0]=accepted==3'b111&&delivered[2];
+    formal_cover[1]=changed&&external_pending&&kill_mask==2'b11;
+    formal_cover[2]=merges!=0&&delivered[1];
+    formal_cover[3]=rsp_valid&&!output_ready;
+  end
+  always_ff @(posedge clk)if(rst_n)formal_seen<=formal_seen|formal_cover;
   always_comb begin
     for(int i=0;i<3;i++)begin
       owners[i]='0;owners[i].valid=rst_n;owners[i].token=64'(i+1);
@@ -53,6 +62,9 @@ module cpu11_formal_cache #(parameter int INVALIDATE=1, SNOOP=0)(input logic clk
         assert(rsp.token>=1&&rsp.token<=3);
         assert(accepted[rsp.token-1]);
         assert(!delivered[rsp.token-1]);
+        // Both old consumers are killed before the delayed physical response
+        // can become an offered result. No pre-kill held result exists here.
+        if(changed&&rsp.token<=2)assert(!kill_mask[rsp.token-1]);
         assert(rsp.response.id==16'(rsp.token));
         if(rsp.token==3&&INVALIDATE!=0)assert(rsp.response.rdata==new_word);
         else assert(rsp.response.rdata==old_word);
@@ -61,10 +73,7 @@ module cpu11_formal_cache #(parameter int INVALIDATE=1, SNOOP=0)(input logic clk
       assert(occupancy<=2);
       // Current offers and outstanding responses keep their physical owner.
       if(mem_rsp_valid)assert(mem_rsp_ready);
-      cover(accepted==3'b111&&delivered[2]);
-      cover(changed&&external_pending&&kill_mask==2'b11);
-      cover(merges!=0&&delivered[1]);
-      cover(rsp_valid&&!output_ready);
+      cover(formal_cover[0]);cover(formal_cover[1]);cover(formal_cover[2]);cover(formal_cover[3]);
     end
   end
   cpu11_dcache #(.ENTRIES(3),.LINES(2),.MSHRS(2)) dut(

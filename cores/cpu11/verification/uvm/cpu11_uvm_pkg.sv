@@ -218,14 +218,13 @@ package cpu11_uvm_pkg;
     bit[63:0] expected_word,atomic_word;
     bit atomic_pending,atomic_sc;
     int mutation_mode,completed_cases,compared_events,bus_checks,reset_epochs,word_events,fp_events;
-    int allocations,issue_checks,operand_checks,cache_offers,held_replays,dependency_checks,completed_results,killed_results,recoveries,dual_retire,quad_retire,cycles;
+    int allocations,issue_checks,operand_checks,cache_offers,cache_accepts,lower_accepts,lower_returns,held_replays,dependency_checks,completed_results,killed_results,recoveries,dual_retire,quad_retire,cycles;
     int max_occupancy,result_conflicts,authorized_effects,uncached_effects,direct_writes;
     int memory_launches,memory_completions,byte_checks,translations,replays,forwarded,partial_forwards,unknown_bypasses;
     int live_checks,store_checks,replayed_instructions,ftq_allocations,ftq_releases,ftq_dispatches,ftq_retires,stale_front_events;
     bit needs_uncached;
     bit cache_accepted[bit[63:0]];
     data_req_t lower_owned[bit[63:0]];
-    int cache_accepts,lower_accepts,lower_returns;
     bit serial_effect_seen[bit[63:0]];
     typedef struct packed {
       bit live,launched,complete,retired,pa_known,address_ready,data_ready,load_started,offered,needs_replay;
@@ -702,7 +701,7 @@ package cpu11_uvm_pkg;
     endfunction
     function void report_phase(uvm_phase phase);
       super.report_phase(phase);
-      `uvm_info($sformatf("CPU%02d_CHECKED",vif.stage),$sformatf("completed_cases=%0d compared_events=%0d bus_checks=%0d reset_epochs=%0d word_events=%0d fp_events=%0d allocations=%0d issue_checks=%0d operand_checks=%0d cache_offers=%0d held_replays=%0d dependency_checks=%0d completed_results=%0d stale_results=%0d recoveries=%0d dual_retire=%0d quad_retire=%0d cycles=%0d max_occupancy=%0d result_conflicts=%0d authorized_effects=%0d uncached_effects=%0d direct_writes=%0d memory_launches=%0d memory_completions=%0d byte_checks=%0d translations=%0d replays=%0d forwarded=%0d partial_forwards=%0d unknown_bypasses=%0d live_checks=%0d store_checks=%0d replayed_instructions=%0d ftq_allocations=%0d ftq_releases=%0d ftq_dispatches=%0d ftq_retires=%0d stale_front_events=%0d",completed_cases,compared_events,bus_checks,reset_epochs,word_events,fp_events,allocations,issue_checks,operand_checks,cache_offers,held_replays,dependency_checks,completed_results,killed_results,recoveries,dual_retire,quad_retire,cycles,max_occupancy,result_conflicts,authorized_effects,uncached_effects,direct_writes,memory_launches,memory_completions,byte_checks,translations,replays,forwarded,partial_forwards,unknown_bypasses,live_checks,store_checks,replayed_instructions,ftq_allocations,ftq_releases,ftq_dispatches,ftq_retires,stale_front_events),UVM_LOW)
+      `uvm_info($sformatf("CPU%02d_CHECKED",vif.stage),$sformatf("completed_cases=%0d compared_events=%0d bus_checks=%0d reset_epochs=%0d word_events=%0d fp_events=%0d allocations=%0d issue_checks=%0d operand_checks=%0d cache_offers=%0d cache_accepts=%0d lower_accepts=%0d lower_returns=%0d held_replays=%0d dependency_checks=%0d completed_results=%0d stale_results=%0d recoveries=%0d dual_retire=%0d quad_retire=%0d cycles=%0d max_occupancy=%0d result_conflicts=%0d authorized_effects=%0d uncached_effects=%0d direct_writes=%0d memory_launches=%0d memory_completions=%0d byte_checks=%0d translations=%0d replays=%0d forwarded=%0d partial_forwards=%0d unknown_bypasses=%0d live_checks=%0d store_checks=%0d replayed_instructions=%0d ftq_allocations=%0d ftq_releases=%0d ftq_dispatches=%0d ftq_retires=%0d stale_front_events=%0d",completed_cases,compared_events,bus_checks,reset_epochs,word_events,fp_events,allocations,issue_checks,operand_checks,cache_offers,cache_accepts,lower_accepts,lower_returns,held_replays,dependency_checks,completed_results,killed_results,recoveries,dual_retire,quad_retire,cycles,max_occupancy,result_conflicts,authorized_effects,uncached_effects,direct_writes,memory_launches,memory_completions,byte_checks,translations,replays,forwarded,partial_forwards,unknown_bypasses,live_checks,store_checks,replayed_instructions,ftq_allocations,ftq_releases,ftq_dispatches,ftq_retires,stale_front_events),UVM_LOW)
     endfunction
   endclass
   class cpu11_coverage extends uvm_subscriber#(cpu11_observation);

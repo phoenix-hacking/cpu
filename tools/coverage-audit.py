@@ -9,9 +9,11 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 from evidence import ROOT, EvidenceError, validate_run
 
@@ -181,11 +183,19 @@ def main() -> int:
         if args.require_closed and summary["status"] == "closed":
             for row in rows:
                 check_bin_closure(row["cpu"])
+                if row['cpu'] in (11, 12):
+                    # A stored passing JSON and edited status are insufficient:
+                    # re-read raw canonical logs/coverage, finite witnesses,
+                    # checker controls and the stage's proof/measurement gates.
+                    spec = importlib.util.spec_from_file_location('finish_stage', ROOT/'tools/finish-stage.py')
+                    finish = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(finish)
+                    finish.check(row['cpu'])
         if args.require_closed and summary["status"] != "closed":
             print("FAIL: graduation blocked by explicitly open requirements", file=sys.stderr)
             return 1
         return 0
-    except (EvidenceError, OSError, ValueError, KeyError, TypeError) as exc:
+    except (EvidenceError, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         return 2
 

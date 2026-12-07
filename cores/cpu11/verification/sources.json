@@ -510,6 +510,172 @@
         "width": 2,
         "cells": 112
       }
+    },
+    "coherence-matrix": {
+      "top": "cpu11_coherence_matrix_tb",
+      "binary": "cpu11_coherence_matrix",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu11/tb/cpu11_coherence_matrix_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU11_COHERENCE_MATRIX_PASS",
+      "minimum": {
+        "checks": 1,
+        "transactions": 1,
+        "interventions": 1,
+        "invalidations": 1
+      },
+      "exact": {
+        "cells": 108
+      }
+    },
+    "reset-matrix": {
+      "top": "cpu11_reset_matrix_tb",
+      "binary": "cpu11_reset_matrix",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/tb/cpu11_reset_matrix_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU11_RESET_MATRIX_PASS",
+      "minimum": {
+        "checks": 1,
+        "physical_writes": 1
+      },
+      "exact": {
+        "cells": 58
+      }
+    },
+    "serial-matrix": {
+      "top": "cpu11_serial_matrix_tb",
+      "binary": "cpu11_serial_matrix",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu11/rtl/cpu11_frontend.sv",
+        "cores/cpu11/rtl/cpu11_core.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu11/rtl/cpu11_smp.sv",
+        "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+        "cores/cpu11/tb/cpu11_serial_matrix_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU11_SERIAL_MATRIX_PASS",
+      "minimum": {
+        "checks": 1
+      },
+      "exact": {
+        "cells": 72
+      }
+    },
+    "warm-reset-matrix": {
+      "top": "cpu11_warm_reset_matrix_tb",
+      "binary": "cpu11_warm_reset_matrix",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu11/rtl/cpu11_frontend.sv",
+        "cores/cpu11/rtl/cpu11_core.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu11/rtl/cpu11_smp.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu06/tb/cpu06_program_pkg.sv",
+        "cores/cpu06/tb/cpu06_ref_pkg.sv",
+        "cores/cpu11/tb/cpu11_smp_ref_pkg.sv",
+        "cores/cpu11/tb/cpu11_warm_reset_matrix_tb.sv"
+      ],
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "marker": "CPU11_WARM_RESET_MATRIX_PASS",
+      "minimum": {
+        "checks": 1,
+        "events": 1,
+        "memory_events": 1
+      },
+      "exact": {
+        "cells": 12
+      }
+    },
+    "service-matrix": {
+      "top": "cpu11_service_matrix_tb",
+      "binary": "cpu11_service_matrix",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu11/tb/cpu11_service_matrix_tb.sv"
+      ],
+      "assets": [],
+      "marker": "CPU11_SERVICE_MATRIX_PASS",
+      "minimum": {
+        "checks": 1,
+        "bus_checks": 1,
+        "fetch_checks": 1
+      },
+      "exact": {
+        "cells": 102,
+        "satp_cases": 18
+      }
     }
   },
   "runs": [
@@ -1786,6 +1952,112 @@
         "+MUTATE_RECOVERY"
       ],
       "standalone_fatal": "CPU11_BACKEND_RECOVERY_LEAK"
+    },
+    {
+      "tier": "coherence-matrix",
+      "name": "coherence-matrix-seed-1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "tier": "coherence-matrix",
+      "name": "coherence-matrix-seed-42",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "tier": "coherence-matrix",
+      "name": "coherence-matrix-dirty-negative",
+      "args": [
+        "+SEED=1",
+        "+MUTATE_DIRTY_DATA"
+      ],
+      "standalone_fatal": "CPU11_COHERENCE_MATRIX_VALUE"
+    },
+    {
+      "tier": "reset-matrix",
+      "name": "reset-matrix-seed-1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "tier": "reset-matrix",
+      "name": "reset-matrix-seed-42",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "tier": "reset-matrix",
+      "name": "reset-matrix-obligation-negative",
+      "args": [
+        "+SEED=1",
+        "+MUTATE_OBLIGATION"
+      ],
+      "standalone_fatal": "CPU11_RESET_COMMITTED_OBLIGATION"
+    },
+    {
+      "tier": "serial-matrix",
+      "name": "serial-matrix-seed-1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "tier": "serial-matrix",
+      "name": "serial-matrix-seed-42",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "tier": "serial-matrix",
+      "name": "serial-matrix-head-negative",
+      "args": [
+        "+SEED=1",
+        "+MUTATE_HEAD"
+      ],
+      "standalone_fatal": "CPU11_SERIAL_HEAD_AUTHORIZATION"
+    },
+    {
+      "tier": "warm-reset-matrix",
+      "name": "warm-reset-matrix-seed-1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "tier": "warm-reset-matrix",
+      "name": "warm-reset-matrix-seed-42",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "tier": "warm-reset-matrix",
+      "name": "warm-reset-matrix-protocol-negative",
+      "args": [
+        "+SEED=1",
+        "+MUTATE_RESET_PROTOCOL"
+      ],
+      "standalone_fatal": "CPU11_RESET_REQUIRES_QUIESCE"
+    },
+    {
+      "tier": "service-matrix",
+      "name": "service-matrix-seed-1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "tier": "service-matrix",
+      "name": "service-matrix-seed-42",
+      "args": [
+        "+SEED=42"
+      ]
     }
   ],
   "coverage_sources": [

@@ -547,32 +547,6 @@
         "traps": 0
       }
     },
-    "align-branch-matrix": {
-      "top": "cpu12_frontend_tb",
-      "binary": "cpu12_align_branch_matrix",
-      "sources": [
-        "cores/cpu05/rtl/cpu05_pkg.sv",
-        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
-        "cores/cpu05/rtl/rv64c_decode.sv",
-        "cores/cpu07/rtl/cpu07_pkg.sv",
-        "cores/cpu08/rtl/cpu08_pkg.sv",
-        "cores/cpu08/rtl/cpu08_decode.sv",
-        "cores/cpu11/rtl/cpu11_pkg.sv",
-        "cores/cpu12/rtl/cpu12_pkg.sv",
-        "cores/cpu12/rtl/cpu12_aligner4.sv",
-        "cores/cpu12/rtl/cpu12_predictor.sv",
-        "cores/cpu12/rtl/cpu12_frontend.sv",
-        "cores/cpu12/tb/cpu12_frontend_tb.sv"
-      ],
-      "assets": [],
-      "marker": "CPU12_LAYOUT_MATRIX_PASS",
-      "minimum": {
-        "checks": 1
-      },
-      "exact": {
-        "cells": 6144
-      }
-    },
     "service-matrix": {
       "top": "cpu12_service_matrix_tb",
       "binary": "cpu12_service_matrix",
@@ -587,6 +561,7 @@
         "cores/cpu11/rtl/cpu11_pkg.sv",
         "cores/cpu11/rtl/cpu11_csr.sv",
         "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu11/tb/cpu11_service_matrix_tb.sv",
         "cores/cpu12/tb/cpu12_service_matrix_tb.sv"
       ],
       "assets": [],
@@ -597,8 +572,8 @@
         "fetch_checks": 1
       },
       "exact": {
-        "cells": 57,
-        "satp_cases": 9
+        "cells": 102,
+        "satp_cases": 18
       }
     },
     "ablation-ftq2-pf0": {
@@ -854,6 +829,94 @@
       "exact": {
         "matrix_cells": 1108,
         "experiment_rows": 8
+      }
+    },
+    "backend-matrix": {
+      "top": "cpu11_backend_matrix_tb",
+      "binary": "cpu12_backend_matrix",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_backend.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/tb/cpu11_backend_matrix_tb.sv"
+      ],
+      "assets": [],
+      "parameters": {
+        "CPU_ID": 12,
+        "WIDTH": 4,
+        "ENTRIES": 16,
+        "INTEGER_REGS": 40,
+        "FP_REGS": 40
+      },
+      "marker": "CPU11_BACKEND_MATRIX_PASS",
+      "minimum": {
+        "checks": 1
+      },
+      "exact": {
+        "cpu": 12,
+        "width": 4,
+        "cells": 832
+      }
+    },
+    "frontend-matrix": {
+      "top": "cpu12_frontend_tb",
+      "binary": "cpu12_frontend_matrix",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/rtl/cpu12_frontend.sv",
+        "cores/cpu12/tb/cpu12_frontend_tb.sv"
+      ],
+      "assets": [],
+      "parameters": {
+        "FTQ": 8,
+        "BACKING": 4
+      },
+      "marker": "CPU12_MATRIX_PASS",
+      "minimum": {
+        "checks": 1
+      }
+    },
+    "frontend-reset-matrix": {
+      "top": "cpu12_frontend_tb",
+      "binary": "cpu12_frontend_reset_matrix",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/rtl/cpu12_frontend.sv",
+        "cores/cpu12/tb/cpu12_frontend_tb.sv"
+      ],
+      "assets": [],
+      "parameters": {
+        "FTQ": 8,
+        "BACKING": 8
+      },
+      "marker": "CPU12_MATRIX_PASS",
+      "minimum": {
+        "checks": 1,
+        "lookup_checks": 1,
+        "return_checks": 1
+      },
+      "exact": {
+        "cells": 147
       }
     }
   },
@@ -2171,20 +2234,26 @@
       }
     },
     {
-      "tier": "align-branch-matrix",
+      "tier": "frontend-matrix",
       "name": "align-branch-matrix-seed-1",
       "args": [
         "+SEED=1",
         "+MATRIX_LAYOUT"
-      ]
+      ],
+      "exact": {
+        "cells": 6144
+      }
     },
     {
-      "tier": "align-branch-matrix",
+      "tier": "frontend-matrix",
       "name": "align-branch-matrix-seed-42",
       "args": [
         "+SEED=42",
         "+MATRIX_LAYOUT"
-      ]
+      ],
+      "exact": {
+        "cells": 6144
+      }
     },
     {
       "tier": "service-matrix",
@@ -2287,6 +2356,202 @@
         "+MATRIX_NEGATIVE=restore"
       ],
       "standalone_fatal": "PREDICTOR_MATRIX_RESTORE"
+    },
+    {
+      "tier": "backend-matrix",
+      "name": "backend-matrix-seed-1",
+      "args": [
+        "+SEED=1"
+      ]
+    },
+    {
+      "tier": "backend-matrix",
+      "name": "backend-matrix-seed-42",
+      "args": [
+        "+SEED=42"
+      ]
+    },
+    {
+      "tier": "frontend-matrix",
+      "name": "frontend-omitted-matrix-seed-1",
+      "args": [
+        "+SEED=1",
+        "+MATRIX_OMITTED"
+      ],
+      "exact": {
+        "cells": 50
+      }
+    },
+    {
+      "tier": "frontend-matrix",
+      "name": "frontend-omitted-matrix-seed-42",
+      "args": [
+        "+SEED=42",
+        "+MATRIX_OMITTED"
+      ],
+      "exact": {
+        "cells": 50
+      }
+    },
+    {
+      "tier": "frontend-matrix",
+      "name": "frontend-control-matrix-seed-1",
+      "args": [
+        "+SEED=1",
+        "+MATRIX_CONTROL"
+      ],
+      "exact": {
+        "cells": 240
+      }
+    },
+    {
+      "tier": "frontend-matrix",
+      "name": "frontend-control-matrix-seed-42",
+      "args": [
+        "+SEED=42",
+        "+MATRIX_CONTROL"
+      ],
+      "exact": {
+        "cells": 240
+      }
+    },
+    {
+      "tier": "frontend-matrix",
+      "name": "frontend-fence-matrix-seed-1",
+      "args": [
+        "+SEED=1",
+        "+MATRIX_FENCE"
+      ],
+      "exact": {
+        "cells": 46
+      }
+    },
+    {
+      "tier": "frontend-matrix",
+      "name": "frontend-fence-matrix-seed-42",
+      "args": [
+        "+SEED=42",
+        "+MATRIX_FENCE"
+      ],
+      "exact": {
+        "cells": 46
+      }
+    },
+    {
+      "tier": "frontend-matrix",
+      "name": "frontend-mapping-matrix-seed-1",
+      "args": [
+        "+SEED=1",
+        "+MATRIX_MAPPING"
+      ],
+      "exact": {
+        "cells": 264
+      }
+    },
+    {
+      "tier": "frontend-matrix",
+      "name": "frontend-mapping-matrix-seed-42",
+      "args": [
+        "+SEED=42",
+        "+MATRIX_MAPPING"
+      ],
+      "exact": {
+        "cells": 264
+      }
+    },
+    {
+      "tier": "frontend-matrix",
+      "name": "frontend-arbitration-matrix-seed-1",
+      "args": [
+        "+SEED=1",
+        "+MATRIX_ARBITRATION"
+      ],
+      "exact": {
+        "cells": 12
+      }
+    },
+    {
+      "tier": "frontend-matrix",
+      "name": "frontend-arbitration-matrix-seed-42",
+      "args": [
+        "+SEED=42",
+        "+MATRIX_ARBITRATION"
+      ],
+      "exact": {
+        "cells": 12
+      }
+    },
+    {
+      "tier": "frontend-reset-matrix",
+      "name": "frontend-reset-matrix-seed-1",
+      "args": [
+        "+SEED=1",
+        "+MATRIX_RESET"
+      ],
+      "exact": {
+        "cells": 147
+      }
+    },
+    {
+      "tier": "frontend-reset-matrix",
+      "name": "frontend-reset-matrix-seed-42",
+      "args": [
+        "+SEED=42",
+        "+MATRIX_RESET"
+      ],
+      "exact": {
+        "cells": 147
+      }
+    },
+    {
+      "tier": "frontend-matrix",
+      "name": "matrix-byte-negative",
+      "args": [
+        "+SEED=1",
+        "+MATRIX_LAYOUT",
+        "+NEGATIVE=matrix_byte"
+      ],
+      "standalone_fatal": "CPU12_LAYOUT_ALIGNED_BYTES"
+    },
+    {
+      "tier": "frontend-matrix",
+      "name": "matrix-control-negative",
+      "args": [
+        "+SEED=1",
+        "+MATRIX_CONTROL",
+        "+NEGATIVE=matrix_control"
+      ],
+      "standalone_fatal": "CPU12_CONTROL_TRANSITION"
+    },
+    {
+      "tier": "frontend-matrix",
+      "name": "matrix-mapping-negative",
+      "args": [
+        "+SEED=1",
+        "+MATRIX_MAPPING",
+        "+NEGATIVE=matrix_mapping"
+      ],
+      "standalone_fatal": "CPU12_FRONTEND_CHECKPOINT_MAPPING"
+    },
+    {
+      "tier": "frontend-matrix",
+      "name": "matrix-arbitration-negative",
+      "args": [
+        "+SEED=1",
+        "+MATRIX_ARBITRATION",
+        "+NEGATIVE=matrix_arbitration"
+      ],
+      "standalone_fatal": "CPU12_ARBITRATION_OFFER"
+    },
+    {
+      "tier": "frontend-reset-matrix",
+      "name": "matrix-lookup-negative",
+      "args": [
+        "+SEED=1",
+        "+MATRIX_RESET",
+        "+NEGATIVE=matrix_lookup"
+      ],
+      "standalone_fatal": "CPU12_BACKING_ACCEPTED_LOOKUP_OWNER"
     }
   ],
   "coverage_sources": [

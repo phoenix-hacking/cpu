@@ -19,7 +19,7 @@ jobs:
   cpu:
     name: CPU${{ matrix.cpu }} executable verification
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
@@ -85,6 +85,18 @@ jobs:
       - name: Record measured CPU12 unit interaction subsets
         if: matrix.cpu == 12
         run: python3 cores/cpu12/verification/report-unit-interactions.py
+      - name: Install pinned CPU11 formal tools
+        if: matrix.cpu == 11
+        run: bash cores/cpu11/verification/formal/bootstrap.sh
+      - name: Prove CPU11 reduced actual RTL and reach every required cover
+        if: matrix.cpu == 11
+        run: python3 cores/cpu11/verification/formal/run.py
+      - name: Recompute complete CPU11 and CPU12 qualification
+        if: contains(fromJSON('[11,12]'), matrix.cpu)
+        run: python3 tools/finish-stage.py --cpu ${{ matrix.cpu }} --write --bind
+      - name: Require CPU11 and CPU12 graduation from fresh evidence
+        if: contains(fromJSON('[11,12]'), matrix.cpu)
+        run: make graduation CPU=${{ matrix.cpu }}
       - name: Record mandatory coverage and graduation obligations
         run: python3 tools/coverage-audit.py --cpu ${{ matrix.cpu }} --validate-evidence --json ${{ matrix.build }}/results/requirements.json
       - name: Preserve logs and coverage even on failure
@@ -111,6 +123,8 @@ jobs:
             ${{ matrix.build }}/frontend/*.json
             ${{ matrix.build }}/predictor/*.json
             ${{ matrix.build }}/wide/*.json
+            ${{ matrix.build }}/*/*.json
+            ${{ matrix.build }}/formal/
             ${{ matrix.build }}/lint.log
             ${{ matrix.build }}/coverage/
             ${{ matrix.build }}/coverage-merged.dat
@@ -122,5 +136,6 @@ jobs:
             ${{ matrix.build }}/mutations/**/cpu??_*
             cores/${{ matrix.core }}/verification/requirements.json
             cores/${{ matrix.core }}/verification/evidence/*.json
+            cores/${{ matrix.core }}/verification/formal/evidence.json
           if-no-files-found: warn
           retention-days: 14

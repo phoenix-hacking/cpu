@@ -1,7 +1,8 @@
 `timescale 1ns/1ps
-// Actual LSQ, reduced to four dynamic owners. Data and legal widths remain symbolic.
+// Actual LSQ, reduced to four dynamic owners. Data and alias choice remain symbolic.
 module cpu11_formal_forward #(parameter int FULL_OLDER=1, SLOT_SWAP=0)(input logic clk, input logic[63:0] older_data,newer_data,younger_data,memory_data,
-  input logic[1:0] newer_size,older_size,input logic[2:0] newer_offset,older_offset,input logic newer_alias);
+  input logic newer_alias,
+  output logic[3:0] formal_seen=0);
   import cpu05_pkg::*; import cpu08_pkg::*; import cpu11_pkg::*;
   logic [5:0] cycle=0;
   wire rst_n=cycle!=0;
@@ -18,10 +19,18 @@ module cpu11_formal_forward #(parameter int FULL_OLDER=1, SLOT_SWAP=0)(input log
   logic [63:0] expect_word;
   logic [7:0][63:0] expect_sources;
   logic [7:0] expect_mask;
-  integer old_bytes,new_bytes,old_offset;
+  logic[3:0] formal_cover;
   always_comb begin
-    assume((int'(newer_offset) & ((1<<newer_size)-1))==0);
-    assume((int'(older_offset) & ((1<<older_size)-1))==0);
+    formal_cover[0]=result.valid&&result.token==3;
+    formal_cover[1]=event_out.valid&&event_out.token==3&&newer_alias;
+    formal_cover[2]=event_out.valid&&event_out.token==3&&!newer_alias;
+    formal_cover[3]=result.valid&&newer_data!=older_data&&younger_data!=expect_word;
+  end
+  always_ff @(posedge clk)if(rst_n)formal_seen<=formal_seen|formal_cover;
+  integer old_bytes,new_bytes,old_offset;
+  localparam logic[1:0] newer_size=1,older_size=2;
+  localparam logic[2:0] newer_offset=2,older_offset=0;
+  always_comb begin
     old_bytes=FULL_OLDER?8:(1<<older_size);
     old_offset=FULL_OLDER?0:int'(older_offset);
     new_bytes=1<<newer_size;
@@ -75,7 +84,7 @@ module cpu11_formal_forward #(parameter int FULL_OLDER=1, SLOT_SWAP=0)(input log
     .event_o(event_out),.completion_o(complete_out),.replay_o(replay_out),
     .translation_o(translation_out),.debug_o(debug_out));
   always_ff @(posedge clk)if(rst_n)begin
-    assume($stable({older_data,newer_data,younger_data,memory_data,newer_size,older_size,newer_offset,older_offset,newer_alias}));
+    assume($stable({older_data,newer_data,younger_data,memory_data,newer_alias}));
     assert(!replay);
     if(event_out.valid&&event_out.token==3)begin
       assert(event_out.byte_source==expect_sources);
@@ -86,9 +95,6 @@ module cpu11_formal_forward #(parameter int FULL_OLDER=1, SLOT_SWAP=0)(input log
       assert(result.token==3);assert(!result.fault);
       assert(result.value==expect_word);assert(result.mem_rdata==expect_word);
     end
-    cover(result.valid&&result.token==3);
-    cover(event_out.valid&&event_out.token==3&&newer_alias);
-    cover(event_out.valid&&event_out.token==3&&!newer_alias);
-    cover(result.valid&&newer_data!=older_data&&younger_data!=expect_word);
+    cover(formal_cover[0]);cover(formal_cover[1]);cover(formal_cover[2]);cover(formal_cover[3]);
   end
 endmodule

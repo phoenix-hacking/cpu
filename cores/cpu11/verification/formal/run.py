@@ -67,7 +67,7 @@ def lower_concurrent_assertions(text: str,expected: int) -> tuple[str,list[dict]
 def environment() -> dict:
     env=os.environ.copy()
     env['PYTHONPATH']=str(ROOT/'.tools/formal')
-    env['PATH']=str(HERE)+os.pathsep+str(ROOT/'.tools/python/bin')+os.pathsep+env.get('PATH','')
+    env['PATH']=str(ROOT/'.tools/formal/bin')+os.pathsep+env.get('PATH','')
     env['LC_ALL']='C'
     return env
 
@@ -75,26 +75,25 @@ def environment() -> dict:
 def tool_identity(env: dict) -> dict:
     formal=ROOT/'.tools/formal'
     tool_paths=[formal/'bin/yowasp-yosys',formal/'bin/yowasp-yosys-smtbmc',
-                formal/'yowasp_runtime/__init__.py',HERE/'bitwuzla']
+                formal/'yowasp_runtime/__init__.py',formal/'bin/yices-smt2']
     tool_paths+=list(formal.glob('yowasp_yosys/*.wasm'))
     tool_paths+=list(formal.glob('yowasp_yosys/*.py'))
     tool_paths+=list(formal.glob('wasmtime/linux-x86_64/*.so'))
-    tool_paths+=list(formal.glob('bitwuzla*.so'))
     tool_paths+=list(formal.glob('yowasp_yosys/share/python3/*.py'))
     if not any(p.suffix=='.wasm' for p in tool_paths):
         raise ValueError('missing pinned formal tools; run formal/bootstrap.sh')
     identities={relative(p):sha(p) for p in sorted(set(tool_paths))}
     return {'files':identities,'python':sys.version,
             'yosys':subprocess.check_output([str(formal/'bin/yowasp-yosys'),'--version'],cwd=ROOT,env=env,text=True).strip(),
-            'solver':subprocess.check_output([str(HERE/'bitwuzla'),'--version'],env=env,text=True).strip()}
+            'solver':subprocess.check_output([str(formal/'bin/yices-smt2'),'--version'],env=env,text=True).strip()}
 
 
 def inputs(case: dict,tools: dict) -> dict:
     files=[ROOT/p for p in PACKAGES]
     files += [ROOT/f'cores/cpu11/rtl/{case["rtl"]}.sv',HERE/f'{case["top"]}.sv',
-              HERE/'run.py',HERE/'cases.json',HERE/'requirements-linux-x86_64.txt',HERE/'bootstrap.sh',HERE/'bitwuzla']
+              HERE/'run.py',HERE/'cases.json',HERE/'requirements-linux-x86_64.txt',HERE/'bootstrap.sh']
     return {'case':case,'source_hashes':{relative(p):sha(p) for p in files},'tools':tools,
-            'sva_lowering':'nonoverlap-to-clocked-past-v1','flow':'slang-memorymap-opt-async2sync-smtbmc-bitwuzla-v1'}
+            'sva_lowering':'nonoverlap-to-clocked-past-v1','flow':'slang-memorymap-opt-async2sync-smtbmc-yices-unroll-v1'}
 
 
 def run_command(command: list[str],log: Path,env: dict,timeout: int) -> dict:
@@ -106,6 +105,9 @@ def run_command(command: list[str],log: Path,env: dict,timeout: int) -> dict:
         except subprocess.TimeoutExpired:
             os.killpg(proc.pid,signal.SIGKILL);proc.wait()
             raise ValueError(f'formal command timed out; see {relative(log)}')
+        except KeyboardInterrupt:
+            os.killpg(proc.pid,signal.SIGTERM);proc.wait()
+            raise
     if code!=0:
         raise ValueError(f'formal command failed ({code}); see {relative(log)}')
     return {'command':command,'log':relative(log),'log_sha256':sha(log),
@@ -130,6 +132,14 @@ def inspect_result(record: dict,current: dict) -> None:
         text=(ROOT/record[step]['log']).read_text()
         if text.count('Status: PASSED')!=1 or re.search(r'Status: (FAILED|PREUNSAT|UNKNOWN)|Unreached cover',text):
             raise ValueError(f'{step} has no complete accepted result')
+        if text.count('Solver: yices')!=1:
+            raise ValueError(f'{step} has an unexpected solver')
+    safety=(ROOT/record['safety']['log']).read_text()
+    expected_steps=list(range(case['bound']))
+    for action in ('assertions','assumptions'):
+        checked=[int(n) for n in re.findall(r'Checking '+action+r' in step (\d+)\.\.',safety)]
+        if checked!=expected_steps:
+            raise ValueError(f'safety did not check {action} through the complete bound')
     smt=ROOT/record['smt']['path']
     if sha(smt)!=record['smt']['sha256']:
         raise ValueError('changed SMT model')
@@ -138,8 +148,9 @@ def inspect_result(record: dict,current: dict) -> None:
         raise ValueError('cover inventory differs from reviewed case')
     if not re.search(r'^; yosys-smt2-assert ',smt.read_text(),re.M):
         raise ValueError('missing safety assertions in emitted RTL model')
-    reached=re.findall(r'Reached cover statement at (.+)',(ROOT/record['cover']['log']).read_text())
-    if len(set(reached))!=current['case']['covers']:
+    reached=re.findall(r'Reached cover statement in step (\d+) at (.+)',(ROOT/record['cover']['log']).read_text())
+    if (len({location for step,location in reached})!=current['case']['covers']
+            or any(int(step)>=case['bound'] for step,location in reached)):
         raise ValueError('not every cover reached a concrete witness')
     witnesses=record.get('witnesses',[])
     if not witnesses or any(sha(ROOT/w['path'])!=w['sha256'] for w in witnesses):
@@ -166,7 +177,7 @@ def execute(case: dict,tools: dict,env: dict,validate_only: bool,timeout: int) -
     generated=out/original.name;generated.write_text(lowered)
     smt=out/'model.smt2'
     parameters=' '.join(f'-G {key}={value}' for key,value in case['parameters'].items())
-    command=(f'read_slang --threads 1 --top {case["top"]} {parameters} -D FORMAL '
+    command=(f'read_slang --threads 1 --allow-use-before-declare --top {case["top"]} {parameters} -D FORMAL '
              +' '.join(PACKAGES+[relative(generated),relative(HERE/f'{case["top"]}.sv')])
              +f'; opt -full; memory_map; opt -full; wreduce; opt -full; async2sync; dffunmap; opt_clean; write_smt2 -wires {relative(smt)}')
     record={'schema_version':1,'status':'pending','inputs':current,'transformations':transformations,
@@ -176,7 +187,7 @@ def execute(case: dict,tools: dict,env: dict,validate_only: bool,timeout: int) -
     print('FORMAL_ELABORATE',case['name'],flush=True)
     record['elaborate']=run_command([yosys,'-Q','-q','-p',command],out/'elaborate.log',env,timeout)
     record['smt']={'path':relative(smt),'sha256':sha(smt)}
-    base=[smtbmc,'-s','bitwuzla','-t',str(case['bound']),'--presat','--noprogress']
+    base=[smtbmc,'-s','yices','--unroll','-t',str(case['bound']),'--presat','--noprogress']
     print('FORMAL_SAFETY',case['name'],case['bound'],flush=True)
     record['safety']=run_command(base+['--dump-vcd',relative(out/'failure.vcd'),relative(smt)],out/'safety.log',env,timeout)
     print('FORMAL_COVER',case['name'],case['covers'],flush=True)
@@ -184,7 +195,7 @@ def execute(case: dict,tools: dict,env: dict,validate_only: bool,timeout: int) -
     emitted=re.findall(r'Writing trace to VCD file: (.+)',(out/'cover.log').read_text())
     record['witnesses']=[{'path':p,'sha256':sha(ROOT/p)} for p in sorted(set(emitted))]
     record['status']='pass'
-    inspect_result(record,current);write(stamp,record)
+    inspect_result(record,inputs(case,tool_identity(env)));write(stamp,record)
     print('FORMAL_PASS',case['name'],flush=True)
     return record
 
@@ -207,8 +218,11 @@ def main() -> int:
             print('FORMAL_PARTIAL',len(selected),'of',len(cases),'no graduation certificate written')
             return 0
         sources={};cells={};case_results=[]
+        final_tools=tool_identity(env)
         for record in results:
-            case=record['inputs']['case'];sources.update(record['inputs']['source_hashes'])
+            case=record['inputs']['case']
+            inspect_result(record,inputs(case,final_tools))
+            sources.update(record['inputs']['source_hashes'])
             cells[case['group']+'/'+case['name']+'/safety']=1
             for n in range(case['covers']):cells[case['group']+'/'+case['name']+'/cover'+str(n)]=1
             case_results.append({'name':case['name'],'status':'pass','bound':case['bound'],

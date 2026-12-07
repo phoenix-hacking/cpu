@@ -4,7 +4,7 @@ This directory implements the bounded formal part of **CPU11-G001**. It elaborat
 the repository's actual `cpu11_lsq`, `cpu11_backend`, and `cpu11_dcache` RTL with
 small executable SystemVerilog environments. It does not replace those modules
 with a software model. The SystemVerilog assertions and independent expected
-byte/owner observations are checked by Yosys SMTBMC and Bitwuzla.
+byte/owner observations are checked by Yosys SMTBMC and native Yices 2.6.5.
 
 A successful run writes `evidence.json`. That certificate is valid only when
 `run.py --validate` can revalidate all current source inputs, tool identities,
@@ -22,6 +22,7 @@ binary wheels into the ignored local tool directory; no tool build is needed.
 cores/cpu11/verification/formal/bootstrap.sh
 python3 cores/cpu11/verification/formal/run.py
 python3 cores/cpu11/verification/formal/run.py --validate
+python3 cores/cpu11/verification/formal/test_runner.py
 ```
 
 Run one diagnosis with `--case forward-full`. Partial runs do not write the overall
@@ -34,11 +35,18 @@ repository contribution rules. Reproduction regenerates them from the committed
 harnesses, tool pins, and actual RTL. SHA-256 binds the published summary to the
 specific run products.
 
-The small `bitwuzla` executable is a streaming CLI adapter for the pinned official
-Bitwuzla Python parser. It forwards complete SMT-LIB commands to that parser and
-does not evaluate hardware, assertions, or proof results. SMTBMC remains
-responsible for bounded unrolling, assumption checks, assertions, cover search,
-and witness generation.
+The fourteen runner tests consume a real completed case and check that stale
+source/bound/model identities, modified logs, substituted safety/cover logs,
+missing witnesses, and unsupported assertion lowering are rejected. A small
+incremental solver query also checks SAT, UNSAT, model retrieval and orderly exit.
+These orchestration tests are separate from the RTL proof cases.
+
+The solver comes from the hash-pinned `yices-solver` binary wheel. Its version,
+upstream revision, static-library versions and executable hash are recorded.
+SMTBMC expands the emitted functions with `--unroll` before sending standard
+SMT-LIB queries to the native solver. SMTBMC remains responsible for bounded
+unrolling, assumption checks, assertions, cover search, and witness generation;
+there is no custom solver protocol adapter or hardware model in Python.
 
 ## Checked configurations and assumptions
 
@@ -50,8 +58,8 @@ induction theorem.
 
 | Case | Actual RTL configuration | Bound | Safety observations and reachable interactions |
 |---|---|---:|---|
-| `forward-full` | LSQ: four owners, two Store Set entries | 16 | An older full-word store, a newer symbolic-width store, a load, and an excluded younger store. Check every trace byte's youngest legal producer, forwarding mask, and full result. Covers alias/nonalias execution, completion, and distinct source data. |
-| `forward-partial-swapped` | Same LSQ; first two physical slots swapped | 16 | Both older stores have arbitrary legal widths and offsets; uncovered bytes come from the provider. This also checks that physical slot order cannot replace token age. |
+| `forward-full` | LSQ: four owners, two Store Set entries | 16 | An older full-word store, a newer halfword store at byte offset two, a load, and an excluded younger store. Check every trace byte's youngest legal producer, forwarding mask, and full result. Covers alias/nonalias execution, completion, and distinct source data. |
+| `forward-partial-swapped` | Same LSQ; first two physical slots swapped | 16 | The oldest store covers bytes zero through three; the newer halfword covers bytes two and three when it aliases. Uncovered bytes come from the provider. This also checks that physical slot order cannot replace token age. |
 | `replay-readers` | LSQ: three owners, two Store Set entries | 24 | Two retained speculative readers, a late older store, and a subsequent same-line snoop. Check oldest contaminated token, PC, related-store identity, and replay alongside a held result. |
 | `replay-faulted-readers` | Same reduced LSQ; both load translations fault | 24 | Faulted entries remain live while the store resolves and the snoop arrives. Check that these nonreaders never become replay victims; covers require both fault translations and both repair-trigger opportunities. |
 | `retire-oldest-cutoff` | Backend: four entries, width two, 33 integer and 33 FP registers | 16 | Arbitrary replay and commit readiness with real ALU issue/completion handshakes. Replay selects the oldest live token. Check retirement suppression, inclusive redirect identity, and removal of every victim after the edge. |
@@ -62,8 +70,9 @@ induction theorem.
 The harnesses assert a joint cold reset for the initial step and then release it.
 They do not exercise asynchronous warm reset. Tokens are the explicit nonzero
 dynamic owners allocated by each harness; token wrap is outside these reduced
-cases. The forwarding harness keeps symbolic data, widths, alignment-constrained
-offsets, and alias selection stable for the transaction lifetime. This is an
+cases. The forwarding harness keeps symbolic data and alias selection stable for
+the transaction lifetime; store widths and offsets are the fixed shapes listed
+above. The arbitrary data and alias choice are an
 arbitrary choice of those values, not a simulation seed. Its translations and read
 responses complete with a one-cycle provider delay; its stores are never at the
 head and therefore cannot publish a write.
@@ -111,6 +120,10 @@ reset model. SMTBMC checks assumption consistency (`--presat`) at each safety st
 and runs a separate cover search. Every expected cover must appear in the emitted
 model and have a solver-produced trace.
 
+Slang's `--allow-use-before-declare` compatibility option accepts the backend's
+existing observation block, which references module state declared later in that
+same module. No declarations or functional statements are moved or replaced.
+
 ## Scope
 
 These results qualify the listed finite configurations and the two CPU11-G001
@@ -118,10 +131,12 @@ interaction families. The LSQ production/replay checks, backend replay-before-
 retirement checks, and cache consumer/transport checks are separate interface
 proofs. They do not establish an unbounded or monolithic theorem for the complete
 core, arbitrary owner populations, all coherence traffic, all reset sequences,
-or universal RVWMO compliance. The full simulation, ownership matrices, ISA
+or universal RVWMO compliance. Legal width/offset combinations beyond the listed
+formal shapes belong to the separately checked simulation matrix. The full
+simulation, ownership matrices, ISA
 comparisons and coherent software remain separate evidence.
 
 Primary tool documentation: [Yosys SMTBMC](https://yosyshq.readthedocs.io/projects/yosys/en/latest/cmd/write_smt2.html),
 [YoWASP Yosys distribution](https://github.com/YoWASP/yosys),
 [Slang frontend](https://yosyshq.readthedocs.io/projects/yosys/en/latest/cmd/read_slang.html),
-and [Bitwuzla Python parser](https://bitwuzla.github.io/docs/python/interface.html).
+and [Yices](https://yices.csl.sri.com/doc/).

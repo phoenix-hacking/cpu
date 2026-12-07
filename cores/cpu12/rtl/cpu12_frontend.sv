@@ -489,7 +489,9 @@ module cpu12_frontend #(
     end else if(free_region<0)counters_d.ftq_stalls++;
 
     flight_count=0;for(int k=0;k<FETCH_SLOTS;k++)if(flights_d[k].valid)flight_count++;
-    if(!held_d.valid&&flight_count<FETCH_SLOTS&&!front_flush&&!internal_repair&&!sleep_i&&!irq_pending_i&&!irq_drain_d&&!context_block_d)begin
+    if(!held_d.valid&&!front_flush&&!internal_repair&&!sleep_i&&!irq_pending_i&&!irq_drain_d&&!context_block_d)begin
+      // Candidate observations remain visible at full capacity. Only request
+      // creation, scanning and policy counters are gated by resource capacity.
       // Classify demand before physical arbitration. A resident or already
       // accepted word consumes no new request slot and cannot veto independent
       // prefetch work. A genuinely new demand retains absolute priority.
@@ -502,14 +504,14 @@ module cpu12_frontend #(
         end
         for(int k=0;k<FETCH_SLOTS;k++)if(flights_d[k].valid&&flights_d[k].request.epoch==epoch_q&&
           {flights_d[k].request.address[63:3],3'b0}=={selected_address[63:3],3'b0})begin
-          candidate_class=2;candidate_token=flights_d[k].request.token;counters_d.coalesced++;
-          if(flights_d[k].request.prefetch)counters_d.prefetch_late++;
+          candidate_class=2;candidate_token=flights_d[k].request.token;
+          if(flight_count<FETCH_SLOTS)begin counters_d.coalesced++;if(flights_d[k].request.prefetch)counters_d.prefetch_late++;end
         end
         event_record=event_value(FRONT_PROBE,selected_id,epoch_q,candidate_token,selected_address,selected_pc);
         event_record.provider=candidate_class;event_record.mask=16'(flight_count);events_o[event_count]=event_record;event_count++;
-        make_request=candidate_class==0;
+        make_request=candidate_class==0&&flight_count<FETCH_SLOTS;
       end
-      if(!make_request&&prefetch_enable_i&&flight_count<FETCH_SLOTS-1&&int'(memory_pressure_i)<FETCH_SLOTS&&degree_q!=0)begin
+      if(!make_request&&prefetch_enable_i&&int'(memory_pressure_i)<FETCH_SLOTS&&degree_q!=0)begin
         oldest_region=-1;
         for(int k=0;k<FTQ_ENTRIES;k++)if(regions_d[k].valid&&!regions_d[k].delivered&&
           (oldest_region<0||regions_d[k].id<regions_d[oldest_region].id))oldest_region=k;
@@ -525,18 +527,18 @@ module cpu12_frontend #(
             // Before the first successful demand response there is no page
             // authority. Preserve the candidate so it can be scanned later.
             if(demand_page_valid_d)begin
-              regions_d[selected_region].prefetch_cursor++;
+              if(flight_count<FETCH_SLOTS-1)regions_d[selected_region].prefetch_cursor++;
               if(selected_address[63:12]==demand_page_d)begin
                 candidate_class=0;candidate_token=next_fetch_q;cache_slot=cache_index(selected_address);
                 if(cache_d[cache_slot].valid&&cache_d[cache_slot].address=={selected_address[63:3],3'b0}&&cache_d[cache_slot].epoch==epoch_q&&cache_d[cache_slot].authorized[selected_address[2:1]])begin
-                  candidate_class=1;candidate_token=0;counters_d.prefetch_hits++;
+                  candidate_class=1;candidate_token=0;if(flight_count<FETCH_SLOTS-1)counters_d.prefetch_hits++;
                 end
                 for(int k=0;k<FETCH_SLOTS;k++)if(flights_d[k].valid&&flights_d[k].request.epoch==epoch_q&&
                   {flights_d[k].request.address[63:3],3'b0}=={selected_address[63:3],3'b0})begin
-                  candidate_class=2;candidate_token=flights_d[k].request.token;counters_d.coalesced++;
+                  candidate_class=2;candidate_token=flights_d[k].request.token;if(flight_count<FETCH_SLOTS-1)counters_d.coalesced++;
                 end
-                make_request=candidate_class==0;
-              end else begin
+                make_request=candidate_class==0&&flight_count<FETCH_SLOTS-1;
+              end else if(flight_count<FETCH_SLOTS-1)begin
                 counters_d.prefetch_drops++;event_record=event_value(FRONT_DROP,selected_id,epoch_q,0,selected_address,0);
                 event_record.prefetch=1;events_o[event_count]=event_record;event_count++;
               end

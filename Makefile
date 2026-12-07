@@ -28,7 +28,7 @@ UNIT_BIN := $(BUILD)/unit/$(CORE)_unit_tb
 SOC_BIN := $(BUILD)/soc/$(CORE)_soc_tb
 UVM_TESTS := $(if $(filter cpu03,$(CORE)),smoke random muldiv compressed cache selfmod fault reset latency,$(if $(filter cpu04,$(CORE)),smoke csr pmp interrupt debug reset,smoke random $(if $(filter cpu02,$(CORE)),hazard redirect) fault reset latency))
 
-.PHONY: coverage-audit graduation help bootstrap guard lint test fast-regress unit-test soc-test soc-regress uvm uvm-regress rtl-mutation regress regress-all report coverage plan curriculum-check clean
+.PHONY: coverage-audit graduation qualification help bootstrap guard lint test fast-regress unit-test soc-test soc-regress uvm uvm-regress rtl-mutation regress regress-all report coverage plan curriculum-check clean
 help:
 	@echo 'make bootstrap          Install pinned Linux x86_64 tools locally'
 	@echo 'make test CPU=2 SEED=1   Fast SV regression and independent retirement model'
@@ -52,6 +52,7 @@ help:
 	@echo 'make curriculum-check  Check all 28 lessons and verification plans'
 	@echo 'make coverage-audit     Audit every unique CPU requirement and open interaction'
 	@echo 'make graduation CPU=11  Require complete current evidence for every stage obligation'
+	@echo 'make qualification CPU=11  Execute and bind all CPU11/12 graduation gates'
 	@echo 'CPU1 through CPU12 have executable RTL. Later CPU requests fail explicitly.'
 bootstrap:
 	sh tools/bootstrap.sh
@@ -161,5 +162,17 @@ coverage-audit:
 	python3 tools/coverage-audit.py
 	python3 tools/test-coverage-audit.py
 	python3 tools/test-checker-negatives.py
+	python3 tools/test-stage-qualification.py
+	python3 tools/test-staged-build.py
+	python3 tools/test-finish-stage.py
 graduation:
 	python3 tools/coverage-audit.py --cpu $(CPU_NUMBER) --require-closed
+
+qualification:
+	@case '$(CPU_NUMBER)' in 11|12) ;; *) echo 'qualification currently supports CPU11 and CPU12' >&2; exit 2;; esac
+	$(MAKE) regress CPU=$(CPU_NUMBER)
+	$(MAKE) coverage CPU=$(CPU_NUMBER)
+	$(MAKE) report CPU=$(CPU_NUMBER)
+	@if test '$(CPU_NUMBER)' = 11; then bash cores/cpu11/verification/formal/bootstrap.sh && python3 cores/cpu11/verification/formal/run.py; fi
+	python3 tools/finish-stage.py --cpu $(CPU_NUMBER) --write --bind
+	$(MAKE) graduation CPU=$(CPU_NUMBER)

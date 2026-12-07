@@ -83,6 +83,13 @@ EXPERIMENTS = {
         ('store_set_lifetime', 'lfst-lifetime-unit-negative', 'CPU11_LSQ_LFST_LIFETIME', 'lsq-seed-1'),
         ('physical_register_lifetime', 'lifetime-unit-negative', 'CPU11_BACKEND_LIFETIME', 'unit-seed-1'),
         ('recovery_free_list', 'recovery-leak-unit-negative', 'CPU11_BACKEND_RECOVERY_LEAK', 'unit-seed-1'),
+        ('matrix_byte_overlap', 'memory-matrix-overlap-negative', 'CPU11_LSQ_OVERLAP', 'memory-matrix-seed-1'),
+        ('matrix_waiter_identity', 'cache-matrix-waiter-negative', 'CPU11_CACHE_MATRIX_WAITER', 'cache-matrix-seed-1'),
+        ('matrix_recovery_free_list', 'backend-matrix-recovery-negative', 'CPU11_BACKEND_RECOVERY_LEAK', 'backend-matrix-seed-1'),
+        ('matrix_dirty_owner_value', 'coherence-matrix-dirty-negative', 'CPU11_COHERENCE_MATRIX_VALUE', 'coherence-matrix-seed-1'),
+        ('matrix_committed_reset_obligation', 'reset-matrix-obligation-negative', 'CPU11_RESET_COMMITTED_OBLIGATION', 'reset-matrix-seed-1'),
+        ('matrix_serial_head_authorization', 'serial-matrix-head-negative', 'CPU11_SERIAL_HEAD_AUTHORIZATION', 'serial-matrix-seed-1'),
+        ('matrix_reset_requires_quiescence', 'warm-reset-matrix-protocol-negative', 'CPU11_RESET_REQUIRES_QUIESCE', 'warm-reset-matrix-seed-1'),
     ],
     12: [
         ('architectural_retirement_value', 'arch-checker-negative', 'CPU12_ARCH_VALUE', 'versions-seed-1'),
@@ -96,6 +103,8 @@ EXPERIMENTS = {
         ('recovery_free_list', 'recovery-leak-unit-negative', 'CPU11_BACKEND_RECOVERY_LEAK', 'unit-seed-1'),
         ('early_ftq_reuse', 'early-ftq-reuse-negative', 'FRONT_FTQ_EARLY_REUSE', 'frontend-directed'),
         ('obsolete_refill', 'obsolete-refill-negative', 'FRONT_OBSOLETE_REFILL', 'frontend-directed'),
+        ('matrix_predictor_metadata', 'predictor-matrix-negative-metadata', 'PREDICTOR_LOOKUP_METADATA', 'predictor-matrix-seed-1'),
+        ('matrix_predictor_restore', 'predictor-matrix-negative-restore', 'PREDICTOR_MATRIX_RESTORE', 'predictor-matrix-seed-1'),
     ],
 }
 GATE_IDS = {**{cpu: f'CPU{cpu:02d}-G003' for cpu in range(1, 11)},

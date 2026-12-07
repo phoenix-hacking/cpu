@@ -1,6 +1,6 @@
 # CPU13 — Fusion + decoded-operation cache
 
-**Status:** curriculum defined; this stage's RTL and verification suite are not implemented yet. Prerequisite: [CPU12](../cpu12/README.md). Next: [CPU14](../cpu14/README.md).
+**Status:** implementation and verification in progress on `work/cpu13-implementation-20261207`; graduation is not yet claimed. Prerequisite: [CPU12](../cpu12/README.md). Next: [CPU14](../cpu14/README.md).
 
 ## Reuse decode work and reduce internal traffic
 
@@ -48,3 +48,21 @@ Keep security-domain tags or flush policy explicit. Preventing a cross-context f
 Run a two-by-two ablation: fusion off/on crossed with op cache off/on. Report architectural instructions, internal operations, execution operations, decoder-active cycles, hit operations, source-switch bubbles, occupancy/fragmentation, and refills. Sweep loop size and code alignment while holding semantics constant. A high hit rate may save decode activity without improving runtime if another unit is limiting throughput; activity is only an energy proxy until physical estimates are available.
 
 Complete [verification](verification.md), [assessment](../../docs/assessment.md), and [source attribution](../../docs/sources.md). Explain the intermediate state in the fusion example, prove cached and fresh decode yield equivalent architectural behavior, and show a synchronized self-modifying-code test that invalidates a fill already in flight.
+
+## Implementation being validated
+
+The initial implementation recognizes canonical LUI/ADDI pairs and keeps two ordinary ROB/physical-register allocations. One fused execution request returns two separately owned results through the shared completion arbiter. The externally driven `single_step_i` observation mode rejects new pairs and limits retirement to one original instruction per cycle, including a pair accepted before the mode changed. It is a verification/control boundary, not an implementation of the RISC-V Debug Module.
+
+The decoded cache is four sets by two ways, with four fixed instruction slots per entry. It sits after the inherited authorized-byte fetch and alignment path. A hit requires the same current bytes, lengths, PCs, valid mask, decode context and code epoch. SATP, privilege, floating-point state and PMP settings participate in context validation; dynamic FRM is restored on each use. No physical register mapping or predictor checkpoint is reused. The cache therefore saves decode work while retaining current fetch, translation and execute-permission checks.
+
+The CPU13-local test and UVM adapters preserve the CPU12 architectural, memory, coherence and frontend ownership checks. Actual full-core and changed-frontend campaigns run in all four feature configurations. Positive coverage databases are compressed losslessly, with source/build/run hashes checked before reporting or merging. CPU11 and CPU12 source files and published evidence remain unchanged.
+
+```sh
+make bootstrap
+make lint CPU=13 JOBS=1
+make regress CPU=13 JOBS=1
+make coverage CPU=13
+make report CPU=13
+```
+
+These commands execute the currently declared manifest; passing them alone does not claim completion of all stage-specific proof and interaction obligations. The requirement ledger stays open until the corresponding checks have actually run.

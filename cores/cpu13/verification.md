@@ -1,6 +1,6 @@
 # CPU13 verification plan
 
-**Status:** planned; no CPU13 DUT or executed suite is claimed. [Lesson](README.md). Inherit [CPU12](../cpu12/verification.md), and run all tests in forced-decode mode as well as cache/fusion-enabled modes.
+**Status:** implementation and verification in progress; no CPU13 graduation is claimed. [Lesson](README.md). Inherit [CPU12](../cpu12/verification.md), and run all tests in forced-decode mode as well as cache/fusion-enabled modes.
 
 ## Environment and equivalence boundary
 

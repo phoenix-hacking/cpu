@@ -56,7 +56,9 @@ help:
 	@echo 'CPU1 through CPU12 have executable RTL. Later CPU requests fail explicitly.'
 bootstrap:
 	sh tools/bootstrap.sh
-ifneq ($(filter 5 6 7 8 9 10 11 12,$(CPU_NUMBER)),)
+ifeq ($(CPU_NUMBER),13)
+include tools/cpu13.mk
+else ifneq ($(filter 5 6 7 8 9 10 11 12,$(CPU_NUMBER)),)
 include tools/advanced.mk
 else
 guard:

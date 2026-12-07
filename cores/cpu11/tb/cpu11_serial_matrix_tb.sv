@@ -540,20 +540,23 @@ module cpu11_serial_matrix_tb #(
     require(fabric.invalidations>0&&fabric.model_word(64'h80000100)==17,"CPU11_SERIAL_REMOTE_PROBE","actual peer invalidates cached line without changing target word");
   endtask
   task automatic serial_product();
-    uop_t target;
+    uop_t target,filler;
     logic[63:0] target_token,older_token,before_checks,before_transactions,before_writes;
     int occupancy,older_port,budget;
     for(int operation_kind=0;operation_kind<6;operation_kind++)for(int occupancy_kind=0;occupancy_kind<3;occupancy_kind++)
     for(int speculation=0;speculation<2;speculation++)for(int invalidation=0;invalidation<2;invalidation++)begin
       reset_machine();random_timing=0;before_checks=checks;occupancy=occupancy_kind==0?2:(occupancy_kind==1?4:8);
-      set_literal(1,64'h80000100);set_literal(2,7);
+      set_literal(1,64'h80000100);set_literal(2,7);set_literal(3,64'h80000310);
       send_one(real_operation(7));drain(); // A real cache read creates a peer-invalidatable copy.
       if(operation_kind==2)begin send_one(real_operation(6));drain();require(fabric.reservation_valid[0],"CPU11_SERIAL_LR_SETUP","real LR creates exact reservation before queued SC");end
       if(operation_kind==3||operation_kind==4)set_literal(1,64'h02000000);
       test_invalidation=invalidation!=0;force_commit_stall=1;force_issue_stall=1;serial_gate=0;ordinary_gate=0;older_token=0;
       if(speculation!=0)begin send_one(operation(OP_MDU,-1,0,0,0,-1,0,-1,0,1));older_token=last_token;end
       target=real_operation(operation_kind);send_one(target);target_token=last_token;
-      for(int n=1+(speculation!=0?1:0);n<occupancy;n++)send_one(operation(OP_ALU,-1,0,0,0,-1,0,-1,0,n+1));
+      for(int n=1+(speculation!=0?1:0);n<occupancy;n++)begin
+        filler=real_operation(7);filler.destination_valid=0;filler.destination=0;filler.source_reg[0]=3;
+        filler.insn=32'h0001b003;filler.raw=filler.insn;send_one(filler);
+      end
       require(active.size()==occupancy,"CPU11_SERIAL_QUEUE_OCCUPANCY","actual backend/LSQ speculative queue reaches requested occupancy");
       before_transactions=64'(fabric.transactions);before_writes=64'(fabric.writes);older_port=-1;
       force_issue_stall=0;
@@ -563,7 +566,8 @@ module cpu11_serial_matrix_tb #(
       end
       repeat(12)tick();
       if(mutate_head&&speculation!=0)ledger[target_token].issued=1;
-      require(!ledger[target_token].issued&&64'(fabric.transactions)==before_transactions&&64'(fabric.writes)==before_writes,"CPU11_SERIAL_HEAD_AUTHORIZATION","queued nonhead or externally held serial/device operation produces no irreversible effect");
+      require(!ledger[target_token].issued&&64'(fabric.writes)==before_writes,"CPU11_SERIAL_HEAD_AUTHORIZATION","queued nonhead or externally held serial/device operation produces no irreversible effect");
+      require(memory_debug.occupancy==16'(occupancy-speculation-(operation_kind<=2?1:0)),"CPU11_SERIAL_LSQ_OCCUPANCY","all remaining live slots contain actual ordinary loads, not empty pressure proxies");
       if(invalidation!=0)peer_invalidate();
       require(active.size()==occupancy,"CPU11_SERIAL_QUEUE_RETAINED","remote coherence does not retire blocked speculative queue");
       if(older_port>=0)jobs[older_port].remaining=0;

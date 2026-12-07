@@ -165,6 +165,7 @@ coverage-audit:
 	python3 tools/test-stage-qualification.py
 	python3 tools/test-staged-build.py
 	python3 tools/test-finish-stage.py
+	python3 cores/cpu12/verification/test-report-frontend-experiments.py
 graduation:
 	python3 tools/coverage-audit.py --cpu $(CPU_NUMBER) --require-closed
 
@@ -173,6 +174,6 @@ qualification:
 	$(MAKE) regress CPU=$(CPU_NUMBER)
 	$(MAKE) coverage CPU=$(CPU_NUMBER)
 	$(MAKE) report CPU=$(CPU_NUMBER)
-	@if test '$(CPU_NUMBER)' = 11; then bash cores/cpu11/verification/formal/bootstrap.sh && python3 cores/cpu11/verification/formal/run.py; fi
+	@if test '$(CPU_NUMBER)' = 11; then bash cores/cpu11/verification/formal/bootstrap.sh && python3 cores/cpu11/verification/formal/run.py && python3 cores/cpu11/verification/formal/test_runner.py; fi
 	python3 tools/finish-stage.py --cpu $(CPU_NUMBER) --write --bind
 	$(MAKE) graduation CPU=$(CPU_NUMBER)

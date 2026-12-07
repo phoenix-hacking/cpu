@@ -2,7 +2,7 @@
 // Independent ownership/latency matrix; BFM copied from the canonical frontend bench.
 // The transport and backend are adversarial protocol BFMs. FTQ references are
 // reconstructed from public events, while architectural PC/bytes come from an
-// independent byte array. No internal DUT queue is read by a checker.
+// independent byte array. Passive RTL comparisons never supply expected values.
 module cpu12_frontend_owner_matrix_tb #(parameter int FTQ=8,BACKING=4);
   import cpu05_pkg::*;import cpu08_pkg::*;import cpu11_pkg::*;import cpu12_pkg::*;
   localparam logic[63:0] BASE=64'h8000_0000;
@@ -66,6 +66,82 @@ module cpu12_frontend_owner_matrix_tb #(parameter int FTQ=8,BACKING=4);
   bit[FTQ-1:0] occupancy_seen;bit retire_hold_seen,committed_recovery_seen,partial_seen,reset_active_seen;
   logic[63:0] last_alloc,transport_epoch;bit injected_negative;
   string negative_mode;
+  bit physical_live[FTQ];logic[63:0] physical_id[FTQ];int physical_slot[8192];
+  int slot_wraps,last_physical_slot,owner_prepare,owner_class,owner_reuse,owner_younger,owner_seed;
+  logic[63:0] owner_pc,owner_branch_pc,owner_branch_target,owner_id,owner_epoch,owner_fast_next,owner_slow_next;
+  int owner_slot,owner_accept_cycle,owner_return_cycle,owner_observed_younger;
+  bit owner_return_seen,owner_observed_reuse;
+  int owner_return_checks,owner_preserved_checks;
+  bit tick_request,tick_done,tick_at_negedge;
+
+  function automatic logic[31:0] encode_beq(input int delta);
+    logic[12:0] immediate;immediate=13'(delta);
+    return {immediate[12],immediate[10:5],5'd0,5'd1,3'd0,immediate[4:1],immediate[11],7'h63};
+  endfunction
+  function automatic string owner_class_name(input int value);
+    case(value)0:return "agree";1:return "beneficial";2:return "harmful";3:return "recovery-stale";default:return "consumed-stale";endcase
+  endfunction
+  // Only legal predictor table contents are prepared. The FTQ, owner queues,
+  // transport records and accepted backing pipeline are never deposited.
+  task automatic prepare_prediction_state;
+    int index;logic[63:0] pc_value;
+    if(owner_prepare==1)for(int k=0;k<FTQ;k++)begin
+      pc_value=BASE+64'(k*16);index=int'(pc_value[8:4]);
+      dut.predictor.btb_q[index]='0;dut.predictor.btb_q[index].valid=1;
+      dut.predictor.btb_q[index].tag=pc_value[63:4];dut.predictor.btb_q[index].slot_valid=1;
+      dut.predictor.btb_q[index].instruction[0]=encode_jal(16);
+      dut.predictor.btb_q[index].length[0]=4;dut.predictor.btb_q[index].target[0]=pc_value+16;
+    end
+    if(owner_prepare==2)begin
+      index=int'(owner_pc[8:4]);dut.predictor.btb_q[index]='0;
+      dut.predictor.btb_q[index].valid=1;dut.predictor.btb_q[index].tag=owner_pc[63:4];
+      dut.predictor.btb_q[index].slot_valid=8'b01000000;
+      dut.predictor.btb_q[index].instruction[6]=encode_beq(int'(owner_branch_target-owner_branch_pc));
+      dut.predictor.btb_q[index].length[6]=4;dut.predictor.btb_q[index].target[6]=owner_branch_target;
+      dut.predictor.fast_q[owner_branch_pc[6:1]]=0;
+      dut.predictor.base_q[owner_branch_pc[6:1]]=owner_class==0?0:3;
+      for(int t=0;t<3;t++)for(int k=0;k<64;k++)dut.predictor.table_q[t][k]='0;
+    end
+    owner_prepare=0;
+  endtask
+
+  task automatic observe_owner_return;
+    int younger,override_events,stale_events;
+    for(int slot=0;slot<FTQ;slot++)begin
+      assert(dut.regions_q[slot].valid==physical_live[slot])else $fatal(1,"CPU12_MATRIX_PHYSICAL_LIVE");
+      if(physical_live[slot])begin
+        assert(dut.regions_q[slot].id==physical_id[slot]&&
+          int'(dut.regions_q[slot].references)==ftq_queued[int'(physical_id[slot])]+ftq_owned[int'(physical_id[slot])])
+          else $fatal(1,"CPU12_MATRIX_PHYSICAL_REFERENCE");
+        owner_preserved_checks++;
+      end
+    end
+    if(owner_id!=0&&sampled_slow_valid&&sampled_slow_prediction.token==owner_id)begin
+      assert(!owner_return_seen&&cycle==owner_accept_cycle+BACKING&&
+        sampled_slow_prediction.epoch==owner_epoch&&sampled_slow_prediction.pc==owner_pc&&
+        sampled_slow_prediction.next_pc==owner_slow_next)else $fatal(1,"CPU12_MATRIX_BACKING_IDENTITY");
+      younger=0;for(int slot=0;slot<FTQ;slot++)if(physical_live[slot]&&physical_id[slot]>owner_id)younger++;
+      owner_observed_younger=younger;
+      owner_observed_reuse=physical_live[owner_slot]&&physical_id[owner_slot]!=owner_id;
+      assert(younger==owner_younger&&owner_observed_reuse==1'(owner_reuse))
+        else $fatal(1,"CPU12_MATRIX_BACKING_PRECONDITION class=%0d latency=%0d reuse=%0d/%0d depth=%0d/%0d token=%0d slot=%0d replacement=%0d",
+          owner_class,BACKING,owner_observed_reuse,owner_reuse,younger,owner_younger,owner_id,owner_slot,physical_id[owner_slot]);
+      if(owner_reuse!=0)assert(physical_id[owner_slot]>owner_id&&physical_live[owner_slot])
+        else $fatal(1,"CPU12_MATRIX_REPLACEMENT_OWNER_REQUIRED");
+      override_events=0;stale_events=0;
+      for(int k=0;k<FRONT_EVENTS;k++)if(sampled_events[k].valid&&sampled_events[k].token==owner_id)begin
+        if(sampled_events[k].kind==FRONT_OVERRIDE)begin
+          override_events++;
+          assert(sampled_events[k].id==owner_id&&sampled_events[k].value==owner_fast_next&&sampled_events[k].next_pc==owner_slow_next)
+            else $fatal(1,"CPU12_MATRIX_OVERRIDE_PAYLOAD");
+        end
+        if(sampled_events[k].kind==FRONT_STALE&&sampled_events[k].late)stale_events++;
+      end
+      assert(override_events==((owner_class==1||owner_class==2)?1:0)&&stale_events==(owner_class>=3?1:0))
+        else $fatal(1,"CPU12_MATRIX_OVERRIDE_CLASS class=%0d override=%0d stale=%0d",owner_class,override_events,stale_events);
+      owner_return_seen=1;owner_return_cycle=cycle;owner_return_checks++;
+    end
+  endtask
 
   covergroup coverage with function sample(int prefix_value,int degree_value,int pressure_value,int confidence_value,int occupancy_value);
     option.per_instance=1;
@@ -137,11 +213,22 @@ module cpu12_frontend_owner_matrix_tb #(parameter int FTQ=8,BACKING=4);
       end
       case(e.kind)
         FRONT_ALLOC:begin
-          assert(sampled_lookup_accept&&sampled_fast_prediction.valid&&sampled_fast_prediction.token==e.id&&sampled_fast_prediction.epoch==e.epoch&&sampled_fast_prediction.pc==e.pc)
-            else $fatal(1,"CPU12_FAST_ACCEPTED_LOOKUP_OWNER");
-          lookup_live[id_value]=1;lookup_epoch[id_value]=e.epoch;lookup_pc[id_value]=e.pc;lookup_due[id_value]=cycle+BACKING;
-          last_lookup_id=e.id;last_lookup_cycle=cycle;lookup_checks++;
           assert(!ftq_live[id_value]&&e.id>last_alloc)else $fatal(1,"FRONT_FTQ_EARLY_REUSE");
+          assert(sampled_lookup_accept==prediction)else $fatal(1,"CPU12_FAST_ACCEPTANCE_ENABLE");
+          if(sampled_lookup_accept)begin
+            assert(sampled_fast_prediction.valid&&sampled_fast_prediction.token==e.id&&sampled_fast_prediction.epoch==e.epoch&&sampled_fast_prediction.pc==e.pc)
+              else $fatal(1,"CPU12_FAST_ACCEPTED_LOOKUP_OWNER");
+            lookup_live[id_value]=1;lookup_epoch[id_value]=e.epoch;lookup_pc[id_value]=e.pc;lookup_due[id_value]=cycle+BACKING;
+            last_lookup_id=e.id;last_lookup_cycle=cycle;lookup_checks++;
+          end
+          assert(e.value<64'(FTQ)&&!physical_live[int'(e.value)])else $fatal(1,"CPU12_MATRIX_PHYSICAL_EARLY_REUSE");
+          if(last_physical_slot>=0&&int'(e.value)<last_physical_slot)slot_wraps++;
+          last_physical_slot=int'(e.value);physical_live[int'(e.value)]=1;physical_id[int'(e.value)]=e.id;physical_slot[id_value]=int'(e.value);
+          if(owner_pc!=0&&e.pc==owner_pc&&owner_id==0)begin
+            owner_id=e.id;owner_slot=int'(e.value);owner_epoch=e.epoch;owner_accept_cycle=cycle;
+            assert(sampled_fast_prediction.next_pc==owner_fast_next&&dut.predictor.slow_lookup.next_pc==owner_slow_next)
+              else $fatal(1,"CPU12_MATRIX_ACCEPTED_PREDICTIONS");
+          end
           ftq_live[id_value]=1;ftq_epoch[id_value]=e.epoch;ftq_queued[id_value]=0;ftq_owned[id_value]=0;
           ledger_live++;last_alloc=e.id;if(e.id>64'(FTQ))wraps++;
         end
@@ -180,6 +267,8 @@ module cpu12_frontend_owner_matrix_tb #(parameter int FTQ=8,BACKING=4);
         end
         FRONT_FREE:begin
           assert(ledger_can_free(id_value))else $fatal(1,"FRONT_FTQ_EARLY_REUSE");ftq_live[id_value]=0;ledger_live--;
+          assert(e.value<64'(FTQ)&&physical_live[int'(e.value)]&&physical_id[int'(e.value)]==e.id)
+            else $fatal(1,"CPU12_MATRIX_PHYSICAL_FREE_OWNER");physical_live[int'(e.value)]=0;
         end
         FRONT_STALE:begin if(e.late)stale_overrides++;else stale_refills++;end
         FRONT_DECODE_CORRECT:begin decode_corrections++;transport_epoch=e.epoch+1;end
@@ -198,10 +287,22 @@ module cpu12_frontend_owner_matrix_tb #(parameter int FTQ=8,BACKING=4);
     if(ledger_live>0)occupancy_seen[ledger_live-1]=1;
   endtask
   task automatic tick(input bit already_at_negedge=0);
+    tick_at_negedge=already_at_negedge;tick_request=1;
+    wait(tick_done);tick_request=0;wait(!tick_done);
+  endtask
+  initial begin : clocked_bfm_worker
+    tick_done=0;
+    forever begin
+      wait(tick_request);tick_implementation(tick_at_negedge);tick_done=1;
+      wait(!tick_request);tick_done=0;
+    end
+  end
+  task automatic tick_implementation(input bit already_at_negedge);
     int response_slot,transport_slot,commit_count,prefix_limit,popped,pushed,accepted_flights;logic sample_fetch;
     fetch_req_t sample_request;uop_t sample_dispatch[4];logic[3:0] sample_accept;allocation_t sample_allocation[4];
     backend_item_t item;retire_t newly_retired[4];logic[63:0] newly_token[4];
     if(!already_at_negedge)@(negedge clk);rst_n=1;cycle++;rng={rng[30:0],rng[31]^rng[21]^rng[1]^rng[0]};
+    if(owner_prepare!=0)prepare_prediction_state();
     for(int k=0;k<4;k++)begin
       retire_view[k]=pending_retire[k];retire_token[k]=pending_token[k];pending_retire[k]='0;pending_token[k]=0;
       commit_token[k]=0;newly_retired[k]='0;newly_token[k]=0;allocation[k]='0;
@@ -285,6 +386,7 @@ module cpu12_frontend_owner_matrix_tb #(parameter int FTQ=8,BACKING=4);
         sampled_events[k].epoch=events[k].epoch+1;injected_negative=1;
       end
     end
+    observe_owner_return();
     @(posedge clk);
     monitor_events();
     popped=0;
@@ -355,6 +457,10 @@ module cpu12_frontend_owner_matrix_tb #(parameter int FTQ=8,BACKING=4);
     manual_target=target_value;manual_flush=1;fence_flush=fence_value;tick();manual_flush=0;fence_flush=0;
   endtask
   task automatic initialize;
+    owner_id=0;owner_pc=0;owner_return_seen=0;owner_prepare=0;owner_slot=-1;owner_accept_cycle=-1;owner_return_cycle=-1;
+    owner_observed_younger=-1;owner_observed_reuse=0;last_physical_slot=-1;slot_wraps=0;
+    for(int slot=0;slot<FTQ;slot++)begin physical_live[slot]=0;physical_id[slot]=0;end
+    for(int id=0;id<8192;id++)physical_slot[id]=-1;
     rst_n=0;exact_response_delay=0;hold_issue=0;manual_recover_token=0;manual_inclusive=1;last_lookup_id=0;last_lookup_cycle=0;irq_pending=0;wake=0;sleeping=0;prediction=1;prefetch=1;pressure=0;irq_cause=0;redirect=0;invalidate=0;inclusive=1;recover_token=0;redirect_pc=BASE;
     fetch_ready=0;rsp_valid=0;fetch_rsp='0;dispatch_ready=0;commit_valid=0;csr='0;csr.privilege=PRIV_M;csr.mstatus[14:13]=2'b11;issue_ready='1;result_ready='1;
     empty=1;occupancy=0;pending_result='0;sequence_id=1;expected_retire_pc=BASE;manual_target=BASE;rng=32'h1234_5678;
@@ -366,5 +472,139 @@ module cpu12_frontend_owner_matrix_tb #(parameter int FTQ=8,BACKING=4);
     for(int p=0;p<FU_COUNT;p++)begin issue[p]='0;result_value[p]='0;end
     for(int j=0;j<8192;j++)begin lookup_live[j]=0;lookup_epoch[j]=0;lookup_pc[j]=0;lookup_due[j]=0;ftq_live[j]=0;ftq_queued[j]=0;ftq_owned[j]=0;token_live[j]=0;token_committed[j]=0;token_region[j]=0;ftq_epoch[j]=0;override_owned[j]=0;override_old[j]=0;override_new[j]=0;end
     for(int j=0;j<16;j++)begin cache_shadow_valid[j]=0;cache_shadow_address[j]=0;cache_shadow_epoch[j]=0;cache_shadow_authorized[j]=0;end
-    backend.delete();ledger_live=0;last_alloc=0;transport_epoch=0;make_program();repeat(reset_duration)@(posedge clk);
+    backend.delete();ledger_live=0;last_alloc=0;transport_epoch=0;make_program();rng^=32'(owner_seed);repeat(reset_duration)@(posedge clk);
   endtask
+  task automatic owner_nop_program;
+    for(int offset_value=0;offset_value<8192;offset_value+=4)put32(offset_value,32'h00000013);
+  endtask
+  function automatic bit owner_all_resolved;
+    bit resolved_value;resolved_value=backend.size()==FTQ;
+    for(int k=0;k<backend.size();k++)if(!backend[k].resolved)resolved_value=0;
+    return resolved_value;
+  endfunction
+  task automatic owner_retire_prefix(input int wanted);
+    int before_value,pending,remaining;
+    before_value=retired;sleeping=1;ready_limit=0;
+    for(int n=0;n<100&&retired-before_value<wanted;n++)begin
+      pending=0;for(int k=0;k<backend.size();k++)if(backend[k].committed)pending++;
+      remaining=wanted-(retired-before_value)-pending;
+      retire_limit=remaining>4?4:remaining;hold_retirement=remaining==0;tick();
+    end
+    hold_retirement=1;
+    for(int n=0;n<32&&ledger_live>FTQ-wanted;n++)tick();
+    assert(retired-before_value==wanted&&backend.size()==FTQ-wanted&&ledger_live==FTQ-wanted)
+      else $fatal(1,"CPU12_MATRIX_OLDER_REFERENCE_PREPARATION");
+  endtask
+  task automatic owner_prepare_case;
+    int before_value;
+    initialize();owner_nop_program();prediction=1;prefetch=1;
+    fetch_ready_override=1;exact_response_delay=1;response_delay=1+(owner_seed%2);retire_delay=0;
+    if(owner_reuse!=0)begin
+      // All eight old FTQ entries acquire actual decoded/backend references.
+      // One direct jump per region makes those references independently held.
+      for(int k=0;k<FTQ;k++)put32(k*16,encode_jal(16));
+      owner_prepare=1;hold_retirement=1;ready_limit=4;
+      for(int n=0;n<600&&!owner_all_resolved();n++)tick();
+      assert(owner_all_resolved()&&ledger_live==FTQ)else $fatal(1,"CPU12_MATRIX_REAL_OLDER_OWNERS");
+      owner_retire_prefix(owner_younger);
+      assert(slot_wraps==0)else $fatal(1,"CPU12_MATRIX_WARMUP_ALLOCATION_BOUNDARY");
+      // Preserve the remaining older tokens through an explicit redirect. All
+      // free physical positions came from the actually retired prefix above.
+      check_architecture=0;manual_recover_token=64'(sequence_id);manual_inclusive=1;
+      flush_to(BASE+1024,0);
+      owner_pc=BASE+1024;
+    end else owner_pc=BASE+(64'(FTQ)-64'd1-64'(owner_younger))*64'd16;
+    owner_branch_pc=owner_pc+12;owner_branch_target=BASE+2048;
+    put32(int'(owner_branch_pc-BASE),encode_beq(int'(owner_branch_target-owner_branch_pc)));
+    owner_fast_next=owner_pc+16;owner_slow_next=owner_class==0?owner_fast_next:owner_branch_target;
+    matrix_taken_pc=owner_branch_pc;branch_outcome_override=owner_class==1?1:0;
+    hold_responses=1;hold_retirement=1;ready_limit=0;sleeping=0;owner_prepare=2;
+    before_value=owner_return_checks;
+    for(int n=0;n<64&&owner_id==0;n++)tick();
+    assert(owner_id!=0&&!owner_return_seen&&owner_return_checks==before_value)
+      else $fatal(1,"CPU12_MATRIX_ACCEPTED_LOOKUP_REQUIRED");
+  endtask
+  task automatic owner_finish_execution(input int before_retired,input int before_good,input int before_bad);
+    int required,remaining;
+    required=(FTQ-owner_younger)*4+1;
+    hold_responses=0;hold_retirement=0;retire_limit=1;retire_delay=1;ready_limit=4;
+    for(int n=0;n<1200&&retired-before_retired<required;n++)begin
+      remaining=required-(retired-before_retired)-backend.size();
+      ready_limit=remaining>4?4:(remaining<0?0:remaining);tick();
+    end
+    assert(retired-before_retired==required)else $fatal(1,"CPU12_MATRIX_OVERRIDE_EXECUTION_PROGRESS");
+    assert(expected_retire_pc==(owner_class==1?owner_branch_target+4:owner_fast_next+4))
+      else $fatal(1,"CPU12_MATRIX_OVERRIDE_ARCHITECTURAL_TARGET");
+    if(owner_class==1)assert(good_overrides==before_good+1&&bad_overrides==before_bad)
+      else $fatal(1,"CPU12_MATRIX_BENEFICIAL_OVERRIDE_REQUIRED");
+    if(owner_class==2)assert(bad_overrides==before_bad+1&&good_overrides==before_good)
+      else $fatal(1,"CPU12_MATRIX_HARMFUL_OVERRIDE_REQUIRED");
+  endtask
+  task automatic owner_drain_stale;
+    int pending;
+    sleeping=1;hold_responses=0;hold_retirement=0;retire_limit=4;ready_limit=0;
+    for(int n=0;n<240;n++)begin
+      tick();pending=0;for(int k=0;k<32;k++)if(transit[k].valid)pending++;
+      if(ledger_live==0&&backend.size()==0&&pending==0&&!fetch_valid&&debug_state.inflight_requests==0)break;
+    end
+    pending=0;for(int k=0;k<32;k++)if(transit[k].valid)pending++;
+    assert(ledger_live==0&&backend.size()==0&&pending==0&&!fetch_valid&&debug_state.inflight_requests==0)
+      else $fatal(1,"CPU12_MATRIX_STALE_COMPLETE_DRAIN");
+  endtask
+  `include "cpu12_consumed_stale_tasks.svh"
+
+  task automatic override_matrix;
+    int before_checks,before_retired,before_good,before_bad,before_returns,before_preserved,expected_cells;
+    assert(FTQ==8&&BACKING>=1&&BACKING<=8)else $fatal(1,"CPU12_MATRIX_CONFIGURATION");
+    for(int classification=0;classification<4;classification++)for(int reuse_value=0;reuse_value<2;reuse_value++)
+      for(int younger_value=0;younger_value<FTQ;younger_value++)begin
+        bit legal;
+        legal=classification<3?(reuse_value==0&&younger_value<BACKING):
+          (BACKING>=2&&younger_value<=BACKING-2&&(reuse_value==0||younger_value>=1));
+        if(legal)begin
+          owner_class=classification;owner_reuse=reuse_value;owner_younger=younger_value;
+          before_checks=positive_checks;before_retired=retired;before_good=good_overrides;before_bad=bad_overrides;
+          before_returns=owner_return_checks;before_preserved=owner_preserved_checks;
+          owner_prepare_case();
+          if(owner_class==3)begin
+            if(owner_reuse==0)begin
+              repeat(owner_younger)tick();
+              // The redirect occurs after exactly the requested younger
+              // allocations and strictly before this accepted lookup is due.
+              assert(cycle+1<owner_accept_cycle+BACKING)else $fatal(1,"CPU12_MATRIX_STALE_RECOVERY_CAUSALITY");
+              flush_to(BASE+4096,0);sleeping=1;
+            end else begin
+              // The old lookup dies; the freed physical slot is reached only
+              // after genuine allocation into every intervening free position.
+              assert(BACKING>=owner_younger+2&&owner_younger>=1)else $fatal(1,"CPU12_MATRIX_REUSE_CAUSALITY");
+              flush_to(BASE+4096,0);
+            end
+          end
+          for(int n=0;n<BACKING+16&&!owner_return_seen;n++)tick();
+          assert(owner_return_seen&&owner_return_checks==before_returns+1&&owner_preserved_checks>before_preserved)
+            else $fatal(1,"CPU12_MATRIX_BACKING_RETURN_REQUIRED");
+          if(owner_class==3)owner_drain_stale();
+          else owner_finish_execution(before_retired,before_good,before_bad);
+          assert(positive_checks>before_checks)else $fatal(1,"CPU12_MATRIX_OWNER_VACUITY");
+          $display("CPU12_MATRIX id=CPU12-V003 group=backing-l%0d cell=class=%s,latency=%0d,reuse=%0d,younger=%0d checks=%0d",
+            BACKING,owner_class_name(owner_class),BACKING,owner_reuse,owner_younger,
+            positive_checks-before_checks+owner_preserved_checks-before_preserved+owner_return_checks-before_returns);
+          matrix_cells++;
+        end
+      end
+    expected_cells=3*BACKING+(BACKING>=2?BACKING-1:0)+(BACKING>=3?BACKING-2:0);
+    assert(matrix_cells==expected_cells)else $fatal(1,"CPU12_MATRIX_OVERRIDE_INVENTORY");
+    consumed_stale_matrix();
+    $display("CPU12_FRONTEND_OWNER_MATRIX_PASS latency=%0d cells=%0d ownership_checks=%0d backing_checks=%0d preserved_checks=%0d",
+      BACKING,matrix_cells,positive_checks,owner_return_checks,owner_preserved_checks);
+  endtask
+
+  initial begin
+    tick_request=0;tick_at_negedge=0;
+    if(!$value$plusargs("SEED=%d",owner_seed))owner_seed=1;
+    negative_mode="";branch_campaign=0;irq_campaign=0;
+    if($test$plusargs("MATRIX_OVERRIDE"))begin override_matrix();$finish;end
+    $fatal(1,"CPU12_OWNER_MATRIX_MODE_REQUIRED");
+  end
+  logic unused_observations;assign unused_observations=^{legacy_debug,fetches,quads,discards,flushes,debug_state,confidence_seen,occupancy_seen};
+endmodule

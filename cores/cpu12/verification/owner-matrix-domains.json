@@ -1,0 +1,2274 @@
+{
+  "schema_version": 1,
+  "cpu": 12,
+  "requirements": {
+    "CPU12-V003": {
+      "interaction": "Override class \u00d7 latency \u00d7 FTQ reuse \u00d7 younger depth.",
+      "groups": [
+        {
+          "name": "backing-l1",
+          "description": "Actual BACKING_LATENCY=1. Exact return-boundary prediction class, physical-slot replacement and live younger depth. Recovery-stale specifically means a prior explicit recovery; consumed-stale is a separate class caused by genuine decode consumption, with an independent normal-retirement bound for physical-slot reuse. Only legal predictor table state is prepared; FTQ entries, backend references, lookups and replacement owners are created by real handshakes.",
+          "axes": {
+            "class": [
+              "agree",
+              "beneficial",
+              "harmful",
+              "recovery-stale",
+              "consumed-stale"
+            ],
+            "latency": [
+              "1"
+            ],
+            "reuse": [
+              "0",
+              "1"
+            ],
+            "younger": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "exclusions": [
+            {
+              "cell": "class=agree,latency=1,reuse=0,younger=1",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=1,reuse=0,younger=2",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=1,reuse=0,younger=3",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=1,reuse=0,younger=4",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=1,reuse=0,younger=5",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=1,reuse=0,younger=6",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=1,reuse=0,younger=7",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=1,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=1,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=1,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=1,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=1,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=1,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=1,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=1,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=1,reuse=0,younger=1",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=1,reuse=0,younger=2",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=1,reuse=0,younger=3",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=1,reuse=0,younger=4",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=1,reuse=0,younger=5",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=1,reuse=0,younger=6",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=1,reuse=0,younger=7",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=1,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=1,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=1,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=1,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=1,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=1,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=1,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=1,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=1,reuse=0,younger=1",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=1,reuse=0,younger=2",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=1,reuse=0,younger=3",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=1,reuse=0,younger=4",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=1,reuse=0,younger=5",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=1,reuse=0,younger=6",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=1,reuse=0,younger=7",
+              "reason": "This actual 1-cycle backing pipeline permits at most 0 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=1,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=1,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=1,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=1,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=1,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=1,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=1,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=1,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=0,younger=0",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=0,younger=1",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=0,younger=2",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=0,younger=3",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=0,younger=4",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=0,younger=5",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=0,younger=6",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=0,younger=7",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=1,younger=0",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=1,younger=1",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=1,younger=2",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=1,younger=3",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=1,younger=4",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=1,younger=5",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=1,younger=6",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=recovery-stale,latency=1,reuse=1,younger=7",
+              "reason": "A recovery-stale return requires a recovery on an earlier edge after the accepted lookup. A one-cycle backing return leaves no such earlier edge."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=0,younger=0",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=0,younger=1",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=0,younger=2",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=0,younger=3",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=0,younger=4",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=0,younger=5",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=0,younger=6",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=0,younger=7",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=1,younger=0",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=1,younger=1",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=1,younger=2",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=1,younger=3",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=1,younger=4",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=1,younger=5",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=1,younger=6",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            },
+            {
+              "cell": "class=consumed-stale,latency=1,reuse=1,younger=7",
+              "reason": "Even an actually warmed word cannot be decoded before the edge following target allocation. A one-cycle backing return is examined before that same edge creates its first decoded reference, so it is not decode-consumed stale."
+            }
+          ],
+          "cells": [
+            "class=agree,latency=1,reuse=0,younger=0",
+            "class=beneficial,latency=1,reuse=0,younger=0",
+            "class=harmful,latency=1,reuse=0,younger=0"
+          ],
+          "runs": [
+            "owner-l1-seed-1",
+            "owner-l1-seed-42"
+          ],
+          "witness_source": "cores/cpu12/tb/cpu12_frontend_owner_matrix_tb.sv"
+        },
+        {
+          "name": "backing-l2",
+          "description": "Actual BACKING_LATENCY=2. Exact return-boundary prediction class, physical-slot replacement and live younger depth. Recovery-stale specifically means a prior explicit recovery; consumed-stale is a separate class caused by genuine decode consumption, with an independent normal-retirement bound for physical-slot reuse. Only legal predictor table state is prepared; FTQ entries, backend references, lookups and replacement owners are created by real handshakes.",
+          "axes": {
+            "class": [
+              "agree",
+              "beneficial",
+              "harmful",
+              "recovery-stale",
+              "consumed-stale"
+            ],
+            "latency": [
+              "2"
+            ],
+            "reuse": [
+              "0",
+              "1"
+            ],
+            "younger": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "exclusions": [
+            {
+              "cell": "class=agree,latency=2,reuse=0,younger=2",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=2,reuse=0,younger=3",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=2,reuse=0,younger=4",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=2,reuse=0,younger=5",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=2,reuse=0,younger=6",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=2,reuse=0,younger=7",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=2,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=2,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=2,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=2,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=2,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=2,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=2,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=2,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=2,reuse=0,younger=2",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=2,reuse=0,younger=3",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=2,reuse=0,younger=4",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=2,reuse=0,younger=5",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=2,reuse=0,younger=6",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=2,reuse=0,younger=7",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=2,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=2,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=2,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=2,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=2,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=2,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=2,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=2,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=2,reuse=0,younger=2",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=2,reuse=0,younger=3",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=2,reuse=0,younger=4",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=2,reuse=0,younger=5",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=2,reuse=0,younger=6",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=2,reuse=0,younger=7",
+              "reason": "This actual 2-cycle backing pipeline permits at most 1 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=2,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=2,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=2,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=2,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=2,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=2,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=2,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=2,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=recovery-stale,latency=2,reuse=0,younger=1",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 2-cycle return there can therefore be at most 0 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=2,reuse=0,younger=2",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 2-cycle return there can therefore be at most 0 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=2,reuse=0,younger=3",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 2-cycle return there can therefore be at most 0 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=2,reuse=0,younger=4",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 2-cycle return there can therefore be at most 0 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=2,reuse=0,younger=5",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 2-cycle return there can therefore be at most 0 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=2,reuse=0,younger=6",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 2-cycle return there can therefore be at most 0 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=2,reuse=0,younger=7",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 2-cycle return there can therefore be at most 0 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=2,reuse=1,younger=0",
+              "reason": "A physically replaced slot must contain a new live dynamic region at the return boundary. That replacement has a greater monotonic ID, so live younger depth cannot be zero."
+            },
+            {
+              "cell": "class=recovery-stale,latency=2,reuse=1,younger=1",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 2-cycle return there can therefore be at most 0 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=2,reuse=1,younger=2",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 2-cycle return there can therefore be at most 0 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=2,reuse=1,younger=3",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 2-cycle return there can therefore be at most 0 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=2,reuse=1,younger=4",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 2-cycle return there can therefore be at most 0 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=2,reuse=1,younger=5",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 2-cycle return there can therefore be at most 0 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=2,reuse=1,younger=6",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 2-cycle return there can therefore be at most 0 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=2,reuse=1,younger=7",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 2-cycle return there can therefore be at most 0 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=consumed-stale,latency=2,reuse=0,younger=2",
+              "reason": "The actual 2-cycle pipeline and one-allocation-per-cycle frontend admit at most 1 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=2,reuse=0,younger=3",
+              "reason": "The actual 2-cycle pipeline and one-allocation-per-cycle frontend admit at most 1 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=2,reuse=0,younger=4",
+              "reason": "The actual 2-cycle pipeline and one-allocation-per-cycle frontend admit at most 1 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=2,reuse=0,younger=5",
+              "reason": "The actual 2-cycle pipeline and one-allocation-per-cycle frontend admit at most 1 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=2,reuse=0,younger=6",
+              "reason": "The actual 2-cycle pipeline and one-allocation-per-cycle frontend admit at most 1 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=2,reuse=0,younger=7",
+              "reason": "The actual 2-cycle pipeline and one-allocation-per-cycle frontend admit at most 1 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=2,reuse=1,younger=0",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=2,reuse=1,younger=1",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=2,reuse=1,younger=2",
+              "reason": "The actual 2-cycle pipeline and one-allocation-per-cycle frontend admit at most 1 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=2,reuse=1,younger=3",
+              "reason": "The actual 2-cycle pipeline and one-allocation-per-cycle frontend admit at most 1 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=2,reuse=1,younger=4",
+              "reason": "The actual 2-cycle pipeline and one-allocation-per-cycle frontend admit at most 1 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=2,reuse=1,younger=5",
+              "reason": "The actual 2-cycle pipeline and one-allocation-per-cycle frontend admit at most 1 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=2,reuse=1,younger=6",
+              "reason": "The actual 2-cycle pipeline and one-allocation-per-cycle frontend admit at most 1 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=2,reuse=1,younger=7",
+              "reason": "The actual 2-cycle pipeline and one-allocation-per-cycle frontend admit at most 1 younger live allocations before the return boundary."
+            }
+          ],
+          "cells": [
+            "class=agree,latency=2,reuse=0,younger=0",
+            "class=agree,latency=2,reuse=0,younger=1",
+            "class=beneficial,latency=2,reuse=0,younger=0",
+            "class=beneficial,latency=2,reuse=0,younger=1",
+            "class=harmful,latency=2,reuse=0,younger=0",
+            "class=harmful,latency=2,reuse=0,younger=1",
+            "class=recovery-stale,latency=2,reuse=0,younger=0",
+            "class=consumed-stale,latency=2,reuse=0,younger=0",
+            "class=consumed-stale,latency=2,reuse=0,younger=1"
+          ],
+          "runs": [
+            "owner-l2-seed-1",
+            "owner-l2-seed-42"
+          ],
+          "witness_source": "cores/cpu12/tb/cpu12_frontend_owner_matrix_tb.sv"
+        },
+        {
+          "name": "backing-l3",
+          "description": "Actual BACKING_LATENCY=3. Exact return-boundary prediction class, physical-slot replacement and live younger depth. Recovery-stale specifically means a prior explicit recovery; consumed-stale is a separate class caused by genuine decode consumption, with an independent normal-retirement bound for physical-slot reuse. Only legal predictor table state is prepared; FTQ entries, backend references, lookups and replacement owners are created by real handshakes.",
+          "axes": {
+            "class": [
+              "agree",
+              "beneficial",
+              "harmful",
+              "recovery-stale",
+              "consumed-stale"
+            ],
+            "latency": [
+              "3"
+            ],
+            "reuse": [
+              "0",
+              "1"
+            ],
+            "younger": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "exclusions": [
+            {
+              "cell": "class=agree,latency=3,reuse=0,younger=3",
+              "reason": "This actual 3-cycle backing pipeline permits at most 2 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=3,reuse=0,younger=4",
+              "reason": "This actual 3-cycle backing pipeline permits at most 2 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=3,reuse=0,younger=5",
+              "reason": "This actual 3-cycle backing pipeline permits at most 2 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=3,reuse=0,younger=6",
+              "reason": "This actual 3-cycle backing pipeline permits at most 2 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=3,reuse=0,younger=7",
+              "reason": "This actual 3-cycle backing pipeline permits at most 2 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=3,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=3,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=3,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=3,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=3,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=3,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=3,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=3,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=3,reuse=0,younger=3",
+              "reason": "This actual 3-cycle backing pipeline permits at most 2 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=3,reuse=0,younger=4",
+              "reason": "This actual 3-cycle backing pipeline permits at most 2 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=3,reuse=0,younger=5",
+              "reason": "This actual 3-cycle backing pipeline permits at most 2 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=3,reuse=0,younger=6",
+              "reason": "This actual 3-cycle backing pipeline permits at most 2 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=3,reuse=0,younger=7",
+              "reason": "This actual 3-cycle backing pipeline permits at most 2 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=3,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=3,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=3,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=3,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=3,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=3,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=3,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=3,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=3,reuse=0,younger=3",
+              "reason": "This actual 3-cycle backing pipeline permits at most 2 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=3,reuse=0,younger=4",
+              "reason": "This actual 3-cycle backing pipeline permits at most 2 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=3,reuse=0,younger=5",
+              "reason": "This actual 3-cycle backing pipeline permits at most 2 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=3,reuse=0,younger=6",
+              "reason": "This actual 3-cycle backing pipeline permits at most 2 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=3,reuse=0,younger=7",
+              "reason": "This actual 3-cycle backing pipeline permits at most 2 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=3,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=3,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=3,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=3,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=3,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=3,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=3,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=3,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=recovery-stale,latency=3,reuse=0,younger=2",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 3-cycle return there can therefore be at most 1 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=3,reuse=0,younger=3",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 3-cycle return there can therefore be at most 1 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=3,reuse=0,younger=4",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 3-cycle return there can therefore be at most 1 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=3,reuse=0,younger=5",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 3-cycle return there can therefore be at most 1 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=3,reuse=0,younger=6",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 3-cycle return there can therefore be at most 1 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=3,reuse=0,younger=7",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 3-cycle return there can therefore be at most 1 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=3,reuse=1,younger=0",
+              "reason": "A physically replaced slot must contain a new live dynamic region at the return boundary. That replacement has a greater monotonic ID, so live younger depth cannot be zero."
+            },
+            {
+              "cell": "class=recovery-stale,latency=3,reuse=1,younger=2",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 3-cycle return there can therefore be at most 1 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=3,reuse=1,younger=3",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 3-cycle return there can therefore be at most 1 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=3,reuse=1,younger=4",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 3-cycle return there can therefore be at most 1 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=3,reuse=1,younger=5",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 3-cycle return there can therefore be at most 1 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=3,reuse=1,younger=6",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 3-cycle return there can therefore be at most 1 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=3,reuse=1,younger=7",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 3-cycle return there can therefore be at most 1 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=consumed-stale,latency=3,reuse=0,younger=3",
+              "reason": "The actual 3-cycle pipeline and one-allocation-per-cycle frontend admit at most 2 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=3,reuse=0,younger=4",
+              "reason": "The actual 3-cycle pipeline and one-allocation-per-cycle frontend admit at most 2 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=3,reuse=0,younger=5",
+              "reason": "The actual 3-cycle pipeline and one-allocation-per-cycle frontend admit at most 2 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=3,reuse=0,younger=6",
+              "reason": "The actual 3-cycle pipeline and one-allocation-per-cycle frontend admit at most 2 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=3,reuse=0,younger=7",
+              "reason": "The actual 3-cycle pipeline and one-allocation-per-cycle frontend admit at most 2 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=3,reuse=1,younger=0",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=3,reuse=1,younger=1",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=3,reuse=1,younger=2",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=3,reuse=1,younger=3",
+              "reason": "The actual 3-cycle pipeline and one-allocation-per-cycle frontend admit at most 2 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=3,reuse=1,younger=4",
+              "reason": "The actual 3-cycle pipeline and one-allocation-per-cycle frontend admit at most 2 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=3,reuse=1,younger=5",
+              "reason": "The actual 3-cycle pipeline and one-allocation-per-cycle frontend admit at most 2 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=3,reuse=1,younger=6",
+              "reason": "The actual 3-cycle pipeline and one-allocation-per-cycle frontend admit at most 2 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=3,reuse=1,younger=7",
+              "reason": "The actual 3-cycle pipeline and one-allocation-per-cycle frontend admit at most 2 younger live allocations before the return boundary."
+            }
+          ],
+          "cells": [
+            "class=agree,latency=3,reuse=0,younger=0",
+            "class=agree,latency=3,reuse=0,younger=1",
+            "class=agree,latency=3,reuse=0,younger=2",
+            "class=beneficial,latency=3,reuse=0,younger=0",
+            "class=beneficial,latency=3,reuse=0,younger=1",
+            "class=beneficial,latency=3,reuse=0,younger=2",
+            "class=harmful,latency=3,reuse=0,younger=0",
+            "class=harmful,latency=3,reuse=0,younger=1",
+            "class=harmful,latency=3,reuse=0,younger=2",
+            "class=recovery-stale,latency=3,reuse=0,younger=0",
+            "class=recovery-stale,latency=3,reuse=0,younger=1",
+            "class=recovery-stale,latency=3,reuse=1,younger=1",
+            "class=consumed-stale,latency=3,reuse=0,younger=0",
+            "class=consumed-stale,latency=3,reuse=0,younger=1",
+            "class=consumed-stale,latency=3,reuse=0,younger=2"
+          ],
+          "runs": [
+            "owner-l3-seed-1",
+            "owner-l3-seed-42"
+          ],
+          "witness_source": "cores/cpu12/tb/cpu12_frontend_owner_matrix_tb.sv"
+        },
+        {
+          "name": "backing-l4",
+          "description": "Actual BACKING_LATENCY=4. Exact return-boundary prediction class, physical-slot replacement and live younger depth. Recovery-stale specifically means a prior explicit recovery; consumed-stale is a separate class caused by genuine decode consumption, with an independent normal-retirement bound for physical-slot reuse. Only legal predictor table state is prepared; FTQ entries, backend references, lookups and replacement owners are created by real handshakes.",
+          "axes": {
+            "class": [
+              "agree",
+              "beneficial",
+              "harmful",
+              "recovery-stale",
+              "consumed-stale"
+            ],
+            "latency": [
+              "4"
+            ],
+            "reuse": [
+              "0",
+              "1"
+            ],
+            "younger": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "exclusions": [
+            {
+              "cell": "class=agree,latency=4,reuse=0,younger=4",
+              "reason": "This actual 4-cycle backing pipeline permits at most 3 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=4,reuse=0,younger=5",
+              "reason": "This actual 4-cycle backing pipeline permits at most 3 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=4,reuse=0,younger=6",
+              "reason": "This actual 4-cycle backing pipeline permits at most 3 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=4,reuse=0,younger=7",
+              "reason": "This actual 4-cycle backing pipeline permits at most 3 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=4,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=4,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=4,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=4,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=4,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=4,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=4,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=4,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=4,reuse=0,younger=4",
+              "reason": "This actual 4-cycle backing pipeline permits at most 3 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=4,reuse=0,younger=5",
+              "reason": "This actual 4-cycle backing pipeline permits at most 3 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=4,reuse=0,younger=6",
+              "reason": "This actual 4-cycle backing pipeline permits at most 3 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=4,reuse=0,younger=7",
+              "reason": "This actual 4-cycle backing pipeline permits at most 3 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=4,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=4,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=4,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=4,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=4,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=4,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=4,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=4,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=4,reuse=0,younger=4",
+              "reason": "This actual 4-cycle backing pipeline permits at most 3 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=4,reuse=0,younger=5",
+              "reason": "This actual 4-cycle backing pipeline permits at most 3 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=4,reuse=0,younger=6",
+              "reason": "This actual 4-cycle backing pipeline permits at most 3 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=4,reuse=0,younger=7",
+              "reason": "This actual 4-cycle backing pipeline permits at most 3 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=4,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=4,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=4,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=4,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=4,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=4,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=4,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=4,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=recovery-stale,latency=4,reuse=0,younger=3",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 4-cycle return there can therefore be at most 2 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=4,reuse=0,younger=4",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 4-cycle return there can therefore be at most 2 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=4,reuse=0,younger=5",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 4-cycle return there can therefore be at most 2 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=4,reuse=0,younger=6",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 4-cycle return there can therefore be at most 2 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=4,reuse=0,younger=7",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 4-cycle return there can therefore be at most 2 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=4,reuse=1,younger=0",
+              "reason": "A physically replaced slot must contain a new live dynamic region at the return boundary. That replacement has a greater monotonic ID, so live younger depth cannot be zero."
+            },
+            {
+              "cell": "class=recovery-stale,latency=4,reuse=1,younger=3",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 4-cycle return there can therefore be at most 2 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=4,reuse=1,younger=4",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 4-cycle return there can therefore be at most 2 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=4,reuse=1,younger=5",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 4-cycle return there can therefore be at most 2 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=4,reuse=1,younger=6",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 4-cycle return there can therefore be at most 2 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=4,reuse=1,younger=7",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 4-cycle return there can therefore be at most 2 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=consumed-stale,latency=4,reuse=0,younger=4",
+              "reason": "The actual 4-cycle pipeline and one-allocation-per-cycle frontend admit at most 3 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=4,reuse=0,younger=5",
+              "reason": "The actual 4-cycle pipeline and one-allocation-per-cycle frontend admit at most 3 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=4,reuse=0,younger=6",
+              "reason": "The actual 4-cycle pipeline and one-allocation-per-cycle frontend admit at most 3 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=4,reuse=0,younger=7",
+              "reason": "The actual 4-cycle pipeline and one-allocation-per-cycle frontend admit at most 3 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=4,reuse=1,younger=0",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=4,reuse=1,younger=1",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=4,reuse=1,younger=2",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=4,reuse=1,younger=3",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=4,reuse=1,younger=4",
+              "reason": "The actual 4-cycle pipeline and one-allocation-per-cycle frontend admit at most 3 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=4,reuse=1,younger=5",
+              "reason": "The actual 4-cycle pipeline and one-allocation-per-cycle frontend admit at most 3 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=4,reuse=1,younger=6",
+              "reason": "The actual 4-cycle pipeline and one-allocation-per-cycle frontend admit at most 3 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=4,reuse=1,younger=7",
+              "reason": "The actual 4-cycle pipeline and one-allocation-per-cycle frontend admit at most 3 younger live allocations before the return boundary."
+            }
+          ],
+          "cells": [
+            "class=agree,latency=4,reuse=0,younger=0",
+            "class=agree,latency=4,reuse=0,younger=1",
+            "class=agree,latency=4,reuse=0,younger=2",
+            "class=agree,latency=4,reuse=0,younger=3",
+            "class=beneficial,latency=4,reuse=0,younger=0",
+            "class=beneficial,latency=4,reuse=0,younger=1",
+            "class=beneficial,latency=4,reuse=0,younger=2",
+            "class=beneficial,latency=4,reuse=0,younger=3",
+            "class=harmful,latency=4,reuse=0,younger=0",
+            "class=harmful,latency=4,reuse=0,younger=1",
+            "class=harmful,latency=4,reuse=0,younger=2",
+            "class=harmful,latency=4,reuse=0,younger=3",
+            "class=recovery-stale,latency=4,reuse=0,younger=0",
+            "class=recovery-stale,latency=4,reuse=0,younger=1",
+            "class=recovery-stale,latency=4,reuse=0,younger=2",
+            "class=recovery-stale,latency=4,reuse=1,younger=1",
+            "class=recovery-stale,latency=4,reuse=1,younger=2",
+            "class=consumed-stale,latency=4,reuse=0,younger=0",
+            "class=consumed-stale,latency=4,reuse=0,younger=1",
+            "class=consumed-stale,latency=4,reuse=0,younger=2",
+            "class=consumed-stale,latency=4,reuse=0,younger=3"
+          ],
+          "runs": [
+            "owner-l4-seed-1",
+            "owner-l4-seed-42"
+          ],
+          "witness_source": "cores/cpu12/tb/cpu12_frontend_owner_matrix_tb.sv"
+        },
+        {
+          "name": "backing-l5",
+          "description": "Actual BACKING_LATENCY=5. Exact return-boundary prediction class, physical-slot replacement and live younger depth. Recovery-stale specifically means a prior explicit recovery; consumed-stale is a separate class caused by genuine decode consumption, with an independent normal-retirement bound for physical-slot reuse. Only legal predictor table state is prepared; FTQ entries, backend references, lookups and replacement owners are created by real handshakes.",
+          "axes": {
+            "class": [
+              "agree",
+              "beneficial",
+              "harmful",
+              "recovery-stale",
+              "consumed-stale"
+            ],
+            "latency": [
+              "5"
+            ],
+            "reuse": [
+              "0",
+              "1"
+            ],
+            "younger": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "exclusions": [
+            {
+              "cell": "class=agree,latency=5,reuse=0,younger=5",
+              "reason": "This actual 5-cycle backing pipeline permits at most 4 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=5,reuse=0,younger=6",
+              "reason": "This actual 5-cycle backing pipeline permits at most 4 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=5,reuse=0,younger=7",
+              "reason": "This actual 5-cycle backing pipeline permits at most 4 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=5,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=5,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=5,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=5,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=5,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=5,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=5,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=5,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=5,reuse=0,younger=5",
+              "reason": "This actual 5-cycle backing pipeline permits at most 4 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=5,reuse=0,younger=6",
+              "reason": "This actual 5-cycle backing pipeline permits at most 4 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=5,reuse=0,younger=7",
+              "reason": "This actual 5-cycle backing pipeline permits at most 4 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=5,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=5,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=5,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=5,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=5,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=5,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=5,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=5,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=5,reuse=0,younger=5",
+              "reason": "This actual 5-cycle backing pipeline permits at most 4 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=5,reuse=0,younger=6",
+              "reason": "This actual 5-cycle backing pipeline permits at most 4 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=5,reuse=0,younger=7",
+              "reason": "This actual 5-cycle backing pipeline permits at most 4 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=5,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=5,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=5,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=5,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=5,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=5,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=5,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=5,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=recovery-stale,latency=5,reuse=0,younger=4",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 5-cycle return there can therefore be at most 3 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=5,reuse=0,younger=5",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 5-cycle return there can therefore be at most 3 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=5,reuse=0,younger=6",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 5-cycle return there can therefore be at most 3 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=5,reuse=0,younger=7",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 5-cycle return there can therefore be at most 3 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=5,reuse=1,younger=0",
+              "reason": "A physically replaced slot must contain a new live dynamic region at the return boundary. That replacement has a greater monotonic ID, so live younger depth cannot be zero."
+            },
+            {
+              "cell": "class=recovery-stale,latency=5,reuse=1,younger=4",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 5-cycle return there can therefore be at most 3 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=5,reuse=1,younger=5",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 5-cycle return there can therefore be at most 3 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=5,reuse=1,younger=6",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 5-cycle return there can therefore be at most 3 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=5,reuse=1,younger=7",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 5-cycle return there can therefore be at most 3 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=consumed-stale,latency=5,reuse=0,younger=5",
+              "reason": "The actual 5-cycle pipeline and one-allocation-per-cycle frontend admit at most 4 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=5,reuse=0,younger=6",
+              "reason": "The actual 5-cycle pipeline and one-allocation-per-cycle frontend admit at most 4 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=5,reuse=0,younger=7",
+              "reason": "The actual 5-cycle pipeline and one-allocation-per-cycle frontend admit at most 4 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=5,reuse=1,younger=0",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=5,reuse=1,younger=1",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=5,reuse=1,younger=2",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=5,reuse=1,younger=3",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=5,reuse=1,younger=4",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=5,reuse=1,younger=5",
+              "reason": "The actual 5-cycle pipeline and one-allocation-per-cycle frontend admit at most 4 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=5,reuse=1,younger=6",
+              "reason": "The actual 5-cycle pipeline and one-allocation-per-cycle frontend admit at most 4 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=5,reuse=1,younger=7",
+              "reason": "The actual 5-cycle pipeline and one-allocation-per-cycle frontend admit at most 4 younger live allocations before the return boundary."
+            }
+          ],
+          "cells": [
+            "class=agree,latency=5,reuse=0,younger=0",
+            "class=agree,latency=5,reuse=0,younger=1",
+            "class=agree,latency=5,reuse=0,younger=2",
+            "class=agree,latency=5,reuse=0,younger=3",
+            "class=agree,latency=5,reuse=0,younger=4",
+            "class=beneficial,latency=5,reuse=0,younger=0",
+            "class=beneficial,latency=5,reuse=0,younger=1",
+            "class=beneficial,latency=5,reuse=0,younger=2",
+            "class=beneficial,latency=5,reuse=0,younger=3",
+            "class=beneficial,latency=5,reuse=0,younger=4",
+            "class=harmful,latency=5,reuse=0,younger=0",
+            "class=harmful,latency=5,reuse=0,younger=1",
+            "class=harmful,latency=5,reuse=0,younger=2",
+            "class=harmful,latency=5,reuse=0,younger=3",
+            "class=harmful,latency=5,reuse=0,younger=4",
+            "class=recovery-stale,latency=5,reuse=0,younger=0",
+            "class=recovery-stale,latency=5,reuse=0,younger=1",
+            "class=recovery-stale,latency=5,reuse=0,younger=2",
+            "class=recovery-stale,latency=5,reuse=0,younger=3",
+            "class=recovery-stale,latency=5,reuse=1,younger=1",
+            "class=recovery-stale,latency=5,reuse=1,younger=2",
+            "class=recovery-stale,latency=5,reuse=1,younger=3",
+            "class=consumed-stale,latency=5,reuse=0,younger=0",
+            "class=consumed-stale,latency=5,reuse=0,younger=1",
+            "class=consumed-stale,latency=5,reuse=0,younger=2",
+            "class=consumed-stale,latency=5,reuse=0,younger=3",
+            "class=consumed-stale,latency=5,reuse=0,younger=4"
+          ],
+          "runs": [
+            "owner-l5-seed-1",
+            "owner-l5-seed-42"
+          ],
+          "witness_source": "cores/cpu12/tb/cpu12_frontend_owner_matrix_tb.sv"
+        },
+        {
+          "name": "backing-l6",
+          "description": "Actual BACKING_LATENCY=6. Exact return-boundary prediction class, physical-slot replacement and live younger depth. Recovery-stale specifically means a prior explicit recovery; consumed-stale is a separate class caused by genuine decode consumption, with an independent normal-retirement bound for physical-slot reuse. Only legal predictor table state is prepared; FTQ entries, backend references, lookups and replacement owners are created by real handshakes.",
+          "axes": {
+            "class": [
+              "agree",
+              "beneficial",
+              "harmful",
+              "recovery-stale",
+              "consumed-stale"
+            ],
+            "latency": [
+              "6"
+            ],
+            "reuse": [
+              "0",
+              "1"
+            ],
+            "younger": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "exclusions": [
+            {
+              "cell": "class=agree,latency=6,reuse=0,younger=6",
+              "reason": "This actual 6-cycle backing pipeline permits at most 5 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=6,reuse=0,younger=7",
+              "reason": "This actual 6-cycle backing pipeline permits at most 5 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=6,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=6,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=6,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=6,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=6,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=6,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=6,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=6,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=6,reuse=0,younger=6",
+              "reason": "This actual 6-cycle backing pipeline permits at most 5 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=6,reuse=0,younger=7",
+              "reason": "This actual 6-cycle backing pipeline permits at most 5 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=6,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=6,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=6,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=6,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=6,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=6,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=6,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=6,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=6,reuse=0,younger=6",
+              "reason": "This actual 6-cycle backing pipeline permits at most 5 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=6,reuse=0,younger=7",
+              "reason": "This actual 6-cycle backing pipeline permits at most 5 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=6,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=6,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=6,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=6,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=6,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=6,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=6,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=6,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=recovery-stale,latency=6,reuse=0,younger=5",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 6-cycle return there can therefore be at most 4 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=6,reuse=0,younger=6",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 6-cycle return there can therefore be at most 4 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=6,reuse=0,younger=7",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 6-cycle return there can therefore be at most 4 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=6,reuse=1,younger=0",
+              "reason": "A physically replaced slot must contain a new live dynamic region at the return boundary. That replacement has a greater monotonic ID, so live younger depth cannot be zero."
+            },
+            {
+              "cell": "class=recovery-stale,latency=6,reuse=1,younger=5",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 6-cycle return there can therefore be at most 4 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=6,reuse=1,younger=6",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 6-cycle return there can therefore be at most 4 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=6,reuse=1,younger=7",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 6-cycle return there can therefore be at most 4 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=consumed-stale,latency=6,reuse=0,younger=6",
+              "reason": "The actual 6-cycle pipeline and one-allocation-per-cycle frontend admit at most 5 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=6,reuse=0,younger=7",
+              "reason": "The actual 6-cycle pipeline and one-allocation-per-cycle frontend admit at most 5 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=6,reuse=1,younger=0",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=6,reuse=1,younger=1",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=6,reuse=1,younger=2",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=6,reuse=1,younger=3",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=6,reuse=1,younger=4",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=6,reuse=1,younger=5",
+              "reason": "This normal-retirement control-flow fixture first decodes at accept+1, dispatches at +2, issues at +3, resolves at +4, commits at +5 and visibly retires/frees at +6. Replacement is observable strictly after that retirement edge, so backing latency must be at least seven."
+            },
+            {
+              "cell": "class=consumed-stale,latency=6,reuse=1,younger=6",
+              "reason": "The actual 6-cycle pipeline and one-allocation-per-cycle frontend admit at most 5 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=6,reuse=1,younger=7",
+              "reason": "The actual 6-cycle pipeline and one-allocation-per-cycle frontend admit at most 5 younger live allocations before the return boundary."
+            }
+          ],
+          "cells": [
+            "class=agree,latency=6,reuse=0,younger=0",
+            "class=agree,latency=6,reuse=0,younger=1",
+            "class=agree,latency=6,reuse=0,younger=2",
+            "class=agree,latency=6,reuse=0,younger=3",
+            "class=agree,latency=6,reuse=0,younger=4",
+            "class=agree,latency=6,reuse=0,younger=5",
+            "class=beneficial,latency=6,reuse=0,younger=0",
+            "class=beneficial,latency=6,reuse=0,younger=1",
+            "class=beneficial,latency=6,reuse=0,younger=2",
+            "class=beneficial,latency=6,reuse=0,younger=3",
+            "class=beneficial,latency=6,reuse=0,younger=4",
+            "class=beneficial,latency=6,reuse=0,younger=5",
+            "class=harmful,latency=6,reuse=0,younger=0",
+            "class=harmful,latency=6,reuse=0,younger=1",
+            "class=harmful,latency=6,reuse=0,younger=2",
+            "class=harmful,latency=6,reuse=0,younger=3",
+            "class=harmful,latency=6,reuse=0,younger=4",
+            "class=harmful,latency=6,reuse=0,younger=5",
+            "class=recovery-stale,latency=6,reuse=0,younger=0",
+            "class=recovery-stale,latency=6,reuse=0,younger=1",
+            "class=recovery-stale,latency=6,reuse=0,younger=2",
+            "class=recovery-stale,latency=6,reuse=0,younger=3",
+            "class=recovery-stale,latency=6,reuse=0,younger=4",
+            "class=recovery-stale,latency=6,reuse=1,younger=1",
+            "class=recovery-stale,latency=6,reuse=1,younger=2",
+            "class=recovery-stale,latency=6,reuse=1,younger=3",
+            "class=recovery-stale,latency=6,reuse=1,younger=4",
+            "class=consumed-stale,latency=6,reuse=0,younger=0",
+            "class=consumed-stale,latency=6,reuse=0,younger=1",
+            "class=consumed-stale,latency=6,reuse=0,younger=2",
+            "class=consumed-stale,latency=6,reuse=0,younger=3",
+            "class=consumed-stale,latency=6,reuse=0,younger=4",
+            "class=consumed-stale,latency=6,reuse=0,younger=5"
+          ],
+          "runs": [
+            "owner-l6-seed-1",
+            "owner-l6-seed-42"
+          ],
+          "witness_source": "cores/cpu12/tb/cpu12_frontend_owner_matrix_tb.sv"
+        },
+        {
+          "name": "backing-l7",
+          "description": "Actual BACKING_LATENCY=7. Exact return-boundary prediction class, physical-slot replacement and live younger depth. Recovery-stale specifically means a prior explicit recovery; consumed-stale is a separate class caused by genuine decode consumption, with an independent normal-retirement bound for physical-slot reuse. Only legal predictor table state is prepared; FTQ entries, backend references, lookups and replacement owners are created by real handshakes.",
+          "axes": {
+            "class": [
+              "agree",
+              "beneficial",
+              "harmful",
+              "recovery-stale",
+              "consumed-stale"
+            ],
+            "latency": [
+              "7"
+            ],
+            "reuse": [
+              "0",
+              "1"
+            ],
+            "younger": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "exclusions": [
+            {
+              "cell": "class=agree,latency=7,reuse=0,younger=7",
+              "reason": "This actual 7-cycle backing pipeline permits at most 6 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=agree,latency=7,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=7,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=7,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=7,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=7,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=7,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=7,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=7,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=7,reuse=0,younger=7",
+              "reason": "This actual 7-cycle backing pipeline permits at most 6 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=beneficial,latency=7,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=7,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=7,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=7,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=7,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=7,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=7,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=7,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=7,reuse=0,younger=7",
+              "reason": "This actual 7-cycle backing pipeline permits at most 6 younger allocations before the return boundary: the frontend accepts at most one new region per cycle."
+            },
+            {
+              "cell": "class=harmful,latency=7,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=7,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=7,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=7,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=7,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=7,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=7,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=7,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=recovery-stale,latency=7,reuse=0,younger=6",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 7-cycle return there can therefore be at most 5 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=7,reuse=0,younger=7",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 7-cycle return there can therefore be at most 5 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=7,reuse=1,younger=0",
+              "reason": "A physically replaced slot must contain a new live dynamic region at the return boundary. That replacement has a greater monotonic ID, so live younger depth cannot be zero."
+            },
+            {
+              "cell": "class=recovery-stale,latency=7,reuse=1,younger=6",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 7-cycle return there can therefore be at most 5 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=7,reuse=1,younger=7",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 7-cycle return there can therefore be at most 5 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=consumed-stale,latency=7,reuse=0,younger=7",
+              "reason": "The actual 7-cycle pipeline and one-allocation-per-cycle frontend admit at most 6 younger live allocations before the return boundary."
+            },
+            {
+              "cell": "class=consumed-stale,latency=7,reuse=1,younger=0",
+              "reason": "For this normal-retirement fixture, the target uses the first slot freed by one actual warmup retirement. Seven older architectural owners must retire first. Four-lane retirement and one FTQ reclamation per cycle require at least one older release/allocation before target release; that younger owner and the replacement give minimum live younger depth two."
+            },
+            {
+              "cell": "class=consumed-stale,latency=7,reuse=1,younger=1",
+              "reason": "For this normal-retirement fixture, the target uses the first slot freed by one actual warmup retirement. Seven older architectural owners must retire first. Four-lane retirement and one FTQ reclamation per cycle require at least one older release/allocation before target release; that younger owner and the replacement give minimum live younger depth two."
+            },
+            {
+              "cell": "class=consumed-stale,latency=7,reuse=1,younger=7",
+              "reason": "The actual 7-cycle pipeline and one-allocation-per-cycle frontend admit at most 6 younger live allocations before the return boundary."
+            }
+          ],
+          "cells": [
+            "class=agree,latency=7,reuse=0,younger=0",
+            "class=agree,latency=7,reuse=0,younger=1",
+            "class=agree,latency=7,reuse=0,younger=2",
+            "class=agree,latency=7,reuse=0,younger=3",
+            "class=agree,latency=7,reuse=0,younger=4",
+            "class=agree,latency=7,reuse=0,younger=5",
+            "class=agree,latency=7,reuse=0,younger=6",
+            "class=beneficial,latency=7,reuse=0,younger=0",
+            "class=beneficial,latency=7,reuse=0,younger=1",
+            "class=beneficial,latency=7,reuse=0,younger=2",
+            "class=beneficial,latency=7,reuse=0,younger=3",
+            "class=beneficial,latency=7,reuse=0,younger=4",
+            "class=beneficial,latency=7,reuse=0,younger=5",
+            "class=beneficial,latency=7,reuse=0,younger=6",
+            "class=harmful,latency=7,reuse=0,younger=0",
+            "class=harmful,latency=7,reuse=0,younger=1",
+            "class=harmful,latency=7,reuse=0,younger=2",
+            "class=harmful,latency=7,reuse=0,younger=3",
+            "class=harmful,latency=7,reuse=0,younger=4",
+            "class=harmful,latency=7,reuse=0,younger=5",
+            "class=harmful,latency=7,reuse=0,younger=6",
+            "class=recovery-stale,latency=7,reuse=0,younger=0",
+            "class=recovery-stale,latency=7,reuse=0,younger=1",
+            "class=recovery-stale,latency=7,reuse=0,younger=2",
+            "class=recovery-stale,latency=7,reuse=0,younger=3",
+            "class=recovery-stale,latency=7,reuse=0,younger=4",
+            "class=recovery-stale,latency=7,reuse=0,younger=5",
+            "class=recovery-stale,latency=7,reuse=1,younger=1",
+            "class=recovery-stale,latency=7,reuse=1,younger=2",
+            "class=recovery-stale,latency=7,reuse=1,younger=3",
+            "class=recovery-stale,latency=7,reuse=1,younger=4",
+            "class=recovery-stale,latency=7,reuse=1,younger=5",
+            "class=consumed-stale,latency=7,reuse=0,younger=0",
+            "class=consumed-stale,latency=7,reuse=0,younger=1",
+            "class=consumed-stale,latency=7,reuse=0,younger=2",
+            "class=consumed-stale,latency=7,reuse=0,younger=3",
+            "class=consumed-stale,latency=7,reuse=0,younger=4",
+            "class=consumed-stale,latency=7,reuse=0,younger=5",
+            "class=consumed-stale,latency=7,reuse=0,younger=6",
+            "class=consumed-stale,latency=7,reuse=1,younger=2",
+            "class=consumed-stale,latency=7,reuse=1,younger=3",
+            "class=consumed-stale,latency=7,reuse=1,younger=4",
+            "class=consumed-stale,latency=7,reuse=1,younger=5",
+            "class=consumed-stale,latency=7,reuse=1,younger=6"
+          ],
+          "runs": [
+            "owner-l7-seed-1",
+            "owner-l7-seed-42"
+          ],
+          "witness_source": "cores/cpu12/tb/cpu12_frontend_owner_matrix_tb.sv"
+        },
+        {
+          "name": "backing-l8",
+          "description": "Actual BACKING_LATENCY=8. Exact return-boundary prediction class, physical-slot replacement and live younger depth. Recovery-stale specifically means a prior explicit recovery; consumed-stale is a separate class caused by genuine decode consumption, with an independent normal-retirement bound for physical-slot reuse. Only legal predictor table state is prepared; FTQ entries, backend references, lookups and replacement owners are created by real handshakes.",
+          "axes": {
+            "class": [
+              "agree",
+              "beneficial",
+              "harmful",
+              "recovery-stale",
+              "consumed-stale"
+            ],
+            "latency": [
+              "8"
+            ],
+            "reuse": [
+              "0",
+              "1"
+            ],
+            "younger": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          "exclusions": [
+            {
+              "cell": "class=agree,latency=8,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=8,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=8,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=8,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=8,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=8,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=8,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=agree,latency=8,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=8,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=8,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=8,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=8,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=8,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=8,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=8,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=beneficial,latency=8,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=8,reuse=1,younger=0",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=8,reuse=1,younger=1",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=8,reuse=1,younger=2",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=8,reuse=1,younger=3",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=8,reuse=1,younger=4",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=8,reuse=1,younger=5",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=8,reuse=1,younger=6",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=harmful,latency=8,reuse=1,younger=7",
+              "reason": "Agreement and accepted overrides require the original live FTQ owner. Replacement of its physical slot before return changes that dynamic identity and necessarily makes this return stale."
+            },
+            {
+              "cell": "class=recovery-stale,latency=8,reuse=0,younger=7",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 8-cycle return there can therefore be at most 6 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=recovery-stale,latency=8,reuse=1,younger=0",
+              "reason": "A physically replaced slot must contain a new live dynamic region at the return boundary. That replacement has a greater monotonic ID, so live younger depth cannot be zero."
+            },
+            {
+              "cell": "class=recovery-stale,latency=8,reuse=1,younger=7",
+              "reason": "The recovery-stale class reserves one prior edge for recovery, which inhibits allocation. Before an actual 8-cycle return there can therefore be at most 6 surviving younger allocations in this recovery experiment."
+            },
+            {
+              "cell": "class=consumed-stale,latency=8,reuse=1,younger=0",
+              "reason": "For this normal-retirement fixture, the target uses the first slot freed by one actual warmup retirement. Seven older architectural owners must retire first. Four-lane retirement and one FTQ reclamation per cycle require at least one older release/allocation before target release; that younger owner and the replacement give minimum live younger depth two."
+            },
+            {
+              "cell": "class=consumed-stale,latency=8,reuse=1,younger=1",
+              "reason": "For this normal-retirement fixture, the target uses the first slot freed by one actual warmup retirement. Seven older architectural owners must retire first. Four-lane retirement and one FTQ reclamation per cycle require at least one older release/allocation before target release; that younger owner and the replacement give minimum live younger depth two."
+            }
+          ],
+          "cells": [
+            "class=agree,latency=8,reuse=0,younger=0",
+            "class=agree,latency=8,reuse=0,younger=1",
+            "class=agree,latency=8,reuse=0,younger=2",
+            "class=agree,latency=8,reuse=0,younger=3",
+            "class=agree,latency=8,reuse=0,younger=4",
+            "class=agree,latency=8,reuse=0,younger=5",
+            "class=agree,latency=8,reuse=0,younger=6",
+            "class=agree,latency=8,reuse=0,younger=7",
+            "class=beneficial,latency=8,reuse=0,younger=0",
+            "class=beneficial,latency=8,reuse=0,younger=1",
+            "class=beneficial,latency=8,reuse=0,younger=2",
+            "class=beneficial,latency=8,reuse=0,younger=3",
+            "class=beneficial,latency=8,reuse=0,younger=4",
+            "class=beneficial,latency=8,reuse=0,younger=5",
+            "class=beneficial,latency=8,reuse=0,younger=6",
+            "class=beneficial,latency=8,reuse=0,younger=7",
+            "class=harmful,latency=8,reuse=0,younger=0",
+            "class=harmful,latency=8,reuse=0,younger=1",
+            "class=harmful,latency=8,reuse=0,younger=2",
+            "class=harmful,latency=8,reuse=0,younger=3",
+            "class=harmful,latency=8,reuse=0,younger=4",
+            "class=harmful,latency=8,reuse=0,younger=5",
+            "class=harmful,latency=8,reuse=0,younger=6",
+            "class=harmful,latency=8,reuse=0,younger=7",
+            "class=recovery-stale,latency=8,reuse=0,younger=0",
+            "class=recovery-stale,latency=8,reuse=0,younger=1",
+            "class=recovery-stale,latency=8,reuse=0,younger=2",
+            "class=recovery-stale,latency=8,reuse=0,younger=3",
+            "class=recovery-stale,latency=8,reuse=0,younger=4",
+            "class=recovery-stale,latency=8,reuse=0,younger=5",
+            "class=recovery-stale,latency=8,reuse=0,younger=6",
+            "class=recovery-stale,latency=8,reuse=1,younger=1",
+            "class=recovery-stale,latency=8,reuse=1,younger=2",
+            "class=recovery-stale,latency=8,reuse=1,younger=3",
+            "class=recovery-stale,latency=8,reuse=1,younger=4",
+            "class=recovery-stale,latency=8,reuse=1,younger=5",
+            "class=recovery-stale,latency=8,reuse=1,younger=6",
+            "class=consumed-stale,latency=8,reuse=0,younger=0",
+            "class=consumed-stale,latency=8,reuse=0,younger=1",
+            "class=consumed-stale,latency=8,reuse=0,younger=2",
+            "class=consumed-stale,latency=8,reuse=0,younger=3",
+            "class=consumed-stale,latency=8,reuse=0,younger=4",
+            "class=consumed-stale,latency=8,reuse=0,younger=5",
+            "class=consumed-stale,latency=8,reuse=0,younger=6",
+            "class=consumed-stale,latency=8,reuse=0,younger=7",
+            "class=consumed-stale,latency=8,reuse=1,younger=2",
+            "class=consumed-stale,latency=8,reuse=1,younger=3",
+            "class=consumed-stale,latency=8,reuse=1,younger=4",
+            "class=consumed-stale,latency=8,reuse=1,younger=5",
+            "class=consumed-stale,latency=8,reuse=1,younger=6",
+            "class=consumed-stale,latency=8,reuse=1,younger=7"
+          ],
+          "runs": [
+            "owner-l8-seed-1",
+            "owner-l8-seed-42"
+          ],
+          "witness_source": "cores/cpu12/tb/cpu12_frontend_owner_matrix_tb.sv"
+        }
+      ]
+    }
+  }
+}

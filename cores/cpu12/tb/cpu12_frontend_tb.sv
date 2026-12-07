@@ -47,7 +47,8 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
   int selected_pf_refill_cycle,selected_pf_demand_cycle,selected_pf_use_cycle;
   logic[63:0] pf_limit_origin,indirect_target=BASE+128;
   bit pf_region_seen[64];
-  int matrix_cells,reset_duration=3;
+  int matrix_cells,reset_duration=3,matrix_seed;
+  bit tick_request,tick_done,tick_at_negedge;
   bit exact_response_delay,hold_issue;
   logic[63:0] manual_recover_token;bit manual_inclusive=1;
   prediction_t sampled_fast_prediction,sampled_slow_prediction;
@@ -136,11 +137,16 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
       end
       case(e.kind)
         FRONT_ALLOC:begin
-          assert(sampled_lookup_accept&&sampled_fast_prediction.valid&&sampled_fast_prediction.token==e.id&&sampled_fast_prediction.epoch==e.epoch&&sampled_fast_prediction.pc==e.pc)
-            else $fatal(1,"CPU12_FAST_ACCEPTED_LOOKUP_OWNER");
-          lookup_live[id_value]=1;lookup_epoch[id_value]=e.epoch;lookup_pc[id_value]=e.pc;lookup_due[id_value]=cycle+BACKING;
-          last_lookup_id=e.id;last_lookup_cycle=cycle;lookup_checks++;
           assert(!ftq_live[id_value]&&e.id>last_alloc)else $fatal(1,"FRONT_FTQ_EARLY_REUSE");
+          // Sequential allocation with prediction disabled does not accept a
+          // predictor lookup. Never invent a backing owner for that allocation.
+          assert(sampled_lookup_accept==prediction)else $fatal(1,"CPU12_FAST_ACCEPTED_LOOKUP_ENABLE");
+          if(sampled_lookup_accept)begin
+            assert(sampled_fast_prediction.valid&&sampled_fast_prediction.token==e.id&&sampled_fast_prediction.epoch==e.epoch&&sampled_fast_prediction.pc==e.pc)
+              else $fatal(1,"CPU12_FAST_ACCEPTED_LOOKUP_OWNER");
+            lookup_live[id_value]=1;lookup_epoch[id_value]=e.epoch;lookup_pc[id_value]=e.pc;lookup_due[id_value]=cycle+BACKING;
+            last_lookup_id=e.id;last_lookup_cycle=cycle;lookup_checks++;
+          end
           ftq_live[id_value]=1;ftq_epoch[id_value]=e.epoch;ftq_queued[id_value]=0;ftq_owned[id_value]=0;
           ledger_live++;last_alloc=e.id;if(e.id>64'(FTQ))wraps++;
         end
@@ -196,7 +202,17 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
     if(ledger_live>ledger_max)ledger_max=ledger_live;
     if(ledger_live>0)occupancy_seen[ledger_live-1]=1;
   endtask
+  // One clocked BFM worker preserves exactly the same edge protocol for every
+  // campaign. Calling this worker avoids duplicating a large timed task into
+  // each generated simulator coroutine; no checker or stimulus is skipped.
   task automatic tick(input bit already_at_negedge=0);
+    tick_at_negedge=already_at_negedge;tick_request=1;wait(tick_done);tick_request=0;wait(!tick_done);
+  endtask
+  initial begin : clocked_bfm_worker
+    tick_done=0;
+    forever begin wait(tick_request);tick_implementation(tick_at_negedge);tick_done=1;wait(!tick_request);tick_done=0;end
+  end
+  task automatic tick_implementation(input bit already_at_negedge);
     int response_slot,transport_slot,commit_count,prefix_limit,popped,pushed,accepted_flights;logic sample_fetch;
     fetch_req_t sample_request;uop_t sample_dispatch[4];logic[3:0] sample_accept;allocation_t sample_allocation[4];
     backend_item_t item;retire_t newly_retired[4];logic[63:0] newly_token[4];
@@ -356,7 +372,7 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
   task automatic initialize;
     rst_n=0;exact_response_delay=0;hold_issue=0;manual_recover_token=0;manual_inclusive=1;last_lookup_id=0;last_lookup_cycle=0;irq_pending=0;wake=0;sleeping=0;prediction=1;prefetch=1;pressure=0;irq_cause=0;redirect=0;invalidate=0;inclusive=1;recover_token=0;redirect_pc=BASE;
     fetch_ready=0;rsp_valid=0;fetch_rsp='0;dispatch_ready=0;commit_valid=0;csr='0;csr.privilege=PRIV_M;csr.mstatus[14:13]=2'b11;issue_ready='1;result_ready='1;
-    empty=1;occupancy=0;pending_result='0;sequence_id=1;expected_retire_pc=BASE;manual_target=BASE;rng=32'h1234_5678;
+    empty=1;occupancy=0;pending_result='0;sequence_id=1;expected_retire_pc=BASE;manual_target=BASE;rng=32'h1234_5678^32'(matrix_seed);
     hold_retirement=0;hold_responses=0;drop_prefetch=0;partial_authorization=0;manual_flush=0;fence_flush=0;block_dispatch=0;
     fetch_ready_override=-1;fetch_capacity_limit=-1;hold_response_token=0;selected_pf_token=0;selected_pf_address=0;selected_pf_refilled=0;selected_pf_demanded=0;selected_pf_used=0;selected_pf_stale=0;selected_pf_refill_cycle=-1;selected_pf_demand_cycle=-1;selected_pf_use_cycle=-1;pf_region_limit=-1;pf_region_count=0;pf_limit_origin=BASE+8192;for(int n=0;n<64;n++)pf_region_seen[n]=0;
     fault_enable=0;fault_address=0;fault_seen=0;check_architecture=1;response_delay=3;retire_delay=12;ready_limit=4;retire_limit=4;
@@ -829,6 +845,7 @@ module cpu12_frontend_tb #(parameter int FTQ=8,BACKING=4);
   endtask
   initial begin : campaign
     int before_retire,held_retired;
+    tick_request=0;tick_at_negedge=0;matrix_seed=0;void'($value$plusargs("SEED=%d",matrix_seed));
     if(!$value$plusargs("NEGATIVE=%s",negative_mode))negative_mode="";
     initialize();
     if($test$plusargs("MATRIX_LAYOUT"))begin layout_matrix();$finish;end

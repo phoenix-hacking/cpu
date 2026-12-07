@@ -90,7 +90,9 @@ jobs:
         run: bash cores/cpu11/verification/formal/bootstrap.sh
       - name: Prove CPU11 reduced actual RTL and reach every required cover
         if: matrix.cpu == 11
-        run: python3 cores/cpu11/verification/formal/run.py
+        run: |
+          python3 cores/cpu11/verification/formal/run.py
+          python3 cores/cpu11/verification/formal/test_runner.py
       - name: Recompute complete CPU11 and CPU12 qualification
         if: contains(fromJSON('[11,12]'), matrix.cpu)
         run: python3 tools/finish-stage.py --cpu ${{ matrix.cpu }} --write --bind

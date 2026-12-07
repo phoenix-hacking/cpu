@@ -17,11 +17,19 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'tools'))
 from evidence import EvidenceError, validate_run
+import advanced
 SCRIPT = Path(__file__).resolve()
 OUTPUT = ROOT / 'cores/cpu12/verification/evidence/frontend-experiments.json'
 PROFILES = (8, 15, 16, 19, 21, 25, 26, 28)
 SEEDS = (1, 42)
 LATENCIES = (0, 7, 31)
+PREDICTOR_TRACES = {
+    '0': 'alternating conditional', '1': 'seven-taken/one-not-taken loop',
+    '2': 'always-taken conditional', '3': 'fixed xorshift conditional',
+    '4': 'eight-context indirect', '5': '65-context indirect',
+    '6': 'four colliding direct-branch PCs', '7': 'alternating call and return',
+}
+MEASUREMENT_FIELDS = set('profile variant ftq prefetch prediction latency seed cycles retired frontend_empty ftq_stalls max_ftq requests prefetch_requests useful late drops recoveries overrides btb_hits tagged_hits provider0 provider1 provider2 provider3 allocations aging lookups'.split())
 INTERACTIONS = ('FTQ depth sweep', 'cache latency sweep', 'prediction disabled/enabled',
                 'prefetch disabled/enabled', 'same workload and memory timing')
 
@@ -56,10 +64,17 @@ def numeric(line):
 
 
 def capture(log, tier, name, args, source_hashes):
-    sidecar = validate_run(log)
+    manifest = advanced.read_manifest(12)
+    configured = next((r for r in manifest['runs'] if r['name'] == name), None)
+    require(configured is not None and configured['tier'] == tier and configured.get('args', []) == args,
+            f'{name}: experiment is not a declared canonical command')
+    binary = advanced.binary_path(12, tier, manifest['tiers'][tier])
+    command, coverage = advanced.run_command(manifest, configured, binary)
+    sidecar = validate_run(log, binary=binary, coverage=coverage)
     require(sidecar['cpu'] == 12 and sidecar['tier'] == tier and sidecar['result'] == 'pass',
             f'{name}: requires positive CPU12 {tier} provenance')
-    require(all(value in sidecar['command'] for value in args), f'{name}: wrong canonical arguments')
+    require(sidecar['command'] == command, f'{name}: wrong exact canonical command')
+    advanced.validate_log(manifest, configured, log.read_text())
     build_path = ROOT / sidecar['build_manifest']
     build = json.loads(build_path.read_text())
     for path, checksum in build['inputs']['source_hashes'].items():
@@ -124,6 +139,7 @@ def recompute():
         for line in log.read_text().splitlines():
             if line.startswith('CPU12_EXPERIMENT '):
                 row = numeric(line.partition(' ')[2])
+                require(set(row) == MEASUREMENT_FIELDS, f'{name}: missing or unexpected measurement fields')
                 key = tuple(row[k] for k in ('profile', 'prediction', 'latency'))
                 require(key not in observed, f'{name}: duplicate measured tuple {key}')
                 require(row['ftq'] == ftq and row['prefetch'] == prefetch and row['seed'] == seed and row['variant'] == 0,
@@ -162,13 +178,17 @@ def recompute():
         for line in log.read_text().splitlines():
             if line.startswith('CPU12_PREDICTOR_EXPERIMENT '):
                 raw = fields(line.partition(' ')[2]);require('trace' in raw, 'missing predictor trace name')
-                trace = raw.pop('trace');row = {key: int(value) for key, value in raw.items()}
-                require(row.get('predictions', 0) > 0 and row.get('checks', 0) > 0, 'vacuous predictor trace')
+                trace = raw.pop('trace')
+                require(all(re.fullmatch(r'[0-9]+', value) for value in raw.values()), 'noninteger predictor measurement')
+                row = {key: int(value) for key, value in raw.items()}
+                require(set(row) == {'predictions', 'static_correct', 'fast_correct', 'backing_correct', 'checks', 'allocations', 'aging'}, 'incomplete predictor measurement')
+                require(row['predictions'] == 256 and row['checks'] > 0, 'wrong predictor trace length or vacuous checks')
+                require(0 <= row['static_correct'] <= row['predictions'], 'invalid static accuracy denominator')
                 require(0 <= row.get('fast_correct', -1) <= row['predictions'] and
                         0 <= row.get('backing_correct', -1) <= row['predictions'], 'invalid predictor accuracy denominator')
                 require(trace not in {item['trace'] for item in rows}, 'duplicate predictor trace')
                 rows.append({'trace': trace, **row})
-        require(len(rows) >= 8, f'{name}: eight independent predictor trace patterns required')
+        require({r['trace'] for r in rows} == set(PREDICTOR_TRACES), f'{name}: exactly the eight immutable predictor trace patterns are required')
         predictor[name] = rows
     trace_sets = [{row['trace'] for row in rows} for rows in predictor.values()]
     require(all(keys == trace_sets[0] for keys in trace_sets), 'predictor trace configurations differ between canonical runs')
@@ -186,7 +206,7 @@ def recompute():
                 'compared': ['complete normalized exposed CSR state', 'all 32 integer and 32 FP registers', 'exact architectural byte map', 'terminal PC and retirement count'],
                 'normalization': 'Only mcycle; every retirement is separately compared with the independent SV ISA model.'},
             'memory_timing': 'Every accepted external response receives exactly 0,7,31 modeled delay cycles; request stalls use the same seeded generator per workload.',
-            'measurements': measurements, 'predictor_only': predictor, 'runs': runs,
+            'measurements': measurements, 'predictor_only': predictor, 'predictor_trace_catalog': PREDICTOR_TRACES, 'runs': runs,
             'limits': 'These are bounded RTL simulator measurements, not silicon frequency/area/power estimates. Predictor-only accuracy and full-core IPC are reported separately.',
             'reproduce': 'python3 cores/cpu12/verification/report-frontend-experiments.py'}
 

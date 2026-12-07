@@ -148,8 +148,10 @@ cells have explicit causal exclusions.
 
 `serial-matrix` connects the real backend, LSQ, privilege service, and two-hart
 coherent fabric. It creates two, four, or eight actual occupied backend entries.
-An older pending operation must prevent a younger irreversible operation from
-issuing. The peer performs a real same-granule store that invalidates a primed
+All remaining slots contain actual independent ordinary loads, so the full
+backend window also fills every LSQ slot available beside the serial operation
+and optional older producer. An older pending operation must prevent a younger
+irreversible operation from issuing; independent cacheable reads may progress. The peer performs a real same-granule store that invalidates a primed
 private line. An independent reservation ledger checks the resulting SC
 success/failure, while independent authoritative bytes and register versions
 check AMO old/new values, ordinary stores, and device effects. Head accesses may

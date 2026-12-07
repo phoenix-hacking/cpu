@@ -105,8 +105,7 @@ but rejects their existing nonoverlapping concurrent assertion spelling. The
 runner creates a build-local copy and lowers only the reviewed form
 `@(posedge clk_i) disable iff(!rst_ni) A |=> B` into the same clocked check of
 `$past(A)` and current `B`, qualified by past/current reset and a valid past sample.
-`$stable(x)` becomes `x == $past(x)`. The original functional RTL is otherwise
-unchanged, and all immediate assertions remain present. The runner requires exact
+`$stable(x)` becomes `x == $past(x)`. All immediate assertions remain present. The runner requires exact
 inventories (LSQ: three statements, cache: two, backend: one generated statement)
 and rejects an unknown form or count. The certificate records the original source
 hash, exact substitutions, and the resulting copy's hash. This equivalence applies
@@ -122,7 +121,16 @@ model and have a solver-produced trace.
 
 Slang's `--allow-use-before-declare` compatibility option accepts the backend's
 existing observation block, which references module state declared later in that
-same module. No declarations or functional statements are moved or replaced.
+same module. That option does not move or replace declarations or statements.
+
+The frontend also lacks runtime `repeat` lowering. The one backend statement
+`repeat(retire_number) head_d=next_slot(head_d)` becomes a `WIDTH`-iteration loop
+whose body executes only while its index is below `retire_number`. An additional
+assertion proves `0 <= retire_number <= WIDTH` at that point; the bound is never
+assumed. Under that checked bound, both spellings call the identical function the
+same number of times in the same order. The exact substitution is recorded beside
+the assertion substitutions, and a changed inventory is rejected. All other
+functional RTL remains unchanged.
 
 ## Scope
 

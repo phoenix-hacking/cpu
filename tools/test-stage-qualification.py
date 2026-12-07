@@ -4,6 +4,7 @@ import copy
 import importlib.util
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 path=Path(__file__).with_name('stage-qualification.py')
 spec=importlib.util.spec_from_file_location('qualification',path)
@@ -93,6 +94,36 @@ class Witnesses(unittest.TestCase):
         with self.assertRaises(q.EvidenceError):q.exact_group({'required':0},['required'])
     def test_bool_is_not_count(self):
         with self.assertRaises(q.EvidenceError):q.exact_group({'required':True},['required'])
+
+
+class OriginalCampaign(unittest.TestCase):
+    def setUp(self):
+        self.old = {'schema_version': 1, 'cpu': 11,
+                    'tiers': {'fast': {'top': 'actual_core', 'minimum': {'events': 10}, 'exact': {'tests': 75}}},
+                    'runs': [{'name': 'fast-seed-1', 'tier': 'fast', 'args': ['+SEED=1']}]}
+        self.current = copy.deepcopy(self.old)
+
+    def check(self):
+        with patch.object(q, 'load', return_value=self.old):q.baseline(11, self.current)
+
+    def test_original_contract_passes(self):self.check()
+    def test_positive_cannot_become_expected_failure(self):
+        self.current['runs'][0]['standalone_fatal'] = 'EXPECTED_BUT_NOT_ORIGINAL'
+        with self.assertRaises(q.EvidenceError):self.check()
+    def test_new_run_minimum_cannot_override_inherited_gate(self):
+        self.current['runs'][0]['minimum'] = {'events': 0}
+        with self.assertRaises(q.EvidenceError):self.check()
+    def test_new_run_exact_cannot_override_inherited_gate(self):
+        self.current['runs'][0]['exact'] = {'tests': 1}
+        with self.assertRaises(q.EvidenceError):self.check()
+    def test_stronger_run_gate_is_allowed(self):
+        self.current['runs'][0]['minimum'] = {'events': 11, 'new_checks': 5}
+        self.current['runs'][0]['exact'] = {'tests': 75, 'new_flag': 1}
+        self.check()
+    def test_original_negative_identity_is_preserved(self):
+        self.old['runs'][0]['standalone_fatal'] = 'SPECIFIC_CHECKER'
+        self.current['runs'][0]['standalone_fatal'] = 'WATCHDOG'
+        with self.assertRaises(q.EvidenceError):self.check()
 
 
 if __name__=='__main__':unittest.main()

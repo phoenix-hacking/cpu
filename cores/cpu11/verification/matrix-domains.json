@@ -4815,7 +4815,7 @@
             "operation=5,occupancy=8,speculation=1,invalidation=1"
           ],
           "exclusions": [],
-          "description": "Actual backend, LSQ, privilege service and two-hart MSI fabric: FENCE, AMOADD.D, LR/SC pair, MMIO load, MMIO store and ordinary store; two/four/eight live queue entries; head-held or blocked behind an older pending execution; absent/present real peer write invalidating a primed private line. Independent register lifetime, youngest-older values, head authorization, authoritative bytes, device effect and exact reservation outcome are all required.",
+          "description": "Actual backend, LSQ, privilege service and two-hart MSI fabric: FENCE, AMOADD.D, LR/SC pair, MMIO load, MMIO store and ordinary store; two/four/eight live queue entries, with every slot besides the target and optional older producer filled by actual ordinary loads and exact LSQ occupancy checked; head-held or blocked behind an older pending execution; absent/present real peer write invalidating a primed private line. Independent register lifetime, youngest-older values, head authorization, authoritative bytes, device effect and exact reservation outcome are all required.",
           "witness_source": "cores/cpu11/tb/cpu11_serial_matrix_tb.sv"
         }
       ]

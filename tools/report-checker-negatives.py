@@ -105,6 +105,11 @@ EXPERIMENTS = {
         ('obsolete_refill', 'obsolete-refill-negative', 'FRONT_OBSOLETE_REFILL', 'frontend-directed'),
         ('matrix_predictor_metadata', 'predictor-matrix-negative-metadata', 'PREDICTOR_LOOKUP_METADATA', 'predictor-matrix-seed-1'),
         ('matrix_predictor_restore', 'predictor-matrix-negative-restore', 'PREDICTOR_MATRIX_RESTORE', 'predictor-matrix-seed-1'),
+        ('matrix_aligned_bytes', 'matrix-byte-negative', 'CPU12_LAYOUT_ALIGNED_BYTES', 'align-branch-matrix-seed-1'),
+        ('matrix_prefetch_controller', 'matrix-control-negative', 'CPU12_CONTROL_TRANSITION', 'frontend-control-matrix-seed-1'),
+        ('matrix_frontend_checkpoint_mapping', 'matrix-mapping-negative', 'CPU12_FRONTEND_CHECKPOINT_MAPPING', 'frontend-mapping-matrix-seed-1'),
+        ('matrix_frontend_arbitration', 'matrix-arbitration-negative', 'CPU12_ARBITRATION_OFFER', 'frontend-arbitration-matrix-seed-1'),
+        ('matrix_backing_lookup_owner', 'matrix-lookup-negative', 'CPU12_BACKING_ACCEPTED_LOOKUP_OWNER', 'frontend-reset-matrix-seed-1'),
     ],
 }
 GATE_IDS = {**{cpu: f'CPU{cpu:02d}-G003' for cpu in range(1, 11)},

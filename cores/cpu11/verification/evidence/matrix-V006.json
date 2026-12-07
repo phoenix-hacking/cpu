@@ -1,0 +1,493 @@
+{
+  "cells": {
+    "store-set:tags=0,lfst=0,dependence=0,wait=0,violation=0": 164,
+    "store-set:tags=0,lfst=0,dependence=1,wait=0,violation=0": 164,
+    "store-set:tags=0,lfst=1,dependence=0,wait=0,violation=0": 174,
+    "store-set:tags=0,lfst=1,dependence=1,wait=0,violation=1": 228,
+    "store-set:tags=1,lfst=0,dependence=0,wait=0,violation=0": 314,
+    "store-set:tags=1,lfst=0,dependence=1,wait=0,violation=0": 314,
+    "store-set:tags=1,lfst=1,dependence=0,wait=2,violation=0": 330,
+    "store-set:tags=1,lfst=1,dependence=1,wait=1,violation=0": 322,
+    "store-set:tags=2,lfst=0,dependence=0,wait=0,violation=0": 420,
+    "store-set:tags=2,lfst=0,dependence=1,wait=0,violation=0": 420,
+    "store-set:tags=2,lfst=1,dependence=0,wait=0,violation=0": 430,
+    "store-set:tags=2,lfst=1,dependence=1,wait=0,violation=1": 484,
+    "store-set:tags=3,lfst=0,dependence=0,wait=0,violation=0": 20996,
+    "store-set:tags=3,lfst=0,dependence=1,wait=0,violation=0": 20996,
+    "store-set:tags=3,lfst=1,dependence=0,wait=0,violation=0": 21006,
+    "store-set:tags=3,lfst=1,dependence=1,wait=0,violation=1": 21060
+  },
+  "cpu": 11,
+  "defined": 16,
+  "groups": [
+    {
+      "axes": {
+        "dependence": [
+          "0",
+          "1"
+        ],
+        "lfst": [
+          "0",
+          "1"
+        ],
+        "tags": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "violation": [
+          "0",
+          "1"
+        ],
+        "wait": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "cells": [
+        "tags=0,lfst=0,dependence=0,wait=0,violation=0",
+        "tags=0,lfst=0,dependence=1,wait=0,violation=0",
+        "tags=0,lfst=1,dependence=0,wait=0,violation=0",
+        "tags=0,lfst=1,dependence=1,wait=0,violation=1",
+        "tags=1,lfst=0,dependence=0,wait=0,violation=0",
+        "tags=1,lfst=0,dependence=1,wait=0,violation=0",
+        "tags=1,lfst=1,dependence=0,wait=2,violation=0",
+        "tags=1,lfst=1,dependence=1,wait=1,violation=0",
+        "tags=2,lfst=0,dependence=0,wait=0,violation=0",
+        "tags=2,lfst=0,dependence=1,wait=0,violation=0",
+        "tags=2,lfst=1,dependence=0,wait=0,violation=0",
+        "tags=2,lfst=1,dependence=1,wait=0,violation=1",
+        "tags=3,lfst=0,dependence=0,wait=0,violation=0",
+        "tags=3,lfst=0,dependence=1,wait=0,violation=0",
+        "tags=3,lfst=1,dependence=0,wait=0,violation=0",
+        "tags=3,lfst=1,dependence=1,wait=0,violation=1"
+      ],
+      "description": "Tags are absent, trained exact hit, direct-map collision replacement, or allocation-aged. LFST has no live producer or an unresolved exact dynamic producer. Candidate address is false/true dependence; observed wait is none/true/false and violation absent/present. Train and age through actual LSQ allocations and exact violation events, then check waiting, release and exact replay independently.",
+      "exclusions": [
+        {
+          "cell": "tags=0,lfst=0,dependence=0,wait=0,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=0,dependence=0,wait=1,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=0,dependence=0,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=0,dependence=0,wait=2,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=0,dependence=0,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=0,dependence=1,wait=0,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=0,dependence=1,wait=1,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=0,dependence=1,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=0,dependence=1,wait=2,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=0,dependence=1,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=1,dependence=0,wait=0,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=1,dependence=0,wait=1,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=1,dependence=0,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=1,dependence=0,wait=2,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=1,dependence=0,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=1,dependence=1,wait=0,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=1,dependence=1,wait=1,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=1,dependence=1,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=1,dependence=1,wait=2,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=0,lfst=1,dependence=1,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=0,dependence=0,wait=0,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=0,dependence=0,wait=1,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=0,dependence=0,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=0,dependence=0,wait=2,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=0,dependence=0,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=0,dependence=1,wait=0,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=0,dependence=1,wait=1,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=0,dependence=1,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=0,dependence=1,wait=2,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=0,dependence=1,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=1,dependence=0,wait=0,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=1,dependence=0,wait=0,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=1,dependence=0,wait=1,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=1,dependence=0,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=1,dependence=0,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=1,dependence=1,wait=0,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=1,dependence=1,wait=0,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=1,dependence=1,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=1,dependence=1,wait=2,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=1,lfst=1,dependence=1,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=0,dependence=0,wait=0,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=0,dependence=0,wait=1,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=0,dependence=0,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=0,dependence=0,wait=2,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=0,dependence=0,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=0,dependence=1,wait=0,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=0,dependence=1,wait=1,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=0,dependence=1,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=0,dependence=1,wait=2,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=0,dependence=1,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=1,dependence=0,wait=0,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=1,dependence=0,wait=1,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=1,dependence=0,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=1,dependence=0,wait=2,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=1,dependence=0,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=1,dependence=1,wait=0,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=1,dependence=1,wait=1,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=1,dependence=1,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=1,dependence=1,wait=2,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=2,lfst=1,dependence=1,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=0,dependence=0,wait=0,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=0,dependence=0,wait=1,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=0,dependence=0,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=0,dependence=0,wait=2,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=0,dependence=0,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=0,dependence=1,wait=0,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=0,dependence=1,wait=1,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=0,dependence=1,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=0,dependence=1,wait=2,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=0,dependence=1,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=1,dependence=0,wait=0,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=1,dependence=0,wait=1,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=1,dependence=0,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=1,dependence=0,wait=2,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=1,dependence=0,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=1,dependence=1,wait=0,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=1,dependence=1,wait=1,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=1,dependence=1,wait=1,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=1,dependence=1,wait=2,violation=0",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        },
+        {
+          "cell": "tags=3,lfst=1,dependence=1,wait=2,violation=1",
+          "reason": "In this exact training/live-producer/address setup the observed wait class and late physical violation are causally determined; inventing another outcome would contradict the independently specified experiment."
+        }
+      ],
+      "name": "store-set",
+      "runs": [
+        "memory-matrix-seed-1",
+        "memory-matrix-seed-42"
+      ],
+      "witness_source": "cores/cpu11/tb/cpu11_memory_matrix_tb.sv"
+    }
+  ],
+  "hit": 16,
+  "interaction": "SSIT hit/tag/collision \u00d7 LFST occupancy \u00d7 true/false wait \u00d7 violation.",
+  "requirement": "CPU11-V006",
+  "runs": {
+    "memory-matrix-seed-1:store-set": {
+      "binary_sha256": "dee27d2681abc523b7dffa184aace60c7446b23f4a8be42e70f0d22db61ab4e2",
+      "build_fingerprint": "5cdfeb3ad05c1e30061ceac58160576f4a3e734f84ed18c953bd236403a9cb6c",
+      "build_manifest": "build/cpu11/memory-matrix/cpu11_memory_matrix.build.json",
+      "build_manifest_sha256": "415ffc4ce9d3b5b0bf7adab12784fedadf34effb54bd61a491b712124b901b99",
+      "cells": {
+        "tags=0,lfst=0,dependence=0,wait=0,violation=0": 82,
+        "tags=0,lfst=0,dependence=1,wait=0,violation=0": 82,
+        "tags=0,lfst=1,dependence=0,wait=0,violation=0": 87,
+        "tags=0,lfst=1,dependence=1,wait=0,violation=1": 114,
+        "tags=1,lfst=0,dependence=0,wait=0,violation=0": 157,
+        "tags=1,lfst=0,dependence=1,wait=0,violation=0": 157,
+        "tags=1,lfst=1,dependence=0,wait=2,violation=0": 165,
+        "tags=1,lfst=1,dependence=1,wait=1,violation=0": 161,
+        "tags=2,lfst=0,dependence=0,wait=0,violation=0": 210,
+        "tags=2,lfst=0,dependence=1,wait=0,violation=0": 210,
+        "tags=2,lfst=1,dependence=0,wait=0,violation=0": 215,
+        "tags=2,lfst=1,dependence=1,wait=0,violation=1": 242,
+        "tags=3,lfst=0,dependence=0,wait=0,violation=0": 10498,
+        "tags=3,lfst=0,dependence=1,wait=0,violation=0": 10498,
+        "tags=3,lfst=1,dependence=0,wait=0,violation=0": 10503,
+        "tags=3,lfst=1,dependence=1,wait=0,violation=1": 10530
+      },
+      "command": [
+        "build/cpu11/memory-matrix/cpu11_memory_matrix",
+        "+SEED=1"
+      ],
+      "log": "build/cpu11/results/memory-matrix-seed-1.log",
+      "log_sha256": "850aa9cf67e16a60fc565d359b8e281f5ec06431d89283540e30dd7b9dfebb52",
+      "name": "memory-matrix-seed-1",
+      "result": "pass",
+      "run_provenance": "build/cpu11/results/memory-matrix-seed-1.log.run.json",
+      "run_provenance_sha256": "877922947b7f2b44208afda65ea921fd05c6e51d9242073735c4380c9c3dcc3a",
+      "tier": "memory-matrix"
+    },
+    "memory-matrix-seed-42:store-set": {
+      "binary_sha256": "dee27d2681abc523b7dffa184aace60c7446b23f4a8be42e70f0d22db61ab4e2",
+      "build_fingerprint": "5cdfeb3ad05c1e30061ceac58160576f4a3e734f84ed18c953bd236403a9cb6c",
+      "build_manifest": "build/cpu11/memory-matrix/cpu11_memory_matrix.build.json",
+      "build_manifest_sha256": "415ffc4ce9d3b5b0bf7adab12784fedadf34effb54bd61a491b712124b901b99",
+      "cells": {
+        "tags=0,lfst=0,dependence=0,wait=0,violation=0": 82,
+        "tags=0,lfst=0,dependence=1,wait=0,violation=0": 82,
+        "tags=0,lfst=1,dependence=0,wait=0,violation=0": 87,
+        "tags=0,lfst=1,dependence=1,wait=0,violation=1": 114,
+        "tags=1,lfst=0,dependence=0,wait=0,violation=0": 157,
+        "tags=1,lfst=0,dependence=1,wait=0,violation=0": 157,
+        "tags=1,lfst=1,dependence=0,wait=2,violation=0": 165,
+        "tags=1,lfst=1,dependence=1,wait=1,violation=0": 161,
+        "tags=2,lfst=0,dependence=0,wait=0,violation=0": 210,
+        "tags=2,lfst=0,dependence=1,wait=0,violation=0": 210,
+        "tags=2,lfst=1,dependence=0,wait=0,violation=0": 215,
+        "tags=2,lfst=1,dependence=1,wait=0,violation=1": 242,
+        "tags=3,lfst=0,dependence=0,wait=0,violation=0": 10498,
+        "tags=3,lfst=0,dependence=1,wait=0,violation=0": 10498,
+        "tags=3,lfst=1,dependence=0,wait=0,violation=0": 10503,
+        "tags=3,lfst=1,dependence=1,wait=0,violation=1": 10530
+      },
+      "command": [
+        "build/cpu11/memory-matrix/cpu11_memory_matrix",
+        "+SEED=42"
+      ],
+      "log": "build/cpu11/results/memory-matrix-seed-42.log",
+      "log_sha256": "ae7d248343d5b980f8df0d04cca98e8d560d347e81b5d82ac4324284b22819f0",
+      "name": "memory-matrix-seed-42",
+      "result": "pass",
+      "run_provenance": "build/cpu11/results/memory-matrix-seed-42.log.run.json",
+      "run_provenance_sha256": "5f7b02c5e2d630e12d8d07a2e62bc71a66780051fdc7a90148b4dbdf683efbbe",
+      "tier": "memory-matrix"
+    }
+  },
+  "schema_version": 1,
+  "scope": "Complete declared finite legal products; every configured positive covers its own whole group.",
+  "source_hashes": {
+    "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+    "cores/cpu11/rtl/cpu11_dcache.sv": "c17bd0c43a2f8fa1e04ab00b61db9aebe77ef8a8c597bbaebf2a653c83c66da4",
+    "cores/cpu11/rtl/cpu11_lsq.sv": "be94c3a20b3a0c4ac24f2704437bbf49c60e97ba6ea168692fb7725ffe6ee187",
+    "cores/cpu11/rtl/cpu11_pkg.sv": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4",
+    "cores/cpu11/tb/cpu11_memory_matrix_tb.sv": "fe97303961957600f4beab927aa6ef78f045edfa89ee2278e423a4398ea98698",
+    "cores/cpu11/verification.md": "45c4fc588ce4eb37943000f5ee8b584588d2e0bcb56b3dcbfdb8e80df8d2e899",
+    "cores/cpu11/verification/canonical-baseline.json": "72bdb83094f6c4e50c6001dea9d41a905f9f7cc0a3ef77c49c52a3d2052cb2c9",
+    "cores/cpu11/verification/matrix-domains.json": "d745fea35ca6ae2c98e076cd6be409c4cad1644eabab9335f0ec58d292483254",
+    "cores/cpu11/verification/sources.json": "82b5122300795a4eb8f5cc32b6cbc1aae1113c6c451e459959a58493972b81cd",
+    "tools/advanced.mk": "fc2a1bf3313920d3d4cf85fe7020356a57d5d135e8f98aca216f6176720d2e29",
+    "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+    "tools/evidence.py": "87939e09f39292081f04f284ac219d8f60b70f1a0c93295a4b178bfeb4234d48",
+    "tools/stage-qualification.py": "20d8a4f15057118a8b2da7e16df119119945b715b5889f3ea91ad1e74389959f"
+  },
+  "status": "pass",
+  "unhit": []
+}

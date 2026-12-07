@@ -61,12 +61,17 @@ def campaign(cpu: int) -> dict:
             'missing current canonical campaign summary')
     exact_inventory(summary['runs'], manifest['runs'])
     require(set(summary['builds']) == set(manifest['tiers']), 'campaign summary omits a compiled tier')
-    sources, runs, cells = {}, {}, {}
+    sources, runs, cells, verified_builds = {}, {}, {}, {}
+    tool_versions = set()
     totals = {kind: Counter() for kind in ('ordinary', 'ignore', 'illegal')}
     bin_names = None
     for configured, recorded in zip(manifest['runs'], summary['runs']):
         name = configured['name']
         record, bound_sources, text = q.validate_canonical(cpu, manifest, name)
+        if record['tier'] not in verified_builds:
+            build = q.load(q.local(record['build_manifest']))
+            verified_builds[record['tier']] = {k: v for k, v in build.items() if k != 'inputs'}
+            tool_versions.add(build['inputs']['tool']['version'])
         observations = advanced.validate_log(manifest, configured, text)
         require(recorded['tier'] == record['tier'] and recorded['result'] == record['result'] and
                 recorded['observations'] == observations and recorded['command'] == record['command'] and
@@ -95,6 +100,8 @@ def campaign(cpu: int) -> dict:
                        'unhit': sorted(k for k, n in values.items() if n == 0),
                        'counts': dict(sorted(values.items()))} for kind, values in totals.items()}
     exact_bins(summary['functional_coverage'], measured)
+    require(summary['builds'] == verified_builds, 'summary build records differ from validated compiled tiers')
+    require(summary['tool_versions'] == sorted(tool_versions), 'summary tool versions differ from validated compiled tiers')
     require(summary['source_hashes'] == sources, 'summary source inventory differs from compiled canonical tiers')
     for path in (THIS, ROOT/'tools/evidence.py', ROOT/'tools/stage-qualification.py',
                  ROOT/f'cores/cpu{cpu}/verification/canonical-baseline.json'):

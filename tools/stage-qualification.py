@@ -66,14 +66,26 @@ def baseline(cpu: int, manifest: dict) -> None:
         current = runs.get(r['name'])
         if current is None:
             raise EvidenceError(f'original canonical run removed: {r["name"]}')
+        if any(current.get(k) != r.get(k) for k in ('fatal_id', 'standalone_fatal')):
+            raise EvidenceError(f'original positive/negative classification changed: {r["name"]}')
         # Stronger numeric checks may be added; execution identity and all old
         # positive/negative acceptance obligations remain mandatory.
         for key, value in r.items():
-            if key == 'minimum':
-                if any(current.get(key, {}).get(k, -1) < v for k, v in value.items()):
-                    raise EvidenceError(f'original minimum weakened: {r["name"]}')
+            if key in ('minimum', 'exact'):
+                # Acceptance uses a merged tier+run contract. Checking only
+                # explicit old run keys would let a newly added run override
+                # weaken an inherited tier gate.
+                continue
             elif current.get(key) != value:
                 raise EvidenceError(f'original run contract changed: {r["name"]}/{key}')
+        previous_tier = old['tiers'][r['tier']]
+        current_tier = manifest['tiers'].get(current['tier'], {})
+        for kind in ('minimum', 'exact'):
+            before = {**previous_tier.get(kind, {}), **r.get(kind, {})}
+            after = {**current_tier.get(kind, {}), **current.get(kind, {})}
+            if any((after.get(k, -1) < v if kind == 'minimum' else after.get(k) != v)
+                   for k, v in before.items()):
+                raise EvidenceError(f'original effective {kind} weakened: {r["name"]}')
     for name, tier in old['tiers'].items():
         if name not in manifest['tiers']:
             raise EvidenceError(f'original tier removed: {name}')
@@ -82,6 +94,9 @@ def baseline(cpu: int, manifest: dict) -> None:
             if key == 'minimum':
                 if any(current.get(key, {}).get(k, -1) < v for k, v in value.items()):
                     raise EvidenceError(f'original tier minimum weakened: {name}')
+            elif key == 'exact':
+                if any(current.get(key, {}).get(k) != v for k, v in value.items()):
+                    raise EvidenceError(f'original tier exact obligation changed: {name}')
             elif current.get(key) != value:
                 raise EvidenceError(f'original tier contract changed: {name}/{key}')
 

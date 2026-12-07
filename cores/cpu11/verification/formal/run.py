@@ -61,6 +61,16 @@ def lower_concurrent_assertions(text: str,expected: int) -> tuple[str,list[dict]
     result=pattern.sub(replace,text)
     if len(transformations)!=expected or 'assert property' in result:
         raise ValueError('concurrent assertion inventory changed; review required')
+    original='repeat(retire_number)head_d=next_slot(head_d);'
+    if original in result:
+        if expected!=1 or result.count(original)!=1:
+            raise ValueError('unreviewed runtime repeat')
+        replacement=('assert(retire_number>=0&&retire_number<=WIDTH);\n'
+                     '      for(int formal_retire_step=0;formal_retire_step<WIDTH;formal_retire_step++)\n'
+                     '        if(formal_retire_step<retire_number)head_d=next_slot(head_d);')
+        result=result.replace(original,replacement)
+        transformations.append({'original':original,'replacement':replacement,
+            'refinement':'Runtime repeat equals bounded loop when 0<=retire_number<=WIDTH; this bound is asserted, never assumed.'})
     return result,transformations
 
 

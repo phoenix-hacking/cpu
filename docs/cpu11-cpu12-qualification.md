@@ -66,10 +66,12 @@ requires four concrete cover witnesses for each case. The runner checks
 assumption consistency at every safety step and rejects failed, unreachable,
 unknown, contradictory or timed-out cases.
 
-The formal frontend lowers only the reviewed nonoverlapping assertion spelling
-into equivalent clocked past-value checks under the documented single-clock,
-two-state reset model. The original RTL, exact transformation, generated model,
-tool identities, solver logs and VCD witnesses are bound into the result.
+The formal frontend lowers the reviewed nonoverlapping assertion spelling into
+equivalent clocked past-value checks under the documented single-clock, two-state
+reset model. One backend runtime repeat becomes a bounded loop, with its required
+bound asserted in the proof rather than assumed. The original RTL, exact
+transformations, generated model, tool identities, solver logs and VCD witnesses
+are bound into the result.
 Functional RTL is not replaced with a simplified software state machine.
 
 These are finite configuration proofs of forwarding, retained-reader replay,

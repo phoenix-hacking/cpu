@@ -1,6 +1,6 @@
 # CPU13 — Fusion + decoded-operation cache
 
-**Status:** implementation and verification in progress on `work/cpu13-implementation-20261207`; graduation is not yet claimed. Prerequisite: [CPU12](../cpu12/README.md). Next: [CPU14](../cpu14/README.md).
+**Status:** executable implementation; 11 complete feature interaction products and 416 measured full-core configurations recorded. Final inherited campaign and aggregate graduation validation are in progress. See the [validation record](validation.md) and [measured design review](design-review.md). Prerequisite: [CPU12](../cpu12/README.md). Next: [CPU14](../cpu14/README.md).
 
 ## Reuse decode work and reduce internal traffic
 
@@ -60,9 +60,8 @@ The CPU13-local test and UVM adapters preserve the CPU12 architectural, memory, 
 ```sh
 make bootstrap
 make lint CPU=13 JOBS=1
-make regress CPU=13 JOBS=1
-make coverage CPU=13
-make report CPU=13
+make qualification CPU=13 JOBS=1 CPU13_WORKERS=2
+make graduation CPU=13
 ```
 
 These commands execute the currently declared manifest; passing them alone does not claim completion of all stage-specific proof and interaction obligations. The requirement ledger stays open until the corresponding checks have actually run.

@@ -4,6 +4,7 @@ CPU ?= 1
 SEED ?= 1
 JOBS ?= 2
 MAX_DELAY ?= 7
+CPU13_WORKERS ?= 2
 CPU_NUMBER := $(patsubst 0%,%,$(CPU))
 CORE := cpu$(if $(filter 1 2 3 4 5 6 7 8 9,$(CPU_NUMBER)),0)$(CPU_NUMBER)
 BUILD := build$(if $(filter-out cpu01,$(CORE)),/$(CORE))
@@ -34,7 +35,7 @@ help:
 	@echo 'make test CPU=2 SEED=1   Fast SV regression and independent retirement model'
 	@echo 'make uvm CPU=2 TEST=cpu02_hazard_test SEED=42   UVM with assertions/coverage'
 	@echo 'make regress CPU=2      Fast suite, UVM scenarios, seeds and mutations'
-	@echo 'make regress-all        Run CPU1 through CPU12 regressions sequentially'
+	@echo 'make regress-all        Run CPU1 through CPU13 regressions sequentially'
 	@echo 'make unit-test CPU=3    Exhaustive C decode, iterative M and cache ownership tests'
 	@echo 'make soc-test CPU=4     Execute protected MCU firmware against the SoC'
 	@echo 'make unit-test CPU=5    RV64, Sv39/PMP/CSR, IEEE FP and L2 unit campaigns'
@@ -46,18 +47,24 @@ help:
 	@echo 'make regress CPU=10     Physical registers, tiny-PRF lifetime tests and UVM'
 	@echo 'make regress CPU=11     Memory speculation, byte forwarding, replay and UVM'
 	@echo 'make regress CPU=12     Four-wide FTQ, prediction, prefetch and UVM'
+	@echo 'make regress CPU=13     Resume all fusion/cache and inherited canonical runs'
 	@echo 'make coverage CPU=2     Merge successful UVM coverage and annotate source'
 	@echo 'make report CPU=2       Record checked results and source/log hashes'
 	@echo 'make plan CPU=16        Read that CPU verification suite specification'
 	@echo 'make curriculum-check  Check all 28 lessons and verification plans'
 	@echo 'make coverage-audit     Audit every unique CPU requirement and open interaction'
 	@echo 'make graduation CPU=11  Require complete current evidence for every stage obligation'
-	@echo 'make qualification CPU=11  Execute and bind all CPU11/12 graduation gates'
-	@echo 'CPU1 through CPU12 have executable RTL. Later CPU requests fail explicitly.'
+	@echo 'make qualification CPU=13  Execute and bind the complete finite CPU13 contract'
+	@echo 'CPU1 through CPU13 have executable RTL. Later CPU requests fail explicitly.'
 bootstrap:
 	sh tools/bootstrap.sh
 ifeq ($(CPU_NUMBER),13)
 include tools/cpu13.mk
+# Complete CPU13 campaigns need an explicit host budget for the exhaustive
+# inherited layout products. Individual targets retain their original runner;
+# the resumer preserves the same binaries, commands and acceptance obligations.
+CPU13_ORIGINAL_RUNNER := $(ADVANCED)
+ADVANCED = $(if $(filter regress,$@),python3 tools/cpu13-resume.py --jobs $(JOBS) --workers $(CPU13_WORKERS),$(CPU13_ORIGINAL_RUNNER))
 else ifneq ($(filter 5 6 7 8 9 10 11 12,$(CPU_NUMBER)),)
 include tools/advanced.mk
 else
@@ -151,6 +158,7 @@ regress-all:
 	$(MAKE) regress CPU=10
 	$(MAKE) regress CPU=11
 	$(MAKE) regress CPU=12
+	$(MAKE) regress CPU=13
 plan:
 	@case '$(CPU)' in ''|*[!0-9]*) echo 'CPU must be 1 through 28' >&2; exit 2;; esac; \
 	  test '$(CPU)' -ge 1 && test '$(CPU)' -le 28 || exit 2; \
@@ -167,7 +175,27 @@ coverage-audit:
 	python3 tools/test-stage-qualification.py
 	python3 tools/test-staged-build.py
 	python3 tools/test-finish-stage.py
+	python3 tools/test-finish-cpu13.py
+	python3 tools/test-cpu13-resume.py
+	python3 tools/cpu13-teaching-trace.py --check
 	python3 cores/cpu12/verification/test-report-frontend-experiments.py
+ifeq ($(CPU_NUMBER),13)
+graduation:
+	python3 tools/finish-cpu13.py
+	python3 tools/coverage-audit.py --cpu 13 --require-closed
+
+qualification:
+	$(MAKE) regress CPU=13
+	$(MAKE) coverage CPU=13
+	$(MAKE) report CPU=13
+	bash cores/cpu13/verification/formal/bootstrap.sh
+	python3 cores/cpu13/verification/formal/run.py --timeout 3600
+	python3 cores/cpu13/verification/formal/test_runner.py
+	python3 tools/test-finish-cpu13.py
+	python3 tools/test-cpu13-resume.py
+	python3 tools/finish-cpu13.py --write --bind
+	$(MAKE) graduation CPU=13
+else
 graduation:
 	python3 tools/coverage-audit.py --cpu $(CPU_NUMBER) --require-closed
 
@@ -179,3 +207,4 @@ qualification:
 	@if test '$(CPU_NUMBER)' = 11; then bash cores/cpu11/verification/formal/bootstrap.sh && python3 cores/cpu11/verification/formal/run.py --timeout 3600 && python3 cores/cpu11/verification/formal/test_runner.py; fi
 	python3 tools/finish-stage.py --cpu $(CPU_NUMBER) --write --bind
 	$(MAKE) graduation CPU=$(CPU_NUMBER)
+endif

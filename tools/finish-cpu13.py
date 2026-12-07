@@ -78,7 +78,7 @@ def campaign(cpu: int) -> dict:
             'missing current canonical campaign summary')
     exact_inventory(summary['runs'], manifest['runs'])
     require(set(summary['builds']) == set(manifest['tiers']), 'campaign summary omits a compiled tier')
-    sources, runs, cells, verified_builds = {}, {}, {}, {}
+    sources, runs, cells, verified_builds, runner_sources = {}, {}, {}, {}, {}
     tool_versions = set()
     totals = {kind: Counter() for kind in ('ordinary', 'ignore', 'illegal')}
     bin_names = None
@@ -97,6 +97,10 @@ def campaign(cpu: int) -> dict:
                 recorded['build_fingerprint'] == record['build_fingerprint'],
                 f'{name}: summary differs from its validated execution')
         provenance = q.load(q.local(record['run_provenance']))
+        for path, checksum in provenance.get('runner_hashes', {}).items():
+            require(path not in runner_sources or runner_sources[path] == checksum,
+                    'campaign mixes different runner snapshots: '+path)
+            runner_sources[path] = checksum
         require(recorded['coverage'] == provenance['coverage'] and
                 recorded['coverage_sha256'] == provenance['coverage_sha256'],
                 f'{name}: summary coverage identity differs')
@@ -120,6 +124,13 @@ def campaign(cpu: int) -> dict:
     require(summary['builds'] == verified_builds, 'summary build records differ from validated compiled tiers')
     require(summary['tool_versions'] == sorted(tool_versions), 'summary tool versions differ from validated compiled tiers')
     require(summary['source_hashes'] == sources, 'summary source inventory differs from compiled canonical tiers')
+    # The original summary describes compile inputs. Additional execution
+    # supervisors are bound separately after that exact comparison, so their
+    # source changes also invalidate a published certificate.
+    for path, checksum in runner_sources.items():
+        require(path not in sources or sources[path] == checksum,
+                'campaign build/runner source collision: '+path)
+        sources[path] = checksum
     for path in (THIS, ROOT/'tools/cpu13_evidence.py', ROOT/'tools/cpu13_qualification.py',
                  ROOT/f'cores/cpu{cpu}/verification/canonical-baseline.json'):
         sources[q.relative(path)] = q.digest(path)
@@ -219,7 +230,12 @@ def experiments(record: dict) -> dict:
         if run['tier'] not in ('decode-ablation', 'capacity') or run.get('standalone_fatal'):
             continue
         accepted, bound, text = q.validate_canonical(13, manifest, run['name'])
-        sources.update(bound); runs[run['name']] = accepted
+        for inventory in (bound, accepted.get('runner_hashes', {})):
+            for path, value in inventory.items():
+                require(path not in sources or sources[path] == value,
+                        'experiment mixes different source snapshots: '+path)
+                sources[path] = value
+        runs[run['name']] = accepted
         prefix = 'CPU13_EXPERIMENT ' if run['tier'] == 'decode-ablation' else 'CPU13_CAPACITY '
         rows = []
         for line in text.splitlines():
@@ -230,6 +246,14 @@ def experiments(record: dict) -> dict:
             pairs = [x.split('=', 1) for x in fields]
             require(len(pairs) == len({x[0] for x in pairs}), 'duplicate experiment field')
             row = {k: int(v) for k, v in pairs}
+            if run['tier'] == 'decode-ablation':
+                aliases = {'opcache_sets':'sets','opcache_ways':'ways','decoded':'decoded_operations',
+                    'fresh':'fresh_operations','hit':'hit_operations','decoder_cycles':'decoder_active_cycles',
+                    'decoder_lanes':'decoder_active_lanes','switches':'source_switches',
+                    'switch_bubbles':'source_switch_bubbles','fills':'fill_installs','rejects':'fill_rejects'}
+                require(set(aliases) <= row.keys() and not (set(aliases.values()) & row.keys()),
+                        'ambiguous or missing original ablation metric labels')
+                row = {aliases.get(k,k):v for k,v in row.items()}
             required_fields = {'mode','sets','ways','cycles','retirement_records','architectural_instructions',
                 'allocated_original_operations','issued_original_operations','execution_requests','fused_executions',
                 'ordinary_execution_requests','memory_execution_requests','decoded_operations','fresh_operations','hit_operations',
@@ -327,6 +351,7 @@ def records() -> tuple[dict[str, dict], dict[str, str]]:
 
 
 def bind(output: dict[str, dict], bindings: dict[str, str]) -> dict:
+    q.baseline(13, advanced.read_manifest(13))
     document = q.load(ROOT/'cores/cpu13/verification/requirements.json')
     excluded = {r['id'] for r in document['requirements'] if r['status'] == 'not_applicable'}
     require(excluded == {'CPU13-V008'}, 'only the original conditional packing requirement may be excluded')

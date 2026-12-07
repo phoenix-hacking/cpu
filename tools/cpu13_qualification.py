@@ -181,26 +181,7 @@ def exact_group(observed: dict[str, int], required: list[str]) -> None:
 
 
 def validate_canonical(cpu: int, manifest: dict, name: str) -> tuple[dict, dict, str]:
-    document = load(ROOT/'cores/cpu13/verification/requirements.json')['requirements']
-    expected_ids = [f'CPU13-V{i:03d}' for i in range(1,13)] + ['CPU13-G001']
-    if [r['id'] for r in document] != expected_ids or old.get('required_scenarios') != expected_ids:
-        raise EvidenceError('original CPU13 requirement IDs were removed, added or reordered')
-    plan = (ROOT/'cores/cpu13/verification.md').read_text()
-    plan_ids = re.findall(r'^\| (CPU13-V[0-9]{3}) \|', plan, re.M)
-    if plan_ids != expected_ids[:-1]:
-        raise EvidenceError('original CPU13 plan scenario inventory changed')
-    plan_interactions = {}
-    for line in plan.splitlines():
-        if re.match(r'^\| CPU13-V[0-9]{3} \|', line):
-            columns = [x.strip() for x in line.strip('|').split('|')]
-            if len(columns) != 4:
-                raise EvidenceError('malformed original verification table row')
-            plan_interactions[columns[0]] = columns[3]
-    for row in document:
-        if row['required_interactions'] != old['required_interactions'].get(row['id']):
-            raise EvidenceError('original mandatory interaction changed: '+row['id'])
-        if row['id'] in plan_interactions and row['required_interactions'] != [plan_interactions[row['id']]]:
-            raise EvidenceError('ledger is not bound to the original plan interaction')
+    baseline(cpu, manifest)
     runs = {r['name']: r for r in manifest['runs']}
     if name not in runs:
         raise EvidenceError(f'undeclared canonical run {name}')
@@ -213,14 +194,20 @@ def validate_canonical(cpu: int, manifest: dict, name: str) -> tuple[dict, dict,
     if p['cpu'] != cpu or p['tier'] != run['tier'] or p['result'] != expected or p['command'] != command:
         raise EvidenceError(f'wrong canonical identity/result/command: {name}')
     text = log.read_text()
-    advanced.validate_log(manifest, run, text)
+    status = None
+    if 'host_supervision' in p or 'tools/cpu13-resume.py' in p.get('runner_hashes', {}):
+        supervisor = module('cpu13_resume_validation', ROOT/'tools/cpu13-resume.py')
+        supervisor.validate_supervision(p, run)
+        status = p['host_supervision']['exit_code']
+    advanced.validate_log(manifest, run, text, status)
     build = load(local(p['build_manifest']))
     stamp = Path(str(log) + '.run.json')
     record = {'name': name, 'tier': run['tier'], 'result': expected,
               'command': command, 'log': relative(log), 'log_sha256': digest(log),
               'run_provenance': relative(stamp), 'run_provenance_sha256': digest(stamp),
               'build_manifest': p['build_manifest'], 'build_manifest_sha256': digest(local(p['build_manifest'])),
-              'binary_sha256': p['binary_sha256'], 'build_fingerprint': p['build_fingerprint']}
+              'binary_sha256': p['binary_sha256'], 'build_fingerprint': p['build_fingerprint'],
+              'runner_hashes': p.get('runner_hashes', {})}
     return record, build['inputs']['source_hashes'], text
 
 
@@ -274,10 +261,11 @@ def matrices(cpu: int) -> dict[str, dict]:
                     raise EvidenceError(f'{name}: witness source was not compiled/bound')
                 observed = witnesses.get((rid, g['name']), {})
                 exact_group(observed, required_cells)
-                for p, sha in bound.items():
-                    if p in sources and sources[p] != sha:
-                        raise EvidenceError('inconsistent matrix source snapshots')
-                    sources[p] = sha
+                for inventory in (bound, record.get('runner_hashes', {})):
+                    for p, sha in inventory.items():
+                        if p in sources and sources[p] != sha:
+                            raise EvidenceError('inconsistent matrix source snapshots')
+                        sources[p] = sha
                 observations[name + ':' + g['name']] = dict(record, cells=observed)
                 for c, count in observed.items():
                     key = g['name'] + ':' + c

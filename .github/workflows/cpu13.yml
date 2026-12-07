@@ -2,9 +2,9 @@ name: CPU13 complete qualification
 on:
   push:
     paths:
-      - 'cores/cpu13/**'
-      - 'tools/cpu13*'
-      - 'tools/finish-cpu13.py'
+      - 'cores/**'
+      - 'tools/**'
+      - 'Makefile'
       - '.github/workflows/cpu13.yml'
   workflow_dispatch:
 permissions:
@@ -13,7 +13,7 @@ jobs:
   simulation:
     name: CPU13 ${{ matrix.group }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 360
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -26,7 +26,7 @@ jobs:
           python-version: '3.12'
       - run: make bootstrap
       - name: Execute exact canonical partition with assertions and positive-only coverage
-        run: python3 tools/cpu13-ci.py ${{ matrix.group }} --jobs 1
+        run: python3 tools/cpu13-resume.py --group ${{ matrix.group }} --jobs 1 --workers 2 --timeout-seconds 7200
       - name: Preserve complete source-bound partition evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -58,6 +58,7 @@ jobs:
         run: |
           python3 cores/cpu13/verification/formal/run.py --timeout 3600
           python3 cores/cpu13/verification/formal/test_runner.py
+          python3 cores/cpu13/verification/formal/run.py --validate
       - name: Preserve full proof models, logs and cover witnesses
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -89,6 +90,8 @@ jobs:
         run: |
           make coverage CPU=13
           make report CPU=13
+          python3 tools/test-finish-cpu13.py
+          python3 tools/test-cpu13-resume.py
           python3 tools/finish-cpu13.py --write --bind
           python3 tools/finish-cpu13.py
           make curriculum-check

@@ -14,7 +14,7 @@ The [qualification method](cpu11-cpu12-qualification.md) explains complete finit
 | Publication identity | Recorded value |
 |---|---|
 | GitHub qualification source commit | [`14f8106ec41c7b4cabc959a4757023933b6b97fd`](https://github.com/phoenix-hacking/cpu/commit/14f8106ec41c7b4cabc959a4757023933b6b97fd) |
-| Fresh GitHub workflow | [Qualification run](https://github.com/phoenix-hacking/cpu/actions/runs/47798862431) — in progress at this publication checkpoint; both local graduation gates have passed |
+| Fresh GitHub workflow | [Qualification run](https://github.com/phoenix-hacking/cpu/actions/runs/47798862431) — **success** — all 13 jobs passed: curriculum and CPU1–CPU12, including fresh CPU11/CPU12 qualification and graduation; both evidence artifacts uploaded |
 | Original CPU11 baseline preserved | 137 canonical outcomes |
 | Original CPU12 baseline preserved | 146 canonical outcomes |
 

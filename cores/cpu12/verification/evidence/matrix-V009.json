@@ -1,0 +1,256 @@
+{
+  "cells": {
+    "arbitration:classification=0,full=0,demandarrival=0,arbitration=2": 124,
+    "arbitration:classification=0,full=0,demandarrival=1,arbitration=1": 126,
+    "arbitration:classification=0,full=1,demandarrival=0,arbitration=0": 112,
+    "arbitration:classification=0,full=1,demandarrival=1,arbitration=1": 124,
+    "arbitration:classification=1,full=0,demandarrival=0,arbitration=0": 114,
+    "arbitration:classification=1,full=0,demandarrival=1,arbitration=2": 128,
+    "arbitration:classification=1,full=1,demandarrival=0,arbitration=0": 112,
+    "arbitration:classification=1,full=1,demandarrival=1,arbitration=0": 114,
+    "arbitration:classification=2,full=0,demandarrival=0,arbitration=0": 114,
+    "arbitration:classification=2,full=0,demandarrival=1,arbitration=2": 128,
+    "arbitration:classification=2,full=1,demandarrival=0,arbitration=0": 112,
+    "arbitration:classification=2,full=1,demandarrival=1,arbitration=0": 114
+  },
+  "cpu": 12,
+  "defined": 12,
+  "groups": [
+    {
+      "axes": {
+        "arbitration": [
+          "0",
+          "1",
+          "2"
+        ],
+        "classification": [
+          "0",
+          "1",
+          "2"
+        ],
+        "demandarrival": [
+          "0",
+          "1"
+        ],
+        "full": [
+          "0",
+          "1"
+        ]
+      },
+      "cells": [
+        "classification=0,full=0,demandarrival=0,arbitration=2",
+        "classification=0,full=0,demandarrival=1,arbitration=1",
+        "classification=0,full=1,demandarrival=0,arbitration=0",
+        "classification=0,full=1,demandarrival=1,arbitration=1",
+        "classification=1,full=0,demandarrival=0,arbitration=0",
+        "classification=1,full=0,demandarrival=1,arbitration=2",
+        "classification=1,full=1,demandarrival=0,arbitration=0",
+        "classification=1,full=1,demandarrival=1,arbitration=0",
+        "classification=2,full=0,demandarrival=0,arbitration=0",
+        "classification=2,full=0,demandarrival=1,arbitration=2",
+        "classification=2,full=1,demandarrival=0,arbitration=0",
+        "classification=2,full=1,demandarrival=1,arbitration=0"
+      ],
+      "description": "A local aligner-request/arbitration product with explicit preparation, not a claim that every input combination was naturally reached. Candidate class is new, resident or outstanding; capacity is two accepted requests or three accepted requests (optional capacity full, with one reserved demand slot); demand arrival and the required winner complete the product. Every resident byte comes from an actual refill, every outstanding token from accepted transport, and every region from actual FTQ allocation. Only legal cursor, aligner and controller inputs are prepared. The actual clocked offer, selected owner, stability while held for three cycles, and subsequent acceptance are checked. Natural port-driven campaigns separately check composition.",
+      "exclusions": [
+        {
+          "cell": "classification=0,full=0,demandarrival=0,arbitration=0",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=0,full=0,demandarrival=0,arbitration=1",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=0,full=0,demandarrival=1,arbitration=0",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=0,full=0,demandarrival=1,arbitration=2",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=0,full=1,demandarrival=0,arbitration=1",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=0,full=1,demandarrival=0,arbitration=2",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=0,full=1,demandarrival=1,arbitration=0",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=0,full=1,demandarrival=1,arbitration=2",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=1,full=0,demandarrival=0,arbitration=1",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=1,full=0,demandarrival=0,arbitration=2",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=1,full=0,demandarrival=1,arbitration=0",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=1,full=0,demandarrival=1,arbitration=1",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=1,full=1,demandarrival=0,arbitration=1",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=1,full=1,demandarrival=0,arbitration=2",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=1,full=1,demandarrival=1,arbitration=1",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=1,full=1,demandarrival=1,arbitration=2",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=2,full=0,demandarrival=0,arbitration=1",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=2,full=0,demandarrival=0,arbitration=2",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=2,full=0,demandarrival=1,arbitration=0",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=2,full=0,demandarrival=1,arbitration=1",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=2,full=1,demandarrival=0,arbitration=1",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=2,full=1,demandarrival=0,arbitration=2",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=2,full=1,demandarrival=1,arbitration=1",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        },
+        {
+          "cell": "classification=2,full=1,demandarrival=1,arbitration=2",
+          "reason": "Contract-derived impossible winner: newdemand has the reserved fourth slot; duplicateddemand consumes no slot; newprefetch requires fewerthan3acceptedowners; resident/outstandingprefetch never allocates a duplicate."
+        }
+      ],
+      "name": "arbitration",
+      "runs": [
+        "frontend-arbitration-matrix-seed-1",
+        "frontend-arbitration-matrix-seed-42"
+      ],
+      "witness_source": "cores/cpu12/tb/cpu12_frontend_tb.sv"
+    }
+  ],
+  "hit": 12,
+  "interaction": "Resident/outstanding/new \u00d7 queue full \u00d7 demand arrival \u00d7 arbitration.",
+  "requirement": "CPU12-V009",
+  "runs": {
+    "frontend-arbitration-matrix-seed-1:arbitration": {
+      "binary_sha256": "90d598f76e0768b1f32187c9319d63cad14d76f05de716dc7e92f5fc3dfc8616",
+      "build_fingerprint": "aede2129341bc832d02b6b097156a58a5e7e9e876087fbc415dad8048d6b61da",
+      "build_manifest": "build/cpu12/frontend-matrix/cpu12_frontend_matrix.build.json",
+      "build_manifest_sha256": "c07e00637878ca618b90c40c6e4c3aedf31f2f4103c683504cd8d39de06eb656",
+      "cells": {
+        "classification=0,full=0,demandarrival=0,arbitration=2": 62,
+        "classification=0,full=0,demandarrival=1,arbitration=1": 63,
+        "classification=0,full=1,demandarrival=0,arbitration=0": 56,
+        "classification=0,full=1,demandarrival=1,arbitration=1": 62,
+        "classification=1,full=0,demandarrival=0,arbitration=0": 57,
+        "classification=1,full=0,demandarrival=1,arbitration=2": 64,
+        "classification=1,full=1,demandarrival=0,arbitration=0": 56,
+        "classification=1,full=1,demandarrival=1,arbitration=0": 57,
+        "classification=2,full=0,demandarrival=0,arbitration=0": 57,
+        "classification=2,full=0,demandarrival=1,arbitration=2": 64,
+        "classification=2,full=1,demandarrival=0,arbitration=0": 56,
+        "classification=2,full=1,demandarrival=1,arbitration=0": 57
+      },
+      "command": [
+        "build/cpu12/frontend-matrix/cpu12_frontend_matrix",
+        "+SEED=1",
+        "+MATRIX_ARBITRATION"
+      ],
+      "log": "build/cpu12/results/frontend-arbitration-matrix-seed-1.log",
+      "log_sha256": "60f9fdbfc71b7c63cbc53997a19382e2811d19ae4023619eb88c02e8e3c55db1",
+      "name": "frontend-arbitration-matrix-seed-1",
+      "result": "pass",
+      "run_provenance": "build/cpu12/results/frontend-arbitration-matrix-seed-1.log.run.json",
+      "run_provenance_sha256": "373464ea7018011b0594003b1d95daef8fc8188e926c812d16efdf66628d512a",
+      "tier": "frontend-matrix"
+    },
+    "frontend-arbitration-matrix-seed-42:arbitration": {
+      "binary_sha256": "90d598f76e0768b1f32187c9319d63cad14d76f05de716dc7e92f5fc3dfc8616",
+      "build_fingerprint": "aede2129341bc832d02b6b097156a58a5e7e9e876087fbc415dad8048d6b61da",
+      "build_manifest": "build/cpu12/frontend-matrix/cpu12_frontend_matrix.build.json",
+      "build_manifest_sha256": "c07e00637878ca618b90c40c6e4c3aedf31f2f4103c683504cd8d39de06eb656",
+      "cells": {
+        "classification=0,full=0,demandarrival=0,arbitration=2": 62,
+        "classification=0,full=0,demandarrival=1,arbitration=1": 63,
+        "classification=0,full=1,demandarrival=0,arbitration=0": 56,
+        "classification=0,full=1,demandarrival=1,arbitration=1": 62,
+        "classification=1,full=0,demandarrival=0,arbitration=0": 57,
+        "classification=1,full=0,demandarrival=1,arbitration=2": 64,
+        "classification=1,full=1,demandarrival=0,arbitration=0": 56,
+        "classification=1,full=1,demandarrival=1,arbitration=0": 57,
+        "classification=2,full=0,demandarrival=0,arbitration=0": 57,
+        "classification=2,full=0,demandarrival=1,arbitration=2": 64,
+        "classification=2,full=1,demandarrival=0,arbitration=0": 56,
+        "classification=2,full=1,demandarrival=1,arbitration=0": 57
+      },
+      "command": [
+        "build/cpu12/frontend-matrix/cpu12_frontend_matrix",
+        "+SEED=42",
+        "+MATRIX_ARBITRATION"
+      ],
+      "log": "build/cpu12/results/frontend-arbitration-matrix-seed-42.log",
+      "log_sha256": "076af044833ac54251aba9fab28664701def077cd79212778cc386c991fa6618",
+      "name": "frontend-arbitration-matrix-seed-42",
+      "result": "pass",
+      "run_provenance": "build/cpu12/results/frontend-arbitration-matrix-seed-42.log.run.json",
+      "run_provenance_sha256": "6b5075ec89f7460f21d4a33a55616cae5707b2d72861898bd3575e4e9ec07776",
+      "tier": "frontend-matrix"
+    }
+  },
+  "schema_version": 1,
+  "scope": "Complete declared finite legal products; every configured positive covers its own whole group.",
+  "source_hashes": {
+    "cores/cpu05/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+    "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu05/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+    "cores/cpu07/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+    "cores/cpu08/rtl/cpu08_decode.sv": "1230a21f4e39d1d7a71f0f1d6ff1c3a224be7ef685299a4a51d5e294737da293",
+    "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+    "cores/cpu11/rtl/cpu11_pkg.sv": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4",
+    "cores/cpu12/rtl/cpu12_aligner4.sv": "a77989188f008f93fb7cf6d05078b6f16d8a3a25d59ce9f994e3a3eebc47ffc8",
+    "cores/cpu12/rtl/cpu12_frontend.sv": "4232ac0a735e204a6cac9d9901f1cf8a934f6a2587651141ccea57f5c2ff2e5e",
+    "cores/cpu12/rtl/cpu12_pkg.sv": "46b1a45a1b3268bdd251275c67df53359018848348c4f7ab3dec0b6d62abbdfa",
+    "cores/cpu12/rtl/cpu12_predictor.sv": "5d6cb9f86decfcd71e849b4b06410e372252f2e35b526beb3d32d4b449bc64fa",
+    "cores/cpu12/tb/cpu12_frontend_tb.sv": "19f7b8653ce01c3c682fe67483694f138b7abb90793f0b018de4a52fcee06bfd",
+    "cores/cpu12/verification.md": "70cfa4fb9ce4c56d641553a722c63242c082844259b41b9e63e1c826ccff101a",
+    "cores/cpu12/verification/canonical-baseline.json": "06b65f1590ebed51314bac6cbb82f6cae6ec3aab31081d47663a6f2f2c810fac",
+    "cores/cpu12/verification/matrix-domains.json": "96785db4108dd96aa6dff282bbd76eae6c96227fcb0bf58c1247dddd10111057",
+    "cores/cpu12/verification/sources.json": "63a6f6f9dce873c4ec51a006e28093acf763ac130b8f4078feaffe9441e54d5d",
+    "tools/advanced.mk": "fc2a1bf3313920d3d4cf85fe7020356a57d5d135e8f98aca216f6176720d2e29",
+    "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+    "tools/evidence.py": "87939e09f39292081f04f284ac219d8f60b70f1a0c93295a4b178bfeb4234d48",
+    "tools/stage-qualification.py": "20d8a4f15057118a8b2da7e16df119119945b715b5889f3ea91ad1e74389959f"
+  },
+  "status": "pass",
+  "unhit": []
+}

@@ -41,6 +41,9 @@ task automatic consumed_prepare(input int release_count,input bit release_immedi
   // The last warmup jump already predicted BASE; no redirect or epoch change
   // is needed to revisit its authorized bytes.
   owner_retire_prefix(release_count);
+  // Prefix preparation caps retirement at its exact requested count. Restore
+  // the four-lane limit before the subsequent live retirement/reuse wave.
+  retire_limit=4;
   owner_pc=BASE;owner_branch_pc=BASE;owner_branch_target=BASE+2048;
   owner_fast_next=BASE+16;owner_slow_next=BASE+2048;
   hold_issue=1;ready_limit=owner_reuse!=0?4:0;sleeping=0;
@@ -95,7 +98,7 @@ task automatic consumed_one(input int reuse_value,input int younger_value);
     if(reuse_value!=0)for(int e=0;e<FRONT_EVENTS;e++)
       if(sampled_events[e].valid&&sampled_events[e].kind==FRONT_ALLOC&&
         sampled_events[e].value==64'(owner_slot)&&sampled_events[e].id>owner_id)begin
-        assert(replacement_id==0&&sampled_events[e].pc==BASE+64'(16*(younger_value==7?6:younger_value))&&
+        assert(replacement_id==0&&sampled_events[e].pc==BASE+64'd16*64'(younger_value==7?6:younger_value)&&
           sampled_events[e].next_pc==sampled_events[e].pc+16)
           else $fatal(1,"CPU12_CONSUMED_REPLACEMENT_ALLOCATION_VALUE");
         replacement_id=sampled_events[e].id;replacement_pc=sampled_events[e].pc;

@@ -51,10 +51,21 @@ def exact_bins(observed: dict, expected: dict) -> None:
     require(illegal['hit'] == 0, 'positive run observed illegal functional coverage')
 
 
+def required_coverage_sources(cpu: int, manifest: dict) -> None:
+    # These were part of the published starting campaigns. A reduced filter
+    # must not turn an unobserved inherited or frontend bin into a closed gate.
+    original = {'cores/cpu11/verification/uvm/cpu11_uvm_pkg.sv'}
+    if cpu == 12:
+        original.add('cores/cpu12/verification/uvm/cpu12_uvm_pkg.sv')
+    require(original <= set(manifest['coverage_sources']),
+            'canonical coverage filter omits an original UVM coverage source')
+
+
 def campaign(cpu: int) -> dict:
     """Check every original and added run, and recompute positive-only bins."""
     manifest = advanced.read_manifest(cpu)
     q.baseline(cpu, manifest)
+    required_coverage_sources(cpu, manifest)
     summary_path = ROOT/f'build/cpu{cpu}/results/summary.json'
     summary = q.load(summary_path)
     require(summary.get('cpu') == cpu and summary.get('status') == 'recorded_passing_campaign',

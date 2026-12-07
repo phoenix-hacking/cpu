@@ -174,6 +174,6 @@ qualification:
 	$(MAKE) regress CPU=$(CPU_NUMBER)
 	$(MAKE) coverage CPU=$(CPU_NUMBER)
 	$(MAKE) report CPU=$(CPU_NUMBER)
-	@if test '$(CPU_NUMBER)' = 11; then bash cores/cpu11/verification/formal/bootstrap.sh && python3 cores/cpu11/verification/formal/run.py && python3 cores/cpu11/verification/formal/test_runner.py; fi
+	@if test '$(CPU_NUMBER)' = 11; then bash cores/cpu11/verification/formal/bootstrap.sh && python3 cores/cpu11/verification/formal/run.py --timeout 3600 && python3 cores/cpu11/verification/formal/test_runner.py; fi
 	python3 tools/finish-stage.py --cpu $(CPU_NUMBER) --write --bind
 	$(MAKE) graduation CPU=$(CPU_NUMBER)

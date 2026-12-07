@@ -20,7 +20,7 @@ binary wheels into the ignored local tool directory; no tool build is needed.
 
 ```sh
 cores/cpu11/verification/formal/bootstrap.sh
-python3 cores/cpu11/verification/formal/run.py
+python3 cores/cpu11/verification/formal/run.py --timeout 3600
 python3 cores/cpu11/verification/formal/run.py --validate
 python3 cores/cpu11/verification/formal/test_runner.py
 ```

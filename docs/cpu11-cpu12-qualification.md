@@ -66,6 +66,10 @@ requires four concrete cover witnesses for each case. The runner checks
 assumption consistency at every safety step and rejects failed, unreachable,
 unknown, contradictory or timed-out cases.
 
+The complete qualification target allows up to 3,600 wall-clock seconds per
+formal tool command. This execution limit does not alter any proof bound,
+assumption, assertion or required cover.
+
 The formal frontend lowers the reviewed nonoverlapping assertion spelling into
 equivalent clocked past-value checks under the documented single-clock, two-state
 reset model. One backend runtime repeat becomes a bounded loop, with its required

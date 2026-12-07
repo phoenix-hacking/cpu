@@ -62,7 +62,7 @@ module cpu13_fusion_tb;
     logic signed[31:0] upper_value;
     logic signed[11:0] addend;
     logic[63:0] intermediate,final_value;
-    #1;compare_results();can_accept=!expected_result[0].valid&&!expected_result[1].valid;
+    #1;if(rst_n)compare_results();can_accept=!expected_result[0].valid&&!expected_result[1].valid;
     if(!rst_n)begin
       accepted=0;expected_result[0]='0;expected_result[1]='0;expected_owner='0;
     end else begin
@@ -95,25 +95,34 @@ module cpu13_fusion_tb;
         bit legal_pair;
         pair(rd,l0,l1,sign_index);legal_pair=rd!=0&&(l0!=2||rd!=2);
         expect_match(legal_pair,"encoding");
-        if(legal_pair&&(first.raw!=raw[0]||second.raw!=raw[1]||first.length!=l0||second.length!=l1))
+        if(legal_pair&&(first.raw!=raw[0]||second.raw!=raw[1]||first.length!=3'(l0)||second.length!=3'(l1)))
           $fatal(1,"CPU13_FUSION_ORIGINAL_ENCODING");
         $display("CPU13_MATRIX id=CPU13-V001 group=encoding cell=first_length=%0d,second_length=%0d,rd=%0d,sign=%0d checks=1",l0,l1,rd,sign_index);
       end
-    // Alias/opcode/enable cross uses ordinary encodings so every independent
-    // rs1/rd combination is encodable; no fictional compressed source aliases.
-    for(int rd_class=0;rd_class<4;rd_class++)for(int alias_case=0;alias_case<4;alias_case++)
+    // Near matches cross every length geometry. C.ADDI encodes rs1=rd, so
+    // independently changed source-only/destination-only aliases are excluded
+    // when the second encoding is compressed (recorded in the domain file).
+    for(int l0=2;l0<=4;l0+=2)for(int l1=2;l1<=4;l1+=2)
+      for(int rd_class=0;rd_class<4;rd_class++)for(int alias_case=0;alias_case<4;alias_case++)
       for(int opcode_case=0;opcode_case<5;opcode_case++)for(int sign_index=0;sign_index<4;sign_index++)
-        for(int enabled=0;enabled<2;enabled++)for(int stepped=0;stepped<2;stepped++)begin
+        for(int enabled=0;enabled<2;enabled++)for(int stepped=0;stepped<2;stepped++)
+          if(l1==4||alias_case==0||alias_case==3)begin
           int rd,rs,rd2;bit expected;
           case(rd_class)0:rd=0;1:rd=1;2:rd=2;default:rd=31;endcase
           rs=rd;rd2=rd;if(alias_case==1)rs=(rd+1)%32;if(alias_case==2)rd2=(rd+1)%32;if(alias_case==3)begin rs=(rd+1)%32;rd2=rs;end
-          raw[0]=upper_raw(rd,4,sign_index);raw[1]=lower_raw(rd2,rs,4,sign_index);
-          case(opcode_case)1:raw[0][6:0]=7'h17;2:raw[1][6:0]=7'h1b;
-            3:raw[1][14:12]=3'b110;4:begin raw[1][6:0]=7'h03;raw[1][14:12]=3'b011;end default:begin end endcase
-          pc[0]=64'h80000100;pc[1]=pc[0]+4;#1;first=decoded[0];second=decoded[1];enable=1'(enabled);single_step=1'(stepped);
-          expected=enabled&&!stepped&&rd!=0&&alias_case==0&&opcode_case==0;
+          raw[0]=upper_raw(rd,l0,sign_index);raw[1]=lower_raw(rd2,rs,l1,sign_index);
+          case(opcode_case)
+            1:if(l0==2)raw[0][15:13]=3'b010;else raw[0][6:0]=7'h17;
+            2:if(l1==2)raw[1][15:13]=3'b001;else raw[1][6:0]=7'h1b;
+            3:if(l1==2)raw[1][15:13]=3'b010;else raw[1][14:12]=3'b110;
+            4:if(l1==2)begin raw[1][1:0]=2'b10;raw[1][6:2]=5'b00001;raw[1][12]=0;end
+              else begin raw[1][6:0]=7'h03;raw[1][14:12]=3'b011;end
+            default:begin end
+          endcase
+          pc[0]=64'h80000100;pc[1]=pc[0]+64'(l0);#1;first=decoded[0];second=decoded[1];enable=1'(enabled);single_step=1'(stepped);
+          expected=enabled!=0&&stepped==0&&rd!=0&&(l0!=2||rd!=2)&&alias_case==0&&opcode_case==0;
           expect_match(expected,"near_match");
-          $display("CPU13_MATRIX id=CPU13-V001 group=near_match cell=rd_class=%0d,alias=%0d,opcode=%0d,sign=%0d,enabled=%0d,step=%0d checks=1",rd_class,alias_case,opcode_case,sign_index,enabled,stepped);
+          $display("CPU13_MATRIX id=CPU13-V001 group=near_match cell=first_length=%0d,second_length=%0d,rd_class=%0d,alias=%0d,opcode=%0d,sign=%0d,enabled=%0d,step=%0d checks=1",l0,l1,rd_class,alias_case,opcode_case,sign_index,enabled,stepped);
         end
     enable=1;single_step=0;
     // Fault/interrupt/control/security/metadata boundaries are externally

@@ -138,21 +138,26 @@
     {
       "id": "CPU13-V008",
       "title": "If partial-hit merging/compaction is enabled, fill disjoint/overlapping paths through one granule.",
-      "status": "open",
+      "status": "not_applicable",
       "evidence": [
         {
           "kind": "source",
-          "path": "cores/cpu13/verification.md",
-          "detail": "Independent slot-coverage model proves no duplicated or omitted architectural instruction after merge."
+          "path": "cores/cpu13/rtl/cpu13_opcache.sv",
+          "detail": "Whole-group exact-mask lookup and full replacement; no partial merge or compacted representation is implemented."
         }
       ],
       "required_interactions": [
         "Partial mask overlap \u00d7 fill order \u00d7 entry point \u00d7 compaction outcome."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": "Partial-hit merging and compaction are disabled in the whole-group CPU13 cache. The original V008 requirement is conditional on enabling these features. Exact original slot ownership, partial consumption, branch termination, replacement and source handoff remain mandatory under V006, V007 and V012.",
+      "underlying_behavior_evidence": [
+        {
+          "kind": "source",
+          "path": "cores/cpu13/tb/cpu13_opcache_tb.sv",
+          "detail": "Independent accepted-slot, fresh/cached source, payload, replacement and obsolete-fill checks; execution must pass before the containing stage may graduate."
+        }
+      ]
     },
     {
       "id": "CPU13-V009",

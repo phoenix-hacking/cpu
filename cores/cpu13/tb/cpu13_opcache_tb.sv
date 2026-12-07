@@ -22,7 +22,7 @@ module cpu13_opcache_tb;
   decode_context_t prior_context;
   int next_victim[SETS];logic[63:0] next_id,pending_id,pending_owner,pending_epoch;
   longint unsigned checks,deliveries,installs,rejections;
-  int seed,event_count;bit negative_inject,negative_used;
+  int seed,event_count,last_install_way;bit negative_inject,negative_used;
   cpu13_opcache #(.SETS(SETS),.WAYS(WAYS)) dut(.clk_i(clk),.rst_ni(rst_n),.enable_i(enable),
     .lookup_valid_i(lookup_valid),.flush_i(flush),.cancel_i(cancel),.frontend_epoch_i(epoch),.owner_i(owner),
     .slot_valid_i(valid_slots),.slot_fault_i(fault_slots),.consume_i(consume),.raw_i(raw),.pc_i(pc),.length_i(length),
@@ -37,7 +37,7 @@ module cpu13_opcache_tb;
     return value;
   endfunction
   function automatic int set_index(input logic[63:0] address_value);
-    return int'((address_value/2)%SETS);
+    return int'((address_value/64'd2)%64'(SETS));
   endfunction
   function automatic opcache_event_t record_event(input opcache_kind_t kind,input record_t rec,
       input logic[63:0] id_value,owner_value,epoch_value);
@@ -85,7 +85,7 @@ module cpu13_opcache_tb;
     if(observed_hit!==expected_hit)$fatal(1,"CPU13_OPCACHE_STALE_CODE hit=%b expected=%b code_epoch=%0d",observed_hit,expected_hit,expected_debug.code_epoch);
     expected_active=(rst_n&&lookup_valid&&!expected_hit&&!flush)?valid_slots:4'b0;
     if(decoder_active!==expected_active)$fatal(1,"CPU13_OPCACHE_DECODER_ACTIVITY");
-    if(debug_state!==expected_debug)$fatal(1,"CPU13_OPCACHE_ACCOUNTING before got=%h expected=%h",debug_state,expected_debug);
+    if(rst_n&&debug_state!==expected_debug)$fatal(1,"CPU13_OPCACHE_ACCOUNTING before got=%h expected=%h",debug_state,expected_debug);
     if(rst_n&&lookup_valid&&!flush)for(int lane=0;lane<4;lane++)if(valid_slots[lane])begin
       uop_t observed;
       observed=decoded[lane];
@@ -117,7 +117,7 @@ module cpu13_opcache_tb;
           if(w<0)w=next_victim[s];
           if(resident[s][w].valid)expected_debug.replacements++;
           resident[s][w]=pending_record;next_victim[s]=(w+1)%WAYS;
-          ev.way=8'(w);expected_debug.fill_installs++;installs++;
+          ev.way=8'(w);expected_debug.fill_installs++;installs++;last_install_way=w;
         end else begin
           expected_debug.fill_rejects++;rejections++;
           if(flush)ev.reason=OC_REASON_CODE;
@@ -166,7 +166,7 @@ module cpu13_opcache_tb;
     end
     for(int e=0;e<OPCACHE_EVENTS;e++)if(events[e]!==expected_events[e])
       $fatal(1,"CPU13_OPCACHE_OWNER_EVENT index=%0d got=%h expected=%h",e,events[e],expected_events[e]);
-    checks+=OPCACHE_EVENTS+3;
+    checks+=64'(OPCACHE_EVENTS+3);
     #3;clk=1;#1;
     if(debug_state!==expected_debug)$fatal(1,"CPU13_OPCACHE_ACCOUNTING after got=%h expected=%h",debug_state,expected_debug);
     #5;clk=0;
@@ -212,18 +212,26 @@ module cpu13_opcache_tb;
         group_bytes(2,size,-1,10);cancel=1'(redirected);
         // Actual redirected delivery is suppressed by the frontend. The cache
         // must reject the old pending fill and report no phantom enqueue.
-        if(redirected)begin epoch++;consume=0;end
-        cycle(transition&1);cancel=0;consume=valid_slots;cycle(transition&1);quiet_cycle();
+        if(redirected!=0)begin epoch++;consume=0;end
+        cycle(transition&1);cancel=0;
+        if(redirected!=0)begin consume=valid_slots;cycle(transition&1);end
+        quiet_cycle();
         $display("CPU13_MATRIX id=CPU13-V006 group=handoff cell=transition=%0d,stall=%0d,redirect=%0d,size=%0d checks=1",transition,stalled,redirected,size);
       end
     for(int occupancy=0;occupancy<=2;occupancy++)for(int branch_slot=-1;branch_slot<4;branch_slot++)
-      for(int size=1;size<=4;size++)for(int lengths=0;lengths<2;lengths++)if(branch_slot<size)begin
+      for(int size=1;size<=4;size++)for(int lengths=0;lengths<2;lengths++)for(int victim=0;victim<2;victim++)if(branch_slot<size)begin
         reset_case();for(int n=0;n<occupancy;n++)warm(20+n,4,-1,0);
         group_bytes(30,size,branch_slot,lengths==0?0:15);cycle(0);quiet_cycle();
         group_bytes(30,size,branch_slot,lengths==0?0:15);cycle(1);quiet_cycle();
-        // Force both replacement ways and recheck surviving payloads.
-        warm(40,4,-1,0);warm(41,4,-1,0);group_bytes(41);cycle(1);quiet_cycle();
-        $display("CPU13_MATRIX id=CPU13-V007 group=layout_replacement cell=occupancy=%0d,branch=%0d,size=%0d,lengths=%0d checks=1",occupancy,branch_slot,size,lengths);
+        // Drive the independent round-robin owner to each victim, then check
+        // both the replaced-way payload and the other surviving way.
+        warm(40,4,-1,0);warm(41,4,-1,0);
+        if(next_victim[0]!=victim)warm(42,4,-1,0);
+        warm(43,size,branch_slot,lengths==0?0:15);
+        if(last_install_way!=victim)$fatal(1,"CPU13_OPCACHE_VICTIM_NOT_REACHED");
+        group_bytes(43,size,branch_slot,lengths==0?0:15);cycle(1);quiet_cycle();
+        group_bytes(int'((resident[0][1-victim].pc[0]-64'h80000000)/32));cycle(1);quiet_cycle();
+        $display("CPU13_MATRIX id=CPU13-V007 group=layout_replacement cell=occupancy=%0d,branch=%0d,size=%0d,lengths=%0d,victim=%0d checks=2",occupancy,branch_slot,size,lengths,victim);
       end
     for(int phase=0;phase<3;phase++)for(int old_length=2;old_length<=4;old_length+=2)
       for(int new_length=2;new_length<=4;new_length+=2)for(int arrival=0;arrival<2;arrival++)begin
@@ -231,7 +239,7 @@ module cpu13_opcache_tb;
         for(int lane=0;lane<4;lane++)stale_payload[lane]=fresh[lane];
         if(phase!=1)quiet_cycle();
         if(phase==2)begin group_bytes(50,2,-1,old_length==2?3:0);consume=0;cycle(1);end
-        flush=1;lookup_valid=0;consume=0;cycle();flush=0;if(arrival)epoch++;
+        flush=1;lookup_valid=0;consume=0;cycle();flush=0;if(arrival!=0)epoch++;
         group_bytes(50,2,-1,new_length==2?3:0);
         // Changed bytes at the synchronized PC, including a length change.
         raw[0]=new_length==2?32'h0289:32'h00228293;length[0]=3'(new_length);
@@ -241,7 +249,7 @@ module cpu13_opcache_tb;
       end
     for(int context_case=0;context_case<7;context_case++)for(int pending_phase=0;pending_phase<2;pending_phase++)
       for(int permission=0;permission<2;permission++)for(int alias_case=0;alias_case<2;alias_case++)begin
-        reset_case();group_bytes(60);cycle(0);if(!pending_phase)quiet_cycle();
+        reset_case();group_bytes(60);cycle(0);if(pending_phase==0)quiet_cycle();
         case(context_case)
           0:csr_state.satp=64'h8000000000080000;
           1:csr_state.satp=64'h8000100000000000;
@@ -252,8 +260,8 @@ module cpu13_opcache_tb;
           6:csr_state.fcsr[7:5]=3'b011;
           default:begin end
         endcase
-        group_bytes(alias_case?61:60);if(permission)fault_slots=4'b0001;
-        cycle(context_case==6&&!pending_phase&&!permission&&!alias_case?1:0);quiet_cycle();
+        group_bytes(alias_case!=0?61:60);if(permission!=0)fault_slots=4'b0001;
+        cycle(context_case==6&&pending_phase==0&&permission==0&&alias_case==0?1:0);quiet_cycle();
         // A changed FRM must be restored even on a genuine hit; FS and all
         // protection/translation identity fields must prevent stale reuse.
         $display("CPU13_MATRIX id=CPU13-V010 group=context_identity cell=context=%0d,pending=%0d,permission_fault=%0d,alias=%0d checks=1",context_case,pending_phase,permission,alias_case);
@@ -266,10 +274,10 @@ module cpu13_opcache_tb;
     for(int phase=0;phase<4;phase++)for(int old_epoch=0;old_epoch<2;old_epoch++)
       for(int source=0;source<2;source++)for(int action=0;action<5;action++)begin
         reset_case();if(phase==2)begin warm(70);warm(71);end
-        if(source)warm(72);
+        if(source!=0)warm(72);
         if(phase==1||phase==2)begin group_bytes(73);cycle(0);end
         if(phase==3)begin group_bytes(74);consume=0;cycle(0);end
-        group_bytes(72);consume=0;if(old_epoch)epoch++;
+        group_bytes(72);consume=0;if(old_epoch!=0)epoch++;
         case(action)0:rst_n=0;1:flush=1;2:cancel=1;3:csr_state.satp=64'h80000000000abcde;4:enable=0;default:begin end endcase
         cycle();rst_n=1;flush=0;cancel=0;enable=1;quiet_cycle();
         group_bytes(72);cycle();quiet_cycle();

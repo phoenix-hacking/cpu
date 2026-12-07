@@ -63,7 +63,8 @@ module cpu13_fusion_backend_tb;
     .allocation_o(allocated),.debug_o(debug_state));
 
   typedef struct packed {
-    bit alive,issued,done,writes,fused_first,fused_second;
+    bit alive,issued,done,writes,fused_first,fused_second,matrix_valid;
+    logic[4:0] matrix_cell;
     uop_t uop;
     logic[63:0] expected,source_value,source_token;
     logic[7:0] physical;
@@ -76,6 +77,8 @@ module cpu13_fusion_backend_tb;
   longint unsigned ordinary_count=0,pair_count=0,stale_count=0,fused_stale_count=0,fused_completed_count=0;
   int unsigned seed=1,random_state=1;
   logic[15:0] covered=0;
+  bit matrix_active=0;int matrix_base=0;
+  logic[31:0] boundary_cells=0;longint unsigned boundary_checks[32];
   function automatic int unsigned random_word();
     random_state^=random_state<<13;random_state^=random_state>>17;random_state^=random_state<<5;
     return random_state;
@@ -161,6 +164,7 @@ module cpu13_fusion_backend_tb;
             "CPU13_FUSION_RETIRE_VALUE","independent intermediate or final architectural result");
           committed[r.uop.raw[11:7]]=r.expected;
         end
+        if(r.matrix_valid)begin boundary_cells[r.matrix_cell]=1;boundary_checks[r.matrix_cell]++;end
         records[token].alive=0;retired_count++;
       end
     end
@@ -203,6 +207,7 @@ module cpu13_fusion_backend_tb;
       require(raw[lane][1:0]==3&&(raw[lane][6:0]==7'h37||
         (raw[lane][6:0]==7'h13&&raw[lane][14:12]==0)),"CPU13_FUSION_FIXTURE_OPCODE","independent fixture instruction subset");
       r='0;r.alive=1;r.uop=dispatch[lane];r.physical=allocated[lane].physical_destination;
+      r.matrix_valid=matrix_active;r.matrix_cell=5'(matrix_base+lane);
       writes=raw[lane][11:7]!=0;r.writes=writes;
       if(raw[lane][6:0]==7'h13)begin
         r.source_value=speculative[raw[lane][19:15]];r.source_token=source_version[raw[lane][19:15]];
@@ -262,7 +267,9 @@ module cpu13_fusion_backend_tb;
     logic[7:0] killed_physical;
     logic[63:0] head_value;
     int position;
-    if($value$plusargs("seed=%d",seed))begin end
+    if($value$plusargs("SEED=%d",seed))begin end
+    else if($value$plusargs("seed=%d",seed))begin end
+    for(int cell_id=0;cell_id<32;cell_id++)boundary_checks[cell_id]=0;
     random_state=seed==0?1:seed;csr='0;csr.privilege=PRIV_M;
     clear_dispatch();for(int a=0;a<32;a++)committed[a]=0;
     repeat(2)@(posedge clk);#1;rst_n=1;
@@ -357,6 +364,21 @@ module cpu13_fusion_backend_tb;
     fused_issue_block=1;group(2,lui(15,20'h22222),addi(15,15,2));await_pair();fusion_enable=0;drain();
     require(pair_count==before_pairs+1,"CPU13_FUSION_MODE_DRAIN","accepted ownership survives a later mode toggle");fusion_enable=1;covered[12]=1;
 
+    // Exact V002 cross. Each bit is credited only by an observed and checked
+    // original retirement record, including x0 and fusion-disabled execution.
+    for(int mode=0;mode<2;mode++)for(int zero=0;zero<2;zero++)
+      for(int lui_sign=0;lui_sign<2;lui_sign++)for(int addi_sign=0;addi_sign<2;addi_sign++)begin
+        fusion_enable=1'(mode);single_step=0;matrix_active=1;
+        matrix_base=mode*16+zero*8+lui_sign*4+addi_sign*2;
+        group(2,lui(zero!=0?0:5,lui_sign!=0?20'h80001:20'h12345),
+          addi(zero!=0?0:5,zero!=0?0:5,addi_sign!=0?-37:37));
+        matrix_active=0;
+        if(mode!=0&&zero==0)begin await_pair();tick();end
+        single_step=1;drain();single_step=0;
+      end
+    fusion_enable=1;
+    require(&boundary_cells,"CPU13_FUSION_BOUNDARY_CROSS","both boundaries x mode x zero destination x both immediate signs");
+
     // Repeated values, signs, destinations, positions and independent result
     // stalls exercise wrap/reuse without duplicating the DUT pair predicate.
     for(int trial=0;trial<36;trial++)begin
@@ -377,6 +399,11 @@ module cpu13_fusion_backend_tb;
       "CPU13_FUSION_RESET_OWNER","joint reset erases every in-flight fused owner");covered[14]=1;
     for(int a=0;a<32;a++)require(x[a]==0,"CPU13_FUSION_RESET_ARCHITECTURE","reset committed state");covered[15]=1;
     require(&covered,"CPU13_FUSION_BACKEND_COVERAGE","all directed boundary/recovery scenarios reached");
+    for(int mode=0;mode<2;mode++)for(int zero=0;zero<2;zero++)
+      for(int lui_sign=0;lui_sign<2;lui_sign++)for(int addi_sign=0;addi_sign<2;addi_sign++)
+        for(int boundary=0;boundary<2;boundary++)
+          $display("CPU13_MATRIX id=CPU13-V002 group=retirement_boundary cell=boundary=%0d,enabled=%0d,zero=%0d,lui_sign=%0d,addi_sign=%0d checks=%0d",
+            boundary,mode,zero,lui_sign,addi_sign,boundary_checks[mode*16+zero*8+lui_sign*4+addi_sign*2+boundary]);
     $display("CPU13_FUSION_BACKEND_PASS seed=%0d checks=%0d cycles=%0d pairs=%0d ordinary=%0d retired=%0d stale=%0d coverage=%h",
       seed,checks,cycles,pair_count,ordinary_count,retired_count,fused_stale_count,covered);
     $finish;

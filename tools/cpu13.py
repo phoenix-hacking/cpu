@@ -26,7 +26,7 @@ from cpu13_evidence import (EvidenceError, ROOT, _sources, _stored_path, _tool_i
 
 THIS = Path(__file__).resolve()
 ALLOWED_WARNINGS = {"NO_DPI_USED", "NO_VISIT_CHECK"}
-STAGED_PROFILE = "cpu13-staged-split500-o1-gc10-32768-v1"
+STAGED_PROFILE = "cpu13-staged-split500-groups16-o0-gc10-32768-v1"
 
 
 def generation_options(cpu: int) -> list[str]:
@@ -40,7 +40,7 @@ def staged_link_command(directory: Path, top: str, jobs: int) -> list[str]:
     if jobs < 1 or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", top):
         raise EvidenceError("invalid staged build top or job count")
     return ["make", "-C", str(directory), "-f", f"V{top}.mk", "-j", str(jobs),
-            "OPT_FAST=-O1", "OPT_SLOW=-O0",
+            "OPT_FAST=-O0", "OPT_SLOW=-O0",
             "CXXFLAGS=--param=ggc-min-expand=10 --param=ggc-min-heapsize=32768"]
 
 
@@ -137,7 +137,7 @@ def build(data: dict, tier: str, args: argparse.Namespace) -> Path:
     else:
         # DUT lint is strict and separate. These two suppressions apply only to
         # deliberately unused fields in the larger verification packages.
-        command += ["-Wall", "-Wno-UNUSEDSIGNAL", "-Wno-UNUSEDPARAM", "-Wno-PINCONNECTEMPTY"]
+        command += ["--output-groups", "16", "--output-groups-size", "8388608", "-Wall", "-Wno-UNUSEDSIGNAL", "-Wno-UNUSEDPARAM", "-Wno-PINCONNECTEMPTY"]
     parameters = config.get("parameters", {})
     if any(not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key) or not isinstance(value, int)
            for key, value in parameters.items()):

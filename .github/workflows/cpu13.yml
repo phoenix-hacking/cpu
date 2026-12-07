@@ -1,0 +1,108 @@
+name: CPU13 complete qualification
+on:
+  push:
+    paths:
+      - 'cores/cpu13/**'
+      - 'tools/cpu13*'
+      - 'tools/finish-cpu13.py'
+      - '.github/workflows/cpu13.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulation:
+    name: CPU13 ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [fast, uvm, smp, frontend, execution, predictor, prefetch, ablation, context]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: make bootstrap
+      - name: Execute exact canonical partition with assertions and positive-only coverage
+        run: python3 tools/cpu13-ci.py ${{ matrix.group }} --jobs 1
+      - name: Preserve complete source-bound partition evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cpu13-${{ matrix.group }}-${{ github.sha }}
+          path: |
+            build/cpu13/results/
+            build/cpu13/coverage/
+            build/cpu13/*/*.json
+            build/cpu13/*/cpu13_*
+            build/cpu13/*-build.log
+            build/cpu13/*-link.log
+            build/cpu13/lint.log
+            cores/cpu13/verification/sources.json
+          retention-days: 14
+          if-no-files-found: error
+  formal:
+    name: CPU13 actual RTL formal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: make bootstrap
+      - run: bash cores/cpu13/verification/formal/bootstrap.sh
+      - name: Check pinned solver and all bounded safety/reachability cases
+        run: |
+          python3 cores/cpu13/verification/formal/run.py --timeout 3600
+          python3 cores/cpu13/verification/formal/test_runner.py
+      - name: Preserve full proof models, logs and cover witnesses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cpu13-formal-${{ github.sha }}
+          path: |
+            build/cpu13/formal/
+            cores/cpu13/verification/formal/evidence.json
+          retention-days: 14
+          if-no-files-found: error
+  qualify:
+    name: CPU13 aggregate graduation gate
+    needs: [simulation, formal]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: make bootstrap
+      - run: bash cores/cpu13/verification/formal/bootstrap.sh
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: cpu13-*-${{ github.sha }}
+          path: .
+          merge-multiple: true
+      - name: Revalidate every raw result, original bin and finite interaction
+        run: |
+          make coverage CPU=13
+          make report CPU=13
+          python3 tools/finish-cpu13.py --write --bind
+          python3 tools/finish-cpu13.py
+          make curriculum-check
+      - name: Preserve complete qualification
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cpu13-qualified-${{ github.sha }}
+          path: |
+            build/cpu13/results/
+            build/cpu13/coverage-merged.dat
+            build/cpu13/coverage-annotated/
+            cores/cpu13/verification/evidence/
+            cores/cpu13/verification/requirements.json
+            cores/cpu13/verification/formal/evidence.json
+          retention-days: 14
+          if-no-files-found: error

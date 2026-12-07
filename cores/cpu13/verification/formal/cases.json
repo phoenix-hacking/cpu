@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "scope": "Bounded actual-RTL reduced configurations; no unbounded whole-core theorem",
+  "cases": [
+    {
+      "name": "fusion-4-4",
+      "top": "cpu13_formal_fusion",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv"
+      ],
+      "parameters": {
+        "COMPRESSED_FIRST": 0,
+        "COMPRESSED_SECOND": 0
+      },
+      "bound": 14,
+      "covers": 6,
+      "group": "fusion_execution"
+    },
+    {
+      "name": "fusion-4-2",
+      "top": "cpu13_formal_fusion",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv"
+      ],
+      "parameters": {
+        "COMPRESSED_FIRST": 0,
+        "COMPRESSED_SECOND": 1
+      },
+      "bound": 14,
+      "covers": 6,
+      "group": "fusion_execution"
+    },
+    {
+      "name": "fusion-2-4",
+      "top": "cpu13_formal_fusion",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv"
+      ],
+      "parameters": {
+        "COMPRESSED_FIRST": 1,
+        "COMPRESSED_SECOND": 0
+      },
+      "bound": 14,
+      "covers": 6,
+      "group": "fusion_execution"
+    },
+    {
+      "name": "fusion-2-2",
+      "top": "cpu13_formal_fusion",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv"
+      ],
+      "parameters": {
+        "COMPRESSED_FIRST": 1,
+        "COMPRESSED_SECOND": 1
+      },
+      "bound": 14,
+      "covers": 6,
+      "group": "fusion_execution"
+    },
+    {
+      "name": "fusion-backend-retire",
+      "top": "cpu13_formal_fusion_backend",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu13/rtl/cpu13_backend.sv"
+      ],
+      "parameters": {
+        "CUT_MEMBER": 0
+      },
+      "bound": 18,
+      "covers": 6,
+      "group": "fusion_retirement"
+    },
+    {
+      "name": "fusion-backend-kill-first",
+      "top": "cpu13_formal_fusion_backend",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu13/rtl/cpu13_backend.sv"
+      ],
+      "parameters": {
+        "CUT_MEMBER": 1
+      },
+      "bound": 18,
+      "covers": 6,
+      "group": "fusion_retirement"
+    },
+    {
+      "name": "fusion-backend-kill-second",
+      "top": "cpu13_formal_fusion_backend",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu13/rtl/cpu13_backend.sv"
+      ],
+      "parameters": {
+        "CUT_MEMBER": 2
+      },
+      "bound": 18,
+      "covers": 6,
+      "group": "fusion_retirement"
+    },
+    {
+      "name": "opcache-normal",
+      "top": "cpu13_formal_opcache",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv"
+      ],
+      "parameters": {
+        "KILL_KIND": 0
+      },
+      "bound": 18,
+      "covers": 6,
+      "group": "decoded_cache_ownership"
+    },
+    {
+      "name": "opcache-code",
+      "top": "cpu13_formal_opcache",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv"
+      ],
+      "parameters": {
+        "KILL_KIND": 1
+      },
+      "bound": 18,
+      "covers": 6,
+      "group": "decoded_cache_ownership"
+    },
+    {
+      "name": "opcache-context",
+      "top": "cpu13_formal_opcache",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv"
+      ],
+      "parameters": {
+        "KILL_KIND": 2
+      },
+      "bound": 18,
+      "covers": 6,
+      "group": "decoded_cache_ownership"
+    },
+    {
+      "name": "opcache-recovery",
+      "top": "cpu13_formal_opcache",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv"
+      ],
+      "parameters": {
+        "KILL_KIND": 3
+      },
+      "bound": 18,
+      "covers": 6,
+      "group": "decoded_cache_ownership"
+    },
+    {
+      "name": "opcache-epoch",
+      "top": "cpu13_formal_opcache",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv"
+      ],
+      "parameters": {
+        "KILL_KIND": 4
+      },
+      "bound": 18,
+      "covers": 6,
+      "group": "decoded_cache_ownership"
+    },
+    {
+      "name": "opcache-reset",
+      "top": "cpu13_formal_opcache",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv"
+      ],
+      "parameters": {
+        "KILL_KIND": 5
+      },
+      "bound": 18,
+      "covers": 6,
+      "group": "decoded_cache_ownership"
+    },
+    {
+      "name": "opcache-disabled",
+      "top": "cpu13_formal_opcache",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv"
+      ],
+      "parameters": {
+        "KILL_KIND": 6
+      },
+      "bound": 18,
+      "covers": 6,
+      "group": "decoded_cache_ownership"
+    }
+  ]
+}

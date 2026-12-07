@@ -895,7 +895,7 @@
         "checks": 1
       },
       "exact": {
-        "cpu": 12,
+        "cpu": 13,
         "width": 4,
         "cells": 832
       }
@@ -1218,6 +1218,240 @@
         "cells": 1,
         "ownership_checks": 1
       }
+    },
+    "fusion": {
+      "top": "cpu13_fusion_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu13/tb/cpu13_fusion_tb.sv"
+      ],
+      "marker": "CPU13_FUSION_PASS",
+      "minimum": {
+        "checks": 1,
+        "completions": 128
+      },
+      "binary": "cpu13_fusion"
+    },
+    "opcache": {
+      "top": "cpu13_opcache_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu13/tb/cpu13_opcache_tb.sv"
+      ],
+      "marker": "CPU13_OPCACHE_PASS",
+      "minimum": {
+        "checks": 1,
+        "deliveries": 1,
+        "installs": 1,
+        "rejects": 1
+      },
+      "binary": "cpu13_opcache"
+    },
+    "fusion-backend": {
+      "top": "cpu13_fusion_backend_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu13/rtl/cpu13_backend.sv",
+        "cores/cpu13/tb/cpu13_fusion_backend_tb.sv"
+      ],
+      "marker": "CPU13_FUSION_BACKEND_PASS",
+      "minimum": {
+        "checks": 1,
+        "pairs": 1,
+        "ordinary": 1,
+        "retired": 1,
+        "stale": 1
+      },
+      "binary": "cpu13_fusion_backend",
+      "exact": {
+        "coverage": 65535
+      }
+    },
+    "decode-ablation": {
+      "top": "cpu13_ablation_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu13/rtl/cpu13_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu13/rtl/cpu13_frontend.sv",
+        "cores/cpu13/rtl/cpu13_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu05/tb/cpu05_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_program_pkg.sv",
+        "cores/cpu11/tb/cpu11_program_pkg.sv",
+        "cores/cpu13/tb/cpu13_ablation_tb.sv"
+      ],
+      "marker": "CPU13_ABLATION_PASS",
+      "minimum": {
+        "trace_checks": 1,
+        "provenance_checks": 1,
+        "fused": 1,
+        "hits": 1
+      },
+      "exact": {
+        "tests": 160,
+        "csr_checks": 160,
+        "comparisons": 150
+      },
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "binary": "cpu13_decode_ablation"
+    },
+    "context": {
+      "top": "cpu13_context_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu13/rtl/cpu13_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu13/rtl/cpu13_frontend.sv",
+        "cores/cpu13/rtl/cpu13_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu05/tb/cpu05_program_pkg.sv",
+        "cores/cpu13/tb/cpu13_context_tb.sv"
+      ],
+      "marker": "CPU13_CONTEXT_PASS",
+      "minimum": {
+        "checks": 1
+      },
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "binary": "cpu13_context",
+      "exact": {
+        "cells": 224,
+        "context_cells": 128,
+        "fault_cells": 96,
+        "hot_cases": 56
+      }
+    },
+    "capacity": {
+      "top": "cpu13_capacity_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu13/rtl/cpu13_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu13/rtl/cpu13_frontend.sv",
+        "cores/cpu13/rtl/cpu13_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu05/tb/cpu05_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_program_pkg.sv",
+        "cores/cpu11/tb/cpu11_program_pkg.sv",
+        "cores/cpu13/tb/cpu13_capacity_tb.sv"
+      ],
+      "marker": "CPU13_CAPACITY_PASS",
+      "minimum": {
+        "trace_checks": 1,
+        "provenance_checks": 1
+      },
+      "exact": {
+        "tests": 48,
+        "csr_checks": 48,
+        "comparisons": 36
+      },
+      "assets": [
+        "cores/cpu05/verification/vectors/fp/*",
+        "cores/cpu05/verification/generate-fp-vectors.py"
+      ],
+      "binary": "cpu13_capacity"
     }
   },
   "runs": [
@@ -12567,6 +12801,132 @@
         "fusion": 1,
         "opcache": 1
       }
+    },
+    {
+      "name": "fusion-seed-1",
+      "tier": "fusion",
+      "args": [
+        "+SEED=1"
+      ],
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "fusion-seed-42",
+      "tier": "fusion",
+      "args": [
+        "+SEED=42"
+      ],
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "opcache-seed-1",
+      "tier": "opcache",
+      "args": [
+        "+SEED=1"
+      ],
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "opcache-seed-42",
+      "tier": "opcache",
+      "args": [
+        "+SEED=42"
+      ],
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "fusion-backend-seed-1",
+      "tier": "fusion-backend",
+      "args": [
+        "+SEED=1"
+      ],
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "fusion-backend-seed-42",
+      "tier": "fusion-backend",
+      "args": [
+        "+SEED=42"
+      ],
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "decode-ablation-seed-1",
+      "tier": "decode-ablation",
+      "args": [
+        "+SEED=1"
+      ],
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "decode-ablation-seed-42",
+      "tier": "decode-ablation",
+      "args": [
+        "+SEED=42"
+      ],
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "context-seed-1",
+      "tier": "context",
+      "args": [
+        "+SEED=1"
+      ],
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "context-seed-42",
+      "tier": "context",
+      "args": [
+        "+SEED=42"
+      ],
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "stale-decoded-code-negative",
+      "tier": "opcache",
+      "args": [
+        "+SEED=1",
+        "+OPCACHE_STALE_NEGATIVE"
+      ],
+      "standalone_fatal": "CPU13_OPCACHE_STALE_CODE",
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "collapsed-retirement-negative",
+      "tier": "decode-ablation",
+      "args": [
+        "+SEED=1",
+        "+FUSED_RETIRED_NEGATIVE"
+      ],
+      "standalone_fatal": "CPU13_FUSED_RETIRED_COUNT",
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "translated-stale-code-negative",
+      "tier": "context",
+      "args": [
+        "+SEED=1",
+        "+CONTEXT_STALE_NEGATIVE"
+      ],
+      "standalone_fatal": "CPU13_CONTEXT_DIFF",
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "capacity-seed-1",
+      "tier": "capacity",
+      "args": [
+        "+SEED=1"
+      ],
+      "timeout_seconds": 1800
+    },
+    {
+      "name": "capacity-seed-42",
+      "tier": "capacity",
+      "args": [
+        "+SEED=42"
+      ],
+      "timeout_seconds": 1800
     }
   ],
   "coverage_sources": [

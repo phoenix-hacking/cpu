@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy": "CPU1 through CPU10 have executable standalone and Accellera UVM suites. CPU3 through CPU10 add unit campaigns; CPU4 and CPU5 execute supplied platform firmware, and CPU6 onward preserve actual coherent-hart software. A scenario specification is not an executed test; partial scenario evidence does not establish all functional crosses, formal proof, OS graduation or physical qualification. CPUs11\u201328 remain specified only. Each implemented CPU owns its contract, tests and evidence under cores/cpuNN/.",
+  "policy": "CPU1 through CPU12 have executable standalone and Accellera UVM suites. CPU3 through CPU12 add unit campaigns; CPU4 and CPU5 execute supplied platform firmware, and CPU6 onward preserve actual coherent-hart software. CPU11 and CPU12 are published implementation checkpoints with explicitly open graduation gates and inspected GitHub Actions evidence. A scenario specification is not an executed test; partial scenario evidence does not establish all functional crosses, formal proof, OS graduation or physical qualification. CPUs13\u201328 remain specified only. Each implemented CPU owns its contract, tests and evidence under cores/cpuNN/.",
   "suites": [
     {
       "cpu": "cpu01",
@@ -266,9 +266,12 @@
         "CPU11-V013",
         "CPU11-V014"
       ],
-      "execution_status": "not_implemented",
+      "execution_status": "partial_scenario_evidence",
       "verification_closure": "not_claimed",
-      "evidence": null
+      "evidence": "cores/cpu11/verification/evidence/ci-audit.json",
+      "validation_report": "cores/cpu11/validation.md",
+      "uvm_execution_status": "github_actions_campaign_observed",
+      "executable_mapping": "cores/cpu11/verification/tests.md"
     },
     {
       "cpu": "cpu12",
@@ -289,9 +292,12 @@
         "CPU12-V013",
         "CPU12-V014"
       ],
-      "execution_status": "not_implemented",
+      "execution_status": "partial_scenario_evidence",
       "verification_closure": "not_claimed",
-      "evidence": null
+      "evidence": "cores/cpu12/verification/evidence/ci-audit.json",
+      "validation_report": "cores/cpu12/validation.md",
+      "uvm_execution_status": "github_actions_campaign_observed",
+      "executable_mapping": "cores/cpu12/verification/tests.md"
     },
     {
       "cpu": "cpu13",

@@ -1,6 +1,6 @@
 # CPU11 — Memory-speculative OoO
 
-**Status:** integrated SystemVerilog RTL and verification are implemented; executed closure is tracked in [verification/requirements.json](verification/requirements.json) and source-bound run evidence. Prerequisite: [CPU10](../cpu10/README.md). Next: [CPU12](../cpu12/README.md).
+**Status:** integrated SystemVerilog RTL and executable verification are available as a recovered checkpoint; graduation remains open. Read the [verified CI results and missing later fixes](validation.md), [publication record](../../docs/cpu11-cpu12-publication.md), and [requirement matrix](verification/requirements.json). Prerequisite: [CPU10](../cpu10/README.md). Next: [CPU12](../cpu12/README.md).
 
 ## Remove unnecessary memory waiting
 

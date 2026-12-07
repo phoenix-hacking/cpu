@@ -1,6 +1,6 @@
 # CPU12 — Four-wide decoupled frontend
 
-**Status:** integrated RTL and independent verification campaigns are implemented; execution and remaining closure obligations are recorded in [requirements.json](verification/requirements.json). Open requirements are not marked complete. Prerequisite: [CPU11](../cpu11/README.md). Next: [CPU13](../cpu13/README.md).
+**Status:** integrated RTL and independent verification campaigns are implemented. The [validation record](validation.md) documents 146 accepted outcomes and 126/126 ordinary UVM bins in the surviving GitHub campaign, followed by a reporting failure. All 17 [graduation requirements](verification/requirements.json) remain open. The [publication record](../../docs/cpu11-cpu12-publication.md) distinguishes this checkpoint from the lost final qualification. Prerequisite: [CPU11](../cpu11/README.md). Next: [CPU13](../cpu13/README.md).
 
 ## Supply the execution engine continuously
 
@@ -63,12 +63,12 @@ Complete [verification](verification.md), [assessment](../../docs/assessment.md)
 After the repository toolchain setup, the manifest selects the real CPU12 DUT and the appropriate independent oracle:
 
 ```sh
-make CORE=cpu12 lint
-make CORE=cpu12 unit-test
-make CORE=cpu12 fast-regress
-make CORE=cpu12 inherited-test
-make CORE=cpu12 smp-test
-make CORE=cpu12 uvm-regress
+make CPU=12 lint
+make CPU=12 unit-test
+make CPU=12 fast-regress
+make CPU=12 inherited-test
+make CPU=12 smp-test
+make CPU=12 uvm-regress
 ```
 
 The [unit-oracle guide](verification/unit-oracles.md) explains what each mandatory mask proves. Once canonical unit logs exist, `python3 cores/cpu12/verification/report-unit-interactions.py` validates their current source, binary and runner provenance and records measured partial matrices. It leaves the broader curriculum requirements open unless their full products have separate evidence.

@@ -21,7 +21,7 @@ make test CPU=1 SEED=1
 make regress-all
 ```
 
-`CPU=1` is the default. `make regress-all` runs the CPU1–CPU10 campaigns serially; it can take substantially longer than one standalone test. CPUs11–28 have specifications but no executable targets; inspect one with `make plan CPU=N`. Selecting a planned CPU for a build fails explicitly.
+`CPU=1` is the default. `make regress-all` runs the CPU1–CPU12 campaigns serially; it can take substantially longer than one standalone test. CPU11 and CPU12 are [recovered implementation checkpoints with open graduation requirements](cpu11-cpu12-publication.md). CPUs13–28 have specifications but no executable targets; inspect one with `make plan CPU=N`. Selecting a planned CPU for a build fails explicitly.
 
 Each CPU keeps its authored RTL, testbench, UVM environment, contract, and evidence in `cores/cpuNN/`. The genuinely shared RV32I decoder and ALU are in `shared/rtl/`. Build dependencies remain explicit: CPU2 reuses CPU1's architectural model, and CPU4 reuses CPU3's cached pipeline and architectural base. Keeping files in a CPU folder does not require duplicating a common mechanism.
 
@@ -75,9 +75,9 @@ The targets have separate responsibilities:
 
 The selected UVM test defaults to that CPU's smoke test. See [verification.md](verification.md) for acceptance rules and the validation records for [CPU1](../cores/cpu01/validation.md), [CPU2](../cores/cpu02/validation.md), [CPU3](../cores/cpu03/validation.md), and [CPU4](../cores/cpu04/validation.md).
 
-| Output | CPU1 | CPU2–CPU10 (`cpuNN`) |
+| Output | CPU1 | CPU2–CPU12 (`cpuNN`) |
 |---|---|---|
-| Standalone binary | `build/fast/cpu01_tb` | `build/cpuNN/fast/cpuNN_tb` for CPU2–CPU4; `build/cpuNN/fast/cpuNN_fast` for CPU5–CPU10 |
+| Standalone binary | `build/fast/cpu01_tb` | `build/cpuNN/fast/cpuNN_tb` for CPU2–CPU4; `build/cpuNN/fast/cpuNN_fast` for CPU5–CPU12 |
 | UVM binary | `build/uvm/cpu01_uvm` | `build/cpuNN/uvm/cpuNN_uvm` |
 | Logs and `summary.json` | `build/results/` | `build/cpuNN/results/` |
 | Per-run coverage | `build/coverage/` | `build/cpuNN/coverage/` |
@@ -89,9 +89,15 @@ CPU3/CPU4 unit binaries are `build/cpuNN/unit/cpuNN_unit_tb`. The CPU4 SoC binar
 
 CPU4's canonical SoC campaign uses `cores/cpu04/firmware/protected_demo.hex`, its assembly listing, manifest, and image-construction utility. The runner rejects a `+FIRMWARE` override because an unrelated image would not match that provenance. A custom firmware experiment needs its own declared workload identity and result record; changing the plusarg alone cannot turn it into the canonical campaign.
 
-## CPU5–CPU10 manifest-driven targets
+## CPU5–CPU12 manifest-driven targets
 
 Each advanced CPU declares ordered sources, asset dependencies, exact commands, minimum checked work and negative fatal IDs in `cores/cpuNN/verification/sources.json`. `tools/advanced.py` uses the same evidence hooks as CPU1–CPU4. It adds `arch-test`, `fp-test` and `l2-test` for CPU5; `unit-test CPU=5` runs all three. CPU5's `soc-regress` executes supervisor firmware at the three standard timing configurations. CPU6/CPU7 have their own protocol/predictor unit campaigns and full-core programs. CPU8–CPU10 add `inherited-test`, `smp-test` and `execution-test`; their `unit-test` targets include the scheduler/renaming configurations and iterative execution checks. Each stage selects its own UVM test classes and top, with shared components and source dependencies listed explicitly.
+
+CPU11 and CPU12 also use these manifest-driven commands. Their recovered
+manifests include memory-speculation, cache, frontend, and coherent integration
+campaigns; consult the [CPU11](../cores/cpu11/verification/tests.md) and
+[CPU12](../cores/cpu12/verification/tests.md) test maps for the declared tiers.
+Successful execution does not close their remaining graduation requirements.
 
 ```sh
 make unit-test CPU=5
@@ -111,7 +117,7 @@ The committed FP golden corpus has separate pinned Berkeley TestFloat/SoftFloat 
 
 The default `JOBS=2` keeps compiler concurrency modest. UVM generates substantially more C++ than the small CPU alone. The Makefile bounds generated compilation groups and compiles them at `-O0` to reduce memory demand. A larger machine can increase `JOBS`; a smaller machine can use `JOBS=1`. Budget several GiB of free disk per UVM build for generated sources, objects and logs, with additional space for waveforms and isolated mutation builds.
 
-CPU1–CPU4 standalone benches accept `+VCD` to write the waveform listed above. CPU5–CPU10 default campaigns use checked transaction logs; waveform experiments require explicit dump instrumentation and a trace-enabled build. VCD avoids an additional FST compression-library dependency in the baseline. Keep waveforms disabled for normal regressions unless debugging; logging and coverage remain enabled through their respective targets.
+CPU1–CPU4 standalone benches accept `+VCD` to write the waveform listed above. CPU5–CPU12 default campaigns use checked transaction logs; waveform experiments require explicit dump instrumentation and a trace-enabled build. VCD avoids an additional FST compression-library dependency in the baseline. Keep waveforms disabled for normal regressions unless debugging; logging and coverage remain enabled through their respective targets.
 
 Changing a tool binary or its flags is not itself a source dependency tracked by every generated Makefile. Run `make clean` when changing toolchain versions or switching major coverage/trace/build options, then rebuild. This removes the entire `build/` tree, including all cores' results, so preserve evidence you need before cleaning. The CI job starts from a clean checkout.
 

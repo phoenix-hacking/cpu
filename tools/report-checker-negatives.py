@@ -89,7 +89,7 @@ EXPERIMENTS = {
         ('producer_source_value', 'source-checker-negative', 'CPU12_SOURCE_VALUE', 'versions-seed-1'),
         ('youngest_byte_age', 'byte_age-checker-negative', 'CPU12_BYTE_AGE', 'byte_forward-p1-seed-1'),
         ('replay_cutoff', 'replay-checker-negative', 'CPU12_REPLAY_CUTOFF', 'violation-p1-seed-1'),
-        ('integrated_ftq_lifetime', 'ftq-checker-negative', 'CPU12_FTQ_REUSE', 'wide_versions-p2-seed-1'),
+        ('integrated_ftq_lifetime', 'ftq-checker-negative', 'CPU12_FTQ_REUSE', 'wide_versions-seed-1'),
         ('per_byte_overlap', 'byte-overlap-unit-negative', 'CPU11_LSQ_OVERLAP', 'lsq-seed-1'),
         ('store_set_lifetime', 'lfst-lifetime-unit-negative', 'CPU11_LSQ_LFST_LIFETIME', 'lsq-seed-1'),
         ('physical_register_lifetime', 'lifetime-unit-negative', 'CPU11_BACKEND_LIFETIME', 'unit-seed-1'),
@@ -221,6 +221,24 @@ def extract_cpu2() -> dict:
             'reproduce': 'make fast-regress rtl-mutation CPU=2; python3 tools/report-checker-negatives.py --cpu 2'}
 
 
+def validate_declared_experiments(cpu: int, manifest: dict) -> None:
+    """Check every explicit control mapping before reading executed evidence."""
+    declared = {row['name']: row for row in manifest['runs']}
+    if len(declared) != len(manifest['runs']):
+        raise EvidenceError(f'CPU{cpu}: duplicate declared run names')
+    negatives = {name for name, row in declared.items()
+                 if row.get('fatal_id') or row.get('standalone_fatal')}
+    if negatives != {row[1] for row in EXPERIMENTS[cpu]}:
+        raise EvidenceError(f'CPU{cpu}: declared checker negatives and explicit gate mapping differ')
+    for _, negative_name, fatal, positive_name in EXPERIMENTS[cpu]:
+        if positive_name not in declared:
+            raise EvidenceError(f'CPU{cpu}: missing declared positive control {positive_name}')
+        negative, positive = declared[negative_name], declared[positive_name]
+        if (negative.get('fatal_id', negative.get('standalone_fatal')) != fatal or
+                negative['tier'] != positive['tier'] or positive_name in negatives):
+            raise EvidenceError(f'CPU{cpu}: checker mapping differs from its declared fatal/tier/positive control')
+
+
 def extract_observations(cpu: int) -> dict:
     directory = ROOT / ('build' if cpu == 1 else f'build/cpu{cpu:02d}')
     sources: dict[str, str] = {}
@@ -228,16 +246,7 @@ def extract_observations(cpu: int) -> dict:
     rows = []
     if cpu in (11, 12):
         manifest = json.loads((ROOT / f'cores/cpu{cpu:02d}/verification/sources.json').read_text())
-        declared = {row['name']: row for row in manifest['runs']}
-        negatives = {name for name, row in declared.items()
-                     if row.get('fatal_id') or row.get('standalone_fatal')}
-        if negatives != {row[1] for row in EXPERIMENTS[cpu]}:
-            raise EvidenceError(f'CPU{cpu}: declared checker negatives and explicit gate mapping differ')
-        for _, negative_name, fatal, positive_name in EXPERIMENTS[cpu]:
-            negative, positive = declared[negative_name], declared[positive_name]
-            if (negative.get('fatal_id', negative.get('standalone_fatal')) != fatal or
-                    negative['tier'] != positive['tier'] or positive_name in negatives):
-                raise EvidenceError(f'CPU{cpu}: checker mapping differs from its declared fatal/tier/positive control')
+        validate_declared_experiments(cpu, manifest)
     for name, negative_name, fatal, positive_name in EXPERIMENTS[cpu]:
         negative_log = directory / f'results/{negative_name}.log'
         positive_log = directory / f'results/{positive_name}.log'

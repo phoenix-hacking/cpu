@@ -1,12 +1,12 @@
 # Working with the UVM environments
 
-Read [the methodology](verification.md) for the verification argument. CPU1–CPU10 have implemented RTL, standalone tests, and UVM environments. Consult the separate [CPU1](../cores/cpu01/validation.md), [CPU2](../cores/cpu02/validation.md), [CPU3](../cores/cpu03/validation.md), and [CPU4](../cores/cpu04/validation.md) records for measured results and remaining obligations. CPU5 adds RV64/FP/translation, CPU6 adds coherent two-hart checking, and CPU7 adds paired retirement and predictor context. CPUs11–28 have planned suites. A runnable environment is not a claim that every planned coverage cross is closed.
+Read [the methodology](verification.md) for the verification argument. CPU1–CPU12 have implemented RTL, standalone tests, and UVM environments. Consult the separate [CPU1](../cores/cpu01/validation.md), [CPU2](../cores/cpu02/validation.md), [CPU3](../cores/cpu03/validation.md), and [CPU4](../cores/cpu04/validation.md) records for measured results and remaining obligations. CPU5 adds RV64/FP/translation, CPU6 adds coherent two-hart checking, and CPU7 adds paired retirement and predictor context. CPU11 and CPU12 are [recovered implementation checkpoints with open graduation requirements](cpu11-cpu12-publication.md). CPUs13–28 have planned suites. A runnable environment is not a claim that every planned coverage cross is closed.
 
 ## Source layout
 
 | File | Responsibility |
 |---|---|
-| `cores/cpuNN/verification/uvm/` | Each CPU's interfaces, environment packages, sequences, monitors, coverage, and top; `NN` is 01–07 |
+| `cores/cpuNN/verification/uvm/` | Each CPU's interfaces, environment packages, sequences, monitors, coverage, and top; `NN` is 01–12 |
 | `cores/cpu01/verification/uvm/cpu01_program_pkg.sv` | Shared RV32I stimulus instruction encoders |
 | `cores/cpu01/tb/cpu01_ref_pkg.sv` | Independent RV32I interpreter used by CPU1 and CPU2 |
 | `cores/cpu03/tb/cpu03_ref_pkg.sv` | Independent byte-addressed RV32IMC/Zifencei interpreter and compressed expansion |
@@ -123,9 +123,9 @@ make coverage CPU=4
 make report CPU=4
 ```
 
-`CPU=1` is the default. `uvm-regress` runs the selected CPU's positive classes at seeds 1 and 42, then its expected-failure checker classes. `report` requires the complete selected-core campaign rather than only UVM: CPU2 includes RTL mutations, CPU3 includes its unit suite, and CPU4 includes both units and the three-configuration SoC firmware campaign. `make regress-all` executes CPU1–CPU10 regressions serially.
+`CPU=1` is the default. `uvm-regress` runs the selected CPU's positive classes at seeds 1 and 42, then its expected-failure checker classes. `report` requires the complete selected-core campaign rather than only UVM: CPU2 includes RTL mutations, CPU3 includes its unit suite, and CPU4 includes both units and the three-configuration SoC firmware campaign. `make regress-all` executes CPU1–CPU12 regressions serially.
 
-| Artifact | CPU1 | CPU2–CPU10 (`cpuNN`) |
+| Artifact | CPU1 | CPU2–CPU12 (`cpuNN`) |
 |---|---|---|
 | Simulator | `build/uvm/cpu01_uvm` | `build/cpuNN/uvm/cpuNN_uvm` |
 | Logs and generated summary | `build/results/` | `build/cpuNN/results/` |
@@ -155,7 +155,7 @@ For a reset test, state which domain resets, which work is canceled, which work 
 
 ## Extend to another CPU
 
-Create that core's synthesizable top, trace adapter, bus agents and independent semantic extensions inside its own `cores/cpuNN/` folder. Reuse architectural checks when their contract is unchanged and add the new stage's microarchitectural monitors. Keep shared dependencies explicit in the build; CPU4 reuses CPU3's engine and reference base rather than copying them. Retain the CPU1–CPU10 regressions as later stages grow. CPUs11–28 specifications are work to implement, not empty runnable pass tests.
+Create that core's synthesizable top, trace adapter, bus agents and independent semantic extensions inside its own `cores/cpuNN/` folder. Reuse architectural checks when their contract is unchanged and add the new stage's microarchitectural monitors. Keep shared dependencies explicit in the build; CPU4 reuses CPU3's engine and reference base rather than copying them. Retain the CPU1–CPU12 regressions as later stages grow. CPUs13–28 specifications are work to implement, not empty runnable pass tests.
 
 For superscalar retirement, sort valid lanes by architectural order and detect duplicate/missing events before stepping the reference. For SMT, allocate a reference context per hart and preserve shared-memory semantics through a separate ordering checker. For vector retirement, define how multi-element effects are serialized for comparison before implementing the monitor.
 

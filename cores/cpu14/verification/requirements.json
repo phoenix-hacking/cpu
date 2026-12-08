@@ -31,14 +31,29 @@
           "kind": "assertion",
           "path": "cores/cpu14/verification/evidence/wave1.json",
           "detail": "Six passing backend runs at widths four/six and 40/48-register profiles observed all per-width prefix lengths and fault lanes, resource shortage and recovery cases. This finite evidence does not close the original full interaction product."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_scalable_backend.sv",
+          "detail": "Wave two preserves six-lane atomic prefix rename and in-order retirement in the integrated collector/durable-completion backend. The passing source-bound wave-two certificate supplies finite execution evidence; the full original interaction product remains open."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_scalable_backend_tb.sv",
+          "detail": "Independent dynamic-version/lifetime fixture exercises the new integrated backend, including rename/retirement widths, recovery and staged write ownership; the source-bound wave-two campaign passed; full-stage qualification remains open."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave2.json",
+          "detail": "Eight passing integrated backend runs observed every accepted prefix width 0\u20136 and all six fault lanes. Two actual-core runs additionally observed 102 full-width allocation and 314 full-width retirement bursts across 24 cases. These finite directed observations do not close the original alias/shortage/fault interaction product."
         }
       ],
       "required_interactions": [
         "Accepted width 0\u20136 \u00d7 alias graph \u00d7 shortage \u00d7 fault lane."
       ],
       "open": [
-        "Complete the original accepted-width 0\u20136 \u00d7 alias graph \u00d7 shortage \u00d7 fault-lane interaction product across qualified configurations; the finite wave-one cases do not close the whole product.",
-        "Complete full-stage coverage/formal evidence beyond the recorded wave-one runs, preserving ownership, atomic prefix acceptance and the oldest-fault architectural boundary."
+        "Complete the original accepted-width 0\u20136 \u00d7 alias graph \u00d7 shortage \u00d7 fault-lane interaction product across qualified centralized, banked and clustered configurations; finite wave-one/two fixtures do not close the whole product.",
+        "Complete full-stage coverage/formal evidence beyond the finite engineering waves, preserving ownership, atomic prefix acceptance and the oldest-fault architectural boundary."
       ],
       "inapplicability_reason": null
     },
@@ -61,13 +76,28 @@
           "kind": "source",
           "path": "cores/cpu14/verification/validation.md",
           "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_scalable_backend.sv",
+          "detail": "Wave two implements compatible fixed execution homes and per-owner cluster placement: ALU0/MDU/serial at cluster zero, ALU1/FP at cluster one, with age-based selection among compatible owners. The fused immediate-only engine remains shared."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/wave2-contract.md",
+          "detail": "Reset-stable modes, fixed placement, held request ownership and queue-balance/first-source-locality policy boundaries are explicit; full capability/fairness qualification remains open."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave2.json",
+          "detail": "Eight integrated backend runs and 24 actual-core cases passed compatible port/cluster ownership checks, including 8336 backend placement checks and 4190 actual-core accepted execution-cluster checks. The complete capability/grant-age and fairness product remains open."
         }
       ],
       "required_interactions": [
         "Ready set \u00d7 capability mask \u00d7 cluster \u00d7 grant age."
       ],
       "open": [
-        "Integrate asymmetric execution ports and issue clusters with explicit capability and route constraints.",
+        "Qualify the implemented asymmetric port matching and fixed cluster placement under all required capability masks, persistent resource pressure and recovery overlaps, with explicit fairness assumptions.",
         "Complete the original ready-set \u00d7 capability-mask \u00d7 cluster \u00d7 grant-age interaction product and demonstrate grant uniqueness, compatibility and fairness."
       ],
       "inapplicability_reason": null
@@ -100,14 +130,29 @@
         {
           "kind": "assertion",
           "path": "cores/cpu14/verification/evidence/wave1.json",
-          "detail": "Eight passing standalone delivery runs across four bank/read/write profiles check arbitration and actual granted-read demand. The components are not integrated into the core PRF path."
+          "detail": "Eight passing standalone delivery runs across four bank/read/write profiles check arbitration and actual granted-read demand. Those wave-one components are not integrated into the preserved wave-one core PRF path."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+          "detail": "Wave two implements actual integer/FP PRF banks with two read replicas and one/two effective reads per home/namespace/bank. Captured, constant and bypassed values avoid unnecessary reads; losing eligible requests remain pending."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_delivery_fabric_tb.sv",
+          "detail": "Focused independent source-value, granted-read, pressure and route-event checks are declared for the integrated fabric; the complete declared wave-two validation gate passed; the full original interaction product remains open."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave2.json",
+          "detail": "Eight focused fabric runs passed one/four-bank, one/two-read-port, constant, bypass and retained-loser checks. Actual-core public-event accounting reconciled 3014 accepted PRF reads across the 24 cases. Selected profiles do not close the full bank-conflict/source/retry product."
         }
       ],
       "required_interactions": [
         "Bank conflict degree \u00d7 source kind \u00d7 read-port count \u00d7 retry."
       ],
       "open": [
-        "Integrate bank arbitration and real PRF read ports into the core operand path; distinguish granted attempts from actual captured responses.",
+        "Qualify integrated bank reads, retained losers and constant/bypass paths across all required port/conflict/retry configurations; finite granted-event checks are not full coverage closure.",
         "Complete the original bank-conflict-degree \u00d7 source-kind \u00d7 read-port-count \u00d7 retry product in the integrated configurations and bind measured coverage to sources."
       ],
       "inapplicability_reason": null
@@ -141,13 +186,28 @@
           "kind": "assertion",
           "path": "cores/cpu14/verification/evidence/wave1.json",
           "detail": "Eight passing standalone delivery runs check partial capture, source generations, consumer kill/reuse and retained values. Complete integrated collector/recovery interactions remain open."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+          "detail": "Every ROB slot has three independently retained source captures and token-qualified routes. Namespace, physical index, producer generation and home qualify sources; killed or replaced consumers cancel retained routes."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_scalable_backend.sv",
+          "detail": "Execution and memory live-source values consume the collector captures; partial memory readiness is exported per source instead of waiting for the whole operand bundle."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave2.json",
+          "detail": "Eight focused fabric runs each passed partial capture, producer/consumer reuse and cancellation checks; integrated backend/core runs consumed retained source values with namespace/generation ownership. Complete captured-mask/wait/generation/squash coverage and formal closure remain open."
         }
       ],
       "required_interactions": [
         "Captured mask \u00d7 wait length \u00d7 producer generation \u00d7 squash."
       ],
       "open": [
-        "Connect collectors to actual core sources, issue and recovery with explicit namespace and granted-read response contracts.",
+        "Qualify actual collector-to-execution/memory ownership across all partial-capture, delayed-arrival, recovery and physical-slot reuse overlaps; complete reduced actual-RTL retention and generation proofs.",
         "Complete the original captured-mask \u00d7 wait-length \u00d7 producer-generation \u00d7 squash product, including integrated slot/physical reuse and pending delivery overlaps."
       ],
       "inapplicability_reason": null
@@ -171,13 +231,28 @@
           "kind": "source",
           "path": "cores/cpu14/verification/validation.md",
           "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+          "detail": "Actual routed values are retained until their configured local/remote capture edge. Both latencies are at least one cycle; directed remote links have bounded admission and source issue waits for visible capture."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/wave2-contract.md",
+          "detail": "All modes use the registered delivery path; timing is not asserted equivalent to the immutable wave-one core. Complete chain/latency/unit interaction and timing qualification remains open."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave2.json",
+          "detail": "Focused fabric runs checked configured capture deadlines and cancellation at local/remote latencies through 3/5 cycles; actual-core cases observed and reconciled 5410 local and 916 remote routes. The full chain-length/selected-unit timing product and physical timing qualification remain open."
         }
       ],
       "required_interactions": [
         "Local/remote \u00d7 chain length \u00d7 latency \u00d7 selected unit."
       ],
       "open": [
-        "Implement scheduled local/remote operand delivery with real configurable transfer latency and selected-unit consumption timing.",
+        "Extend finite admitted-route timing checks to the full serial-chain, placement and selected-unit experiment set, including contention and cancellation with no hidden zero-latency path.",
         "Complete the original local/remote \u00d7 chain-length \u00d7 latency \u00d7 selected-unit product using an independent delivery-time checker."
       ],
       "inapplicability_reason": null
@@ -195,19 +270,34 @@
         {
           "kind": "source",
           "path": "cores/cpu14/verification/contract.md",
-          "detail": "Wave one explicitly excludes deterministic readiness promises and arbitrary delayed collector responses; integration remains open."
+          "detail": "The preserved wave-one contract excludes deterministic readiness promises and arbitrary delayed collector responses; those exclusions describe the earlier standalone implementation."
         },
         {
           "kind": "source",
           "path": "cores/cpu14/verification/validation.md",
           "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/wave2-contract.md",
+          "detail": "Wave two implements deterministic data-route promises only after an accepted durable write or granted PRF read supplies actual data. A route arrives at its promised capture edge or reports cancellation; unfinished ALU/load completion and uncertain cache hits are not predicted."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+          "detail": "The route monitor checks identity, value and promised capture/cancellation against independently retained event obligations. The broader original speculative wakeup requirement remains open."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave2.json",
+          "detail": "The published finite fabric/backend/core campaign checks available-data route arrival or explicit cancellation, and the exact CPU14_FABRIC_PROMISE_TIMING negative was detected. This contribution does not predict unfinished ALU/load completion or close the broader speculative wakeup requirement."
         }
       ],
       "required_interactions": [
         "Wake kind \u00d7 expected arrival \u00d7 route grant \u00d7 cancel."
       ],
       "open": [
-        "Implement deterministic wakeup promises tied to guaranteed routes/arrival or explicit cancellation and replay; preserve separate variable-latency behavior.",
+        "Extend the implemented available-data route promises to the full original deterministic/speculative wakeup contract, including arbitration/placement changes and guaranteed delivery or cancellation/replay. Unfinished variable-latency results remain unpredicted.",
         "Complete the original wake-kind \u00d7 expected-arrival \u00d7 route-grant \u00d7 cancel product, including uncertain load responses and changed consumer placement."
       ],
       "inapplicability_reason": null
@@ -240,14 +330,29 @@
         {
           "kind": "assertion",
           "path": "cores/cpu14/verification/evidence/wave1.json",
-          "detail": "Eight passing standalone delivery runs check retained writeback, pressure, age/generation rejection, durable-write busy clear and same-edge duplicates. Actual core PRF/busy-map integration remains open."
+          "detail": "Eight passing standalone delivery runs check retained writeback, pressure, age/generation rejection, durable-write busy clear and same-edge duplicates. That wave-one certificate does not qualify the later integrated core PRF/busy-map path."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+          "detail": "Eight producer inputs each have a two-entry queue feeding two retained output slots. Ingress buffering is distinct from durable acceptance; killed, stale and duplicate results do not write."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_scalable_backend.sv",
+          "detail": "Only owner-qualified durable outputs clear destination busy state, complete the ROB owner and drive atomic PRF replica writes. Age-selected recovery filters same-edge killed outputs before acceptance."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave2.json",
+          "detail": "Eight backend runs passed ingress-versus-durable ownership, 680 held writeback cycles, 1655 held-offer checks, populated completion reset and killed-result cancellation; the CPU14_W2_BACKEND_EARLY_BUSY_CLEAR negative was detected. Full pressure/killed-subset/delay/reuse qualification remains open."
         }
       ],
       "required_interactions": [
         "Producer set \u00d7 write-port pressure \u00d7 killed subset \u00d7 delay."
       ],
       "open": [
-        "Integrate staged writeback with the actual PRF write ports, physical namespaces, forwarding and busy map; the central core still uses its inherited single-result path.",
+        "Qualify integrated producer queues, retained outputs, bank-limited durable writes and busy-map/replica updates across complete pressure/recovery/reuse combinations, including surviving older obligations.",
         "Complete the original producer-set \u00d7 write-port-pressure \u00d7 killed-subset \u00d7 delay product and full squash/reuse overlaps with one durable write per owner."
       ],
       "inapplicability_reason": null
@@ -271,13 +376,28 @@
           "kind": "source",
           "path": "cores/cpu14/verification/validation.md",
           "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+          "detail": "Two actual read replicas per home/namespace/bank receive each accepted durable destination write atomically. Integer x0 is constant and FP f0 remains ordinary storage; banked/clustered durable arbitration enforces one write per home/namespace/bank."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+          "detail": "Independent source/route and write-event accounting checks public delivery behavior and replica-write observations; the complete original collision/broadcast/generation product remains open."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave2.json",
+          "detail": "The passing backend runs reconciled 6889 durable destination writes and 13778 replica writes; actual-core runs reconciled 4660 writes and 9320 replica writes. The exact CPU14_W2_REPLICA_MASK negative was detected. These finite observations do not close every collision/broadcast/generation combination."
         }
       ],
       "required_interactions": [
         "Bank/replica \u00d7 read/write collision \u00d7 broadcast mask \u00d7 generation."
       ],
       "open": [
-        "Implement banked/replicated PRF copies, accepted-write distribution, read collision policy and conflict replay in the actual execution path.",
+        "Qualify all actual PRF replicas, accepted-write distribution and read/write conflict behavior under simultaneous routes, recovery and generation reuse; complete independent consistency and bounded formal evidence.",
         "Complete the original bank/replica \u00d7 read/write-collision \u00d7 broadcast-mask \u00d7 generation product with an independent replica-consistency scoreboard."
       ],
       "inapplicability_reason": null
@@ -301,13 +421,28 @@
           "kind": "source",
           "path": "cores/cpu14/verification/validation.md",
           "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_scalable_backend.sv",
+          "detail": "Clustered ALU/control/memory placement implements least-unissued-occupancy balancing with token-parity ties, or preference for the first source home when that source is used and is not integer x0. Fixed-unit operations retain compatible homes; owner placement is not migrated after rename."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/wave2-contract.md",
+          "detail": "The implemented first-source-locality policy is explicit; complete asymmetric-load, unit-unavailability, critical-chain and fairness qualification remains open."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave2.json",
+          "detail": "Both cluster-balance and first-source-locality profiles passed both backend seeds; eight clustered actual-core cases passed architectural equivalence and legal placement. Backend observations include 1896 balanced and 762 locality choices. Complete skew/unavailable-unit and starvation/fairness qualification remains open."
         }
       ],
       "required_interactions": [
         "Policy \u00d7 load skew \u00d7 producer location \u00d7 critical-chain/independent stream."
       ],
       "open": [
-        "Implement compatible cluster steering, queue balancing, producer locality, route availability and starvation prevention.",
+        "Qualify implemented queue-balance and first-source-locality steering under asymmetric compatible-unit availability, persistent load skew and long dependency chains; demonstrate starvation bounds under stated fairness assumptions.",
         "Complete the original policy \u00d7 load-skew \u00d7 producer-location \u00d7 critical-chain/independent-stream product with explicit fairness checks."
       ],
       "inapplicability_reason": null
@@ -331,13 +466,33 @@
           "kind": "source",
           "path": "cores/cpu14/verification/validation.md",
           "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_memory_pipeline.sv",
+          "detail": "Wave two adds physically compact token-owned LSQ slots, actual selected AGU mux/adder lanes, independent store-data lanes and a bounded translation FIFO. Oldest-first admission preserves older-store visibility and public events count accepted stage transfers."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_scalable_core.sv",
+          "detail": "Cache line/MSHR capacities remain real parameters. The inherited service retains one MMU request/response port and one lower physical transport; extra AGUs do not assert extra translation or external-memory throughput."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_memory_pipeline_tb.sv",
+          "detail": "The independent byte-address/token oracle exercises finite AGU/store/LSQ/translation pressure, held offers and identity-preserving drainage. It does not close independent DTLB/search/cache-bank/MSHR interaction qualification."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave2.json",
+          "detail": "Four memory runs at two physical capacity profiles passed 23312 independent checks, including real AGU/store-data/LSQ/translation-queue saturation and held-offer drainage. Actual-core runs reconciled 988 AGU, 350 store-data, 988 service-translation and 602 cache acceptances. Independent DTLB/search/cache-bank/MSHR interaction closure remains open."
         }
       ],
       "required_interactions": [
         "Limiting resource \u00d7 load/store mix \u00d7 page hit/miss \u00d7 retry."
       ],
       "open": [
-        "Scale AGUs together with DTLB, LSQ-search, cache-bank and MSHR capacity and preserve complete identity/permission ownership through backpressure.",
+        "Extend finite AGU/store-lane/compact-LSQ/translation-queue pressure checks to independent DTLB-port, LSQ-search, cache-bank and MSHR saturation, page permissions and all relevant response/backpressure overlaps. Retain the documented single-MMU/single-lower-transport boundary.",
         "Complete the original limiting-resource \u00d7 load/store-mix \u00d7 page-hit/miss \u00d7 retry product and identify measured end-to-end bottlenecks."
       ],
       "inapplicability_reason": null
@@ -355,19 +510,39 @@
         {
           "kind": "source",
           "path": "cores/cpu14/rtl/cpu14_core.sv",
-          "detail": "The inherited central LSQ/service wiring preserves the baseline memory path; clustered store address/data delivery is not present."
+          "detail": "The preserved wave-one core retains inherited central LSQ/service wiring; clustered store address/data delivery is absent from that earlier implementation."
         },
         {
           "kind": "source",
           "path": "cores/cpu14/verification/validation.md",
           "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_scalable_backend.sv",
+          "detail": "Banked/clustered collector values feed memory address and store-data readiness independently; integer bases and FP/integer store data retain their distinct source namespaces."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_lsq_wave2.sv",
+          "detail": "Explicit finite capture inputs join store halves while retaining exact youngest-older byte forwarding and replay. External store authorization requires the ROB head; physical transfer precedes completion/retirement and is not gated by commit_ready_i."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_memory_pipeline_tb.sv",
+          "detail": "Independent byte-age and side-effect checks exercise address-first/data-first capture, FP store-data namespace, partial/full forwarding, snoop ordering and non-head store suppression; the complete cluster/coherence interaction product remains open."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave2.json",
+          "detail": "Four memory runs passed both readiness orders, 68 partial-forwarding and four full-forwarding cases, exact byte-age ownership and snoop ordering. Actual-core runs observed 360 store-address acceptances before data readiness and independently authorized 336 physical stores at the architectural head. Physical writes precede retirement; the full cluster/coherence/visibility product remains open."
         }
       ],
       "required_interactions": [
         "Address/data cluster pair \u00d7 readiness order \u00d7 load overlap \u00d7 coherence event."
       ],
       "open": [
-        "Implement split store-address and store-data delivery across clusters while preserving byte forwarding, probe ordering and commit-only visibility.",
+        "Qualify independently captured store halves across all producer/consumer cluster pairs, byte overlaps and competing probes. Relate the inherited head-authorization rule to the original architectural visibility obligation under commit stalls, faults, coherence and reset.",
         "Complete the original address/data-cluster-pair \u00d7 readiness-order \u00d7 load-overlap \u00d7 coherence-event product in the integrated core."
       ],
       "inapplicability_reason": null
@@ -396,13 +571,33 @@
           "kind": "assertion",
           "path": "cores/cpu14/verification/evidence/wave1.json",
           "detail": "Six passing central backend runs supply narrower lifetime/replay/recovery-priority evidence. They do not cover the original scaled multi-load, store/coherence and same-cycle recovery product."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_scalable_backend.sv",
+          "detail": "The oldest accepted branch redirect competes by age with LSQ replay; retiring fault/serial flush takes priority. Same-edge killed durable writes are filtered while older results retain obligations."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_memory_pipeline.sv",
+          "detail": "Registered ROB liveness feeds compact LSQ replay without a combinational recovery mask. Held translation/cache offers retain old token identity after logical owner cancellation."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_memory_pipeline_tb.sv",
+          "detail": "The focused independent oracle includes simultaneous resolving-store translation and wrong-load return, oldest-line-reader snoop recovery, killed-offer drainage and slot reuse; full combined load-merge/branch/commit qualification remains open."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave2.json",
+          "detail": "Every one of eight backend runs passed both branch/replay age orders and a precise head-fault race; four memory runs passed simultaneous resolving-store/wrong-load-return, oldest-reader snoop recovery and killed-offer reuse/drain cases. Full combined miss-merge/store/return/branch/commit interaction coverage remains open."
         }
       ],
       "required_interactions": [
         "Recovery-event combination \u00d7 age ordering \u00d7 queue pressure \u00d7 completed mask."
       ],
       "open": [
-        "Define and implement unified age priority across scaled load merging, store violations, returns, branches and commit while retaining surviving cache/writeback obligations.",
+        "Qualify the implemented age-priority and durable-write filtering across the full combined load-merge, store-violation, return, branch and commit event space while preserving all surviving cache/writeback obligations.",
         "Complete the original recovery-event-combination \u00d7 age-ordering \u00d7 queue-pressure \u00d7 completed-mask product with an independent memory/recovery oracle."
       ],
       "inapplicability_reason": null
@@ -420,7 +615,7 @@
         {
           "kind": "source",
           "path": "cores/cpu14/tb/cpu14_tb.sv",
-          "detail": "Actual-core interpreter/byte-memory smoke varies fusion/cache modes and retirement backpressure; the declared finite wave-one runs passed; see the source-bound certificate and validation report. Banked/clustered modes are not implemented."
+          "detail": "Actual-core interpreter/byte-memory smoke varies fusion/cache modes and retirement backpressure; the declared finite wave-one runs passed; see the source-bound certificate and validation report. That wave-one fixture checks the earlier centralized core only."
         },
         {
           "kind": "source",
@@ -431,13 +626,28 @@
           "kind": "assertion",
           "path": "cores/cpu14/verification/evidence/wave1.json",
           "detail": "Four passing actual-core runs at widths four/six and seeds 1/42 check 32 feature/backpressure cases and 6720 retirement records, including 32 terminal traps. No banked/clustered mode or cross-mode performance closure is claimed."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_scalable_tb.sv",
+          "detail": "Actual-core fixtures declare identical programs/inputs across centralized, banked and clustered modes, with an independent interpreter/byte-memory oracle and public accepted-event accounting. The source-bound finite wave-two execution gate passed; broader full-stage qualification remains open."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/wave2-interface.md",
+          "detail": "Accepted rename, issue, routes, durable completions, writes, memory-stage transfers and retirements are distinct observations. Activity counts are not silicon timing, area, power or sustained-IPC evidence."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave2.json",
+          "detail": "Two passing actual-core runs covered 24 mode/steering/pressure cases, 5568 retirement records including 24 terminal traps, 24 final CSR checks and 22 bit-exact comparisons against the corresponding seed baseline. Public delivery/memory counters reconciled actual accepted events. Broader workload/configuration/allowed-outcome qualification remains open."
         }
       ],
       "required_interactions": [
         "Configuration \u00d7 workload dependency class \u00d7 operand-source distribution."
       ],
       "open": [
-        "Implement real banked and clustered modes and compare identical architectural traces and allowed outcomes against the centralized reference.",
+        "Broaden the published finite centralized/banked/clustered architectural comparisons and accepted-event counter reconciliation to the complete original workload, configuration and allowed-outcome space.",
         "Complete the original configuration \u00d7 workload-dependency-class \u00d7 operand-source-distribution product and reconcile actual issue/read/retry/transfer/retirement activity."
       ],
       "inapplicability_reason": null
@@ -466,13 +676,33 @@
           "kind": "assertion",
           "path": "cores/cpu14/verification/evidence/wave1.json",
           "detail": "Eight passing standalone delivery runs include populated-queue reset, partial collector kill and generation reuse. Complete reset/quiesce across integrated routing and coherent obligations remains open."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+          "detail": "Joint reset clears speculative collectors and retained routes; normal recovery cancels killed consumer routes while surviving owners retain captures."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+          "detail": "Joint reset clears local completion queues and retained output slots; source identity/recovery checks govern normal stale or killed traffic."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_memory_pipeline_tb.sv",
+          "detail": "The focused memory reset test discards local queued speculation and rejects an old response against a different new token. It does not qualify warm-reset token reuse or accepted external coherent transactions surviving outside the reset domain."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave2.json",
+          "detail": "Eight focused fabric runs include populated route reset/reuse; all eight backend runs include completion reset/cancellation and the four clustered backend runs include populated remote-route reset/cancellation. Four memory runs reject an old response against a different new token. Warm-reset token reuse and externally surviving coherent obligations remain open."
         }
       ],
       "required_interactions": [
         "Occupied structure \u00d7 accepted transfer \u00d7 reset type \u00d7 stale response."
       ],
       "open": [
-        "Integrate reset and quiesce across partial collectors, remote transfers, stalled durable writes and accepted coherent transactions.",
+        "Extend local joint-reset and different-token stale-response checks to complete reset/quiesce behavior, warm-reset token reuse, partial routes/stalled durable writes and accepted coherent transactions surviving outside the reset domain.",
         "Complete the original occupied-structure \u00d7 accepted-transfer \u00d7 reset-type \u00d7 stale-response product, preserving committed memory obligations."
       ],
       "inapplicability_reason": null
@@ -501,11 +731,26 @@
           "kind": "assertion",
           "path": "cores/cpu14/verification/evidence/wave1.json",
           "detail": "The published wave-one gate passed 18 positive runs, five exact checker negatives and eight strict RTL lint profiles. It explicitly retains stage_graduation=open and verification_closure=not_claimed; full inherited/stage qualification remains open."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/wave2-sources.json",
+          "detail": "The finite wave-two manifest declares implementation, independent checkers, build/lint/run inventory and exact checker-negative expectations. The complete declared gate passed with 22 positive runs and 11 exact checker negatives; that finite milestone does not grant stage graduation."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/wave2-contract.md",
+          "detail": "Wave two is an implementation/evidence milestone with explicit mode, readiness, resource and memory-authorization boundaries. Original stage requirements and full wave-three qualification remain open."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave2.json",
+          "detail": "The published wave-two certificate records 22 passing positive runs, 11 exact checker negatives, six native build tiers, five strict RTL lint profiles and 50 bound inputs, with 90 archived execution files. It explicitly retains stage_graduation=open and verification_closure=not_claimed; original full-stage qualification is not closed."
         }
       ],
       "required_interactions": [],
       "open": [
-        "Extend the published finite wave-one evidence to the complete CPU14 stage; the recorded wave pass does not satisfy this graduation requirement.",
+        "Extend the published wave-one and wave-two evidence to the complete CPU14 stage; the passing finite engineering milestones do not satisfy this graduation requirement.",
         "Implement and execute the full original recovery/graduation section, inherited CPU13 suites, complete stage coverage and UVM obligations, adversarial checker negatives and reduced actual-RTL formal safety/reachability/liveness cases with explicit bounds and fairness assumptions."
       ],
       "inapplicability_reason": null

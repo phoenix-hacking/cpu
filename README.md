@@ -32,7 +32,7 @@ The UVM covergroup results are **68/68** for CPU1, **69/70** for CPU2, **62/80**
 
 **CPU13 has completed its declared finite curriculum qualification.** Its [validation record](cores/cpu13/validation.md) records the full campaign, positive coverage, bounded proofs, supplemental fusion guards and source-bound aggregate gate.
 
-**CPU14 has an executable first wave of its three-wave implementation plan.** Its centralized core supports six-wide rename and retirement while retaining four-wide decode and the existing execution ports. Separate bank-arbitration, operand-collector and staged-writeback modules have independent tests; core integration belongs to wave two. The [CPU14 validation record](cores/cpu14/verification/validation.md) defines the measured first-wave scope. All original CPU14 graduation requirements remain open. One completed engineering wave does not represent a measured percentage of verification closure.
+**CPU14 has completed two of its three engineering waves.** The new integrated core supports centralized, banked and clustered operand delivery, two placement policies, replicated PRFs, retained completion queues and finite address/store-data/LSQ/translation resources. The second-wave campaign passed 22 positive runs, 11 exact checker negatives and 5 strict RTL lint profiles. The [CPU14 wave-two validation record](cores/cpu14/verification/validation-wave2.md) states the measured scope and remaining single-MMU/transport and qualification limits. The original centralized wave-one core and evidence remain reproducible. All original CPU14 graduation requirements remain open; completed engineering waves are not measured percentages of verification closure.
 
 **CPUs15–28 have individual lessons and verification suite specifications; their RTL and executable suites remain planned.** A plan is never recorded as a passing test. Requesting an unimplemented CPU through `make test CPU=N` fails explicitly. Exercising a named scenario does not establish every coverage bin or formal property in its graduation specification.
 
@@ -94,7 +94,10 @@ make graduation CPU=12
 make graduation CPU=13
 make regress-all
 
-# Execute CPU14's bounded first wave; full CPU14 graduation remains open.
+# Execute CPU14's integrated second wave; complete-stage graduation remains open.
+make bootstrap14 CPU=14
+make wave2 CPU=14 JOBS=1
+# Reproduce the preserved first-wave reference and components.
 make wave1 CPU=14 JOBS=1
 python3 tools/cpu14-wave1.py validate
 
@@ -171,7 +174,7 @@ Use the [assessment rubric](docs/assessment.md). Bigger queues and wider issue a
 | `cores/cpuNN/validation.md` | Measured results and remaining verification/qualification work |
 | `cores/cpu04/firmware/`, `cores/cpu05/firmware/` | Executed platform demonstrations and source/image/DTB provenance |
 | `cores/cpu05/verification/vectors/fp/` | Pinned independent FP golden inputs and upstream license notices |
-| `cores/cpuNN/verification/sources.json` | CPU5–CPU14 ordered sources, executable campaigns and acceptance thresholds; CPU14 is explicitly partial |
+| `cores/cpuNN/verification/sources.json` | CPU5–CPU14 ordered sources, executable campaigns and acceptance thresholds; CPU14 is explicitly partial and adds `wave2-sources.json` for integration |
 | `shared/rtl/` | Reused RV32I decoder and ALU |
 | `verification/` | Cross-curriculum verification policy and the 28-stage suite index |
 | `docs/` | Getting started, architecture, history, verification and source interpretation |

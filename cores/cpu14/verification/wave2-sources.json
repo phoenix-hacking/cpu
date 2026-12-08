@@ -1,0 +1,916 @@
+{
+  "schema_version": 1,
+  "cpu": 14,
+  "wave": 2,
+  "scope": "Integrated banked/clustered operand and staged completion paths with bounded memory resources; full stage qualification remains open.",
+  "evidence_inputs": [
+    "cores/cpu14/verification/wave2-contract.md",
+    "cores/cpu14/verification/wave2-interface.md",
+    "tools/test-cpu14-wave2.py",
+    "tools/bootstrap-cpu14.sh",
+    "tools/requirements-linux-x86_64.txt"
+  ],
+  "wave_milestones": [
+    "W2-integrated-collection-and-banking",
+    "W2-retained-durable-completion",
+    "W2-cluster-placement-and-routes",
+    "W2-guaranteed-data-route-promises",
+    "W2-bounded-memory-stages",
+    "W2-cross-mode-architectural-and-counter-comparison"
+  ],
+  "tiers": {
+    "core6": {
+      "group": "core",
+      "top": "cpu14_scalable_tb",
+      "parameters": {
+        "WIDTH": 6,
+        "ENTRIES": 16
+      },
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_scalable_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_wave2.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu14/rtl/cpu14_frontend.sv",
+        "cores/cpu14/rtl/cpu14_scalable_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+        "cores/cpu14/tb/cpu14_scalable_tb.sv"
+      ],
+      "marker": "CPU14_W2_CORE_PASS",
+      "exact": {
+        "width": 6,
+        "tests": 12,
+        "events": 2784,
+        "modes": 7,
+        "policies": 3,
+        "stalls": 3,
+        "csr_checks": 12,
+        "comparisons": 11,
+        "stores": 168,
+        "loads": 300,
+        "branches": 300,
+        "fp": 60,
+        "mdu": 12,
+        "pressure_cases": 6
+      },
+      "minimum": {
+        "bus_checks": 1,
+        "wide_dispatch": 1,
+        "wide_retire": 1,
+        "held": 1,
+        "fused": 1,
+        "hits": 1,
+        "fabric_checks": 1,
+        "memory_stage_checks": 1,
+        "cluster_checks": 1,
+        "partial_stores": 1,
+        "reads": 1,
+        "routes": 1,
+        "local_routes": 1,
+        "remote_routes": 1,
+        "writes": 1,
+        "replica_writes": 1,
+        "agu": 1,
+        "store_data": 1,
+        "translations": 1,
+        "cache": 1
+      }
+    },
+    "backend6": {
+      "group": "backend",
+      "top": "cpu14_scalable_backend_tb",
+      "parameters": {
+        "WIDTH": 6,
+        "ENTRIES": 16,
+        "INTEGER_REGS": 48,
+        "FP_REGS": 48
+      },
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_scalable_backend.sv",
+        "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+        "cores/cpu14/tb/cpu14_scalable_backend_tb.sv"
+      ],
+      "marker": "CPU14_W2_BACKEND_PASS",
+      "exact": {
+        "width": 6,
+        "fault_lanes": 63,
+        "prefixes": 127,
+        "scenarios": 4095,
+        "priorities": 3,
+        "wb_reset": 1,
+        "wb_cancel": 1
+      },
+      "minimum": {
+        "checks": 10000,
+        "allocations": 501,
+        "retired": 401,
+        "wide_dispatch": 1,
+        "wide_retire": 1,
+        "integer_exhaustion": 1,
+        "fp_exhaustion": 1,
+        "stale": 1,
+        "recoveries": 11,
+        "killed": 11,
+        "held": 1,
+        "result_conflicts": 1,
+        "inclusive_replays": 1,
+        "replay_descendants": 2,
+        "fabric_checks": 1,
+        "ingress": 1,
+        "wb_holds": 1,
+        "held_offer_checks": 1,
+        "placement_checks": 1,
+        "reads": 1,
+        "routes": 1,
+        "writes": 1,
+        "replica_writes": 1
+      }
+    },
+    "memory-small": {
+      "group": "memory",
+      "top": "cpu14_memory_pipeline_tb",
+      "parameters": {
+        "ENTRIES": 8,
+        "LSQ_ENTRIES": 4,
+        "AGU_PORTS": 2,
+        "STORE_DATA_PORTS": 1,
+        "XLATE_DEPTH": 2
+      },
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_wave2.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline.sv",
+        "cores/cpu14/tb/cpu14_memory_pipeline_tb.sv"
+      ],
+      "marker": "CPU14_MEMORY_PIPELINE_PASS",
+      "exact": {
+        "rob": 8,
+        "lsq": 4,
+        "agus": 2,
+        "store_ports": 1,
+        "xlate_depth": 2,
+        "resources": 1,
+        "split": 2,
+        "recovery": 4,
+        "serial": 2,
+        "held": 1,
+        "permissions": 1,
+        "random": 16,
+        "reset_drain": 1
+      },
+      "minimum": {
+        "checks": 2000,
+        "issues": 1,
+        "results": 1,
+        "partial": 17,
+        "full_forward": 1,
+        "replay": 2,
+        "snoop_replays": 1,
+        "return_races": 1
+      }
+    },
+    "memory-wide": {
+      "group": "memory",
+      "top": "cpu14_memory_pipeline_tb",
+      "parameters": {
+        "ENTRIES": 12,
+        "LSQ_ENTRIES": 6,
+        "AGU_PORTS": 3,
+        "STORE_DATA_PORTS": 2,
+        "XLATE_DEPTH": 3
+      },
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_wave2.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline.sv",
+        "cores/cpu14/tb/cpu14_memory_pipeline_tb.sv"
+      ],
+      "marker": "CPU14_MEMORY_PIPELINE_PASS",
+      "exact": {
+        "rob": 12,
+        "lsq": 6,
+        "agus": 3,
+        "store_ports": 2,
+        "xlate_depth": 3,
+        "resources": 1,
+        "split": 2,
+        "recovery": 4,
+        "serial": 2,
+        "held": 1,
+        "permissions": 1,
+        "random": 16,
+        "reset_drain": 1
+      },
+      "minimum": {
+        "checks": 2000,
+        "issues": 1,
+        "results": 1,
+        "partial": 17,
+        "full_forward": 1,
+        "replay": 2,
+        "snoop_replays": 1,
+        "return_races": 1
+      }
+    },
+    "fabric-b1": {
+      "group": "operand",
+      "top": "cpu14_delivery_fabric_tb",
+      "parameters": {
+        "BANKS": 1
+      },
+      "sources": [
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/tb/cpu14_delivery_fabric_tb.sv"
+      ],
+      "marker": "CPU14_DELIVERY_FABRIC_PASS",
+      "exact": {
+        "cells": 7
+      },
+      "minimum": {
+        "checks": 200,
+        "reads": 30,
+        "bypass": 1,
+        "arrivals": 1,
+        "cancellations": 1,
+        "partial": 1,
+        "reuse": 1,
+        "resets": 2
+      }
+    },
+    "fabric-b4": {
+      "group": "operand",
+      "top": "cpu14_delivery_fabric_tb",
+      "parameters": {
+        "BANKS": 4
+      },
+      "sources": [
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/tb/cpu14_delivery_fabric_tb.sv"
+      ],
+      "marker": "CPU14_DELIVERY_FABRIC_PASS",
+      "exact": {
+        "cells": 7
+      },
+      "minimum": {
+        "checks": 200,
+        "reads": 30,
+        "bypass": 1,
+        "arrivals": 1,
+        "cancellations": 1,
+        "partial": 1,
+        "reuse": 1,
+        "resets": 2
+      }
+    }
+  },
+  "lint": [
+    {
+      "name": "core6",
+      "top": "cpu14_scalable_core",
+      "parameters": {
+        "WIDTH": 6
+      },
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_scalable_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_wave2.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu14/rtl/cpu14_frontend.sv",
+        "cores/cpu14/rtl/cpu14_scalable_core.sv"
+      ]
+    },
+    {
+      "name": "core4-tight",
+      "top": "cpu14_scalable_core",
+      "parameters": {
+        "WIDTH": 4,
+        "INTEGER_REGS": 40,
+        "FP_REGS": 40,
+        "BANKS": 2,
+        "LSQ_ENTRIES": 4,
+        "AGU_PORTS": 1,
+        "STORE_DATA_PORTS": 1,
+        "XLATE_DEPTH": 2,
+        "CACHE_LINES": 4,
+        "MSHRS": 2
+      },
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_scalable_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_wave2.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu14/rtl/cpu14_frontend.sv",
+        "cores/cpu14/rtl/cpu14_scalable_core.sv"
+      ]
+    },
+    {
+      "name": "core6-memory-wide",
+      "top": "cpu14_scalable_core",
+      "parameters": {
+        "WIDTH": 6,
+        "LSQ_ENTRIES": 12,
+        "AGU_PORTS": 3,
+        "STORE_DATA_PORTS": 2,
+        "XLATE_DEPTH": 3,
+        "CACHE_LINES": 16,
+        "MSHRS": 8
+      },
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_scalable_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_wave2.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu14/rtl/cpu14_frontend.sv",
+        "cores/cpu14/rtl/cpu14_scalable_core.sv"
+      ]
+    },
+    {
+      "name": "fabric-b1",
+      "top": "cpu14_delivery_fabric",
+      "parameters": {
+        "BANKS": 1
+      },
+      "sources": [
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv"
+      ]
+    },
+    {
+      "name": "fabric-b4",
+      "top": "cpu14_delivery_fabric",
+      "parameters": {
+        "BANKS": 4
+      },
+      "sources": [
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "name": "memory-small-seed-1",
+      "tier": "memory-small",
+      "seed": 1
+    },
+    {
+      "name": "memory-small-seed-42",
+      "tier": "memory-small",
+      "seed": 42
+    },
+    {
+      "name": "memory-wide-seed-1",
+      "tier": "memory-wide",
+      "seed": 1
+    },
+    {
+      "name": "memory-wide-seed-42",
+      "tier": "memory-wide",
+      "seed": 42
+    },
+    {
+      "name": "backend-central-seed-1",
+      "tier": "backend6",
+      "seed": 1,
+      "arguments": [
+        "+MODE=0",
+        "+STEERING=0",
+        "+READ_PORTS=2",
+        "+WRITE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=2",
+        "+REMOTE_PORTS=2"
+      ],
+      "exact": {
+        "mode": 0,
+        "steering": 0,
+        "route_reset": 0,
+        "route_cancel": 0
+      }
+    },
+    {
+      "name": "backend-central-seed-42",
+      "tier": "backend6",
+      "seed": 42,
+      "arguments": [
+        "+MODE=0",
+        "+STEERING=0",
+        "+READ_PORTS=2",
+        "+WRITE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=2",
+        "+REMOTE_PORTS=2"
+      ],
+      "exact": {
+        "mode": 0,
+        "steering": 0,
+        "route_reset": 0,
+        "route_cancel": 0
+      }
+    },
+    {
+      "name": "backend-banked-seed-1",
+      "tier": "backend6",
+      "seed": 1,
+      "arguments": [
+        "+MODE=1",
+        "+STEERING=0",
+        "+READ_PORTS=1",
+        "+WRITE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+REMOTE_PORTS=1"
+      ],
+      "exact": {
+        "mode": 1,
+        "steering": 0,
+        "route_reset": 0,
+        "route_cancel": 0
+      }
+    },
+    {
+      "name": "backend-banked-seed-42",
+      "tier": "backend6",
+      "seed": 42,
+      "arguments": [
+        "+MODE=1",
+        "+STEERING=0",
+        "+READ_PORTS=1",
+        "+WRITE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+REMOTE_PORTS=1"
+      ],
+      "exact": {
+        "mode": 1,
+        "steering": 0,
+        "route_reset": 0,
+        "route_cancel": 0
+      }
+    },
+    {
+      "name": "backend-cluster-balance-seed-1",
+      "tier": "backend6",
+      "seed": 1,
+      "arguments": [
+        "+MODE=2",
+        "+STEERING=0",
+        "+READ_PORTS=1",
+        "+WRITE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+REMOTE_PORTS=1"
+      ],
+      "exact": {
+        "mode": 2,
+        "steering": 0,
+        "route_reset": 1,
+        "route_cancel": 1
+      },
+      "minimum": {
+        "balanced_choices": 1
+      }
+    },
+    {
+      "name": "backend-cluster-balance-seed-42",
+      "tier": "backend6",
+      "seed": 42,
+      "arguments": [
+        "+MODE=2",
+        "+STEERING=0",
+        "+READ_PORTS=1",
+        "+WRITE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+REMOTE_PORTS=1"
+      ],
+      "exact": {
+        "mode": 2,
+        "steering": 0,
+        "route_reset": 1,
+        "route_cancel": 1
+      },
+      "minimum": {
+        "balanced_choices": 1
+      }
+    },
+    {
+      "name": "backend-cluster-locality-seed-1",
+      "tier": "backend6",
+      "seed": 1,
+      "arguments": [
+        "+MODE=2",
+        "+STEERING=1",
+        "+READ_PORTS=2",
+        "+WRITE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=3",
+        "+REMOTE_PORTS=2"
+      ],
+      "exact": {
+        "mode": 2,
+        "steering": 1,
+        "route_reset": 1,
+        "route_cancel": 1
+      },
+      "minimum": {
+        "locality_choices": 1
+      }
+    },
+    {
+      "name": "backend-cluster-locality-seed-42",
+      "tier": "backend6",
+      "seed": 42,
+      "arguments": [
+        "+MODE=2",
+        "+STEERING=1",
+        "+READ_PORTS=2",
+        "+WRITE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=3",
+        "+REMOTE_PORTS=2"
+      ],
+      "exact": {
+        "mode": 2,
+        "steering": 1,
+        "route_reset": 1,
+        "route_cancel": 1
+      },
+      "minimum": {
+        "locality_choices": 1
+      }
+    },
+    {
+      "name": "fabric-central-seed-1",
+      "tier": "fabric-b1",
+      "seed": 1,
+      "arguments": [
+        "+MODE=0",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=2"
+      ],
+      "exact": {
+        "mode": 0
+      }
+    },
+    {
+      "name": "fabric-central-seed-42",
+      "tier": "fabric-b1",
+      "seed": 42,
+      "arguments": [
+        "+MODE=0",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=2"
+      ],
+      "exact": {
+        "mode": 0
+      }
+    },
+    {
+      "name": "fabric-banked-seed-1",
+      "tier": "fabric-b1",
+      "seed": 1,
+      "arguments": [
+        "+MODE=1",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4"
+      ],
+      "exact": {
+        "mode": 1
+      }
+    },
+    {
+      "name": "fabric-banked-seed-42",
+      "tier": "fabric-b1",
+      "seed": 42,
+      "arguments": [
+        "+MODE=1",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4"
+      ],
+      "exact": {
+        "mode": 1
+      }
+    },
+    {
+      "name": "fabric-cluster-narrow-seed-1",
+      "tier": "fabric-b4",
+      "seed": 1,
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=3",
+        "+REMOTE_LATENCY=5"
+      ],
+      "exact": {
+        "mode": 2
+      }
+    },
+    {
+      "name": "fabric-cluster-narrow-seed-42",
+      "tier": "fabric-b4",
+      "seed": 42,
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=3",
+        "+REMOTE_LATENCY=5"
+      ],
+      "exact": {
+        "mode": 2
+      }
+    },
+    {
+      "name": "fabric-cluster-wide-seed-1",
+      "tier": "fabric-b4",
+      "seed": 1,
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=2"
+      ],
+      "exact": {
+        "mode": 2
+      }
+    },
+    {
+      "name": "fabric-cluster-wide-seed-42",
+      "tier": "fabric-b4",
+      "seed": 42,
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=2"
+      ],
+      "exact": {
+        "mode": 2
+      }
+    },
+    {
+      "name": "core6-seed-1",
+      "tier": "core6",
+      "seed": 1
+    },
+    {
+      "name": "core6-seed-42",
+      "tier": "core6",
+      "seed": 42
+    },
+    {
+      "name": "negative-memory-address",
+      "tier": "memory-small",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_ADDRESS_EVENT"
+      ],
+      "fatal_id": "CPU14_MEMORY_AGU_VALUE"
+    },
+    {
+      "name": "negative-memory-forward",
+      "tier": "memory-small",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_FORWARD_BYTE"
+      ],
+      "fatal_id": "CPU14_MEMORY_VALUE"
+    },
+    {
+      "name": "negative-fabric-value",
+      "tier": "fabric-b4",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_ROUTE_VALUE=1"
+      ],
+      "fatal_id": "CPU14_FABRIC_READ_VALUE"
+    },
+    {
+      "name": "negative-fabric-timing",
+      "tier": "fabric-b4",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_ROUTE_TIMING=1"
+      ],
+      "fatal_id": "CPU14_FABRIC_PROMISE_TIMING"
+    },
+    {
+      "name": "negative-backend-lifetime",
+      "tier": "backend6",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_LIFETIME"
+      ],
+      "fatal_id": "CPU14_W2_BACKEND_LIFETIME"
+    },
+    {
+      "name": "negative-backend-recovery",
+      "tier": "backend6",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_RECOVERY"
+      ],
+      "fatal_id": "CPU14_W2_BACKEND_RECOVERY_LEAK"
+    },
+    {
+      "name": "negative-backend-busy",
+      "tier": "backend6",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_BUSY"
+      ],
+      "fatal_id": "CPU14_W2_BACKEND_EARLY_BUSY_CLEAR"
+    },
+    {
+      "name": "negative-core-architecture",
+      "tier": "core6",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_ARCH=1"
+      ],
+      "fatal_id": "CPU14_W2_ARCH_MISMATCH"
+    },
+    {
+      "name": "negative-integration-route",
+      "tier": "backend6",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_ROUTE"
+      ],
+      "fatal_id": "CPU14_W2_ROUTE_VALUE"
+    },
+    {
+      "name": "negative-integration-counter",
+      "tier": "backend6",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_COUNTER"
+      ],
+      "fatal_id": "CPU14_W2_FABRIC_COUNTER"
+    },
+    {
+      "name": "negative-integration-replica",
+      "tier": "backend6",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_REPLICA"
+      ],
+      "fatal_id": "CPU14_W2_REPLICA_MASK"
+    }
+  ]
+}

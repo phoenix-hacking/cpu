@@ -1,48 +1,79 @@
 # CPU14 — Six-wide scalable backend
 
-**Status: wave one of three is complete.** The published finite campaign passed 18 positive runs and five exact checker negatives across nine native build tiers, with eight strict RTL lint profiles. CPU14 remains an in-progress stage: all fourteen original verification requirements and the graduation requirement remain open. Prerequisite: [CPU13](../cpu13/README.md). Next: [CPU15](../cpu15/README.md).
+**Status: waves one and two of three are complete.** CPU14 remains an in-progress stage: all fourteen original verification requirements and the graduation requirement remain open. Prerequisite: [CPU13](../cpu13/README.md). Next: [CPU15](../cpu15/README.md).
 
-## Wave-one implementation
+The [three engineering waves](wave-plan.md) separate implementation and finite evidence from full-stage qualification. A completed wave is a bounded milestone, not a percentage of CPU correctness or full verification closure.
 
-The first of [three engineering waves](wave-plan.md) provides a centralized six-lane reference core and standalone operand-delivery foundations. A completed wave is a bounded milestone, not a percentage of CPU correctness or full-stage verification closure.
+## Wave-two implementation
 
-| Delivered source | Current boundary |
+The new `cpu14_scalable_core` connects banked operand delivery, staged completion and bounded memory admission to actual execution. The immutable wave-one core remains available as the earlier centralized implementation. The published wave-two finite campaign passed all 22 positive executions and 11 exact checker negatives. That milestone does not close the original stage requirements or grant graduation.
+
+| Delivered source | Implemented behavior |
 | --- | --- |
-| `cpu14_core`, `cpu14_backend` | Six dispatch/rename and retirement lanes by default; sixteen ROB entries; separate 48-entry integer and FP physical register files. A four-lane core reference configuration is also supported. |
-| `cpu14_frontend`, `cpu14_predictor` | Six-lane dispatch ownership and retirement training; four-instruction decode/cache producer feeding a sixteen-entry FIFO. |
-| `cpu14_bank_arbiter` | Per-bank bounded grants and round-robin arbitration for persistent operand requests. |
-| `cpu14_operand_collector` | Three independently captured sources per consumer, explicit granted-read responses, generation-qualified bypass, partial retention and token-qualified cancellation. |
-| `cpu14_writeback_queue` | Retained output queues, producer backpressure, stale-owner rejection, and busy clear only on a durable output handshake. |
+| `cpu14_scalable_core`, `cpu14_scalable_backend` | Six dispatch/rename and retirement lanes by default; centralized, banked and two-cluster delivery modes; compatible fixed execution homes; queue-balance or first-source-locality placement. Ordinary unit and memory operands come from per-source captures. |
+| `cpu14_delivery_fabric` | Separate integer and FP namespaces, banked PRF storage with two read replicas, bounded bank reads and remote transfers, three-source token-owned collectors, and explicit route launch, capture and cancellation events. Accepted writes update both replicas atomically. |
+| `cpu14_completion_buffer` | A two-entry queue for each of eight producer inputs and two retained output slots. Producer ingress buffers a result; only an accepted durable output completes its ROB owner, clears busy state and writes the PRF. |
+| `cpu14_memory_pipeline`, `cpu14_lsq_wave2` | Physically compact LSQ slots, selected AGU mux/adder lanes, independent store-data capture lanes and a bounded translation FIFO. Global serial ordering, exact byte forwarding, replay and held transport ownership remain explicit. |
 
-The actual core retains two ALUs among five execution request ports, centralized PRF reads, and one accepted result per cycle. The bank arbiter, operand collector and staged writeback queue are standalone test targets in this wave. They are not connected inside the core. Six-lane dispatch bursts and retirement capability do not imply sustained six-wide decode or six-wide issue.
+### Modes, ports and delivery timing
 
-CPU13's fusion and decoded-operation-cache controls remain available, with two original owners and retirement records for a fused pair and current authorized-byte/context checks for cached decode. Existing CPU11 memory, translation, cache and service machinery is reused at its original throughput. Earlier CPU sources are unchanged.
+Mode `0` provides centralized logical PRF reads, mode `1` applies bank limits at cluster zero, and mode `2` adds two-cluster placement and explicit remote transfers. Every mode uses the new registered collection and completion stages. Architectural results must agree across modes; timing is not asserted to match the earlier wave-one core.
 
-The [implementation contract](verification/contract.md), [interface reference](verification/interface.md), and [validation report](verification/validation.md) define the delivered boundary. The [published certificate](verification/evidence/wave1.json) binds all 23 accepted executions, tool/build identity and 47 source inputs; the [execution archive](verification/evidence/wave1-run.zip) preserves the recorded logs and receipts. The [requirement ledger](verification/requirements.json) records these finite contributions and remaining full-stage work without marking any original requirement checked.
+The default organization has four banks per home/namespace and two read replicas. Banked and clustered read limits are one or two reads per home/namespace/bank/cycle. Durable completion is limited to one or two outputs per cycle; banked and clustered modes also permit at most one write to each home/namespace/bank. Integer x0 is a constant, while FP f0 is ordinary storage. Mode, steering, port limits and route latencies are selected under reset and remain stable during a run.
 
-Each six-wide core seed completed eight feature/backpressure cases, 1,680 retirement records, twelve actual six-lane allocation bursts and 112 six-lane retirement bursts, with 52 fused execution requests and 98 accepted decoded-cache operations. Width-four and width-six runs together checked 6,720 retirement records, including 32 terminal EBREAK trap records. Backend and standalone delivery monitors performed 23,938,955 checks. These counts describe the finite functional campaign; they do not establish sustained six-IPC execution or integrated banked/clustered performance.
+In clustered mode ALU0, MDU and serial execution belong to cluster zero; ALU1 and FP execution belong to cluster one. ALU/control/memory owners choose a cluster at rename, using either the less occupied unissued cluster or the first source's home when that source is used and is not integer x0. Placement remains fixed for that dynamic owner, and held unit requests retain their payload. The fused immediate-only LUI/ADDI engine remains shared. The implementation still has two ALUs among five ordinary execution ports; six-lane rename and retirement do not imply six-wide decode or sustained six-wide execution.
 
-### Run the finite wave
+A route launches only after a granted PRF read or an accepted durable write supplies actual data. It retains that value and promises a capture edge using the configured local or remote latency, each at least one cycle. A killed or replaced consumer cancels the route explicitly. Execution waits until capture is visible. These are deterministic **data-route promises**; the implementation does not predict unfinished ALU/load completion or an uncertain cache hit. The broader speculative wakeup obligation in CPU14-V006 remains open.
 
-From the repository root:
+### Bounded memory and recovery
+
+The default memory pipeline contains eight LSQ entries, two actual AGU adders, one independent store-data lane and four queued translation requests. Oldest-first admission prevents a full compact LSQ from hiding an older ordinary store from a younger admitted load. Address and data can become ready independently through their collectors, preserving split-store assembly and exact byte-age forwarding.
+
+The inherited service has **one MMU request/response port and one lower physical transport**. Cache line and MSHR capacities remain real parameters, with defaults of eight and four. Additional AGUs provide address preparation capacity; they do not imply additional translation or external-memory transactions per cycle. Accepted stage events and resource pressure counters expose these bottlenecks.
+
+Stores use the inherited **head-authorization rule**: an irreversible write may be sent only when its ROB owner is the head and its address/data are ready. The physical write precedes completion/retirement and is not gated by `commit_ready_i`. Recovery chooses an age-qualified branch or LSQ replay cutoff before durable writes, discards killed speculative owners and preserves surviving obligations. Held killed translation/cache offers retain their original transport identity while draining.
+
+Joint reset clears speculative collector, completion and memory-admission state. The focused memory reset case rejects an old response against a **different new token**; it does not qualify warm-reset token reuse or coherent transactions that survive reset outside the reset domain. Those complete reset/quiesce obligations remain part of CPU14-V014 and wave three.
+
+### Published wave-two evidence
+
+The [implementation contract](verification/wave2-contract.md) and [observed interfaces](verification/wave2-interface.md) define the delivered boundary. The [source/run manifest](verification/wave2-sources.json) and [published certificate](verification/evidence/wave2.json) bind 22 passing positive executions, 11 exact checker negatives, six native build tiers, five strict RTL lint profiles and 50 inputs. The [execution archive](verification/evidence/wave2-run.zip) preserves 90 real compiler, lint and simulation logs/receipts. The [validation report](verification/validation-wave2.md) explains the measured results and scope; the [requirement ledger](verification/requirements.json) records these partial contributions with every original requirement still open.
+
+The two actual-core seeds completed 24 mode/steering/pressure cases and **5,568 retirement records, including 24 terminal traps**. Each seed made eleven bit-exact comparisons against its centralized baseline and checked twelve final CSR states. The actual cores observed 102 full-width allocation bursts, 314 full-width retirement bursts, 312 fused requests and 631 accepted decoded-cache operations across both seeds. They also exercised 916 remote operand routes and independently reconciled accepted delivery, writeback and memory traffic. These are finite functional observations, not sustained six-IPC or silicon timing/power measurements.
+
+Run focused groups from the repository root:
 
 ```sh
-make lint CPU=14
-make test CPU=14 JOBS=1
-make unit-test CPU=14 JOBS=1
-make wave1 CPU=14 JOBS=1
-python3 tools/coverage-audit.py --cpu 14 --validate-evidence
+python3 tools/cpu14-wave2.py lint
+python3 tools/cpu14-wave2.py test --group core --jobs 1
+python3 tools/cpu14-wave2.py test --group backend --jobs 1
+python3 tools/cpu14-wave2.py test --group operand --jobs 1
+python3 tools/cpu14-wave2.py test --group memory --jobs 1
 ```
 
-`test` runs the actual-core smoke group; `unit-test` runs the independent backend and operand-delivery groups. `wave1` binds the declared runs, strict lint, tool/build/source provenance and checker negatives, then runs the evidence-driver and curriculum checks. `regress CPU=14` names this same finite wave. Complete UVM/native coverage and full-stage graduation remain later-wave gates.
+The complete finite gate is `python3 tools/cpu14-wave2.py wave2 --jobs 1`; publishing its certificate also requires `--publish`. The gate requires the complete declared inventory and binds actual compiler, lint and simulation receipts to the tool identity and input contents. Use one native compiler worker to bound compile memory use. Metadata fixtures are separate from hardware execution evidence. Full inherited regression, UVM/native coverage and stage graduation are not supplied by this finite gate.
 
-Use one native compiler worker for these core builds to bound compile memory use. The actual-core fixture retains the default cache geometry and uses a separate one-word ADDI/BNE loop for repeatable decoded-cache hits. Its stalled cases first establish a full ROB and at least `WIDTH` queued operations through public observations, then require actual configured-width allocation and retirement. The [validation report](verification/validation.md) records the fixture findings, measured results and remaining scope.
+## Published wave-one foundation
 
-### Remaining waves
+Wave one supplied the centralized six-lane reference and standalone bank/collector/writeback foundations. Its published finite campaign passed 18 positive runs and five exact checker negatives across nine native build tiers, with eight strict RTL lint profiles.
 
-**Wave two** connects banking, collectors and staged writeback to actual core execution, introduces execution-port/cluster matching and steering, models local and remote delivery latency, and scales AGU/translation/LSQ/cache capacity with explicit backpressure.
+| Preserved source | Wave-one boundary |
+| --- | --- |
+| `cpu14_core`, `cpu14_backend` | Six dispatch/rename and retirement lanes by default, sixteen ROB entries, and separate 48-entry integer and FP PRFs; a four-lane reference configuration is also supported. |
+| `cpu14_frontend`, `cpu14_predictor` | Six-lane dispatch ownership and retirement training; a four-instruction decode/cache producer feeds a sixteen-entry FIFO. These frontend components are also retained by the scalable core. |
+| `cpu14_bank_arbiter`, `cpu14_operand_collector`, `cpu14_writeback_queue` | Standalone bounded arbitration, partial source capture and retained writeback foundations. The wave-one core uses centralized PRF reads and its original single-result acceptance path. |
 
-**Wave three** completes the original V001–V014 interaction matrices, centralized/banked/clustered architectural and counter comparisons, reset/quiesce obligations, inherited suites, UVM coverage, checker negatives and bounded formal qualification before stage graduation.
+CPU13's fusion and decoded-operation-cache controls remain available in both core implementations, preserving two original owners and retirement records for a fused pair and authorized-byte/context checks for cached decode. CPU1–CPU13 and the wave-one evidence-bound sources remain unchanged.
+
+The [wave-one contract](verification/contract.md), [interfaces](verification/interface.md), and [validation report](verification/validation.md) retain that milestone's exact scope. Its [certificate](verification/evidence/wave1.json) binds 23 accepted executions, tool/build identity and 47 source inputs; the [execution archive](verification/evidence/wave1-run.zip) preserves the real logs and receipts.
+
+Each six-wide core seed completed eight feature/backpressure cases, 1,680 retirement records, twelve actual six-lane allocation bursts and 112 six-lane retirement bursts, with 52 fused execution requests and 98 accepted decoded-cache operations. Width-four and width-six runs together checked 6,720 retirement records, including 32 terminal EBREAK trap records. Backend and standalone delivery monitors performed 23,938,955 checks. These are wave-one functional observations, not integrated banked/clustered performance measurements.
+
+The earlier finite gate remains reproducible with `python3 tools/cpu14-wave1.py wave1 --jobs 1`. Its certificate is preserved separately from wave-two evidence.
+
+## Remaining qualification
+
+The first two finite engineering milestones are published. Wave three must close the original V001–V014 interaction matrices, broaden architectural and counter comparisons across centralized/banked/clustered workloads, qualify reset/quiesce and accepted coherent obligations, run inherited suites and UVM coverage, and complete checker-negative and bounded actual-RTL formal obligations. No original verification row or graduation requirement is checked by implementation presence alone.
 
 The lesson below retains the complete CPU14 objective, including that remaining work.
 

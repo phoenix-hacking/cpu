@@ -2,7 +2,7 @@ SHELL := /bin/sh
 .DEFAULT_GOAL := help
 CPU ?= 1
 SEED ?= 1
-JOBS ?= 2
+JOBS ?= $(if $(filter 14,$(CPU_NUMBER)),1,2)
 MAX_DELAY ?= 7
 CPU13_WORKERS ?= 2
 CPU_NUMBER := $(patsubst 0%,%,$(CPU))
@@ -48,7 +48,8 @@ help:
 	@echo 'make regress CPU=11     Memory speculation, byte forwarding, replay and UVM'
 	@echo 'make regress CPU=12     Four-wide FTQ, prediction, prefetch and UVM'
 	@echo 'make regress CPU=13     Resume all fusion/cache and inherited canonical runs'
-	@echo 'make wave1 CPU=14       Verify the six-wide foundation and operand components'
+	@echo 'make wave1 CPU=14       Reproduce the preserved six-wide foundation'
+	@echo 'make wave2 CPU=14       Verify integrated banking, clusters and memory resources'
 	@echo 'make coverage CPU=2     Merge successful UVM coverage and annotate source'
 	@echo 'make report CPU=2       Record checked results and source/log hashes'
 	@echo 'make plan CPU=16        Read that CPU verification suite specification'
@@ -56,7 +57,7 @@ help:
 	@echo 'make coverage-audit     Audit every unique CPU requirement and open interaction'
 	@echo 'make graduation CPU=11  Require complete current evidence for every stage obligation'
 	@echo 'make qualification CPU=13  Execute and bind the complete finite CPU13 contract'
-	@echo 'CPU1 through CPU13 have executable suites. CPU14 wave one is partial; CPU15 onward remain planned.'
+	@echo 'CPU1 through CPU13 have executable suites. CPU14 engineering waves are partial; CPU15 onward remain planned.'
 bootstrap:
 	sh tools/bootstrap.sh
 ifeq ($(CPU_NUMBER),14)

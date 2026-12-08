@@ -1,6 +1,8 @@
 # CPU14 verification plan
 
-**Status:** planned; no CPU14 DUT or executed suite is claimed. [Lesson](README.md). Inherit [CPU13](../cpu13/verification.md), retaining centralized and partitioned backend configurations for architectural equivalence and performance ablation.
+**Status: wave one of three is complete.** Its [source-bound certificate](verification/evidence/wave1.json) records 18 positive runs, five exact checker negatives and eight strict RTL lint profiles. CPU14 remains in progress; all original CPU14-V001–V014 requirements and CPU14-G001 remain open. [Lesson](README.md). Inherit [CPU13](../cpu13/verification.md), retaining centralized and partitioned backend configurations for architectural equivalence and performance ablation.
+
+The finite first wave supplies a six-lane centralized reference and standalone bank/collector/writeback checks. It does not implement the banked/clustered core or close the complete stage obligations below. See the [wave plan](wave-plan.md), [contract](verification/contract.md), [validation report](verification/validation.md), and [requirement ledger](verification/requirements.json) for source contributions, execution status and remaining work. The original scenario rows and mandatory interaction products remain normative.
 
 ## Environment
 

@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "cpu": 14,
+  "wave": 1,
+  "scope": "Finite first-wave executable domains; none closes a complete CPU14 V/G requirement.",
+  "configuration_selection": "The four leaf parameter profiles are explicitly selected configurations, not a full cross of all bank/read/write counts.",
+  "seeds": [
+    1,
+    42
+  ],
+  "backend": {
+    "profiles": [
+      {
+        "width": 6,
+        "entries": 16,
+        "integer_registers": 48,
+        "fp_registers": 48
+      },
+      {
+        "width": 6,
+        "entries": 16,
+        "integer_registers": 40,
+        "fp_registers": 40
+      },
+      {
+        "width": 4,
+        "entries": 16,
+        "integer_registers": 40,
+        "fp_registers": 40
+      }
+    ],
+    "fault_lane_indices": "Every lane 0..WIDTH-1",
+    "accepted_prefix_lengths": "Every prefix 0..WIDTH",
+    "scenario_mask": 4095,
+    "priority_mask": 3,
+    "independent_oracle": "Program-order lifetime ledger with its own rename maps, owner tokens, architectural data and expected completion/recovery state."
+  },
+  "core": {
+    "widths": [
+      4,
+      6
+    ],
+    "entries": 16,
+    "fusion_enable": [
+      0,
+      1
+    ],
+    "opcache_enable": [
+      0,
+      1
+    ],
+    "retirement_backpressure": [
+      0,
+      1
+    ],
+    "cases_per_run": 8,
+    "retirements_per_case": 210,
+    "retirements_per_run": 1680,
+    "independent_oracle": "Unmodified cpu05_ref_pkg RV64 reference model at every architectural retirement, bit-exact retire-trace comparison against baseline, and independent physical memory/store checks.",
+    "isa_scope": "Directed integer/memory/branch program; full ISA/FP/privilege inheritance remains later-wave work.",
+    "cache_resident_loop": "A twelve-iteration ADDI/BNE loop in one 8-byte word exercises actual decoded-cache hits at the unchanged four-set/two-way geometry. The longer memory loop remains and can conflict in that cache. Per-mode hit and fusion requirements remain independent of architectural trace equality.",
+    "retirement_backpressure_semantics": "Unstalled cases accept retirement continuously. Stalled cases first hold retirement until at least cycle 256, an open eight-of-64-cycle release window, full ROB occupancy and at least WIDTH decoded-but-undispatched operations, bounded at 2048 cycles. The straight-line initial prefix makes this public-counter difference an exact queued-operation count. After this observed pressure precondition, the eight-of-64 cadence continues. Actual configured-width allocation and retirement are separately mandatory in every stalled case.",
+    "pressure_observations_per_run": 4
+  },
+  "collector": {
+    "configurations": [
+      {
+        "banks": 1,
+        "read_ports": 1,
+        "write_ports": 1
+      },
+      {
+        "banks": 2,
+        "read_ports": 1,
+        "write_ports": 2
+      },
+      {
+        "banks": 4,
+        "read_ports": 1,
+        "write_ports": 1
+      },
+      {
+        "banks": 4,
+        "read_ports": 2,
+        "write_ports": 2
+      }
+    ],
+    "axes": {
+      "consumers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "selected_source_kind": [
+        "zero",
+        "immediate",
+        "physical_register",
+        "bypass"
+      ],
+      "additional_wait_cycles_per_phase": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "kill": [
+        "none",
+        "partial_capture",
+        "held_complete"
+      ],
+      "producer_reuse": [
+        false,
+        true
+      ],
+      "bank_mapping": [
+        "same",
+        "spread"
+      ]
+    },
+    "cells_per_run": 1152,
+    "directed_cases": [
+      "Opportunistic bypass suppresses PRF reads",
+      "Consumer-slot reuse rejects old response and kill identities",
+      "Captured source is not reread after producer reuse"
+    ],
+    "independent_oracle": "External consumer/producer identity and value ledger, granted-transfer monitor, bank capacity and bounded-fairness checks.",
+    "axis_semantics": {
+      "consumers": "Number of active collector slots, not an exact physical-bank conflict degree. Each active consumer has three used source positions.",
+      "selected_source_kind": "Varies source position 1 only. Enum/log kind order is zero=0, immediate=1, physical_register=2, bypass=3. Source positions 0 and 2 remain physical-register sources.",
+      "additional_wait_cycles_per_phase": "The logged wait value is an offset. After initial source-0 capture, mismatching PRF responses are offered for wait+1 cycles. After all surviving packets complete, values are held under consumer backpressure for wait+1 additional cycles. Thus wait=0 still exercises one stale-response phase cycle and one held-output phase cycle; these are not total allocation-to-consumption latencies. Even offsets offer a wrong generation, odd offsets a wrong consumer token.",
+      "kill": "none=0; partial_capture=1 kills consumer 0 after its initial source-0 capture while other source positions remain pending; held_complete=2 kills consumer 0 after complete operands have been held and before consumption.",
+      "producer_reuse": "Controls early producer-index reuse for source position 0 of only those active consumers whose source 0 is already captured when consumer 0 first finishes that capture. At least consumer 0 qualifies. It does not require all active source-0 operands to have captured. After complete packet capture, underlying source data/generations are changed in both producer_reuse cases to check retained values and absence of rereads.",
+      "bank_mapping": "The logged spread value selects physical index (consumer*3+source)*BANKS for same=0 and consumer*3+source for spread=1. The collector maps physical indices modulo BANKS. With BANKS=1 both labels produce identical physical indices and map every source to bank 0; this profile supplies no distributed-bank evidence."
+    },
+    "cell_count_interpretation": "1152 is the executed Cartesian product of 6 consumer counts, 4 selected source kinds, 4 wait offsets, 3 kill labels, 2 early-reuse labels and 2 bank-mapping labels. These stimulus labels need not represent distinct effective bank patterns in every profile; in particular same/spread degenerates for BANKS=1.",
+    "monitor_counter_scope": "PASS counts come from the independent transaction/value monitor, not from numerical reconciliation with RTL debug counters. reads counts granted read attempts, including absent or mismatching responses; conflicts counts ungranted pending PRF-source cycles; captures counts observed PRF/bypass transfers, excluding constant capture at allocation. packets and partial count consumer-cycle observations rather than unique consumed packets, and held combines collector and writeback hold observations."
+  },
+  "writeback": {
+    "axes": {
+      "recovery": [
+        "none",
+        "exclusive_token_cut",
+        "inclusive_token_cut"
+      ],
+      "additional_output_delay_cycles": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "write_readiness": [
+        "all",
+        "rotating",
+        "seeded_with_bounded_full_ready"
+      ]
+    },
+    "cells_per_run": 36,
+    "directed_cases": [
+      "Held output stability",
+      "Duplicate arrival before write",
+      "Duplicate arrival on durable-write edge",
+      "Physical owner reuse rejects stale response",
+      "Flush and populated-queue reset"
+    ],
+    "independent_oracle": "External accepted-result ownership ledger, value model and durable-write/busy-clear comparison.",
+    "axis_semantics": {
+      "recovery": "none=0; exclusive_token_cut=1 removes tokens newer than the selected cutoff; inclusive_token_cut=2 also removes the cutoff token. The cutoff lies within the initially queued batch, so older surviving owners must drain.",
+      "additional_output_delay_cycles": "The logged delay value is an offset. All outputs remain blocked while the initial WRITE_PORTS*DEPTH entries fill the queues, then for delay+2 cycles while a second six-producer batch is pending. Thus delay=0 still includes two full-queue blocked cycles after initial fill; this is not a total output-stall duration.",
+      "write_readiness": "all=0 makes all output lanes ready during drain; rotating=1 makes one lane ready per cycle; seeded_with_bounded_full_ready=2 uses seeded masks and makes every lane ready at least every third drain cycle. With WRITE_PORTS=1, rotating and all have identical readiness behavior and do not establish distinct multiport routing behavior."
+    },
+    "cell_count_interpretation": "36 is the executed Cartesian product of 3 recovery labels, 4 delay offsets and 3 readiness labels. These labels need not describe distinct effective readiness patterns in every profile; all/rotating degenerates for WRITE_PORTS=1.",
+    "monitor_counter_scope": "writes counts independently checked accepted durable writes; pressure counts producer-cycle observations without input acceptance; duplicates counts accepted duplicate offers. These observations do not reconcile the RTL enqueue/write/discard debug counters, establish a physical PRF update, or qualify integrated busy-map behavior."
+  },
+  "checker_negatives": [
+    {
+      "argument": "+MUTATE_LIFETIME",
+      "fatal_id": "CPU14_BACKEND_LIFETIME"
+    },
+    {
+      "argument": "+MUTATE_RECOVERY",
+      "fatal_id": "CPU14_BACKEND_RECOVERY_LEAK"
+    },
+    {
+      "argument": "+MUTATE_ARCH=1",
+      "fatal_id": "CPU14_ARCH_MISMATCH"
+    },
+    {
+      "argument": "+NEG_LOST_SOURCE=1",
+      "fatal_id": "CPU14_OPERAND_VALUE"
+    },
+    {
+      "argument": "+NEG_EARLY_BUSY=1",
+      "fatal_id": "CPU14_EARLY_BUSY_CLEAR"
+    }
+  ],
+  "not_claimed": [
+    "Integrated banked or clustered CPU14 execution",
+    "Remote operand timing or speculative wake-up closure",
+    "Replicated PRF or steering closure",
+    "Complete inherited UVM/ISA/FP/privileged/coherence campaign",
+    "Formal proof or performance/timing graduation"
+  ]
+}

@@ -11,13 +11,34 @@
           "kind": "source",
           "path": "cores/cpu14/verification.md",
           "detail": "Atomic prefix/map checker preserves youngest-older sources and oldest-fault architectural boundary."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_backend.sv",
+          "detail": "Wave-one six-lane centralized rename/retirement implementation; the original stage obligation remains open."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_backend_tb.sv",
+          "detail": "Independent version/lifetime oracle and directed six-lane aliases, prefix, fault and recovery stimulus; the declared finite wave-one runs passed; see the source-bound certificate and validation report."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/validation.md",
+          "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave1.json",
+          "detail": "Six passing backend runs at widths four/six and 40/48-register profiles observed all per-width prefix lengths and fault lanes, resource shortage and recovery cases. This finite evidence does not close the original full interaction product."
         }
       ],
       "required_interactions": [
         "Accepted width 0\u20136 \u00d7 alias graph \u00d7 shortage \u00d7 fault lane."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Complete the original accepted-width 0\u20136 \u00d7 alias graph \u00d7 shortage \u00d7 fault-lane interaction product across qualified configurations; the finite wave-one cases do not close the whole product.",
+        "Complete full-stage coverage/formal evidence beyond the recorded wave-one runs, preserving ownership, atomic prefix acceptance and the oldest-fault architectural boundary."
       ],
       "inapplicability_reason": null
     },
@@ -30,13 +51,24 @@
           "kind": "source",
           "path": "cores/cpu14/verification.md",
           "detail": "Port-compatibility matching checker forbids duplicate grants/incompatible units; fair ready work eventually issues."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_backend.sv",
+          "detail": "Central reference retains five inherited execution request ports and two ALUs; no clustered-port matching closure is claimed."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/validation.md",
+          "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
         }
       ],
       "required_interactions": [
         "Ready set \u00d7 capability mask \u00d7 cluster \u00d7 grant age."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Integrate asymmetric execution ports and issue clusters with explicit capability and route constraints.",
+        "Complete the original ready-set \u00d7 capability-mask \u00d7 cluster \u00d7 grant-age interaction product and demonstrate grant uniqueness, compatibility and fairness."
       ],
       "inapplicability_reason": null
     },
@@ -49,13 +81,34 @@
           "kind": "source",
           "path": "cores/cpu14/verification.md",
           "detail": "Bank-resource checker counts actual reads and retains losing operands without false readiness."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_bank_arbiter.sv",
+          "detail": "Standalone per-bank bounded round-robin read arbitration; not connected to the core PRFs in wave one."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_operand_delivery_tb.sv",
+          "detail": "Independent bank-capacity/read-demand checker and source-kind/contention/retry fixtures; the declared finite wave-one runs passed; see the source-bound certificate and validation report."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/validation.md",
+          "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave1.json",
+          "detail": "Eight passing standalone delivery runs across four bank/read/write profiles check arbitration and actual granted-read demand. The components are not integrated into the core PRF path."
         }
       ],
       "required_interactions": [
         "Bank conflict degree \u00d7 source kind \u00d7 read-port count \u00d7 retry."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Integrate bank arbitration and real PRF read ports into the core operand path; distinguish granted attempts from actual captured responses.",
+        "Complete the original bank-conflict-degree \u00d7 source-kind \u00d7 read-port-count \u00d7 retry product in the integrated configurations and bind measured coverage to sources."
       ],
       "inapplicability_reason": null
     },
@@ -68,13 +121,34 @@
           "kind": "source",
           "path": "cores/cpu14/verification.md",
           "detail": "Captured-value/generation ledger ensures partial operands remain valid only for the owning instruction."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_operand_collector.sv",
+          "detail": "Standalone three-source token-owned collector retains partial captures and rejects mismatching response generations."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_operand_delivery_tb.sv",
+          "detail": "Independent retained-value/consumer-generation model covers partial capture, wait, kill and reuse fixtures; the declared finite wave-one runs passed; see the source-bound certificate and validation report."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/validation.md",
+          "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave1.json",
+          "detail": "Eight passing standalone delivery runs check partial capture, source generations, consumer kill/reuse and retained values. Complete integrated collector/recovery interactions remain open."
         }
       ],
       "required_interactions": [
         "Captured mask \u00d7 wait length \u00d7 producer generation \u00d7 squash."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Connect collectors to actual core sources, issue and recovery with explicit namespace and granted-read response contracts.",
+        "Complete the original captured-mask \u00d7 wait-length \u00d7 producer-generation \u00d7 squash product, including integrated slot/physical reuse and pending delivery overlaps."
       ],
       "inapplicability_reason": null
     },
@@ -87,13 +161,24 @@
           "kind": "source",
           "path": "cores/cpu14/verification.md",
           "detail": "Delivery-time checker verifies data arrives at the consume cycle and no hidden zero-latency path is assumed."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/wave-plan.md",
+          "detail": "Wave two schedules explicit cluster-local and remote transfer paths; no remote path is present in the central wave-one core."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/validation.md",
+          "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
         }
       ],
       "required_interactions": [
         "Local/remote \u00d7 chain length \u00d7 latency \u00d7 selected unit."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement scheduled local/remote operand delivery with real configurable transfer latency and selected-unit consumption timing.",
+        "Complete the original local/remote \u00d7 chain-length \u00d7 latency \u00d7 selected-unit product using an independent delivery-time checker."
       ],
       "inapplicability_reason": null
     },
@@ -106,13 +191,24 @@
           "kind": "source",
           "path": "cores/cpu14/verification.md",
           "detail": "Readiness promise implies guaranteed delivery or explicit cancellation/replay; no uncertain load wakes as an unconditional hit."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/contract.md",
+          "detail": "Wave one explicitly excludes deterministic readiness promises and arbitrary delayed collector responses; integration remains open."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/validation.md",
+          "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
         }
       ],
       "required_interactions": [
         "Wake kind \u00d7 expected arrival \u00d7 route grant \u00d7 cancel."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement deterministic wakeup promises tied to guaranteed routes/arrival or explicit cancellation and replay; preserve separate variable-latency behavior.",
+        "Complete the original wake-kind \u00d7 expected-arrival \u00d7 route-grant \u00d7 cancel product, including uncertain load responses and changed consumer placement."
       ],
       "inapplicability_reason": null
     },
@@ -125,13 +221,34 @@
           "kind": "source",
           "path": "cores/cpu14/verification.md",
           "detail": "Writeback ownership/value-retention checker ensures one durable write, correct busy clear, and no stale wakeup."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_writeback_queue.sv",
+          "detail": "Standalone staged queues retain live results, reject stale owners and gate busy clear on durable output acceptance; same-edge duplicate suppression is implemented."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_operand_delivery_tb.sv",
+          "detail": "Independent writeback ownership/value ledger and contention, recovery, reuse and duplicate fixtures; the declared finite wave-one runs passed; see the source-bound certificate and validation report."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/validation.md",
+          "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave1.json",
+          "detail": "Eight passing standalone delivery runs check retained writeback, pressure, age/generation rejection, durable-write busy clear and same-edge duplicates. Actual core PRF/busy-map integration remains open."
         }
       ],
       "required_interactions": [
         "Producer set \u00d7 write-port pressure \u00d7 killed subset \u00d7 delay."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Integrate staged writeback with the actual PRF write ports, physical namespaces, forwarding and busy map; the central core still uses its inherited single-result path.",
+        "Complete the original producer-set \u00d7 write-port-pressure \u00d7 killed-subset \u00d7 delay product and full squash/reuse overlaps with one durable write per owner."
       ],
       "inapplicability_reason": null
     },
@@ -144,13 +261,24 @@
           "kind": "source",
           "path": "cores/cpu14/verification.md",
           "detail": "Independent copies/read-port scoreboard proves all visible replicas agree for each live owner."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/contract.md",
+          "detail": "Wave-one leaves arbitrate reads and retain queued writes; they do not implement banked or replicated PRF storage."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/validation.md",
+          "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
         }
       ],
       "required_interactions": [
         "Bank/replica \u00d7 read/write collision \u00d7 broadcast mask \u00d7 generation."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement banked/replicated PRF copies, accepted-write distribution, read collision policy and conflict replay in the actual execution path.",
+        "Complete the original bank/replica \u00d7 read/write-collision \u00d7 broadcast-mask \u00d7 generation product with an independent replica-consistency scoreboard."
       ],
       "inapplicability_reason": null
     },
@@ -163,13 +291,24 @@
           "kind": "source",
           "path": "cores/cpu14/verification.md",
           "detail": "Steering legality/fairness checker prevents starvation, orphan operations, or selection of unsupported routes."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/wave-plan.md",
+          "detail": "Cluster steering and producer-locality versus queue-balance policy comparisons are assigned to wave two."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/validation.md",
+          "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
         }
       ],
       "required_interactions": [
         "Policy \u00d7 load skew \u00d7 producer location \u00d7 critical-chain/independent stream."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement compatible cluster steering, queue balancing, producer locality, route availability and starvation prevention.",
+        "Complete the original policy \u00d7 load-skew \u00d7 producer-location \u00d7 critical-chain/independent-stream product with explicit fairness checks."
       ],
       "inapplicability_reason": null
     },
@@ -182,13 +321,24 @@
           "kind": "source",
           "path": "cores/cpu14/verification.md",
           "detail": "End-to-end request ledger ensures downstream backpressure retains each address/permission/identity correctly."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_core.sv",
+          "detail": "The central core reuses CPU11 translation, LSQ, cache and service at inherited capacity; no additional AGU or memory port is implemented in wave one."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/validation.md",
+          "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
         }
       ],
       "required_interactions": [
         "Limiting resource \u00d7 load/store mix \u00d7 page hit/miss \u00d7 retry."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Scale AGUs together with DTLB, LSQ-search, cache-bank and MSHR capacity and preserve complete identity/permission ownership through backpressure.",
+        "Complete the original limiting-resource \u00d7 load/store-mix \u00d7 page-hit/miss \u00d7 retry product and identify measured end-to-end bottlenecks."
       ],
       "inapplicability_reason": null
     },
@@ -201,13 +351,24 @@
           "kind": "source",
           "path": "cores/cpu14/verification.md",
           "detail": "Byte-age/ownership checker preserves store assembly, forwarding priority, and commit-only visibility."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/rtl/cpu14_core.sv",
+          "detail": "The inherited central LSQ/service wiring preserves the baseline memory path; clustered store address/data delivery is not present."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/validation.md",
+          "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
         }
       ],
       "required_interactions": [
         "Address/data cluster pair \u00d7 readiness order \u00d7 load overlap \u00d7 coherence event."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement split store-address and store-data delivery across clusters while preserving byte forwarding, probe ordering and commit-only visibility.",
+        "Complete the original address/data-cluster-pair \u00d7 readiness-order \u00d7 load-overlap \u00d7 coherence-event product in the integrated core."
       ],
       "inapplicability_reason": null
     },
@@ -220,13 +381,29 @@
           "kind": "source",
           "path": "cores/cpu14/verification.md",
           "detail": "Unified age/recovery oracle selects safe squash and retains all surviving miss/writeback obligations."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_backend_tb.sv",
+          "detail": "Wave-one central lifetime/recovery fixtures are a narrower foundation; the published finite campaign passes, while scaled multi-load/coherence interactions remain open."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/validation.md",
+          "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave1.json",
+          "detail": "Six passing central backend runs supply narrower lifetime/replay/recovery-priority evidence. They do not cover the original scaled multi-load, store/coherence and same-cycle recovery product."
         }
       ],
       "required_interactions": [
         "Recovery-event combination \u00d7 age ordering \u00d7 queue pressure \u00d7 completed mask."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Define and implement unified age priority across scaled load merging, store violations, returns, branches and commit while retaining surviving cache/writeback obligations.",
+        "Complete the original recovery-event-combination \u00d7 age-ordering \u00d7 queue-pressure \u00d7 completed-mask product with an independent memory/recovery oracle."
       ],
       "inapplicability_reason": null
     },
@@ -239,13 +416,29 @@
           "kind": "source",
           "path": "cores/cpu14/verification.md",
           "detail": "Architectural trace/allowed-outcome equivalence; performance counters reconcile issue, retry, and retire counts."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_tb.sv",
+          "detail": "Actual-core interpreter/byte-memory smoke varies fusion/cache modes and retirement backpressure; the declared finite wave-one runs passed; see the source-bound certificate and validation report. Banked/clustered modes are not implemented."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/validation.md",
+          "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave1.json",
+          "detail": "Four passing actual-core runs at widths four/six and seeds 1/42 check 32 feature/backpressure cases and 6720 retirement records, including 32 terminal traps. No banked/clustered mode or cross-mode performance closure is claimed."
         }
       ],
       "required_interactions": [
         "Configuration \u00d7 workload dependency class \u00d7 operand-source distribution."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement real banked and clustered modes and compare identical architectural traces and allowed outcomes against the centralized reference.",
+        "Complete the original configuration \u00d7 workload-dependency-class \u00d7 operand-source-distribution product and reconcile actual issue/read/retry/transfer/retirement activity."
       ],
       "inapplicability_reason": null
     },
@@ -258,13 +451,29 @@
           "kind": "source",
           "path": "cores/cpu14/verification.md",
           "detail": "Reset-domain ledger clears speculative routing while preserving required committed memory obligations."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/tb/cpu14_operand_delivery_tb.sv",
+          "detail": "Standalone collector/writeback reset and ownership fixtures are partial contributions; the declared finite wave-one runs passed; see the source-bound certificate and validation report."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/validation.md",
+          "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave1.json",
+          "detail": "Eight passing standalone delivery runs include populated-queue reset, partial collector kill and generation reuse. Complete reset/quiesce across integrated routing and coherent obligations remains open."
         }
       ],
       "required_interactions": [
         "Occupied structure \u00d7 accepted transfer \u00d7 reset type \u00d7 stale response."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Integrate reset and quiesce across partial collectors, remote transfers, stalled durable writes and accepted coherent transactions.",
+        "Complete the original occupied-structure \u00d7 accepted-transfer \u00d7 reset-type \u00d7 stale-response product, preserving committed memory obligations."
       ],
       "inapplicability_reason": null
     },
@@ -277,11 +486,27 @@
           "kind": "source",
           "path": "cores/cpu14/verification.md",
           "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/wave-plan.md",
+          "detail": "Wave one is a separate finite engineering gate; original stage graduation remains open until wave-three qualification."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu14/verification/validation.md",
+          "detail": "Published wave-one results and remaining full-stage boundary; the finite passing campaign does not close this original requirement."
+        },
+        {
+          "kind": "assertion",
+          "path": "cores/cpu14/verification/evidence/wave1.json",
+          "detail": "The published wave-one gate passed 18 positive runs, five exact checker negatives and eight strict RTL lint profiles. It explicitly retains stage_graduation=open and verification_closure=not_claimed; full inherited/stage qualification remains open."
         }
       ],
       "required_interactions": [],
       "open": [
-        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+        "Extend the published finite wave-one evidence to the complete CPU14 stage; the recorded wave pass does not satisfy this graduation requirement.",
+        "Implement and execute the full original recovery/graduation section, inherited CPU13 suites, complete stage coverage and UVM obligations, adversarial checker negatives and reduced actual-RTL formal safety/reachability/liveness cases with explicit bounds and fairness assumptions."
       ],
       "inapplicability_reason": null
     }

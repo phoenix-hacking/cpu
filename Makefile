@@ -48,6 +48,7 @@ help:
 	@echo 'make regress CPU=11     Memory speculation, byte forwarding, replay and UVM'
 	@echo 'make regress CPU=12     Four-wide FTQ, prediction, prefetch and UVM'
 	@echo 'make regress CPU=13     Resume all fusion/cache and inherited canonical runs'
+	@echo 'make wave1 CPU=14       Verify the six-wide foundation and operand components'
 	@echo 'make coverage CPU=2     Merge successful UVM coverage and annotate source'
 	@echo 'make report CPU=2       Record checked results and source/log hashes'
 	@echo 'make plan CPU=16        Read that CPU verification suite specification'
@@ -55,10 +56,12 @@ help:
 	@echo 'make coverage-audit     Audit every unique CPU requirement and open interaction'
 	@echo 'make graduation CPU=11  Require complete current evidence for every stage obligation'
 	@echo 'make qualification CPU=13  Execute and bind the complete finite CPU13 contract'
-	@echo 'CPU1 through CPU13 have executable RTL. Later CPU requests fail explicitly.'
+	@echo 'CPU1 through CPU13 have executable suites. CPU14 wave one is partial; CPU15 onward remain planned.'
 bootstrap:
 	sh tools/bootstrap.sh
-ifeq ($(CPU_NUMBER),13)
+ifeq ($(CPU_NUMBER),14)
+include tools/cpu14.mk
+else ifeq ($(CPU_NUMBER),13)
 include tools/cpu13.mk
 # Complete CPU13 campaigns need an explicit host budget for the exhaustive
 # inherited layout products. Coverage has a reporting-only adapter for source

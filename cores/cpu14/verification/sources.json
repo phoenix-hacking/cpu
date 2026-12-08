@@ -1,0 +1,745 @@
+{
+  "schema_version": 1,
+  "cpu": 14,
+  "wave": 1,
+  "scope": "Centralized six-wide foundation and separately verified operand-delivery components; full stage remains open.",
+  "evidence_inputs": [
+    "cores/cpu14/verification/contract.md",
+    "cores/cpu14/verification/wave1-domains.json",
+    "cores/cpu14/verification/interface.md",
+    "cores/cpu14/wave-plan.md",
+    "tools/test-cpu14-wave1.py"
+  ],
+  "wave_milestones": [
+    "W1-six-wide-prefix",
+    "W1-centralized-core",
+    "W1-bank-arbitration",
+    "W1-partial-operand-capture",
+    "W1-writeback-ownership",
+    "W1-independent-checkers-and-reproducibility"
+  ],
+  "tiers": {
+    "backend6": {
+      "group": "backend",
+      "top": "cpu14_backend_wide_tb",
+      "parameters": {
+        "WIDTH": 6,
+        "ENTRIES": 16,
+        "INTEGER_REGS": 48,
+        "FP_REGS": 48
+      },
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_backend.sv",
+        "cores/cpu14/tb/cpu14_backend_tb.sv",
+        "cores/cpu14/tb/cpu14_backend_wide_tb.sv"
+      ],
+      "marker": "CPU14_BACKEND_PASS",
+      "exact": {
+        "width": 6,
+        "fault_lanes": 63,
+        "prefixes": 127,
+        "scenarios": 4095,
+        "priorities": 3
+      },
+      "minimum": {
+        "checks": 10000,
+        "allocations": 501,
+        "retired": 401,
+        "wide_dispatch": 1,
+        "wide_retire": 1,
+        "integer_exhaustion": 1,
+        "fp_exhaustion": 1,
+        "stale": 1,
+        "recoveries": 11,
+        "killed": 11,
+        "held": 1,
+        "result_conflicts": 1,
+        "inclusive_replays": 1,
+        "replay_descendants": 2
+      }
+    },
+    "core6": {
+      "group": "core",
+      "top": "cpu14_tb",
+      "parameters": {
+        "WIDTH": 6,
+        "ENTRIES": 16
+      },
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu14/rtl/cpu14_frontend.sv",
+        "cores/cpu14/rtl/cpu14_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu14/tb/cpu14_tb.sv"
+      ],
+      "marker": "CPU14_CORE_PASS",
+      "exact": {
+        "width": 6,
+        "tests": 8,
+        "events": 1680,
+        "modes": 15,
+        "stalls": 3,
+        "csr_checks": 8,
+        "comparisons": 7,
+        "stores": 96,
+        "loads": 112,
+        "branches": 200,
+        "pressure_cases": 4
+      },
+      "minimum": {
+        "bus_checks": 1,
+        "wide_dispatch": 1,
+        "wide_retire": 1,
+        "held": 1,
+        "fused": 1,
+        "hits": 1
+      }
+    },
+    "backend4": {
+      "group": "backend",
+      "top": "cpu14_backend_wide_tb",
+      "parameters": {
+        "WIDTH": 4,
+        "ENTRIES": 16,
+        "INTEGER_REGS": 40,
+        "FP_REGS": 40
+      },
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_backend.sv",
+        "cores/cpu14/tb/cpu14_backend_tb.sv",
+        "cores/cpu14/tb/cpu14_backend_wide_tb.sv"
+      ],
+      "marker": "CPU14_BACKEND_PASS",
+      "exact": {
+        "width": 4,
+        "fault_lanes": 15,
+        "prefixes": 31,
+        "scenarios": 4095,
+        "priorities": 3
+      },
+      "minimum": {
+        "checks": 10000,
+        "allocations": 501,
+        "retired": 401,
+        "wide_dispatch": 1,
+        "wide_retire": 1,
+        "integer_exhaustion": 1,
+        "fp_exhaustion": 1,
+        "stale": 1,
+        "recoveries": 11,
+        "killed": 11,
+        "held": 1,
+        "result_conflicts": 1,
+        "inclusive_replays": 1,
+        "replay_descendants": 2
+      }
+    },
+    "core4": {
+      "group": "core",
+      "top": "cpu14_tb",
+      "parameters": {
+        "WIDTH": 4,
+        "ENTRIES": 16
+      },
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu14/rtl/cpu14_frontend.sv",
+        "cores/cpu14/rtl/cpu14_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu14/tb/cpu14_tb.sv"
+      ],
+      "marker": "CPU14_CORE_PASS",
+      "exact": {
+        "width": 4,
+        "tests": 8,
+        "events": 1680,
+        "modes": 15,
+        "stalls": 3,
+        "csr_checks": 8,
+        "comparisons": 7,
+        "stores": 96,
+        "loads": 112,
+        "branches": 200,
+        "pressure_cases": 4
+      },
+      "minimum": {
+        "bus_checks": 1,
+        "wide_dispatch": 1,
+        "wide_retire": 1,
+        "held": 1,
+        "fused": 1,
+        "hits": 1
+      }
+    },
+    "backend6-tight": {
+      "group": "backend",
+      "top": "cpu14_backend_wide_tb",
+      "parameters": {
+        "WIDTH": 6,
+        "ENTRIES": 16,
+        "INTEGER_REGS": 40,
+        "FP_REGS": 40
+      },
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_backend.sv",
+        "cores/cpu14/tb/cpu14_backend_tb.sv",
+        "cores/cpu14/tb/cpu14_backend_wide_tb.sv"
+      ],
+      "marker": "CPU14_BACKEND_PASS",
+      "exact": {
+        "width": 6,
+        "fault_lanes": 63,
+        "prefixes": 127,
+        "scenarios": 4095,
+        "priorities": 3
+      },
+      "minimum": {
+        "checks": 10000,
+        "allocations": 501,
+        "retired": 401,
+        "wide_dispatch": 1,
+        "wide_retire": 1,
+        "integer_exhaustion": 1,
+        "fp_exhaustion": 1,
+        "stale": 1,
+        "recoveries": 11,
+        "killed": 11,
+        "held": 1,
+        "result_conflicts": 1,
+        "inclusive_replays": 1,
+        "replay_descendants": 2
+      }
+    },
+    "operand-b1-r1-w1": {
+      "group": "operand",
+      "top": "cpu14_operand_delivery_tb",
+      "parameters": {
+        "BANKS": 1,
+        "READ_PORTS": 1,
+        "WRITE_PORTS": 1
+      },
+      "sources": [
+        "cores/cpu14/rtl/cpu14_operand_pkg.sv",
+        "cores/cpu14/rtl/cpu14_bank_arbiter.sv",
+        "cores/cpu14/rtl/cpu14_operand_collector.sv",
+        "cores/cpu14/rtl/cpu14_writeback_queue.sv",
+        "cores/cpu14/tb/cpu14_operand_delivery_tb.sv"
+      ],
+      "marker": "CPU14_OPERAND_PASS",
+      "exact": {
+        "banks": 1,
+        "read_ports": 1,
+        "write_ports": 1,
+        "cells": 1152,
+        "wb_cells": 36,
+        "resets": 1
+      },
+      "minimum": {
+        "checks": 1,
+        "captures": 1,
+        "packets": 1,
+        "reads": 1,
+        "conflicts": 1,
+        "stale": 1,
+        "partial": 1,
+        "reuse": 1,
+        "kills": 1,
+        "held": 1,
+        "bypass": 1,
+        "writes": 1,
+        "pressure": 1,
+        "duplicates": 1
+      }
+    },
+    "operand-b2-r1-w2": {
+      "group": "operand",
+      "top": "cpu14_operand_delivery_tb",
+      "parameters": {
+        "BANKS": 2,
+        "READ_PORTS": 1,
+        "WRITE_PORTS": 2
+      },
+      "sources": [
+        "cores/cpu14/rtl/cpu14_operand_pkg.sv",
+        "cores/cpu14/rtl/cpu14_bank_arbiter.sv",
+        "cores/cpu14/rtl/cpu14_operand_collector.sv",
+        "cores/cpu14/rtl/cpu14_writeback_queue.sv",
+        "cores/cpu14/tb/cpu14_operand_delivery_tb.sv"
+      ],
+      "marker": "CPU14_OPERAND_PASS",
+      "exact": {
+        "banks": 2,
+        "read_ports": 1,
+        "write_ports": 2,
+        "cells": 1152,
+        "wb_cells": 36,
+        "resets": 1
+      },
+      "minimum": {
+        "checks": 1,
+        "captures": 1,
+        "packets": 1,
+        "reads": 1,
+        "conflicts": 1,
+        "stale": 1,
+        "partial": 1,
+        "reuse": 1,
+        "kills": 1,
+        "held": 1,
+        "bypass": 1,
+        "writes": 1,
+        "pressure": 1,
+        "duplicates": 1
+      }
+    },
+    "operand-b4-r1-w1": {
+      "group": "operand",
+      "top": "cpu14_operand_delivery_tb",
+      "parameters": {
+        "BANKS": 4,
+        "READ_PORTS": 1,
+        "WRITE_PORTS": 1
+      },
+      "sources": [
+        "cores/cpu14/rtl/cpu14_operand_pkg.sv",
+        "cores/cpu14/rtl/cpu14_bank_arbiter.sv",
+        "cores/cpu14/rtl/cpu14_operand_collector.sv",
+        "cores/cpu14/rtl/cpu14_writeback_queue.sv",
+        "cores/cpu14/tb/cpu14_operand_delivery_tb.sv"
+      ],
+      "marker": "CPU14_OPERAND_PASS",
+      "exact": {
+        "banks": 4,
+        "read_ports": 1,
+        "write_ports": 1,
+        "cells": 1152,
+        "wb_cells": 36,
+        "resets": 1
+      },
+      "minimum": {
+        "checks": 1,
+        "captures": 1,
+        "packets": 1,
+        "reads": 1,
+        "conflicts": 1,
+        "stale": 1,
+        "partial": 1,
+        "reuse": 1,
+        "kills": 1,
+        "held": 1,
+        "bypass": 1,
+        "writes": 1,
+        "pressure": 1,
+        "duplicates": 1
+      }
+    },
+    "operand-b4-r2-w2": {
+      "group": "operand",
+      "top": "cpu14_operand_delivery_tb",
+      "parameters": {
+        "BANKS": 4,
+        "READ_PORTS": 2,
+        "WRITE_PORTS": 2
+      },
+      "sources": [
+        "cores/cpu14/rtl/cpu14_operand_pkg.sv",
+        "cores/cpu14/rtl/cpu14_bank_arbiter.sv",
+        "cores/cpu14/rtl/cpu14_operand_collector.sv",
+        "cores/cpu14/rtl/cpu14_writeback_queue.sv",
+        "cores/cpu14/tb/cpu14_operand_delivery_tb.sv"
+      ],
+      "marker": "CPU14_OPERAND_PASS",
+      "exact": {
+        "banks": 4,
+        "read_ports": 2,
+        "write_ports": 2,
+        "cells": 1152,
+        "wb_cells": 36,
+        "resets": 1
+      },
+      "minimum": {
+        "checks": 1,
+        "captures": 1,
+        "packets": 1,
+        "reads": 1,
+        "conflicts": 1,
+        "stale": 1,
+        "partial": 1,
+        "reuse": 1,
+        "kills": 1,
+        "held": 1,
+        "bypass": 1,
+        "writes": 1,
+        "pressure": 1,
+        "duplicates": 1
+      }
+    }
+  },
+  "lint": [
+    {
+      "name": "core6",
+      "top": "cpu14_core",
+      "parameters": {
+        "WIDTH": 6
+      },
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu14/rtl/cpu14_frontend.sv",
+        "cores/cpu14/rtl/cpu14_core.sv"
+      ]
+    },
+    {
+      "name": "core4",
+      "top": "cpu14_core",
+      "parameters": {
+        "WIDTH": 4
+      },
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu14/rtl/cpu14_frontend.sv",
+        "cores/cpu14/rtl/cpu14_core.sv"
+      ]
+    },
+    {
+      "name": "collector-b1-r1",
+      "top": "cpu14_operand_collector",
+      "parameters": {
+        "BANKS": 1,
+        "READ_PORTS": 1
+      },
+      "sources": [
+        "cores/cpu14/rtl/cpu14_operand_pkg.sv",
+        "cores/cpu14/rtl/cpu14_bank_arbiter.sv",
+        "cores/cpu14/rtl/cpu14_operand_collector.sv"
+      ]
+    },
+    {
+      "name": "collector-b2-r1",
+      "top": "cpu14_operand_collector",
+      "parameters": {
+        "BANKS": 2,
+        "READ_PORTS": 1
+      },
+      "sources": [
+        "cores/cpu14/rtl/cpu14_operand_pkg.sv",
+        "cores/cpu14/rtl/cpu14_bank_arbiter.sv",
+        "cores/cpu14/rtl/cpu14_operand_collector.sv"
+      ]
+    },
+    {
+      "name": "collector-b4-r1",
+      "top": "cpu14_operand_collector",
+      "parameters": {
+        "BANKS": 4,
+        "READ_PORTS": 1
+      },
+      "sources": [
+        "cores/cpu14/rtl/cpu14_operand_pkg.sv",
+        "cores/cpu14/rtl/cpu14_bank_arbiter.sv",
+        "cores/cpu14/rtl/cpu14_operand_collector.sv"
+      ]
+    },
+    {
+      "name": "collector-b4-r2",
+      "top": "cpu14_operand_collector",
+      "parameters": {
+        "BANKS": 4,
+        "READ_PORTS": 2
+      },
+      "sources": [
+        "cores/cpu14/rtl/cpu14_operand_pkg.sv",
+        "cores/cpu14/rtl/cpu14_bank_arbiter.sv",
+        "cores/cpu14/rtl/cpu14_operand_collector.sv"
+      ]
+    },
+    {
+      "name": "writeback-w1",
+      "top": "cpu14_writeback_queue",
+      "parameters": {
+        "WRITE_PORTS": 1
+      },
+      "sources": [
+        "cores/cpu14/rtl/cpu14_operand_pkg.sv",
+        "cores/cpu14/rtl/cpu14_writeback_queue.sv"
+      ]
+    },
+    {
+      "name": "writeback-w2",
+      "top": "cpu14_writeback_queue",
+      "parameters": {
+        "WRITE_PORTS": 2
+      },
+      "sources": [
+        "cores/cpu14/rtl/cpu14_operand_pkg.sv",
+        "cores/cpu14/rtl/cpu14_writeback_queue.sv"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "name": "backend6-seed-1",
+      "tier": "backend6",
+      "seed": 1
+    },
+    {
+      "name": "backend6-seed-42",
+      "tier": "backend6",
+      "seed": 42
+    },
+    {
+      "name": "core6-seed-1",
+      "tier": "core6",
+      "seed": 1
+    },
+    {
+      "name": "core6-seed-42",
+      "tier": "core6",
+      "seed": 42
+    },
+    {
+      "name": "backend4-seed-1",
+      "tier": "backend4",
+      "seed": 1
+    },
+    {
+      "name": "backend4-seed-42",
+      "tier": "backend4",
+      "seed": 42
+    },
+    {
+      "name": "core4-seed-1",
+      "tier": "core4",
+      "seed": 1
+    },
+    {
+      "name": "core4-seed-42",
+      "tier": "core4",
+      "seed": 42
+    },
+    {
+      "name": "backend6-negative-mutate_lifetime",
+      "tier": "backend6",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_LIFETIME"
+      ],
+      "fatal_id": "CPU14_BACKEND_LIFETIME"
+    },
+    {
+      "name": "backend6-negative-mutate_recovery",
+      "tier": "backend6",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_RECOVERY"
+      ],
+      "fatal_id": "CPU14_BACKEND_RECOVERY_LEAK"
+    },
+    {
+      "name": "core6-negative-architecture",
+      "tier": "core6",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_ARCH=1"
+      ],
+      "fatal_id": "CPU14_ARCH_MISMATCH"
+    },
+    {
+      "name": "backend6-tight-seed-1",
+      "tier": "backend6-tight",
+      "seed": 1
+    },
+    {
+      "name": "backend6-tight-seed-42",
+      "tier": "backend6-tight",
+      "seed": 42
+    },
+    {
+      "name": "operand-b1-r1-w1-seed-1",
+      "tier": "operand-b1-r1-w1",
+      "seed": 1
+    },
+    {
+      "name": "operand-b1-r1-w1-seed-42",
+      "tier": "operand-b1-r1-w1",
+      "seed": 42
+    },
+    {
+      "name": "operand-b2-r1-w2-seed-1",
+      "tier": "operand-b2-r1-w2",
+      "seed": 1
+    },
+    {
+      "name": "operand-b2-r1-w2-seed-42",
+      "tier": "operand-b2-r1-w2",
+      "seed": 42
+    },
+    {
+      "name": "operand-b4-r1-w1-seed-1",
+      "tier": "operand-b4-r1-w1",
+      "seed": 1
+    },
+    {
+      "name": "operand-b4-r1-w1-seed-42",
+      "tier": "operand-b4-r1-w1",
+      "seed": 42
+    },
+    {
+      "name": "operand-b4-r2-w2-seed-1",
+      "tier": "operand-b4-r2-w2",
+      "seed": 1
+    },
+    {
+      "name": "operand-b4-r2-w2-seed-42",
+      "tier": "operand-b4-r2-w2",
+      "seed": 42
+    },
+    {
+      "name": "operand-negative-neg_lost_source",
+      "tier": "operand-b4-r2-w2",
+      "seed": 1,
+      "arguments": [
+        "+NEG_LOST_SOURCE=1"
+      ],
+      "fatal_id": "CPU14_OPERAND_VALUE"
+    },
+    {
+      "name": "operand-negative-neg_early_busy",
+      "tier": "operand-b4-r2-w2",
+      "seed": 1,
+      "arguments": [
+        "+NEG_EARLY_BUSY=1"
+      ],
+      "fatal_id": "CPU14_EARLY_BUSY_CLEAR"
+    }
+  ]
+}

@@ -1,0 +1,607 @@
+`timescale 1ns/1ps
+// CPU14 wave 1 widens the CPU13 ownership-preserving backend to six
+// rename/retire lanes. The centralized reference retains five FU request ports
+// (two ALUs, MDU, FP, serial), one accepted result per cycle, and direct PRF
+// reads. Bank/collector/cluster integration belongs to later waves.
+// The inherited explicit fused execution port remains. Both original instructions remain separate physical writers
+// and retirement records. Speculative result values reside only in the PRFs.
+// Recovery replays the surviving ROB prefix over the committed maps and rebuilds
+// ownership. No historical free-list snapshot can lose a later-freed register.
+module cpu14_backend #(
+  parameter int ENTRIES=16,
+  parameter int WIDTH=6,
+  parameter int INTEGER_REGS=48,
+  parameter int FP_REGS=48
+)(
+  input logic clk_i,rst_ni,
+  input logic[WIDTH-1:0] dispatch_valid_i,
+  input cpu08_pkg::uop_t dispatch_i[WIDTH],
+  output logic[WIDTH-1:0] dispatch_ready_o,
+  input logic[cpu08_pkg::FU_COUNT-1:0] issue_ready_i,
+  output cpu08_pkg::issue_t issue_o[cpu08_pkg::FU_COUNT],
+  input cpu08_pkg::result_t result_i[cpu08_pkg::FU_COUNT],
+  output logic[cpu08_pkg::FU_COUNT-1:0] result_ready_o,
+  input logic commit_ready_i,flush_i,
+  input logic fusion_enable_i,single_step_i,
+  output cpu13_fusion_pkg::fusion_request_t fusion_issue_o,
+  input logic fusion_issue_ready_i,
+  input cpu08_pkg::result_t fusion_result_i[2],
+  output logic[1:0] fusion_result_ready_o,
+  output cpu13_fusion_pkg::fusion_debug_t fusion_debug_o,
+  input logic memory_issue_i,input logic[63:0] memory_token_i,
+  input cpu08_pkg::result_t memory_result_i,output logic memory_result_ready_o,
+  input logic replay_valid_i,input logic[63:0] replay_token_i,replay_pc_i,
+  output cpu11_pkg::live_t live_o[ENTRIES],
+  output cpu05_pkg::retire_t retire_o[WIDTH],
+  output logic[63:0] retire_token_o[WIDTH],
+  output logic redirect_valid_o,
+  output logic[63:0] redirect_pc_o,redirect_token_o,output logic redirect_inclusive_o,
+  output logic empty_o,
+  output logic[63:0] x_o[32],f_o[32],
+  output cpu08_pkg::allocation_t allocation_o[WIDTH],
+  output cpu08_pkg::backend_debug_t debug_o
+);
+  import cpu05_pkg::*;
+  import cpu08_pkg::*;
+  import cpu11_pkg::*;
+  import cpu13_fusion_pkg::*;
+  localparam int RESULT_COUNT=FU_COUNT+3;
+  result_t result_ports[RESULT_COUNT];
+  logic[RESULT_COUNT-1:0] result_accept;
+  always_comb begin
+    for(int p=0;p<FU_COUNT;p++)begin result_ports[p]=result_i[p];result_ready_o[p]=result_accept[p];end
+    result_ports[FU_COUNT]=memory_result_i;memory_result_ready_o=result_accept[FU_COUNT];
+    for(int p=0;p<2;p++)begin
+      result_ports[FU_COUNT+1+p]=fusion_result_i[p];
+      fusion_result_ready_o[p]=result_accept[FU_COUNT+1+p];
+    end
+  end
+  always_comb begin
+    for(int i=0;i<ENTRIES;i++)begin
+      live_o[i]='0;live_o[i].valid=queue_q[i].valid;live_o[i].head=(i==int'(head_q))&&queue_q[i].valid;
+      live_o[i].issued=queue_q[i].issued;live_o[i].done=queue_q[i].done;
+      live_o[i].token=queue_q[i].token;live_o[i].uop=queue_q[i].uop;live_o[i].source_token=queue_q[i].source_token;
+      for(int o=0;o<3;o++)begin
+        live_o[i].source_ready[o]=!queue_q[i].uop.source_used[o]||
+          (queue_q[i].uop.source_fp[o]?!fp_busy_q[int'(queue_q[i].source_physical[o])]:!integer_busy_q[int'(queue_q[i].source_physical[o])]);
+        if(queue_q[i].uop.source_used[o])live_o[i].operand[o]=queue_q[i].uop.source_fp[o]?
+          fp_data_q[int'(queue_q[i].source_physical[o])]:integer_data_q[int'(queue_q[i].source_physical[o])];
+      end
+    end
+  end
+  typedef struct packed {
+    logic valid,reserved,issued,done;
+    logic fused_first,fused_second;
+    logic[63:0] token,pair_token;
+    uop_t uop;
+    logic[2:0][7:0] source_physical;
+    logic[2:0][63:0] source_token;
+    logic destination_valid;
+    logic[7:0] destination_physical,stale_physical;
+    result_t metadata;
+  } entry_t;
+  entry_t queue_q[ENTRIES],queue_d[ENTRIES];
+  logic[63:0] integer_data_q[INTEGER_REGS],integer_data_d[INTEGER_REGS];
+  logic[63:0] fp_data_q[FP_REGS],fp_data_d[FP_REGS];
+  logic[63:0] integer_owner_q[INTEGER_REGS],integer_owner_d[INTEGER_REGS];
+  logic[63:0] fp_owner_q[FP_REGS],fp_owner_d[FP_REGS];
+  logic[INTEGER_REGS-1:0] integer_busy_q,integer_busy_d,integer_free_q,integer_free_d;
+  logic[FP_REGS-1:0] fp_busy_q,fp_busy_d,fp_free_q,fp_free_d;
+  logic[7:0] integer_map_q[32],integer_map_d[32],integer_commit_q[32],integer_commit_d[32];
+  logic[7:0] fp_map_q[32],fp_map_d[32],fp_commit_q[32],fp_commit_d[32];
+  issue_t request_q[FU_COUNT],request_d[FU_COUNT];
+  fusion_request_t fusion_request_q,fusion_request_d;
+  fusion_debug_t fusion_counters_q,fusion_counters_d;
+  int unsigned head_q,head_d,tail_q,tail_d,count_q,count_d,result_turn_q,result_turn_d;
+  logic[63:0] token_q,token_d,order_q,order_d;
+  backend_debug_t counters_q,counters_d;
+
+  function automatic int next_slot(input int slot);
+    return slot==ENTRIES-1?0:slot+1;
+  endfunction
+  function automatic int age_slot(input int head,input int distance);
+    return (head+distance)%ENTRIES;
+  endfunction
+  function automatic logic compatible(input op_kind_t kind,input int port_id);
+    case(port_id)
+      FU_ALU0,FU_ALU1:return kind==OP_ALU||kind==OP_CONTROL;
+      FU_MDU:return kind==OP_MDU;
+      FU_FP:return kind==OP_FP;
+      default:return kind==OP_SERIAL;
+    endcase
+  endfunction
+
+  int retire_plan;
+  always_comb begin : retirement_outputs
+    int slot;
+    logic prefix,blocked,unused_slot;
+    result_t r;
+    retire_plan=0;slot=0;prefix=0;blocked=flush_i;r='0;
+    for(int i=0;i<ENTRIES;i++)if(queue_q[i].valid&&queue_q[i].token==replay_token_i&&replay_valid_i)blocked=1;
+    if(!blocked&&commit_ready_i&&count_q!=0&&queue_q[head_q].done)begin
+      retire_plan=1;prefix=!single_step_i&&queue_q[head_q].uop.kind!=OP_SERIAL&&!queue_q[head_q].metadata.fault&&!queue_q[head_q].metadata.serial_flush;
+      for(int lane=1;lane<WIDTH;lane++)begin
+        slot=age_slot(head_q,lane);
+        if(prefix&&lane<int'(count_q)&&queue_q[slot].done&&queue_q[slot].uop.kind!=OP_SERIAL&&
+          !queue_q[slot].metadata.fault&&!queue_q[slot].metadata.serial_flush)retire_plan++;
+        else prefix=0;
+      end
+    end
+    unused_slot=^slot;
+    for(int lane=0;lane<WIDTH;lane++)begin
+      retire_o[lane]='0;retire_token_o[lane]=0;
+      if(lane<retire_plan)begin
+        slot=age_slot(head_q,lane);r=queue_q[slot].metadata;r.value=0;
+        if(queue_q[slot].destination_valid)r.value=queue_q[slot].uop.destination_fp?
+          fp_data_q[int'(queue_q[slot].destination_physical)]:integer_data_q[int'(queue_q[slot].destination_physical)];
+        retire_o[lane]=retirement(queue_q[slot].uop,r,order_q+64'(lane));retire_token_o[lane]=queue_q[slot].token;
+      end
+    end
+  end
+  always_comb begin : recovery_outputs
+    int port_index,entry_index;
+    logic replay_live,retiring_flush,unused_indices;
+    redirect_valid_o=0;redirect_pc_o=0;redirect_token_o=0;redirect_inclusive_o=0;
+    replay_live=0;retiring_flush=0;port_index=-1;entry_index=-1;unused_indices=0;
+    for(int i=0;i<ENTRIES;i++)if(queue_q[i].valid&&queue_q[i].token==replay_token_i&&replay_valid_i)replay_live=1;
+    if(retire_plan!=0&&(queue_q[head_q].metadata.fault||queue_q[head_q].metadata.serial_flush))retiring_flush=1;
+    if(!flush_i)begin
+      if(retiring_flush)begin
+        redirect_valid_o=1;redirect_pc_o=queue_q[head_q].metadata.next_pc;redirect_inclusive_o=1;
+      end else begin
+        if(replay_live)begin redirect_valid_o=1;redirect_pc_o=replay_pc_i;redirect_token_o=replay_token_i;redirect_inclusive_o=1;end
+        for(int offset=0;offset<RESULT_COUNT;offset++)
+          if(port_index<0&&result_ports[(result_turn_q+offset)%RESULT_COUNT].valid)port_index=(result_turn_q+offset)%RESULT_COUNT;
+        if(port_index>=0)begin
+          for(int i=0;i<ENTRIES;i++)if(queue_q[i].valid&&queue_q[i].issued&&!queue_q[i].done&&queue_q[i].token==result_ports[port_index].token)entry_index=i;
+          if(entry_index>=0&&queue_q[entry_index].uop.kind==OP_CONTROL&&!result_ports[port_index].fault&&
+            result_ports[port_index].next_pc!=queue_q[entry_index].uop.predicted_pc&&
+            (!replay_live||queue_q[entry_index].token<replay_token_i))begin
+            redirect_valid_o=1;redirect_pc_o=result_ports[port_index].next_pc;redirect_token_o=queue_q[entry_index].token;redirect_inclusive_o=0;
+          end
+        end
+      end
+    end
+    unused_indices=^{port_index,entry_index};
+  end
+  always_comb begin : transition
+    logic internal_redirect,internal_inclusive;logic[63:0] internal_pc,internal_token;
+    logic unused_recovery_plan;
+    int result_port,result_slot,valid_results,retire_number,removed,selected,physical;
+    int idx,free_x,free_f,first_alu,port_id;
+    int pair_first,pair_second,partner;
+    int allocation_slot[WIDTH];
+    logic recover,retire_flush,ready_sources,destination_needed,can_accept,replay_live,recovery_inclusive;
+    logic[63:0] branch_token;
+    entry_t fresh;
+    head_d=head_q;tail_d=tail_q;count_d=count_q;result_turn_d=result_turn_q;
+    token_d=token_q;order_d=order_q;counters_d=counters_q;
+    fusion_request_d=fusion_request_q;fusion_issue_o=fusion_request_q;
+    fusion_counters_d=fusion_counters_q;fusion_debug_o=fusion_counters_q;
+    integer_busy_d=integer_busy_q;fp_busy_d=fp_busy_q;
+    integer_free_d=integer_free_q;fp_free_d=fp_free_q;
+    for(int i=0;i<ENTRIES;i++)queue_d[i]=queue_q[i];
+    for(int i=0;i<INTEGER_REGS;i++)begin integer_data_d[i]=integer_data_q[i];integer_owner_d[i]=integer_owner_q[i];end
+    for(int i=0;i<FP_REGS;i++)begin fp_data_d[i]=fp_data_q[i];fp_owner_d[i]=fp_owner_q[i];end
+    for(int i=0;i<32;i++)begin
+      integer_map_d[i]=integer_map_q[i];integer_commit_d[i]=integer_commit_q[i];
+      fp_map_d[i]=fp_map_q[i];fp_commit_d[i]=fp_commit_q[i];
+      x_o[i]=integer_data_q[int'(integer_commit_q[i])];f_o[i]=fp_data_q[int'(fp_commit_q[i])];
+    end
+    x_o[0]=0;
+    for(int p=0;p<FU_COUNT;p++)begin request_d[p]=request_q[p];issue_o[p]=request_q[p];end
+    for(int lane=0;lane<WIDTH;lane++)begin allocation_o[lane]='0;allocation_slot[lane]=-1;end
+    dispatch_ready_o=0;result_accept=0;
+    internal_redirect=0;internal_pc=0;internal_token=0;internal_inclusive=0;empty_o=count_q==0;
+    replay_live=0;for(int i=0;i<ENTRIES;i++)if(queue_q[i].valid&&queue_q[i].token==replay_token_i)replay_live=replay_valid_i;
+    recover=flush_i||replay_live;recovery_inclusive=replay_live;retire_flush=0;branch_token=replay_live?replay_token_i:0;removed=0;retire_number=retire_plan;
+    if(replay_live)begin internal_redirect=1;internal_pc=replay_pc_i;end
+
+    result_port=-1;result_slot=-1;valid_results=0;selected=-1;physical=-1;
+    idx=0;free_x=0;free_f=0;first_alu=FU_ALU0;port_id=0;
+    pair_first=-1;pair_second=-1;partner=-1;
+    ready_sources=0;destination_needed=0;can_accept=0;
+    fresh='0;
+    counters_d.cycles=counters_q.cycles+1;
+    if(count_q!=0&&!queue_q[head_q].done)counters_d.head_waits=counters_q.head_waits+1;
+
+    // Retirement reads only previously completed state. A result accepted on
+    // this edge becomes a candidate on the following edge.
+    if(retire_plan!=0)begin
+      for(int lane=0;lane<WIDTH;lane++)if(lane<retire_number)begin
+        idx=age_slot(head_q,lane);
+        if(!queue_q[idx].metadata.fault&&queue_q[idx].destination_valid)begin
+          if(queue_q[idx].uop.destination_fp)fp_commit_d[queue_q[idx].uop.destination]=queue_q[idx].destination_physical;
+          else integer_commit_d[queue_q[idx].uop.destination]=queue_q[idx].destination_physical;
+        end
+        if(queue_q[idx].metadata.fault||queue_q[idx].metadata.serial_flush)begin
+          retire_flush=1;recover=1;internal_redirect=1;internal_pc=queue_q[idx].metadata.next_pc;
+        end
+        queue_d[idx].valid=0;
+      end
+      repeat(retire_number)head_d=next_slot(head_d);
+      count_d=count_q-retire_number;order_d=order_q+64'(retire_number);
+      counters_d.retired=counters_q.retired+64'(retire_number);
+    end
+
+    // A single common result port. Arbitration also consumes stale responses;
+    // otherwise a killed unit could retain its result forever and starve reuse.
+    if(!flush_i&&!retire_flush)begin
+      for(int p=0;p<RESULT_COUNT;p++)if(result_ports[p].valid)valid_results++;
+      for(int offset=0;offset<RESULT_COUNT;offset++)begin
+        idx=(result_turn_q+offset)%RESULT_COUNT;
+        if(result_port<0&&result_ports[idx].valid)result_port=idx;
+      end
+      if(valid_results>1)counters_d.result_conflicts=counters_q.result_conflicts+1;
+      if(result_port>=0)begin
+        result_accept[result_port]=1;
+        result_turn_d=(result_port+1)%RESULT_COUNT;
+        for(int i=0;i<ENTRIES;i++)
+          if(queue_d[i].valid&&queue_d[i].issued&&!queue_d[i].done&&queue_d[i].token==result_ports[result_port].token)
+            result_slot=i;
+        if(result_slot<0)begin
+          counters_d.stale_results=counters_q.stale_results+1;
+          if(result_port>FU_COUNT)fusion_counters_d.stale_members=fusion_counters_d.stale_members+1;
+        end else begin
+          if(result_port>FU_COUNT)fusion_counters_d.completed_members=fusion_counters_d.completed_members+1;
+          queue_d[result_slot].done=1;
+          queue_d[result_slot].metadata=result_ports[result_port];
+          // The PRF is the only speculative value store.
+          queue_d[result_slot].metadata.value=0;
+          if(queue_d[result_slot].destination_valid&&!result_ports[result_port].fault)begin
+            physical=int'(queue_d[result_slot].destination_physical);
+            if(queue_d[result_slot].uop.destination_fp)begin
+              fp_data_d[physical]=result_ports[result_port].value;fp_busy_d[physical]=0;
+            end else begin
+              integer_data_d[physical]=result_ports[result_port].value;integer_busy_d[physical]=0;
+            end
+          end
+          counters_d.completed=counters_q.completed+1;
+          if(result_slot!=int'(head_d))counters_d.out_of_order_completions=counters_q.out_of_order_completions+1;
+          if(queue_d[result_slot].uop.kind==OP_CONTROL&&!result_ports[result_port].fault&&
+             result_ports[result_port].next_pc!=queue_d[result_slot].uop.predicted_pc)begin
+            if(!replay_live||queue_d[result_slot].token<replay_token_i)begin
+              recover=1;branch_token=queue_d[result_slot].token;recovery_inclusive=0;
+              internal_redirect=1;internal_pc=result_ports[result_port].next_pc;
+            end
+          end
+        end
+      end
+    end
+    if(recover&&!flush_i&&!retire_flush)begin
+      removed=0;
+      for(int i=0;i<ENTRIES;i++)if(queue_d[i].valid&&
+        (queue_d[i].token>branch_token||(recovery_inclusive&&queue_d[i].token==branch_token)))begin
+        queue_d[i].valid=0;removed++;
+      end
+      count_d=count_d-removed;tail_d=age_slot(head_d,count_d);
+    end
+    if(flush_i||retire_flush)begin
+      for(int i=0;i<ENTRIES;i++)queue_d[i].valid=0;
+      count_d=0;tail_d=head_d;
+    end
+    if(recover)counters_d.recoveries=counters_q.recoveries+1;
+    if(internal_redirect)begin internal_token=retire_flush?0:branch_token;internal_inclusive=retire_flush||recovery_inclusive;end
+
+    // Existing stalled requests keep their payload. A squashed owner is the
+    // sole reason (apart from joint reset) for withdrawing a blocked request.
+    for(int p=0;p<FU_COUNT;p++)begin
+      selected=-1;
+      for(int i=0;i<ENTRIES;i++)
+        if(queue_d[i].valid&&queue_d[i].token==request_q[p].token)selected=i;
+      if(request_q[p].valid)begin
+        if(selected<0)begin issue_o[p].valid=0;request_d[p].valid=0;end
+        else if(issue_ready_i[p])begin
+          queue_d[selected].issued=1;request_d[p].valid=0;
+          counters_d.issued=counters_d.issued+1;
+        end
+      end
+    end
+
+    // A fused request is owned by both ROB records. Recovery can remove the
+    // second record while preserving the first; an unaccepted pair then
+    // dissolves and its surviving instruction returns to ordinary scheduling.
+    pair_first=-1;pair_second=-1;
+    for(int i=0;i<ENTRIES;i++)if(queue_d[i].valid)begin
+      if(queue_d[i].token==fusion_request_q.first_token)pair_first=i;
+      if(queue_d[i].token==fusion_request_q.second_token)pair_second=i;
+    end
+    if(fusion_request_q.valid)begin
+      if(pair_first<0||pair_second<0)begin
+        fusion_issue_o.valid=0;fusion_request_d.valid=0;
+      end else if(fusion_issue_ready_i)begin
+        queue_d[pair_first].issued=1;queue_d[pair_second].issued=1;
+        fusion_request_d.valid=0;
+        counters_d.issued=counters_d.issued+2;
+        fusion_counters_d.issued_pairs=fusion_counters_d.issued_pairs+1;
+      end
+    end
+    for(int i=0;i<ENTRIES;i++)if(queue_d[i].valid&&!queue_d[i].issued&&
+        (queue_d[i].fused_first||queue_d[i].fused_second))begin
+      partner=-1;
+      for(int j=0;j<ENTRIES;j++)if(queue_d[j].valid&&queue_d[j].token==queue_d[i].pair_token)partner=j;
+      if(partner<0)begin
+        if(queue_d[i].fused_first)fusion_counters_d.dissolved_pairs=fusion_counters_d.dissolved_pairs+1;
+        queue_d[i].fused_first=0;queue_d[i].fused_second=0;queue_d[i].pair_token=0;queue_d[i].reserved=0;
+      end
+    end
+
+    // Reconstruct current names from committed names and surviving age order.
+    // An old physical value remains owned even after a newer speculative map
+    // supersedes it: its writer or a committed mapping still protects it.
+    integer_free_d='1;fp_free_d='1;
+    for(int a=0;a<32;a++)begin
+      integer_map_d[a]=integer_commit_d[a];fp_map_d[a]=fp_commit_d[a];
+      integer_free_d[int'(integer_commit_d[a])]=0;fp_free_d[int'(fp_commit_d[a])]=0;
+    end
+    integer_free_d[0]=0;
+    for(int age=0;age<ENTRIES;age++)if(age<int'(count_d))begin
+      idx=age_slot(head_d,age);
+      if(queue_d[idx].valid&&queue_d[idx].destination_valid)begin
+        if(queue_d[idx].uop.destination_fp)begin
+          fp_map_d[queue_d[idx].uop.destination]=queue_d[idx].destination_physical;
+          fp_free_d[int'(queue_d[idx].destination_physical)]=0;
+        end else begin
+          integer_map_d[queue_d[idx].uop.destination]=queue_d[idx].destination_physical;
+          integer_free_d[int'(queue_d[idx].destination_physical)]=0;
+        end
+      end
+    end
+    for(int p=0;p<INTEGER_REGS;p++)if(integer_free_d[p])begin
+      integer_busy_d[p]=0;integer_owner_d[p]=0;
+      if(!integer_free_q[p])counters_d.reclaimed=counters_d.reclaimed+1;
+    end
+    for(int p=0;p<FP_REGS;p++)if(fp_free_d[p])begin
+      fp_busy_d[p]=0;fp_owner_d[p]=0;
+      if(!fp_free_q[p])counters_d.reclaimed=counters_d.reclaimed+1;
+    end
+
+    // Capture ready operands into registered unit requests. Readiness is based
+    // on durable PRF writeback, including the result accepted on this edge.
+    if(!recover)begin
+      // Select one complete unissued pair in age order. Its second source is
+      // the immediate LUI producer inside this same execution operation, so
+      // it does not wait for a separate first-member PRF writeback.
+      if(!fusion_request_d.valid)begin
+        pair_first=-1;pair_second=-1;
+        for(int age=0;age<ENTRIES;age++)if(age<int'(count_d))begin
+          idx=age_slot(head_d,age);
+          if(queue_d[idx].valid&&queue_d[idx].fused_first&&!queue_d[idx].reserved&&
+             !queue_d[idx].issued&&!queue_d[idx].done&&pair_first<0)begin
+            partner=-1;
+            for(int j=0;j<ENTRIES;j++)if(queue_d[j].valid&&queue_d[j].fused_second&&
+              queue_d[j].token==queue_d[idx].pair_token&&queue_d[j].pair_token==queue_d[idx].token&&
+              !queue_d[j].reserved&&!queue_d[j].issued&&!queue_d[j].done)partner=j;
+            if(partner>=0)begin pair_first=idx;pair_second=partner;end
+          end
+        end
+        if(pair_first>=0)begin
+          fusion_request_d='0;fusion_request_d.valid=1;
+          fusion_request_d.first_token=queue_d[pair_first].token;
+          fusion_request_d.second_token=queue_d[pair_second].token;
+          fusion_request_d.first_uop=queue_d[pair_first].uop;
+          fusion_request_d.second_uop=queue_d[pair_second].uop;
+          queue_d[pair_first].reserved=1;queue_d[pair_second].reserved=1;
+        end
+      end
+      // Prefer an idle accepting ALU over one whose old offer fires now. The
+      // latter may become busy after this edge; parking a lone ready branch
+      // behind it would waste an idle compatible ALU. Existing held requests
+      // are never moved or changed by this placement preference.
+      if(issue_ready_i[FU_ALU1]&&!issue_o[FU_ALU1].valid&&
+         !(issue_ready_i[FU_ALU0]&&!issue_o[FU_ALU0].valid))first_alu=FU_ALU1;
+      for(int visit=0;visit<FU_COUNT;visit++)begin
+        port_id=visit<2?(first_alu^visit):visit;
+        if(!request_d[port_id].valid)begin
+        selected=-1;
+        for(int age=0;age<ENTRIES;age++)if(age<int'(count_d))begin
+          idx=age_slot(head_d,age);ready_sources=1;
+          for(int s=0;s<3;s++)if(queue_d[idx].uop.source_used[s])begin
+            physical=int'(queue_d[idx].source_physical[s]);
+            if(queue_d[idx].uop.source_fp[s])ready_sources&=!fp_busy_d[physical];
+            else ready_sources&=!integer_busy_d[physical];
+          end
+          if(queue_d[idx].valid&&!queue_d[idx].reserved&&!queue_d[idx].done&&
+             !queue_d[idx].fused_first&&!queue_d[idx].fused_second&&
+             compatible(queue_d[idx].uop.kind,port_id)&&!ordinary_memory(queue_d[idx].uop)&&ready_sources&&
+             (port_id!=FU_SERIAL||age==0)&&selected<0)selected=idx;
+        end
+        if(selected>=0)begin
+          request_d[port_id]='0;request_d[port_id].valid=1;request_d[port_id].token=queue_d[selected].token;
+          request_d[port_id].uop=queue_d[selected].uop;request_d[port_id].source_token=queue_d[selected].source_token;
+          for(int s=0;s<3;s++)if(queue_d[selected].uop.source_used[s])begin
+            physical=int'(queue_d[selected].source_physical[s]);
+            request_d[port_id].operand[s]=queue_d[selected].uop.source_fp[s]?fp_data_d[physical]:integer_data_d[physical];
+          end
+          queue_d[selected].reserved=1;
+        end
+        end
+      end
+      // Allocate a prefix; every lane observes all older accepted lanes' maps.
+      for(int lane=0;lane<WIDTH;lane++)if(lane==0||allocation_o[lane-1].valid)begin
+        destination_needed=dispatch_i[lane].destination_valid&&
+          (dispatch_i[lane].destination_fp||dispatch_i[lane].destination!=0);
+        physical=-1;
+        if(destination_needed)begin
+          if(dispatch_i[lane].destination_fp)begin
+            for(int p=0;p<FP_REGS;p++)if(fp_free_d[p]&&physical<0)physical=p;
+          end else begin
+            for(int p=1;p<INTEGER_REGS;p++)if(integer_free_d[p]&&physical<0)physical=p;
+          end
+        end
+        can_accept=count_d<ENTRIES&&(!destination_needed||physical>=0);
+        dispatch_ready_o[lane]=can_accept;
+        if(dispatch_valid_i[lane]&&can_accept)begin
+          fresh='0;fresh.valid=1;fresh.token=token_d;fresh.uop=dispatch_i[lane];
+          fresh.destination_valid=destination_needed;
+          for(int s=0;s<3;s++)if(fresh.uop.source_used[s])begin
+            fresh.source_physical[s]=fresh.uop.source_fp[s]?fp_map_d[fresh.uop.source_reg[s]]:integer_map_d[fresh.uop.source_reg[s]];
+            for(int older=0;older<ENTRIES;older++)
+              if(queue_d[older].valid&&queue_d[older].destination_valid&&
+                 queue_d[older].uop.destination_fp==fresh.uop.source_fp[s]&&
+                 queue_d[older].destination_physical==fresh.source_physical[s])fresh.source_token[s]=queue_d[older].token;
+          end
+          if(destination_needed)begin
+            fresh.destination_physical=8'(physical);
+            if(fresh.uop.destination_fp)begin
+              fresh.stale_physical=fp_map_d[fresh.uop.destination];fp_map_d[fresh.uop.destination]=8'(physical);
+              fp_free_d[physical]=0;fp_busy_d[physical]=1;fp_owner_d[physical]=token_d;
+              counters_d.fp_allocations=counters_d.fp_allocations+1;
+            end else begin
+              fresh.stale_physical=integer_map_d[fresh.uop.destination];integer_map_d[fresh.uop.destination]=8'(physical);
+              integer_free_d[physical]=0;integer_busy_d[physical]=1;integer_owner_d[physical]=token_d;
+              counters_d.integer_allocations=counters_d.integer_allocations+1;
+            end
+          end
+          if(fresh.uop.fault)begin fresh.done=1;fresh.metadata=fault_result(fresh.uop,token_d);fresh.metadata.value=0;end
+          allocation_slot[lane]=int'(tail_d);
+          queue_d[tail_d]=fresh;tail_d=next_slot(tail_d);count_d++;
+          allocation_o[lane].valid=1;allocation_o[lane].token=token_d;allocation_o[lane].uop=fresh.uop;
+          allocation_o[lane].source_token=fresh.source_token;
+          allocation_o[lane].physical_destination=fresh.destination_physical;
+          allocation_o[lane].stale_destination=fresh.stale_physical;
+          token_d=token_d+1;counters_d.dispatched=counters_d.dispatched+1;
+        end
+      end
+      // Pair only a fully accepted adjacent dispatch prefix. A lone LUI at a
+      // group boundary or under resource pressure executes normally; no later
+      // instruction may retroactively capture its dynamic ownership.
+      for(int lane=1;lane<WIDTH;lane++)if(fusion_enable_i&&!single_step_i&&
+          allocation_o[lane-1].valid&&allocation_o[lane].valid)begin
+        pair_first=allocation_slot[lane-1];pair_second=allocation_slot[lane];
+        if(!queue_d[pair_first].fused_second&&
+           lui_addi_pair(queue_d[pair_first].uop,queue_d[pair_second].uop))begin
+          queue_d[pair_first].fused_first=1;queue_d[pair_first].pair_token=queue_d[pair_second].token;
+          queue_d[pair_second].fused_second=1;queue_d[pair_second].pair_token=queue_d[pair_first].token;
+          fusion_counters_d.allocated_pairs=fusion_counters_d.allocated_pairs+1;
+        end
+      end
+    end
+    if(dispatch_valid_i[0]&&!dispatch_ready_o[0]&&!recover)counters_d.queue_full_stalls=counters_q.queue_full_stalls+1;
+    ready_sources=1;
+    for(int i=0;i<ENTRIES;i++)if(queue_q[i].valid&&!queue_q[i].reserved&&!queue_q[i].done)
+      for(int s=0;s<3;s++)if(queue_q[i].uop.source_used[s])begin
+        physical=int'(queue_q[i].source_physical[s]);
+        if(queue_q[i].uop.source_fp[s])ready_sources&=!fp_busy_q[physical];
+        else ready_sources&=!integer_busy_q[physical];
+      end
+    if(!ready_sources)counters_d.raw_waits=counters_q.raw_waits+1;
+    unused_recovery_plan=^{internal_redirect,internal_pc,internal_token,internal_inclusive};
+    integer_data_d[0]=0;integer_owner_d[0]=0;integer_busy_d[0]=0;integer_free_d[0]=0;
+    integer_map_d[0]=0;integer_commit_d[0]=0;
+    counters_d.occupancy=16'(count_d);
+    if(count_d>int'(counters_q.max_occupancy))counters_d.max_occupancy=16'(count_d);
+    debug_o=counters_q;debug_o.occupancy=16'(count_q);debug_o.integer_busy=0;debug_o.fp_busy=0;
+    for(int p=0;p<INTEGER_REGS;p++)if(integer_free_q[p])free_x++;
+    for(int p=0;p<FP_REGS;p++)if(fp_free_q[p])free_f++;
+    debug_o.free_integer=16'(free_x);debug_o.free_fp=16'(free_f);
+    for(int a=0;a<32;a++)begin
+      debug_o.integer_busy[a]=integer_busy_q[int'(integer_map_q[a])];
+      debug_o.fp_busy[a]=fp_busy_q[int'(fp_map_q[a])];
+    end
+  end
+
+  always_ff @(posedge clk_i)begin
+    if(!rst_ni)begin
+      head_q<=0;tail_q<=0;count_q<=0;result_turn_q<=0;token_q<=1;order_q<=0;counters_q<='0;
+      fusion_request_q<='0;fusion_counters_q<='0;
+      integer_busy_q<='0;fp_busy_q<='0;
+      for(int i=0;i<ENTRIES;i++)queue_q[i]<='0;
+      for(int p=0;p<FU_COUNT;p++)request_q[p]<='0;
+      for(int p=0;p<INTEGER_REGS;p++)begin integer_data_q[p]<=0;integer_owner_q[p]<=0;integer_free_q[p]<=p>=32;end
+      for(int p=0;p<FP_REGS;p++)begin fp_data_q[p]<=0;fp_owner_q[p]<=0;fp_free_q[p]<=p>=32;end
+      for(int a=0;a<32;a++)begin integer_map_q[a]<=8'(a);integer_commit_q[a]<=8'(a);fp_map_q[a]<=8'(a);fp_commit_q[a]<=8'(a);end
+    end else begin
+      head_q<=head_d;tail_q<=tail_d;count_q<=count_d;result_turn_q<=result_turn_d;
+      token_q<=token_d;order_q<=order_d;counters_q<=counters_d;
+      fusion_request_q<=fusion_request_d;fusion_counters_q<=fusion_counters_d;
+      integer_busy_q<=integer_busy_d;fp_busy_q<=fp_busy_d;integer_free_q<=integer_free_d;fp_free_q<=fp_free_d;
+      for(int i=0;i<ENTRIES;i++)begin
+        queue_q[i]<=queue_d[i];
+        if(memory_issue_i&&queue_d[i].valid&&queue_d[i].token==memory_token_i)queue_q[i].issued<=1;
+      end
+      if(memory_issue_i)counters_q.issued<=counters_d.issued+1;
+      for(int p=0;p<FU_COUNT;p++)request_q[p]<=request_d[p];
+      for(int p=0;p<INTEGER_REGS;p++)begin integer_data_q[p]<=integer_data_d[p];integer_owner_q[p]<=integer_owner_d[p];end
+      for(int p=0;p<FP_REGS;p++)begin fp_data_q[p]<=fp_data_d[p];fp_owner_q[p]<=fp_owner_d[p];end
+      for(int a=0;a<32;a++)begin integer_map_q[a]<=integer_map_d[a];integer_commit_q[a]<=integer_commit_d[a];fp_map_q[a]<=fp_map_d[a];fp_commit_q[a]<=fp_commit_d[a];end
+    end
+  end
+
+  initial begin
+    assert(WIDTH>=1&&WIDTH<=6&&ENTRIES>=WIDTH&&ENTRIES<=32)else $fatal(1,"CPU14_ENTRIES_CONFIGURATION");
+    assert(INTEGER_REGS>=33&&INTEGER_REGS<=256&&FP_REGS>=33&&FP_REGS<=256)else $fatal(1,"CPU14_PRF_CONFIGURATION");
+  end
+  always_ff @(posedge clk_i)if(rst_ni)begin : invariants
+    int live;
+    logic[INTEGER_REGS-1:0] used_x;
+    logic[FP_REGS-1:0] used_f;
+    live=0;used_x='0;used_f='0;
+    assert(count_q<=ENTRIES&&head_q<ENTRIES&&tail_q<ENTRIES)else $fatal(1,"CPU14_QUEUE_BOUNDS");
+    assert(token_d>=token_q&&token_d!=0)else $fatal(1,"CPU14_TOKEN_EXHAUSTED");
+    assert(integer_map_q[0]==0&&integer_commit_q[0]==0&&integer_data_q[0]==0&&!integer_free_q[0]&&!integer_busy_q[0])else $fatal(1,"CPU14_ZERO_REGISTER");
+    for(int a=0;a<32;a++)begin
+      assert(int'(integer_commit_q[a])<INTEGER_REGS&&int'(fp_commit_q[a])<FP_REGS)else $fatal(1,"CPU14_COMMITTED_MAP_RANGE");
+      assert(!used_x[int'(integer_commit_q[a])]&&!used_f[int'(fp_commit_q[a])])else $fatal(1,"CPU14_COMMITTED_ALIAS");
+      used_x[int'(integer_commit_q[a])]=1;used_f[int'(fp_commit_q[a])]=1;
+    end
+    for(int age=0;age<ENTRIES;age++)begin
+      assert(queue_q[age_slot(head_q,age)].valid==(age<int'(count_q)))else $fatal(1,"CPU14_QUEUE_PREFIX");
+      if(queue_q[age].valid)begin
+        live++;
+        assert(queue_q[age].metadata.value==0)else $fatal(1,"CPU14_DATA_IN_ROB");
+        if(queue_q[age].destination_valid)begin
+          if(queue_q[age].uop.destination_fp)begin
+            assert(!used_f[int'(queue_q[age].destination_physical)])else $fatal(1,"CPU14_DUPLICATE_FP_OWNER");
+            used_f[int'(queue_q[age].destination_physical)]=1;
+            assert(fp_owner_q[int'(queue_q[age].destination_physical)]==queue_q[age].token)else $fatal(1,"CPU14_FP_OWNER");
+          end else begin
+            assert(!used_x[int'(queue_q[age].destination_physical)])else $fatal(1,"CPU14_DUPLICATE_INTEGER_OWNER");
+            used_x[int'(queue_q[age].destination_physical)]=1;
+            assert(integer_owner_q[int'(queue_q[age].destination_physical)]==queue_q[age].token)else $fatal(1,"CPU14_INTEGER_OWNER");
+          end
+        end
+        for(int s=0;s<3;s++)if(queue_q[age].uop.source_used[s])begin
+          if(queue_q[age].uop.source_fp[s])begin
+            assert(!fp_free_q[int'(queue_q[age].source_physical[s])])else $fatal(1,"CPU14_FREED_FP_SOURCE");
+            if(queue_q[age].source_token[s]!=0)assert(fp_owner_q[int'(queue_q[age].source_physical[s])]==queue_q[age].source_token[s])else $fatal(1,"CPU14_FP_SOURCE_GENERATION");
+          end else begin
+            assert(!integer_free_q[int'(queue_q[age].source_physical[s])])else $fatal(1,"CPU14_FREED_INTEGER_SOURCE");
+            if(queue_q[age].source_token[s]!=0)assert(integer_owner_q[int'(queue_q[age].source_physical[s])]==queue_q[age].source_token[s])else $fatal(1,"CPU14_INTEGER_SOURCE_GENERATION");
+          end
+        end
+      end
+    end
+    assert(live==int'(count_q)&&integer_free_q==~used_x&&fp_free_q==~used_f)else $fatal(1,"CPU14_PHYSICAL_CONSERVATION");
+    for(int p=0;p<RESULT_COUNT;p++)if(result_ports[p].valid&&result_accept[p])begin
+      for(int i=0;i<ENTRIES;i++)if(queue_q[i].valid&&queue_q[i].issued&&!queue_q[i].done&&queue_q[i].token==result_ports[p].token&&queue_q[i].destination_valid)begin
+        if(queue_q[i].uop.destination_fp)assert(fp_owner_q[int'(queue_q[i].destination_physical)]==result_ports[p].token)else $fatal(1,"CPU14_FP_WRITEBACK_GENERATION");
+        else assert(integer_owner_q[int'(queue_q[i].destination_physical)]==result_ports[p].token)else $fatal(1,"CPU14_INTEGER_WRITEBACK_GENERATION");
+      end
+    end
+    for(int i=0;i<ENTRIES;i++)if(queue_q[i].valid&&!queue_q[i].issued&&queue_q[i].fused_first)begin
+      logic partner_found;
+      partner_found=0;
+      for(int j=0;j<ENTRIES;j++)if(queue_q[j].valid&&queue_q[j].fused_second&&
+          queue_q[j].token==queue_q[i].pair_token&&queue_q[j].pair_token==queue_q[i].token)begin
+        partner_found=1;
+        assert(queue_q[j].token==queue_q[i].token+1&&
+          queue_q[j].source_token[0]==queue_q[i].token&&
+          queue_q[j].source_physical[0]==queue_q[i].destination_physical&&
+          lui_addi_pair(queue_q[i].uop,queue_q[j].uop))else $fatal(1,"CPU14_FUSION_RENAME_OWNER");
+      end
+      assert(partner_found)else $fatal(1,"CPU14_FUSION_ORPHAN_FIRST");
+    end
+    assert(!single_step_i||retire_plan<=1)else $fatal(1,"CPU14_SINGLE_STEP_BOUNDARY");
+  end
+  assert property(@(posedge clk_i) disable iff(!rst_ni)
+    fusion_issue_o.valid&&!fusion_issue_ready_i&&!redirect_valid_o&&!flush_i |=>
+    redirect_valid_o||flush_i||(fusion_issue_o.valid&&$stable(fusion_issue_o)))
+    else $fatal(1,"CPU14_HELD_FUSION_ISSUE");
+  for(genvar p=0;p<FU_COUNT;p++)begin : held_request_assertions
+    assert property(@(posedge clk_i) disable iff(!rst_ni)
+      issue_o[p].valid&&!issue_ready_i[p]&&!redirect_valid_o&&!flush_i |=>
+      redirect_valid_o||flush_i||(issue_o[p].valid&&$stable(issue_o[p])))
+      else $fatal(1,"CPU14_HELD_ISSUE");
+  end
+endmodule

@@ -1,6 +1,50 @@
 # CPU14 — Six-wide scalable backend
 
-**Status:** curriculum defined; this stage's RTL and verification suite are not implemented yet. Prerequisite: [CPU13](../cpu13/README.md). Next: [CPU15](../cpu15/README.md).
+**Status: wave one of three is complete.** The published finite campaign passed 18 positive runs and five exact checker negatives across nine native build tiers, with eight strict RTL lint profiles. CPU14 remains an in-progress stage: all fourteen original verification requirements and the graduation requirement remain open. Prerequisite: [CPU13](../cpu13/README.md). Next: [CPU15](../cpu15/README.md).
+
+## Wave-one implementation
+
+The first of [three engineering waves](wave-plan.md) provides a centralized six-lane reference core and standalone operand-delivery foundations. A completed wave is a bounded milestone, not a percentage of CPU correctness or full-stage verification closure.
+
+| Delivered source | Current boundary |
+| --- | --- |
+| `cpu14_core`, `cpu14_backend` | Six dispatch/rename and retirement lanes by default; sixteen ROB entries; separate 48-entry integer and FP physical register files. A four-lane core reference configuration is also supported. |
+| `cpu14_frontend`, `cpu14_predictor` | Six-lane dispatch ownership and retirement training; four-instruction decode/cache producer feeding a sixteen-entry FIFO. |
+| `cpu14_bank_arbiter` | Per-bank bounded grants and round-robin arbitration for persistent operand requests. |
+| `cpu14_operand_collector` | Three independently captured sources per consumer, explicit granted-read responses, generation-qualified bypass, partial retention and token-qualified cancellation. |
+| `cpu14_writeback_queue` | Retained output queues, producer backpressure, stale-owner rejection, and busy clear only on a durable output handshake. |
+
+The actual core retains two ALUs among five execution request ports, centralized PRF reads, and one accepted result per cycle. The bank arbiter, operand collector and staged writeback queue are standalone test targets in this wave. They are not connected inside the core. Six-lane dispatch bursts and retirement capability do not imply sustained six-wide decode or six-wide issue.
+
+CPU13's fusion and decoded-operation-cache controls remain available, with two original owners and retirement records for a fused pair and current authorized-byte/context checks for cached decode. Existing CPU11 memory, translation, cache and service machinery is reused at its original throughput. Earlier CPU sources are unchanged.
+
+The [implementation contract](verification/contract.md), [interface reference](verification/interface.md), and [validation report](verification/validation.md) define the delivered boundary. The [published certificate](verification/evidence/wave1.json) binds all 23 accepted executions, tool/build identity and 47 source inputs; the [execution archive](verification/evidence/wave1-run.zip) preserves the recorded logs and receipts. The [requirement ledger](verification/requirements.json) records these finite contributions and remaining full-stage work without marking any original requirement checked.
+
+Each six-wide core seed completed eight feature/backpressure cases, 1,680 retirement records, twelve actual six-lane allocation bursts and 112 six-lane retirement bursts, with 52 fused execution requests and 98 accepted decoded-cache operations. Width-four and width-six runs together checked 6,720 retirement records, including 32 terminal EBREAK trap records. Backend and standalone delivery monitors performed 23,938,955 checks. These counts describe the finite functional campaign; they do not establish sustained six-IPC execution or integrated banked/clustered performance.
+
+### Run the finite wave
+
+From the repository root:
+
+```sh
+make lint CPU=14
+make test CPU=14 JOBS=1
+make unit-test CPU=14 JOBS=1
+make wave1 CPU=14 JOBS=1
+python3 tools/coverage-audit.py --cpu 14 --validate-evidence
+```
+
+`test` runs the actual-core smoke group; `unit-test` runs the independent backend and operand-delivery groups. `wave1` binds the declared runs, strict lint, tool/build/source provenance and checker negatives, then runs the evidence-driver and curriculum checks. `regress CPU=14` names this same finite wave. Complete UVM/native coverage and full-stage graduation remain later-wave gates.
+
+Use one native compiler worker for these core builds to bound compile memory use. The actual-core fixture retains the default cache geometry and uses a separate one-word ADDI/BNE loop for repeatable decoded-cache hits. Its stalled cases first establish a full ROB and at least `WIDTH` queued operations through public observations, then require actual configured-width allocation and retirement. The [validation report](verification/validation.md) records the fixture findings, measured results and remaining scope.
+
+### Remaining waves
+
+**Wave two** connects banking, collectors and staged writeback to actual core execution, introduces execution-port/cluster matching and steering, models local and remote delivery latency, and scales AGU/translation/LSQ/cache capacity with explicit backpressure.
+
+**Wave three** completes the original V001–V014 interaction matrices, centralized/banked/clustered architectural and counter comparisons, reset/quiesce obligations, inherited suites, UVM coverage, checker negatives and bounded formal qualification before stage graduation.
+
+The lesson below retains the complete CPU14 objective, including that remaining work.
 
 ## Width becomes a communication problem
 

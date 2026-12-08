@@ -35,6 +35,32 @@ for r in records:
             path = r.get(field, "")
             if not path or not Path(path).is_relative_to(owner) or not (root / path).is_file():
                 errors.append(f"{r['id']}: {field} must exist inside its own CPU folder")
+    elif r["rtl_status"] == "in_progress":
+        # A partial implementation has executable evidence for its named wave,
+        # while the original full-stage and UVM obligations remain visible.
+        if r.get("executable_suite_status") != "partial" or r.get("graduation_status") != "open":
+            errors.append(f"{r['id']}: an in-progress stage needs a partial suite and open graduation")
+        for relative in (f"rtl/{r['id']}_core.sv", f"tb/{r['id']}_tb.sv", "Makefile"):
+            if not (root / owner / relative).is_file():
+                errors.append(f"{r['id']}: missing partial implementation file {relative}")
+        for field in ("implementation_contract", "execution_evidence", "validation_report", "wave_plan"):
+            path = r.get(field, "")
+            if not path or not Path(path).is_relative_to(owner) or not (root / path).is_file():
+                errors.append(f"{r['id']}: partial {field} must exist inside its CPU folder")
+        waves = r.get("completed_waves", [])
+        count = r.get("implementation_waves", 0)
+        if (type(count) is not int or count < 2 or not isinstance(waves, list) or not waves
+                or any(type(w) is not int for w in waves) or waves != list(range(1, len(waves) + 1))
+                or len(waves) >= count):
+            errors.append(f"{r['id']}: completed waves must be a nonempty proper prefix of the wave plan")
+        evidence_path = root / r.get("execution_evidence", "")
+        if evidence_path.is_file():
+            evidence = json.loads(evidence_path.read_text())
+            if (evidence.get("cpu") != int(r['id'][3:]) or evidence.get("status") != "pass"
+                    or evidence.get("wave") != (waves[-1] if waves else None)
+                    or evidence.get("stage_graduation") != "open"
+                    or evidence.get("verification_closure") != "not_claimed"):
+                errors.append(f"{r['id']}: partial execution evidence does not match its completed wave")
     plan = root / r["verification_plan"]
     if not plan.is_file():
         continue
@@ -44,7 +70,9 @@ for r in records:
         errors.append(f"{r['id']}: requires at least 12 distinct correctly prefixed scenario rows")
     if ids != suite_by_cpu.get(r["id"], {}).get("scenario_ids"):
         errors.append(f"{r['id']}: scenario IDs differ from suite manifest")
-    if r["rtl_status"] != "implemented" and r["executable_suite_status"] != "specified_only":
+    if r["rtl_status"] not in ("implemented", "in_progress", "not_implemented"):
+        errors.append(f"{r['id']}: unknown RTL implementation status")
+    if r["rtl_status"] == "not_implemented" and r["executable_suite_status"] != "specified_only":
         errors.append(f"{r['id']}: an absent DUT cannot have an executable suite claim")
     if r["verification_closure"] != "not_claimed":
         errors.append(f"{r['id']}: closure needs a new reviewed evidence policy")

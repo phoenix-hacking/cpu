@@ -30,7 +30,17 @@ def safe_path(value: object) -> Path:
     return result
 
 
-def validate_checked(row: dict) -> None:
+def validate_stage_run(cpu: int, log: Path) -> dict:
+    if cpu != 13:
+        return validate_run(log)
+    from cpu13_evidence import EvidenceError as CPU13EvidenceError, validate_run as validate_cpu13_run
+    try:
+        return validate_cpu13_run(log)
+    except CPU13EvidenceError as exc:
+        raise EvidenceError(str(exc)) from exc
+
+
+def validate_checked(row: dict, cpu: int) -> None:
     if row["open"]:
         raise EvidenceError(f"{row['id']}: a checked requirement still lists open work")
     evidence = row["evidence"]
@@ -48,7 +58,7 @@ def validate_checked(row: dict) -> None:
             if not str(path).endswith(".log.run.json"):
                 raise EvidenceError(f"{row['id']}: run evidence must name a provenance sidecar")
             log = Path(str(path)[:-len(".run.json")])
-            recorded = validate_run(log)
+            recorded = validate_stage_run(cpu, log)
             required = item.get("result", "pass")
             if recorded["result"] != required:
                 raise EvidenceError(f"{row['id']}: expected {required}, found {recorded['result']}")
@@ -130,7 +140,7 @@ def audit(cpu: int, strict_evidence: bool) -> dict:
             if not row.get("underlying_behavior_evidence"):
                 raise EvidenceError(f"{row['id']}: exclusion must map verification of underlying behavior")
         if row["status"] == "checked" and strict_evidence:
-            validate_checked(row)
+            validate_checked(row, cpu)
     counts = Counter(row["status"] for row in rows)
     return {"cpu": cpu, "mandatory_scenarios": len(expected), "requirements": len(rows),
             "checked": counts["checked"], "open": counts["open"], "not_applicable": counts["not_applicable"],
@@ -159,7 +169,7 @@ def check_bin_closure(cpu: int) -> None:
             raise EvidenceError(f"CPU{cpu}: stale functional evidence for {source}")
     for run in record.get("runs", []):
         log = safe_path(run.get("log", run.get("run_provenance", {}).get("log")))
-        validate_run(log)
+        validate_stage_run(cpu, log)
     if not record.get("runs"):
         raise EvidenceError(f"CPU{cpu}: empty executed campaign")
 

@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "cpu": 14,
+  "wave": 3,
+  "scope": "Finite memory, coherent transport and warm-reset interaction domains. These declared cells require successful independently checked DUT executions; declarations do not themselves establish coverage.",
+  "sampling_policy": "A cell is emitted only after its required live structures, accepted transfers, values, recovery cutoff and final drain have been independently checked. Split-store homes are actual operand-fabric producer clusters; the CPU06 fabric is actual RTL with an independent byte/permission ledger. The reset_guard group separately models guard occupied inputs and is not counted as integrated core coverage.",
+  "memory": {
+    "top": "cpu14_qualification_memory_tb",
+    "configuration": {
+      "rob_live_inputs": 8,
+      "lsq_entries": 4,
+      "agu_ports": 2,
+      "store_data_ports": 1,
+      "translation_fifo": 2,
+      "registers_per_namespace": 32,
+      "register_banks": 4,
+      "register_replicas": 2,
+      "clusters": 2,
+      "cache_lines": 4,
+      "mshrs": 2,
+      "mmu_service_ports": 1,
+      "physical_transports": 1
+    },
+    "actual_rtl": [
+      "cpu14_delivery_fabric",
+      "cpu14_memory_pipeline",
+      "cpu14_lsq_wave2",
+      "cpu11_dcache",
+      "cpu11_service",
+      "cpu05_mmu",
+      "cpu14_reset_guard",
+      "cpu06_fabric",
+      "cpu06_l1",
+      "cpu05_l2"
+    ],
+    "split_coherent": {
+      "requirement": "CPU14-V011",
+      "points_per_seed": 144,
+      "address_home": [
+        0,
+        1
+      ],
+      "data_home": [
+        0,
+        1
+      ],
+      "consumer_cluster": [
+        0,
+        1
+      ],
+      "readiness": [
+        "address_first",
+        "data_first",
+        "both_available"
+      ],
+      "overlap": [
+        "full_64_bit",
+        "one_byte_partial",
+        "disjoint_word"
+      ],
+      "probe": [
+        "absent",
+        "actual_peer_write_to_same_16_byte_line"
+      ],
+      "checked": [
+        "Selected producer generation and operand value at each real AGU/store capture",
+        "Actual independent home/local-or-remote routes and capture timing",
+        "Newest older per-byte forwarding providers",
+        "No speculative non-head store physical write",
+        "Oldest reader replay on a real peer coherent serialization event",
+        "Exactly authorized store bytes and complete transaction drainage"
+      ],
+      "note": "FP data delivery is exercised in data-first 64-bit cases. FP-byte-store encodings are illegal and are not used. No full FP-format cross is claimed."
+    },
+    "memory_resource": {
+      "requirement": "CPU14-V010",
+      "points_per_seed": 22,
+      "limiting_resource": [
+        "actual_AGU_lanes",
+        "compact_LSQ_slots",
+        "translation_FIFO",
+        "single_MMU_service",
+        "MSHR_slots",
+        "cache_response_port"
+      ],
+      "page_state": [
+        "prewarmed_same_page",
+        "different_4KiB_pages_with_actual_Sv39_walks"
+      ],
+      "timing_profiles": [
+        {
+          "remote_latency": 2,
+          "hold_cycles": 55
+        },
+        {
+          "remote_latency": 5,
+          "hold_cycles": 75
+        }
+      ],
+      "legal_exclusions": [
+        "Cache-response-port cases use prewarmed same-address hits; calling those cases page misses would misstate the observed stimulus."
+      ],
+      "checked": [
+        "Physically occupied limits and actual denied request handshakes",
+        "Real Sv39 permissions and independent virtual-to-physical page image",
+        "Retained address/token/permission/value until limiting resource release",
+        "Completion of every accepted input owner"
+      ],
+      "remaining": [
+        "A separate independently configurable LSQ-search bandwidth and multi-bank cache port product are not implemented by this finite harness. Shared single-port bounds must not be described as independent multi-port saturation.",
+        "Load/store mixtures and page faults from earlier finite campaigns do not substitute for the full original limiting-resource cross."
+      ]
+    },
+    "memory_recovery": {
+      "requirement": "CPU14-V012",
+      "points_per_seed": 8,
+      "older_survivor": [
+        false,
+        true
+      ],
+      "completed_mask": [
+        "neither_merged_load_completed",
+        "oldest_merged_load_completed"
+      ],
+      "coherence": [
+        "none",
+        "same_edge_real_peer_probe"
+      ],
+      "checked": [
+        "Two actual merged load-miss waiters",
+        "Held real translation of an older store",
+        "Actual load-response acceptance on the store-resolution edge",
+        "Independent oldest reader/replay cutoff",
+        "Older surviving read and surviving store drainage",
+        "No committed wrong returned value"
+      ],
+      "remaining": [
+        "This component harness has no backend branch-resolution or architectural commit input. Full simultaneous branch/commit composition remains an integrated-backend/core obligation."
+      ]
+    },
+    "integrated_reset": {
+      "requirement": "CPU14-V014",
+      "points_per_seed": 20,
+      "occupied_stage": [
+        "pending_local_or_remote_operand_route",
+        "held_translation_offer",
+        "held_cache_offer",
+        "accepted_physical_transfer",
+        "stalled_memory_result"
+      ],
+      "request_kind": [
+        "read",
+        "head_authorized_write"
+      ],
+      "peer_obligation": [
+        false,
+        true
+      ],
+      "checked": [
+        "Warm reset remains blocked by every actual occupied stage",
+        "Accepted head-authorized write completes exactly once before local reset",
+        "External coherent fabric and peer bytes survive local reset",
+        "All accepted upper/lower/physical obligations drain",
+        "Core-local token and service ID reuse after local reset cannot accept an old external tag",
+        "A fresh request completes with independent expected bytes after reset"
+      ],
+      "contract": "The cold domain includes the guard and coherent providers. A cold reset is allowed only when those providers reset together. Provider epoch recycling is disabled in this integrated campaign."
+    }
+  },
+  "reset_guard": {
+    "top": "cpu14_qualification_reset_tb",
+    "requirement": "CPU14-V014",
+    "points": 128,
+    "occupied_input_bit": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reset_kind": [
+      "quiesce_only",
+      "warm_reset"
+    ],
+    "transport_phase": [
+      "none",
+      "held_request",
+      "accepted_request",
+      "held_matching_response"
+    ],
+    "request_kind": [
+      "read",
+      "write"
+    ],
+    "additional_cases": [
+      "Eight-tag exhaustion rejects new traffic",
+      "Warm reset does not recycle transport tags",
+      "Stale old responses are consumed while an epoch-recycle request waits",
+      "A held core request is admitted only after a valid provider epoch acknowledgment deasserts",
+      "A new epoch may safely restart tag zero after the provider closes all old response producers"
+    ],
+    "checker_negatives": {
+      "MUTATE_EARLY_RESET": "CPU14_QRESET_EARLY_RESET",
+      "MUTATE_RECYCLE_ACK": "CPU14_RESET_RECYCLE_ACK_WITHOUT_BARRIER"
+    },
+    "contract": "The occupied bits in this group are external guard-interface stimuli, not claims of occupying named core structures. recycle_ack_i guarantees that no delayed response or duplicate from the retired tag epoch can ever be presented again. ACK is accepted only when recycle_request_o is asserted. The guard remains fail closed without ACK."
+  },
+  "memory_checker_negatives": {
+    "MUTATE_MEMORY_VALUE": "CPU14_QMEM_LOAD_VALUE"
+  },
+  "full_stage_status": "Unclaimed. These groups contribute finite evidence and retain the original CPU14 requirement wording and outstanding interaction obligations."
+}

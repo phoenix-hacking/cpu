@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "cpu": 14,
+  "kind": "source_preservation_and_prior_gate_revalidation",
+  "scope": "Revalidate preserved execution records; this does not rerun the earlier hardware simulations.",
+  "status": "pass",
+  "base_commit": "a2e3025371df2d86e2726c9a84e99e11963d7706",
+  "prior_waves": [
+    {
+      "wave": 1,
+      "command": [
+        "python3",
+        "tools/cpu14-wave1.py",
+        "validate"
+      ],
+      "exit_code": 0,
+      "certificate": "cores/cpu14/verification/evidence/wave1.json",
+      "certificate_sha256": "539e8fa6ca22dbcd6f8883505843121bee211f2ee7af3503ed84902b58be7fdc",
+      "unchanged_bound_inputs": 47,
+      "log": "inherited-wave1-revalidation.log",
+      "log_sha256": "0d7803bf8d10919c25bbedc7d4840a82efff49970b3b4c7f07d0008c6f300282"
+    },
+    {
+      "wave": 2,
+      "command": [
+        "python3",
+        "tools/cpu14-wave2.py",
+        "validate"
+      ],
+      "exit_code": 0,
+      "certificate": "cores/cpu14/verification/evidence/wave2.json",
+      "certificate_sha256": "4ec3d021b1cfc5d2aadcaace68e84262ee224a3e8451279d1bf1a7a0c1fc72e1",
+      "unchanged_bound_inputs": 50,
+      "log": "inherited-wave2-revalidation.log",
+      "log_sha256": "51f6a6ef3b97d5b8c1aa39f6bb271afe24e98d48171bfb0b8d8a1e33aa364cb4"
+    }
+  ],
+  "archive": {
+    "path": "cores/cpu14/verification/evidence/wave3-prior-gates.zip",
+    "sha256": "761f803a4960f5f9034b19589ffa231da373e561f4eafe6fc4d1094493e8fe0f",
+    "files": {
+      "cpu13-original-environment-check-finish.json": "e75bd6b8d6e299fb01bfa9cded93419608c6b388d671f71250921ce22330be50",
+      "cpu13-original-environment-check-finish.log": "0c59d69231a7e922a47581a982432afc721f1f8b7751bb85bf2e15b87af6d3f0",
+      "cpu13-original-environment-launcher.py": "149fa92bfe8ed6082b2b6bc0384914db5c540bee71f1a06dc6938c0ef6ab6830",
+      "inherited-cpu13-revalidation.log": "64faa5a5c9f8dd9907abd60afe7d3cbd877dd1c135e59cb5322fbe0d99e44968",
+      "inherited-wave1-revalidation.log": "0d7803bf8d10919c25bbedc7d4840a82efff49970b3b4c7f07d0008c6f300282",
+      "inherited-wave2-revalidation.log": "51f6a6ef3b97d5b8c1aa39f6bb271afe24e98d48171bfb0b8d8a1e33aa364cb4"
+    }
+  },
+  "initial_host_attempt": {
+    "command": [
+      "python3",
+      "tools/finish-cpu13.py"
+    ],
+    "exit_code": 1,
+    "status": "blocked_missing_local_formal_artifact",
+    "certificate": "cores/cpu13/verification/evidence/graduation.json",
+    "certificate_sha256": "dca5bfc3d7213f3a46d7b756d777d04d6caf84abb6fbce8d7998ab6e7555ef65",
+    "unchanged_bound_inputs": 141,
+    "log": "inherited-cpu13-revalidation.log",
+    "log_sha256": "64faa5a5c9f8dd9907abd60afe7d3cbd877dd1c135e59cb5322fbe0d99e44968",
+    "missing_result": "build/cpu13/formal/fusion-backend-kill-second/result.json",
+    "claim": "The published CPU13 bound inputs are unchanged. Fresh complete inherited qualification is not claimed by this unsuccessful revalidation.",
+    "resolution": "The required original artifact is preserved intact; the direct host invocation inspected a separate incomplete development proof workspace. Correct-environment check-finish subsequently passed."
+  },
+  "cpu13": {
+    "status": "pass",
+    "command": [
+      "python3",
+      "/workspace/scratch/bcbacc1a0112/cpu13-original-env/namespace.py",
+      "check-finish"
+    ],
+    "exit_code": 0,
+    "certificate": "cores/cpu13/verification/evidence/graduation.json",
+    "certificate_sha256": "dca5bfc3d7213f3a46d7b756d777d04d6caf84abb6fbce8d7998ab6e7555ef65",
+    "unchanged_bound_inputs": 141,
+    "canonical_outcomes": 751,
+    "positive_runs": 694,
+    "checker_negatives": 57,
+    "safety_cases": 14,
+    "reached_covers": 84,
+    "fusion_guard_negatives": 8,
+    "log": "cpu13-original-environment-check-finish.log",
+    "log_sha256": "0c59d69231a7e922a47581a982432afc721f1f8b7751bb85bf2e15b87af6d3f0",
+    "receipt": "cpu13-original-environment-check-finish.json",
+    "receipt_sha256": "e75bd6b8d6e299fb01bfa9cded93419608c6b388d671f71250921ce22330be50",
+    "scope": "Read-only revalidation of existing CPU13 execution/proof records in the genuine preserved tool/path environment. No proof rerun, source rewrite, or receipt substitution. This is not execution of all inherited programs on the new CPU14 core."
+  }
+}

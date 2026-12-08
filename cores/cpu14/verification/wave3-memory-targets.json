@@ -1,0 +1,108 @@
+{
+  "memory": {
+    "group": "memory",
+    "top": "cpu14_qualification_memory_tb",
+    "parameters": {},
+    "sources": [
+      "cores/cpu05/rtl/cpu05_pkg.sv",
+      "cores/cpu05/rtl/rv64c_decode.sv",
+      "cores/cpu05/rtl/cpu05_pmp.sv",
+      "cores/cpu05/rtl/cpu05_mmu.sv",
+      "cores/cpu05/rtl/cpu05_l2.sv",
+      "cores/cpu08/rtl/cpu08_pkg.sv",
+      "cores/cpu08/rtl/cpu08_decode.sv",
+      "cores/cpu11/rtl/cpu11_pkg.sv",
+      "cores/cpu11/rtl/cpu11_csr.sv",
+      "cores/cpu11/rtl/cpu11_dcache.sv",
+      "cores/cpu11/rtl/cpu11_service.sv",
+      "cores/cpu06/rtl/cpu06_pkg.sv",
+      "cores/cpu06/rtl/cpu06_l1.sv",
+      "cores/cpu06/rtl/cpu06_fabric.sv",
+      "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+      "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+      "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+      "cores/cpu14/rtl/cpu14_lsq_wave2.sv",
+      "cores/cpu14/rtl/cpu14_memory_pipeline.sv",
+      "cores/cpu14/rtl/cpu14_reset_guard.sv",
+      "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+      "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+      "cores/cpu14/tb/cpu14_qualification_memory_tb.sv"
+    ],
+    "marker": "CPU14_QUALIFICATION_MEMORY_PASS",
+    "exact": {
+      "cells": 194,
+      "split": 144,
+      "resources": 22,
+      "resets": 20,
+      "recovery": 8,
+      "stale": 20
+    },
+    "minimum": {
+      "checks": 1,
+      "cycles": 1,
+      "replay": 80,
+      "routes": 1,
+      "agu": 1,
+      "store": 1,
+      "results": 1,
+      "writes": 1,
+      "walks": 1
+    },
+    "positive_seeds": [
+      1,
+      42
+    ],
+    "negatives": [
+      {
+        "argument": "+MUTATE_MEMORY_VALUE",
+        "fatal_id": "CPU14_QMEM_LOAD_VALUE",
+        "seed": 1
+      }
+    ]
+  },
+  "reset": {
+    "group": "reset",
+    "top": "cpu14_qualification_reset_tb",
+    "parameters": {},
+    "sources": [
+      "cores/cpu05/rtl/cpu05_pkg.sv",
+      "cores/cpu14/rtl/cpu14_reset_guard.sv",
+      "cores/cpu14/tb/cpu14_qualification_reset_tb.sv"
+    ],
+    "marker": "CPU14_QUALIFICATION_RESET_PASS",
+    "exact": {
+      "cells": 128,
+      "reuse": 96,
+      "exhaustion": 1,
+      "recycle": 1
+    },
+    "minimum": {
+      "checks": 1,
+      "held": 160,
+      "stale": 193,
+      "quiet": 1,
+      "reset_edges": 130
+    },
+    "positive_seeds": [
+      1
+    ],
+    "negatives": [
+      {
+        "argument": "+MUTATE_EARLY_RESET",
+        "fatal_id": "CPU14_QRESET_EARLY_RESET",
+        "seed": 1
+      },
+      {
+        "argument": "+MUTATE_RECYCLE_ACK",
+        "fatal_id": "CPU14_RESET_RECYCLE_ACK_WITHOUT_BARRIER",
+        "seed": 1
+      }
+    ]
+  },
+  "status": "All declared memory/reset positive and exact-negative outcomes passed the canonical runner on one frozen 71-input snapshot. The authoritative accepted records are bound by verification/evidence/wave3.json and its execution archive; this domain declaration is not itself an execution certificate.",
+  "native_build": {
+    "memory_command": "python3 tools/cpu14-wave3.py build --tier memory --jobs 1",
+    "reset_command": "python3 tools/cpu14-wave3.py build --tier reset --jobs 1",
+    "profile": "The canonical runner defines exact compiler flags and records them in each build receipt. Current profile uses runtime-equivalent unroll4, output groups16, function splits500 and O0 with bounded GCC collection. Generated native directories live in /tmp; canonical binaries and build receipts remain under build/cpu14-wave3."
+  }
+}

@@ -5,6 +5,10 @@ on:
       - 'cores/**'
       - 'tools/cpu14-wave1.py'
       - 'tools/cpu14-wave2.py'
+      - 'tools/cpu14-wave3.py'
+      - 'tools/test-cpu14-wave3.py'
+      - 'tools/bootstrap-cpu14-wave3.sh'
+      - 'third_party/accellera/**'
       - 'tools/test-cpu14-wave2.py'
       - 'tools/test-cpu14-wave1.py'
       - 'tools/cpu14.mk'
@@ -46,6 +50,59 @@ jobs:
             build/cpu14/lint.json
             cores/cpu14/verification/evidence/wave1.json
             cores/cpu14/verification/evidence/wave1-run.zip
+          retention-days: 14
+          if-no-files-found: error
+  wave3-native:
+    name: Wave-three native, UVM and reset qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: sh tools/bootstrap-cpu14-wave3.sh
+      - run: python3 tools/test-cpu14-wave3.py
+      - name: Execute all declared native and UVM outcomes
+        run: python3 tools/cpu14-wave3.py wave3 --jobs 1 --publish
+      - run: python3 tools/cpu14-wave3.py validate
+      - run: make curriculum-check
+      - name: Preserve accepted and failed execution products
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cpu14-wave3-native-${{ github.sha }}
+          path: |
+            build/cpu14-wave3/results/
+            build/cpu14-wave3/builds/
+            build/cpu14-wave3/bin/
+            build/cpu14-wave3/lint/
+            build/cpu14-wave3/lint.json
+            build/cpu14-wave3/coverage/
+            cores/cpu14/verification/evidence/wave3.json
+            cores/cpu14/verification/evidence/wave3-run.zip
+          retention-days: 14
+          if-no-files-found: error
+  wave3-formal:
+    name: Reduced actual-RTL proofs and checker controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: sh cores/cpu14/verification/formal/bootstrap.sh
+      - run: make formal CPU=14
+      - name: Preserve models, bounds, traces and solver outcomes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cpu14-wave3-formal-${{ github.sha }}
+          path: |
+            build/cpu14/formal/
+            cores/cpu14/verification/formal/evidence.json
+            cores/cpu14/verification/formal/evidence-run.zip
           retention-days: 14
           if-no-files-found: error
   wave2:

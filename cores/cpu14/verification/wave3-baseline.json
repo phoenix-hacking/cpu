@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "cpu": 14,
+  "base_commit": "a2e3025371df2d86e2726c9a84e99e11963d7706",
+  "requirements": [
+    {
+      "id": "CPU14-V001",
+      "title": "Six-wide rename/commit with dense intra-bundle aliases, resource exhaustion, and faults in every position.",
+      "required_interactions": [
+        "Accepted width 0\u20136 \u00d7 alias graph \u00d7 shortage \u00d7 fault lane."
+      ]
+    },
+    {
+      "id": "CPU14-V002",
+      "title": "Send many ready operations to asymmetric execution ports and clusters.",
+      "required_interactions": [
+        "Ready set \u00d7 capability mask \u00d7 cluster \u00d7 grant age."
+      ]
+    },
+    {
+      "id": "CPU14-V003",
+      "title": "Force all sources into one PRF bank, then spread them; mix immediates, zero, and bypassed operands.",
+      "required_interactions": [
+        "Bank conflict degree \u00d7 source kind \u00d7 read-port count \u00d7 retry."
+      ]
+    },
+    {
+      "id": "CPU14-V004",
+      "title": "Operand collectors capture one source while the second waits; producer completes, flushes, or its index is later reused.",
+      "required_interactions": [
+        "Captured mask \u00d7 wait length \u00d7 producer generation \u00d7 squash."
+      ]
+    },
+    {
+      "id": "CPU14-V005",
+      "title": "Serial chains stay local or alternate clusters with configured remote latency.",
+      "required_interactions": [
+        "Local/remote \u00d7 chain length \u00d7 latency \u00d7 selected unit."
+      ]
+    },
+    {
+      "id": "CPU14-V006",
+      "title": "Predict deterministic bypass readiness, then vary arbitration/consumer placement; separately test variable-latency units.",
+      "required_interactions": [
+        "Wake kind \u00d7 expected arrival \u00d7 route grant \u00d7 cancel."
+      ]
+    },
+    {
+      "id": "CPU14-V007",
+      "title": "Complete more results than write ports, holding losers across branch squash and old-owner reuse.",
+      "required_interactions": [
+        "Producer set \u00d7 write-port pressure \u00d7 killed subset \u00d7 delay."
+      ]
+    },
+    {
+      "id": "CPU14-V008",
+      "title": "Replicated/banked PRF copies receive simultaneous writes, reads, and conflict replays.",
+      "required_interactions": [
+        "Bank/replica \u00d7 read/write collision \u00d7 broadcast mask \u00d7 generation."
+      ]
+    },
+    {
+      "id": "CPU14-V009",
+      "title": "Compare queue-balance and producer-locality steering under asymmetric cluster load and unavailable units.",
+      "required_interactions": [
+        "Policy \u00d7 load skew \u00d7 producer location \u00d7 critical-chain/independent stream."
+      ]
+    },
+    {
+      "id": "CPU14-V010",
+      "title": "Saturate AGUs, DTLB ports, LSQ searches, cache banks, and MSHRs independently.",
+      "required_interactions": [
+        "Limiting resource \u00d7 load/store mix \u00d7 page hit/miss \u00d7 retry."
+      ]
+    },
+    {
+      "id": "CPU14-V011",
+      "title": "Store address and data reach different clusters at different times; forwarding consumers and probes compete.",
+      "required_interactions": [
+        "Address/data cluster pair \u00d7 readiness order \u00d7 load overlap \u00d7 coherence event."
+      ]
+    },
+    {
+      "id": "CPU14-V012",
+      "title": "Same-cycle multiple-load miss merging, store violation, load return, branch miss, and commit.",
+      "required_interactions": [
+        "Recovery-event combination \u00d7 age ordering \u00d7 queue pressure \u00d7 completed mask."
+      ]
+    },
+    {
+      "id": "CPU14-V013",
+      "title": "Run identical programs in centralized/banked/clustered modes with varied register ports and route latency.",
+      "required_interactions": [
+        "Configuration \u00d7 workload dependency class \u00d7 operand-source distribution."
+      ]
+    },
+    {
+      "id": "CPU14-V014",
+      "title": "Reset/quiesce with partial collectors, remote transfers, stalled writes, and pending coherent transactions.",
+      "required_interactions": [
+        "Occupied structure \u00d7 accepted transfer \u00d7 reset type \u00d7 stale response."
+      ]
+    },
+    {
+      "id": "CPU14-G001",
+      "title": "Complete inherited suites and all stage graduation obligations",
+      "required_interactions": []
+    }
+  ],
+  "normative_plan_sha256": "42598289e56e615954b5f6b29fea4891800624727f0b010b9d5818efa1a9aac6"
+}

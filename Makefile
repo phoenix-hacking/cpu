@@ -50,6 +50,7 @@ help:
 	@echo 'make regress CPU=13     Resume all fusion/cache and inherited canonical runs'
 	@echo 'make wave1 CPU=14       Reproduce the preserved six-wide foundation'
 	@echo 'make wave2 CPU=14       Verify integrated banking, clusters and memory resources'
+	@echo 'make wave3 CPU=14       Run finite prediction/reset, UVM and formal qualification'
 	@echo 'make coverage CPU=2     Merge successful UVM coverage and annotate source'
 	@echo 'make report CPU=2       Record checked results and source/log hashes'
 	@echo 'make plan CPU=16        Read that CPU verification suite specification'

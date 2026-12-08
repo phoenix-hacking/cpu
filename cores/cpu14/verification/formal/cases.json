@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "scope": "Reduced actual RTL: bounded safety, concrete reachability, and bounded liveness under explicit service assumptions; no unbounded whole-core theorem.",
+  "cases": [
+    {
+      "name": "completion-one",
+      "top": "cpu14_formal_completion",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv"
+      ],
+      "parameters": {
+        "OUTPUTS": 1,
+        "KILL_KIND": 0
+      },
+      "bound": 15,
+      "covers": 6,
+      "group": "completion_ownership"
+    },
+    {
+      "name": "completion-two",
+      "top": "cpu14_formal_completion",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv"
+      ],
+      "parameters": {
+        "OUTPUTS": 2,
+        "KILL_KIND": 0
+      },
+      "bound": 15,
+      "covers": 6,
+      "group": "completion_ownership"
+    },
+    {
+      "name": "completion-recover",
+      "top": "cpu14_formal_completion",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv"
+      ],
+      "parameters": {
+        "OUTPUTS": 2,
+        "KILL_KIND": 1
+      },
+      "bound": 15,
+      "covers": 6,
+      "group": "completion_ownership"
+    },
+    {
+      "name": "completion-flush",
+      "top": "cpu14_formal_completion",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv"
+      ],
+      "parameters": {
+        "OUTPUTS": 1,
+        "KILL_KIND": 2
+      },
+      "bound": 15,
+      "covers": 6,
+      "group": "completion_ownership"
+    },
+    {
+      "name": "fabric-central",
+      "top": "cpu14_formal_fabric",
+      "sources": [
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv"
+      ],
+      "parameters": {
+        "MODE": 0,
+        "PORTS": 2,
+        "KIND": 0
+      },
+      "bound": 24,
+      "covers": 6,
+      "group": "operand_delivery"
+    },
+    {
+      "name": "fabric-banked",
+      "top": "cpu14_formal_fabric",
+      "sources": [
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv"
+      ],
+      "parameters": {
+        "MODE": 1,
+        "PORTS": 1,
+        "KIND": 0
+      },
+      "bound": 24,
+      "covers": 6,
+      "group": "operand_delivery"
+    },
+    {
+      "name": "fabric-remote-cancel",
+      "top": "cpu14_formal_fabric",
+      "sources": [
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv"
+      ],
+      "parameters": {
+        "MODE": 2,
+        "PORTS": 1,
+        "KIND": 1
+      },
+      "bound": 24,
+      "covers": 6,
+      "group": "operand_delivery"
+    },
+    {
+      "name": "fabric-generation-reuse",
+      "top": "cpu14_formal_fabric",
+      "sources": [
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv"
+      ],
+      "parameters": {
+        "MODE": 2,
+        "PORTS": 2,
+        "KIND": 2
+      },
+      "bound": 24,
+      "covers": 6,
+      "group": "operand_delivery"
+    },
+    {
+      "name": "arbiter-1",
+      "top": "cpu14_formal_arbiter",
+      "sources": [
+        "cores/cpu14/rtl/cpu14_bank_arbiter.sv"
+      ],
+      "parameters": {
+        "PORTS": 1
+      },
+      "bound": 12,
+      "covers": 4,
+      "group": "bank_grant_liveness"
+    },
+    {
+      "name": "arbiter-2",
+      "top": "cpu14_formal_arbiter",
+      "sources": [
+        "cores/cpu14/rtl/cpu14_bank_arbiter.sv"
+      ],
+      "parameters": {
+        "PORTS": 2
+      },
+      "bound": 12,
+      "covers": 4,
+      "group": "bank_grant_liveness"
+    },
+    {
+      "name": "prediction-local",
+      "top": "cpu14_formal_prediction",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv"
+      ],
+      "parameters": {
+        "REMOTE": 0,
+        "KIND": 0
+      },
+      "bound": 21,
+      "covers": 6,
+      "group": "predicted_operand_delivery"
+    },
+    {
+      "name": "prediction-remote",
+      "top": "cpu14_formal_prediction",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv"
+      ],
+      "parameters": {
+        "REMOTE": 1,
+        "KIND": 0
+      },
+      "bound": 21,
+      "covers": 6,
+      "group": "predicted_operand_delivery"
+    },
+    {
+      "name": "prediction-missing",
+      "top": "cpu14_formal_prediction",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv"
+      ],
+      "parameters": {
+        "REMOTE": 1,
+        "KIND": 1
+      },
+      "bound": 21,
+      "covers": 6,
+      "group": "predicted_operand_delivery"
+    },
+    {
+      "name": "prediction-fault",
+      "top": "cpu14_formal_prediction",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv"
+      ],
+      "parameters": {
+        "REMOTE": 0,
+        "KIND": 2
+      },
+      "bound": 21,
+      "covers": 6,
+      "group": "predicted_operand_delivery"
+    },
+    {
+      "name": "prediction-owner",
+      "top": "cpu14_formal_prediction",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv"
+      ],
+      "parameters": {
+        "REMOTE": 1,
+        "KIND": 3
+      },
+      "bound": 21,
+      "covers": 6,
+      "group": "predicted_operand_delivery"
+    },
+    {
+      "name": "prediction-killed",
+      "top": "cpu14_formal_prediction",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv"
+      ],
+      "parameters": {
+        "REMOTE": 1,
+        "KIND": 4
+      },
+      "bound": 21,
+      "covers": 6,
+      "group": "predicted_operand_delivery"
+    },
+    {
+      "name": "prediction-variable",
+      "top": "cpu14_formal_prediction",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv"
+      ],
+      "parameters": {
+        "REMOTE": 1,
+        "KIND": 5
+      },
+      "bound": 21,
+      "covers": 6,
+      "group": "predicted_operand_delivery"
+    }
+  ],
+  "negatives": [
+    {
+      "name": "negative-completion-value",
+      "top": "cpu14_formal_completion",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv"
+      ],
+      "parameters": {
+        "OUTPUTS": 1,
+        "KILL_KIND": 0,
+        "NEGATIVE": 1
+      },
+      "bound": 10,
+      "covers": 6,
+      "group": "completion_ownership",
+      "failure_label": "formal_completion_value"
+    },
+    {
+      "name": "negative-prediction-value",
+      "top": "cpu14_formal_prediction",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv"
+      ],
+      "parameters": {
+        "REMOTE": 0,
+        "KIND": 0,
+        "NEGATIVE": 1
+      },
+      "bound": 10,
+      "covers": 6,
+      "group": "predicted_operand_delivery",
+      "failure_label": "formal_prediction_value"
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "cpu": 14,
+  "wave": 3,
+  "scope": "Finite declared backend, operand and completion interaction domains. Execution and coverage evidence are required before any requirement closure claim.",
+  "sampling_policy": "A native matrix point is counted only after the independent public-event/lifetime/value ledger validates its observed stimulus boundary, survivor behavior and drain. UVM case covergroups sample these completed checked points; UVM protocol covergroups sample accepted DUT edge events. Test-loop indices alone never earn completion.",
+  "backend": {
+    "top": "cpu14_qualification_uvm_top",
+    "native_equivalent_top": "cpu14_qualification_backend_tb",
+    "configuration": {
+      "width": 6,
+      "rob_entries": 16,
+      "integer_registers": 40,
+      "fp_registers": 40,
+      "banks": 4,
+      "replicas": 2,
+      "precompletion_prediction": false
+    },
+    "runtime_profiles": [
+      "centralized",
+      "banked",
+      "clustered_balance",
+      "clustered_locality"
+    ],
+    "rename": {
+      "requirement": "CPU14-V001",
+      "points_per_profile": 412,
+      "accepted_width": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "alias_classes": [
+        "independent",
+        "RAW_chain",
+        "WAW_RAW_chain",
+        "WAR_future_writer"
+      ],
+      "shortage": [
+        "none_requested_prefix",
+        "integer_PRF",
+        "FP_PRF",
+        "ROB"
+      ],
+      "fault": [
+        "none",
+        "every_admitted_lane"
+      ],
+      "legal_exclusions": [
+        "Aliases involving two instructions cannot occur with fewer than two accepted lanes; only independent is retained at widths zero and one.",
+        "A fault lane exists only within the accepted prefix.",
+        "At requested width zero with no shortage, the checked stimulus is an idle dispatch edge."
+      ],
+      "checked": [
+        "Exact prefix against actual free-register or ROB capacity",
+        "Youngest-older producer identities and independent operand values",
+        "Every admitted target retires through the fault lane only",
+        "No target remains live after drain",
+        "Exactly one trap for an admitted fault, zero otherwise"
+      ]
+    },
+    "scheduling": {
+      "requirements": [
+        "CPU14-V002",
+        "CPU14-V009"
+      ],
+      "points_per_profile": 180,
+      "ready_sets": [
+        "ALU",
+        "MDU",
+        "FP",
+        "serial",
+        "mixed"
+      ],
+      "available_port_masks": [
+        "all",
+        "ALU0_held",
+        "ALU1_held",
+        "MDU_held",
+        "FP_held",
+        "serial_held"
+      ],
+      "load_skew": [
+        "none",
+        "five_waiting_MDU",
+        "five_waiting_FP"
+      ],
+      "dependency": [
+        "independent",
+        "six_instruction_chain"
+      ],
+      "fairness": "The selected port is unavailable for 8+remote_latency+ready_set clocks, then all compatible ports are enabled and finite FU responses are eventually produced. No progress claim is made while the only compatible port remains unavailable.",
+      "checked": [
+        "All six target operations independently match operands and unit compatibility",
+        "All six target operations issue and retire after fair release",
+        "Every allocation matches independent balance/locality placement",
+        "No duplicate issue or unowned durable write"
+      ]
+    },
+    "uvm": {
+      "test": "cpu14_qualification_test",
+      "positive_marker": "CPU14_W3_UVM_PASS",
+      "negative": {
+        "argument": "+MUTATE_UVM_DURABLE",
+        "fatal_id": "CPU14_W3_UVM_DURABLE_VALUE"
+      },
+      "ordinary_coverage": "Actual Verilator functional coverage database; ordinary, ignore and illegal bins must be reported separately.",
+      "native_baseline": "Complete copied wave-two backend fixture, targeting new qualified RTL with prediction disabled; original wave-two files remain unchanged.",
+      "early_durable_negative": {
+        "argument": "+MUTATE_UVM_EARLY_DURABLE",
+        "fatal_id": "CPU14_W3_UVM_EARLY_DURABLE"
+      },
+      "early_busy_negative": {
+        "argument": "+MUTATE_BUSY",
+        "fatal_id": "CPU14_W3_BACKEND_EARLY_BUSY_CLEAR",
+        "failure_protocol": "native",
+        "checks": "An observed busy clear while a live destination has buffered ingress but no durable completion is rejected by the native lifetime ledger running inside the same UVM-driven harness."
+      }
+    }
+  },
+  "operand": {
+    "top": "cpu14_qualification_operand_tb",
+    "requirement_contributions": [
+      "CPU14-V003",
+      "CPU14-V004",
+      "CPU14-V008"
+    ],
+    "collector": {
+      "points_per_profile": 108,
+      "captured_mask": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "wait_cycles": [
+        1,
+        8,
+        32
+      ],
+      "producer_generation": [
+        "unchanged",
+        "captured_source_physical_reused_and_rewritten"
+      ],
+      "squash": [
+        "none",
+        "inclusive_recovery_with_pending_route",
+        "flush_with_pending_route"
+      ],
+      "checked": [
+        "Observed exact partial readiness mask",
+        "Retained original values throughout wait and producer reuse",
+        "Explicit pending transfer cancellation",
+        "Replacement collector gets current generation values"
+      ]
+    },
+    "bank": {
+      "points_nonclustered": 32,
+      "points_clustered": 64,
+      "consumers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "namespace": [
+        "integer",
+        "FP"
+      ],
+      "distance": [
+        "local",
+        "remote_when_clustered"
+      ],
+      "source_pattern": [
+        "three_same_bank_PRF",
+        "three_spread_bank_PRF",
+        "three_unavailable_then_durable_bypass",
+        "constant_unused_and_PRF"
+      ],
+      "ports": "One/two physical read and directed remote ports selected by separate runtime profiles.",
+      "checked": [
+        "Physical read and directed link quotas",
+        "Same-bank contention actually causes retry at the limiting bank or remote link",
+        "Unavailable variable-latency sources produce no read or unconditional promise",
+        "Late durable source launches actual bypass",
+        "Every eligible consumer eventually captures independent expected data"
+      ]
+    },
+    "replica": {
+      "points_nonclustered_four_banks": 24,
+      "points_clustered_four_banks": 48,
+      "banks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "namespace": [
+        "integer",
+        "FP"
+      ],
+      "collision": [
+        "prior_read_then_write",
+        "read_during_durable_write",
+        "new_generation_during_write"
+      ],
+      "distance": [
+        "local",
+        "remote_when_clustered"
+      ],
+      "checked": [
+        "Both replicas match independent accepted-write history",
+        "Actual broadcast mask equals both replicas",
+        "Read/collision consumers see the intended generation",
+        "Post-write same-bank reads use configured one/two replicas"
+      ]
+    },
+    "negative": {
+      "argument": "+MUTATE_COLLECTOR_LOST",
+      "fatal_id": "CPU14_W3_COLLECTOR_LOST"
+    }
+  },
+  "completion": {
+    "top": "cpu14_qualification_completion_tb",
+    "requirement_contribution": "CPU14-V007",
+    "points": 120,
+    "producer_sets": [
+      "ALU0",
+      "ALU0_ALU1",
+      "MDU_FP",
+      "memory_fusion0_fusion1",
+      "all_eight"
+    ],
+    "durable_ports": [
+      1,
+      2
+    ],
+    "killed_subset": [
+      "none",
+      "younger_than_midpoint",
+      "midpoint_and_younger",
+      "all"
+    ],
+    "extra_hold_cycles": [
+      1,
+      8,
+      32
+    ],
+    "per_producer_depth": 2,
+    "owner_entries": 40,
+    "checked": [
+      "Actual retained output and producer pressure before recovery/release",
+      "Independent ingress/durable/discard conservation",
+      "Immutable payload while held",
+      "No killed/duplicate durable output",
+      "Every surviving accepted producer drains under fair acceptance",
+      "New identity reuses an external owner slot while old response is injected",
+      "Duplicate ingress at the exact durable acceptance edge is discarded"
+    ],
+    "negative": {
+      "argument": "+MUTATE_COMPLETION_VALUE",
+      "fatal_id": "CPU14_W3_COMPLETION_VALUE"
+    }
+  },
+  "remaining_boundaries": [
+    "These finite domains do not imply arbitrary graph, capacity, latency or workload coverage.",
+    "Predictive enabled execution and wake/cancel coverage are supplied by the separate root-owned prediction and actual-core campaigns.",
+    "Memory/recovery/reset qualification and formal proofs are separate obligations.",
+    "The focused completion fixture verifies buffer ownership; physical bank-limited durable acceptance is checked in the integrated backend fixture."
+  ]
+}

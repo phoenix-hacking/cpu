@@ -1,8 +1,32 @@
 # CPU14 — Six-wide scalable backend
 
-**Status: waves one and two of three are complete.** CPU14 remains an in-progress stage: all fourteen original verification requirements and the graduation requirement remain open. Prerequisite: [CPU13](../cpu13/README.md). Next: [CPU15](../cpu15/README.md).
+**Status: waves one and two are complete; wave three qualification is in progress.** CPU14 remains an in-progress stage: all fourteen original verification requirements and the graduation requirement remain open. Prerequisite: [CPU13](../cpu13/README.md). Next: [CPU15](../cpu15/README.md).
 
 The [three engineering waves](wave-plan.md) separate implementation and finite evidence from full-stage qualification. A completed wave is a bounded milestone, not a percentage of CPU correctness or full verification closure.
+
+## Wave-three qualification progress
+
+The new `cpu14_qualified_core` adds deterministic ALU operand reservations and a retained quiesce/reset boundary. It connects the six-lane backend, real memory service, and independent architectural checks while preserving the earlier implementations. The [wave-three validation report](verification/validation-wave3.md) states the current execution boundary and remaining full-stage obligations; the [contract](verification/wave3-contract.md) and [port reference](verification/wave3-interface.md) define the implementation.
+
+| Addition | Resulting behavior |
+| --- | --- |
+| `cpu14_predictive_fabric` | An accepted integer ALU request reserves a result/capture edge. Matching actual data launches the route; missing, faulting, killed or replaced ownership cancels it. Variable-latency units and loads do not make unconditional promises. |
+| `cpu14_qualified_backend` | Actual captured ALU data can feed dependents before durable completion. Busy clearing, ROB completion and replica writes still require accepted durable writeback. Registered request payloads have explicit dependencies separate from recovery-qualified validity. |
+| `cpu14_qualified_core` | Quiesce gates complete dispatch-valid/ready, including IRQ offers, and tracks accepted backend, execution, fetch, translation, cache and physical obligations through drain. |
+| `cpu14_reset_guard` | Warm reset requires local drain and the external coherent-idle barrier. External tags survive local reset; exhaustion requires an explicit provider epoch acknowledgment before reuse. |
+| Native/UVM/formal qualification | Dense rename and scheduling matrices, partial-capture/reuse/collision cases, staged completion, actual Sv39/coherence interactions, complete-core workloads and reset, exact checker controls, and reduced actual-RTL proofs. |
+
+The native [source/run manifest](verification/wave3-sources.json) declares seven build tiers and separates focused component observations from complete-core execution. The UVM environment uses actual sequencer/driver/monitor/scoreboard components and native covergroup databases. Reduced [formal models](verification/formal/README.md) retain actual DUT RTL and assertions under explicit bounds and assumptions. Neither domain definitions nor component proofs close the full original requirement ledger by themselves.
+
+Reproduce the finite third-wave campaign with:
+
+```sh
+make bootstrap14 CPU=14
+make bootstrap14-formal CPU=14
+make wave3 CPU=14 JOBS=1
+```
+
+Use `make test CPU=14` for complete-core cases, `make uvm CPU=14` for the UVM backend matrix, and `make formal CPU=14` for the reduced proofs. The one/two-port and latency profiles are declared in the manifest. Use one native compiler worker to bound build memory.
 
 ## Wave-two implementation
 
@@ -73,7 +97,7 @@ The earlier finite gate remains reproducible with `python3 tools/cpu14-wave1.py 
 
 ## Remaining qualification
 
-The first two finite engineering milestones are published. Wave three must close the original V001–V014 interaction matrices, broaden architectural and counter comparisons across centralized/banked/clustered workloads, qualify reset/quiesce and accepted coherent obligations, run inherited suites and UVM coverage, and complete checker-negative and bounded actual-RTL formal obligations. No original verification row or graduation requirement is checked by implementation presence alone.
+The first two finite engineering milestones are published, and the third-wave qualification campaign now supplies the additional implementation and executable domains above. Complete original interaction products remain open, especially independently scaled DTLB/LSQ-search/cache-bank capacity and simultaneous miss-merge/store-violation/load-return/branch/commit recovery. Broader workload/resource compositions and a complete inherited qualification gate must also be closed. The validation report records each finite contribution and any blocked prior gate; no original verification row or graduation requirement is checked by implementation presence alone.
 
 The lesson below retains the complete CPU14 objective, including that remaining work.
 

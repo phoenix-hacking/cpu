@@ -10,7 +10,7 @@ The sequence follows the project's **Comprehensive Architecture Map for the 28-C
 
 **CPU11 and CPU12 have passed their finite curriculum graduation contracts.** Their original campaigns are preserved and extended with complete declared interaction products, exact checker controls, and fresh evidence bound to the reconstructed source. CPU11 also has bounded proofs of its actual memory and backend RTL; CPU12 has matched full-core frontend measurements. The [qualification method](docs/cpu11-cpu12-qualification.md) defines the scope. The [publication record](docs/cpu11-cpu12-publication.md) preserves the earlier source-loss history and distinguishes it from this newly executed qualification.
 
-| Implemented stage | Standalone campaign | Additional executable evidence |
+| Implemented stage | Executable campaign | Additional executable evidence |
 |---|---|---|
 | [CPU1](cores/cpu01/validation.md) | 31 scenarios × 4 timing/seed configurations; 40 RV32I categories | 10 positive UVM runs and one checker negative |
 | [CPU2](cores/cpu02/validation.md) | 72 scenarios × 4 configurations; pipeline and RV32I checks | 14 positive UVM runs, two checker negatives and two detected RTL mutations |
@@ -24,12 +24,13 @@ The sequence follows the project's **Comprehensive Architecture Map for the 28-C
 | [CPU10](cores/cpu10/validation.md) | Same full-core scheduling/ISA/SMP workloads on the PRF core | 33/36-register integer/FP lifetime units at three seeds; 32 positive UVM runs, two UVM and two targeted unit checker negatives |
 | [CPU11](cores/cpu11/validation.md) | 160 accepted outcomes across 17 build tiers: 145 positives and 15 exact negatives | 102 positive UVM databases; 95/95 ordinary bins; 3,420 finite matrix cells; eight bounded safety cases and 32 reached covers; 15 applicable graduation rows checked |
 | [CPU12](cores/cpu12/validation.md) | 199 accepted outcomes across 29 build tiers: 181 positives and 18 exact negatives | 102 positive UVM databases; 126/126 ordinary bins; complete declared frontend/predictor/backend products; 384 matched full-core measurements; all 17 graduation rows checked |
+| [CPU13](cores/cpu13/validation.md) | 751 accepted canonical outcomes across 35 build tiers: 694 positives and 57 exact negatives | 408 positive UVM databases; 134/134 ordinary bins; 11 finite matrices covering 5,592 cells; 416 measurements; 14 bounded safety cases and 84 covers; 12 applicable graduation rows checked, with V008 conditionally excluded |
 
-CPU13 currently records 11 complete feature interaction products (5,592 legal cells) and 416 full-core measurement rows. Its 751-outcome inherited/feature campaign and actual-RTL formal aggregate must both revalidate before graduation. The [design review](cores/cpu13/design-review.md) includes measured regressions and an annotated real formal witness.
+CPU13 also checks fusion activity separately in each of 16 smoke programs and rejects eight deliberate per-program omissions. These eight supplemental negatives are separate from its 751 canonical outcomes. The [design review](cores/cpu13/design-review.md) includes measured regressions and an annotated real formal witness. The [formal revalidation audit](cores/cpu13/verification/evidence/formal-revalidation/README.md) records acceptance of the original GitHub proof products for the current formal sources; those results were produced by the original job.
 
 The UVM covergroup results are **68/68** for CPU1, **69/70** for CPU2, **62/80** for CPU3 and **53/102** for CPU4; CPU5–CPU10 retain their independently measured bins in the linked validation pages. The records retain unhit ordinary bins and distinguish them from the broader standalone/unit checks. Ignored and illegal bins are reported separately. These are defined UVM goals, not processor-correctness percentages or complete functional-cross/formal closure.
 
-**CPU13 has executable RTL and verification, with final finite qualification in progress.** Its [validation record](cores/cpu13/validation.md) tracks complete measured feature products and the remaining aggregate gate. **CPUs14–28 have individual lessons and verification suite specifications; their RTL and executable suites remain planned.** A plan is never recorded as a passing test. Requesting an unimplemented CPU through `make test CPU=N` fails explicitly. Exercising a named scenario does not establish every coverage bin or formal property in its graduation specification.
+**CPU13 has completed its declared finite curriculum qualification.** Its [validation record](cores/cpu13/validation.md) records the full campaign, positive coverage, bounded proofs, supplemental fusion guards and source-bound aggregate gate. **CPUs14–28 have individual lessons and verification suite specifications; their RTL and executable suites remain planned.** A plan is never recorded as a passing test. Requesting an unimplemented CPU through `make test CPU=N` fails explicitly. Exercising a named scenario does not establish every coverage bin or formal property in its graduation specification.
 
 CPU5–CPU7 are executable learning milestones with explicit limits. The RV64 engine serializes major execution phases; CPU7 can commit two eligible ALU operations in one cycle but is not a fully overlapped two-IPC pipeline. The bit-vector FPU makes numerical semantics inspectable without a competitive area/timing claim. CPU6 deliberately implements a stronger SC memory order and checks that order independently. The supplied supervisor and two-hart workloads execute; a complete Linux userspace/SMP boot remains a separate graduation milestone. Read each CPU's contract before interpreting performance or completeness.
 
@@ -79,12 +80,14 @@ make report CPU=9
 make regress CPU=10
 make coverage CPU=10
 make report CPU=10
-# Execute, qualify and bind the complete finite CPU11/CPU12 contracts.
+# Execute, qualify and bind the complete finite CPU11/CPU12/CPU13 contracts.
 make qualification CPU=11 JOBS=1
 make qualification CPU=12 JOBS=1
+make qualification CPU=13 JOBS=1 CPU13_WORKERS=2
 # Revalidate existing local products, including proofs and raw coverage.
 make graduation CPU=11
 make graduation CPU=12
+make graduation CPU=13
 make regress-all
 
 # The same targets are available from a CPU's own folder.

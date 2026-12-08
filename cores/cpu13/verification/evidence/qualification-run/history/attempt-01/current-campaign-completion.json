@@ -1,0 +1,281 @@
+{
+  "build_preservation": {
+    "build_fingerprint": "8fa0237e94c5472a460cf70966f4c8aacfd68b901082be71a6ce1637612400eb",
+    "completed_at": "2026-12-08T00:51:57.535147+00:00",
+    "preserved": {
+      "cpu13_uvm": {
+        "bytes": 116550072,
+        "mode": 493,
+        "sha256": "fabb6c3cf6a61fe071badbacf553372d4e32fe7dc898589ad69c120326946316"
+      },
+      "cpu13_uvm.build.json": {
+        "bytes": 30589,
+        "mode": 384,
+        "sha256": "d8d5a0dbdf93fa780d061644a41fb9bea655106dcd8b8c3f59dc159aaa301e13"
+      },
+      "cpu13_uvm.inputs.json": {
+        "bytes": 30418,
+        "mode": 384,
+        "sha256": "3f67073a827357b828135224f86969b6b9871725d54aa644d2750915dc1983fe"
+      }
+    },
+    "removed_generated_bytes": 1702285311,
+    "removed_generated_files": 5614,
+    "status": "pass",
+    "temporary_directory": "/tmp/cpu-curriculum-7-13-uvm"
+  },
+  "completed_at": "2026-12-08T02:59:10.975490+00:00",
+  "error": "graduation failed; no subsequent step executed",
+  "smoke_controls": {
+    "smoke-seed-1-f0c0": [
+      {
+        "first": 0,
+        "fusion": 0,
+        "pairs": 0,
+        "program": 1,
+        "second": 0
+      },
+      {
+        "first": 0,
+        "fusion": 0,
+        "pairs": 0,
+        "program": 2,
+        "second": 0
+      }
+    ],
+    "smoke-seed-1-f0c1": [
+      {
+        "first": 0,
+        "fusion": 0,
+        "pairs": 0,
+        "program": 1,
+        "second": 0
+      },
+      {
+        "first": 0,
+        "fusion": 0,
+        "pairs": 0,
+        "program": 2,
+        "second": 0
+      }
+    ],
+    "smoke-seed-1-f1c0": [
+      {
+        "first": 2,
+        "fusion": 1,
+        "pairs": 2,
+        "program": 1,
+        "second": 2
+      },
+      {
+        "first": 2,
+        "fusion": 1,
+        "pairs": 2,
+        "program": 2,
+        "second": 2
+      }
+    ],
+    "smoke-seed-1-f1c1": [
+      {
+        "first": 2,
+        "fusion": 1,
+        "pairs": 2,
+        "program": 1,
+        "second": 2
+      },
+      {
+        "first": 2,
+        "fusion": 1,
+        "pairs": 2,
+        "program": 2,
+        "second": 2
+      }
+    ],
+    "smoke-seed-42-f0c0": [
+      {
+        "first": 0,
+        "fusion": 0,
+        "pairs": 0,
+        "program": 1,
+        "second": 0
+      },
+      {
+        "first": 0,
+        "fusion": 0,
+        "pairs": 0,
+        "program": 2,
+        "second": 0
+      }
+    ],
+    "smoke-seed-42-f0c1": [
+      {
+        "first": 0,
+        "fusion": 0,
+        "pairs": 0,
+        "program": 1,
+        "second": 0
+      },
+      {
+        "first": 0,
+        "fusion": 0,
+        "pairs": 0,
+        "program": 2,
+        "second": 0
+      }
+    ],
+    "smoke-seed-42-f1c0": [
+      {
+        "first": 2,
+        "fusion": 1,
+        "pairs": 2,
+        "program": 1,
+        "second": 2
+      },
+      {
+        "first": 2,
+        "fusion": 1,
+        "pairs": 2,
+        "program": 2,
+        "second": 2
+      }
+    ],
+    "smoke-seed-42-f1c1": [
+      {
+        "first": 2,
+        "fusion": 1,
+        "pairs": 2,
+        "program": 1,
+        "second": 2
+      },
+      {
+        "first": 2,
+        "fusion": 1,
+        "pairs": 2,
+        "program": 2,
+        "second": 2
+      }
+    ]
+  },
+  "started_at": "2026-12-08T00:38:46.712856+00:00",
+  "status": "failed",
+  "steps": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/test-cpu13-fusion-smoke.py"
+      ],
+      "completed_at": "2026-12-08T00:53:22.141280+00:00",
+      "elapsed_seconds": 84.124,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-fusion-guards.log",
+      "log_sha256": "bee62d03867f57077afd79f79cd051f3d6c65ed9fba5929231e301c03b20a7a8",
+      "name": "fusion-guards",
+      "started_at": "2026-12-08T00:51:58.016643+00:00"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/test-cpu13-fusion-smoke.py",
+        "--validate"
+      ],
+      "completed_at": "2026-12-08T00:53:36.431210+00:00",
+      "elapsed_seconds": 14.289,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-validate-fusion-guards.log",
+      "log_sha256": "7f53b121ee271775a6e62c0084a0889fc1977aff4ee4202645dffa2aeec772ec",
+      "name": "validate-fusion-guards",
+      "started_at": "2026-12-08T00:53:22.142027+00:00"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/cpu13-resume.py",
+        "--group",
+        "uvm",
+        "--jobs",
+        "1",
+        "--workers",
+        "4",
+        "--timeout-seconds",
+        "7200"
+      ],
+      "completed_at": "2026-12-08T01:53:22.901026+00:00",
+      "elapsed_seconds": 3586.468,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-uvm-campaign.log",
+      "log_sha256": "1b50ee866b1e071604c2d13babf51a81c791e73929ff7e7f959573879dfc67b9",
+      "name": "uvm-campaign",
+      "started_at": "2026-12-08T00:53:36.432093+00:00"
+    },
+    {
+      "command": [
+        "make",
+        "coverage",
+        "CPU=13"
+      ],
+      "completed_at": "2026-12-08T01:56:02.573990+00:00",
+      "elapsed_seconds": 159.66,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-coverage.log",
+      "log_sha256": "e1ccadd64d1eb9dd0eefdd8ad1ba1ce911dd03bfc846a9b54a691aa0e1709f53",
+      "name": "coverage",
+      "started_at": "2026-12-08T01:53:22.913423+00:00"
+    },
+    {
+      "command": [
+        "make",
+        "report",
+        "CPU=13"
+      ],
+      "completed_at": "2026-12-08T02:19:25.648527+00:00",
+      "elapsed_seconds": 1403.066,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-report.log",
+      "log_sha256": "d5c62ecf626848257082302c0d80c2f6c03872aed07fba6eaae7bf7342c83baa",
+      "name": "report",
+      "started_at": "2026-12-08T01:56:02.575319+00:00"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/test-cpu13-fusion-smoke.py",
+        "--validate"
+      ],
+      "completed_at": "2026-12-08T02:19:37.936849+00:00",
+      "elapsed_seconds": 12.275,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-validate-final-fusion-guards.log",
+      "log_sha256": "7f53b121ee271775a6e62c0084a0889fc1977aff4ee4202645dffa2aeec772ec",
+      "name": "validate-final-fusion-guards",
+      "started_at": "2026-12-08T02:19:25.661166+00:00"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/bcbacc1a0112/cpu13-original-env/namespace.py",
+        "write-finish"
+      ],
+      "completed_at": "2026-12-08T02:39:42.118530+00:00",
+      "elapsed_seconds": 1204.174,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-write-finish.log",
+      "log_sha256": "5d8ea46995d05f0723deeee7761a699c03744cd064f625e232401a0a6408f62b",
+      "name": "write-finish",
+      "started_at": "2026-12-08T02:19:37.943067+00:00"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/bcbacc1a0112/cpu13-original-env/namespace.py",
+        "graduation"
+      ],
+      "completed_at": "2026-12-08T02:59:10.966879+00:00",
+      "elapsed_seconds": 1168.837,
+      "exit_code": 2,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-graduation.log",
+      "log_sha256": "f4ea573870b94bb12fac552cce449faf5dbb484fcc4dfc513a5ec9fbe95eae37",
+      "name": "graduation",
+      "started_at": "2026-12-08T02:39:42.128498+00:00"
+    }
+  ]
+}

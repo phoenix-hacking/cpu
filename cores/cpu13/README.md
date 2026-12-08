@@ -1,6 +1,6 @@
 # CPU13 — Fusion + decoded-operation cache
 
-**Status:** executable implementation; 11 complete feature interaction products and 416 measured full-core configurations recorded. Final inherited campaign and aggregate graduation validation are in progress. See the [validation record](validation.md) and [measured design review](design-review.md). Prerequisite: [CPU12](../cpu12/README.md). Next: [CPU14](../cpu14/README.md).
+**Status:** executable implementation; declared finite curriculum qualification complete. All canonical outcomes, positive UVM coverage, declared feature products, measurements and bounded formal obligations passed the source-bound aggregate gate. See the [validation record](validation.md) and [measured design review](design-review.md). Prerequisite: [CPU12](../cpu12/README.md). Next: [CPU14](../cpu14/README.md).
 
 ## Reuse decode work and reduce internal traffic
 
@@ -49,7 +49,7 @@ Run a two-by-two ablation: fusion off/on crossed with op cache off/on. Report ar
 
 Complete [verification](verification.md), [assessment](../../docs/assessment.md), and [source attribution](../../docs/sources.md). Explain the intermediate state in the fusion example, prove cached and fresh decode yield equivalent architectural behavior, and show a synchronized self-modifying-code test that invalidates a fill already in flight.
 
-## Implementation being validated
+## Implemented feature contract
 
 The initial implementation recognizes canonical LUI/ADDI pairs and keeps two ordinary ROB/physical-register allocations. One fused execution request returns two separately owned results through the shared completion arbiter. The externally driven `single_step_i` observation mode rejects new pairs and limits retirement to one original instruction per cycle, including a pair accepted before the mode changed. It is a verification/control boundary, not an implementation of the RISC-V Debug Module.
 
@@ -64,4 +64,4 @@ make qualification CPU=13 JOBS=1 CPU13_WORKERS=2
 make graduation CPU=13
 ```
 
-`qualification` executes or revalidates the complete canonical campaign, positive coverage, feature products, measurements and all bounded proofs before binding the requirement ledger. `graduation` recomputes the stored results and rejects missing or stale evidence. The scope remains the declared finite curriculum contract.
+`qualification` executes or revalidates the complete 751-outcome canonical campaign, positive coverage, feature products, measurements, supplemental per-program fusion guards and all bounded proofs before binding the requirement ledger. The eight supplemental omission negatives remain separate from the original 57 canonical checker negatives. `graduation` recomputes the stored results and rejects missing or stale evidence. The scope remains the declared finite curriculum contract.

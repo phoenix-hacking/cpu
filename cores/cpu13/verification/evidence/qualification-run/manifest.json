@@ -1,0 +1,605 @@
+{
+  "accepted_counts": {
+    "canonical_outcomes": 751,
+    "checker_negatives": 57,
+    "positive_runs": 694,
+    "reached_covers": 84,
+    "safety_cases": 14
+  },
+  "accepted_steps": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/test-cpu13-fusion-smoke.py"
+      ],
+      "completed_at": "2026-12-08T00:53:22.141280+00:00",
+      "elapsed_seconds": 84.124,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-fusion-guards.log",
+      "log_sha256": "bee62d03867f57077afd79f79cd051f3d6c65ed9fba5929231e301c03b20a7a8",
+      "name": "fusion-guards",
+      "started_at": "2026-12-08T00:51:58.016643+00:00"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/test-cpu13-fusion-smoke.py",
+        "--validate"
+      ],
+      "completed_at": "2026-12-08T00:53:36.431210+00:00",
+      "elapsed_seconds": 14.289,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-validate-fusion-guards.log",
+      "log_sha256": "7f53b121ee271775a6e62c0084a0889fc1977aff4ee4202645dffa2aeec772ec",
+      "name": "validate-fusion-guards",
+      "started_at": "2026-12-08T00:53:22.142027+00:00"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/cpu13-resume.py",
+        "--group",
+        "uvm",
+        "--jobs",
+        "1",
+        "--workers",
+        "4",
+        "--timeout-seconds",
+        "7200"
+      ],
+      "completed_at": "2026-12-08T01:53:22.901026+00:00",
+      "elapsed_seconds": 3586.468,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-uvm-campaign.log",
+      "log_sha256": "1b50ee866b1e071604c2d13babf51a81c791e73929ff7e7f959573879dfc67b9",
+      "name": "uvm-campaign",
+      "started_at": "2026-12-08T00:53:36.432093+00:00"
+    },
+    {
+      "command": [
+        "make",
+        "coverage",
+        "CPU=13"
+      ],
+      "completed_at": "2026-12-08T01:56:02.573990+00:00",
+      "elapsed_seconds": 159.66,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-coverage.log",
+      "log_sha256": "e1ccadd64d1eb9dd0eefdd8ad1ba1ce911dd03bfc846a9b54a691aa0e1709f53",
+      "name": "coverage",
+      "started_at": "2026-12-08T01:53:22.913423+00:00"
+    },
+    {
+      "command": [
+        "make",
+        "report",
+        "CPU=13"
+      ],
+      "completed_at": "2026-12-08T02:19:25.648527+00:00",
+      "elapsed_seconds": 1403.066,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-report.log",
+      "log_sha256": "d5c62ecf626848257082302c0d80c2f6c03872aed07fba6eaae7bf7342c83baa",
+      "name": "report",
+      "started_at": "2026-12-08T01:56:02.575319+00:00"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/test-cpu13-fusion-smoke.py",
+        "--validate"
+      ],
+      "completed_at": "2026-12-08T02:19:37.936849+00:00",
+      "elapsed_seconds": 12.275,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-validate-final-fusion-guards.log",
+      "log_sha256": "7f53b121ee271775a6e62c0084a0889fc1977aff4ee4202645dffa2aeec772ec",
+      "name": "validate-final-fusion-guards",
+      "started_at": "2026-12-08T02:19:25.661166+00:00"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/bcbacc1a0112/cpu13-original-env/namespace.py",
+        "write-finish"
+      ],
+      "completed_at": "2026-12-08T02:39:42.118530+00:00",
+      "elapsed_seconds": 1204.174,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-write-finish.log",
+      "log_sha256": "5d8ea46995d05f0723deeee7761a699c03744cd064f625e232401a0a6408f62b",
+      "name": "write-finish",
+      "started_at": "2026-12-08T02:19:37.943067+00:00"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/bcbacc1a0112/cpu13-original-env/namespace.py",
+        "graduation"
+      ],
+      "completed_at": "2026-12-08T03:36:21.691606+00:00",
+      "elapsed_seconds": 1403.489,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-graduation.log",
+      "log_sha256": "d5e3754aa5678af8bde61b45b47d12839a58dc6acca6730788356d1b6c59e3dc",
+      "name": "graduation",
+      "started_at": "2026-12-08T03:12:58.179048+00:00"
+    },
+    {
+      "command": [
+        "make",
+        "curriculum-check"
+      ],
+      "completed_at": "2026-12-08T03:36:22.208204+00:00",
+      "elapsed_seconds": 0.443,
+      "exit_code": 0,
+      "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-curriculum-check.log",
+      "log_sha256": "578632d1a9d9496b2baf7a37bd4cf3aaa5c78f82e85d9b1e53b7a2cc0b7b42ac",
+      "name": "curriculum-check",
+      "started_at": "2026-12-08T03:36:21.758515+00:00"
+    }
+  ],
+  "cpu": 13,
+  "dispatch_fix_evidence": {
+    "audit_log": "logs/coverage-audit-dispatch-fix.log",
+    "receipt": "logs/coverage-audit-dispatch-fix.json",
+    "regression_stdout": "Original receipt field focused_regression.tool_captured_stdout; no standalone regression log.",
+    "test_source": "sources/test-coverage-audit.py"
+  },
+  "failed_attempts": [
+    {
+      "archived_log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/qualification-retry-history/attempt-01/completion-graduation.log",
+      "archived_log_sha256": "f4ea573870b94bb12fac552cce449faf5dbb484fcc4dfc513a5ec9fbe95eae37",
+      "archived_state": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/qualification-retry-history/attempt-01/current-campaign-completion.json",
+      "archived_state_sha256": "4e23002fe5417933a2721288811d869a76c9024687fa96d24d30f4cc15916985",
+      "name": "graduation",
+      "namespace_log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/qualification-retry-history/attempt-01/20261208T023942.468422Z-graduation.log",
+      "namespace_log_sha256": "12dd31ccf5c039a011bb1f803a413d13d24fb133d7c73ec32792703c4bac2d0e",
+      "namespace_receipt": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/qualification-retry-history/attempt-01/20261208T023942.468422Z-graduation.json",
+      "namespace_receipt_sha256": "330506f5bb13a52ae15419120bd0acb17741e1fe0c98d8e6f5b9b55bde9ade66",
+      "original_namespace_log": "/workspace/scratch/bcbacc1a0112/cpu13-original-env/logs/20261208T023942.468422Z-graduation.log",
+      "original_namespace_receipt": "/workspace/scratch/bcbacc1a0112/cpu13-original-env/logs/20261208T023942.468422Z-graduation.json",
+      "original_step": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/bcbacc1a0112/cpu13-original-env/namespace.py",
+          "graduation"
+        ],
+        "completed_at": "2026-12-08T02:59:10.966879+00:00",
+        "elapsed_seconds": 1168.837,
+        "exit_code": 2,
+        "log": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-graduation.log",
+        "log_sha256": "f4ea573870b94bb12fac552cce449faf5dbb484fcc4dfc513a5ec9fbe95eae37",
+        "name": "graduation",
+        "started_at": "2026-12-08T02:39:42.128498+00:00"
+      },
+      "preserved_at": "2026-12-08T03:12:58.136055+00:00",
+      "reason": "coverage-audit CPU13 dispatch unsupported"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 37904,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/cores/cpu13/verification/evidence/fusion-smoke-guards.json",
+      "path": "certificates/fusion-smoke-guards.json",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/certificates/fusion-smoke-guards.json",
+      "role": "Exact final supplemental guard certificate",
+      "sha256": "a46f6a8c012cd6e5e76946cfd96bd97564f484b66775c103d1177fc9abd065e5"
+    },
+    {
+      "bytes": 17938,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/cores/cpu13/verification/evidence/graduation.json",
+      "path": "certificates/graduation.json",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/certificates/graduation.json",
+      "role": "Exact final graduation certificate",
+      "sha256": "dca5bfc3d7213f3a46d7b756d777d04d6caf84abb6fbce8d7998ab6e7555ef65"
+    },
+    {
+      "bytes": 6889,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/complete-current-campaign.py",
+      "path": "complete-current-campaign.py",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/complete-current-campaign.py",
+      "role": "Continuation source snapshot at packaging",
+      "sha256": "2efbc0f779d2c43f0d497198d8cfce220e109bf9bad6dee62f028f544731735a"
+    },
+    {
+      "bytes": 11142,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/current-campaign-completion.json",
+      "path": "current-campaign-completion.json",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/current-campaign-completion.json",
+      "role": "Original full-pass continuation state",
+      "sha256": "52ee271190acde8529c27f73be5aac57d28908ef71a671ff691f7df576bf1dea"
+    },
+    {
+      "bytes": 1032,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/qualification-retry-history/attempt-01/completion-graduation.log",
+      "path": "history/attempt-01/completion-graduation.log",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/history/attempt-01/completion-graduation.log",
+      "role": "Untouched failed graduation archived_log; never accepted as a passing gate",
+      "sha256": "f4ea573870b94bb12fac552cce449faf5dbb484fcc4dfc513a5ec9fbe95eae37"
+    },
+    {
+      "bytes": 7954,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/qualification-retry-history/attempt-01/current-campaign-completion.json",
+      "path": "history/attempt-01/current-campaign-completion.json",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/history/attempt-01/current-campaign-completion.json",
+      "role": "Untouched failed graduation archived_state; never accepted as a passing gate",
+      "sha256": "4e23002fe5417933a2721288811d869a76c9024687fa96d24d30f4cc15916985"
+    },
+    {
+      "bytes": 4729,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/qualification-retry-history/attempt-01/20261208T023942.468422Z-graduation.json",
+      "path": "history/attempt-01/namespace/20261208T023942.468422Z-graduation.json",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/history/attempt-01/namespace/20261208T023942.468422Z-graduation.json",
+      "role": "Untouched failed graduation namespace_receipt; never accepted as a passing gate",
+      "sha256": "330506f5bb13a52ae15419120bd0acb17741e1fe0c98d8e6f5b9b55bde9ade66"
+    },
+    {
+      "bytes": 955,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/qualification-retry-history/attempt-01/20261208T023942.468422Z-graduation.log",
+      "path": "history/attempt-01/namespace/20261208T023942.468422Z-graduation.log",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/history/attempt-01/namespace/20261208T023942.468422Z-graduation.log",
+      "role": "Untouched failed graduation namespace_log; never accepted as a passing gate",
+      "sha256": "12dd31ccf5c039a011bb1f803a413d13d24fb133d7c73ec32792703c4bac2d0e"
+    },
+    {
+      "bytes": 1872,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-coverage.log",
+      "path": "logs/completion-coverage.log",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/logs/completion-coverage.log",
+      "role": "Original coverage continuation output",
+      "sha256": "e1ccadd64d1eb9dd0eefdd8ad1ba1ce911dd03bfc846a9b54a691aa0e1709f53"
+    },
+    {
+      "bytes": 188,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-curriculum-check.log",
+      "path": "logs/completion-curriculum-check.log",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/logs/completion-curriculum-check.log",
+      "role": "Original curriculum-check continuation output",
+      "sha256": "578632d1a9d9496b2baf7a37bd4cf3aaa5c78f82e85d9b1e53b7a2cc0b7b42ac"
+    },
+    {
+      "bytes": 727,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-fusion-guards.log",
+      "path": "logs/completion-fusion-guards.log",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/logs/completion-fusion-guards.log",
+      "role": "Original fusion-guards continuation output",
+      "sha256": "bee62d03867f57077afd79f79cd051f3d6c65ed9fba5929231e301c03b20a7a8"
+    },
+    {
+      "bytes": 938,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-graduation.log",
+      "path": "logs/completion-graduation.log",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/logs/completion-graduation.log",
+      "role": "Original graduation continuation output",
+      "sha256": "d5e3754aa5678af8bde61b45b47d12839a58dc6acca6730788356d1b6c59e3dc"
+    },
+    {
+      "bytes": 453,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-report.log",
+      "path": "logs/completion-report.log",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/logs/completion-report.log",
+      "role": "Original report continuation output",
+      "sha256": "d5c62ecf626848257082302c0d80c2f6c03872aed07fba6eaae7bf7342c83baa"
+    },
+    {
+      "bytes": 310146,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-uvm-campaign.log",
+      "path": "logs/completion-uvm-campaign.log",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/logs/completion-uvm-campaign.log",
+      "role": "Original uvm-campaign continuation output",
+      "sha256": "1b50ee866b1e071604c2d13babf51a81c791e73929ff7e7f959573879dfc67b9"
+    },
+    {
+      "bytes": 107,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-validate-final-fusion-guards.log",
+      "path": "logs/completion-validate-final-fusion-guards.log",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/logs/completion-validate-final-fusion-guards.log",
+      "role": "Original validate-final-fusion-guards continuation output",
+      "sha256": "7f53b121ee271775a6e62c0084a0889fc1977aff4ee4202645dffa2aeec772ec"
+    },
+    {
+      "bytes": 107,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-validate-fusion-guards.log",
+      "path": "logs/completion-validate-fusion-guards.log",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/logs/completion-validate-fusion-guards.log",
+      "role": "Original validate-fusion-guards continuation output",
+      "sha256": "7f53b121ee271775a6e62c0084a0889fc1977aff4ee4202645dffa2aeec772ec"
+    },
+    {
+      "bytes": 788,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-write-finish.log",
+      "path": "logs/completion-write-finish.log",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/logs/completion-write-finish.log",
+      "role": "Original write-finish continuation output",
+      "sha256": "5d8ea46995d05f0723deeee7761a699c03744cd064f625e232401a0a6408f62b"
+    },
+    {
+      "bytes": 2242,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/coverage-audit-dispatch-fix.json",
+      "path": "logs/coverage-audit-dispatch-fix.json",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/logs/coverage-audit-dispatch-fix.json",
+      "role": "Original dispatch-fix receipt, including regression stdout captured by the execution tool",
+      "sha256": "bd89558a9ff5d12ef25adba7fedff5b1c8bfc31a9d7d2c82dbb6d0017b59ac70"
+    },
+    {
+      "bytes": 66,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/coverage-audit-dispatch-fix.log",
+      "path": "logs/coverage-audit-dispatch-fix.log",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/logs/coverage-audit-dispatch-fix.log",
+      "role": "Original standalone CPU13 coverage-audit output; not a regression-test log",
+      "sha256": "775f7712d6e29a8fd97e3b4f02216ea0370677ac8d0a5b4909abc69ac92a4a8c"
+    },
+    {
+      "bytes": 2,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/fusion-smoke-aligned-campaign.exit",
+      "path": "logs/fusion-smoke-aligned-campaign.exit",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/logs/fusion-smoke-aligned-campaign.exit",
+      "role": "Original aligned smoke/build-preservation record",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "bytes": 6164,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/fusion-smoke-aligned-campaign.log",
+      "path": "logs/fusion-smoke-aligned-campaign.log",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/logs/fusion-smoke-aligned-campaign.log",
+      "role": "Original aligned smoke/build-preservation record",
+      "sha256": "a582954fb4051c1cddec587099994252cdb8250cc29d8e4aff0320588dcde42d"
+    },
+    {
+      "bytes": 799,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/uvm-build-preservation.json",
+      "path": "logs/uvm-build-preservation.json",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/logs/uvm-build-preservation.json",
+      "role": "Original aligned smoke/build-preservation record",
+      "sha256": "ecb36f939a427f5d356520931ff279eed29f5185c9c18b0f7a65bd66d821a861"
+    },
+    {
+      "bytes": 7254,
+      "original_path": "/workspace/scratch/bcbacc1a0112/cpu13-original-env/namespace.py",
+      "path": "namespace.py",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/namespace.py",
+      "role": "Reviewed namespace launcher snapshot",
+      "sha256": "149fa92bfe8ed6082b2b6bc0384914db5c540bee71f1a06dc6938c0ef6ab6830"
+    },
+    {
+      "bytes": 5159,
+      "original_path": "/workspace/scratch/bcbacc1a0112/cpu13-original-env/logs/20261208T021938.877400Z-write-finish.json",
+      "path": "namespace/20261208T021938.877400Z-write-finish.json",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/namespace/20261208T021938.877400Z-write-finish.json",
+      "role": "Exact accepted write-finish namespace receipt",
+      "sha256": "48b053a186689bd56cd66d8ff861fad99e855147f0b5f2b915bb6158203c0b62"
+    },
+    {
+      "bytes": 707,
+      "original_path": "/workspace/scratch/bcbacc1a0112/cpu13-original-env/logs/20261208T021938.877400Z-write-finish.log",
+      "path": "namespace/20261208T021938.877400Z-write-finish.log",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/namespace/20261208T021938.877400Z-write-finish.log",
+      "role": "Exact accepted write-finish namespace output",
+      "sha256": "0c59d69231a7e922a47581a982432afc721f1f8b7751bb85bf2e15b87af6d3f0"
+    },
+    {
+      "bytes": 4729,
+      "original_path": "/workspace/scratch/bcbacc1a0112/cpu13-original-env/logs/20261208T031259.240564Z-graduation.json",
+      "path": "namespace/20261208T031259.240564Z-graduation.json",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/namespace/20261208T031259.240564Z-graduation.json",
+      "role": "Exact accepted graduation namespace receipt",
+      "sha256": "4c63873f42015971ec0b2ecd92ff53fde169f0098c19725d51378537ad30a1a0"
+    },
+    {
+      "bytes": 861,
+      "original_path": "/workspace/scratch/bcbacc1a0112/cpu13-original-env/logs/20261208T031259.240564Z-graduation.log",
+      "path": "namespace/20261208T031259.240564Z-graduation.log",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/namespace/20261208T031259.240564Z-graduation.log",
+      "role": "Exact accepted graduation namespace output",
+      "sha256": "57dcea9c225365dc1adf816c78d9d0287961fdbf42148929e0643d81d0d11f54"
+    },
+    {
+      "bytes": 30917,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/package-final-qualification-audit.py",
+      "path": "package-final-qualification-audit.py",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/package-final-qualification-audit.py",
+      "role": "Packaging helper source snapshot",
+      "sha256": "2d6b49553d27ce4339f1bcaad7748b459d0d89124837de8b99d8c1f2739e8fdf"
+    },
+    {
+      "bytes": 15815,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/resume-final-gates.py",
+      "path": "resume-final-gates.py",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/resume-final-gates.py",
+      "role": "Exact helper used to resume only the final gates",
+      "sha256": "45916ba0a21d4faf2ea84901a5dea7a4e34482563b47c6b762c26c9a2a2d51fa"
+    },
+    {
+      "bytes": 12397,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/tools/coverage-audit.py",
+      "path": "sources/coverage-audit.py",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/sources/coverage-audit.py",
+      "role": "Coverage-audit source at retry; separately recorded, not an original simulation/formal source input",
+      "sha256": "7b3b49f12f96bf52db98de54c68eaf3b5fc34eb6821162bdaafacd85f2328fe3"
+    },
+    {
+      "bytes": 6035,
+      "original_path": "/workspace/scratch/670450e651b9/cpu13-development/tools/test-coverage-audit.py",
+      "path": "sources/test-coverage-audit.py",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/sources/test-coverage-audit.py",
+      "role": "Current focused regression source bound by the dispatch-fix receipt",
+      "sha256": "cc21ca6f6936e7551c94622b775194081c77fcfa2c3a99c7677c74c0b69b91f7"
+    },
+    {
+      "bytes": 3194,
+      "original_path": "Created during receipt packaging",
+      "path": "README.md",
+      "proposed_destination": "cores/cpu13/verification/evidence/qualification-run/README.md",
+      "role": "Audit index and scope",
+      "sha256": "ffcfd09e1fac1f0ef1145f72d6416f452f9dd99220a6e5c95ce4c601b2983893"
+    }
+  ],
+  "final_certificate_paths": [
+    {
+      "bytes": 1740138,
+      "path": "cores/cpu13/verification/evidence/canonical-campaign.json",
+      "sha256": "e0851c20c0b2843217164e42093e64cea9f520bcca9745da305342cd1ba6260d"
+    },
+    {
+      "bytes": 103402,
+      "path": "cores/cpu13/verification/evidence/checker-negatives.json",
+      "sha256": "a7441081d1255c2223311009dae8a49a3f989756bf18bb055e2d02e5f6c7b424"
+    },
+    {
+      "bytes": 217644,
+      "path": "cores/cpu13/verification/evidence/coverage-report.json",
+      "sha256": "3fbf3303cca65c148ace3cbba4f0f3951025f6d0c319e592673c9542125fd395"
+    },
+    {
+      "bytes": 436653,
+      "path": "cores/cpu13/verification/evidence/decode-experiments.json",
+      "sha256": "6c14edf25afabdb83ef498fda53b2ade1bbe118fa6c3246f89159db9431d9c46"
+    },
+    {
+      "bytes": 37904,
+      "path": "cores/cpu13/verification/evidence/fusion-smoke-guards.json",
+      "sha256": "a46f6a8c012cd6e5e76946cfd96bd97564f484b66775c103d1177fc9abd065e5"
+    },
+    {
+      "bytes": 17938,
+      "path": "cores/cpu13/verification/evidence/graduation.json",
+      "sha256": "dca5bfc3d7213f3a46d7b756d777d04d6caf84abb6fbce8d7998ab6e7555ef65"
+    },
+    {
+      "bytes": 1696743,
+      "path": "cores/cpu13/verification/evidence/inherited.json",
+      "sha256": "af894a609e909cd17278c943e11e8d6c582164258b076bd696d985ed96682123"
+    },
+    {
+      "bytes": 2084166,
+      "path": "cores/cpu13/verification/evidence/matrix-V001.json",
+      "sha256": "c797d2ef9201bc7ef3f63de2082820e785ef44d1e6ebce1049f3bec2f928720f"
+    },
+    {
+      "bytes": 28448,
+      "path": "cores/cpu13/verification/evidence/matrix-V002.json",
+      "sha256": "9d883fe09a195f3b0dfba300365e737c356fd566de3bc423e70024cbd5e89d65"
+    },
+    {
+      "bytes": 20186,
+      "path": "cores/cpu13/verification/evidence/matrix-V003.json",
+      "sha256": "51009882fdc978d0c38186c485a56546c33a300eede469e7d7fdc943f484dd63"
+    },
+    {
+      "bytes": 73613,
+      "path": "cores/cpu13/verification/evidence/matrix-V004.json",
+      "sha256": "6c0d02425bc04c5acdd7f4d882ce84c6cbf4a55703b0c917c79aa4e2790d90ce"
+    },
+    {
+      "bytes": 23420,
+      "path": "cores/cpu13/verification/evidence/matrix-V005.json",
+      "sha256": "1552e791302ef5fd573849f9878cca964e8812697a20cf359ba5ea87e978573e"
+    },
+    {
+      "bytes": 25611,
+      "path": "cores/cpu13/verification/evidence/matrix-V006.json",
+      "sha256": "56446e192b8333dc15ea7b201c5fa7bfb43f450cb3b22f72acecf9815b972634"
+    },
+    {
+      "bytes": 90312,
+      "path": "cores/cpu13/verification/evidence/matrix-V007.json",
+      "sha256": "f9eabe88df6f8c5a2c273343fad1f23c6d169b58abe084e9f3c0677a070425e2"
+    },
+    {
+      "bytes": 29515,
+      "path": "cores/cpu13/verification/evidence/matrix-V009.json",
+      "sha256": "a5e8f51887fff26d9142d1fbb73059df1733a4a89f45defe5e1f93bddf9c0a35"
+    },
+    {
+      "bytes": 73472,
+      "path": "cores/cpu13/verification/evidence/matrix-V010.json",
+      "sha256": "cd215bb38a93dbbc9aecfb0b3f201de462c2f9fa46592c1e3ac3b4c73c33dcb3"
+    },
+    {
+      "bytes": 45248,
+      "path": "cores/cpu13/verification/evidence/matrix-V011.json",
+      "sha256": "47afc4cbd90f13f319b002472039bcd3fce034ef1b8f146dfb14c537540b8df3"
+    },
+    {
+      "bytes": 22045,
+      "path": "cores/cpu13/verification/evidence/matrix-V012.json",
+      "sha256": "9df097388e0d240f2f9f52ff442d5dae5f281f40d69468ccd6f9e2629293ee5d"
+    },
+    {
+      "bytes": 39245,
+      "path": "cores/cpu13/verification/formal/evidence.json",
+      "sha256": "84cb6f1e6e21445a0608435816ae61e21e015c55031536bd757f27bbed485e61"
+    },
+    {
+      "bytes": 1092453,
+      "path": "cores/cpu13/verification/requirements.json",
+      "sha256": "b5378fc71cb3ea5211fbcf066baf661adc3071f0aca4989c91b259a521a8b50a"
+    }
+  ],
+  "kind": "completed_qualification_execution_audit",
+  "limitations": [
+    "Relies on genuine recorded original gate executions; does not independently repeat their full semantic validation.",
+    "Final aggregate certificate hashes are captured at packaging time; the original namespace receipts bind their execution logs, commands and formal environment rather than every aggregate output byte.",
+    "The failed graduation attempt is retained as a failure; only the later completed graduation and curriculum check supply accepted final-step receipts.",
+    "The coverage-audit source snapshot is bound separately by the resumption record, not represented as an original simulation/formal source input.",
+    "Large certificates remain at their recorded repository paths and are bound by hashes; raw per-run products are not bundled.",
+    "Final namespace receipt names and absolute commands are preserved, not made portable by editing."
+  ],
+  "original_formal_proof": {
+    "artifact_id": 16098971733,
+    "artifact_sha256": "20e97e3466acf24963107bd805312a81b4abe3255452564c53d414e7e2ba4813",
+    "certificate_sha256": "84cb6f1e6e21445a0608435816ae61e21e015c55031536bd757f27bbed485e61",
+    "commit": "dc5e12b21c01aa01a37cae22d5a92645c276796c",
+    "job_id": 146905937922,
+    "proof_execution": "Original GitHub workflow; this launcher only revalidates it.",
+    "repository": "phoenix-hacking/cpu",
+    "workflow_run_id": 47898076010
+  },
+  "packaged_utc": "2026-12-08T03:36:45.511990+00:00",
+  "packaging_helper_sha256": "2d6b49553d27ce4339f1bcaad7748b459d0d89124837de8b99d8c1f2739e8fdf",
+  "proposed_publication_directory": "cores/cpu13/verification/evidence/qualification-run",
+  "referenced_log_hashes_checked": {
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-coverage.log": "e1ccadd64d1eb9dd0eefdd8ad1ba1ce911dd03bfc846a9b54a691aa0e1709f53",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-curriculum-check.log": "578632d1a9d9496b2baf7a37bd4cf3aaa5c78f82e85d9b1e53b7a2cc0b7b42ac",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-fusion-guards.log": "bee62d03867f57077afd79f79cd051f3d6c65ed9fba5929231e301c03b20a7a8",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-graduation.log": "d5e3754aa5678af8bde61b45b47d12839a58dc6acca6730788356d1b6c59e3dc",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-report.log": "d5c62ecf626848257082302c0d80c2f6c03872aed07fba6eaae7bf7342c83baa",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-uvm-campaign.log": "1b50ee866b1e071604c2d13babf51a81c791e73929ff7e7f959573879dfc67b9",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-validate-final-fusion-guards.log": "7f53b121ee271775a6e62c0084a0889fc1977aff4ee4202645dffa2aeec772ec",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-validate-fusion-guards.log": "7f53b121ee271775a6e62c0084a0889fc1977aff4ee4202645dffa2aeec772ec",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/completion-write-finish.log": "5d8ea46995d05f0723deeee7761a699c03744cd064f625e232401a0a6408f62b",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/coverage-audit-dispatch-fix.log": "775f7712d6e29a8fd97e3b4f02216ea0370677ac8d0a5b4909abc69ac92a4a8c",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/fusion-smoke-guards/smoke-seed-1-f1c0-skip-program-1.log": "7df4097a3072ec0c43760066a23904b68f7cec0862aa85f6e10069649bc358c1",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/fusion-smoke-guards/smoke-seed-1-f1c0-skip-program-2.log": "0d55e0a4b71bb8642f796707af06533a1859dbf20ce76c382b9ae4d8c91e9502",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/fusion-smoke-guards/smoke-seed-1-f1c1-skip-program-1.log": "2bae4bc8c8f8a46515279ab9c2d60ee2f4ffb80ea96aa299c5da9b362909575c",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/fusion-smoke-guards/smoke-seed-1-f1c1-skip-program-2.log": "3780d7ac6cda554c5840b415fbd3099a0b5c4db2e30edabf5a364ac859899f3e",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/fusion-smoke-guards/smoke-seed-42-f1c0-skip-program-1.log": "022de37f05b1af1e355968e16b71b50230850a2068384afc6ef3bcef5f6ce7cb",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/fusion-smoke-guards/smoke-seed-42-f1c0-skip-program-2.log": "861c8d69bf66a09cf8ceeb850585926294f4cc99611d66e925465881d8991a0d",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/fusion-smoke-guards/smoke-seed-42-f1c1-skip-program-1.log": "4f6d288f3678c471ac0efce4c6c2282685fb75fc9f8a7c493902cb6217d6cb69",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/fusion-smoke-guards/smoke-seed-42-f1c1-skip-program-2.log": "4c6f11a73ba56721cd57e231a7e3ce4a5157cb22be5b0ed295e025bd598e2928",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/qualification-retry-history/attempt-01/20261208T023942.468422Z-graduation.log": "12dd31ccf5c039a011bb1f803a413d13d24fb133d7c73ec32792703c4bac2d0e",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/qualification-retry-history/attempt-01/completion-graduation.log": "f4ea573870b94bb12fac552cce449faf5dbb484fcc4dfc513a5ec9fbe95eae37",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/results/smoke-seed-1-f0c0.log": "08510b3e1ae7ee628de8dc08475b14803ed5f470337b4efeb1a4b8b8eb53bdac",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/results/smoke-seed-1-f0c1.log": "b0008606569f7571fc0fcd8c0c064aa2ebfbe64ce4e1f836b31e53c42fb59fde",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/results/smoke-seed-1-f1c0.log": "eec39fc288f714dcaebe261e23eb7efb28759ddc44a61534384e626092b6c027",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/results/smoke-seed-1-f1c1.log": "37754b424415d7b334c83ae12ce44465c749930060981fcc9a1e05c7c2726e59",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/results/smoke-seed-42-f0c0.log": "03f1cf23a17029cdf133ba0bb233ecdc8e58c981aa566cfb596c5ad6a689c175",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/results/smoke-seed-42-f0c1.log": "b2999b844f912a05a3b1d9d222c8ac1122205049020aba14307dd7b34953411f",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/results/smoke-seed-42-f1c0.log": "bcca2ecdd770c4b8d71eff44071e9b02b6ade4fb2d8035a7df2b4af34ed2217a",
+    "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/results/smoke-seed-42-f1c1.log": "7b6f46f9910870c5aaa2fa61f6d1db37c85ee56d5ee9faf01c494b9b02ee79ee",
+    "/workspace/scratch/bcbacc1a0112/cpu13-original-env/logs/20261208T021938.877400Z-write-finish.log": "0c59d69231a7e922a47581a982432afc721f1f8b7751bb85bf2e15b87af6d3f0",
+    "/workspace/scratch/bcbacc1a0112/cpu13-original-env/logs/20261208T031259.240564Z-graduation.log": "57dcea9c225365dc1adf816c78d9d0287961fdbf42148929e0643d81d0d11f54"
+  },
+  "resumption": {
+    "coverage_audit_sha256": "7b3b49f12f96bf52db98de54c68eaf3b5fc34eb6821162bdaafacd85f2328fe3",
+    "coverage_audit_source": "tools/coverage-audit.py",
+    "helper": "/workspace/scratch/670450e651b9/cpu13-development/build/cpu13/resume-final-gates.py",
+    "helper_sha256": "45916ba0a21d4faf2ea84901a5dea7a4e34482563b47c6b762c26c9a2a2d51fa",
+    "namespace_launcher_sha256": "149fa92bfe8ed6082b2b6bc0384914db5c540bee71f1a06dc6938c0ef6ab6830",
+    "prior_state_sha256": "4e23002fe5417933a2721288811d869a76c9024687fa96d24d30f4cc15916985",
+    "started_at": "2026-12-08T03:12:58.136294+00:00"
+  },
+  "schema_version": 1,
+  "scope": "Byte-preserving receipt packaging; no qualification, simulation, proof, coverage merge or test execution."
+}

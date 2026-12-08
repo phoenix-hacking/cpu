@@ -1,0 +1,51 @@
+{
+  "certificate_source_preservation": {
+    "changed_audit_or_test_files_bound": false,
+    "cpu12_certificate_maps_checked": 19,
+    "cpu12_unique_source_hashes_checked": 124,
+    "cpu13_certificate_maps_checked": 18,
+    "cpu13_unique_source_hashes_checked": 142,
+    "mismatches": []
+  },
+  "command": [
+    "python3",
+    "tools/coverage-audit.py",
+    "--cpu",
+    "13",
+    "--require-closed"
+  ],
+  "cpu": 13,
+  "environment_override": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "execution_tool_session_id": 27206,
+  "exit_observation_recorded_utc": "2026-12-08T03:13:18.452083+00:00",
+  "focused_regression": {
+    "command": [
+      "python3",
+      "tools/test-coverage-audit.py"
+    ],
+    "environment_override": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "observed_exit_code": 0,
+    "scope": "Disposable real provenance fixtures exercise CPU1/CPU12/CPU13 through both audit consumers; changed CPU13 logs and sources are rejected.",
+    "tool_captured_stdout": "PASS requirement gate: 18 adversarial schema/evidence cases\n"
+  },
+  "kind": "coverage_audit_dispatch_revalidation",
+  "log": "build/cpu13/coverage-audit-dispatch-fix.log",
+  "log_sha256": "775f7712d6e29a8fd97e3b4f02216ea0370677ac8d0a5b4909abc69ac92a4a8c",
+  "observed_exit_code": 0,
+  "output": "CPU13: 12 checked, 0 open, 1 inapplicable; 12 mandatory scenarios\n",
+  "schema_version": 1,
+  "scope": "Existing complete CPU13 coverage/requirement audit accepted after CPU-aware validator dispatch. No simulation or hardware proof rerun; required full graduation retry is separate.",
+  "shell_command": "PYTHONDONTWRITEBYTECODE=1 python3 tools/coverage-audit.py --cpu 13 --require-closed > build/cpu13/coverage-audit-dispatch-fix.log 2>&1",
+  "source_hashes": {
+    "tools/coverage-audit.py": "7b3b49f12f96bf52db98de54c68eaf3b5fc34eb6821162bdaafacd85f2328fe3",
+    "tools/cpu13_evidence.py": "6e36e9515ce4e767d9d696a57d2b791792fb47233471e806ccfe32db55f8cd36",
+    "tools/evidence.py": "87939e09f39292081f04f284ac219d8f60b70f1a0c93295a4b178bfeb4234d48",
+    "tools/test-coverage-audit.py": "cc21ca6f6936e7551c94622b775194081c77fcfa2c3a99c7677c74c0b69b91f7"
+  },
+  "status": "pass",
+  "working_directory": "/workspace/scratch/670450e651b9/cpu13-development"
+}

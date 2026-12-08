@@ -1,6 +1,6 @@
 # CPU13 design review: less internal work, original architectural boundaries
 
-CPU13 adds canonical LUI/ADDI fusion and a decoded-operation cache to CPU12's four-wide frontend. The implementation keeps the original instruction, ownership, permission and retirement contracts. The [implementation contract](verification/contract.md) defines supported configurations; [validation](validation.md) distinguishes the executed results from remaining qualification work.
+CPU13 adds canonical LUI/ADDI fusion and a decoded-operation cache to CPU12's four-wide frontend. The implementation keeps the original instruction, ownership, permission and retirement contracts. The [implementation contract](verification/contract.md) defines supported configurations; [validation](validation.md) records the completed finite qualification and its scope.
 
 ## What a fused pair still owns
 

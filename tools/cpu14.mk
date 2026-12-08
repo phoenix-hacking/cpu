@@ -2,6 +2,11 @@
 CPU14_WAVE1 := python3 tools/cpu14-wave1.py --verilator '$(VERILATOR)' --jobs $(JOBS)
 CPU14_WAVE2 := python3 tools/cpu14-wave2.py --verilator '$(VERILATOR)' --jobs $(JOBS)
 CPU14_WAVE3 := python3 tools/cpu14-wave3.py --verilator '$(VERILATOR)' --jobs $(JOBS)
+CPU14_BANKED_CACHE := python3 tools/cpu14-banked-cache.py --verilator '$(VERILATOR)' --jobs $(JOBS)
+.PHONY: banked-cache
+banked-cache: guard
+	$(CPU14_BANKED_CACHE) wave3
+
 .PHONY: guard lint test unit-test fast-regress regress wave1 wave2 wave3 formal report coverage uvm uvm-regress bootstrap14 bootstrap14-formal
 guard:
 	@test -s cores/cpu14/verification/wave3-sources.json

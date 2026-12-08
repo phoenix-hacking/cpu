@@ -1,0 +1,32 @@
+name: CPU14 banked cache
+on:
+  push:
+    paths:
+      - 'cores/cpu05/rtl/cpu05_pkg.sv'
+      - 'cores/cpu08/rtl/cpu08_pkg.sv'
+      - 'cores/cpu11/rtl/cpu11_pkg.sv'
+      - 'cores/cpu14/rtl/cpu14_banked_dcache.sv'
+      - 'cores/cpu14/tb/cpu14_banked_cache_tb.sv'
+      - 'cores/cpu14/verification/banked-cache-sources.json'
+      - 'tools/cpu14-banked-cache.py'
+      - 'tools/cpu14-wave3.py'
+      - 'tools/cpu14.mk'
+      - 'tools/bootstrap-cpu14.sh'
+      - 'tools/requirements-linux-x86_64.txt'
+      - 'Makefile'
+      - '.github/workflows/cpu14-banked-cache.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  banked-cache:
+    name: Six bank/port configurations and store ordering
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: sh tools/bootstrap-cpu14.sh
+      - run: make banked-cache CPU=14 JOBS=2

@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "cpu": 14,
+  "wave": 3,
+  "scope": "Actual banked cache read/refill port arbitration; preserved inherited cache transaction campaigns plus complete finite bank collision product.",
+  "evidence_inputs": [
+    "tools/cpu14-wave3.py"
+  ],
+  "coverage_sources": [],
+  "wave_milestones": [
+    "W3-independent-cache-bank-admission"
+  ],
+  "tiers": {
+    "banks1-ports1": {
+      "group": "memory",
+      "top": "cpu14_banked_cache_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/tb/cpu14_banked_cache_tb.sv"
+      ],
+      "build_directory": "build/cpu14-banked-cache/native/banks1-ports1",
+      "parameters": {
+        "DATA_BANKS": 1,
+        "DATA_PORTS": 1
+      },
+      "marker": "CPU14_BANK_PASS",
+      "exact": {
+        "banks": 1,
+        "ports": 1,
+        "cells": 12,
+        "conflicts": 2,
+        "releases": 2
+      },
+      "minimum": {
+        "checks": 1,
+        "parallel": 1
+      }
+    },
+    "banks1-ports2": {
+      "group": "memory",
+      "top": "cpu14_banked_cache_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/tb/cpu14_banked_cache_tb.sv"
+      ],
+      "build_directory": "build/cpu14-banked-cache/native/banks1-ports2",
+      "parameters": {
+        "DATA_BANKS": 1,
+        "DATA_PORTS": 2
+      },
+      "marker": "CPU14_BANK_PASS",
+      "exact": {
+        "banks": 1,
+        "ports": 2,
+        "cells": 12,
+        "conflicts": 0,
+        "releases": 0
+      },
+      "minimum": {
+        "checks": 1,
+        "parallel": 1
+      }
+    },
+    "banks2-ports1": {
+      "group": "memory",
+      "top": "cpu14_banked_cache_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/tb/cpu14_banked_cache_tb.sv"
+      ],
+      "build_directory": "build/cpu14-banked-cache/native/banks2-ports1",
+      "parameters": {
+        "DATA_BANKS": 2,
+        "DATA_PORTS": 1
+      },
+      "marker": "CPU14_BANK_PASS",
+      "exact": {
+        "banks": 2,
+        "ports": 1,
+        "cells": 48,
+        "conflicts": 4,
+        "releases": 4
+      },
+      "minimum": {
+        "checks": 1,
+        "parallel": 1
+      }
+    },
+    "banks2-ports2": {
+      "group": "memory",
+      "top": "cpu14_banked_cache_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/tb/cpu14_banked_cache_tb.sv"
+      ],
+      "build_directory": "build/cpu14-banked-cache/native/banks2-ports2",
+      "parameters": {
+        "DATA_BANKS": 2,
+        "DATA_PORTS": 2
+      },
+      "marker": "CPU14_BANK_PASS",
+      "exact": {
+        "banks": 2,
+        "ports": 2,
+        "cells": 48,
+        "conflicts": 0,
+        "releases": 0
+      },
+      "minimum": {
+        "checks": 1,
+        "parallel": 1
+      }
+    },
+    "banks4-ports1": {
+      "group": "memory",
+      "top": "cpu14_banked_cache_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/tb/cpu14_banked_cache_tb.sv"
+      ],
+      "build_directory": "build/cpu14-banked-cache/native/banks4-ports1",
+      "parameters": {
+        "DATA_BANKS": 4,
+        "DATA_PORTS": 1
+      },
+      "marker": "CPU14_BANK_PASS",
+      "exact": {
+        "banks": 4,
+        "ports": 1,
+        "cells": 96,
+        "conflicts": 8,
+        "releases": 8
+      },
+      "minimum": {
+        "checks": 1,
+        "parallel": 1
+      }
+    },
+    "banks4-ports2": {
+      "group": "memory",
+      "top": "cpu14_banked_cache_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/tb/cpu14_banked_cache_tb.sv"
+      ],
+      "build_directory": "build/cpu14-banked-cache/native/banks4-ports2",
+      "parameters": {
+        "DATA_BANKS": 4,
+        "DATA_PORTS": 2
+      },
+      "marker": "CPU14_BANK_PASS",
+      "exact": {
+        "banks": 4,
+        "ports": 2,
+        "cells": 96,
+        "conflicts": 0,
+        "releases": 0
+      },
+      "minimum": {
+        "checks": 1,
+        "parallel": 1
+      }
+    }
+  },
+  "runs": [
+    {
+      "name": "banks1-ports1-seed1",
+      "tier": "banks1-ports1",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "banks1-ports1-seed42",
+      "tier": "banks1-ports1",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "banks1-ports1-oracle-negative",
+      "tier": "banks1-ports1",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_PORT"
+      ],
+      "fatal_id": "CPU14_CACHE_COLLISION_ORACLE"
+    },
+    {
+      "name": "banks1-ports2-seed1",
+      "tier": "banks1-ports2",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "banks1-ports2-seed42",
+      "tier": "banks1-ports2",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "banks1-ports2-oracle-negative",
+      "tier": "banks1-ports2",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_PORT"
+      ],
+      "fatal_id": "CPU14_CACHE_COLLISION_ORACLE"
+    },
+    {
+      "name": "banks2-ports1-seed1",
+      "tier": "banks2-ports1",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "banks2-ports1-seed42",
+      "tier": "banks2-ports1",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "banks2-ports1-oracle-negative",
+      "tier": "banks2-ports1",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_PORT"
+      ],
+      "fatal_id": "CPU14_CACHE_COLLISION_ORACLE"
+    },
+    {
+      "name": "banks2-ports2-seed1",
+      "tier": "banks2-ports2",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "banks2-ports2-seed42",
+      "tier": "banks2-ports2",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "banks2-ports2-oracle-negative",
+      "tier": "banks2-ports2",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_PORT"
+      ],
+      "fatal_id": "CPU14_CACHE_COLLISION_ORACLE"
+    },
+    {
+      "name": "banks4-ports1-seed1",
+      "tier": "banks4-ports1",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "banks4-ports1-seed42",
+      "tier": "banks4-ports1",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "banks4-ports1-oracle-negative",
+      "tier": "banks4-ports1",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_PORT"
+      ],
+      "fatal_id": "CPU14_CACHE_COLLISION_ORACLE"
+    },
+    {
+      "name": "banks4-ports2-seed1",
+      "tier": "banks4-ports2",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "banks4-ports2-seed42",
+      "tier": "banks4-ports2",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "banks4-ports2-oracle-negative",
+      "tier": "banks4-ports2",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_PORT"
+      ],
+      "fatal_id": "CPU14_CACHE_COLLISION_ORACLE"
+    }
+  ],
+  "lint": [
+    {
+      "name": "banks1-ports1",
+      "top": "cpu14_banked_dcache",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv"
+      ],
+      "parameters": {
+        "DATA_BANKS": 1,
+        "DATA_PORTS": 1
+      },
+      "scope": "Standalone cache: package unused parameters suppressed; all other warnings fatal. Whole-core qualification separately requires no warning exemptions."
+    },
+    {
+      "name": "banks1-ports2",
+      "top": "cpu14_banked_dcache",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv"
+      ],
+      "parameters": {
+        "DATA_BANKS": 1,
+        "DATA_PORTS": 2
+      },
+      "scope": "Standalone cache: package unused parameters suppressed; all other warnings fatal. Whole-core qualification separately requires no warning exemptions."
+    },
+    {
+      "name": "banks2-ports1",
+      "top": "cpu14_banked_dcache",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv"
+      ],
+      "parameters": {
+        "DATA_BANKS": 2,
+        "DATA_PORTS": 1
+      },
+      "scope": "Standalone cache: package unused parameters suppressed; all other warnings fatal. Whole-core qualification separately requires no warning exemptions."
+    },
+    {
+      "name": "banks2-ports2",
+      "top": "cpu14_banked_dcache",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv"
+      ],
+      "parameters": {
+        "DATA_BANKS": 2,
+        "DATA_PORTS": 2
+      },
+      "scope": "Standalone cache: package unused parameters suppressed; all other warnings fatal. Whole-core qualification separately requires no warning exemptions."
+    },
+    {
+      "name": "banks4-ports1",
+      "top": "cpu14_banked_dcache",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv"
+      ],
+      "parameters": {
+        "DATA_BANKS": 4,
+        "DATA_PORTS": 1
+      },
+      "scope": "Standalone cache: package unused parameters suppressed; all other warnings fatal. Whole-core qualification separately requires no warning exemptions."
+    },
+    {
+      "name": "banks4-ports2",
+      "top": "cpu14_banked_dcache",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv"
+      ],
+      "parameters": {
+        "DATA_BANKS": 4,
+        "DATA_PORTS": 2
+      },
+      "scope": "Standalone cache: package unused parameters suppressed; all other warnings fatal. Whole-core qualification separately requires no warning exemptions."
+    }
+  ]
+}

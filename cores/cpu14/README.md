@@ -6,6 +6,13 @@ The [three engineering waves](wave-plan.md) separate implementation and finite e
 
 ## Wave-three qualification progress
 
+The standalone [banked-cache component](verification/validation-banked-cache.md)
+is complete for its declared finite test domain. It adds real one/two-port bank
+arbitration and a regression for a held response allowing a younger read to
+overtake an accepted store. Run `make banked-cache CPU=14 JOBS=1` after installing
+the CPU14 tools. This component release does not yet connect the new cache to
+`cpu14_qualified_core`; full CPU14 graduation remains open.
+
 The new `cpu14_qualified_core` adds deterministic ALU operand reservations and a retained quiesce/reset boundary. It connects the six-lane backend, real memory service, and independent architectural checks while preserving the earlier implementations. The [wave-three validation report](verification/validation-wave3.md) states the current execution boundary and remaining full-stage obligations; the [contract](verification/wave3-contract.md) and [port reference](verification/wave3-interface.md) define the implementation.
 
 | Addition | Resulting behavior |

@@ -1,5 +1,10 @@
 # CPU15 next milestone: execute a predicted load value
 
+**Historical wave-one plan.** The scoped integrated core and runahead foundations
+have now been implemented. See the [wave-two validation report](validation-wave2.md)
+for accepted execution evidence, current limits and remaining full-stage work.
+The original prospective design below is retained for traceability.
+
 **Prospective implementation plan.** This note describes work after the standalone
 wave-one predictor and validation tracker. It is not an implementation receipt,
 an architectural test result, or closure of any original CPU15 requirement.

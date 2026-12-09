@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "scope": "Actual backend accepted issue ownership under finite ingress and explicit fair service; 32 states, two live slots and four lifetime owners.",
+  "cases": [
+    {
+      "name": "issue-central-reuse",
+      "top": "cpu14_formal_issue",
+      "parameters": {
+        "MODE": 0,
+        "FLUSH": 0,
+        "NEGATIVE": 0
+      },
+      "bound": 32,
+      "covers": 6,
+      "assertions": 26,
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+        "cores/cpu14/rtl/cpu14_qualified_backend.sv"
+      ]
+    },
+    {
+      "name": "issue-central-flush-reuse",
+      "top": "cpu14_formal_issue",
+      "parameters": {
+        "MODE": 0,
+        "FLUSH": 1,
+        "NEGATIVE": 0
+      },
+      "bound": 32,
+      "covers": 6,
+      "assertions": 26,
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+        "cores/cpu14/rtl/cpu14_qualified_backend.sv"
+      ]
+    },
+    {
+      "name": "issue-clustered-reuse",
+      "top": "cpu14_formal_issue",
+      "parameters": {
+        "MODE": 2,
+        "FLUSH": 0,
+        "NEGATIVE": 0
+      },
+      "bound": 32,
+      "covers": 6,
+      "assertions": 26,
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+        "cores/cpu14/rtl/cpu14_qualified_backend.sv"
+      ]
+    },
+    {
+      "name": "issue-clustered-flush-reuse",
+      "top": "cpu14_formal_issue",
+      "parameters": {
+        "MODE": 2,
+        "FLUSH": 1,
+        "NEGATIVE": 0
+      },
+      "bound": 32,
+      "covers": 6,
+      "assertions": 26,
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+        "cores/cpu14/rtl/cpu14_qualified_backend.sv"
+      ]
+    }
+  ],
+  "negatives": [
+    {
+      "name": "negative-duplicate-issue",
+      "top": "cpu14_formal_issue",
+      "parameters": {
+        "MODE": 0,
+        "FLUSH": 0,
+        "NEGATIVE": 1
+      },
+      "bound": 32,
+      "covers": 6,
+      "assertions": 25,
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+        "cores/cpu14/rtl/cpu14_qualified_backend.sv"
+      ],
+      "failure_label": "formal_issue_unique"
+    }
+  ]
+}

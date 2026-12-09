@@ -1,0 +1,394 @@
+{
+  "builds": {
+    "lsq": {
+      "binary": "build/cpu14-inherited/bin/lsq/Vcpu11_lsq_tb",
+      "binary_sha256": "8adeef6bc98a72dc94b02d252272fbb6ad3fbdfdb051ea143132623968b12a0c",
+      "build_fingerprint": "df40c0a8ebcda82ea3a3f7173858a01211c505a5aca6f70b4820b7ce3f94e29e",
+      "built_at": "2026-12-09T01:49:15.205696+00:00",
+      "generation_command": [
+        "/workspace/scratch/91f039815d4e/cpu/.tools/python/verilator/bin/verilator",
+        "--cc",
+        "--exe",
+        "--main",
+        "--output-split-cfuncs",
+        "500",
+        "--timing",
+        "--assert",
+        "-j",
+        "1",
+        "--output-groups",
+        "16",
+        "--output-groups-size",
+        "8388608",
+        "-Wall",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-PINCONNECTEMPTY",
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_lsq.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu11_lsq_tb.sv",
+        "--top-module",
+        "cpu11_lsq_tb",
+        "--Mdir",
+        "build/cpu14-inherited/generated/lsq",
+        "-o",
+        "/workspace/scratch/91f039815d4e/cpu/build/cpu14-inherited/bin/lsq/Vcpu11_lsq_tb"
+      ],
+      "generation_log": "build/cpu14-inherited/build-logs/lsq-generate.log",
+      "generation_log_sha256": "8a6bf2e549a4235b0afeabe7972c3380d71ad96c4a871074724498a6e4d18153",
+      "inputs": {
+        "configuration": {
+          "assets": [],
+          "binary": "cpu13_lsq",
+          "build_group": "lsq",
+          "exact": {
+            "aliases": 2,
+            "overlaps": 3,
+            "permissions": 2,
+            "policies": 3,
+            "random": 80,
+            "readiness": 2,
+            "serial": 3,
+            "width_cells": 28,
+            "widths": 435
+          },
+          "mapped_actual_path": "unchanged_isolated_component",
+          "marker": "CPU11_LSQ_PASS",
+          "minimum": {
+            "aging": 1,
+            "checks": 1,
+            "collisions": 1,
+            "full_forward": 1,
+            "held": 1,
+            "learned_wait": 1,
+            "partial": 1,
+            "return_races": 1,
+            "snoop_replays": 1,
+            "stale_lfst": 1,
+            "unknown": 1,
+            "violations": 4
+          },
+          "profile_instances": 0,
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu11/rtl/cpu11_lsq.sv",
+            "cores/cpu14/verification/inherited/adapters/cpu11_lsq_tb.sv"
+          ],
+          "top": "cpu11_lsq_tb"
+        },
+        "origin_sha256": "16040d146efd2e2809684f6596cb76d1c4db76490f7f34e4a4f5521330fb1064",
+        "source_hashes": {
+          "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+          "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+          "cores/cpu11/rtl/cpu11_lsq.sv": "be94c3a20b3a0c4ac24f2704437bbf49c60e97ba6ea168692fb7725ffe6ee187",
+          "cores/cpu11/rtl/cpu11_pkg.sv": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4",
+          "cores/cpu14/verification/inherited/adapters/cpu11_lsq_tb.sv": "0358f15228340c3f12b0af0ecabc1a29ba8f1ba086b6050732ef5246e38ce536"
+        },
+        "tool": {
+          "path": ".tools/python/verilator/bin/verilator",
+          "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+          "version": "Verilator 5.054 2026-11-01 rev v5.054"
+        }
+      },
+      "link_command": [
+        "make",
+        "-C",
+        "/workspace/scratch/91f039815d4e/cpu/build/cpu14-inherited/generated/lsq",
+        "-f",
+        "Vcpu11_lsq_tb.mk",
+        "-j",
+        "1",
+        "OPT_FAST=-O0",
+        "OPT_SLOW=-O0",
+        "CXXFLAGS=--param=ggc-min-expand=10 --param=ggc-min-heapsize=32768"
+      ],
+      "link_log": "build/cpu14-inherited/build-logs/lsq-link.log",
+      "link_log_sha256": "d88718a6dee71fb7f8830d79f49643a3f5b796399ff33f11c4bd945b78b560e3",
+      "schema_version": 1,
+      "status": "built"
+    }
+  },
+  "cpu": 14,
+  "functional": {
+    "banked": {
+      "ignore": {
+        "counts": {},
+        "defined": 0,
+        "hit": 0,
+        "unhit": []
+      },
+      "illegal": {
+        "counts": {},
+        "defined": 0,
+        "hit": 0,
+        "unhit": []
+      },
+      "ordinary": {
+        "counts": {},
+        "defined": 0,
+        "hit": 0,
+        "unhit": []
+      }
+    },
+    "centralized": {
+      "ignore": {
+        "counts": {},
+        "defined": 0,
+        "hit": 0,
+        "unhit": []
+      },
+      "illegal": {
+        "counts": {},
+        "defined": 0,
+        "hit": 0,
+        "unhit": []
+      },
+      "ordinary": {
+        "counts": {},
+        "defined": 0,
+        "hit": 0,
+        "unhit": []
+      }
+    },
+    "clustered": {
+      "ignore": {
+        "counts": {},
+        "defined": 0,
+        "hit": 0,
+        "unhit": []
+      },
+      "illegal": {
+        "counts": {},
+        "defined": 0,
+        "hit": 0,
+        "unhit": []
+      },
+      "ordinary": {
+        "counts": {},
+        "defined": 0,
+        "hit": 0,
+        "unhit": []
+      }
+    },
+    "steered": {
+      "ignore": {
+        "counts": {},
+        "defined": 0,
+        "hit": 0,
+        "unhit": []
+      },
+      "illegal": {
+        "counts": {},
+        "defined": 0,
+        "hit": 0,
+        "unhit": []
+      },
+      "ordinary": {
+        "counts": {},
+        "defined": 0,
+        "hit": 0,
+        "unhit": []
+      }
+    }
+  },
+  "manifest_sha256": "b0d4e828a07cb5ec51814f6715498ddc5a4baaa379bd597fa03926cf7a3c0e35",
+  "origin_manifest_sha256": "16040d146efd2e2809684f6596cb76d1c4db76490f7f34e4a4f5521330fb1064",
+  "recorded_at": "2026-12-09T01:55:36.655834+00:00",
+  "runs": [
+    {
+      "binary_sha256": "8adeef6bc98a72dc94b02d252272fbb6ad3fbdfdb051ea143132623968b12a0c",
+      "build_fingerprint": "df40c0a8ebcda82ea3a3f7173858a01211c505a5aca6f70b4820b7ce3f94e29e",
+      "campaign": "canonical",
+      "command": [
+        "build/cpu14-inherited/bin/lsq/Vcpu11_lsq_tb",
+        "+SEED=1"
+      ],
+      "completed_at": "2026-12-09T01:55:31.806735+00:00",
+      "coverage": null,
+      "log": "build/cpu14-inherited/results/lsq-seed-1.log",
+      "log_sha256": "0e2457931941d68ee6e2c97116ecb2914b35b585fd1b3850a85be87fd5d0177c",
+      "name": "lsq-seed-1",
+      "observations": {
+        "aging": 1,
+        "aliases": 2,
+        "checks": 32764,
+        "collisions": 1,
+        "cycles": 9152,
+        "forwarded": 518,
+        "full_forward": 31,
+        "held": 1,
+        "issues": 574,
+        "learned_wait": 1,
+        "loads": 570,
+        "overlap_mask": 7,
+        "overlaps": 3,
+        "partial": 487,
+        "permissions": 2,
+        "policies": 3,
+        "random": 80,
+        "readiness": 2,
+        "resets": 3,
+        "results": 573,
+        "return_races": 1,
+        "seed": 1,
+        "serial": 3,
+        "snoop_replays": 1,
+        "stale_lfst": 1,
+        "stores": 1,
+        "unknown": 10,
+        "violations": 5,
+        "width_cells": 28,
+        "width_mask": 268435455,
+        "widths": 435
+      },
+      "origin_contract_sha256": "e25ead2f0ebc33d5d36ca8308d0aba42cf0d66c8cfe206da85b881d7bbb6ae92",
+      "origin_name": "lsq-seed-1",
+      "profile": null,
+      "result": "pass",
+      "runner_hashes": {
+        "tools/cpu13.py": "3e1545b419ff9ad8f8f5f7d7532027e17454eb2f1163cc188bb0539a2bc4e515",
+        "tools/cpu13_evidence.py": "6e36e9515ce4e767d9d696a57d2b791792fb47233471e806ccfe32db55f8cd36",
+        "tools/cpu14-inherited-coverage.py": "b2ae8f86aa43315a797d8d3340823ae1868c8237751688c4dbf94fd634d209c8",
+        "tools/cpu14-inherited.py": "5d427d5a1f9272fd21ef851eaa43b05ea7e4b770e042ff07883bba4c18197c2c"
+      },
+      "schema_version": 1,
+      "status": 0
+    },
+    {
+      "binary_sha256": "8adeef6bc98a72dc94b02d252272fbb6ad3fbdfdb051ea143132623968b12a0c",
+      "build_fingerprint": "df40c0a8ebcda82ea3a3f7173858a01211c505a5aca6f70b4820b7ce3f94e29e",
+      "campaign": "canonical",
+      "command": [
+        "build/cpu14-inherited/bin/lsq/Vcpu11_lsq_tb",
+        "+SEED=42"
+      ],
+      "completed_at": "2026-12-09T01:55:36.415361+00:00",
+      "coverage": null,
+      "log": "build/cpu14-inherited/results/lsq-seed-42.log",
+      "log_sha256": "f084298ac65f02c71696e3658dddec4985b87bb74042868148d9bbfad7c504cc",
+      "name": "lsq-seed-42",
+      "observations": {
+        "aging": 1,
+        "aliases": 2,
+        "checks": 32773,
+        "collisions": 1,
+        "cycles": 9155,
+        "forwarded": 518,
+        "full_forward": 31,
+        "held": 1,
+        "issues": 574,
+        "learned_wait": 1,
+        "loads": 570,
+        "overlap_mask": 7,
+        "overlaps": 3,
+        "partial": 487,
+        "permissions": 2,
+        "policies": 3,
+        "random": 80,
+        "readiness": 2,
+        "resets": 3,
+        "results": 573,
+        "return_races": 1,
+        "seed": 42,
+        "serial": 3,
+        "snoop_replays": 1,
+        "stale_lfst": 1,
+        "stores": 1,
+        "unknown": 10,
+        "violations": 5,
+        "width_cells": 28,
+        "width_mask": 268435455,
+        "widths": 435
+      },
+      "origin_contract_sha256": "0a6c2e6d7cad2496ffbf79c096f663010e8601c250255d4fe0095db444894e0a",
+      "origin_name": "lsq-seed-42",
+      "profile": null,
+      "result": "pass",
+      "runner_hashes": {
+        "tools/cpu13.py": "3e1545b419ff9ad8f8f5f7d7532027e17454eb2f1163cc188bb0539a2bc4e515",
+        "tools/cpu13_evidence.py": "6e36e9515ce4e767d9d696a57d2b791792fb47233471e806ccfe32db55f8cd36",
+        "tools/cpu14-inherited-coverage.py": "b2ae8f86aa43315a797d8d3340823ae1868c8237751688c4dbf94fd634d209c8",
+        "tools/cpu14-inherited.py": "5d427d5a1f9272fd21ef851eaa43b05ea7e4b770e042ff07883bba4c18197c2c"
+      },
+      "schema_version": 1,
+      "status": 0
+    },
+    {
+      "binary_sha256": "8adeef6bc98a72dc94b02d252272fbb6ad3fbdfdb051ea143132623968b12a0c",
+      "build_fingerprint": "df40c0a8ebcda82ea3a3f7173858a01211c505a5aca6f70b4820b7ce3f94e29e",
+      "campaign": "canonical",
+      "command": [
+        "build/cpu14-inherited/bin/lsq/Vcpu11_lsq_tb",
+        "+SEED=1",
+        "+MUTATE_OVERLAP"
+      ],
+      "completed_at": "2026-12-09T01:55:36.484845+00:00",
+      "coverage": null,
+      "log": "build/cpu14-inherited/results/byte-overlap-unit-negative.log",
+      "log_sha256": "96908860dfc4a38025b31f2764c6e335bfabc1b54d29c1754e2d3ba062404dc1",
+      "name": "byte-overlap-unit-negative",
+      "observations": {
+        "expected_fatal": "CPU11_LSQ_OVERLAP",
+        "fatal_records": 1
+      },
+      "origin_contract_sha256": "6048be991bf4e3fc0a78db0784e06fb5e4d48224ed2291323a267d8e06ff28e3",
+      "origin_name": "byte-overlap-unit-negative",
+      "profile": null,
+      "result": "expected_failure",
+      "runner_hashes": {
+        "tools/cpu13.py": "3e1545b419ff9ad8f8f5f7d7532027e17454eb2f1163cc188bb0539a2bc4e515",
+        "tools/cpu13_evidence.py": "6e36e9515ce4e767d9d696a57d2b791792fb47233471e806ccfe32db55f8cd36",
+        "tools/cpu14-inherited-coverage.py": "b2ae8f86aa43315a797d8d3340823ae1868c8237751688c4dbf94fd634d209c8",
+        "tools/cpu14-inherited.py": "5d427d5a1f9272fd21ef851eaa43b05ea7e4b770e042ff07883bba4c18197c2c"
+      },
+      "schema_version": 1,
+      "status": 1
+    },
+    {
+      "binary_sha256": "8adeef6bc98a72dc94b02d252272fbb6ad3fbdfdb051ea143132623968b12a0c",
+      "build_fingerprint": "df40c0a8ebcda82ea3a3f7173858a01211c505a5aca6f70b4820b7ce3f94e29e",
+      "campaign": "canonical",
+      "command": [
+        "build/cpu14-inherited/bin/lsq/Vcpu11_lsq_tb",
+        "+SEED=1",
+        "+MUTATE_LFST"
+      ],
+      "completed_at": "2026-12-09T01:55:36.553963+00:00",
+      "coverage": null,
+      "log": "build/cpu14-inherited/results/lfst-lifetime-unit-negative.log",
+      "log_sha256": "9166c11811c5398095b77abc4a4c8a0182156a2f05a7830f504c063015b0b1ea",
+      "name": "lfst-lifetime-unit-negative",
+      "observations": {
+        "expected_fatal": "CPU11_LSQ_LFST_LIFETIME",
+        "fatal_records": 1
+      },
+      "origin_contract_sha256": "b0155ea14f36be34b36e1f858faba7bfdb06fe185baa93ab727e3b98a175d998",
+      "origin_name": "lfst-lifetime-unit-negative",
+      "profile": null,
+      "result": "expected_failure",
+      "runner_hashes": {
+        "tools/cpu13.py": "3e1545b419ff9ad8f8f5f7d7532027e17454eb2f1163cc188bb0539a2bc4e515",
+        "tools/cpu13_evidence.py": "6e36e9515ce4e767d9d696a57d2b791792fb47233471e806ccfe32db55f8cd36",
+        "tools/cpu14-inherited-coverage.py": "b2ae8f86aa43315a797d8d3340823ae1868c8237751688c4dbf94fd634d209c8",
+        "tools/cpu14-inherited.py": "5d427d5a1f9272fd21ef851eaa43b05ea7e4b770e042ff07883bba4c18197c2c"
+      },
+      "schema_version": 1,
+      "status": 1
+    }
+  ],
+  "schema_version": 1,
+  "status": "recorded_passing_campaign",
+  "summary": {
+    "canonical_origin_outcomes": 4,
+    "executions": 4,
+    "native_coverage": {},
+    "native_parser_audited_templates": [],
+    "negative": 2,
+    "positive": 2
+  },
+  "verification_closure": "finite_campaign_only"
+}

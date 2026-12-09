@@ -1,0 +1,623 @@
+{
+  "schema_version": 1,
+  "cpu": 14,
+  "wave": 3,
+  "scope": "Independent physical search/DTLB/cache port cube with actual Sv39/coherent fabric, isolated resource/mix/page/retry, split-store byte-age and recovery/reset ownership matrices.",
+  "evidence_inputs": [
+    "tools/cpu14-wave3.py"
+  ],
+  "coverage_sources": [],
+  "wave_milestones": [
+    "CPU14-V010-bounded-port-product",
+    "CPU14-V011-split-store-byte-age-coherence",
+    "CPU14-V012-memory-recovery",
+    "CPU14-V014-memory-drain"
+  ],
+  "tiers": {
+    "search1-dtlb1-data1": {
+      "group": "memory",
+      "top": "cpu14_bounded_memory_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+        "cores/cpu14/rtl/cpu14_reset_guard.sv",
+        "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+        "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+        "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+      ],
+      "parameters": {
+        "SEARCH_PORTS": 1,
+        "DTLB_PORTS": 1,
+        "DATA_PORTS": 1
+      },
+      "marker": "CPU14_BOUNDED_MEMORY_PASS",
+      "exact": {
+        "search_ports": 1,
+        "dtlb_ports": 1,
+        "data_ports": 1,
+        "cells": 600,
+        "split": 504,
+        "resources": 68,
+        "resets": 20,
+        "recovery": 8,
+        "stale": 20
+      },
+      "minimum": {
+        "checks": 1,
+        "cycles": 1,
+        "replay": 80,
+        "routes": 1,
+        "agu": 1,
+        "store": 1,
+        "results": 1,
+        "writes": 1,
+        "walks": 1
+      }
+    },
+    "search1-dtlb1-data2": {
+      "group": "memory",
+      "top": "cpu14_bounded_memory_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+        "cores/cpu14/rtl/cpu14_reset_guard.sv",
+        "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+        "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+        "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+      ],
+      "parameters": {
+        "SEARCH_PORTS": 1,
+        "DTLB_PORTS": 1,
+        "DATA_PORTS": 2
+      },
+      "marker": "CPU14_BOUNDED_MEMORY_PASS",
+      "exact": {
+        "search_ports": 1,
+        "dtlb_ports": 1,
+        "data_ports": 2,
+        "cells": 600,
+        "split": 504,
+        "resources": 68,
+        "resets": 20,
+        "recovery": 8,
+        "stale": 20
+      },
+      "minimum": {
+        "checks": 1,
+        "cycles": 1,
+        "replay": 80,
+        "routes": 1,
+        "agu": 1,
+        "store": 1,
+        "results": 1,
+        "writes": 1,
+        "walks": 1
+      }
+    },
+    "search1-dtlb2-data1": {
+      "group": "memory",
+      "top": "cpu14_bounded_memory_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+        "cores/cpu14/rtl/cpu14_reset_guard.sv",
+        "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+        "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+        "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+      ],
+      "parameters": {
+        "SEARCH_PORTS": 1,
+        "DTLB_PORTS": 2,
+        "DATA_PORTS": 1
+      },
+      "marker": "CPU14_BOUNDED_MEMORY_PASS",
+      "exact": {
+        "search_ports": 1,
+        "dtlb_ports": 2,
+        "data_ports": 1,
+        "cells": 600,
+        "split": 504,
+        "resources": 68,
+        "resets": 20,
+        "recovery": 8,
+        "stale": 20
+      },
+      "minimum": {
+        "checks": 1,
+        "cycles": 1,
+        "replay": 80,
+        "routes": 1,
+        "agu": 1,
+        "store": 1,
+        "results": 1,
+        "writes": 1,
+        "walks": 1
+      }
+    },
+    "search1-dtlb2-data2": {
+      "group": "memory",
+      "top": "cpu14_bounded_memory_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+        "cores/cpu14/rtl/cpu14_reset_guard.sv",
+        "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+        "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+        "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+      ],
+      "parameters": {
+        "SEARCH_PORTS": 1,
+        "DTLB_PORTS": 2,
+        "DATA_PORTS": 2
+      },
+      "marker": "CPU14_BOUNDED_MEMORY_PASS",
+      "exact": {
+        "search_ports": 1,
+        "dtlb_ports": 2,
+        "data_ports": 2,
+        "cells": 600,
+        "split": 504,
+        "resources": 68,
+        "resets": 20,
+        "recovery": 8,
+        "stale": 20
+      },
+      "minimum": {
+        "checks": 1,
+        "cycles": 1,
+        "replay": 80,
+        "routes": 1,
+        "agu": 1,
+        "store": 1,
+        "results": 1,
+        "writes": 1,
+        "walks": 1
+      }
+    },
+    "search2-dtlb1-data1": {
+      "group": "memory",
+      "top": "cpu14_bounded_memory_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+        "cores/cpu14/rtl/cpu14_reset_guard.sv",
+        "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+        "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+        "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+      ],
+      "parameters": {
+        "SEARCH_PORTS": 2,
+        "DTLB_PORTS": 1,
+        "DATA_PORTS": 1
+      },
+      "marker": "CPU14_BOUNDED_MEMORY_PASS",
+      "exact": {
+        "search_ports": 2,
+        "dtlb_ports": 1,
+        "data_ports": 1,
+        "cells": 600,
+        "split": 504,
+        "resources": 68,
+        "resets": 20,
+        "recovery": 8,
+        "stale": 20
+      },
+      "minimum": {
+        "checks": 1,
+        "cycles": 1,
+        "replay": 80,
+        "routes": 1,
+        "agu": 1,
+        "store": 1,
+        "results": 1,
+        "writes": 1,
+        "walks": 1
+      }
+    },
+    "search2-dtlb1-data2": {
+      "group": "memory",
+      "top": "cpu14_bounded_memory_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+        "cores/cpu14/rtl/cpu14_reset_guard.sv",
+        "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+        "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+        "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+      ],
+      "parameters": {
+        "SEARCH_PORTS": 2,
+        "DTLB_PORTS": 1,
+        "DATA_PORTS": 2
+      },
+      "marker": "CPU14_BOUNDED_MEMORY_PASS",
+      "exact": {
+        "search_ports": 2,
+        "dtlb_ports": 1,
+        "data_ports": 2,
+        "cells": 600,
+        "split": 504,
+        "resources": 68,
+        "resets": 20,
+        "recovery": 8,
+        "stale": 20
+      },
+      "minimum": {
+        "checks": 1,
+        "cycles": 1,
+        "replay": 80,
+        "routes": 1,
+        "agu": 1,
+        "store": 1,
+        "results": 1,
+        "writes": 1,
+        "walks": 1
+      }
+    },
+    "search2-dtlb2-data1": {
+      "group": "memory",
+      "top": "cpu14_bounded_memory_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+        "cores/cpu14/rtl/cpu14_reset_guard.sv",
+        "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+        "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+        "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+      ],
+      "parameters": {
+        "SEARCH_PORTS": 2,
+        "DTLB_PORTS": 2,
+        "DATA_PORTS": 1
+      },
+      "marker": "CPU14_BOUNDED_MEMORY_PASS",
+      "exact": {
+        "search_ports": 2,
+        "dtlb_ports": 2,
+        "data_ports": 1,
+        "cells": 600,
+        "split": 504,
+        "resources": 68,
+        "resets": 20,
+        "recovery": 8,
+        "stale": 20
+      },
+      "minimum": {
+        "checks": 1,
+        "cycles": 1,
+        "replay": 80,
+        "routes": 1,
+        "agu": 1,
+        "store": 1,
+        "results": 1,
+        "writes": 1,
+        "walks": 1
+      }
+    },
+    "search2-dtlb2-data2": {
+      "group": "memory",
+      "top": "cpu14_bounded_memory_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+        "cores/cpu14/rtl/cpu14_reset_guard.sv",
+        "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+        "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+        "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+      ],
+      "parameters": {
+        "SEARCH_PORTS": 2,
+        "DTLB_PORTS": 2,
+        "DATA_PORTS": 2
+      },
+      "marker": "CPU14_BOUNDED_MEMORY_PASS",
+      "exact": {
+        "search_ports": 2,
+        "dtlb_ports": 2,
+        "data_ports": 2,
+        "cells": 600,
+        "split": 504,
+        "resources": 68,
+        "resets": 20,
+        "recovery": 8,
+        "stale": 20
+      },
+      "minimum": {
+        "checks": 1,
+        "cycles": 1,
+        "replay": 80,
+        "routes": 1,
+        "agu": 1,
+        "store": 1,
+        "results": 1,
+        "writes": 1,
+        "walks": 1
+      }
+    }
+  },
+  "runs": [
+    {
+      "name": "search1-dtlb1-data1-seed1",
+      "tier": "search1-dtlb1-data1",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "search1-dtlb1-data1-seed42",
+      "tier": "search1-dtlb1-data1",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "search1-dtlb1-data2-seed1",
+      "tier": "search1-dtlb1-data2",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "search1-dtlb1-data2-seed42",
+      "tier": "search1-dtlb1-data2",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "search1-dtlb2-data1-seed1",
+      "tier": "search1-dtlb2-data1",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "search1-dtlb2-data1-seed42",
+      "tier": "search1-dtlb2-data1",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "search1-dtlb2-data2-seed1",
+      "tier": "search1-dtlb2-data2",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "search1-dtlb2-data2-seed42",
+      "tier": "search1-dtlb2-data2",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "search2-dtlb1-data1-seed1",
+      "tier": "search2-dtlb1-data1",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "search2-dtlb1-data1-seed42",
+      "tier": "search2-dtlb1-data1",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "search2-dtlb1-data2-seed1",
+      "tier": "search2-dtlb1-data2",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "search2-dtlb1-data2-seed42",
+      "tier": "search2-dtlb1-data2",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "search2-dtlb2-data1-seed1",
+      "tier": "search2-dtlb2-data1",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "search2-dtlb2-data1-seed42",
+      "tier": "search2-dtlb2-data1",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "search2-dtlb2-data2-seed1",
+      "tier": "search2-dtlb2-data2",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "search2-dtlb2-data2-seed42",
+      "tier": "search2-dtlb2-data2",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "load-value-negative",
+      "tier": "search2-dtlb1-data1",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_MEMORY_VALUE"
+      ],
+      "fatal_id": "CPU14_QMEM_LOAD_VALUE"
+    }
+  ],
+  "lint": [
+    {
+      "name": "search1",
+      "top": "cpu14_memory_pipeline_bounded",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv"
+      ],
+      "parameters": {
+        "SEARCH_PORTS": 1
+      },
+      "scope": "Bounded candidate search and memory pipeline; package unused parameters suppressed, other warnings fatal."
+    },
+    {
+      "name": "search2",
+      "top": "cpu14_memory_pipeline_bounded",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv"
+      ],
+      "parameters": {
+        "SEARCH_PORTS": 2
+      },
+      "scope": "Bounded candidate search and memory pipeline; package unused parameters suppressed, other warnings fatal."
+    }
+  ]
+}

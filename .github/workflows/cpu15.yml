@@ -14,37 +14,155 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash
 jobs:
-  wave1:
-    name: Real RTL, independent UVM, exact mutations and bounded formal
+  native:
+    name: CPU15 native ${{ matrix.partition }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        partition:
+          - small
+          - standard
+          - larger
+          - squashed-training
+          - missing-order-validation
+          - truncated-owner
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install the pinned simulation dependencies
+        run: sh tools/bootstrap-cpu14-wave3.sh
+      - name: Check 68 evidence-boundary tests and all six strict RTL lint configurations
+        if: matrix.partition == 'standard'
+        run: |
+          mkdir -p build/cpu15-wave1
+          python3 cores/cpu15/verification/test-wave1.py 2>&1 | tee build/cpu15-wave1/evidence-boundary-tests.log
+          python3 cores/cpu15/verification/run-wave1.py lint
+      - name: Build and execute this exact native partition with two compiler workers
+        env:
+          CPU15_PARTITION: ${{ matrix.partition }}
+        run: python3 cores/cpu15/verification/run-wave1.py test --only "$CPU15_PARTITION" --jobs 2
+      - name: Preserve the partition's binary, exact receipts, logs and native coverage
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cpu15-wave1-native-${{ matrix.partition }}-${{ github.run_id }}-${{ github.sha }}
+          # A retry replaces only this partition in this same workflow run.
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 14
+          # Every search root is below build/cpu15-wave1. Its least common
+          # ancestor is stripped by upload-artifact; aggregate restores it.
+          # Only standard creates the lint cohort and boundary-test log.
+          # Exact binary paths exclude generated C++ and object files.
+          path: |
+            build/cpu15-wave1/builds/${{ matrix.partition }}.json
+            build/cpu15-wave1/build-logs/${{ matrix.partition }}-generate.log
+            build/cpu15-wave1/build-logs/${{ matrix.partition }}-link.log
+            build/cpu15-wave1/obj/${{ matrix.partition }}/cpu15_wave1
+            build/cpu15-wave1/receipts/${{ matrix.partition }}-seed-*.json
+            build/cpu15-wave1/receipts/${{ matrix.partition }}.json
+            build/cpu15-wave1/logs/${{ matrix.partition }}-seed-*.log
+            build/cpu15-wave1/logs/${{ matrix.partition }}.log
+            build/cpu15-wave1/coverage/${{ matrix.partition }}-seed-*.dat.gz
+            build/cpu15-wave1/variants/${{ matrix.partition }}/*.sv
+            build/cpu15-wave1/lint.json
+            build/cpu15-wave1/lint/*.log
+            build/cpu15-wave1/evidence-boundary-tests.log
+
+  formal:
+    name: CPU15 actual RTL bounded formal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install the pinned formal dependencies
+        run: sh cores/cpu14/verification/formal/bootstrap.sh
+      - name: Execute and independently validate the bounded actual-RTL campaign
+        run: |
+          python3 cores/cpu15/verification/formal-wave1/run.py run
+          python3 cores/cpu15/verification/formal-wave1/run.py validate
+      - name: Preserve only the accepted formal certificate and its raw archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cpu15-wave1-formal-${{ github.run_id }}-${{ github.sha }}
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 14
+          # These share one parent, so the artifact contains two basenames.
+          path: |
+            cores/cpu15/verification/formal-wave1/evidence.json
+            cores/cpu15/verification/formal-wave1/evidence-run.zip
+
+  aggregate:
+    name: CPU15 complete component archive and publication
+    needs: [native, formal]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Install pinned simulation and formal dependencies
-        run: make -C cores/cpu15 bootstrap
-      - name: Check the first-wave evidence boundary
-        run: python3 cores/cpu15/verification/test-wave1.py
-      - name: Execute the complete standalone component qualification
-        run: make -C cores/cpu15 wave1 JOBS=2
-      - name: Independently revalidate the complete published wave archive
-        run: make -C cores/cpu15 validate
+      - name: Require this run's generated outputs instead of checked-in copies
+        run: |
+          rm -f cores/cpu15/verification/evidence/wave1.json
+          rm -f cores/cpu15/verification/evidence/wave1-run.zip
+          rm -f cores/cpu15/verification/formal-wave1/evidence.json
+          rm -f cores/cpu15/verification/formal-wave1/evidence-run.zip
+      - name: Restore the six disjoint native partitions from this workflow run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: cpu15-wave1-native-*-${{ github.run_id }}-${{ github.sha }}
+          path: build/cpu15-wave1
+          merge-multiple: true
+      - name: Restore the exact formal contribution from this workflow run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cpu15-wave1-formal-${{ github.run_id }}-${{ github.sha }}
+          path: cores/cpu15/verification/formal-wave1
+      - name: Collect all six builds, nine runs, one lint cohort and the formal contribution
+        # collect() retains its exact source, workspace, tool, command, binary,
+        # coverage and negative-signature gates across all downloaded parts.
+        # These archive operations do not rebuild or execute the native files.
+        run: python3 cores/cpu15/verification/run-wave1.py publish
+      - name: Independently revalidate the complete generated wave archive
+        run: python3 cores/cpu15/verification/run-wave1.py validate
       - name: Preserve all original full-stage obligations
         run: |
           make curriculum-check
           python3 tools/coverage-audit.py --cpu 15
-      - name: Publish component evidence
+      - name: Preserve the four fully qualified publication outputs
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: cpu15-wave1-evidence
+          name: cpu15-wave1-evidence-${{ github.run_id }}-${{ github.sha }}
+          overwrite: true
           if-no-files-found: error
+          retention-days: 14
           path: |
-            cores/cpu15/verification/evidence/
+            cores/cpu15/verification/evidence/wave1.json
+            cores/cpu15/verification/evidence/wave1-run.zip
             cores/cpu15/verification/formal-wave1/evidence.json
             cores/cpu15/verification/formal-wave1/evidence-run.zip
       - name: Commit only independently checked generated evidence to the unchanged work branch

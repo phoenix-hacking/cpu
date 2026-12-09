@@ -57,6 +57,20 @@ package cpu15_wave1_uvm_pkg;
     endtask
   endclass
 
+  // UVM termination may schedule $finish and return to the current caller.
+  // A failed check must therefore leave write/check_phase itself, not merely
+  // return from a reporting helper and execute another check on the same edge.
+  `define CPU15_W1_CHECK(GOOD, ID, DETAIL) \
+    begin \
+      if(failed) return; \
+      checks++; \
+      if((GOOD) !== 1'b1)begin \
+        failed=1; \
+        `uvm_fatal(ID,$sformatf("cycle=%0d %s",cycles,DETAIL)) \
+        return; \
+      end \
+    end
+
   class cpu15_scoreboard extends uvm_subscriber#(cpu15_observation);
     `uvm_component_utils(cpu15_scoreboard)
     typedef struct packed {
@@ -70,7 +84,7 @@ package cpu15_wave1_uvm_pkg;
     // This model uses an age-ordered queue, not DUT allocation slots or any
     // internal DUT ready bit, index, counter, valid bit or state enumeration.
     pending_t owners[$];
-    bit replay_pending,replay_new,after_drain;
+    bit replay_pending,replay_new,after_drain,failed;
     owner_t restart_owner,failed_owner;
     age_t restart_age;
     bit[63:0] restart_pc;
@@ -127,14 +141,10 @@ package cpu15_wave1_uvm_pkg;
       tracker_events_cg=new();outcomes_cg=new();reset_states_cg=new();training_paths_cg=new();
       recovery_choice_cg=new();stale_fields_cg=new();predictor_tag_bits_cg=new();
     endfunction
-    function void require(bit good,string id,string detail);
-      checks++; if(!good) `uvm_fatal(id,$sformatf("cycle=%0d %s",cycles,detail))
-    endfunction
     function void p_event(int n); p_event_hit[n]=1;predictor_events_cg.sample(n);endfunction
     function void p_gate(int n); p_gate_hit[n]=1;predictor_gates_cg.sample(n);endfunction
     function void t_event(int n); t_event_hit[n]=1;tracker_events_cg.sample(n);endfunction
     function void outcome_event(int n,int a);
-      require(a>=0&&a<3,"CPU15_W1_MODEL_ARRIVAL","missing externally accepted response order");
       outcome_hit[n][a]=1;outcomes_cg.sample(n,a);
     endfunction
     function int history_index(bit[63:0] pc,bit[15:0] domain);
@@ -171,6 +181,7 @@ package cpu15_wave1_uvm_pkg;
       bit[15:0] train_domain;
       bit expected_hit,expected_eligible;
       int expected_confidence;
+      if(failed)return;
       s=t.s;o=t.o;cycles++;train_entry='0;
       old_state=control_state();
       if(!s.rst_n)begin
@@ -210,25 +221,26 @@ package cpu15_wave1_uvm_pkg;
       commit_fire=s.commit_valid&&can_commit;alloc_fire=s.alloc_valid&&can_allocate;
       if(commit_fire)train_entry=owners[0];
 
-      require(o.live_count===COUNT_W'(owners.size()),"CPU15_W1_LIVE_SET","live count differs from accepted external tuple queue");
-      require(o.value_ready===active&&o.order_ready===active,"CPU15_W1_RESPONSE_READY","transport readiness crossed reset/flush/replay barrier");
-      require(o.value_accepted===va&&o.value_rejected===vr,
+      `CPU15_W1_CHECK(o.live_count===COUNT_W'(owners.size()),"CPU15_W1_LIVE_SET","live count differs from accepted external tuple queue");
+      `CPU15_W1_CHECK(o.value_ready===active&&o.order_ready===active,"CPU15_W1_RESPONSE_READY","transport readiness crossed reset/flush/replay barrier");
+      `CPU15_W1_CHECK(o.value_accepted===va&&o.value_rejected===vr,
               vi<0?"CPU15_W1_OWNER_MATCH":"CPU15_W1_VALUE_EVENT","actual completion was accepted/rejected for the wrong complete owner");
-      require(o.order_accepted===oa&&o.order_rejected===orr,"CPU15_W1_ORDER_EVENT","order verdict was accepted/rejected for wrong lifetime or duplicate");
-      require(o.alloc_ready===can_allocate,"CPU15_W1_ALLOCATION","capacity, duplicate identity, age monotonicity or failure barrier violated");
-      require(o.commit_ready===can_commit,"CPU15_W1_VALIDATION_GATE","retirement requires oldest owner plus stored actual value and legal order");
-      require(o.store_allow===can_store,"CPU15_W1_STORE_BARRIER","speculation store barrier did not match older live predictions");
-      require(o.train_valid===commit_fire,"CPU15_W1_COMMIT_TRAIN","training occurred without true validated commit");
+      `CPU15_W1_CHECK(o.order_accepted===oa&&o.order_rejected===orr,"CPU15_W1_ORDER_EVENT","order verdict was accepted/rejected for wrong lifetime or duplicate");
+      `CPU15_W1_CHECK(o.alloc_ready===can_allocate,"CPU15_W1_ALLOCATION","capacity, duplicate identity, age monotonicity or failure barrier violated");
+      `CPU15_W1_CHECK(o.commit_ready===can_commit,"CPU15_W1_VALIDATION_GATE","retirement requires oldest owner plus stored actual value and legal order");
+      `CPU15_W1_CHECK(o.store_allow===can_store,"CPU15_W1_STORE_BARRIER","speculation store barrier did not match older live predictions");
+      `CPU15_W1_CHECK(o.train_valid===commit_fire,"CPU15_W1_COMMIT_TRAIN","training occurred without true validated commit");
       if(commit_fire)begin
-        require(o.train_owner===train_entry.owner&&o.train_pc===train_entry.pc&&o.train_domain===train_entry.domain&&
+        `CPU15_W1_CHECK(o.train_owner===train_entry.owner&&o.train_pc===train_entry.pc&&o.train_domain===train_entry.domain&&
                 o.train_value===train_entry.actual,"CPU15_W1_TRAIN_IDENTITY","training packet changed committed owner/domain/actual data");
       end
-      require(o.replay_valid===(replay_pending&&s.rst_n&&!s.t_flush),"CPU15_W1_REPLAY_VALID","replay request was lost or invented");
+      `CPU15_W1_CHECK(o.replay_valid===(replay_pending&&s.rst_n&&!s.t_flush),"CPU15_W1_REPLAY_VALID","replay request was lost or invented");
       if(o.replay_valid)begin
-        require(o.replay_restart_owner===restart_owner&&o.replay_restart_age===restart_age&&o.replay_restart_pc===restart_pc&&
+        `CPU15_W1_CHECK(o.replay_restart_owner===restart_owner&&o.replay_restart_age===restart_age&&o.replay_restart_pc===restart_pc&&
                 o.replay_failed_owner===failed_owner&&o.replay_reason===2'(replay_reason),
                 "CPU15_W1_REPLAY_IDENTITY","held replay changed oldest checkpoint or failed identity/reason");
         if(replay_new)begin
+          `CPU15_W1_CHECK(replay_arrival>=0&&replay_arrival<3,"CPU15_W1_MODEL_ARRIVAL","missing externally accepted response order");
           t_event(11+replay_reason);outcome_event(replay_reason,replay_arrival);
           choice_hit[replay_choice]=1;recovery_choice_cg.sample(replay_choice);replay_new=0;replays++;
         end
@@ -255,10 +267,10 @@ package cpu15_wave1_uvm_pkg;
       expected_confidence=expected_hit?int'(history[li].confidence):0;
       expected_eligible=expected_hit&&expected_confidence>=THRESHOLD;
       expected_prediction=expected_eligible?history[li].value:0;
-      require(o.p_hit===expected_hit,"CPU15_W1_LOOKUP_TAG","lookup did not compare full PC/domain or respect controls");
-      require(o.p_confidence===2'(expected_confidence),"CPU15_W1_CONFIDENCE","confidence differs from independently committed observation history");
-      require(o.p_predict===expected_eligible&&o.p_value===expected_prediction,"CPU15_W1_PREDICTION","prediction eligibility or value is incorrect");
-      require(o.p_train_accepted===train_allowed,"CPU15_W1_TRAIN_GATE","squashed, uncommitted, invalid, disabled or flushed training was accepted");
+      `CPU15_W1_CHECK(o.p_hit===expected_hit,"CPU15_W1_LOOKUP_TAG","lookup did not compare full PC/domain or respect controls");
+      `CPU15_W1_CHECK(o.p_confidence===2'(expected_confidence),"CPU15_W1_CONFIDENCE","confidence differs from independently committed observation history");
+      `CPU15_W1_CHECK(o.p_predict===expected_eligible&&o.p_value===expected_prediction,"CPU15_W1_PREDICTION","prediction eligibility or value is incorrect");
+      `CPU15_W1_CHECK(o.p_train_accepted===train_allowed,"CPU15_W1_TRAIN_GATE","squashed, uncommitted, invalid, disabled or flushed training was accepted");
       if(!s.rst_n)p_event(0);
       if(s.rst_n&&!s.p_enable)p_event(11);
       if(s.rst_n&&s.p_flush_all)p_event(12);
@@ -357,6 +369,7 @@ package cpu15_wave1_uvm_pkg;
           if(s.commit_valid||s.alloc_valid)t_event(19);
         end
         if(commit_fire)begin
+          `CPU15_W1_CHECK(owners[0].arrival>=0&&owners[0].arrival<3,"CPU15_W1_MODEL_ARRIVAL","missing externally accepted response order");
           t_event(8);outcome_event(0,owners[0].arrival);entry=owners.pop_front();commits++;
         end
         if(alloc_fire)begin
@@ -369,27 +382,30 @@ package cpu15_wave1_uvm_pkg;
 
     function void check_phase(uvm_phase phase);
       int hits,defined_points;
+      if(failed)return;
       super.check_phase(phase);
-      require(owners.size()==0&&!replay_pending,"CPU15_W1_DRAIN","test ended with unretired prediction or replay");
-      require(cycles>500&&checks>5000&&allocations>50&&commits>20&&predictor_updates>50&&
+      `CPU15_W1_CHECK(owners.size()==0&&!replay_pending,"CPU15_W1_DRAIN","test ended with unretired prediction or replay");
+      `CPU15_W1_CHECK(cycles>500&&checks>5000&&allocations>50&&commits>20&&predictor_updates>50&&
               replays>=9&&linked_updates>=4&&stale_values>=8&&stale_orders>=2&&store_blocks>10,
               "CPU15_W1_NONVACUOUS","insufficient actual accepted and independently checked work");
       hits=0;defined_points=0;
-      foreach(p_event_hit[i])begin defined_points++;hits+=int'(p_event_hit[i]);require(p_event_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing predictor event %0d",i));end
-      foreach(p_gate_hit[i])begin defined_points++;hits+=int'(p_gate_hit[i]);require(p_gate_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing predictor gate %0d",i));end
-      foreach(confidence_hit[i])begin defined_points++;hits+=int'(confidence_hit[i]);require(confidence_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing confidence %0d",i));end
-      foreach(index_hit[i])begin defined_points++;hits+=int'(index_hit[i]);require(index_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing predictor index %0d",i));end
-      foreach(t_event_hit[i])begin defined_points++;hits+=int'(t_event_hit[i]);require(t_event_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing tracker event %0d",i));end
-      foreach(outcome_hit[i,j])begin defined_points++;hits+=int'(outcome_hit[i][j]);require(outcome_hit[i][j],"CPU15_W1_COVERAGE",$sformatf("missing outcome/arrival %0d/%0d",i,j));end
-      foreach(reset_hit[i,j])begin defined_points++;hits+=int'(reset_hit[i][j]);require(reset_hit[i][j],"CPU15_W1_COVERAGE",$sformatf("missing state/action %0d/%0d",i,j));end
-      foreach(path_hit[i])begin defined_points++;hits+=int'(path_hit[i]);require(path_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing training path %0d",i));end
-      foreach(choice_hit[i])begin defined_points++;hits+=int'(choice_hit[i]);require(choice_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing recovery priority %0d",i));end
-      foreach(stale_field_hit[i,j])begin defined_points++;hits+=int'(stale_field_hit[i][j]);require(stale_field_hit[i][j],"CPU15_W1_COVERAGE",$sformatf("missing stale field/response %0d/%0d",i,j));end
-      foreach(tag_bit_hit[i])begin defined_points++;hits+=int'(tag_bit_hit[i]);require(tag_bit_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing predictor tag bit %0d",i));end
+      foreach(p_event_hit[i])begin defined_points++;hits+=int'(p_event_hit[i]);`CPU15_W1_CHECK(p_event_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing predictor event %0d",i));end
+      foreach(p_gate_hit[i])begin defined_points++;hits+=int'(p_gate_hit[i]);`CPU15_W1_CHECK(p_gate_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing predictor gate %0d",i));end
+      foreach(confidence_hit[i])begin defined_points++;hits+=int'(confidence_hit[i]);`CPU15_W1_CHECK(confidence_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing confidence %0d",i));end
+      foreach(index_hit[i])begin defined_points++;hits+=int'(index_hit[i]);`CPU15_W1_CHECK(index_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing predictor index %0d",i));end
+      foreach(t_event_hit[i])begin defined_points++;hits+=int'(t_event_hit[i]);`CPU15_W1_CHECK(t_event_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing tracker event %0d",i));end
+      foreach(outcome_hit[i,j])begin defined_points++;hits+=int'(outcome_hit[i][j]);`CPU15_W1_CHECK(outcome_hit[i][j],"CPU15_W1_COVERAGE",$sformatf("missing outcome/arrival %0d/%0d",i,j));end
+      foreach(reset_hit[i,j])begin defined_points++;hits+=int'(reset_hit[i][j]);`CPU15_W1_CHECK(reset_hit[i][j],"CPU15_W1_COVERAGE",$sformatf("missing state/action %0d/%0d",i,j));end
+      foreach(path_hit[i])begin defined_points++;hits+=int'(path_hit[i]);`CPU15_W1_CHECK(path_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing training path %0d",i));end
+      foreach(choice_hit[i])begin defined_points++;hits+=int'(choice_hit[i]);`CPU15_W1_CHECK(choice_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing recovery priority %0d",i));end
+      foreach(stale_field_hit[i,j])begin defined_points++;hits+=int'(stale_field_hit[i][j]);`CPU15_W1_CHECK(stale_field_hit[i][j],"CPU15_W1_COVERAGE",$sformatf("missing stale field/response %0d/%0d",i,j));end
+      foreach(tag_bit_hit[i])begin defined_points++;hits+=int'(tag_bit_hit[i]);`CPU15_W1_CHECK(tag_bit_hit[i],"CPU15_W1_COVERAGE",$sformatf("missing predictor tag bit %0d",i));end
       $display("CPU15_W1_PASS cycles=%0d checks=%0d transactions=%0d allocations=%0d commits=%0d predictor_updates=%0d replays=%0d stale_values=%0d stale_orders=%0d linked_updates=%0d coverage_hit=%0d coverage_defined=%0d",
                cycles,checks,allocations+commits+predictor_updates,allocations,commits,predictor_updates,replays,stale_values,stale_orders,linked_updates,hits,defined_points);
     endfunction
   endclass
+
+  `undef CPU15_W1_CHECK
 
   class cpu15_wave1_sequence extends uvm_sequence#(cpu15_command);
     `uvm_object_utils(cpu15_wave1_sequence)

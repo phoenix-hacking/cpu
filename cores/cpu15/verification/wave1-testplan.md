@@ -127,6 +127,11 @@ Each negative run must reach its one intended UVM fatal, emit no positive
 completion, and contribute no coverage credit. Other UVM failures, native
 failures, a missed mutation, or a changed production input invalidate the run.
 
+Scoreboard checks latch the first failure and return directly from the active
+`write` or `check_phase` caller. This prevents a UVM fatal that schedules
+termination from resuming the same observation and reporting another checker.
+Later callbacks cannot produce a positive completion after that failure.
+
 ## Scope retained for later waves
 
 The tracker reports checkpoint identity/PC/age; it does not yet restore the

@@ -41,11 +41,11 @@ module cpu14_recovery_composition_tb;
   logic bus_valid,bus_ready,bus_rsp_valid,bus_rsp_ready;mem_req_t bus_req;mem_rsp_t bus_rsp;
   logic peer_valid,peer_ready,peer_rsp_valid;mem_req_t peer_req;mem_rsp_t peer_rsp;
   bit translation_response_gate,cache_gate,cache_response_gate,lower_gate,lower_response_gate;
-  int checks,cycles,cells,seed=1,physical_pending,lower_pending,translation_pending,peer_pending,physical_writes,authorized_writes,retire_count;
+  int checks,cycles,cells,seed=1,physical_pending,lower_pending,translation_pending,peer_pending,physical_writes,authorized_writes,physical_accepts,physical_returns,retire_count;
   int next_serial;role_t role[128];uop_t program_uop[128];logic[63:0] expected_value[128];
   bit known[128],was_issued[128],ingressed[128],completed[128],was_retired[128],killed[128];
   logic[63:0] committed_x[32];
-  logic[63:0] head_token,late_token,store_token,a_token,b_token,c_token,merge_token,branch_token,last_allocated;
+  logic[63:0] base_token,value_token,head_token,late_token,store_token,a_token,b_token,c_token,merge_token,branch_token,last_allocated;
   bit mutate_priority,mutate_arch;
   assign tx_rsp_valid=dtlb_rsp_valid&&translation_response_gate;
   assign dtlb_rsp_ready=tx_rsp_ready&&translation_response_gate;
@@ -126,7 +126,12 @@ module cpu14_recovery_composition_tb;
       for(int lane=0;lane<W;lane++)if(allocated[lane].valid)begin
         t=int'(allocated[lane].token);require(t>0&&t<128&&!known[t],"CPU14_RECOVERY_ALLOCATION_OWNER");
         known[t]=1;program_uop[t]=allocated[lane].uop;role[t]=role_t'(int'((allocated[lane].uop.pc-PC)>>2));
-        case(role[t])BASE,LATE:expected_value[t]=PA;VALUE:expected_value[t]=291;HEAD:expected_value[t]=7;DUMMY:expected_value[t]=13;default:expected_value[t]=0;endcase
+        case(role[t])BASE,LATE:expected_value[t]=PA;VALUE:expected_value[t]=291;HEAD:expected_value[t]=7;DUMMY:expected_value[t]=13;LOAD_A,LOAD_B:expected_value[t]=fabric.model_word(PA);default:expected_value[t]=0;endcase
+        if(ordinary_memory(allocated[lane].uop))begin
+          require(allocated[lane].source_token[0]==(role[t]==STORE?late_token:64'd0),"CPU14_RECOVERY_RENAME_ADDRESS_OWNER");
+          if(role[t]==STORE)require(allocated[lane].source_token[1]==0,"CPU14_RECOVERY_RENAME_STORE_OWNER");
+        end
+        if(role[t]==DUMMY)require(allocated[lane].source_token[0]==head_token,"CPU14_RECOVERY_RENAME_DEPENDENT_OWNER");
         last_allocated=allocated[lane].token;
       end
       for(int p=0;p<FU_COUNT;p++)begin
@@ -138,10 +143,35 @@ module cpu14_recovery_composition_tb;
           if(issued[p].uop.source_used[0])require(issued[p].operand[0]==7,"CPU14_RECOVERY_FU_OPERAND");
         end
       end
+      // ROB dependency token zero denotes an already committed producer;
+      // physical route generations independently retain that producer's ID.
+      for(int i=0;i<E;i++)for(int source=0;source<3;source++)if(launches[i][source].valid)begin
+        t=int'(launches[i][source].consumer_token);
+        if(role[t]==STORE)require(launches[i][source].generation==(source==0?late_token:value_token),"CPU14_RECOVERY_ROUTE_STORE_GENERATION");
+        else if(ordinary_memory(program_uop[t]))require(launches[i][source].generation==base_token,"CPU14_RECOVERY_ROUTE_LOAD_GENERATION");
+        else if(role[t]==DUMMY)require(launches[i][source].generation==head_token,"CPU14_RECOVERY_ROUTE_DEPENDENT_GENERATION");
+      end
+      for(int p=0;p<A;p++)if(agu[p].valid)begin
+        t=int'(agu[p].token);
+        require(known[t]&&agu[p].source_token==(role[t]==STORE?late_token:64'd0)&&
+          agu[p].address==(role[t]==MISS_C||role[t]==MERGE_C?PA+64:PA),"CPU14_RECOVERY_CAPTURED_ADDRESS_ORACLE");
+      end
+      for(int p=0;p<S;p++)if(store_data[p].valid)require(store_data[p].token==store_token&&
+        store_data[p].source_token==0&&store_data[p].value==291,"CPU14_RECOVERY_CAPTURED_STORE_ORACLE");
+      if(translation.valid)begin
+        t=int'(translation.token);require(known[t]&&!translation.fault&&translation.pa==
+          (role[t]==MISS_C||role[t]==MERGE_C?PA+64:PA),"CPU14_RECOVERY_TRANSLATED_OWNER_ORACLE");
+      end
       if(memory_issue)begin t=int'(memory_token);require(known[t]&&!was_issued[t],"CPU14_RECOVERY_MEMORY_ISSUE_OWNER");was_issued[t]=1;end
       if(memory_result.valid&&memory_result_ready)begin
         t=int'(memory_result.token);require(known[t]&&!ingressed[t],"CPU14_RECOVERY_MEMORY_RESULT_OWNER");ingressed[t]=1;
-        require(!memory_result.fault&&memory_result.value==0&&memory_result.mem_addr==(role[t]==MISS_C||role[t]==MERGE_C?PA+64:PA),"CPU14_RECOVERY_MEMORY_VALUE_ORACLE");
+        require(!memory_result.fault&&memory_result.value==expected_value[t]&&memory_result.mem_addr==(role[t]==MISS_C||role[t]==MERGE_C?PA+64:PA),"CPU14_RECOVERY_MEMORY_VALUE_ORACLE");
+      end
+      if(memory_result.valid&&memory_result_ready)begin
+        t=int'(memory_result.token);
+        require(memory_result.mem_mask==8'hff&&memory_result.mem_write==(role[t]==STORE),"CPU14_RECOVERY_MEMORY_METADATA_ORACLE");
+        if(role[t]==STORE)require(memory_result.mem_wdata==291,"CPU14_RECOVERY_STORE_METADATA_ORACLE");
+        else require(memory_result.mem_rdata==expected_value[t],"CPU14_RECOVERY_LOAD_METADATA_ORACLE");
       end
       for(int p=0;p<2;p++)if(durable[p].valid&&durable_accept[p])begin
         t=int'(durable[p].token);require(known[t]&&!killed[t]&&!completed[t],"CPU14_RECOVERY_DURABLE_OWNER");
@@ -151,12 +181,12 @@ module cpu14_recovery_composition_tb;
         require(event_record.token==store_token&&event_record.head&&event_record.pa==PA&&event_record.value==291,"CPU14_RECOVERY_STORE_AUTHORIZATION");authorized_writes++;
       end
       if(bus_valid&&bus_ready)begin
-        physical_pending++;
+        physical_pending++;physical_accepts++;
         if(bus_req.kind==MEM_WRITE)begin
           require(authorized_writes==1&&physical_writes==0&&bus_req.addr==PA&&bus_req.wdata==291&&bus_req.wstrb==8'hff,"CPU14_RECOVERY_PHYSICAL_STORE_ORACLE");physical_writes++;
         end
       end
-      if(bus_rsp_valid&&bus_rsp_ready)physical_pending--;
+      if(bus_rsp_valid&&bus_rsp_ready)begin physical_pending--;physical_returns++;end
       if(lower_valid&&lower_ready)lower_pending++;
       if(lower_rsp_valid&&lower_rsp_ready)lower_pending--;
       if(tx_valid&&tx_ready)translation_pending++;
@@ -211,7 +241,7 @@ module cpu14_recovery_composition_tb;
     @(negedge clk);rst_n=0;dispatch_valid=0;commit_ready=0;writeback_enable=1;release_address=0;release_branch=0;
     mode=profile<2?2'(profile):2'd2;steering=profile==3;port_limit=2'(ports);remote_latency=8'(latency);
     translation_response_gate=1;cache_gate=1;cache_response_gate=1;lower_gate=1;lower_response_gate=1;peer_valid=0;peer_req='0;
-    physical_pending=0;lower_pending=0;translation_pending=0;peer_pending=0;physical_writes=0;authorized_writes=0;retire_count=0;last_allocated=0;next_serial=0;
+    physical_pending=0;lower_pending=0;translation_pending=0;peer_pending=0;physical_writes=0;authorized_writes=0;physical_accepts=0;physical_returns=0;retire_count=0;last_allocated=0;next_serial=0;
     for(int p=0;p<FU_COUNT;p++)jobs[p]='0;
     for(int p=0;p<W;p++)dispatch[p]='0;
     for(int i=0;i<128;i++)begin known[i]=0;was_issued[i]=0;ingressed[i]=0;completed[i]=0;was_retired[i]=0;killed[i]=0;role[i]=BASE;program_uop[i]='0;expected_value[i]=0;end
@@ -221,15 +251,19 @@ module cpu14_recovery_composition_tb;
   task automatic matrix_cell(input int profile,ports,delay,branch_older,done_mask,pressure,probe);
     int n,before_checks;logic[63:0] temp,old_merges,old_misses,expected_cutoff,observed_cutoff;bit found_branch;
     before_checks=checks;initialize(profile,ports,delay==0?2:5);commit_ready=1;
-    send(BASE,1,-1,-1,temp);send(VALUE,2,-1,-1,temp);n=0;
+    send(BASE,1,-1,-1,base_token);send(VALUE,2,-1,-1,value_token);n=0;
     while(!empty)begin tick();n++;require(n<300,"CPU14_RECOVERY_PRIME_DRAIN");end
     commit_ready=0;send(HEAD,3,-1,-1,head_token);send(LATE,4,-1,-1,late_token);send(STORE,-1,4,2,store_token);
     if(branch_older!=0)send(BRANCH,-1,-1,-1,branch_token);
     lower_gate=0;cache_response_gate=0;
-    send(LOAD_A,10,1,-1,a_token);send(LOAD_B,11,1,-1,b_token);
+    send(LOAD_A,10,1,-1,a_token);n=0;
+    // Establish a deterministic first waiter through accepted handshakes;
+    // cluster placement may otherwise deliver the younger operand first.
+    while(!was_issued[int'(a_token)])begin tick();n++;require(n<600,"CPU14_RECOVERY_FIRST_WAITER_ACCEPT");end
+    send(LOAD_B,11,1,-1,b_token);
     n=0;while(merges<1)begin tick();n++;require(n<600,"CPU14_RECOVERY_TWO_LOAD_MERGE");end
     require(was_issued[int'(a_token)]&&was_issued[int'(b_token)]&&!was_issued[int'(store_token)],"CPU14_RECOVERY_PRECISE_LOAD_OWNERS");
-    lower_gate=1;n=0;while(!cache_rsp_valid||data_rsp.token!=a_token)begin tick();n++;require(n<600,"CPU14_RECOVERY_LOAD_RETURN_SETUP");end
+    lower_gate=1;n=0;while(!cache_rsp_valid||data_rsp.token!=a_token)begin tick();n++;require(n<600,"CPU14_RECOVERY_LOAD_RETURN_SETUP",$sformatf("valid=%b token=%0d expected=%0d mshr=%0d",cache_rsp_valid,data_rsp.token,a_token,mshr));end
     if(done_mask!=0)begin
       cache_response_gate=1;tick();cache_response_gate=0;n=0;
       while(!token_done(a_token))begin tick();n++;require(n<200,"CPU14_RECOVERY_COMPLETED_LOAD_SETUP");end
@@ -262,7 +296,7 @@ module cpu14_recovery_composition_tb;
     require(tx_rsp_valid&&tx_rsp.token==store_token&&data_rsp_valid&&data_rsp.token==(done_mask!=0?b_token:a_token)&&data_valid&&data_ready&&data.token==merge_token,"CPU14_RECOVERY_SIMULTANEOUS_MEMORY");
     require(replay&&replay_token==a_token&&redirect&&redirect_inclusive==(branch_older==0),"CPU14_RECOVERY_SIMULTANEOUS_CONTROL");
     observed_cutoff=redirect_token;if(mutate_priority)observed_cutoff++;
-    require(observed_cutoff==expected_cutoff,"CPU14_RECOVERY_PRIORITY_ORACLE");
+    require(observed_cutoff==expected_cutoff&&redirect_pc==(branch_older!=0?program_uop[int'(branch_token)].pc+64:program_uop[int'(a_token)].pc),"CPU14_RECOVERY_PRIORITY_ORACLE");
     require(!retired[0].valid&&commit_ready&&token_done(head_token)&&physical_writes==0,"CPU14_RECOVERY_COMMIT_SUPPRESSION");
     found_branch=0;for(int p=0;p<2;p++)if(durable[p].valid&&durable[p].token==branch_token)begin found_branch=1;require(durable_accept[p]==(branch_older!=0),"CPU14_RECOVERY_BRANCH_DURABILITY");end
     require(found_branch&&(probe==0||snoop)&&token_done(a_token)==(done_mask!=0),"CPU14_RECOVERY_EDGE_POPULATION");
@@ -273,12 +307,15 @@ module cpu14_recovery_composition_tb;
     lower_response_gate=1;release_address=1;release_branch=1;n=0;
     while(!empty||mshr!=0||physical_pending!=0||lower_pending!=0||translation_pending!=0||peer_pending!=0||dtlb_walk||dtlb_responses!=0||completion_debug.occupancy!=0||fabric_debug.pending_routes!=0)begin tick();n++;require(n<1600,"CPU14_RECOVERY_FINAL_DRAIN");end
     require(physical_writes==1&&authorized_writes==1&&fabric.model_word(PA)==291,"CPU14_RECOVERY_STORE_DRAIN_ORACLE");
+    require(physical_accepts==3&&physical_returns==3&&dtlb_accepted==5&&dtlb_misses==3&&dtlb_faults==0,"CPU14_RECOVERY_COMPLETE_TRANSACTION_INVENTORY");
+    for(int p=0;p<FU_COUNT;p++)require(!jobs[p].valid,"CPU14_RECOVERY_EXECUTION_DRAIN");
+    for(int t=1;t<128;t++)if(known[t]&&was_issued[t]&&!ordinary_memory(program_uop[t]))require(ingressed[t],"CPU14_RECOVERY_EXECUTION_OWNER_LEDGER");
     require(x[1]==PA&&x[2]==291&&x[3]==7&&x[4]==PA,"CPU14_RECOVERY_SURVIVING_ARCH");
     for(int r=10;r<20;r++)begin
       observed_cutoff=x[r];if(mutate_arch&&r==10)observed_cutoff^=1;
       require(observed_cutoff==0,"CPU14_RECOVERY_ARCH_ORACLE");
     end
-    require(backend_debug.free_integer==16&&backend_debug.free_fp==16&&pending_routes==0,"CPU14_RECOVERY_REGISTER_LIFETIME");
+    require(retire_count==5+branch_older&&backend_debug.free_integer==16&&backend_debug.free_fp==16&&pending_routes==0,"CPU14_RECOVERY_REGISTER_LIFETIME");
     $display("CPU14_RECOVERY_CELL profile=%0d ports=%0d delay=%0d branch_older=%0d completed=%0d pressure=%0d probe=%0d checks=%0d",profile,ports,delay,branch_older,done_mask,pressure,probe,checks-before_checks);cells++;
   endtask
   initial begin

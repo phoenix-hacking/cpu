@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "cpu": 14,
+  "wave": 3,
+  "scope": "Isolated finite-search quota and per-owner opportunity fairness under periodic cache retry, delayed returns, hot slot reuse and blocked older-store data.",
+  "evidence_inputs": [
+    "tools/cpu14-wave3.py"
+  ],
+  "coverage_sources": [],
+  "wave_milestones": [
+    "CPU14-V010-isolated-search-quota-fairness"
+  ],
+  "tiers": {
+    "ports1": {
+      "group": "memory",
+      "top": "cpu14_search_isolation_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/tb/cpu14_search_isolation_tb.sv"
+      ],
+      "parameters": {
+        "SEARCH_PORTS": 1
+      },
+      "marker": "CPU14_SEARCH_ISOLATION_PASS",
+      "exact": {
+        "ports": 1,
+        "cells": 12
+      },
+      "minimum": {
+        "checks": 1,
+        "cycles": 1
+      }
+    },
+    "ports2": {
+      "group": "memory",
+      "top": "cpu14_search_isolation_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/tb/cpu14_search_isolation_tb.sv"
+      ],
+      "parameters": {
+        "SEARCH_PORTS": 2
+      },
+      "marker": "CPU14_SEARCH_ISOLATION_PASS",
+      "exact": {
+        "ports": 2,
+        "cells": 12
+      },
+      "minimum": {
+        "checks": 1,
+        "cycles": 1
+      }
+    }
+  },
+  "runs": [
+    {
+      "name": "ports1-seed1",
+      "tier": "ports1",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "ports1-seed42",
+      "tier": "ports1",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "ports2-seed1",
+      "tier": "ports2",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "ports2-seed42",
+      "tier": "ports2",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "fairness-negative",
+      "tier": "ports1",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_FAIRNESS"
+      ],
+      "fatal_id": "CPU14_SEARCH_FAIRNESS_ORACLE"
+    }
+  ],
+  "lint": [
+    {
+      "name": "ports1",
+      "top": "cpu14_lsq_bounded",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv"
+      ],
+      "parameters": {
+        "SEARCH_PORTS": 1
+      },
+      "scope": "Bounded-search RTL leaf; package unused parameters suppressed, all other warnings fatal."
+    },
+    {
+      "name": "ports2",
+      "top": "cpu14_lsq_bounded",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv"
+      ],
+      "parameters": {
+        "SEARCH_PORTS": 2
+      },
+      "scope": "Bounded-search RTL leaf; package unused parameters suppressed, all other warnings fatal."
+    }
+  ]
+}

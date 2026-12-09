@@ -1,0 +1,332 @@
+{
+  "checker_negatives": 1,
+  "cpu": 14,
+  "execution_archive": {
+    "files": {
+      "builds/ports1-generate.log": "c0ebc82acbd980e8b5059e18b4a4e9d15bdaf3de18feaae7287592c1a5e88932",
+      "builds/ports1-link.log": "5e3d5c7046666eb6a3c787f5bc254f32593203910d5245a1f532b4529b067bbc",
+      "builds/ports1.json": "e71f7b72a2a49006403ddadd091ddd7c39c9ec579e651aa55dfac13d2e9ff03a",
+      "builds/ports2-generate.log": "5f165e9ff23d579b2c988769f3abb71cdd8bbfeb4ddd5f8a039da25becfe6a12",
+      "builds/ports2-link.log": "25f799938bc4a80f943695126f0480fe21707ec0a91f31635a6bebf0b0c1b6ba",
+      "builds/ports2.json": "a10fe192a5ec3e4bf27ada68b9c02af9007c7b1efaa5f2844604a306ed817005",
+      "lint.json": "e95bed0264352eb7e7738b433ccd27c8b8457fa6bcd34af4b84c33fad56c0c0b",
+      "lint/ports1.log": "dfb509bb56b45f4287cd27cbf1715d9adf97ab1ccb5af12ffafb13ad2f9e1b3c",
+      "lint/ports2.log": "00dee3bdc326c098fe5e35febdd1e09f9cf81f4523844db6af22d57328fa6ae0",
+      "results/fairness-negative.log": "bbfd592432a5c4448f81014057678da9d5ea956b1d76338ffdc415b144f98187",
+      "results/fairness-negative.run.json": "d99984238b87c671e8772562595d18c2eaa1a3a3f89f9fcfb4c19829c74a2a73",
+      "results/ports1-seed1.log": "3bcfa9ea0a41712ae87f86508c57053d1388280b58889579ffe8728f83dfae69",
+      "results/ports1-seed1.run.json": "e5e57a168b68dadfbfdce0c0f7344bb5ac15b6ced44cbb0134e3faf7de664d3f",
+      "results/ports1-seed42.log": "f06674a5dfadde3a293f03a29f4508cf2e6cd77828edc6c8de8ce48eaf8a730c",
+      "results/ports1-seed42.run.json": "1a18a5a29e27236c22b142a654f5f64cfe35d5ec08748463bc0b2b4c38bde994",
+      "results/ports2-seed1.log": "83345f057f697348e15d83d6161bb4d89136c33605ef9bcb1c56f5bb3a0220c4",
+      "results/ports2-seed1.run.json": "9d118ba6bf0ee898395d7ffa68c4335d693df67b8c1cf7d653e222ac3d9824f1",
+      "results/ports2-seed42.log": "d7a70e22644f5e7822c04ea4709973accb0edf216a16dfcee537ff63ffc2d471",
+      "results/ports2-seed42.run.json": "5c9b7f7aac70938b616d8207004768fa8bbaf69fb47cbca13b244402d65ba865"
+    },
+    "path": "cores/cpu14/verification/evidence/search-isolation/wave3-run.zip",
+    "sha256": "cbbf6d1511c3ab881a5bb3dd276d039e607deff2aa0553b62f8a835aaba71c18"
+  },
+  "functional_coverage": {
+    "ignore": {
+      "counts": {},
+      "defined": 0,
+      "hit": 0,
+      "unhit": []
+    },
+    "illegal": {
+      "counts": {},
+      "defined": 0,
+      "hit": 0,
+      "unhit": []
+    },
+    "ordinary": {
+      "counts": {},
+      "defined": 0,
+      "hit": 0,
+      "unhit": []
+    }
+  },
+  "implementation_waves": 3,
+  "lint": {
+    "runs": [
+      {
+        "command": [
+          "/workspace/scratch/91f039815d4e/cpu/.tools/python/verilator/bin/verilator",
+          "--lint-only",
+          "--assert",
+          "-Wall",
+          "-GSEARCH_PORTS=1",
+          "--top-module",
+          "cpu14_lsq_bounded",
+          "cores/cpu05/rtl/cpu05_pkg.sv",
+          "cores/cpu08/rtl/cpu08_pkg.sv",
+          "cores/cpu11/rtl/cpu11_pkg.sv",
+          "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+          "-Wno-UNUSEDPARAM"
+        ],
+        "elapsed_seconds": 0.618,
+        "exit_code": 0,
+        "finished_at": "2026-12-09T02:02:31.041377+00:00",
+        "log": "build/cpu14-search-isolation/lint/ports1.log",
+        "log_sha256": "dfb509bb56b45f4287cd27cbf1715d9adf97ab1ccb5af12ffafb13ad2f9e1b3c",
+        "started_at": "2026-12-09T02:02:30.423495+00:00",
+        "timed_out": false
+      },
+      {
+        "command": [
+          "/workspace/scratch/91f039815d4e/cpu/.tools/python/verilator/bin/verilator",
+          "--lint-only",
+          "--assert",
+          "-Wall",
+          "-GSEARCH_PORTS=2",
+          "--top-module",
+          "cpu14_lsq_bounded",
+          "cores/cpu05/rtl/cpu05_pkg.sv",
+          "cores/cpu08/rtl/cpu08_pkg.sv",
+          "cores/cpu11/rtl/cpu11_pkg.sv",
+          "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+          "-Wno-UNUSEDPARAM"
+        ],
+        "elapsed_seconds": 0.569,
+        "exit_code": 0,
+        "finished_at": "2026-12-09T02:02:31.610490+00:00",
+        "log": "build/cpu14-search-isolation/lint/ports2.log",
+        "log_sha256": "00dee3bdc326c098fe5e35febdd1e09f9cf81f4523844db6af22d57328fa6ae0",
+        "started_at": "2026-12-09T02:02:31.041911+00:00",
+        "timed_out": false
+      }
+    ],
+    "source_hashes": {
+      "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+      "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+      "cores/cpu11/rtl/cpu11_pkg.sv": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4",
+      "cores/cpu14/rtl/cpu14_lsq_bounded.sv": "65c3f760a58930942a51c7a0e24971ae624621d9e247a575f06e72c1d30f5a0d",
+      "cores/cpu14/tb/cpu14_search_isolation_tb.sv": "086be02054b0fab924fc06bf513276e190129b880fda6b65522dfaa8f32b0013",
+      "cores/cpu14/verification/search-isolation-sources.json": "f10029c5ba04847a34564a5ca4f6e6662cc608a0ea39f0b0a0b6c125e46de1f2",
+      "tools/cpu14-search-isolation.py": "cfa4d6179b2ad8a5ce919ea54551c8087e177d5cdee9397dadeab232443931ff",
+      "tools/cpu14-wave3.py": "8acea54cc2e2f739c2fbda2b66de68fae17fe2907f48b8847284333bcbe60e63"
+    },
+    "status": "pass",
+    "tool": {
+      "cxx": "/usr/bin/x86_64-linux-gnu-g++-14",
+      "cxx_sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+      "cxx_version": "x86_64-linux-gnu-g++-14 (Debian 14.2.0-19) 14.2.0",
+      "path": "/workspace/scratch/91f039815d4e/cpu/.tools/python/verilator/bin/verilator",
+      "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+      "verilator_bin_sha256": "3f70e1503cb585d761c11fbd210816b980d0e09304bf9722e8979030eb0cad22",
+      "version": "Verilator 5.054 2026-11-01 rev v5.054"
+    }
+  },
+  "positive_runs": 4,
+  "recorded_at": "2026-12-09T02:03:52.794558+00:00",
+  "runs": [
+    {
+      "binary_sha256": "1daa11d9574ce67609789cf25cf1952731567167f43f433db7ddd86f68abad29",
+      "build_fingerprint": "5da8015c351625fed134035cf805ba7ec91d75a1752e11beb740b027280cc943",
+      "command": [
+        "/workspace/scratch/91f039815d4e/cpu/build/cpu14-search-isolation/bin/ports1",
+        "+SEED=1"
+      ],
+      "coverage": null,
+      "elapsed_seconds": 0.216,
+      "exit_code": 0,
+      "finished_at": "2026-12-09T02:03:11.325379+00:00",
+      "log": "build/cpu14-search-isolation/results/ports1-seed1.log",
+      "log_sha256": "3bcfa9ea0a41712ae87f86508c57053d1388280b58889579ffe8728f83dfae69",
+      "name": "ports1-seed1",
+      "observations": {
+        "cells": 12,
+        "checks": 3901,
+        "cycles": 1298,
+        "ports": 1,
+        "seed": 1
+      },
+      "seed": 1,
+      "source_hashes": {
+        "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+        "cores/cpu11/rtl/cpu11_pkg.sv": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv": "65c3f760a58930942a51c7a0e24971ae624621d9e247a575f06e72c1d30f5a0d",
+        "cores/cpu14/tb/cpu14_search_isolation_tb.sv": "086be02054b0fab924fc06bf513276e190129b880fda6b65522dfaa8f32b0013",
+        "cores/cpu14/verification/search-isolation-sources.json": "f10029c5ba04847a34564a5ca4f6e6662cc608a0ea39f0b0a0b6c125e46de1f2",
+        "tools/cpu14-search-isolation.py": "cfa4d6179b2ad8a5ce919ea54551c8087e177d5cdee9397dadeab232443931ff",
+        "tools/cpu14-wave3.py": "8acea54cc2e2f739c2fbda2b66de68fae17fe2907f48b8847284333bcbe60e63"
+      },
+      "started_at": "2026-12-09T02:03:11.109779+00:00",
+      "status": "pass",
+      "tier": "ports1",
+      "timed_out": false
+    },
+    {
+      "binary_sha256": "1daa11d9574ce67609789cf25cf1952731567167f43f433db7ddd86f68abad29",
+      "build_fingerprint": "5da8015c351625fed134035cf805ba7ec91d75a1752e11beb740b027280cc943",
+      "command": [
+        "/workspace/scratch/91f039815d4e/cpu/build/cpu14-search-isolation/bin/ports1",
+        "+SEED=42"
+      ],
+      "coverage": null,
+      "elapsed_seconds": 0.166,
+      "exit_code": 0,
+      "finished_at": "2026-12-09T02:03:11.495846+00:00",
+      "log": "build/cpu14-search-isolation/results/ports1-seed42.log",
+      "log_sha256": "f06674a5dfadde3a293f03a29f4508cf2e6cd77828edc6c8de8ce48eaf8a730c",
+      "name": "ports1-seed42",
+      "observations": {
+        "cells": 12,
+        "checks": 3877,
+        "cycles": 1286,
+        "ports": 1,
+        "seed": 42
+      },
+      "seed": 42,
+      "source_hashes": {
+        "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+        "cores/cpu11/rtl/cpu11_pkg.sv": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv": "65c3f760a58930942a51c7a0e24971ae624621d9e247a575f06e72c1d30f5a0d",
+        "cores/cpu14/tb/cpu14_search_isolation_tb.sv": "086be02054b0fab924fc06bf513276e190129b880fda6b65522dfaa8f32b0013",
+        "cores/cpu14/verification/search-isolation-sources.json": "f10029c5ba04847a34564a5ca4f6e6662cc608a0ea39f0b0a0b6c125e46de1f2",
+        "tools/cpu14-search-isolation.py": "cfa4d6179b2ad8a5ce919ea54551c8087e177d5cdee9397dadeab232443931ff",
+        "tools/cpu14-wave3.py": "8acea54cc2e2f739c2fbda2b66de68fae17fe2907f48b8847284333bcbe60e63"
+      },
+      "started_at": "2026-12-09T02:03:11.330326+00:00",
+      "status": "pass",
+      "tier": "ports1",
+      "timed_out": false
+    },
+    {
+      "binary_sha256": "2f4b1de8505b2e79e1b940615896abfe7915340c90b4cb12eed46876e3d1142a",
+      "build_fingerprint": "e34c34852a63c3f3a105d7c474746edaa403495a92ca153ece9a94e8b955c367",
+      "command": [
+        "/workspace/scratch/91f039815d4e/cpu/build/cpu14-search-isolation/bin/ports2",
+        "+SEED=1"
+      ],
+      "coverage": null,
+      "elapsed_seconds": 0.166,
+      "exit_code": 0,
+      "finished_at": "2026-12-09T02:03:52.360945+00:00",
+      "log": "build/cpu14-search-isolation/results/ports2-seed1.log",
+      "log_sha256": "83345f057f697348e15d83d6161bb4d89136c33605ef9bcb1c56f5bb3a0220c4",
+      "name": "ports2-seed1",
+      "observations": {
+        "cells": 12,
+        "checks": 3725,
+        "cycles": 1258,
+        "ports": 2,
+        "seed": 1
+      },
+      "seed": 1,
+      "source_hashes": {
+        "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+        "cores/cpu11/rtl/cpu11_pkg.sv": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv": "65c3f760a58930942a51c7a0e24971ae624621d9e247a575f06e72c1d30f5a0d",
+        "cores/cpu14/tb/cpu14_search_isolation_tb.sv": "086be02054b0fab924fc06bf513276e190129b880fda6b65522dfaa8f32b0013",
+        "cores/cpu14/verification/search-isolation-sources.json": "f10029c5ba04847a34564a5ca4f6e6662cc608a0ea39f0b0a0b6c125e46de1f2",
+        "tools/cpu14-search-isolation.py": "cfa4d6179b2ad8a5ce919ea54551c8087e177d5cdee9397dadeab232443931ff",
+        "tools/cpu14-wave3.py": "8acea54cc2e2f739c2fbda2b66de68fae17fe2907f48b8847284333bcbe60e63"
+      },
+      "started_at": "2026-12-09T02:03:52.195335+00:00",
+      "status": "pass",
+      "tier": "ports2",
+      "timed_out": false
+    },
+    {
+      "binary_sha256": "2f4b1de8505b2e79e1b940615896abfe7915340c90b4cb12eed46876e3d1142a",
+      "build_fingerprint": "e34c34852a63c3f3a105d7c474746edaa403495a92ca153ece9a94e8b955c367",
+      "command": [
+        "/workspace/scratch/91f039815d4e/cpu/build/cpu14-search-isolation/bin/ports2",
+        "+SEED=42"
+      ],
+      "coverage": null,
+      "elapsed_seconds": 0.189,
+      "exit_code": 0,
+      "finished_at": "2026-12-09T02:03:52.556323+00:00",
+      "log": "build/cpu14-search-isolation/results/ports2-seed42.log",
+      "log_sha256": "d7a70e22644f5e7822c04ea4709973accb0edf216a16dfcee537ff63ffc2d471",
+      "name": "ports2-seed42",
+      "observations": {
+        "cells": 12,
+        "checks": 3701,
+        "cycles": 1246,
+        "ports": 2,
+        "seed": 42
+      },
+      "seed": 42,
+      "source_hashes": {
+        "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+        "cores/cpu11/rtl/cpu11_pkg.sv": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv": "65c3f760a58930942a51c7a0e24971ae624621d9e247a575f06e72c1d30f5a0d",
+        "cores/cpu14/tb/cpu14_search_isolation_tb.sv": "086be02054b0fab924fc06bf513276e190129b880fda6b65522dfaa8f32b0013",
+        "cores/cpu14/verification/search-isolation-sources.json": "f10029c5ba04847a34564a5ca4f6e6662cc608a0ea39f0b0a0b6c125e46de1f2",
+        "tools/cpu14-search-isolation.py": "cfa4d6179b2ad8a5ce919ea54551c8087e177d5cdee9397dadeab232443931ff",
+        "tools/cpu14-wave3.py": "8acea54cc2e2f739c2fbda2b66de68fae17fe2907f48b8847284333bcbe60e63"
+      },
+      "started_at": "2026-12-09T02:03:52.367865+00:00",
+      "status": "pass",
+      "tier": "ports2",
+      "timed_out": false
+    },
+    {
+      "binary_sha256": "1daa11d9574ce67609789cf25cf1952731567167f43f433db7ddd86f68abad29",
+      "build_fingerprint": "5da8015c351625fed134035cf805ba7ec91d75a1752e11beb740b027280cc943",
+      "command": [
+        "/workspace/scratch/91f039815d4e/cpu/build/cpu14-search-isolation/bin/ports1",
+        "+SEED=1",
+        "+MUTATE_FAIRNESS"
+      ],
+      "coverage": null,
+      "elapsed_seconds": 0.18,
+      "exit_code": 1,
+      "finished_at": "2026-12-09T02:03:52.759776+00:00",
+      "log": "build/cpu14-search-isolation/results/fairness-negative.log",
+      "log_sha256": "bbfd592432a5c4448f81014057678da9d5ea956b1d76338ffdc415b144f98187",
+      "name": "fairness-negative",
+      "observations": {},
+      "seed": 1,
+      "source_hashes": {
+        "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+        "cores/cpu11/rtl/cpu11_pkg.sv": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv": "65c3f760a58930942a51c7a0e24971ae624621d9e247a575f06e72c1d30f5a0d",
+        "cores/cpu14/tb/cpu14_search_isolation_tb.sv": "086be02054b0fab924fc06bf513276e190129b880fda6b65522dfaa8f32b0013",
+        "cores/cpu14/verification/search-isolation-sources.json": "f10029c5ba04847a34564a5ca4f6e6662cc608a0ea39f0b0a0b6c125e46de1f2",
+        "tools/cpu14-search-isolation.py": "cfa4d6179b2ad8a5ce919ea54551c8087e177d5cdee9397dadeab232443931ff",
+        "tools/cpu14-wave3.py": "8acea54cc2e2f739c2fbda2b66de68fae17fe2907f48b8847284333bcbe60e63"
+      },
+      "started_at": "2026-12-09T02:03:52.579799+00:00",
+      "status": "expected_failure",
+      "tier": "ports1",
+      "timed_out": false
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Declared wave-three qualification campaign; full CPU14 graduation remains subject to the original requirement ledger.",
+  "source_hashes": {
+    "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+    "cores/cpu11/rtl/cpu11_pkg.sv": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4",
+    "cores/cpu14/rtl/cpu14_lsq_bounded.sv": "65c3f760a58930942a51c7a0e24971ae624621d9e247a575f06e72c1d30f5a0d",
+    "cores/cpu14/tb/cpu14_search_isolation_tb.sv": "086be02054b0fab924fc06bf513276e190129b880fda6b65522dfaa8f32b0013",
+    "cores/cpu14/verification/search-isolation-sources.json": "f10029c5ba04847a34564a5ca4f6e6662cc608a0ea39f0b0a0b6c125e46de1f2",
+    "tools/cpu14-search-isolation.py": "cfa4d6179b2ad8a5ce919ea54551c8087e177d5cdee9397dadeab232443931ff",
+    "tools/cpu14-wave3.py": "8acea54cc2e2f739c2fbda2b66de68fae17fe2907f48b8847284333bcbe60e63"
+  },
+  "stage_graduation": "open",
+  "status": "pass",
+  "tool": {
+    "cxx": "/usr/bin/x86_64-linux-gnu-g++-14",
+    "cxx_sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+    "cxx_version": "x86_64-linux-gnu-g++-14 (Debian 14.2.0-19) 14.2.0",
+    "path": "/workspace/scratch/91f039815d4e/cpu/.tools/python/verilator/bin/verilator",
+    "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+    "verilator_bin_sha256": "3f70e1503cb585d761c11fbd210816b980d0e09304bf9722e8979030eb0cad22",
+    "version": "Verilator 5.054 2026-11-01 rev v5.054"
+  },
+  "verification_closure": "not_claimed",
+  "wave": 3,
+  "wave_milestones": [
+    "CPU14-V010-isolated-search-quota-fairness"
+  ]
+}

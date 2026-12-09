@@ -4,7 +4,8 @@
   "wave": 3,
   "scope": "Independent physical search/DTLB/cache port cube with actual Sv39/coherent fabric, isolated resource/mix/page/retry, split-store byte-age and recovery/reset ownership matrices.",
   "evidence_inputs": [
-    "tools/cpu14-wave3.py"
+    "tools/cpu14-wave3.py",
+    "cores/cpu14/verification/memory-qualification-contract.md"
   ],
   "coverage_sources": [],
   "wave_milestones": [
@@ -53,12 +54,13 @@
         "search_ports": 1,
         "dtlb_ports": 1,
         "data_ports": 1,
-        "cells": 600,
+        "cells": 612,
         "split": 504,
         "resources": 68,
         "resets": 20,
         "recovery": 8,
-        "stale": 20
+        "stale": 20,
+        "protection": 12
       },
       "minimum": {
         "checks": 1,
@@ -111,12 +113,13 @@
         "search_ports": 1,
         "dtlb_ports": 1,
         "data_ports": 2,
-        "cells": 600,
+        "cells": 612,
         "split": 504,
         "resources": 68,
         "resets": 20,
         "recovery": 8,
-        "stale": 20
+        "stale": 20,
+        "protection": 12
       },
       "minimum": {
         "checks": 1,
@@ -169,12 +172,13 @@
         "search_ports": 1,
         "dtlb_ports": 2,
         "data_ports": 1,
-        "cells": 600,
+        "cells": 612,
         "split": 504,
         "resources": 68,
         "resets": 20,
         "recovery": 8,
-        "stale": 20
+        "stale": 20,
+        "protection": 12
       },
       "minimum": {
         "checks": 1,
@@ -227,12 +231,13 @@
         "search_ports": 1,
         "dtlb_ports": 2,
         "data_ports": 2,
-        "cells": 600,
+        "cells": 612,
         "split": 504,
         "resources": 68,
         "resets": 20,
         "recovery": 8,
-        "stale": 20
+        "stale": 20,
+        "protection": 12
       },
       "minimum": {
         "checks": 1,
@@ -285,12 +290,13 @@
         "search_ports": 2,
         "dtlb_ports": 1,
         "data_ports": 1,
-        "cells": 600,
+        "cells": 612,
         "split": 504,
         "resources": 68,
         "resets": 20,
         "recovery": 8,
-        "stale": 20
+        "stale": 20,
+        "protection": 12
       },
       "minimum": {
         "checks": 1,
@@ -343,12 +349,13 @@
         "search_ports": 2,
         "dtlb_ports": 1,
         "data_ports": 2,
-        "cells": 600,
+        "cells": 612,
         "split": 504,
         "resources": 68,
         "resets": 20,
         "recovery": 8,
-        "stale": 20
+        "stale": 20,
+        "protection": 12
       },
       "minimum": {
         "checks": 1,
@@ -401,12 +408,13 @@
         "search_ports": 2,
         "dtlb_ports": 2,
         "data_ports": 1,
-        "cells": 600,
+        "cells": 612,
         "split": 504,
         "resources": 68,
         "resets": 20,
         "recovery": 8,
-        "stale": 20
+        "stale": 20,
+        "protection": 12
       },
       "minimum": {
         "checks": 1,
@@ -459,12 +467,13 @@
         "search_ports": 2,
         "dtlb_ports": 2,
         "data_ports": 2,
-        "cells": 600,
+        "cells": 612,
         "split": 504,
         "resources": 68,
         "resets": 20,
         "recovery": 8,
-        "stale": 20
+        "stale": 20,
+        "protection": 12
       },
       "minimum": {
         "checks": 1,
@@ -584,6 +593,16 @@
         "+MUTATE_MEMORY_VALUE"
       ],
       "fatal_id": "CPU14_QMEM_LOAD_VALUE"
+    },
+    {
+      "name": "permission-negative",
+      "tier": "search2-dtlb1-data1",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_PERMISSION",
+        "+FOCUS_RESOURCE=9"
+      ],
+      "fatal_id": "CPU14_BMEM_TRANSLATION_FAULT_ORACLE"
     }
   ],
   "lint": [

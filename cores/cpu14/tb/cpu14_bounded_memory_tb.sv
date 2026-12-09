@@ -54,14 +54,14 @@ module cpu14_bounded_memory_tb #(parameter int SEARCH_PORTS=2,DTLB_PORTS=1,DATA_
   int tx_pending,data_pending,lower_pending,peer_pending;
   bit data_owners[longint unsigned];
   int walk_reads;
-  int checks,cycles,cells,split_cells,resource_cells,reset_cells,recovery_cells,replay_count,route_count;
+  int checks,cycles,cells,split_cells,resource_cells,protection_cells,reset_cells,recovery_cells,replay_count,route_count;
   int agu_checks,store_checks,result_checks,physical_writes,stale_injections;
   int focus_resource=-1;
-  int unsigned seed=1;bit mutate_memory;bit mutation_fired;
+  int unsigned seed=1;bit mutate_memory,mutate_permission;bit mutation_fired;
   longint unsigned next_token;
   typedef struct packed {
     bit present,alive,store,done,addressed,data_captured,translated,issued,fault,fp;
-    logic[63:0] token,va,pa,value,expected_word;
+    logic[63:0] token,va,pa,value,expected_word,cause;
     logic[2:0] size;
     logic[7:0] expected_forward;
   } recipe_t;
@@ -191,7 +191,8 @@ module cpu14_bounded_memory_tb #(parameter int SEARCH_PORTS=2,DTLB_PORTS=1,DATA_
     end
     if(translation.valid)begin
       t=translation.token;require(recipes.exists(t)&&recipes[t].alive,"CPU14_QMEM_TRANSLATION_OWNER");
-      require(translation.pa==recipes[t].pa&&!translation.fault,"CPU14_QMEM_TRANSLATION_VALUE",$sformatf("token=%0d va=%h pa=%h expected=%h fault=%b",t,recipes[t].va,translation.pa,recipes[t].pa,translation.fault));recipes[t].translated=1;
+      if(recipes[t].fault)require(translation.fault&&(translation.cause^(mutate_permission?64'd1:64'd0))==recipes[t].cause&&translation.tval==recipes[t].va,"CPU14_BMEM_TRANSLATION_FAULT_ORACLE");
+      else require(translation.pa==recipes[t].pa&&!translation.fault,"CPU14_QMEM_TRANSLATION_VALUE",$sformatf("token=%0d va=%h pa=%h expected=%h fault=%b",t,recipes[t].va,translation.pa,recipes[t].pa,translation.fault));recipes[t].translated=1;
     end
     if(event_record.valid)begin
       t=event_record.token;require(recipes.exists(t)&&recipes[t].alive&&!recipes[t].issued,"CPU14_QMEM_ISSUE_OWNER");recipes[t].issued=1;
@@ -202,8 +203,9 @@ module cpu14_bounded_memory_tb #(parameter int SEARCH_PORTS=2,DTLB_PORTS=1,DATA_
     end
     if(result.valid&&result_ready&&(!replay||result.token<replay_token))begin
       t=result.token;require(recipes.exists(t)&&recipes[t].alive&&!recipes[t].done,"CPU14_QMEM_RESULT_OWNER");
-      require(!result.fault&&result.mem_valid&&result.mem_addr==recipes[t].pa&&result.mem_write==recipes[t].store,"CPU14_QMEM_RESULT_METADATA");
-      if(!recipes[t].store)begin
+      if(recipes[t].fault)require(result.fault&&result.cause==recipes[t].cause&&result.tval==recipes[t].va&&!result.mem_valid,"CPU14_BMEM_RESULT_FAULT_ORACLE");
+      else require(!result.fault&&result.mem_valid&&result.mem_addr==recipes[t].pa&&result.mem_write==recipes[t].store,"CPU14_QMEM_RESULT_METADATA");
+      if(!recipes[t].store&&!recipes[t].fault)begin
         observed=result.value;
         if(mutate_memory&&!mutation_fired)begin observed^=1;mutation_fired=1;end
         require(observed==recipes[t].expected_word,"CPU14_QMEM_LOAD_VALUE",$sformatf("token=%0d got=%h expected=%h",t,observed,recipes[t].expected_word));
@@ -212,9 +214,9 @@ module cpu14_bounded_memory_tb #(parameter int SEARCH_PORTS=2,DTLB_PORTS=1,DATA_
     end
     if(replay)begin
       cutoff='1;
-      if(snoop)foreach(recipes[t])if(recipes[t].alive&&!recipes[t].store&&recipes[t].issued&&recipes[t].pa[63:4]==snoop_addr[63:4]&&t<cutoff)cutoff=t;
+      if(snoop)foreach(recipes[t])if(recipes[t].alive&&!recipes[t].store&&(recipes[t].issued||(data_valid&&data.token==t))&&recipes[t].pa[63:4]==snoop_addr[63:4]&&t<cutoff)cutoff=t;
       if(translation.valid&&recipes[translation.token].store)foreach(recipes[t])
-        if(recipes[t].alive&&!recipes[t].store&&recipes[t].issued&&t>translation.token&&recipes[t].pa[63:3]==translation.pa[63:3]&&t<cutoff)cutoff=t;
+        if(recipes[t].alive&&!recipes[t].store&&(recipes[t].issued||(data_valid&&data.token==t))&&t>translation.token&&recipes[t].pa[63:3]==translation.pa[63:3]&&t<cutoff)cutoff=t;
       require(cutoff==replay_token,"CPU14_QMEM_REPLAY_AGE",$sformatf("got=%0d expected=%0d",replay_token,cutoff));replay_count++;
     end
     for(int i=0;i<E;i++)for(int s=0;s<3;s++)if(launches[i][s].valid)route_count++;
@@ -372,11 +374,11 @@ module cpu14_bounded_memory_tb #(parameter int SEARCH_PORTS=2,DTLB_PORTS=1,DATA_
     // oracle before any request uses this word. This is test-program input.
     for(int b=0;b<8;b++)begin fabric.physical[address+64'(b)]=value[b*8+:8];fabric.architectural[address+64'(b)]=value[b*8+:8];end
   endtask
-  task automatic configure_sv39;
+  task automatic configure_sv39(input logic[63:0] protection_top=64'h3fffffffffffff,input logic[63:0] protection_config=64'h0f);
     table_word(PT+8,(((PT+64'h1000)>>12)<<10)|1);
     table_word(PT+64'h1000,(((PT+64'h2000)>>12)<<10)|1);
     for(int page=0;page<9;page++)table_word(PT+64'h2000+64'(page*8),(((PA+64'(page*4096))>>12)<<10)|64'hc7);
-    csr_write(12'h3b0,64'h3fffffffffffff);csr_write(12'h3a0,64'h0f);
+    csr_write(12'h3b0,protection_top);csr_write(12'h3a0,protection_config);
     csr_write(12'h180,64'h8000000000000000|(PT>>12));csr_write(12'h300,64'h800);csr_write(12'h341,VA);
     serial_command(32'h30200073,0);require(csr.privilege==PRIV_S&&csr.satp[63:60]==8,"CPU14_QMEM_SV39_SETUP");
   endtask
@@ -385,7 +387,7 @@ module cpu14_bounded_memory_tb #(parameter int SEARCH_PORTS=2,DTLB_PORTS=1,DATA_
   endtask
   task automatic resource_matrix;
     int n,before_walk,before_checks;logic[63:0] base,tokens[E],before_ports;
-    bit writing;
+    bit writing,all_translated;
     // Each physical bound is crossed independently under both populations,
     // warm/cold Sv39 pages and retained short/long retries. Warm response-slot
     // pressure requires real hits; a cold-page label would be contradictory.
@@ -439,14 +441,17 @@ module cpu14_bounded_memory_tb #(parameter int SEARCH_PORTS=2,DTLB_PORTS=1,DATA_
         operands_gate=0;
         for(int slot=0;slot<E;slot++)begin
           base=VA+(page_miss!=0?(64'(slot)+64'd1)*64'd4096:64'(slot*8));
-          if(resource==5)base=VA;
           writing=mix!=0&&slot%3==2;
+          if(resource==5)base=writing?VA+8:VA;
           add(slot,writing,3,base,64'h9182736455aa0000+64'(slot),1'(slot%2),1'((slot+1)%2),1'((slot+1)%2));tokens[slot]=raw_live[slot].token;
           publish(slot,0);if(writing)publish(slot,1,1);publish_edge();
         end
         idle(25);operands_gate=1;
         if(resource==4||resource==6)begin
-          n=0;while(capacity.translation_accepted<5)begin tick();n++;require(n<1600,"CPU14_QMEM_MSHR_TRANSLATE");end
+          n=0;all_translated=0;while(!all_translated)begin
+            all_translated=1;for(int k=0;k<L;k++)all_translated&=recipes[tokens[k]].translated;
+            if(!all_translated)begin tick();n++;require(n<1600,"CPU14_QMEM_MSHR_TRANSLATE");end
+          end
           cache_gate=1;
         end
         idle(delay==0?55:75);
@@ -468,6 +473,30 @@ module cpu14_bounded_memory_tb #(parameter int SEARCH_PORTS=2,DTLB_PORTS=1,DATA_
       if(page_miss!=0&&resource!=5)require(walk_reads>=before_walk+3,"CPU14_QMEM_TRANSLATED_RESOURCE");
       if(page_miss==0)require(walk_reads==before_walk,"CPU14_QMEM_TLB_HIT_RESOURCE");
       $display("CPU14_BMEM_RESOURCE resource=%0d mix=%0d page_miss=%0d retry=%0d search_ports=%0d dtlb_ports=%0d data_ports=%0d checks=%0d",resource,mix,page_miss,delay,SEARCH_PORTS,DTLB_PORTS,DATA_PORTS,checks-before_checks);resource_cells++;cells++;
+    end
+  endtask
+  task automatic protection_matrix;
+    int n,before_walk,before_checks,before_writes,before_replay;logic[63:0] bad,good,prime,cause;
+    for(int kind=0;kind<3;kind++)for(int warm_page=0;warm_page<2;warm_page++)for(int retry=0;retry<2;retry++)begin
+      initialize(retry==0?2:5);before_checks=checks;before_writes=physical_writes;before_replay=replay_count;
+      if(kind==0)configure_sv39((PA+4)>>2,64'h0f);
+      else if(kind==1)configure_sv39(64'h3fffffffffffff,64'h09);
+      else begin configure_sv39();table_word(PT+64'h2000,((PA>>12)<<10)|64'h43);end
+      if(warm_page!=0)begin
+        add(0,0,0,VA,0,0,0,1);prime=raw_live[0].token;publish(0,0);publish_edge();wait_done(prime);drain();head_enable=0;retire_enable=0;
+      end
+      before_walk=walk_reads;translation_response_gate=0;
+      cause=kind==0?64'd5:kind==1?64'd7:64'd15;
+      add(0,kind!=0,3,VA,64'h9182736455aa0011,0,1,1);bad=raw_live[0].token;recipes[bad].fault=1;recipes[bad].cause=cause;
+      publish(0,0);if(kind!=0)publish(0,1,1);publish_edge();
+      add(1,0,0,VA,0,1,0,0);good=raw_live[1].token;publish(1,0);publish_edge();n=0;
+      while(dtlb_faults!=1)begin tick();n++;require(n<1200,"CPU14_BMEM_PROTECTION_RETAINED_RESPONSE");end
+      idle(retry==0?5:19);require(physical_writes==before_writes&&!recipes[bad].issued,"CPU14_BMEM_FAULT_NO_EFFECT");
+      translation_response_gate=1;wait_done(bad);wait_done(good);drain();
+      require(recipes[bad].done&&recipes[good].done&&physical_writes==before_writes&&replay_count==before_replay,"CPU14_BMEM_FAULT_OWNER_DRAIN");
+      if(warm_page!=0)require(walk_reads==before_walk,"CPU14_BMEM_PROTECTION_WARM_PAGE");
+      else require(walk_reads>before_walk,"CPU14_BMEM_PROTECTION_COLD_WALK");
+      $display("CPU14_BMEM_PROTECTION kind=%0d warm=%0d retry=%0d cause=%0d checks=%0d",kind,warm_page,retry,cause,checks-before_checks);protection_cells++;cells++;
     end
   endtask
   task automatic recovery_matrix;
@@ -558,17 +587,17 @@ module cpu14_bounded_memory_tb #(parameter int SEARCH_PORTS=2,DTLB_PORTS=1,DATA_
     end
   endtask
   initial begin
-    void'($value$plusargs("SEED=%d",seed));mutate_memory=$test$plusargs("MUTATE_MEMORY_VALUE");
-    checks=0;cycles=0;cells=0;split_cells=0;resource_cells=0;reset_cells=0;recovery_cells=0;replay_count=0;route_count=0;
+    void'($value$plusargs("SEED=%d",seed));mutate_memory=$test$plusargs("MUTATE_MEMORY_VALUE");mutate_permission=$test$plusargs("MUTATE_PERMISSION");
+    checks=0;cycles=0;cells=0;split_cells=0;resource_cells=0;reset_cells=0;recovery_cells=0;protection_cells=0;replay_count=0;route_count=0;
     agu_checks=0;store_checks=0;result_checks=0;physical_writes=0;stale_injections=0;walk_reads=0;mutation_fired=0;
     if($value$plusargs("FOCUS_RESOURCE=%d",focus_resource))begin
-      require(focus_resource>=0&&focus_resource<9,"CPU14_BMEM_DEBUG_RESOURCE");resource_matrix();
+      require(focus_resource>=0&&focus_resource<10,"CPU14_BMEM_DEBUG_RESOURCE");if(focus_resource==9)protection_matrix();else resource_matrix();
       $display("CPU14_BMEM_DEBUG_ONLY resource=%0d cells=%0d",focus_resource,resource_cells);$finish;
     end
-    split_matrix();resource_matrix();recovery_matrix();reset_matrix();
-    require(split_cells==504&&resource_cells==68&&reset_cells==20&&recovery_cells==8&&replay_count>=80&&stale_injections==20&&walk_reads>0,"CPU14_QMEM_INVENTORY");
+    split_matrix();resource_matrix();protection_matrix();recovery_matrix();reset_matrix();
+    require(split_cells==504&&resource_cells==68&&protection_cells==12&&reset_cells==20&&recovery_cells==8&&replay_count>=80&&stale_injections==20&&walk_reads>0,"CPU14_QMEM_INVENTORY");
     if(mutate_memory)$fatal(1,"CPU14_QMEM_MUTATION_NOT_REACHED");
-    $display("CPU14_BOUNDED_MEMORY_PASS seed=%0d search_ports=%0d dtlb_ports=%0d data_ports=%0d cells=%0d split=%0d resources=%0d resets=%0d recovery=%0d checks=%0d cycles=%0d replay=%0d routes=%0d agu=%0d store=%0d results=%0d writes=%0d stale=%0d walks=%0d",seed,SEARCH_PORTS,DTLB_PORTS,DATA_PORTS,cells,split_cells,resource_cells,reset_cells,recovery_cells,checks,cycles,replay_count,route_count,agu_checks,store_checks,result_checks,physical_writes,stale_injections,walk_reads);$finish;
+    $display("CPU14_BOUNDED_MEMORY_PASS seed=%0d search_ports=%0d dtlb_ports=%0d data_ports=%0d cells=%0d split=%0d resources=%0d protection=%0d resets=%0d recovery=%0d checks=%0d cycles=%0d replay=%0d routes=%0d agu=%0d store=%0d results=%0d writes=%0d stale=%0d walks=%0d",seed,SEARCH_PORTS,DTLB_PORTS,DATA_PORTS,cells,split_cells,resource_cells,protection_cells,reset_cells,recovery_cells,checks,cycles,replay_count,route_count,agu_checks,store_checks,result_checks,physical_writes,stale_injections,walk_reads);$finish;
   end
   initial begin #20000000;$fatal(1,"CPU14_QMEM_WATCHDOG");end
 endmodule

@@ -44,12 +44,13 @@ def validate(driver='tools/cpu14-wave3.py', root=ROOT):
     runner = load_runner(driver, root)
     data = runner.read_manifest()
     report = json.loads(runner.EVIDENCE.read_text())
+    wave = data['wave']
     require(report['schema_version'] == 1 and report['cpu'] == 14 and
-            report['wave'] == 3 and report['status'] == 'pass', 'wrong native report')
+            wave in (1,2,3) and report['wave'] == wave and report['status'] == 'pass', 'wrong native report')
     sources = runner.source_hashes(data)
     require(report['source_hashes'] == sources, 'native evidence has stale source bytes: ' + driver)
     archive = report['execution_archive']
-    require(archive['path'] == runner.relative(runner.EVIDENCE.with_name('wave3-run.zip')),
+    require(archive['path'] == runner.relative(runner.EVIDENCE.with_name(f'wave{wave}-run.zip')),
             'unexpected native archive location')
     archive_path = root / safe(archive['path'])
     require(digest(archive_path.read_bytes()) == archive['sha256'], 'native archive digest changed')
@@ -89,15 +90,24 @@ def validate(driver='tools/cpu14-wave3.py', root=ROOT):
     # An old checkout may be absent. Relocate only the exact recorded repository
     # prefix in argv tokens; never replace source text, flags or tool versions.
     roots = set()
+    recorded_directories = {}
     builds = {}
     for name in dict.fromkeys(row['tier'] for row in data['runs']):
         built = record('builds/' + name + '.json')
         command = built['steps'][0]['command']
         require(command.count('--Mdir') == 1, 'ambiguous compiler output directory')
         directory = command[command.index('--Mdir') + 1]
-        suffix = '/' + data['tiers'][name].get('build_directory', 'build/cpu14-wave3/native/' + name)
-        require(directory.startswith('/') and directory.endswith(suffix), 'wrong build directory')
-        roots.add(directory[:-len(suffix)])
+        if wave == 3:
+            suffix = '/' + data['tiers'][name].get('build_directory', 'build/cpu14-wave3/native/' + name)
+            require(directory.startswith('/') and directory.endswith(suffix), 'wrong build directory')
+            roots.add(directory[:-len(suffix)])
+        else:
+            require(Path(directory).is_absolute() and Path(directory).name.startswith(f'cpu14-wave{wave}-{name}-'),
+                    'wrong original temporary compiler directory')
+            suffix = '/.tools/python/verilator/bin/verilator'
+            require(tool['path'].startswith('/') and tool['path'].endswith(suffix), 'wrong original compiler path')
+            roots.add(tool['path'][:-len(suffix)])
+        recorded_directories[name] = directory
         builds[name] = built
     require(len(roots) == 1, 'inconsistent native checkout roots')
     previous_root = roots.pop()
@@ -138,7 +148,8 @@ def validate(driver='tools/cpu14-wave3.py', root=ROOT):
                 re.fullmatch('[0-9a-f]{64}', built['binary_sha256']), 'changed build identity: ' + name)
         steps = built['steps']
         require(len(steps) == 2, 'wrong compiler step inventory')
-        directory = root / tier.get('build_directory', 'build/cpu14-wave3/native/' + name)
+        directory = (root / tier.get('build_directory', 'build/cpu14-wave3/native/' + name)
+                     if wave == 3 else Path(recorded_directories[name]))
         link = steps[1]['command']
         require(link.count('-j') == 1 and link[link.index('-j') + 1].isdigit(), 'invalid compiler workers')
         jobs = int(link[link.index('-j') + 1])
@@ -168,12 +179,15 @@ def validate(driver='tools/cpu14-wave3.py', root=ROOT):
             expected = 'expected_failure' if spec.get('fatal_id') else 'pass'
             built = builds[spec['tier']]
             binary, _ = runner.build_paths(spec['tier'])
-            command, coverage = runner.run_command(data, spec, binary)
+            command, coverage = (runner.run_command(data, spec, binary) if wave == 3 else
+                                 ([str(binary), '+SEED=' + str(spec['seed']), *spec.get('arguments', [])], None))
+            accepted_exit = (runner.accepted_exit(spec, tier, row['exit_code']) if wave == 3 else
+                             row['exit_code'] != 0 if spec.get('fatal_id') else row['exit_code'] == 0)
             require(row['name'] == name and row['tier'] == spec['tier'] and row['seed'] == spec['seed'] and
                     row['status'] == expected and row['source_hashes'] == sources and
                     row['log'] == build_prefix + 'results/' + name + '.log' and
                     row['binary_sha256'] == built['binary_sha256'] and row['build_fingerprint'] == built['fingerprint'] and
-                    relocate(row['command']) == command and runner.accepted_exit(spec, tier, row['exit_code']) and
+                    relocate(row['command']) == command and accepted_exit and
                     row['observations'] == runner.observations(text, spec, tier), 'changed native outcome: ' + name)
             if coverage:
                 relative = runner.relative(coverage)
@@ -196,7 +210,7 @@ def validate(driver='tools/cpu14-wave3.py', root=ROOT):
     if any(tier.get('uvm') for tier in data['tiers'].values()):
         require(functional['ordinary']['defined'] and not functional['ordinary']['unhit'] and
                 functional['illegal']['hit'] == 0, 'functional coverage gate failed')
-    require(report['runs'] == records and report['functional_coverage'] == functional and
+    require(report['runs'] == records and (report['functional_coverage'] == functional if wave == 3 else 'functional_coverage' not in report) and
             report['positive_runs'] == sum(r['status'] == 'pass' for r in records) and
             report['checker_negatives'] == sum(r['status'] == 'expected_failure' for r in records) and
             report['wave_milestones'] == data['wave_milestones'] and report['implementation_waves'] == 3 and

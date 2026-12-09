@@ -1,0 +1,97 @@
+{
+  "binary": "build/cpu14-inherited/bin/opcache/Vcpu13_opcache_tb",
+  "binary_sha256": "c9102977dbb228e74cea211cad464d15c04c351eb0e673d513ceca61eb1fcb4a",
+  "build_fingerprint": "62c0f1f2a5f828f0367001742b556b0e8877e71551f7f5187f72938411d57baf",
+  "built_at": "2026-12-09T05:12:48.957876+00:00",
+  "generation_command": [
+    "/home/runner/work/cpu/cpu/.tools/python/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--output-split-cfuncs",
+    "500",
+    "--timing",
+    "--assert",
+    "-j",
+    "1",
+    "--output-groups",
+    "16",
+    "--output-groups-size",
+    "8388608",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "cores/cpu05/rtl/cpu05_pkg.sv",
+    "cores/cpu05/rtl/rv64c_decode.sv",
+    "cores/cpu08/rtl/cpu08_pkg.sv",
+    "cores/cpu08/rtl/cpu08_decode.sv",
+    "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+    "cores/cpu13/rtl/cpu13_opcache.sv",
+    "cores/cpu13/tb/cpu13_opcache_tb.sv",
+    "--top-module",
+    "cpu13_opcache_tb",
+    "--Mdir",
+    "build/cpu14-inherited/generated/opcache",
+    "-o",
+    "/home/runner/work/cpu/cpu/build/cpu14-inherited/bin/opcache/Vcpu13_opcache_tb"
+  ],
+  "generation_log": "build/cpu14-inherited/build-logs/opcache-generate.log",
+  "generation_log_sha256": "984038a222600a857f6a393d19abc1866c984f822efb56070f461f54a383ae97",
+  "inputs": {
+    "configuration": {
+      "binary": "cpu13_opcache",
+      "build_group": "opcache",
+      "mapped_actual_path": "unchanged_isolated_component",
+      "marker": "CPU13_OPCACHE_PASS",
+      "minimum": {
+        "checks": 1,
+        "deliveries": 1,
+        "installs": 1,
+        "rejects": 1
+      },
+      "profile_instances": 0,
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu13/tb/cpu13_opcache_tb.sv"
+      ],
+      "top": "cpu13_opcache_tb"
+    },
+    "origin_sha256": "16040d146efd2e2809684f6596cb76d1c4db76490f7f34e4a4f5521330fb1064",
+    "source_hashes": {
+      "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+      "cores/cpu05/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+      "cores/cpu08/rtl/cpu08_decode.sv": "1230a21f4e39d1d7a71f0f1d6ff1c3a224be7ef685299a4a51d5e294737da293",
+      "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+      "cores/cpu13/rtl/cpu13_decode_pkg.sv": "f00ee2684394f8c6244a280ceb6d6122790d5ceb365359c91b327d39e4c1fc68",
+      "cores/cpu13/rtl/cpu13_opcache.sv": "e1671eb20771a01ec4d41f620881f30bd59b51902c1f0ec1c96c6a95bd1db752",
+      "cores/cpu13/tb/cpu13_opcache_tb.sv": "566a6f72e2bf0e672fb6e09fd50f18350c83e6b3a3d99281ed271e5266b607ec"
+    },
+    "tool": {
+      "path": ".tools/python/verilator/bin/verilator",
+      "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+      "version": "Verilator 5.054 2026-11-01 rev v5.054"
+    }
+  },
+  "link_command": [
+    "make",
+    "-C",
+    "/home/runner/work/cpu/cpu/build/cpu14-inherited/generated/opcache",
+    "-f",
+    "Vcpu13_opcache_tb.mk",
+    "-j",
+    "1",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=--param=ggc-min-expand=10 --param=ggc-min-heapsize=32768"
+  ],
+  "link_log": "build/cpu14-inherited/build-logs/opcache-link.log",
+  "link_log_sha256": "6382c0bbe6e17c00fa2f54ed5351fe9edb0176a77b512517ecf0766de1a2b57e",
+  "schema_version": 1,
+  "status": "built"
+}

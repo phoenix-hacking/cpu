@@ -1,0 +1,78 @@
+%Warning-UNOPTFLAT: cores/cpu14/rtl/cpu14_qualified_backend.sv:299:23: Signal unoptimizable: Circular combinational logic: 'cpu14_inherited_width_top.harness.dut.impl.backend.issue_offer_valid'
+  299 |   logic[FU_COUNT-1:0] issue_offer_valid;
+      |                       ^~~~~~~~~~~~~~~~~
+                    ... For warning description see https://verilator.org/warn/UNOPTFLAT?v=5.054
+                    ... Use "/* verilator lint_off UNOPTFLAT */" and lint_on around source to disable this message.
+                    cores/cpu14/rtl/cpu14_qualified_backend.sv:299:23:      Example path: cpu14_inherited_width_top.harness.dut.impl.backend.issue_offer_valid
+                    cores/cpu11/rtl/cpu11_service.sv:85:3:      Example path: ALWAYS
+                    cores/cpu11/rtl/cpu11_service.sv:46:32:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.sret
+                    cores/cpu11/rtl/cpu11_csr.sv:37:3:      Example path: ALWAYS
+                    cores/cpu11/rtl/cpu11_csr.sv:24:33:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.csr.state_o
+                    cores/cpu11/rtl/cpu11_service.sv:121:3:      Example path: ALWAYS
+                    cores/cpu11/rtl/cpu11_service.sv:11:56:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.serial_ready_o
+                    cores/cpu14/rtl/cpu14_predictive_fabric.sv:8:40:      Example path: ASSIGNW
+                    cores/cpu14/rtl/cpu14_predictive_fabric.sv:8:40:      Example path: cpu14_inherited_width_top.harness.dut.impl.backend.delivery.producer_accept_i
+                    cores/cpu14/rtl/cpu14_qualified_backend.sv:307:3:      Example path: ALWAYS
+                    cores/cpu14/rtl/cpu14_qualified_backend.sv:299:23:      Example path: cpu14_inherited_width_top.harness.dut.impl.backend.issue_offer_valid
+%Warning-UNOPTFLAT: cores/cpu11/rtl/cpu11_service.sv:46:32: Signal unoptimizable: Circular combinational logic: 'cpu14_inherited_width_top.harness.dut.impl.service.sret'
+   46 |   logic serial_retirement,mret,sret;logic[63:0] trap_target,return_target;logic[31:0] serial_instruction;
+      |                                ^~~~
+                    cores/cpu11/rtl/cpu11_service.sv:46:32:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.sret
+                    cores/cpu11/rtl/cpu11_csr.sv:37:3:      Example path: ALWAYS
+                    cores/cpu11/rtl/cpu11_csr.sv:24:33:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.csr.state_o
+                    cores/cpu11/rtl/cpu11_service.sv:121:3:      Example path: ALWAYS
+                    cores/cpu11/rtl/cpu11_service.sv:11:56:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.serial_ready_o
+                    cores/cpu14/rtl/cpu14_predictive_fabric.sv:8:40:      Example path: ASSIGNW
+                    cores/cpu14/rtl/cpu14_predictive_fabric.sv:8:40:      Example path: cpu14_inherited_width_top.harness.dut.impl.backend.delivery.producer_accept_i
+                    cores/cpu14/rtl/cpu14_qualified_backend.sv:307:3:      Example path: ALWAYS
+                    cores/cpu14/rtl/cpu14_qualified_backend.sv:299:23:      Example path: cpu14_inherited_width_top.harness.dut.impl.backend.issue_offer_valid
+                    cores/cpu11/rtl/cpu11_service.sv:85:3:      Example path: ALWAYS
+                    cores/cpu11/rtl/cpu11_service.sv:46:32:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.sret
+%Warning-UNOPTFLAT: cores/cpu11/rtl/cpu11_service.sv:44:15: Signal unoptimizable: Circular combinational logic: 'cpu14_inherited_width_top.harness.dut.impl.service.csr_address'
+   44 |   logic[11:0] csr_address;logic[63:0] csr_input,csr_value,csr_source,csr_write_value;
+      |               ^~~~~~~~~~~
+                    cores/cpu11/rtl/cpu11_service.sv:44:15:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.csr_address
+                    cores/cpu11/rtl/cpu11_csr.sv:37:3:      Example path: ALWAYS
+                    cores/cpu11/rtl/cpu11_csr.sv:24:33:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.csr.state_o
+                    cores/cpu11/rtl/cpu11_service.sv:121:3:      Example path: ALWAYS
+                    cores/cpu11/rtl/cpu11_service.sv:11:56:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.serial_ready_o
+                    cores/cpu14/rtl/cpu14_predictive_fabric.sv:8:40:      Example path: ASSIGNW
+                    cores/cpu14/rtl/cpu14_predictive_fabric.sv:8:40:      Example path: cpu14_inherited_width_top.harness.dut.impl.backend.delivery.producer_accept_i
+                    cores/cpu14/rtl/cpu14_qualified_backend.sv:307:3:      Example path: ALWAYS
+                    cores/cpu14/rtl/cpu14_qualified_backend.sv:299:23:      Example path: cpu14_inherited_width_top.harness.dut.impl.backend.issue_offer_valid
+                    cores/cpu11/rtl/cpu11_service.sv:85:3:      Example path: ALWAYS
+                    cores/cpu11/rtl/cpu11_service.sv:46:32:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.sret
+                    cores/cpu11/rtl/cpu11_csr.sv:37:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: cores/cpu11/rtl/cpu11_service.sv:43:9: Signal unoptimizable: Circular combinational logic: 'cpu14_inherited_width_top.harness.dut.impl.service.csr_read'
+   43 |   logic csr_read,csr_write,csr_commit,csr_illegal,csr_fp_dirty;
+      |         ^~~~~~~~
+                    cores/cpu11/rtl/cpu11_service.sv:43:9:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.csr_read
+                    cores/cpu11/rtl/cpu11_csr.sv:37:3:      Example path: ALWAYS
+                    cores/cpu11/rtl/cpu11_csr.sv:24:33:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.csr.state_o
+                    cores/cpu11/rtl/cpu11_service.sv:121:3:      Example path: ALWAYS
+                    cores/cpu11/rtl/cpu11_service.sv:11:56:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.serial_ready_o
+                    cores/cpu14/rtl/cpu14_predictive_fabric.sv:8:40:      Example path: ASSIGNW
+                    cores/cpu14/rtl/cpu14_predictive_fabric.sv:8:40:      Example path: cpu14_inherited_width_top.harness.dut.impl.backend.delivery.producer_accept_i
+                    cores/cpu14/rtl/cpu14_qualified_backend.sv:307:3:      Example path: ALWAYS
+                    cores/cpu14/rtl/cpu14_qualified_backend.sv:299:23:      Example path: cpu14_inherited_width_top.harness.dut.impl.backend.issue_offer_valid
+                    cores/cpu11/rtl/cpu11_service.sv:85:3:      Example path: ALWAYS
+                    cores/cpu11/rtl/cpu11_service.sv:46:32:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.sret
+                    cores/cpu11/rtl/cpu11_csr.sv:37:3:      Example path: ALWAYS
+%Warning-UNOPTFLAT: cores/cpu11/rtl/cpu11_service.sv:43:18: Signal unoptimizable: Circular combinational logic: 'cpu14_inherited_width_top.harness.dut.impl.service.csr_write'
+   43 |   logic csr_read,csr_write,csr_commit,csr_illegal,csr_fp_dirty;
+      |                  ^~~~~~~~~
+                    cores/cpu11/rtl/cpu11_service.sv:43:18:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.csr_write
+                    cores/cpu11/rtl/cpu11_csr.sv:37:3:      Example path: ALWAYS
+                    cores/cpu11/rtl/cpu11_csr.sv:24:33:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.csr.state_o
+                    cores/cpu11/rtl/cpu11_service.sv:121:3:      Example path: ALWAYS
+                    cores/cpu11/rtl/cpu11_service.sv:11:56:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.serial_ready_o
+                    cores/cpu14/rtl/cpu14_predictive_fabric.sv:8:40:      Example path: ASSIGNW
+                    cores/cpu14/rtl/cpu14_predictive_fabric.sv:8:40:      Example path: cpu14_inherited_width_top.harness.dut.impl.backend.delivery.producer_accept_i
+                    cores/cpu14/rtl/cpu14_qualified_backend.sv:307:3:      Example path: ALWAYS
+                    cores/cpu14/rtl/cpu14_qualified_backend.sv:299:23:      Example path: cpu14_inherited_width_top.harness.dut.impl.backend.issue_offer_valid
+                    cores/cpu11/rtl/cpu11_service.sv:85:3:      Example path: ALWAYS
+                    cores/cpu11/rtl/cpu11_service.sv:46:32:      Example path: cpu14_inherited_width_top.harness.dut.impl.service.sret
+                    cores/cpu11/rtl/cpu11_csr.sv:37:3:      Example path: ALWAYS
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 229.569 MB sources in 584 modules, into 295.881 MB in 3929 C++ files needing 0.045 MB
+- Verilator: Walltime 58.015 s (elab=1.623, cvt=52.380, bld=0.000); cpu 57.973 s on 1 threads; allocated 2097.754 MB

@@ -1,26 +1,12 @@
 # CPU14 verification plan
 
-**Status: waves one and two are complete; wave-three qualification is in progress.** All original CPU14-V001–V014 requirements and CPU14-G001 remain open. [Lesson](README.md). Inherit [CPU13](../cpu13/verification.md), retaining centralized and partitioned backend configurations for architectural equivalence and performance ablation.
+**Status: all fourteen original CPU14 scenarios and CPU14-G001 are checked for the declared finite stage contract.** [Lesson](README.md). Inherit [CPU13](../cpu13/verification.md), retaining centralized, banked and clustered architectural comparisons.
 
-The new qualified core adds accepted-ALU result/capture promises and explicit cancellation, complete dispatch/IRQ quiesce, retained physical-transport IDs, drained local reset, and a provider epoch barrier for tag recycling. Earlier wave-one/two RTL, contracts and evidence remain reproducible.
+The [qualification contract](verification/qualification-contract.md), [validation record](validation.md), [final certificate](verification/evidence/qualification/graduation.json) and [requirement ledger](verification/requirements.json) bind the completed implementation to actual executions, raw coverage, exact checker controls, bounded proofs and observed teaching traces. Native and inherited campaigns, the separate width supplement, preserved historical waves and auxiliary proof lemmas retain distinct scopes and counts.
 
-## Current implementation and evidence boundary
+The qualified core includes bounded LSQ search, checked exact-access DTLB ports, banked data-cache admission, actual-backend same-edge recovery, occupied reset/quiesce and provider-coordinated epoch recycling. Original wave-one/two RTL and evidence remain available. Completion is finite curriculum qualification; unbounded whole-core proof and physical implementation are outside this contract.
 
-The [wave-three contract](verification/wave3-contract.md), [interfaces](verification/wave3-interface.md), [source/run manifest](verification/wave3-sources.json), [domain definitions](verification/wave3-domains-backend.json), [memory domains](verification/wave3-domains-memory.json), and [validation report](verification/validation-wave3.md) define the current finite qualification tranche. The [formal campaign](verification/formal/README.md) has a separate reduced-component scope. The [requirement ledger](verification/requirements.json) records contributions and remaining complete-stage obligations.
-
-| Area | Current qualification boundary | Remaining complete-stage scope |
-| --- | --- | --- |
-| Rename and scheduling | Legal accepted-width/alias/shortage/fault cells and finite asymmetric-port/skew/dependency cells in native Accellera UVM, with independent lifetime/value/placement checks. | Broader capability, grant-age, fairness, resource and recovery compositions beyond the declared finite configurations. |
-| Operand storage and routes | Actual banks, replicas and retained collectors; explicit local/remote timing; partial capture, generation reuse, collision and cancellation cases. | Broader whole-backend resource/fairness compositions; reduced component proofs do not establish arbitrary configurations. |
-| Readiness promises | Accepted integer ALUs reserve the following result edge and configured capture edge; matching actual data is required, with explicit cancellation otherwise. | Uncertain cache-hit prediction is not implemented. Variable-latency operations cannot create unconditional promises. |
-| Completion and recovery | Buffered ingress is distinct from accepted durable completion. Tests check pre-edge staging, immutable held values, survivor drainage, duplicate ingress and owner reuse. | The complete simultaneous miss-merge/store-violation/load-return/branch/commit product remains open. |
-| Memory | Actual AGUs, compact LSQ, translation FIFO, Sv39 service, cache/MSHRs and coherent peers, with independent bytes, age and accepted-event ledgers. | Independent DTLB-port, LSQ-search and cache-bank bandwidth products; the service still has one MMU port and one lower transport. |
-| Store visibility | A captured store may issue an irreversible write only when its ROB owner is head; physical write precedes completion/retirement. | Preserve head authorization across the remaining commit-stall/fault/coherence/recovery compositions. |
-| Quiesce and reset | Complete dispatch gating including IRQ; real occupied core/memory targets; drain before local reset; independently preserved memory; retained transport tags and epoch recycling. | Arbitrary external fabric/CDC domains and full coherent/recovery products; provider epoch promises remain explicit assumptions. |
-
-The [wave-two report](verification/validation-wave2.md) and [certificate](verification/evidence/wave2.json) retain its 22 positive and 11 exact-negative outcomes. The [wave-one report](verification/validation.md) and [certificate](verification/evidence/wave1.json) retain 18 positives and five exact negatives. The [three-wave plan](wave-plan.md) remains unchanged. Native hardware evidence, UVM coverage, formal proofs, checker adversarial fixtures, and prior-record revalidation are reported separately.
-
-The original environment, scenario rows, interaction products and graduation text below remain normative. The wave-three runner checks them against the preserved original baseline.
+Every original environment paragraph, scenario row, interaction product and graduation statement below remains byte-for-byte normative. The final gate checks the preserved baseline before accepting any completion state.
 
 ## Environment
 

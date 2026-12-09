@@ -1,0 +1,98 @@
+{
+  "binary": "build/cpu14-inherited/bin/fusion/Vcpu13_fusion_tb",
+  "binary_sha256": "dab8ac30bd0cfcbb1263413925a7f3cd56888bd9677e889e5c8cf62e2cef5748",
+  "build_fingerprint": "5ed3d79364e8a7033b909a2b46cb741bb17e6fd15e90d98b950fbc8154317bef",
+  "built_at": "2026-12-09T05:09:38.391380+00:00",
+  "generation_command": [
+    "/home/runner/work/cpu/cpu/.tools/python/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--output-split-cfuncs",
+    "500",
+    "--timing",
+    "--assert",
+    "-j",
+    "1",
+    "--output-groups",
+    "16",
+    "--output-groups-size",
+    "8388608",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "cores/cpu05/rtl/cpu05_pkg.sv",
+    "cores/cpu05/rtl/rv64c_decode.sv",
+    "cores/cpu08/rtl/cpu08_pkg.sv",
+    "cores/cpu08/rtl/cpu08_decode.sv",
+    "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+    "cores/cpu13/rtl/cpu13_fusion_match.sv",
+    "cores/cpu13/rtl/cpu13_fused_execute.sv",
+    "cores/cpu13/tb/cpu13_fusion_tb.sv",
+    "--top-module",
+    "cpu13_fusion_tb",
+    "--Mdir",
+    "build/cpu14-inherited/generated/fusion",
+    "-o",
+    "/home/runner/work/cpu/cpu/build/cpu14-inherited/bin/fusion/Vcpu13_fusion_tb"
+  ],
+  "generation_log": "build/cpu14-inherited/build-logs/fusion-generate.log",
+  "generation_log_sha256": "231df5ba7127a7d0a662cb4c838778ce0d91a0f3edff2a053e80d71cdfa9c678",
+  "inputs": {
+    "configuration": {
+      "binary": "cpu13_fusion",
+      "build_group": "fusion",
+      "mapped_actual_path": "unchanged_isolated_component",
+      "marker": "CPU13_FUSION_PASS",
+      "minimum": {
+        "checks": 1,
+        "completions": 128
+      },
+      "profile_instances": 0,
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu13/tb/cpu13_fusion_tb.sv"
+      ],
+      "top": "cpu13_fusion_tb"
+    },
+    "origin_sha256": "16040d146efd2e2809684f6596cb76d1c4db76490f7f34e4a4f5521330fb1064",
+    "source_hashes": {
+      "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+      "cores/cpu05/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+      "cores/cpu08/rtl/cpu08_decode.sv": "1230a21f4e39d1d7a71f0f1d6ff1c3a224be7ef685299a4a51d5e294737da293",
+      "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+      "cores/cpu13/rtl/cpu13_fused_execute.sv": "262f29770cc1d4c6536d6455b6859fbbdbc901822391689d013d70ea17bd299f",
+      "cores/cpu13/rtl/cpu13_fusion_match.sv": "dda0b9ef390425fa01c1bea75dd6996eaa9ab3faa82a89c0a3278fe72ea64d51",
+      "cores/cpu13/rtl/cpu13_fusion_pkg.sv": "dc55183b912005c93442cd5de57e46464785f67c96f6b8c43a9a6a316079f08e",
+      "cores/cpu13/tb/cpu13_fusion_tb.sv": "5edd4e26093ba89264f6fcacf7a3c1349d81939225f66b54a382814a7431e372"
+    },
+    "tool": {
+      "path": ".tools/python/verilator/bin/verilator",
+      "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+      "version": "Verilator 5.054 2026-11-01 rev v5.054"
+    }
+  },
+  "link_command": [
+    "make",
+    "-C",
+    "/home/runner/work/cpu/cpu/build/cpu14-inherited/generated/fusion",
+    "-f",
+    "Vcpu13_fusion_tb.mk",
+    "-j",
+    "1",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=--param=ggc-min-expand=10 --param=ggc-min-heapsize=32768"
+  ],
+  "link_log": "build/cpu14-inherited/build-logs/fusion-link.log",
+  "link_log_sha256": "df567bb2eddb43aaf35c6e019ca9a52ca01f6dfcd4ba4441eb7bb3dd3539707a",
+  "schema_version": 1,
+  "status": "built"
+}

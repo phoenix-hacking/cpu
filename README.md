@@ -25,6 +25,7 @@ The sequence follows the project's **Comprehensive Architecture Map for the 28-C
 | [CPU11](cores/cpu11/validation.md) | 160 accepted outcomes across 17 build tiers: 145 positives and 15 exact negatives | 102 positive UVM databases; 95/95 ordinary bins; 3,420 finite matrix cells; eight bounded safety cases and 32 reached covers; 15 applicable graduation rows checked |
 | [CPU12](cores/cpu12/validation.md) | 199 accepted outcomes across 29 build tiers: 181 positives and 18 exact negatives | 102 positive UVM databases; 126/126 ordinary bins; complete declared frontend/predictor/backend products; 384 matched full-core measurements; all 17 graduation rows checked |
 | [CPU13](cores/cpu13/validation.md) | 751 accepted canonical outcomes across 35 build tiers: 694 positives and 57 exact negatives | 408 positive UVM databases; 134/134 ordinary bins; 11 finite matrices covering 5,592 cells; 416 measurements; 14 bounded safety cases and 84 covers; 12 applicable graduation rows checked, with V008 conditionally excluded |
+| [CPU14](cores/cpu14/validation.md) | 2,412 fresh positives and 207 exact negatives; 751 inherited original contracts retained | 2,434 native ordinary bins and 144 per inherited profile; 21 bounded safety cases, 122 covers and 15 checked requirements |
 
 CPU13 also checks fusion activity separately in each of 16 smoke programs and rejects eight deliberate per-program omissions. These eight supplemental negatives are separate from its 751 canonical outcomes. The [design review](cores/cpu13/design-review.md) includes measured regressions and an annotated real formal witness. The [formal revalidation audit](cores/cpu13/verification/evidence/formal-revalidation/README.md) records acceptance of the original GitHub proof products for the current formal sources; those results were produced by the original job.
 
@@ -32,7 +33,7 @@ The UVM covergroup results are **68/68** for CPU1, **69/70** for CPU2, **62/80**
 
 **CPU13 has completed its declared finite curriculum qualification.** Its [validation record](cores/cpu13/validation.md) records the full campaign, positive coverage, bounded proofs, supplemental fusion guards and source-bound aggregate gate.
 
-**CPU14 has completed two engineering waves and advanced into wave-three qualification.** The new qualified core adds accepted-ALU operand reservations, explicit cancellation, complete dispatch/IRQ quiesce, drained warm reset and retained transport epochs. Dense native/UVM interaction matrices and reduced actual-RTL proofs accompany the earlier banked/clustered backend. The [CPU14 wave-three validation report](cores/cpu14/verification/validation-wave3.md) states the execution scope, preserved prior evidence and remaining full-stage gates. Earlier wave-one and wave-two implementations remain reproducible. CPU14 graduation remains open; engineering milestones are not percentages of verification closure.
+**CPU14 has completed its declared finite curriculum qualification.** The six-wide qualified core integrates deterministic operand promises, banked/clustered delivery, bounded LSQ search, checked DTLB and data-cache ports, composed recovery, drained reset and transport-epoch recycling. Its [validation record](cores/cpu14/validation.md) binds 2,412 fresh positive executions, 207 exact checker negatives, complete native and inherited functional bins, bounded actual-RTL proofs and all fifteen original graduation obligations. The [annotated recovery trace](cores/cpu14/teaching-trace.md) explains actual accepted events. Earlier engineering waves remain reproducible; the qualification scope is finite and explicit.
 
 **CPUs15–28 have individual lessons and verification suite specifications; their RTL and executable suites remain planned.** A plan is never recorded as a passing test. Requesting an unimplemented CPU through `make test CPU=N` fails explicitly. Exercising a named scenario does not establish every coverage bin or formal property in its graduation specification.
 
@@ -94,10 +95,11 @@ make graduation CPU=12
 make graduation CPU=13
 make regress-all
 
-# Execute CPU14's finite third-wave qualification; full graduation remains open.
+# Execute and independently recheck the complete finite CPU14 contract.
 make bootstrap14 CPU=14
 make bootstrap14-formal CPU=14
-make wave3 CPU=14 JOBS=1
+make qualification CPU=14 JOBS=1
+make graduation CPU=14
 # Reproduce the preserved integrated second wave and centralized first wave.
 make wave2 CPU=14 JOBS=1
 make wave1 CPU=14 JOBS=1
@@ -176,7 +178,7 @@ Use the [assessment rubric](docs/assessment.md). Bigger queues and wider issue a
 | `cores/cpuNN/validation.md` | Measured results and remaining verification/qualification work |
 | `cores/cpu04/firmware/`, `cores/cpu05/firmware/` | Executed platform demonstrations and source/image/DTB provenance |
 | `cores/cpu05/verification/vectors/fp/` | Pinned independent FP golden inputs and upstream license notices |
-| `cores/cpuNN/verification/sources.json` | CPU5–CPU14 ordered sources, executable campaigns and acceptance thresholds; CPU14 is explicitly partial, with separate `wave2-sources.json` integration and `wave3-sources.json` qualification campaigns |
+| `cores/cpuNN/verification/sources.json` | Ordered executable contracts; CPU14 preserves separate wave and supplement manifests plus its complete inherited mapping |
 | `shared/rtl/` | Reused RV32I decoder and ALU |
 | `verification/` | Cross-curriculum verification policy and the 28-stage suite index |
 | `docs/` | Getting started, architecture, history, verification and source interpretation |

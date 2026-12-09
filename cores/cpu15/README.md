@@ -1,6 +1,14 @@
 # CPU15 — Value prediction + runahead
 
-**Status: curriculum defined; RTL and stage verification are planned, not implemented or passed.** Build on CPU14 and retain its architectural and platform contracts. The DUT, verification components, and independent behavioral models are written in SystemVerilog.
+**Status: standalone wave-one foundations implemented; the complete CPU15 stage remains open.** The production SystemVerilog now includes a PC/domain-tagged last-value predictor and a separate outstanding-prediction validation, commit and replay tracker. The complete core remains `not_implemented` / `specified_only`; none of the thirteen original stage requirements is closed by these components alone.
+
+## Implemented first wave
+
+The predictor has saturating confidence, full PC/domain tag checks, committed and validated training gates, domain invalidation, global flush and disable behavior. The tracker retains complete 128-bit owner identities and ordered ages; it requires actual-value and ordering validation before oldest-owner commit, blocks dependent stores until the prediction is retired, emits a stable replay request after failure, and trains only from actual committed data.
+
+The [wave-one test plan](verification/wave1-testplan.md) describes the real Accellera UVM environment, independent SystemVerilog models, observed functional coverage, deterministic seeds and three actual RTL mutation checks. Accepted execution, coverage, mutation and bounded-formal results are recorded only in the current source-bound `verification/evidence/wave1.json` and its `verification/evidence/wave1-run.zip`. If either is absent or fails `make -C cores/cpu15 validate`, this wave is not qualified. This source description does not claim a passing result. Its transaction count is the sum of accepted allocations, true tracker commits and predictor updates at the component interfaces; it is not a count of executed or retired RISC-V instructions.
+
+The next [implementation wave](wave-plan.md) connects these controls to the actual CPU14 rename, operand delivery, execution, LSQ and architectural retirement paths, then adds checkpoint restoration and runahead. Prediction ancestry, real dependent consumers, coherent store visibility, poison propagation, temporary runahead stores, reserved demand capacity, inherited regressions and the full stage experiments remain required. The original architecture and graduation text below remains normative.
 
 ## Why this machine exists
 

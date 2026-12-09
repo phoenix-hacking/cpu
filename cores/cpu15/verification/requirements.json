@@ -11,13 +11,19 @@
           "kind": "source",
           "path": "cores/cpu15/verification.md",
           "detail": "Sequential SV ISA model checks retired registers; memory scoreboard rejects any store derived from the invalid prediction."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification/uvm/cpu15_wave1_uvm_pkg.sv",
+          "detail": "Standalone tracker sequences and an independent age-ordered queue implement changed-value detection and a dependent-store permission barrier. Execution acceptance requires the current source-bound wave-one certificate and archive; no real ALU, branch, address or store consumer executes in this component test."
         }
       ],
       "required_interactions": [
-        "Cross correct/wrong prediction \u00d7 dependent ALU/branch/address/store \u00d7 validation before/after consumer completion."
+        "Cross correct/wrong prediction × dependent ALU/branch/address/store × validation before/after consumer completion."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only.",
+        "Integrate real predicted consumers and coherent store visibility; execute every original consumer and validation-order cross against an independent architectural model."
       ],
       "inapplicability_reason": null
     },
@@ -30,13 +36,19 @@
           "kind": "source",
           "path": "cores/cpu15/verification.md",
           "detail": "Independent saturating-counter model compares lookup eligibility and updates only on permitted validated events."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification/uvm/cpu15_wave1_uvm_pkg.sv",
+          "detail": "Standalone predictor sequences and an independent committed-value history implement confidence boundaries, full-tag aliases, replacement, domain flush and all training rejection gates. Source qualification and update-on-squash RTL mutation execution require the current wave-one certificate and archive; full-stage closure is not claimed."
         }
       ],
       "required_interactions": [
         "Every confidence boundary and table hit/miss/alias/replacement bin; mutate update-on-squash to require failure."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only.",
+        "Retain source-bound qualification of the standalone sources, then re-establish predictor behavior on real CPU15 execution and retirement paths with the complete original interaction product."
       ],
       "inapplicability_reason": null
     },
@@ -49,13 +61,19 @@
           "kind": "source",
           "path": "cores/cpu15/verification.md",
           "detail": "LSQ ordering oracle requires replay despite value equality; no retirement until both value and order validate."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification/uvm/cpu15_wave1_uvm_pkg.sv",
+          "detail": "The tracker reference model independently requires stored actual-value and legal-order validation, including equal data with a rejected or revoked order verdict. Accepted standalone execution requires the current wave-one certificate and archive; the order verdict is supplied at the component interface."
         }
       ],
       "required_interactions": [
-        "Cross value equal/unequal \u00d7 store violation/probe/fence \u00d7 replay reason."
+        "Cross value equal/unequal × store violation/probe/fence × replay reason."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only.",
+        "Connect and independently verify actual LSQ, coherence probe and fence ordering causes; exercise the original value/order/replay cross in the integrated core."
       ],
       "inapplicability_reason": null
     },
@@ -68,13 +86,19 @@
           "kind": "source",
           "path": "cores/cpu15/verification.md",
           "detail": "Shadow checkpoint equality after restore; pseudo-retirement cannot advance architectural instruction count."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification/wave1-testplan.md",
+          "detail": "Wave one contains predictor and validation/replay components only. It supplies no runahead controller, shadow architectural checkpoint, pseudo-retirement or trigger-return execution evidence."
         }
       ],
       "required_interactions": [
         "Entry/explore/drain/restore crossed with trigger return and finite response backpressure."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only.",
+        "Implement and verify actual runahead entry, exploration, drain and restoration with trigger return and bounded response backpressure in every required state."
       ],
       "inapplicability_reason": null
     },
@@ -87,13 +111,19 @@
           "kind": "source",
           "path": "cores/cpu15/verification.md",
           "detail": "Independent dependency graph checks poison propagation and absence of requests from invalid addresses."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification/wave1-testplan.md",
+          "detail": "No dependency poison propagation or exploratory memory request generator is implemented or verified by the standalone wave-one component campaign."
         }
       ],
       "required_interactions": [
-        "Depth 1/2/many \u00d7 consumer kind \u00d7 independent request present/absent; mutate one poison edge."
+        "Depth 1/2/many × consumer kind × independent request present/absent; mutate one poison edge."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only.",
+        "Implement independent ancestry and poison tracking for real consumers; execute the required depth, consumer and independent-request crosses and poison-edge mutation."
       ],
       "inapplicability_reason": null
     },
@@ -106,13 +136,19 @@
           "kind": "source",
           "path": "cores/cpu15/verification.md",
           "detail": "Byte-wise temporary-store model checks communication; architectural memory remains unchanged by runahead stores."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification/wave1-testplan.md",
+          "detail": "The component store barrier is not a runahead temporary-store structure or an architectural memory visibility scoreboard. Wave one provides no closure evidence for this requirement."
         }
       ],
       "required_interactions": [
-        "All byte enables and overlap classes \u00d7 valid/poisoned store data \u00d7 eviction of temporary entry."
+        "All byte enables and overlap classes × valid/poisoned store data × eviction of temporary entry."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only.",
+        "Implement and verify byte-valid temporary runahead stores, partial-overlap exploratory loads, eviction and zero exploratory architectural visibility."
       ],
       "inapplicability_reason": null
     },
@@ -125,13 +161,19 @@
           "kind": "source",
           "path": "cores/cpu15/verification.md",
           "detail": "Reservation invariant and bounded-service property under a stated fair memory assumption."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification/wave1-testplan.md",
+          "detail": "The standalone predictor and tracker have no MSHR allocator, trigger/demand arbitration or exploration request budget. No bounded-service proof for this original obligation is claimed."
         }
       ],
       "required_interactions": [
-        "Empty/near-full/full budgets \u00d7 demand/trigger/exploration arbitration; cover demand progress at maximum exploration pressure."
+        "Empty/near-full/full budgets × demand/trigger/exploration arbitration; cover demand progress at maximum exploration pressure."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only.",
+        "Integrate reserved demand/trigger capacity and exploration arbitration; demonstrate the original budget crosses and bounded progress under explicit fair-memory assumptions."
       ],
       "inapplicability_reason": null
     },
@@ -144,13 +186,19 @@
           "kind": "source",
           "path": "cores/cpu15/verification.md",
           "detail": "Age-priority recovery model selects the precise restart; every canceled identity becomes ineligible to retire."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification/uvm/cpu15_wave1_uvm_pkg.sv",
+          "detail": "Independent tracker sequences implement oldest restart metadata, simultaneous value/order failure priority, backpressured replay and same-edge failure suppression of commit, allocation and stores. Accepted execution requires the current wave-one certificate and archive; architectural branch, trap, interrupt and runahead recovery remain outside this component interface."
         }
       ],
       "required_interactions": [
         "Pairwise event coincidences plus one all-events case at oldest/younger positions."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only.",
+        "Integrate actual checkpoint restoration and age-priority arbitration across all original architectural and runahead recovery events, including the all-events case."
       ],
       "inapplicability_reason": null
     },
@@ -163,13 +211,19 @@
           "kind": "source",
           "path": "cores/cpu15/verification.md",
           "detail": "Full-identity scoreboard discards late results; prove no live or unvalidated instance aliases a reused tag."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification/uvm/cpu15_wave1_uvm_pkg.sv",
+          "detail": "Component sequences flip all 128 owner bits on both response channels, reuse vacated slots with distinct complete owners, reject duplicates and fail closed on bounded age exhaustion while entries remain live. Execution and stale-owner RTL mutation qualification require the current wave-one certificate and archive. No physical ROB/PRF owner allocator or epoch-lifetime proof is implemented here."
         }
       ],
       "required_interactions": [
         "Minimum-width counters wrap with old response outstanding; epoch exhaustion invokes specified drain/flush."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only.",
+        "Verify complete identity allocation and lifetime across real ROB/PRF reuse, squash, epoch rollover and delayed responses; prove the original drain/flush obligation."
       ],
       "inapplicability_reason": null
     },
@@ -182,13 +236,19 @@
           "kind": "source",
           "path": "cores/cpu15/verification.md",
           "detail": "Policy model checks no forbidden cross-domain hit/training; control takes effect at its documented boundary."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification/uvm/cpu15_wave1_uvm_pkg.sv",
+          "detail": "The predictor model implements full PC/domain equality, same-PC domain replacement, domain invalidation and disabled lookup/training gates. Accepted standalone execution requires the current wave-one certificate and archive; privileged control, speculative access classification and whole-core domain transition are not implemented by these ports alone."
         }
       ],
       "required_interactions": [
-        "Same PC across domains \u00d7 tag collision \u00d7 enabled/disabled \u00d7 speculative access classification."
+        "Same PC across domains × tag collision × enabled/disabled × speculative access classification."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only.",
+        "Connect the policy to real privileged control and domain transitions; verify the complete original collision, enable and access-classification interactions."
       ],
       "inapplicability_reason": null
     },
@@ -201,13 +261,19 @@
           "kind": "source",
           "path": "cores/cpu15/verification.md",
           "detail": "Reset epoch invalidates pending completions; reset memory contract distinguishes committed from exploratory stores."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification/uvm/cpu15_wave1_uvm_pkg.sv",
+          "detail": "Standalone sequences implement reset and flush in empty, waiting-for-value, waiting-for-order, validated and replay states, including late canceled responses. Accepted execution requires the current wave-one certificate and archive; no runahead pseudo-retirement or checkpoint-restoration reset evidence is supplied."
         }
       ],
       "required_interactions": [
-        "Every controller state \u00d7 reset with/without outstanding memory \u00d7 delayed pre-reset response."
+        "Every controller state × reset with/without outstanding memory × delayed pre-reset response."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only.",
+        "Verify reset across every integrated controller and outstanding memory state with committed/exploratory memory separation and delayed pre-reset responses."
       ],
       "inapplicability_reason": null
     },
@@ -220,13 +286,19 @@
           "kind": "source",
           "path": "cores/cpu15/verification.md",
           "detail": "Golden architectural traces agree across all correct variants; mutation must trigger a specific retirement/visibility checker."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification/wave1-testplan.md",
+          "detail": "The actual-source mutation cases target training-on-squash, missing order validation and truncated owner matching with exact independent checker identities. Their accepted outcomes require the current wave-one certificate and archive. Component event counts and coverage are not four-variant architectural workload or performance evidence."
         }
       ],
       "required_interactions": [
         "Track useful/late/useless fills, prediction coverage/accuracy, replay count, and every scenario ID exercised."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only.",
+        "Retain source-bound qualification of the component mutations, then execute baseline, value-prediction, runahead and combined workloads with matching architectural traces and all required useful/late/useless fill and prediction measurements."
       ],
       "inapplicability_reason": null
     },
@@ -239,11 +311,17 @@
           "kind": "source",
           "path": "cores/cpu15/verification.md",
           "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu15/verification/wave1-testplan.md",
+          "detail": "Standalone wave-one source implementation is a partial milestone only. Source-bound execution, native coverage, mutation and bounded-formal results require separate receipts; none closes inherited-stage or original full-core graduation obligations."
         }
       ],
       "required_interactions": [],
       "open": [
-        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions.",
+        "Complete integrated CPU15 implementation, all twelve scenario products, inherited regressions, exact checker negatives, proof obligations and the original recovery and graduation requirements."
       ],
       "inapplicability_reason": null
     }

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "scope": "reduced_actual_rtl_components",
+  "cases": [
+    {
+      "name": "predictor", "top": "cpu15_formal_predictor",
+      "rtl": "cores/cpu15/rtl/cpu15_value_predictor.sv", "harness": "formal_predictor.sv",
+      "bound": 16, "assertions": 4, "covers": 6, "negative": false,
+      "assertion_names": ["formal_lookup_hit", "formal_prediction_valid", "formal_prediction_value", "formal_confidence"],
+      "cover_names": ["cover_prediction", "cover_saturation", "cover_squash_retained", "cover_disabled_trained", "cover_domain_flush", "cover_other_domain_training"]
+    },
+    {
+      "name": "tracker", "top": "cpu15_formal_tracker",
+      "rtl": "cores/cpu15/rtl/cpu15_value_tracker.sv", "harness": "formal_tracker.sv",
+      "bound": 12, "assertions": 6, "covers": 6, "negative": false,
+      "assertion_names": ["formal_population", "formal_acceptance", "formal_visibility", "formal_training", "formal_recovery", "formal_held_replay"],
+      "cover_names": ["cover_commit", "cover_equal_order_replay", "cover_held_replay", "cover_stale_after_cancel", "cover_allocation_store_barrier", "cover_revocation_commit_collision"]
+    },
+    {
+      "name": "squashed-training-negative", "top": "cpu15_formal_predictor",
+      "rtl": "cores/cpu15/rtl/cpu15_value_predictor.sv", "harness": "formal_predictor.sv",
+      "bound": 4, "assertions": 4, "covers": 6, "negative": true,
+      "assertion_names": ["formal_lookup_hit", "formal_prediction_valid", "formal_prediction_value", "formal_confidence"],
+      "cover_names": ["cover_prediction", "cover_saturation", "cover_squash_retained", "cover_disabled_trained", "cover_domain_flush", "cover_other_domain_training"],
+      "failed_assertion": "formal_lookup_hit", "mutation_from": "!train_squashed_i &&", "mutation_to": "1'b1 &&"
+    }
+  ]
+}

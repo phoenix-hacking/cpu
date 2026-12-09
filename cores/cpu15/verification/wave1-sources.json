@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "cpu": 15,
+  "wave": 1,
+  "scope": "standalone_value_prediction_and_validation_components",
+  "top": "cpu15_wave1_uvm_top",
+  "test": "cpu15_wave1_test",
+  "rtl": [
+    "cores/cpu15/rtl/cpu15_value_predictor.sv",
+    "cores/cpu15/rtl/cpu15_value_tracker.sv"
+  ],
+  "verification_sources": [
+    "cores/cpu15/verification/uvm/cpu15_wave1_types_pkg.sv",
+    "cores/cpu15/verification/uvm/cpu15_wave1_if.sv",
+    "cores/cpu15/verification/uvm/cpu15_wave1_uvm_pkg.sv",
+    "cores/cpu15/verification/uvm/cpu15_wave1_uvm_top.sv"
+  ],
+  "coverage_sources": ["cores/cpu15/verification/uvm/cpu15_wave1_uvm_pkg.sv"],
+  "profiles": {
+    "small": {"CPU15_PRED_ENTRIES": 4, "CPU15_THRESHOLD": 1, "CPU15_TRACK_ENTRIES": 2, "CPU15_AGE_W": 3, "ordinary_bins": 200},
+    "standard": {"CPU15_PRED_ENTRIES": 4, "CPU15_THRESHOLD": 2, "CPU15_TRACK_ENTRIES": 4, "CPU15_AGE_W": 4, "ordinary_bins": 200},
+    "larger": {"CPU15_PRED_ENTRIES": 16, "CPU15_THRESHOLD": 3, "CPU15_TRACK_ENTRIES": 4, "CPU15_AGE_W": 4, "ordinary_bins": 212}
+  },
+  "seeds": [1, 42],
+  "mutations": {
+    "squashed-training": {"source": "cores/cpu15/rtl/cpu15_value_predictor.sv", "old": "!train_squashed_i &&", "new": "1'b1 &&", "fatal_id": "CPU15_W1_TRAIN_GATE"},
+    "missing-order-validation": {"source": "cores/cpu15/rtl/cpu15_value_tracker.sv", "old": "order_seen_q[commit_index] && order_legal_q[commit_index]", "new": "1'b1", "fatal_id": "CPU15_W1_VALIDATION_GATE"},
+    "truncated-owner": {"source": "cores/cpu15/rtl/cpu15_value_tracker.sv", "old": "owner_q[i] == value_owner_i", "new": "owner_q[i][7:0] == value_owner_i[7:0]", "fatal_id": "CPU15_W1_OWNER_MATCH"}
+  }
+}

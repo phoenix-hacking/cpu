@@ -1,0 +1,53 @@
+name: CPU15 value prediction foundations
+on:
+  push:
+    paths:
+      - 'cores/cpu15/**'
+      - 'tools/requirements-linux-x86_64.txt'
+      - 'tools/bootstrap-cpu14*.sh'
+      - 'tools/cpu14-inherited-coverage.py'
+      - 'cores/cpu14/verification/formal/bootstrap.sh'
+      - 'cores/cpu14/verification/formal/requirements-linux-x86_64.txt'
+      - 'cores/cpu14/verification/formal/counter_concat_regression.smt2'
+      - 'third_party/accellera/**'
+      - '.github/workflows/cpu15.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wave1:
+    name: Real RTL, independent UVM, exact mutations and bounded formal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install pinned simulation and formal dependencies
+        run: make -C cores/cpu15 bootstrap
+      - name: Check the first-wave evidence boundary
+        run: python3 cores/cpu15/verification/test-wave1.py
+      - name: Execute the complete standalone component qualification
+        run: make -C cores/cpu15 wave1 JOBS=2
+      - name: Independently revalidate the complete published wave archive
+        run: make -C cores/cpu15 validate
+      - name: Preserve all original full-stage obligations
+        run: |
+          make curriculum-check
+          python3 tools/coverage-audit.py --cpu 15
+      - name: Publish component evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cpu15-wave1-evidence
+          if-no-files-found: error
+          path: |
+            cores/cpu15/verification/evidence/
+            cores/cpu15/verification/formal-wave1/evidence.json
+            cores/cpu15/verification/formal-wave1/evidence-run.zip
+      - name: Commit only independently checked generated evidence to the unchanged work branch
+        if: github.ref == 'refs/heads/cpu15-wave1'
+        id: publish
+        run: python3 cores/cpu15/verification/publish-wave1.py

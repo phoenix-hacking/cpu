@@ -1,6 +1,16 @@
 # CPU15 verification plan
 
-**Status: planned requirements and scenarios. No CPU15 DUT, executable stage suite, coverage result, or proof is claimed by this document.** Inherit every applicable CPU01–CPU14 suite; a changed implementation must re-establish the same contract. Unsupported configuration features are excluded explicitly in the manifest, never silently counted as passes.
+**Status: standalone component verification is implemented. All thirteen original CPU15 requirements remain open.** The complete stage still requires the integrated CPU14-derived core and runahead machinery. The normative environment, scenario products, proof obligations and graduation requirements below are unchanged.
+
+## Current standalone evidence scope
+
+The [wave-one environment](verification/wave1-testplan.md) instantiates the production value predictor and prediction tracker in a real Accellera UVM test. A passive pre-edge monitor feeds separate SystemVerilog models: a committed-value history for the predictor and an age-ordered queue for the tracker. Neither model reads internal DUT state or derives its expected result from DUT ready signals. Directed boundaries and deterministic seeded events cover prediction confidence and policy, complete identities, actual/order validation, store barriers, oldest commit, replay selection and cancellation.
+
+The runner uses three finite parameter profiles and seeds 1 and 42. It records actual output comparisons, accepted component events and native covergroup counters. The actual RTL mutation checks remove update-on-squash protection, order validation and complete-owner matching; each must fail its specific independent checker. Accepted results are recorded only in the current source-bound `verification/evidence/wave1.json` and its `verification/evidence/wave1-run.zip`, including the separate bounded-formal receipts. If either output is absent or `make -C cores/cpu15 validate` rejects it, qualification is incomplete. This source description does not claim a passing campaign, coverage closure or proof.
+
+The emitted `transactions` metric is `allocations + commits + predictor_updates`. These are component-interface events, including distinct commit and predictor-training observations, not ISA execution or retirement counts. A tracker store permission result is an additional speculation barrier, not the complete coherent memory visibility decision. Tracker restart metadata does not demonstrate that a real rename checkpoint was restored.
+
+Stage closure still requires integration with CPU14, real prediction ancestry and consumers, the LSQ/coherence ordering oracle, actual store visibility, runahead entry/explore/drain/restore, poison and temporary stores, resource-progress obligations, inherited suites, architectural traces and all four mechanism ablations. The [requirements register](verification/requirements.json) keeps every original requirement open and labels first-wave sources as partial evidence only.
 
 ## Environment and observation
 

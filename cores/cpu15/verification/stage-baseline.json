@@ -1,0 +1,97 @@
+{
+  "commit": "60ebffe74b0cba539dd1f630b38361f8d4be9709",
+  "readme_tail_sha256": "5e07b44b1047dfcef43e1826d798f0f427c7791e06573b94c630e1dab302ddb5",
+  "requirements": [
+    {
+      "id": "CPU15-V001",
+      "required_interactions": [
+        "Cross correct/wrong prediction \u00d7 dependent ALU/branch/address/store \u00d7 validation before/after consumer completion."
+      ],
+      "title": "Force a constant-load prediction to change from 7 to 9 after its consumers execute, including a dependent store."
+    },
+    {
+      "id": "CPU15-V002",
+      "required_interactions": [
+        "Every confidence boundary and table hit/miss/alias/replacement bin; mutate update-on-squash to require failure."
+      ],
+      "title": "Drive confidence through reset, training, saturation, mismatch, replacement, and domain switch."
+    },
+    {
+      "id": "CPU15-V003",
+      "required_interactions": [
+        "Cross value equal/unequal \u00d7 store violation/probe/fence \u00d7 replay reason."
+      ],
+      "title": "Return a value equal to prediction while an older store or coherence probe creates an ordering violation."
+    },
+    {
+      "id": "CPU15-V004",
+      "required_interactions": [
+        "Entry/explore/drain/restore crossed with trigger return and finite response backpressure."
+      ],
+      "title": "Enter runahead with a ROB-head miss; complete the trigger in each controller state."
+    },
+    {
+      "id": "CPU15-V005",
+      "required_interactions": [
+        "Depth 1/2/many \u00d7 consumer kind \u00d7 independent request present/absent; mutate one poison edge."
+      ],
+      "title": "Build chained poisoned address, branch, and arithmetic consumers plus independent loads."
+    },
+    {
+      "id": "CPU15-V006",
+      "required_interactions": [
+        "All byte enables and overlap classes \u00d7 valid/poisoned store data \u00d7 eviction of temporary entry."
+      ],
+      "title": "Execute runahead stores followed by same-address and partial-overlap exploratory loads."
+    },
+    {
+      "id": "CPU15-V007",
+      "required_interactions": [
+        "Empty/near-full/full budgets \u00d7 demand/trigger/exploration arbitration; cover demand progress at maximum exploration pressure."
+      ],
+      "title": "Fill exploration MSHRs and hold responses while the trigger and a demand request need service."
+    },
+    {
+      "id": "CPU15-V008",
+      "required_interactions": [
+        "Pairwise event coincidences plus one all-events case at oldest/younger positions."
+      ],
+      "title": "Overlap a branch recovery, failed value prediction, trap, interrupt, and trigger return."
+    },
+    {
+      "id": "CPU15-V009",
+      "required_interactions": [
+        "Minimum-width counters wrap with old response outstanding; epoch exhaustion invokes specified drain/flush."
+      ],
+      "title": "Reuse predictor, ROB, and physical-register indices after squash and epoch rollover."
+    },
+    {
+      "id": "CPU15-V010",
+      "required_interactions": [
+        "Same PC across domains \u00d7 tag collision \u00d7 enabled/disabled \u00d7 speculative access classification."
+      ],
+      "title": "Switch trust domains after training and request prediction disable through privileged control."
+    },
+    {
+      "id": "CPU15-V011",
+      "required_interactions": [
+        "Every controller state \u00d7 reset with/without outstanding memory \u00d7 delayed pre-reset response."
+      ],
+      "title": "Assert reset during prediction validation, pseudo-retirement, or checkpoint restoration."
+    },
+    {
+      "id": "CPU15-V012",
+      "required_interactions": [
+        "Track useful/late/useless fills, prediction coverage/accuracy, replay count, and every scenario ID exercised."
+      ],
+      "title": "Run four mechanism ablations with identical workloads and inject a missing validation gate."
+    },
+    {
+      "id": "CPU15-G001",
+      "required_interactions": [],
+      "title": "Complete inherited suites and all stage graduation obligations"
+    }
+  ],
+  "schema_version": 1,
+  "verification_tail_sha256": "544abc2202d18bd30a9f7a1a8d17e3afe3434808926b677da82c1bc4dc66b551"
+}

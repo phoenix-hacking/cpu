@@ -8,6 +8,7 @@ module cpu14_qualified_core #(
   parameter int FTQ_ENTRIES=8,IC_WORDS=16,FETCH_SLOTS=4,BACKING_LATENCY=2,
   parameter int OPCACHE_SETS=4,OPCACHE_WAYS=2,
   parameter int BANKS=4,LSQ_ENTRIES=8,AGU_PORTS=2,STORE_DATA_PORTS=1,XLATE_DEPTH=4,
+  parameter int LSQ_SEARCH_PORTS=2,DTLB_PORTS=1,DATA_BANKS=4,DATA_PORTS=1,TRANSPORT_MAX_TAGS=65536,
   parameter bit PREFETCH_ENABLE=1
 )(
   input logic clk_i,rst_ni,input logic[11:0] irq_i,input logic[63:0] time_i,
@@ -85,6 +86,14 @@ module cpu14_qualified_core #(
   fetch_req_t fetch_req;fetch_rsp_t fetch_rsp;
   logic translate_valid,translate_ready,translate_rsp_valid,translate_rsp_ready;
   translate_req_t translate_req;translate_rsp_t translate_rsp;
+  logic service_translate_valid,service_translate_ready,service_translate_rsp_valid,service_translate_rsp_ready;
+  translate_req_t service_translate_req;translate_rsp_t service_translate_rsp;
+  logic search_active;logic[LSQ_ENTRIES-1:0] search_mask;logic[15:0] search_cursor;
+  logic[63:0] search_cycles,search_candidates,search_limited;
+  logic dtlb_lookup,dtlb_fill,dtlb_denied,dtlb_walk;logic[1:0] dtlb_responses;
+  logic[63:0] dtlb_accepted,dtlb_hits,dtlb_misses,dtlb_fills,dtlb_faults,dtlb_port_stalls,dtlb_walk_stalls,dtlb_under_walk,dtlb_flushes;
+  logic[DATA_BANKS-1:0] demand_bank,refill_bank,denied_bank;
+  logic[63:0] data_bank_conflicts,data_bank_reads,data_bank_writes;
   logic data_valid,data_ready,data_rsp_valid,data_rsp_ready,lower_valid,lower_ready,lower_rsp_valid,lower_rsp_ready;
   data_req_t data_req,lower_req;data_rsp_t data_rsp,lower_rsp;
   logic memory_issue,replay_valid;logic[63:0] memory_token,replay_token,replay_pc;
@@ -127,8 +136,8 @@ module cpu14_qualified_core #(
   for(genvar p=0;p<FU_COUNT-1;p++)begin: unit_routing
     assign issue_ready_o[p]=unit_ready[p];assign result_o[p]=unit_result[p];
   end
-  cpu14_memory_pipeline #(.ROB_ENTRIES(ENTRIES),.LSQ_ENTRIES(LSQ_ENTRIES),.AGU_PORTS(AGU_PORTS),
-    .STORE_DATA_PORTS(STORE_DATA_PORTS),.XLATE_DEPTH(XLATE_DEPTH)) lsq(
+  cpu14_memory_pipeline_bounded #(.ROB_ENTRIES(ENTRIES),.LSQ_ENTRIES(LSQ_ENTRIES),.AGU_PORTS(AGU_PORTS),
+    .STORE_DATA_PORTS(STORE_DATA_PORTS),.XLATE_DEPTH(XLATE_DEPTH),.SEARCH_PORTS(LSQ_SEARCH_PORTS)) lsq(
     .clk_i,.rst_ni(core_reset_no),.policy_i(memory_policy_i),.live_i(live_o),.snoop_valid_i,.snoop_addr_i,
     .translate_valid_o(translate_valid),.translate_ready_i(translate_ready),.translate_req_o(translate_req),
     .translate_rsp_valid_i(translate_rsp_valid),.translate_rsp_ready_o(translate_rsp_ready),.translate_rsp_i(translate_rsp),
@@ -136,17 +145,30 @@ module cpu14_qualified_core #(
     .result_o(memory_result_o),.result_ready_i(memory_result_ready_o),.issue_o(memory_issue),.issue_token_o(memory_token),
     .replay_valid_o(replay_valid),.replay_token_o(replay_token),.replay_pc_o(replay_pc),
     .event_o(memory_event_o),.completion_o(memory_completion_o),.replay_o(memory_replay_o),.translation_o(memory_translation_o),.debug_o(lsq_debug),
-    .agu_event_o,.store_data_event_o,.translation_enqueue_o,.translation_accept_o,.cache_accept_o,.capacity_o(memory_capacity_o));
-  cpu11_dcache #(.ENTRIES(ENTRIES),.LINES(CACHE_LINES),.MSHRS(MSHRS)) dcache(
+    .agu_event_o,.store_data_event_o,.translation_enqueue_o,.translation_accept_o,.cache_accept_o,.capacity_o(memory_capacity_o),
+    .search_active_o(search_active),.search_mask_o(search_mask),.search_cursor_o(search_cursor),
+    .search_cycles_o(search_cycles),.search_candidates_o(search_candidates),.search_limited_cycles_o(search_limited));
+  cpu14_banked_dcache #(.ENTRIES(ENTRIES),.LINES(CACHE_LINES),.MSHRS(MSHRS),.DATA_BANKS(DATA_BANKS),.DATA_PORTS(DATA_PORTS)) dcache(
     .clk_i,.rst_ni(core_reset_no),.live_i(live_o),.invalidate_i(cache_invalidate),.snoop_valid_i,.snoop_addr_i,
     .req_valid_i(data_valid),.req_ready_o(data_ready),.req_i(data_req),.rsp_valid_o(data_rsp_valid),.rsp_ready_i(data_rsp_ready),.rsp_o(data_rsp),
     .mem_valid_o(lower_valid),.mem_ready_i(lower_ready),.mem_req_o(lower_req),.mem_rsp_valid_i(lower_rsp_valid),.mem_rsp_ready_o(lower_rsp_ready),.mem_rsp_i(lower_rsp),
-    .hits_o(cache_hits),.misses_o(cache_misses),.merges_o(cache_merges),.stale_o(cache_stale),.occupancy_o(mshr_occupancy),.max_occupancy_o(max_mshr_occupancy));
+    .hits_o(cache_hits),.misses_o(cache_misses),.merges_o(cache_merges),.stale_o(cache_stale),.occupancy_o(mshr_occupancy),.max_occupancy_o(max_mshr_occupancy),
+    .demand_bank_o(demand_bank),.refill_bank_o(refill_bank),.denied_bank_o(denied_bank),
+    .bank_conflicts_o(data_bank_conflicts),.bank_reads_o(data_bank_reads),.bank_writes_o(data_bank_writes));
+  cpu14_dtlb #(.PORTS(DTLB_PORTS)) dtlb(
+    .clk_i,.rst_ni(core_reset_no),.csr_i(csr_state_o),.invalidate_i(invalidate),
+    .req_valid_i(translate_valid),.req_ready_o(translate_ready),.req_i(translate_req),
+    .rsp_valid_o(translate_rsp_valid),.rsp_ready_i(translate_rsp_ready),.rsp_o(translate_rsp),
+    .lower_valid_o(service_translate_valid),.lower_ready_i(service_translate_ready),.lower_req_o(service_translate_req),
+    .lower_rsp_valid_i(service_translate_rsp_valid),.lower_rsp_ready_o(service_translate_rsp_ready),.lower_rsp_i(service_translate_rsp),
+    .lookup_o(dtlb_lookup),.fill_o(dtlb_fill),.port_denied_o(dtlb_denied),.walk_busy_o(dtlb_walk),.response_occupancy_o(dtlb_responses),
+    .accepted_o(dtlb_accepted),.hits_o(dtlb_hits),.misses_o(dtlb_misses),.fills_o(dtlb_fills),.faults_o(dtlb_faults),
+    .port_stalls_o(dtlb_port_stalls),.walk_stalls_o(dtlb_walk_stalls),.hits_under_walk_o(dtlb_under_walk),.context_flushes_o(dtlb_flushes));
   cpu11_service #(.WIDTH(WIDTH),.HART_ID(HART_ID)) service(
     .clk_i,.rst_ni(core_reset_no),.irq_i,.time_i,.fetch_valid_i(fetch_valid),.fetch_ready_o(fetch_ready),.fetch_req_i(fetch_req),
     .fetch_rsp_valid_o(fetch_rsp_valid),.fetch_rsp_ready_i(fetch_rsp_ready),.fetch_rsp_o(fetch_rsp),
-    .translate_valid_i(translate_valid),.translate_ready_o(translate_ready),.translate_req_i(translate_req),
-    .translate_rsp_valid_o(translate_rsp_valid),.translate_rsp_ready_i(translate_rsp_ready),.translate_rsp_o(translate_rsp),
+    .translate_valid_i(service_translate_valid),.translate_ready_o(service_translate_ready),.translate_req_i(service_translate_req),
+    .translate_rsp_valid_o(service_translate_rsp_valid),.translate_rsp_ready_i(service_translate_rsp_ready),.translate_rsp_o(service_translate_rsp),
     .data_valid_i(lower_valid),.data_ready_o(lower_ready),.data_req_i(lower_req),.data_rsp_valid_o(lower_rsp_valid),.data_rsp_ready_i(lower_rsp_ready),.data_rsp_o(lower_rsp),
     .serial_issue_i(issue_o[FU_SERIAL]),.serial_ready_o(issue_ready_o[FU_SERIAL]),.serial_result_o(result_o[FU_SERIAL]),.serial_result_ready_i(result_ready_o[FU_SERIAL]),
     .retire_i(retired),.retire_token_i(retired_token),.retire_o,.retire_token_o,.csr_state_o,.irq_pending_o(irq_pending),.wake_o(wake),.sleep_o(halted_o),.irq_cause_o(irq_cause),
@@ -241,7 +263,7 @@ module cpu14_qualified_core #(
       end
     end
   end
-  cpu14_reset_guard guard(
+  cpu14_reset_guard #(.MAX_TAGS(TRANSPORT_MAX_TAGS)) guard(
     .clk_i,.cold_rst_ni(rst_ni),.quiesce_i,.warm_reset_i,.occupied_i(occupied_o),.external_coherent_idle_i,
     .admission_stop_o,.local_rst_no(core_reset_no),.quiescent_o,.reset_done_o(warm_reset_done_o),
     .core_req_valid_i(core_req_valid),.core_req_ready_o(core_req_ready),.core_req_i(core_req),
@@ -253,7 +275,9 @@ module cpu14_qualified_core #(
     .warm_resets_o(reset_debug_o.warm_resets),.allocated_tags_o(reset_debug_o.allocated_tags));
   logic unused_observations;
   always_comb begin
-    unused_observations=^{translations,prefetch_drops,fused_owner};
+    unused_observations=^{translations,prefetch_drops,fused_owner,search_active,search_mask,search_cursor,search_cycles,search_candidates,search_limited,
+      dtlb_lookup,dtlb_fill,dtlb_denied,dtlb_walk,dtlb_responses,dtlb_accepted,dtlb_hits,dtlb_misses,dtlb_fills,dtlb_faults,dtlb_port_stalls,dtlb_walk_stalls,dtlb_under_walk,dtlb_flushes,
+      demand_bank,refill_bank,denied_bank,data_bank_conflicts,data_bank_reads,data_bank_writes};
     for(int p=0;p<FU_COUNT-1;p++)unused_observations^=^unit_owner[p];
     for(int i=0;i<32;i++)unused_observations^=^{x_snapshot[i],f_snapshot[i]};
   end

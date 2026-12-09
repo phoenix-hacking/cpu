@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "cpu": 14,
+  "wave": 3,
+  "scope": "Exact-access CPU14 translation ownership, context invalidation and one/two-port lookup/fill admission.",
+  "evidence_inputs": [
+    "tools/cpu14-wave3.py"
+  ],
+  "coverage_sources": [],
+  "wave_milestones": [
+    "CPU14-V010-exact-access-DTLB"
+  ],
+  "tiers": {
+    "entries2-ports1": {
+      "group": "memory",
+      "top": "cpu14_dtlb_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu14/tb/cpu14_dtlb_tb.sv"
+      ],
+      "parameters": {
+        "ENTRIES": 2,
+        "PORTS": 1
+      },
+      "marker": "CPU14_DTLB_PASS",
+      "exact": {
+        "entries": 2,
+        "ports": 1,
+        "cells": 24,
+        "faults": 2,
+        "collisions": 1
+      },
+      "minimum": {
+        "checks": 1,
+        "under_walk": 1
+      }
+    },
+    "entries2-ports2": {
+      "group": "memory",
+      "top": "cpu14_dtlb_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu14/tb/cpu14_dtlb_tb.sv"
+      ],
+      "parameters": {
+        "ENTRIES": 2,
+        "PORTS": 2
+      },
+      "marker": "CPU14_DTLB_PASS",
+      "exact": {
+        "entries": 2,
+        "ports": 2,
+        "cells": 24,
+        "faults": 2,
+        "collisions": 0
+      },
+      "minimum": {
+        "checks": 1,
+        "under_walk": 2
+      }
+    },
+    "entries8-ports1": {
+      "group": "memory",
+      "top": "cpu14_dtlb_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu14/tb/cpu14_dtlb_tb.sv"
+      ],
+      "parameters": {
+        "ENTRIES": 8,
+        "PORTS": 1
+      },
+      "marker": "CPU14_DTLB_PASS",
+      "exact": {
+        "entries": 8,
+        "ports": 1,
+        "cells": 24,
+        "faults": 2,
+        "collisions": 1
+      },
+      "minimum": {
+        "checks": 1,
+        "under_walk": 1
+      }
+    },
+    "entries8-ports2": {
+      "group": "memory",
+      "top": "cpu14_dtlb_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu14/tb/cpu14_dtlb_tb.sv"
+      ],
+      "parameters": {
+        "ENTRIES": 8,
+        "PORTS": 2
+      },
+      "marker": "CPU14_DTLB_PASS",
+      "exact": {
+        "entries": 8,
+        "ports": 2,
+        "cells": 24,
+        "faults": 2,
+        "collisions": 0
+      },
+      "minimum": {
+        "checks": 1,
+        "under_walk": 2
+      }
+    }
+  },
+  "runs": [
+    {
+      "name": "entries2-ports1-seed1",
+      "tier": "entries2-ports1",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "entries2-ports1-seed42",
+      "tier": "entries2-ports1",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "entries2-ports1-value-negative",
+      "tier": "entries2-ports1",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_VALUE"
+      ],
+      "fatal_id": "CPU14_DTLB_PA_ORACLE"
+    },
+    {
+      "name": "entries2-ports1-owner-negative",
+      "tier": "entries2-ports1",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_OWNER"
+      ],
+      "fatal_id": "CPU14_DTLB_OWNER_ORACLE"
+    },
+    {
+      "name": "entries2-ports2-seed1",
+      "tier": "entries2-ports2",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "entries2-ports2-seed42",
+      "tier": "entries2-ports2",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "entries2-ports2-value-negative",
+      "tier": "entries2-ports2",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_VALUE"
+      ],
+      "fatal_id": "CPU14_DTLB_PA_ORACLE"
+    },
+    {
+      "name": "entries2-ports2-owner-negative",
+      "tier": "entries2-ports2",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_OWNER"
+      ],
+      "fatal_id": "CPU14_DTLB_OWNER_ORACLE"
+    },
+    {
+      "name": "entries8-ports1-seed1",
+      "tier": "entries8-ports1",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "entries8-ports1-seed42",
+      "tier": "entries8-ports1",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "entries8-ports1-value-negative",
+      "tier": "entries8-ports1",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_VALUE"
+      ],
+      "fatal_id": "CPU14_DTLB_PA_ORACLE"
+    },
+    {
+      "name": "entries8-ports1-owner-negative",
+      "tier": "entries8-ports1",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_OWNER"
+      ],
+      "fatal_id": "CPU14_DTLB_OWNER_ORACLE"
+    },
+    {
+      "name": "entries8-ports2-seed1",
+      "tier": "entries8-ports2",
+      "seed": 1,
+      "arguments": []
+    },
+    {
+      "name": "entries8-ports2-seed42",
+      "tier": "entries8-ports2",
+      "seed": 42,
+      "arguments": []
+    },
+    {
+      "name": "entries8-ports2-value-negative",
+      "tier": "entries8-ports2",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_VALUE"
+      ],
+      "fatal_id": "CPU14_DTLB_PA_ORACLE"
+    },
+    {
+      "name": "entries8-ports2-owner-negative",
+      "tier": "entries8-ports2",
+      "seed": 1,
+      "arguments": [
+        "+MUTATE_OWNER"
+      ],
+      "fatal_id": "CPU14_DTLB_OWNER_ORACLE"
+    }
+  ],
+  "lint": [
+    {
+      "name": "entries2-ports1",
+      "top": "cpu14_dtlb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv"
+      ],
+      "parameters": {
+        "ENTRIES": 2,
+        "PORTS": 1
+      },
+      "scope": "Exact-access DTLB leaf; package-only unused parameters suppressed; other warnings fatal."
+    },
+    {
+      "name": "entries2-ports2",
+      "top": "cpu14_dtlb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv"
+      ],
+      "parameters": {
+        "ENTRIES": 2,
+        "PORTS": 2
+      },
+      "scope": "Exact-access DTLB leaf; package-only unused parameters suppressed; other warnings fatal."
+    },
+    {
+      "name": "entries8-ports1",
+      "top": "cpu14_dtlb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv"
+      ],
+      "parameters": {
+        "ENTRIES": 8,
+        "PORTS": 1
+      },
+      "scope": "Exact-access DTLB leaf; package-only unused parameters suppressed; other warnings fatal."
+    },
+    {
+      "name": "entries8-ports2",
+      "top": "cpu14_dtlb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv"
+      ],
+      "parameters": {
+        "ENTRIES": 8,
+        "PORTS": 2
+      },
+      "scope": "Exact-access DTLB leaf; package-only unused parameters suppressed; other warnings fatal."
+    }
+  ]
+}

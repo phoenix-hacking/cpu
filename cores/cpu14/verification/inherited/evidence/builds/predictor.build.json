@@ -1,0 +1,96 @@
+{
+  "binary": "build/cpu14-inherited/bin/predictor/Vcpu12_predictor_tb",
+  "binary_sha256": "5856338df267551c335a3908232ac2a6199f0e02b3bb1fbd2d912fe1f1d6f34b",
+  "build_fingerprint": "b677f65670bde6a6f2dc29eaf9227b06bf7a4c4df84e5e4329489c644ed0d7f4",
+  "built_at": "2026-12-09T02:41:19.823905+00:00",
+  "generation_command": [
+    "/workspace/scratch/91f039815d4e/cpu/.tools/python/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--output-split-cfuncs",
+    "500",
+    "--timing",
+    "--assert",
+    "-j",
+    "1",
+    "--output-groups",
+    "16",
+    "--output-groups-size",
+    "8388608",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "cores/cpu07/rtl/cpu07_pkg.sv",
+    "cores/cpu12/rtl/cpu12_pkg.sv",
+    "cores/cpu12/rtl/cpu12_predictor.sv",
+    "cores/cpu12/tb/cpu12_predictor_tb.sv",
+    "--top-module",
+    "cpu12_predictor_tb",
+    "--Mdir",
+    "build/cpu14-inherited/generated/predictor",
+    "-o",
+    "/workspace/scratch/91f039815d4e/cpu/build/cpu14-inherited/bin/predictor/Vcpu12_predictor_tb"
+  ],
+  "generation_log": "build/cpu14-inherited/build-logs/predictor-generate.log",
+  "generation_log_sha256": "f5af693cea523a863363170029ea4e521a43aa9faae04bc60f94fdaf91ecf325",
+  "inputs": {
+    "configuration": {
+      "assets": [],
+      "binary": "cpu13_predictor",
+      "build_group": "predictor",
+      "exact": {
+        "backing_context": 1,
+        "counter_mask": 255,
+        "indirect": 8,
+        "provider_mask": 15,
+        "ras": 144,
+        "ras_cross_mask": 68719476735,
+        "saved_context": 64
+      },
+      "mapped_actual_path": "unchanged_isolated_component",
+      "marker": "CPU12_PREDICTOR_PASS",
+      "minimum": {
+        "checks": 1802,
+        "metadata": 434
+      },
+      "profile_instances": 0,
+      "sources": [
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu12/rtl/cpu12_predictor.sv",
+        "cores/cpu12/tb/cpu12_predictor_tb.sv"
+      ],
+      "top": "cpu12_predictor_tb"
+    },
+    "origin_sha256": "16040d146efd2e2809684f6596cb76d1c4db76490f7f34e4a4f5521330fb1064",
+    "source_hashes": {
+      "cores/cpu07/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+      "cores/cpu12/rtl/cpu12_pkg.sv": "46b1a45a1b3268bdd251275c67df53359018848348c4f7ab3dec0b6d62abbdfa",
+      "cores/cpu12/rtl/cpu12_predictor.sv": "5d6cb9f86decfcd71e849b4b06410e372252f2e35b526beb3d32d4b449bc64fa",
+      "cores/cpu12/tb/cpu12_predictor_tb.sv": "597e2b8ec09e6e662c6ab79f3e0eb04adffb0cbe48688fe20a066d35a27ad21e"
+    },
+    "tool": {
+      "path": ".tools/python/verilator/bin/verilator",
+      "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+      "version": "Verilator 5.054 2026-11-01 rev v5.054"
+    }
+  },
+  "link_command": [
+    "make",
+    "-C",
+    "/workspace/scratch/91f039815d4e/cpu/build/cpu14-inherited/generated/predictor",
+    "-f",
+    "Vcpu12_predictor_tb.mk",
+    "-j",
+    "1",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=--param=ggc-min-expand=10 --param=ggc-min-heapsize=32768"
+  ],
+  "link_log": "build/cpu14-inherited/build-logs/predictor-link.log",
+  "link_log_sha256": "837db9eea8b5b911a931036a182f9d3f06c0f80be15bd65be26c2b1e1813618b",
+  "schema_version": 1,
+  "status": "built"
+}

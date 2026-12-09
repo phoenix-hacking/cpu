@@ -1,0 +1,100 @@
+{
+  "binary": "build/cpu14-inherited/bin/cache/Vcpu11_cache_tb",
+  "binary_sha256": "41b7d1327da65b775fed7d1636bc7cf0c0e083d8ba1e3e657bd8c4edfad20576",
+  "build_fingerprint": "f759bc05a7ddf6afa32193f539bf80550c7d4632d3345570dda6d168f14d287a",
+  "built_at": "2026-12-09T02:39:22.936668+00:00",
+  "generation_command": [
+    "/workspace/scratch/91f039815d4e/cpu/.tools/python/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--output-split-cfuncs",
+    "500",
+    "--timing",
+    "--assert",
+    "-j",
+    "1",
+    "--output-groups",
+    "16",
+    "--output-groups-size",
+    "8388608",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "cores/cpu05/rtl/cpu05_pkg.sv",
+    "cores/cpu08/rtl/cpu08_pkg.sv",
+    "cores/cpu11/rtl/cpu11_pkg.sv",
+    "cores/cpu11/rtl/cpu11_dcache.sv",
+    "cores/cpu11/tb/cpu11_cache_tb.sv",
+    "--top-module",
+    "cpu11_cache_tb",
+    "--Mdir",
+    "build/cpu14-inherited/generated/cache",
+    "-o",
+    "/workspace/scratch/91f039815d4e/cpu/build/cpu14-inherited/bin/cache/Vcpu11_cache_tb"
+  ],
+  "generation_log": "build/cpu14-inherited/build-logs/cache-generate.log",
+  "generation_log_sha256": "e0d66715c04c9bb54b619c699d61a5a3476b65880c79fca9f3cbd39d9b2eb3fb",
+  "inputs": {
+    "configuration": {
+      "assets": [],
+      "binary": "cpu13_cache",
+      "build_group": "cache",
+      "exact": {
+        "generations": 8,
+        "resets": 2,
+        "write_races": 8
+      },
+      "mapped_actual_path": "unchanged_isolated_component",
+      "marker": "CPU11_CACHE_PASS",
+      "minimum": {
+        "checks": 1,
+        "errors": 1,
+        "held": 1,
+        "hit_under_miss": 1,
+        "merge": 1,
+        "partial_kill": 1,
+        "pressure": 1
+      },
+      "profile_instances": 0,
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/tb/cpu11_cache_tb.sv"
+      ],
+      "top": "cpu11_cache_tb"
+    },
+    "origin_sha256": "16040d146efd2e2809684f6596cb76d1c4db76490f7f34e4a4f5521330fb1064",
+    "source_hashes": {
+      "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+      "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+      "cores/cpu11/rtl/cpu11_dcache.sv": "c17bd0c43a2f8fa1e04ab00b61db9aebe77ef8a8c597bbaebf2a653c83c66da4",
+      "cores/cpu11/rtl/cpu11_pkg.sv": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4",
+      "cores/cpu11/tb/cpu11_cache_tb.sv": "099e92d196dc3458d089c05eafd8f560fb2abc12639388426808a7222f8e870a"
+    },
+    "tool": {
+      "path": ".tools/python/verilator/bin/verilator",
+      "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+      "version": "Verilator 5.054 2026-11-01 rev v5.054"
+    }
+  },
+  "link_command": [
+    "make",
+    "-C",
+    "/workspace/scratch/91f039815d4e/cpu/build/cpu14-inherited/generated/cache",
+    "-f",
+    "Vcpu11_cache_tb.mk",
+    "-j",
+    "1",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=--param=ggc-min-expand=10 --param=ggc-min-heapsize=32768"
+  ],
+  "link_log": "build/cpu14-inherited/build-logs/cache-link.log",
+  "link_log_sha256": "67cf6cdbb5d2142428d6dc187d62513d196ea3ef81cab80b3b9070b9669c4cfb",
+  "schema_version": 1,
+  "status": "built"
+}

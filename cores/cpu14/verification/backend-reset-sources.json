@@ -311,6 +311,68 @@
         "RECYCLE": 1
       },
       "closure_kind": "recycle"
+    },
+    "chain": {
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+        "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+        "cores/cpu14/verification/uvm/cpu14_qualification_if.sv",
+        "cores/cpu14/tb/cpu14_qualification_fabric_monitor.sv",
+        "cores/cpu14/tb/cpu14_closure_backend_harness.sv",
+        "cores/cpu14/tb/cpu14_closure_chain_tb.sv"
+      ],
+      "top": "cpu14_closure_chain_tb",
+      "parameters": {},
+      "group": "backend",
+      "closure_kind": "chain",
+      "marker": "CPU14_CLOSURE_CHAIN_PASS",
+      "exact": {},
+      "minimum": {
+        "checks": 1
+      }
+    },
+    "prediction-recovery": {
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+        "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+        "cores/cpu14/verification/uvm/cpu14_qualification_if.sv",
+        "cores/cpu14/tb/cpu14_qualification_fabric_monitor.sv",
+        "cores/cpu14/tb/cpu14_closure_backend_harness.sv",
+        "cores/cpu14/tb/cpu14_closure_prediction_recovery_tb.sv"
+      ],
+      "top": "cpu14_closure_prediction_recovery_tb",
+      "parameters": {},
+      "group": "backend",
+      "closure_kind": "prediction_recovery",
+      "marker": "CPU14_CLOSURE_PREDICTION_RECOVERY_PASS",
+      "exact": {
+        "cases": 6
+      },
+      "minimum": {
+        "checks": 1
+      }
     }
   },
   "runs": [
@@ -798,6 +860,246 @@
         "+MUTATE_PROVIDER_ACK"
       ],
       "fatal_id": "CPU14_CLOSURE_PROVIDER_BARRIER"
+    },
+    {
+      "name": "chain-centralized-1",
+      "tier": "chain",
+      "seed": 1,
+      "arguments": [
+        "+MODE=0",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=2",
+        "+STEERING=0",
+        "+WRITE_PORTS=2"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "chain-centralized-42",
+      "tier": "chain",
+      "seed": 42,
+      "arguments": [
+        "+MODE=0",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=2",
+        "+STEERING=0",
+        "+WRITE_PORTS=2"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "chain-banked-1",
+      "tier": "chain",
+      "seed": 1,
+      "arguments": [
+        "+MODE=1",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+STEERING=0",
+        "+WRITE_PORTS=1"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "chain-banked-42",
+      "tier": "chain",
+      "seed": 42,
+      "arguments": [
+        "+MODE=1",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+STEERING=0",
+        "+WRITE_PORTS=1"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "chain-cluster-balance-1",
+      "tier": "chain",
+      "seed": 1,
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+STEERING=0",
+        "+WRITE_PORTS=1"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "chain-cluster-balance-42",
+      "tier": "chain",
+      "seed": 42,
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+STEERING=0",
+        "+WRITE_PORTS=1"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "chain-cluster-locality-1",
+      "tier": "chain",
+      "seed": 1,
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=3",
+        "+STEERING=1",
+        "+WRITE_PORTS=2"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "chain-cluster-locality-42",
+      "tier": "chain",
+      "seed": 42,
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=3",
+        "+STEERING=1",
+        "+WRITE_PORTS=2"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "prediction-recovery-centralized-1",
+      "tier": "prediction-recovery",
+      "seed": 1,
+      "arguments": [
+        "+MODE=0",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=2",
+        "+STEERING=0",
+        "+WRITE_PORTS=2"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "prediction-recovery-centralized-42",
+      "tier": "prediction-recovery",
+      "seed": 42,
+      "arguments": [
+        "+MODE=0",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=2",
+        "+STEERING=0",
+        "+WRITE_PORTS=2"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "prediction-recovery-banked-1",
+      "tier": "prediction-recovery",
+      "seed": 1,
+      "arguments": [
+        "+MODE=1",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+STEERING=0",
+        "+WRITE_PORTS=1"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "prediction-recovery-banked-42",
+      "tier": "prediction-recovery",
+      "seed": 42,
+      "arguments": [
+        "+MODE=1",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+STEERING=0",
+        "+WRITE_PORTS=1"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "prediction-recovery-cluster-balance-1",
+      "tier": "prediction-recovery",
+      "seed": 1,
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+STEERING=0",
+        "+WRITE_PORTS=1"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "prediction-recovery-cluster-balance-42",
+      "tier": "prediction-recovery",
+      "seed": 42,
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+STEERING=0",
+        "+WRITE_PORTS=1"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "prediction-recovery-cluster-locality-1",
+      "tier": "prediction-recovery",
+      "seed": 1,
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=3",
+        "+STEERING=1",
+        "+WRITE_PORTS=2"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "prediction-recovery-cluster-locality-42",
+      "tier": "prediction-recovery",
+      "seed": 42,
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=3",
+        "+STEERING=1",
+        "+WRITE_PORTS=2"
+      ],
+      "timeout_seconds": 600
     }
   ],
   "lint": [

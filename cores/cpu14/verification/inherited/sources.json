@@ -80347,7 +80347,8 @@
     "ablation-ftq2-pf0": {
       "assets": [
         "cores/cpu05/verification/vectors/fp/*",
-        "cores/cpu05/verification/generate-fp-vectors.py"
+        "cores/cpu05/verification/generate-fp-vectors.py",
+        "tools/cpu14-inherited-optimized.py"
       ],
       "binary": "cpu13_ablation_ftq2_pf0",
       "build_group": "ablation-ftq2-pf0",
@@ -80357,6 +80358,7 @@
         "prefetch": 0,
         "tests": 48
       },
+      "host_recipe": "core-hot-o1-slow-o0-v1",
       "mapped_actual_path": "qualified_core",
       "marker": "CPU12_ABLATION_PASS",
       "minimum": {
@@ -80423,7 +80425,8 @@
     "ablation-ftq2-pf1": {
       "assets": [
         "cores/cpu05/verification/vectors/fp/*",
-        "cores/cpu05/verification/generate-fp-vectors.py"
+        "cores/cpu05/verification/generate-fp-vectors.py",
+        "tools/cpu14-inherited-optimized.py"
       ],
       "binary": "cpu13_ablation_ftq2_pf1",
       "build_group": "ablation-ftq2-pf1",
@@ -80433,6 +80436,7 @@
         "prefetch": 1,
         "tests": 48
       },
+      "host_recipe": "core-hot-o1-slow-o0-v1",
       "mapped_actual_path": "qualified_core",
       "marker": "CPU12_ABLATION_PASS",
       "minimum": {
@@ -80499,7 +80503,8 @@
     "ablation-ftq8-pf0": {
       "assets": [
         "cores/cpu05/verification/vectors/fp/*",
-        "cores/cpu05/verification/generate-fp-vectors.py"
+        "cores/cpu05/verification/generate-fp-vectors.py",
+        "tools/cpu14-inherited-optimized.py"
       ],
       "binary": "cpu13_ablation_ftq8_pf0",
       "build_group": "ablation-ftq8-pf0",
@@ -80509,6 +80514,7 @@
         "prefetch": 0,
         "tests": 48
       },
+      "host_recipe": "core-hot-o1-slow-o0-v1",
       "mapped_actual_path": "qualified_core",
       "marker": "CPU12_ABLATION_PASS",
       "minimum": {
@@ -80575,7 +80581,8 @@
     "ablation-ftq8-pf1": {
       "assets": [
         "cores/cpu05/verification/vectors/fp/*",
-        "cores/cpu05/verification/generate-fp-vectors.py"
+        "cores/cpu05/verification/generate-fp-vectors.py",
+        "tools/cpu14-inherited-optimized.py"
       ],
       "binary": "cpu13_ablation_ftq8_pf1",
       "build_group": "ablation-ftq8-pf1",
@@ -80585,6 +80592,7 @@
         "prefetch": 1,
         "tests": 48
       },
+      "host_recipe": "core-hot-o1-slow-o0-v1",
       "mapped_actual_path": "qualified_core",
       "marker": "CPU12_ABLATION_PASS",
       "minimum": {
@@ -80723,7 +80731,8 @@
     "capacity": {
       "assets": [
         "cores/cpu05/verification/vectors/fp/*",
-        "cores/cpu05/verification/generate-fp-vectors.py"
+        "cores/cpu05/verification/generate-fp-vectors.py",
+        "tools/cpu14-inherited-optimized.py"
       ],
       "binary": "cpu13_capacity",
       "build_group": "capacity",
@@ -80732,6 +80741,7 @@
         "csr_checks": 48,
         "tests": 48
       },
+      "host_recipe": "core-hot-o1-slow-o0-v1",
       "mapped_actual_path": "qualified_core",
       "marker": "CPU13_CAPACITY_PASS",
       "minimum": {
@@ -80793,7 +80803,8 @@
     "context": {
       "assets": [
         "cores/cpu05/verification/vectors/fp/*",
-        "cores/cpu05/verification/generate-fp-vectors.py"
+        "cores/cpu05/verification/generate-fp-vectors.py",
+        "tools/cpu14-inherited-optimized.py"
       ],
       "binary": "cpu13_context",
       "build_group": "context",
@@ -80803,6 +80814,7 @@
         "fault_cells": 96,
         "hot_cases": 56
       },
+      "host_recipe": "core-hot-o1-slow-o0-v1",
       "mapped_actual_path": "qualified_core",
       "marker": "CPU13_CONTEXT_PASS",
       "minimum": {
@@ -80861,7 +80873,8 @@
     "decode-ablation": {
       "assets": [
         "cores/cpu05/verification/vectors/fp/*",
-        "cores/cpu05/verification/generate-fp-vectors.py"
+        "cores/cpu05/verification/generate-fp-vectors.py",
+        "tools/cpu14-inherited-optimized.py"
       ],
       "binary": "cpu13_decode_ablation",
       "build_group": "decode-ablation",
@@ -80870,6 +80883,7 @@
         "csr_checks": 160,
         "tests": 160
       },
+      "host_recipe": "core-hot-o1-slow-o0-v1",
       "mapped_actual_path": "qualified_core",
       "marker": "CPU13_ABLATION_PASS",
       "minimum": {
@@ -80933,7 +80947,8 @@
     "fast": {
       "assets": [
         "cores/cpu05/verification/vectors/fp/*",
-        "cores/cpu05/verification/generate-fp-vectors.py"
+        "cores/cpu05/verification/generate-fp-vectors.py",
+        "tools/cpu14-inherited-optimized.py"
       ],
       "binary": "cpu13_fast",
       "build_group": "fast",
@@ -80941,6 +80956,7 @@
         "stage": 13,
         "tests": 75
       },
+      "host_recipe": "core-hot-o1-slow-o0-v1",
       "mapped_actual_path": "qualified_core",
       "marker": "CPU11_FULLCORE_PASS",
       "minimum": {
@@ -81031,9 +81047,13 @@
       "top": "cpu13_frontend_tb"
     },
     "frontend-matrix": {
-      "assets": [],
+      "assets": [
+        "tools/cpu14-inherited-frontend-matrix.py",
+        "tools/cpu14-inherited-optimized.py"
+      ],
       "binary": "cpu13_frontend_matrix",
       "build_group": "frontend-matrix",
+      "host_recipe": "frontend-matrix-hot-o1-slow-o0-v1",
       "mapped_actual_path": "unchanged_isolated_component",
       "marker": "CPU12_MATRIX_PASS",
       "minimum": {
@@ -81441,7 +81461,8 @@
     "inherited": {
       "assets": [
         "cores/cpu05/verification/vectors/fp/*",
-        "cores/cpu05/verification/generate-fp-vectors.py"
+        "cores/cpu05/verification/generate-fp-vectors.py",
+        "tools/cpu14-inherited-optimized.py"
       ],
       "binary": "cpu13_inherited",
       "build_group": "fast",
@@ -81449,6 +81470,7 @@
         "stage": 13,
         "tests": 23
       },
+      "host_recipe": "core-hot-o1-slow-o0-v1",
       "mapped_actual_path": "qualified_core",
       "marker": "CPU11_FULLCORE_PASS",
       "minimum": {
@@ -81658,7 +81680,8 @@
     "smp": {
       "assets": [
         "cores/cpu05/verification/vectors/fp/*",
-        "cores/cpu05/verification/generate-fp-vectors.py"
+        "cores/cpu05/verification/generate-fp-vectors.py",
+        "tools/cpu14-inherited-optimized.py"
       ],
       "binary": "cpu13_smp",
       "build_group": "smp",
@@ -81667,6 +81690,7 @@
         "programs": 1,
         "stage": 13
       },
+      "host_recipe": "core-hot-o1-slow-o0-v1",
       "mapped_actual_path": "qualified_core",
       "marker": "CPU11_SMP_PASS",
       "minimum": {
@@ -81744,7 +81768,8 @@
     "soc": {
       "assets": [
         "cores/cpu05/verification/vectors/fp/*",
-        "cores/cpu05/verification/generate-fp-vectors.py"
+        "cores/cpu05/verification/generate-fp-vectors.py",
+        "tools/cpu14-inherited-optimized.py"
       ],
       "binary": "cpu13_soc",
       "build_group": "soc",
@@ -81755,6 +81780,7 @@
         "stage": 13,
         "traps": 0
       },
+      "host_recipe": "core-hot-o1-slow-o0-v1",
       "mapped_actual_path": "qualified_core",
       "marker": "CPU11_SOC_PASS",
       "minimum": {
@@ -81921,10 +81947,12 @@
     "uvm": {
       "assets": [
         "cores/cpu05/verification/vectors/fp/*",
-        "cores/cpu05/verification/generate-fp-vectors.py"
+        "cores/cpu05/verification/generate-fp-vectors.py",
+        "tools/cpu14-inherited-optimized.py"
       ],
       "binary": "cpu13_uvm",
       "build_group": "uvm",
+      "host_recipe": "uvm-hot-o1-slow-o0-v1",
       "mapped_actual_path": "qualified_core",
       "marker": "CPU13_CHECKED",
       "minimum": {

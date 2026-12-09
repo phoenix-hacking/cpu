@@ -150,6 +150,14 @@ def audit(cpu: int, strict_evidence: bool) -> dict:
 
 
 def check_bin_closure(cpu: int) -> None:
+    if cpu == 14:
+        # CPU14's complete native and inherited databases are archived with
+        # their receipts. A clean checkout must not require old build paths.
+        spec = importlib.util.spec_from_file_location('finish_cpu14_archive', ROOT / 'tools/finish-cpu14.py')
+        finish = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(finish)
+        finish.check()
+        return
     directory = ROOT / ("build" if cpu == 1 else f"build/cpu{cpu:02d}")
     record = json.loads((directory / "results/summary.json").read_text())
     coverage = record.get("functional_coverage", {})

@@ -28,9 +28,19 @@ for r in records:
             errors.append(f"{r['id']}: {field} must stay inside its own CPU folder")
     if r["rtl_status"] == "implemented":
         for relative in (f"rtl/{r['id']}_core.sv", f"tb/{r['id']}_tb.sv",
-                         f"verification/uvm/{r['id']}_uvm_top.sv", "Makefile"):
+                         "Makefile"):
             if not (root / owner / relative).is_file():
                 errors.append(f"{r['id']}: missing CPU-local implementation file {relative}")
+        # A stage may retain an earlier top while qualifying a named later
+        # implementation. Validate its actual declared UVM module, rather than
+        # requiring an unused convention-named wrapper to satisfy metadata.
+        uvm_source = Path(r.get("uvm_top_source", str(owner / f"verification/uvm/{r['id']}_uvm_top.sv")))
+        uvm_top = r.get("uvm_simulation_top", r['id'] + '_uvm_top')
+        if not uvm_source.is_relative_to(owner) or not (root / uvm_source).is_file():
+            errors.append(f"{r['id']}: UVM top source must exist inside its own CPU folder")
+        elif not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", uvm_top) or not re.search(
+                r"\bmodule\s+" + re.escape(uvm_top) + r"\b", (root / uvm_source).read_text()):
+            errors.append(f"{r['id']}: declared UVM module is absent from its source")
         for field in ("implementation_contract", "execution_evidence", "validation_report"):
             path = r.get(field, "")
             if not path or not Path(path).is_relative_to(owner) or not (root / path).is_file():

@@ -45,11 +45,39 @@ scenario and oracle while removing a fixed translation-pipeline timing guess.
 After the pinned CPU14 wave-three bootstrap, run:
 
 ```sh
+export VERILATOR_SOLVER="$PWD/.tools/python/bin/z3 --in"
 python3 tools/test-cpu14-inherited.py
-python3 tools/cpu14-inherited.py regress --jobs 1 --resume
+python3 tools/cpu14-inherited-frontend-matrix.py regress --jobs 1 --resume
 python3 tools/cpu14-inherited.py archive
 python3 tools/cpu14-inherited.py validate-archive
 ```
+
+The root Makefile supplies the same solver setting. Direct Python invocations
+must retain it because native UVM constrained randomization invokes the pinned
+solver. Use `cpu14-inherited-optimized.py` to build the UVM tier once, then execute
+its four profiles independently with
+`run --tier uvm --profile N --adapter-controls --resume`. Each run has a
+unique log, receipt and counter vector. Collect those products, the shared
+template, and the verified binary/build receipt before the aggregate `archive`
+operation. Build and run the separate width supplement through
+`tools/cpu14-inherited-optimized.py --width`; its source and evidence remain
+separate from the canonical campaign. Its archive and union operations use
+`tools/cpu14-inherited-width.py`.
+
+The source-bound `uvm-hot-o1-slow-o0-v1` and `core-hot-o1-slow-o0-v1` host recipes
+compile generated hot C++ with `-O1` and generated slow C++ with `-O0` for the
+actual complete-core tiers. They preserve every assertion, coverage counter,
+instruction, seed and oracle gate. The companion entrypoint
+rechecks source and binary identity before and after every outcome. Results from
+a previous host recipe must be re-executed against the new binary and cannot be
+relabeled.
+
+The complete campaign entrypoint additionally applies the separately declared
+`frontend-matrix-hot-o1-slow-o0-v1` recipe to the unchanged isolated frontend
+matrix. It preserves all 64 original outcomes, including their original native
+deadlines and cell requirements. Its companion validates a generated-object
+source/recipe stamp before reuse. Other isolated component and standalone
+backend configurations keep their original host options.
 
 The adapter generator and manifest command are preparation operations. Do not
 regenerate or edit compiled canonical inputs while collecting evidence. A build
@@ -58,6 +86,14 @@ source tree, binary hash, and native build commands. Each outcome records its
 exact command, native exit status, log, observations, original contract identity,
 build identity, and checker hashes. An existing binary or result is reused only
 after those identities are checked.
+
+When deliberately regenerating the manifests before a new campaign, run
+`python3 tools/cpu14-inherited-optimized.py prepare-all-core` after canonical and
+width manifest preparation so the declared host recipes and source assets are
+restored before compilation. Follow it with
+`python3 tools/cpu14-inherited-frontend-matrix.py prepare` for the isolated
+frontend matrix. Generated objects from another complete-core host recipe must
+be removed or moved aside before the new build.
 
 ## Full native coverage archive
 
@@ -80,3 +116,12 @@ Archive-only validation reads committed logs, receipts, build input hashes and
 encoded raw databases. It does not require generated binaries or the build
 folder. These receipts are reproducibility bookkeeping, not cryptographic
 attestations or a claim of universal processor correctness.
+
+After both the complete canonical archive and the width archive exist, run
+`python3 tools/cpu14-inherited-build-archive.py prepare` before removing the build
+directories. This separate helper preserves each raw generation and link log
+under the campaign's `evidence/build-logs/` directory without changing an
+executor or an existing build receipt. Its default `validate` action checks the
+exact recorded commands, source bytes, pinned UVM archive contents and raw log
+hashes with the generated binaries and installed tools absent. Relocation changes
+only the recorded checkout prefix; flags and input filenames remain exact.

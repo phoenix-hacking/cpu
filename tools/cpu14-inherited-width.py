@@ -71,9 +71,7 @@ def validate_archive():
             if summary['functional'][ir.PROFILES[p]][kind]!=wanted:raise ir.EvidenceError('width archive functional bins changed')
     return summary
 
-def union():
-    canonical=ir.read(CANONICAL/'evidence/summary.json')
-    supplemental=validate_archive()
+def compute_union(canonical,supplemental):
     result={'schema_version':1,'cpu':14,'canonical_summary_sha256':ir.sha(CANONICAL/'evidence/summary.json'),'supplemental_summary_sha256':ir.sha(ir.BASE/'evidence/summary.json'),'scope':'Explicit union of unchanged canonical inherited campaign and separately compiled external-input width supplement','profiles':{}}
     for profile in ir.PROFILES:
         result['profiles'][profile]={}
@@ -85,16 +83,39 @@ def union():
         ordinary=result['profiles'][profile]['ordinary']
         if ordinary['defined']!=144 or ordinary['hit']!=144:raise ir.EvidenceError('width supplement has not closed all 144 defined ordinary bins')
         if any(result['profiles'][profile]['illegal']['counts'].values()):raise ir.EvidenceError('illegal native bin in positive union')
+    return result
+
+def union():
+    canonical=ir.read(CANONICAL/'evidence/summary.json')
+    result=compute_union(canonical,validate_archive())
     ir.dump(CANONICAL/'evidence/coverage-union.json',result)
     return result
 
+def validate_union(canonical=None,supplemental=None):
+    """Read-only union validation; accept already fully validated summaries.
+
+    Passing neither summary performs both complete archive-only validations.
+    A parent graduation validator can supply the returned validated summaries
+    to avoid reconstructing the same complete raw databases a second time.
+    """
+    if canonical is None:
+        spec=importlib.util.spec_from_file_location('cpu14_inherited_canonical_validation',ROOT/'tools/cpu14-inherited.py')
+        verifier=importlib.util.module_from_spec(spec);spec.loader.exec_module(verifier)
+        canonical=verifier.validate_archive()
+    if supplemental is None:supplemental=validate_archive()
+    expected=compute_union(canonical,supplemental)
+    if ir.read(CANONICAL/'evidence/coverage-union.json')!=expected:
+        raise ir.EvidenceError('stored canonical/supplemental coverage union differs from validated native bins')
+    return expected
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=['prepare','build','run','regress','archive','validate-archive','union'])
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=['prepare','build','run','regress','archive','validate-archive','union','validate-union'])
     p.add_argument('--jobs',type=int,default=1);p.add_argument('--profile',type=int);p.add_argument('--resume',action='store_true');p.add_argument('--keep-generated',action='store_true')
     p.add_argument('--verilator',default=str(ROOT/'.tools/python/verilator/bin/verilator'));p.add_argument('--uvm-home',default=str(ROOT/'.tools/uvm'))
     args=p.parse_args()
     if args.action=='prepare':prepare();return
     if args.action=='validate-archive':print(json.dumps(validate_archive()['summary'],indent=2));return
+    if args.action=='validate-union':print(json.dumps({p:{k:{n:x for n,x in v.items() if n!='counts'} for k,v in kinds.items()} for p,kinds in validate_union()['profiles'].items()},indent=2));return
     if args.action=='union':print(json.dumps({p:v['ordinary']|{'counts':None} for p,v in union()['profiles'].items()},indent=2));return
     data,original=load();config=data['tiers']['uvm']
     if args.action in {'build','regress'}:ir.build(config,args)

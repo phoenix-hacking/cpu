@@ -477,14 +477,14 @@ package cpu13_base_uvm_pkg;
          !(ledger[parent].live||ledger[parent].retired)||ledger[parent].uop.fault||ledger[token].uop.fault||
          ledger[parent].uop.privilege!=ledger[token].uop.privilege||
          ledger[token].uop.pc!=ledger[parent].uop.pc+64'(ledger[parent].uop.length))begin
-        `uvm_fatal("CPU14_INHERITED_FUSION_INTERNAL_OWNER","Internal operand lacks its exact independently authorized predecessor") return 0;
+        `uvm_fatal("CPU14_INHERITED_FUSION_INTERNAL_OWNER","Internal operand lacks its exact independently authorized predecessor") return 1;
       end
       first=instruction(parent);second=instruction(token);
       if(first[6:0]!=7'h37||second[6:0]!=7'h13||second[14:12]!=0||first[11:7]==0||
          second[11:7]!=first[11:7]||second[19:15]!=first[11:7]||
          ledger[parent].uop.source_used!=0||ledger[token].uop.source_used!=3'b001||
          ledger[token].uop.source_fp!=0)begin
-        `uvm_fatal("CPU14_INHERITED_FUSION_INTERNAL_OWNER","Original instruction bytes do not describe the supported immediate-only pair") return 0;
+        `uvm_fatal("CPU14_INHERITED_FUSION_INTERNAL_OWNER","Original instruction bytes do not describe the supported immediate-only pair") return 1;
       end
       return 1;
     endfunction

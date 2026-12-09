@@ -22,6 +22,7 @@ module cpu13_fusion_backend_tb;
   bit ordinary_block=0,commit_ready=0,flush=0,fusion_enable=1,single_step=0;
   bit fused_issue_block=0;
   logic[1:0] fused_result_block=0;
+  bit fused_port_held,fused_port;int fused_selected;
   fusion_request_t offer,request,owner;
   result_t fused_results[2],backend_fused_results[2];
   logic fused_ready,backend_fused_ready;
@@ -42,11 +43,27 @@ module cpu13_fusion_backend_tb;
     for(int k=0;k<2;k++)begin
       backend_fused_results[k]=fused_results[k];
       backend_fused_results[k].valid=fused_results[k].valid&&!fused_result_block[k];
-      fused_result_ready[k]=backend_result_ready[k]&&!fused_result_block[k];
+
+    end
+    fused_selected=-1;
+    if(fused_port_held)fused_selected=int'(fused_port);
+    else if(backend_fused_results[0].valid)fused_selected=0;
+    else if(backend_fused_results[1].valid)fused_selected=1;
+    for(int k=0;k<2;k++)if(k!=fused_selected)begin
+      backend_fused_results[k].valid=0;
     end
     for(int p=0;p<FU_COUNT;p++)begin
       issue_ready[p]=!ordinary_q[p].valid&&!ordinary_block;
       results[p]=ordinary_q[p];
+    end
+  end
+  for(genvar member=0;member<2;member++)begin: staged_fused_ready
+    assign fused_result_ready[member]=backend_result_ready[member]&&!fused_result_block[member]&&(fused_selected==member);
+  end
+  always_ff @(posedge clk)begin
+    if(!rst_n)begin fused_port_held<=0;fused_port<=0;end
+    else if(fused_selected>=0&&backend_fused_results[fused_selected].valid)begin
+      fused_port_held<=!backend_result_ready[fused_selected];fused_port<=1'(fused_selected);
     end
   end
   cpu13_fused_execute execute_fused(.clk_i(clk),.rst_ni(rst_n),.request_i(request),.ready_o(fused_ready),
@@ -251,6 +268,11 @@ module cpu13_fusion_backend_tb;
     require(finished,"CPU13_FUSION_DRAIN","all original records and stale responses drained");
     commit_ready=0;
   endtask
+  task automatic await_member_done(input logic[63:0] token);
+    int waited;waited=0;
+    while(!records[token].done&&waited<200)begin tick();waited++;end
+    require(records[token].done,"CPU14_INHERITED_FUSION_DURABLE_PROGRESS","exact member reached checked durable completion");
+  endtask
   task automatic await_pair();
     bit found;
     found=0;
@@ -283,12 +305,12 @@ module cpu13_fusion_backend_tb;
     // Stalled fused offer remains stable; assert step mode only AFTER accept.
     fusion_enable=1;fused_issue_block=1;fused_result_block=3;
     before_pairs=pair_count;before_retired=retired_count;
-    group(2,lui(5,20'hfffff),addi(5,5,-7));await_pair();repeat(3)tick();
+    group(2,lui(5,20'hfffff),addi(5,5,-7));t0=last_tokens[0];t1=last_tokens[1];await_pair();repeat(3)tick();
     fused_issue_block=0;tick();single_step=1;repeat(3)tick();
     require(pair_count==before_pairs+1&&retired_count==before_retired,"CPU13_FUSION_ACCEPT_BEFORE_STEP","accepted before step with both results stalled");covered[1]=1;
-    fused_result_block=1;tick();tick();
+    fused_result_block=1;await_member_done(t1);
     require(retired_count==before_retired,"CPU13_FUSION_SECOND_FIRST","second completion cannot retire before first");covered[2]=1;
-    fused_result_block=0;tick();tick();commit_ready=1;tick();commit_ready=0;
+    fused_result_block=0;await_member_done(t0);commit_ready=1;tick();commit_ready=0;
     head_value=64'hfffffffffffff000;
     require(retired_count==before_retired+1&&x[5]==head_value,"CPU13_FUSION_FIRST_BOUNDARY","first member visible under late step");repeat(2)tick();
     commit_ready=1;tick();commit_ready=0;
@@ -338,7 +360,7 @@ module cpu13_fusion_backend_tb;
     group(1,addi(9,0,99));tail_token=last_tokens[0];
     require(last_physical[0]==killed_physical&&tail_token>t1,"CPU13_FUSION_PHYSICAL_REUSE","new token reuses killed second destination");
     fused_result_block=1;tick();tick();
-    require(dut.integer_busy_q[int'(killed_physical)]&&dut.integer_owner_q[int'(killed_physical)]==tail_token,
+    require(dut.impl.integer_busy_q[int'(killed_physical)]&&dut.impl.integer_owner_q[int'(killed_physical)]==tail_token,
       "CPU13_FUSION_STALE_TAIL","old second result cannot clear or write new owner");
     drain();require(pair_count==before_pairs+1&&x[5]==64'hffffffffabcde000&&x[9]==99,
       "CPU13_FUSION_SURVIVING_FIRST","surviving first and new destination commit independently");covered[8]=1;

@@ -35,6 +35,10 @@ def domain(tier, run):
                 'schedule': (('set','mask','skew','chain','age'), set(itertools.product(range(5),range(32),range(3),range(2),range(3))))}
     if kind == 'completion':
         return {'completion': (('producers','ports','kill','delay'), set(itertools.product(range(1,256),range(1,3),range(4),range(3))))}
+    if kind == 'chain':
+        return {'chain': (('length','unit','remote','latency'), set(itertools.product((1,2,6),range(5),range(2 if mode==2 else 1),range(2))))}
+    if kind == 'prediction_recovery':
+        return {'prediction_recovery': (('recovery','phase'), set(itertools.product(range(3),range(2))))}
     if kind == 'operand':
         remote = range(2 if mode == 2 else 1)
         return {'collector': (('mask','wait','generation','squash','pressure','broadcast'), set(itertools.product(range(1,7),range(3),range(2),range(3),range(2),range(2)))),

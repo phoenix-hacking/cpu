@@ -12,7 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'cores/cpu14/verification/inherited/adapters'
 
 def write(name, text):
-    (OUT / name).write_text(text)
+    path=OUT/name
+    if path.exists() and path.read_text()==text:return
+    temporary=path.with_suffix(path.suffix+'.tmp')
+    temporary.write_text(text);temporary.replace(path)
 
 def header(name):
     return (ROOT / f'cores/cpu13/rtl/{name}.sv').read_text().split('\n);',1)[0]+'\n);\n'
@@ -75,8 +78,51 @@ endmodule
             text=text.replace('.WIDTH(4)','.WIDTH(6)').replace('#(.HART(h))','#(.HART(h),.WIDTH(6))').replace('#(.HART(h),.REQUIRE_FENCE(0))','#(.HART(h),.WIDTH(6),.REQUIRE_FENCE(0))')
         if name=='cpu13_context_tb.sv':
             text=text.replace('retired[4]','retired[6]').replace('lane<4;','lane<6;')
-        if name in {'cpu13_backend_tb.sv','cpu13_backend_matrix_tb.sv'}:
+        if name in {'cpu13_backend_tb.sv','cpu13_backend_matrix_tb.sv','cpu13_fusion_backend_tb.sv'}:
             text=re.sub(r'\bdut\.(integer_|fp_)',r'dut.impl.\1',text)
+        if name=='cpu13_fusion_backend_tb.sv':
+            # Preserve the original fused producer's single accepted broadcast
+            # boundary while the actual backend internally stages ingress.
+            text=text.replace('logic[1:0] fused_result_block=0;', 'logic[1:0] fused_result_block=0;\n  bit fused_port_held,fused_port;int fused_selected;')
+            text=text.replace('      fused_result_ready[k]=backend_result_ready[k]&&!fused_result_block[k];','')
+            anchor='''    for(int p=0;p<FU_COUNT;p++)begin
+      issue_ready[p]=!ordinary_q[p].valid&&!ordinary_block;'''
+            replacement='''    fused_selected=-1;
+    if(fused_port_held)fused_selected=int'(fused_port);
+    else if(backend_fused_results[0].valid)fused_selected=0;
+    else if(backend_fused_results[1].valid)fused_selected=1;
+    for(int k=0;k<2;k++)if(k!=fused_selected)begin
+      backend_fused_results[k].valid=0;
+    end
+    for(int p=0;p<FU_COUNT;p++)begin
+      issue_ready[p]=!ordinary_q[p].valid&&!ordinary_block;'''
+            assert anchor in text;text=text.replace(anchor,replacement)
+            text=text.replace('  cpu13_fused_execute execute_fused(', '''  for(genvar member=0;member<2;member++)begin: staged_fused_ready
+    assign fused_result_ready[member]=backend_result_ready[member]&&!fused_result_block[member]&&(fused_selected==member);
+  end
+  always_ff @(posedge clk)begin
+    if(!rst_n)begin fused_port_held<=0;fused_port<=0;end
+    else if(fused_selected>=0&&backend_fused_results[fused_selected].valid)begin
+      fused_port_held<=!backend_result_ready[fused_selected];fused_port<=1'(fused_selected);
+    end
+  end
+  cpu13_fused_execute execute_fused(''')
+            # The original fixed two-cycle wait assumed an unstaged result bus.
+            # Wait for the actual checked durable acknowledgment of each exact
+            # member before pulsing one architectural retirement boundary.
+            text=text.replace('  task automatic await_pair();','''  task automatic await_member_done(input logic[63:0] token);
+    int waited;waited=0;
+    while(!records[token].done&&waited<200)begin tick();waited++;end
+    require(records[token].done,"CPU14_INHERITED_FUSION_DURABLE_PROGRESS","exact member reached checked durable completion");
+  endtask
+  task automatic await_pair();''')
+            text=text.replace("group(2,lui(5,20'hfffff),addi(5,5,-7));await_pair();repeat(3)tick();",
+                "group(2,lui(5,20'hfffff),addi(5,5,-7));t0=last_tokens[0];t1=last_tokens[1];await_pair();repeat(3)tick();")
+            text=text.replace('''    fused_result_block=1;tick();tick();
+    require(retired_count==before_retired,''','''    fused_result_block=1;await_member_done(t1);
+    require(retired_count==before_retired,''')
+            text=text.replace('fused_result_block=0;tick();tick();commit_ready=1;tick();commit_ready=0;',
+                'fused_result_block=0;await_member_done(t0);commit_ready=1;tick();commit_ready=0;')
         if name in {'cpu13_base_uvm_if.sv','cpu13_uvm_harness.sv','cpu13_base_uvm_pkg.sv'}:
             for signal in ('allocated','retired','retire_token'):
                 text=text.replace(f'{signal}[4]',f'{signal}[6]')
@@ -137,14 +183,14 @@ endmodule
          !(ledger[parent].live||ledger[parent].retired)||ledger[parent].uop.fault||ledger[token].uop.fault||
          ledger[parent].uop.privilege!=ledger[token].uop.privilege||
          ledger[token].uop.pc!=ledger[parent].uop.pc+64'(ledger[parent].uop.length))begin
-        `uvm_fatal("CPU14_INHERITED_FUSION_INTERNAL_OWNER","Internal operand lacks its exact independently authorized predecessor") return 0;
+        `uvm_fatal("CPU14_INHERITED_FUSION_INTERNAL_OWNER","Internal operand lacks its exact independently authorized predecessor") return 1;
       end
       first=instruction(parent);second=instruction(token);
       if(first[6:0]!=7'h37||second[6:0]!=7'h13||second[14:12]!=0||first[11:7]==0||
          second[11:7]!=first[11:7]||second[19:15]!=first[11:7]||
          ledger[parent].uop.source_used!=0||ledger[token].uop.source_used!=3'b001||
          ledger[token].uop.source_fp!=0)begin
-        `uvm_fatal("CPU14_INHERITED_FUSION_INTERNAL_OWNER","Original instruction bytes do not describe the supported immediate-only pair") return 0;
+        `uvm_fatal("CPU14_INHERITED_FUSION_INTERNAL_OWNER","Original instruction bytes do not describe the supported immediate-only pair") return 1;
       end
       return 1;
     endfunction

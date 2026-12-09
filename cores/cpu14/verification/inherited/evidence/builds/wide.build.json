@@ -1,0 +1,88 @@
+{
+  "binary": "build/cpu14-inherited/bin/wide/Vcpu12_aligner_tb",
+  "binary_sha256": "cba38469e6d774c74b2d0ad5e2aaf36bca3018fa046cb78d9d90b521b91547b9",
+  "build_fingerprint": "069c66d1dcd08fe10fdcc94c4e49a6e11dfe2e60036842742e3e3bcc2251fdeb",
+  "built_at": "2026-12-09T02:39:45.894652+00:00",
+  "generation_command": [
+    "/workspace/scratch/91f039815d4e/cpu/.tools/python/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--output-split-cfuncs",
+    "500",
+    "--timing",
+    "--assert",
+    "-j",
+    "1",
+    "--output-groups",
+    "16",
+    "--output-groups-size",
+    "8388608",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "cores/cpu12/rtl/cpu12_aligner4.sv",
+    "cores/cpu12/tb/cpu12_aligner_tb.sv",
+    "--top-module",
+    "cpu12_aligner_tb",
+    "--Mdir",
+    "build/cpu14-inherited/generated/wide",
+    "-o",
+    "/workspace/scratch/91f039815d4e/cpu/build/cpu14-inherited/bin/wide/Vcpu12_aligner_tb"
+  ],
+  "generation_log": "build/cpu14-inherited/build-logs/wide-generate.log",
+  "generation_log_sha256": "ab9a3e5786d336d24b17951b47bfd0dc9e4b6a7efdd5936940df69416c817138",
+  "inputs": {
+    "configuration": {
+      "assets": [],
+      "binary": "cpu13_wide",
+      "build_group": "wide",
+      "exact": {
+        "fault_lanes": 4,
+        "layout_mask": 340282366920938463463374607431768211455,
+        "layouts": 128,
+        "length_masks": 16,
+        "offsets": 8,
+        "permissions": 768
+      },
+      "mapped_actual_path": "unchanged_isolated_component",
+      "marker": "CPU12_ALIGNER_PASS",
+      "minimum": {
+        "cases": 1666
+      },
+      "profile_instances": 0,
+      "sources": [
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu12/tb/cpu12_aligner_tb.sv"
+      ],
+      "top": "cpu12_aligner_tb"
+    },
+    "origin_sha256": "16040d146efd2e2809684f6596cb76d1c4db76490f7f34e4a4f5521330fb1064",
+    "source_hashes": {
+      "cores/cpu12/rtl/cpu12_aligner4.sv": "a77989188f008f93fb7cf6d05078b6f16d8a3a25d59ce9f994e3a3eebc47ffc8",
+      "cores/cpu12/tb/cpu12_aligner_tb.sv": "70f2764045fdd839875e1a4dd7d4308c49a6fa5a3df86d6c5c25764fbefc0cd7"
+    },
+    "tool": {
+      "path": ".tools/python/verilator/bin/verilator",
+      "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+      "version": "Verilator 5.054 2026-11-01 rev v5.054"
+    }
+  },
+  "link_command": [
+    "make",
+    "-C",
+    "/workspace/scratch/91f039815d4e/cpu/build/cpu14-inherited/generated/wide",
+    "-f",
+    "Vcpu12_aligner_tb.mk",
+    "-j",
+    "1",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=--param=ggc-min-expand=10 --param=ggc-min-heapsize=32768"
+  ],
+  "link_log": "build/cpu14-inherited/build-logs/wide-link.log",
+  "link_log_sha256": "41ec5e78c87381c8855fc639034dbbbabca30e9a0c0b747acfe1d5ddfe309507",
+  "schema_version": 1,
+  "status": "built"
+}

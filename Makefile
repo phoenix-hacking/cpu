@@ -58,7 +58,9 @@ help:
 	@echo 'make coverage-audit     Audit every unique CPU requirement and open interaction'
 	@echo 'make graduation CPU=11  Require complete current evidence for every stage obligation'
 	@echo 'make qualification CPU=13  Execute and bind the complete finite CPU13 contract'
-	@echo 'CPU1 through CPU13 have executable suites. CPU14 engineering waves are partial; CPU15 onward remain planned.'
+	@echo 'make qualification CPU=14  Execute and bind every declared CPU14 qualification gate'
+	@echo 'make graduation CPU=14  Revalidate archived CPU14 evidence without installed simulation tools'
+	@echo 'CPU1 through CPU14 have executable suites. CPU15 onward remain planned.'
 bootstrap:
 	sh tools/bootstrap.sh
 ifeq ($(CPU_NUMBER),14)
@@ -203,6 +205,19 @@ qualification:
 	python3 tools/test-cpu13-coverage.py
 	python3 tools/finish-cpu13.py --write --bind
 	$(MAKE) graduation CPU=13
+else ifeq ($(CPU_NUMBER),14)
+graduation:
+	python3 tools/coverage-audit.py --cpu 14 --require-closed
+
+qualification:
+	$(MAKE) regress CPU=14 JOBS=$(JOBS)
+	$(MAKE) formal CPU=14
+	$(MAKE) report CPU=14 JOBS=$(JOBS)
+	python3 tools/test-cpu14-archive.py
+	python3 tools/test-finish-cpu14.py
+	python3 tools/test-cpu14-inherited.py
+	python3 tools/finish-cpu14.py --write --bind
+	$(MAKE) graduation CPU=14
 else
 graduation:
 	python3 tools/coverage-audit.py --cpu $(CPU_NUMBER) --require-closed

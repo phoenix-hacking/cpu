@@ -1,0 +1,3662 @@
+{
+  "base_commit": "3dc61543fd5f7ef68516b033a0844b2a67076496",
+  "cpu": 14,
+  "preserved_inputs": {
+    "cores/cpu05/tb/cpu05_ref_pkg.sv": "3ceb717d21ba781e2e3a4572c3e6f0792b53c77ebdd89eacd2eedd99c94948bc",
+    "cores/cpu11/tb/cpu11_serial_fabric_model.sv": "af7121375f147f4cf5177d3a5d593543a0a3daea69f56535fe65c74838123b32",
+    "cores/cpu13/verification/sources.json": "16040d146efd2e2809684f6596cb76d1c4db76490f7f34e4a4f5521330fb1064",
+    "cores/cpu14/tb/cpu14_fabric_monitor.sv": "ecf2c35b842b529250580eaf6aaeb2be38c630df83a3c640c8a81d1fa5c136f6",
+    "cores/cpu14/tb/cpu14_qualification_backend_harness.sv": "72dd95b8150e42b2ba119b5c240bc8797052031e93c4f6eaa545497e7b173237",
+    "cores/cpu14/tb/cpu14_qualification_completion_tb.sv": "954ac25f819d17b58f02dd928eea35bc1f779baceccda6f3c6eca51c4183d211",
+    "cores/cpu14/tb/cpu14_qualification_core_tb.sv": "f4bad9bb42bc3cfc56ad1e890a61409ab4115cd053c92ebc8e431f5f8829a850",
+    "cores/cpu14/tb/cpu14_qualification_fabric_monitor.sv": "2b099b558012b399042f50afe86616741e36737b4cfdad6fc82bd64eda154213",
+    "cores/cpu14/tb/cpu14_qualification_memory_tb.sv": "dfb5691f09df2c69ebac29db68b6d3cee035eb461c14c703f1ad4c369b674e06",
+    "cores/cpu14/tb/cpu14_qualification_operand_tb.sv": "654b0afe699a894e139d94878d5eac4a157dff338ccac587ca351394b20473d9",
+    "cores/cpu14/tb/cpu14_qualification_prediction_tb.sv": "61382b42b439b7aa7fc5edfd1cba561e791f14a51ee51e87bfb938be0032f444",
+    "cores/cpu14/tb/cpu14_qualification_reset_campaign.svh": "0db945260993dc773e1a19128497e7ef59b74f35e05c1f69397ae3ad47887124",
+    "cores/cpu14/tb/cpu14_qualification_reset_tb.sv": "9f973b783a27041fc1c409ed629106f7575daa39a37bbca68165656a031b95d4",
+    "cores/cpu14/verification/uvm/cpu14_qualification_if.sv": "d198a1c6f25f7b613c76adffd0a7320cf27eba76af08a35f72916718a520ac99",
+    "cores/cpu14/verification/uvm/cpu14_qualification_uvm_pkg.sv": "5d553e6d81a1eba480990bd1547595ac8b4e9fd020ec671086dac2c3f1fe1466",
+    "cores/cpu14/verification/uvm/cpu14_qualification_uvm_top.sv": "f5fcc54b5b7fe8a577ba28c1f690b23ec776245e067ce66a94b9b48bce0f121c",
+    "cores/cpu14/verification/wave3-domains-backend.json": "15ba6d93b39ab52903b8aa19c37b29ff0c8a9c36c7947cd00149b6089063e807",
+    "cores/cpu14/verification/wave3-domains-memory.json": "6b259b1f4dac58cb1ba875cc1cf241abe986dbc5fd8e7f0059193e354e71842c",
+    "tools/cpu14-wave3.py": "8acea54cc2e2f739c2fbda2b66de68fae17fe2907f48b8847284333bcbe60e63"
+  },
+  "schema_version": 1,
+  "stage_baseline_sha256": "ef27db7a36b5cbba1d9188316556290a1fe6775eab7805b085b89eb190ddddd7",
+  "supplemental_manifests": {
+    "cores/cpu14/verification/backend-reset-sources.json": {
+      "cpu": 14,
+      "evidence_inputs": [
+        "tools/cpu14-wave3.py",
+        "cores/cpu14/verification/backend-reset-domains.md",
+        "cores/cpu14/tb/cpu14_qualification_backend_harness.sv",
+        "cores/cpu14/tb/cpu14_qualification_operand_tb.sv",
+        "cores/cpu14/tb/cpu14_qualification_completion_tb.sv",
+        "cores/cpu14/tb/cpu14_qualification_core_tb.sv",
+        "cores/cpu14/tb/cpu14_qualification_reset_campaign.svh"
+      ],
+      "lint": [
+        {
+          "name": "backend6",
+          "parameters": {
+            "ENTRIES": 16,
+            "FP_REGS": 40,
+            "INTEGER_REGS": 40,
+            "WIDTH": 6
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_match.sv",
+            "cores/cpu13/rtl/cpu13_fused_execute.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+            "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+            "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+            "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+            "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+            "cores/cpu14/rtl/cpu14_qualified_backend.sv"
+          ],
+          "top": "cpu14_qualified_backend"
+        }
+      ],
+      "runs": [
+        {
+          "arguments": [
+            "+MODE=0",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=2",
+            "+STEERING=0",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "backend-centralized-1",
+          "seed": 1,
+          "tier": "backend",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=0",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=2",
+            "+STEERING=0",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "backend-centralized-42",
+          "seed": 42,
+          "tier": "backend",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=1",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "backend-banked-1",
+          "seed": 1,
+          "tier": "backend",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=1",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "backend-banked-42",
+          "seed": 42,
+          "tier": "backend",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "backend-cluster-balance-1",
+          "seed": 1,
+          "tier": "backend",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "backend-cluster-balance-42",
+          "seed": 42,
+          "tier": "backend",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=3",
+            "+STEERING=1",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "backend-cluster-locality-1",
+          "seed": 1,
+          "tier": "backend",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=3",
+            "+STEERING=1",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "backend-cluster-locality-42",
+          "seed": 42,
+          "tier": "backend",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=0",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=2",
+            "+STEERING=0",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "predictive-centralized-1",
+          "seed": 1,
+          "tier": "predictive",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=0",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=2",
+            "+STEERING=0",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "predictive-centralized-42",
+          "seed": 42,
+          "tier": "predictive",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=1",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "predictive-banked-1",
+          "seed": 1,
+          "tier": "predictive",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=1",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "predictive-banked-42",
+          "seed": 42,
+          "tier": "predictive",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "predictive-cluster-balance-1",
+          "seed": 1,
+          "tier": "predictive",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "predictive-cluster-balance-42",
+          "seed": 42,
+          "tier": "predictive",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=3",
+            "+STEERING=1",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "predictive-cluster-locality-1",
+          "seed": 1,
+          "tier": "predictive",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=3",
+            "+STEERING=1",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "predictive-cluster-locality-42",
+          "seed": 42,
+          "tier": "predictive",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=0",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=2",
+            "+STEERING=0",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "operand1-centralized",
+          "seed": 1,
+          "tier": "operand1",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=1",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "operand1-banked",
+          "seed": 1,
+          "tier": "operand1",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "operand1-cluster-balance",
+          "seed": 1,
+          "tier": "operand1",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=3",
+            "+STEERING=1",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "operand1-cluster-locality",
+          "seed": 1,
+          "tier": "operand1",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=0",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=2",
+            "+STEERING=0",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "operand4-centralized",
+          "seed": 1,
+          "tier": "operand4",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=1",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "operand4-banked",
+          "seed": 1,
+          "tier": "operand4",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "operand4-cluster-balance",
+          "seed": 1,
+          "tier": "operand4",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=3",
+            "+STEERING=1",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "operand4-cluster-locality",
+          "seed": 1,
+          "tier": "operand4",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [],
+          "name": "completion-1",
+          "seed": 1,
+          "tier": "completion",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [],
+          "name": "completion-42",
+          "seed": 42,
+          "tier": "completion",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MUTATE_BUSY"
+          ],
+          "fatal_id": "CPU14_W3_BACKEND_EARLY_BUSY_CLEAR",
+          "name": "backend-busy-negative",
+          "seed": 1,
+          "tier": "backend",
+          "timeout_seconds": 300
+        },
+        {
+          "arguments": [
+            "+MUTATE_EARLY_DATA"
+          ],
+          "fatal_id": "CPU14_CLOSURE_EARLY_VALUE",
+          "name": "predictive-value-negative",
+          "seed": 1,
+          "tier": "predictive",
+          "timeout_seconds": 300
+        },
+        {
+          "arguments": [
+            "+MUTATE_COLLECTOR_LOST"
+          ],
+          "fatal_id": "CPU14_W3_COLLECTOR_LOST",
+          "name": "operand-lost-negative",
+          "seed": 1,
+          "tier": "operand4",
+          "timeout_seconds": 300
+        },
+        {
+          "arguments": [
+            "+MUTATE_ROUTE_VALUE=1"
+          ],
+          "fatal_id": "CPU14_W3_FABRIC_READ_VALUE",
+          "name": "operand-value-negative",
+          "seed": 1,
+          "tier": "operand4",
+          "timeout_seconds": 300
+        },
+        {
+          "arguments": [
+            "+MUTATE_COMPLETION_VALUE"
+          ],
+          "fatal_id": "CPU14_W3_COMPLETION_VALUE",
+          "name": "completion-value-negative",
+          "seed": 1,
+          "tier": "completion",
+          "timeout_seconds": 300
+        },
+        {
+          "arguments": [
+            "+MUTATE_REPLICA"
+          ],
+          "fatal_id": "CPU14_Q_REPLICA_MASK",
+          "name": "replica-mask-negative",
+          "seed": 1,
+          "tier": "backend",
+          "timeout_seconds": 300
+        },
+        {
+          "arguments": [
+            "+RESET_CAMPAIGN"
+          ],
+          "name": "reset-1",
+          "seed": 1,
+          "tier": "reset",
+          "timeout_seconds": 900
+        },
+        {
+          "arguments": [
+            "+RESET_CAMPAIGN"
+          ],
+          "name": "reset-42",
+          "seed": 42,
+          "tier": "reset",
+          "timeout_seconds": 900
+        },
+        {
+          "arguments": [],
+          "name": "recycle-1",
+          "seed": 1,
+          "tier": "recycle",
+          "timeout_seconds": 900
+        },
+        {
+          "arguments": [],
+          "name": "recycle-42",
+          "seed": 42,
+          "tier": "recycle",
+          "timeout_seconds": 900
+        },
+        {
+          "arguments": [
+            "+RESET_CAMPAIGN",
+            "+MUTATE_RESET_BARRIER"
+          ],
+          "fatal_id": "CPU14_CLOSURE_RESET_BARRIER",
+          "name": "reset-barrier-negative",
+          "seed": 1,
+          "tier": "reset"
+        },
+        {
+          "arguments": [
+            "+MUTATE_PROVIDER_ACK"
+          ],
+          "fatal_id": "CPU14_CLOSURE_PROVIDER_BARRIER",
+          "name": "recycle-ack-negative",
+          "seed": 1,
+          "tier": "recycle"
+        },
+        {
+          "arguments": [
+            "+MODE=0",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=2",
+            "+STEERING=0",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "chain-centralized-1",
+          "seed": 1,
+          "tier": "chain",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=0",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=2",
+            "+STEERING=0",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "chain-centralized-42",
+          "seed": 42,
+          "tier": "chain",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=1",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "chain-banked-1",
+          "seed": 1,
+          "tier": "chain",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=1",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "chain-banked-42",
+          "seed": 42,
+          "tier": "chain",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "chain-cluster-balance-1",
+          "seed": 1,
+          "tier": "chain",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "chain-cluster-balance-42",
+          "seed": 42,
+          "tier": "chain",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=3",
+            "+STEERING=1",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "chain-cluster-locality-1",
+          "seed": 1,
+          "tier": "chain",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=3",
+            "+STEERING=1",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "chain-cluster-locality-42",
+          "seed": 42,
+          "tier": "chain",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=0",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=2",
+            "+STEERING=0",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "prediction-recovery-centralized-1",
+          "seed": 1,
+          "tier": "prediction-recovery",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=0",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=2",
+            "+STEERING=0",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "prediction-recovery-centralized-42",
+          "seed": 42,
+          "tier": "prediction-recovery",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=1",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "prediction-recovery-banked-1",
+          "seed": 1,
+          "tier": "prediction-recovery",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=1",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "prediction-recovery-banked-42",
+          "seed": 42,
+          "tier": "prediction-recovery",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "prediction-recovery-cluster-balance-1",
+          "seed": 1,
+          "tier": "prediction-recovery",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=1",
+            "+REMOTE_PORTS=1",
+            "+LOCAL_LATENCY=2",
+            "+REMOTE_LATENCY=4",
+            "+STEERING=0",
+            "+WRITE_PORTS=1"
+          ],
+          "name": "prediction-recovery-cluster-balance-42",
+          "seed": 42,
+          "tier": "prediction-recovery",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=3",
+            "+STEERING=1",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "prediction-recovery-cluster-locality-1",
+          "seed": 1,
+          "tier": "prediction-recovery",
+          "timeout_seconds": 600
+        },
+        {
+          "arguments": [
+            "+MODE=2",
+            "+READ_PORTS=2",
+            "+REMOTE_PORTS=2",
+            "+LOCAL_LATENCY=1",
+            "+REMOTE_LATENCY=3",
+            "+STEERING=1",
+            "+WRITE_PORTS=2"
+          ],
+          "name": "prediction-recovery-cluster-locality-42",
+          "seed": 42,
+          "tier": "prediction-recovery",
+          "timeout_seconds": 600
+        }
+      ],
+      "schema_version": 1,
+      "stage_baseline": "cores/cpu14/verification/wave3-baseline.json",
+      "stage_requirement_ledger": "cores/cpu14/verification/requirements.json",
+      "stage_verification_plan": "cores/cpu14/verification.md",
+      "tiers": {
+        "backend": {
+          "closure_kind": "backend",
+          "exact": {
+            "predictive": 0,
+            "rename_cases": 412,
+            "schedule_cases": 2880
+          },
+          "group": "backend",
+          "marker": "CPU14_CLOSURE_BACKEND_PASS",
+          "minimum": {
+            "samples": 1
+          },
+          "parameters": {
+            "PREDICTIVE": 0
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_match.sv",
+            "cores/cpu13/rtl/cpu13_fused_execute.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+            "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+            "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+            "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+            "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+            "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+            "cores/cpu14/verification/uvm/cpu14_qualification_if.sv",
+            "cores/cpu14/tb/cpu14_qualification_fabric_monitor.sv",
+            "cores/cpu14/tb/cpu14_closure_backend_harness.sv",
+            "cores/cpu14/tb/cpu14_closure_backend_tb.sv"
+          ],
+          "top": "cpu14_closure_backend_tb"
+        },
+        "chain": {
+          "closure_kind": "chain",
+          "exact": {},
+          "group": "backend",
+          "marker": "CPU14_CLOSURE_CHAIN_PASS",
+          "minimum": {
+            "checks": 1
+          },
+          "parameters": {},
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_match.sv",
+            "cores/cpu13/rtl/cpu13_fused_execute.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+            "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+            "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+            "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+            "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+            "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+            "cores/cpu14/verification/uvm/cpu14_qualification_if.sv",
+            "cores/cpu14/tb/cpu14_qualification_fabric_monitor.sv",
+            "cores/cpu14/tb/cpu14_closure_backend_harness.sv",
+            "cores/cpu14/tb/cpu14_closure_chain_tb.sv"
+          ],
+          "top": "cpu14_closure_chain_tb"
+        },
+        "completion": {
+          "closure_kind": "completion",
+          "exact": {
+            "cases": 6120,
+            "duplicate": 6120,
+            "reuse": 6120
+          },
+          "group": "operand",
+          "marker": "CPU14_CLOSURE_COMPLETION_PASS",
+          "minimum": {
+            "checks": 1,
+            "discarded": 1,
+            "durable": 1,
+            "holds": 1,
+            "ingress": 1,
+            "stalls": 1
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+            "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+            "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+            "cores/cpu14/tb/cpu14_closure_completion_tb.sv"
+          ],
+          "top": "cpu14_closure_completion_tb"
+        },
+        "operand1": {
+          "closure_kind": "operand",
+          "exact": {
+            "collector_points": 432
+          },
+          "group": "operand",
+          "marker": "CPU14_CLOSURE_OPERAND_PASS",
+          "minimum": {
+            "arrivals": 1,
+            "bypass": 1,
+            "cancellations": 1,
+            "checks": 1000,
+            "partial": 1,
+            "reads": 1,
+            "resets": 1,
+            "reuse": 1
+          },
+          "parameters": {
+            "BANKS": 1
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+            "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+            "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+            "cores/cpu14/tb/cpu14_closure_operand_tb.sv"
+          ],
+          "top": "cpu14_closure_operand_tb"
+        },
+        "operand4": {
+          "closure_kind": "operand",
+          "exact": {
+            "collector_points": 432
+          },
+          "group": "operand",
+          "marker": "CPU14_CLOSURE_OPERAND_PASS",
+          "minimum": {
+            "arrivals": 1,
+            "bypass": 1,
+            "cancellations": 1,
+            "checks": 1000,
+            "partial": 1,
+            "reads": 1,
+            "resets": 1,
+            "reuse": 1
+          },
+          "parameters": {
+            "BANKS": 4
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+            "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+            "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+            "cores/cpu14/tb/cpu14_closure_operand_tb.sv"
+          ],
+          "top": "cpu14_closure_operand_tb"
+        },
+        "prediction-recovery": {
+          "closure_kind": "prediction_recovery",
+          "exact": {
+            "cases": 6
+          },
+          "group": "backend",
+          "marker": "CPU14_CLOSURE_PREDICTION_RECOVERY_PASS",
+          "minimum": {
+            "checks": 1
+          },
+          "parameters": {},
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_match.sv",
+            "cores/cpu13/rtl/cpu13_fused_execute.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+            "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+            "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+            "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+            "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+            "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+            "cores/cpu14/verification/uvm/cpu14_qualification_if.sv",
+            "cores/cpu14/tb/cpu14_qualification_fabric_monitor.sv",
+            "cores/cpu14/tb/cpu14_closure_backend_harness.sv",
+            "cores/cpu14/tb/cpu14_closure_prediction_recovery_tb.sv"
+          ],
+          "top": "cpu14_closure_prediction_recovery_tb"
+        },
+        "predictive": {
+          "closure_kind": "backend",
+          "exact": {
+            "predictive": 1,
+            "rename_cases": 412,
+            "schedule_cases": 2880
+          },
+          "group": "backend",
+          "marker": "CPU14_CLOSURE_BACKEND_PASS",
+          "minimum": {
+            "samples": 1
+          },
+          "parameters": {
+            "PREDICTIVE": 1
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_match.sv",
+            "cores/cpu13/rtl/cpu13_fused_execute.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+            "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+            "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+            "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+            "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+            "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+            "cores/cpu14/verification/uvm/cpu14_qualification_if.sv",
+            "cores/cpu14/tb/cpu14_qualification_fabric_monitor.sv",
+            "cores/cpu14/tb/cpu14_closure_backend_harness.sv",
+            "cores/cpu14/tb/cpu14_closure_backend_tb.sv"
+          ],
+          "top": "cpu14_closure_backend_tb"
+        },
+        "recycle": {
+          "closure_kind": "recycle",
+          "exact": {
+            "events": 992,
+            "tests": 4
+          },
+          "group": "reset",
+          "includes": [
+            "cores/cpu14/tb/cpu14_closure_reset_campaign.svh"
+          ],
+          "marker": "CPU14_CLOSURE_RECYCLE_PASS",
+          "minimum": {
+            "epochs": 16,
+            "requests": 132,
+            "stale": 32
+          },
+          "parameters": {
+            "ENTRIES": 16,
+            "RECYCLE": 1,
+            "WIDTH": 6
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+            "cores/cpu05/rtl/cpu05_fp_execute.sv",
+            "cores/cpu05/rtl/rv64c_decode.sv",
+            "cores/cpu05/rtl/rv64_execute.sv",
+            "cores/cpu05/rtl/cpu05_pmp.sv",
+            "cores/cpu05/rtl/cpu05_csr.sv",
+            "cores/cpu05/rtl/cpu05_mmu.sv",
+            "cores/cpu05/rtl/cpu05_l2.sv",
+            "cores/cpu07/rtl/cpu07_pkg.sv",
+            "cores/cpu07/rtl/cpu07_predictor.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu08/rtl/cpu08_decode.sv",
+            "cores/cpu08/rtl/cpu08_muldiv.sv",
+            "cores/cpu08/rtl/cpu08_execute_units.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_match.sv",
+            "cores/cpu13/rtl/cpu13_fused_execute.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+            "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+            "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+            "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+            "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+            "cores/cpu11/rtl/cpu11_csr.sv",
+            "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+            "cores/cpu11/rtl/cpu11_dcache.sv",
+            "cores/cpu11/rtl/cpu11_service.sv",
+            "cores/cpu12/rtl/cpu12_pkg.sv",
+            "cores/cpu14/rtl/cpu14_predictor.sv",
+            "cores/cpu12/rtl/cpu12_aligner4.sv",
+            "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+            "cores/cpu13/rtl/cpu13_opcache.sv",
+            "cores/cpu14/rtl/cpu14_frontend.sv",
+            "cores/cpu14/rtl/cpu14_reset_guard.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu14/rtl/cpu14_qualified_core.sv",
+            "cores/cpu05/tb/cpu05_ref_pkg.sv",
+            "cores/cpu14/tb/cpu14_qualification_fabric_monitor.sv",
+            "cores/cpu14/tb/cpu14_closure_core_tb.sv"
+          ],
+          "top": "cpu14_closure_core_tb"
+        },
+        "reset": {
+          "closure_kind": "reset",
+          "exact": {
+            "cases": 252,
+            "pause": 126,
+            "warm": 126,
+            "width": 6
+          },
+          "group": "reset",
+          "includes": [
+            "cores/cpu14/tb/cpu14_closure_reset_campaign.svh"
+          ],
+          "marker": "CPU14_CLOSURE_RESET_PASS",
+          "minimum": {
+            "irq_blocked": 24,
+            "occupied": 255,
+            "reset_edges": 252,
+            "stale": 252
+          },
+          "parameters": {
+            "ENTRIES": 16,
+            "RECYCLE": 0,
+            "WIDTH": 6
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+            "cores/cpu05/rtl/cpu05_fp_execute.sv",
+            "cores/cpu05/rtl/rv64c_decode.sv",
+            "cores/cpu05/rtl/rv64_execute.sv",
+            "cores/cpu05/rtl/cpu05_pmp.sv",
+            "cores/cpu05/rtl/cpu05_csr.sv",
+            "cores/cpu05/rtl/cpu05_mmu.sv",
+            "cores/cpu05/rtl/cpu05_l2.sv",
+            "cores/cpu07/rtl/cpu07_pkg.sv",
+            "cores/cpu07/rtl/cpu07_predictor.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu08/rtl/cpu08_decode.sv",
+            "cores/cpu08/rtl/cpu08_muldiv.sv",
+            "cores/cpu08/rtl/cpu08_execute_units.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_match.sv",
+            "cores/cpu13/rtl/cpu13_fused_execute.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+            "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+            "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+            "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+            "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+            "cores/cpu11/rtl/cpu11_csr.sv",
+            "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+            "cores/cpu11/rtl/cpu11_dcache.sv",
+            "cores/cpu11/rtl/cpu11_service.sv",
+            "cores/cpu12/rtl/cpu12_pkg.sv",
+            "cores/cpu14/rtl/cpu14_predictor.sv",
+            "cores/cpu12/rtl/cpu12_aligner4.sv",
+            "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+            "cores/cpu13/rtl/cpu13_opcache.sv",
+            "cores/cpu14/rtl/cpu14_frontend.sv",
+            "cores/cpu14/rtl/cpu14_reset_guard.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu14/rtl/cpu14_qualified_core.sv",
+            "cores/cpu05/tb/cpu05_ref_pkg.sv",
+            "cores/cpu14/tb/cpu14_qualification_fabric_monitor.sv",
+            "cores/cpu14/tb/cpu14_closure_core_tb.sv"
+          ],
+          "top": "cpu14_closure_core_tb"
+        }
+      },
+      "wave": 3,
+      "wave_milestones": {
+        "backend_reset_supplement": "finite checked products; full stage requires aggregate gate"
+      }
+    },
+    "cores/cpu14/verification/banked-cache-sources.json": {
+      "coverage_sources": [],
+      "cpu": 14,
+      "evidence_inputs": [
+        "tools/cpu14-wave3.py"
+      ],
+      "lint": [
+        {
+          "name": "banks1-ports1",
+          "parameters": {
+            "DATA_BANKS": 1,
+            "DATA_PORTS": 1
+          },
+          "scope": "Standalone cache: package unused parameters suppressed; all other warnings fatal. Whole-core qualification separately requires no warning exemptions.",
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv"
+          ],
+          "top": "cpu14_banked_dcache"
+        },
+        {
+          "name": "banks1-ports2",
+          "parameters": {
+            "DATA_BANKS": 1,
+            "DATA_PORTS": 2
+          },
+          "scope": "Standalone cache: package unused parameters suppressed; all other warnings fatal. Whole-core qualification separately requires no warning exemptions.",
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv"
+          ],
+          "top": "cpu14_banked_dcache"
+        },
+        {
+          "name": "banks2-ports1",
+          "parameters": {
+            "DATA_BANKS": 2,
+            "DATA_PORTS": 1
+          },
+          "scope": "Standalone cache: package unused parameters suppressed; all other warnings fatal. Whole-core qualification separately requires no warning exemptions.",
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv"
+          ],
+          "top": "cpu14_banked_dcache"
+        },
+        {
+          "name": "banks2-ports2",
+          "parameters": {
+            "DATA_BANKS": 2,
+            "DATA_PORTS": 2
+          },
+          "scope": "Standalone cache: package unused parameters suppressed; all other warnings fatal. Whole-core qualification separately requires no warning exemptions.",
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv"
+          ],
+          "top": "cpu14_banked_dcache"
+        },
+        {
+          "name": "banks4-ports1",
+          "parameters": {
+            "DATA_BANKS": 4,
+            "DATA_PORTS": 1
+          },
+          "scope": "Standalone cache: package unused parameters suppressed; all other warnings fatal. Whole-core qualification separately requires no warning exemptions.",
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv"
+          ],
+          "top": "cpu14_banked_dcache"
+        },
+        {
+          "name": "banks4-ports2",
+          "parameters": {
+            "DATA_BANKS": 4,
+            "DATA_PORTS": 2
+          },
+          "scope": "Standalone cache: package unused parameters suppressed; all other warnings fatal. Whole-core qualification separately requires no warning exemptions.",
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv"
+          ],
+          "top": "cpu14_banked_dcache"
+        }
+      ],
+      "runs": [
+        {
+          "arguments": [],
+          "name": "banks1-ports1-seed1",
+          "seed": 1,
+          "tier": "banks1-ports1"
+        },
+        {
+          "arguments": [],
+          "name": "banks1-ports1-seed42",
+          "seed": 42,
+          "tier": "banks1-ports1"
+        },
+        {
+          "arguments": [
+            "+MUTATE_PORT"
+          ],
+          "fatal_id": "CPU14_CACHE_COLLISION_ORACLE",
+          "name": "banks1-ports1-oracle-negative",
+          "seed": 1,
+          "tier": "banks1-ports1"
+        },
+        {
+          "arguments": [],
+          "name": "banks1-ports2-seed1",
+          "seed": 1,
+          "tier": "banks1-ports2"
+        },
+        {
+          "arguments": [],
+          "name": "banks1-ports2-seed42",
+          "seed": 42,
+          "tier": "banks1-ports2"
+        },
+        {
+          "arguments": [
+            "+MUTATE_PORT"
+          ],
+          "fatal_id": "CPU14_CACHE_COLLISION_ORACLE",
+          "name": "banks1-ports2-oracle-negative",
+          "seed": 1,
+          "tier": "banks1-ports2"
+        },
+        {
+          "arguments": [],
+          "name": "banks2-ports1-seed1",
+          "seed": 1,
+          "tier": "banks2-ports1"
+        },
+        {
+          "arguments": [],
+          "name": "banks2-ports1-seed42",
+          "seed": 42,
+          "tier": "banks2-ports1"
+        },
+        {
+          "arguments": [
+            "+MUTATE_PORT"
+          ],
+          "fatal_id": "CPU14_CACHE_COLLISION_ORACLE",
+          "name": "banks2-ports1-oracle-negative",
+          "seed": 1,
+          "tier": "banks2-ports1"
+        },
+        {
+          "arguments": [],
+          "name": "banks2-ports2-seed1",
+          "seed": 1,
+          "tier": "banks2-ports2"
+        },
+        {
+          "arguments": [],
+          "name": "banks2-ports2-seed42",
+          "seed": 42,
+          "tier": "banks2-ports2"
+        },
+        {
+          "arguments": [
+            "+MUTATE_PORT"
+          ],
+          "fatal_id": "CPU14_CACHE_COLLISION_ORACLE",
+          "name": "banks2-ports2-oracle-negative",
+          "seed": 1,
+          "tier": "banks2-ports2"
+        },
+        {
+          "arguments": [],
+          "name": "banks4-ports1-seed1",
+          "seed": 1,
+          "tier": "banks4-ports1"
+        },
+        {
+          "arguments": [],
+          "name": "banks4-ports1-seed42",
+          "seed": 42,
+          "tier": "banks4-ports1"
+        },
+        {
+          "arguments": [
+            "+MUTATE_PORT"
+          ],
+          "fatal_id": "CPU14_CACHE_COLLISION_ORACLE",
+          "name": "banks4-ports1-oracle-negative",
+          "seed": 1,
+          "tier": "banks4-ports1"
+        },
+        {
+          "arguments": [],
+          "name": "banks4-ports2-seed1",
+          "seed": 1,
+          "tier": "banks4-ports2"
+        },
+        {
+          "arguments": [],
+          "name": "banks4-ports2-seed42",
+          "seed": 42,
+          "tier": "banks4-ports2"
+        },
+        {
+          "arguments": [
+            "+MUTATE_PORT"
+          ],
+          "fatal_id": "CPU14_CACHE_COLLISION_ORACLE",
+          "name": "banks4-ports2-oracle-negative",
+          "seed": 1,
+          "tier": "banks4-ports2"
+        }
+      ],
+      "schema_version": 1,
+      "scope": "Actual banked cache read/refill port arbitration; preserved inherited cache transaction campaigns plus complete finite bank collision product.",
+      "tiers": {
+        "banks1-ports1": {
+          "build_directory": "build/cpu14-banked-cache/native/banks1-ports1",
+          "exact": {
+            "banks": 1,
+            "cells": 12,
+            "conflicts": 2,
+            "ports": 1,
+            "releases": 2
+          },
+          "group": "memory",
+          "marker": "CPU14_BANK_PASS",
+          "minimum": {
+            "checks": 1,
+            "parallel": 1
+          },
+          "parameters": {
+            "DATA_BANKS": 1,
+            "DATA_PORTS": 1
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/tb/cpu14_banked_cache_tb.sv"
+          ],
+          "top": "cpu14_banked_cache_tb"
+        },
+        "banks1-ports2": {
+          "build_directory": "build/cpu14-banked-cache/native/banks1-ports2",
+          "exact": {
+            "banks": 1,
+            "cells": 12,
+            "conflicts": 0,
+            "ports": 2,
+            "releases": 0
+          },
+          "group": "memory",
+          "marker": "CPU14_BANK_PASS",
+          "minimum": {
+            "checks": 1,
+            "parallel": 1
+          },
+          "parameters": {
+            "DATA_BANKS": 1,
+            "DATA_PORTS": 2
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/tb/cpu14_banked_cache_tb.sv"
+          ],
+          "top": "cpu14_banked_cache_tb"
+        },
+        "banks2-ports1": {
+          "build_directory": "build/cpu14-banked-cache/native/banks2-ports1",
+          "exact": {
+            "banks": 2,
+            "cells": 48,
+            "conflicts": 4,
+            "ports": 1,
+            "releases": 4
+          },
+          "group": "memory",
+          "marker": "CPU14_BANK_PASS",
+          "minimum": {
+            "checks": 1,
+            "parallel": 1
+          },
+          "parameters": {
+            "DATA_BANKS": 2,
+            "DATA_PORTS": 1
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/tb/cpu14_banked_cache_tb.sv"
+          ],
+          "top": "cpu14_banked_cache_tb"
+        },
+        "banks2-ports2": {
+          "build_directory": "build/cpu14-banked-cache/native/banks2-ports2",
+          "exact": {
+            "banks": 2,
+            "cells": 48,
+            "conflicts": 0,
+            "ports": 2,
+            "releases": 0
+          },
+          "group": "memory",
+          "marker": "CPU14_BANK_PASS",
+          "minimum": {
+            "checks": 1,
+            "parallel": 1
+          },
+          "parameters": {
+            "DATA_BANKS": 2,
+            "DATA_PORTS": 2
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/tb/cpu14_banked_cache_tb.sv"
+          ],
+          "top": "cpu14_banked_cache_tb"
+        },
+        "banks4-ports1": {
+          "build_directory": "build/cpu14-banked-cache/native/banks4-ports1",
+          "exact": {
+            "banks": 4,
+            "cells": 96,
+            "conflicts": 8,
+            "ports": 1,
+            "releases": 8
+          },
+          "group": "memory",
+          "marker": "CPU14_BANK_PASS",
+          "minimum": {
+            "checks": 1,
+            "parallel": 1
+          },
+          "parameters": {
+            "DATA_BANKS": 4,
+            "DATA_PORTS": 1
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/tb/cpu14_banked_cache_tb.sv"
+          ],
+          "top": "cpu14_banked_cache_tb"
+        },
+        "banks4-ports2": {
+          "build_directory": "build/cpu14-banked-cache/native/banks4-ports2",
+          "exact": {
+            "banks": 4,
+            "cells": 96,
+            "conflicts": 0,
+            "ports": 2,
+            "releases": 0
+          },
+          "group": "memory",
+          "marker": "CPU14_BANK_PASS",
+          "minimum": {
+            "checks": 1,
+            "parallel": 1
+          },
+          "parameters": {
+            "DATA_BANKS": 4,
+            "DATA_PORTS": 2
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/tb/cpu14_banked_cache_tb.sv"
+          ],
+          "top": "cpu14_banked_cache_tb"
+        }
+      },
+      "wave": 3,
+      "wave_milestones": [
+        "W3-independent-cache-bank-admission"
+      ]
+    },
+    "cores/cpu14/verification/bounded-memory-sources.json": {
+      "coverage_sources": [],
+      "cpu": 14,
+      "evidence_inputs": [
+        "tools/cpu14-wave3.py",
+        "cores/cpu14/verification/memory-qualification-contract.md"
+      ],
+      "lint": [
+        {
+          "name": "search1",
+          "parameters": {
+            "SEARCH_PORTS": 1
+          },
+          "scope": "Bounded candidate search and memory pipeline; package unused parameters suppressed, other warnings fatal.",
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv"
+          ],
+          "top": "cpu14_memory_pipeline_bounded"
+        },
+        {
+          "name": "search2",
+          "parameters": {
+            "SEARCH_PORTS": 2
+          },
+          "scope": "Bounded candidate search and memory pipeline; package unused parameters suppressed, other warnings fatal.",
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv"
+          ],
+          "top": "cpu14_memory_pipeline_bounded"
+        }
+      ],
+      "runs": [
+        {
+          "arguments": [],
+          "name": "search1-dtlb1-data1-seed1",
+          "seed": 1,
+          "tier": "search1-dtlb1-data1"
+        },
+        {
+          "arguments": [],
+          "name": "search1-dtlb1-data1-seed42",
+          "seed": 42,
+          "tier": "search1-dtlb1-data1"
+        },
+        {
+          "arguments": [],
+          "name": "search1-dtlb1-data2-seed1",
+          "seed": 1,
+          "tier": "search1-dtlb1-data2"
+        },
+        {
+          "arguments": [],
+          "name": "search1-dtlb1-data2-seed42",
+          "seed": 42,
+          "tier": "search1-dtlb1-data2"
+        },
+        {
+          "arguments": [],
+          "name": "search1-dtlb2-data1-seed1",
+          "seed": 1,
+          "tier": "search1-dtlb2-data1"
+        },
+        {
+          "arguments": [],
+          "name": "search1-dtlb2-data1-seed42",
+          "seed": 42,
+          "tier": "search1-dtlb2-data1"
+        },
+        {
+          "arguments": [],
+          "name": "search1-dtlb2-data2-seed1",
+          "seed": 1,
+          "tier": "search1-dtlb2-data2"
+        },
+        {
+          "arguments": [],
+          "name": "search1-dtlb2-data2-seed42",
+          "seed": 42,
+          "tier": "search1-dtlb2-data2"
+        },
+        {
+          "arguments": [],
+          "name": "search2-dtlb1-data1-seed1",
+          "seed": 1,
+          "tier": "search2-dtlb1-data1"
+        },
+        {
+          "arguments": [],
+          "name": "search2-dtlb1-data1-seed42",
+          "seed": 42,
+          "tier": "search2-dtlb1-data1"
+        },
+        {
+          "arguments": [],
+          "name": "search2-dtlb1-data2-seed1",
+          "seed": 1,
+          "tier": "search2-dtlb1-data2"
+        },
+        {
+          "arguments": [],
+          "name": "search2-dtlb1-data2-seed42",
+          "seed": 42,
+          "tier": "search2-dtlb1-data2"
+        },
+        {
+          "arguments": [],
+          "name": "search2-dtlb2-data1-seed1",
+          "seed": 1,
+          "tier": "search2-dtlb2-data1"
+        },
+        {
+          "arguments": [],
+          "name": "search2-dtlb2-data1-seed42",
+          "seed": 42,
+          "tier": "search2-dtlb2-data1"
+        },
+        {
+          "arguments": [],
+          "name": "search2-dtlb2-data2-seed1",
+          "seed": 1,
+          "tier": "search2-dtlb2-data2"
+        },
+        {
+          "arguments": [],
+          "name": "search2-dtlb2-data2-seed42",
+          "seed": 42,
+          "tier": "search2-dtlb2-data2"
+        },
+        {
+          "arguments": [
+            "+MUTATE_MEMORY_VALUE"
+          ],
+          "fatal_id": "CPU14_QMEM_LOAD_VALUE",
+          "name": "load-value-negative",
+          "seed": 1,
+          "tier": "search2-dtlb1-data1"
+        },
+        {
+          "arguments": [
+            "+MUTATE_PERMISSION",
+            "+FOCUS_RESOURCE=9"
+          ],
+          "fatal_id": "CPU14_BMEM_TRANSLATION_FAULT_ORACLE",
+          "name": "permission-negative",
+          "seed": 1,
+          "tier": "search2-dtlb1-data1"
+        }
+      ],
+      "schema_version": 1,
+      "scope": "Independent physical search/DTLB/cache port cube with actual Sv39/coherent fabric, isolated resource/mix/page/retry, split-store byte-age and recovery/reset ownership matrices.",
+      "tiers": {
+        "search1-dtlb1-data1": {
+          "exact": {
+            "cells": 612,
+            "data_ports": 1,
+            "dtlb_ports": 1,
+            "protection": 12,
+            "recovery": 8,
+            "resets": 20,
+            "resources": 68,
+            "search_ports": 1,
+            "split": 504,
+            "stale": 20
+          },
+          "group": "memory",
+          "marker": "CPU14_BOUNDED_MEMORY_PASS",
+          "minimum": {
+            "agu": 1,
+            "checks": 1,
+            "cycles": 1,
+            "replay": 80,
+            "results": 1,
+            "routes": 1,
+            "store": 1,
+            "walks": 1,
+            "writes": 1
+          },
+          "parameters": {
+            "DATA_PORTS": 1,
+            "DTLB_PORTS": 1,
+            "SEARCH_PORTS": 1
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu05/rtl/rv64c_decode.sv",
+            "cores/cpu05/rtl/cpu05_pmp.sv",
+            "cores/cpu05/rtl/cpu05_mmu.sv",
+            "cores/cpu05/rtl/cpu05_l2.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu08/rtl/cpu08_decode.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu11/rtl/cpu11_csr.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu11/rtl/cpu11_service.sv",
+            "cores/cpu06/rtl/cpu06_pkg.sv",
+            "cores/cpu06/rtl/cpu06_l1.sv",
+            "cores/cpu06/rtl/cpu06_fabric.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+            "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+            "cores/cpu14/rtl/cpu14_reset_guard.sv",
+            "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+            "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+            "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+          ],
+          "top": "cpu14_bounded_memory_tb"
+        },
+        "search1-dtlb1-data2": {
+          "exact": {
+            "cells": 612,
+            "data_ports": 2,
+            "dtlb_ports": 1,
+            "protection": 12,
+            "recovery": 8,
+            "resets": 20,
+            "resources": 68,
+            "search_ports": 1,
+            "split": 504,
+            "stale": 20
+          },
+          "group": "memory",
+          "marker": "CPU14_BOUNDED_MEMORY_PASS",
+          "minimum": {
+            "agu": 1,
+            "checks": 1,
+            "cycles": 1,
+            "replay": 80,
+            "results": 1,
+            "routes": 1,
+            "store": 1,
+            "walks": 1,
+            "writes": 1
+          },
+          "parameters": {
+            "DATA_PORTS": 2,
+            "DTLB_PORTS": 1,
+            "SEARCH_PORTS": 1
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu05/rtl/rv64c_decode.sv",
+            "cores/cpu05/rtl/cpu05_pmp.sv",
+            "cores/cpu05/rtl/cpu05_mmu.sv",
+            "cores/cpu05/rtl/cpu05_l2.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu08/rtl/cpu08_decode.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu11/rtl/cpu11_csr.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu11/rtl/cpu11_service.sv",
+            "cores/cpu06/rtl/cpu06_pkg.sv",
+            "cores/cpu06/rtl/cpu06_l1.sv",
+            "cores/cpu06/rtl/cpu06_fabric.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+            "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+            "cores/cpu14/rtl/cpu14_reset_guard.sv",
+            "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+            "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+            "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+          ],
+          "top": "cpu14_bounded_memory_tb"
+        },
+        "search1-dtlb2-data1": {
+          "exact": {
+            "cells": 612,
+            "data_ports": 1,
+            "dtlb_ports": 2,
+            "protection": 12,
+            "recovery": 8,
+            "resets": 20,
+            "resources": 68,
+            "search_ports": 1,
+            "split": 504,
+            "stale": 20
+          },
+          "group": "memory",
+          "marker": "CPU14_BOUNDED_MEMORY_PASS",
+          "minimum": {
+            "agu": 1,
+            "checks": 1,
+            "cycles": 1,
+            "replay": 80,
+            "results": 1,
+            "routes": 1,
+            "store": 1,
+            "walks": 1,
+            "writes": 1
+          },
+          "parameters": {
+            "DATA_PORTS": 1,
+            "DTLB_PORTS": 2,
+            "SEARCH_PORTS": 1
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu05/rtl/rv64c_decode.sv",
+            "cores/cpu05/rtl/cpu05_pmp.sv",
+            "cores/cpu05/rtl/cpu05_mmu.sv",
+            "cores/cpu05/rtl/cpu05_l2.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu08/rtl/cpu08_decode.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu11/rtl/cpu11_csr.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu11/rtl/cpu11_service.sv",
+            "cores/cpu06/rtl/cpu06_pkg.sv",
+            "cores/cpu06/rtl/cpu06_l1.sv",
+            "cores/cpu06/rtl/cpu06_fabric.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+            "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+            "cores/cpu14/rtl/cpu14_reset_guard.sv",
+            "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+            "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+            "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+          ],
+          "top": "cpu14_bounded_memory_tb"
+        },
+        "search1-dtlb2-data2": {
+          "exact": {
+            "cells": 612,
+            "data_ports": 2,
+            "dtlb_ports": 2,
+            "protection": 12,
+            "recovery": 8,
+            "resets": 20,
+            "resources": 68,
+            "search_ports": 1,
+            "split": 504,
+            "stale": 20
+          },
+          "group": "memory",
+          "marker": "CPU14_BOUNDED_MEMORY_PASS",
+          "minimum": {
+            "agu": 1,
+            "checks": 1,
+            "cycles": 1,
+            "replay": 80,
+            "results": 1,
+            "routes": 1,
+            "store": 1,
+            "walks": 1,
+            "writes": 1
+          },
+          "parameters": {
+            "DATA_PORTS": 2,
+            "DTLB_PORTS": 2,
+            "SEARCH_PORTS": 1
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu05/rtl/rv64c_decode.sv",
+            "cores/cpu05/rtl/cpu05_pmp.sv",
+            "cores/cpu05/rtl/cpu05_mmu.sv",
+            "cores/cpu05/rtl/cpu05_l2.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu08/rtl/cpu08_decode.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu11/rtl/cpu11_csr.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu11/rtl/cpu11_service.sv",
+            "cores/cpu06/rtl/cpu06_pkg.sv",
+            "cores/cpu06/rtl/cpu06_l1.sv",
+            "cores/cpu06/rtl/cpu06_fabric.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+            "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+            "cores/cpu14/rtl/cpu14_reset_guard.sv",
+            "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+            "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+            "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+          ],
+          "top": "cpu14_bounded_memory_tb"
+        },
+        "search2-dtlb1-data1": {
+          "exact": {
+            "cells": 612,
+            "data_ports": 1,
+            "dtlb_ports": 1,
+            "protection": 12,
+            "recovery": 8,
+            "resets": 20,
+            "resources": 68,
+            "search_ports": 2,
+            "split": 504,
+            "stale": 20
+          },
+          "group": "memory",
+          "marker": "CPU14_BOUNDED_MEMORY_PASS",
+          "minimum": {
+            "agu": 1,
+            "checks": 1,
+            "cycles": 1,
+            "replay": 80,
+            "results": 1,
+            "routes": 1,
+            "store": 1,
+            "walks": 1,
+            "writes": 1
+          },
+          "parameters": {
+            "DATA_PORTS": 1,
+            "DTLB_PORTS": 1,
+            "SEARCH_PORTS": 2
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu05/rtl/rv64c_decode.sv",
+            "cores/cpu05/rtl/cpu05_pmp.sv",
+            "cores/cpu05/rtl/cpu05_mmu.sv",
+            "cores/cpu05/rtl/cpu05_l2.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu08/rtl/cpu08_decode.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu11/rtl/cpu11_csr.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu11/rtl/cpu11_service.sv",
+            "cores/cpu06/rtl/cpu06_pkg.sv",
+            "cores/cpu06/rtl/cpu06_l1.sv",
+            "cores/cpu06/rtl/cpu06_fabric.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+            "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+            "cores/cpu14/rtl/cpu14_reset_guard.sv",
+            "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+            "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+            "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+          ],
+          "top": "cpu14_bounded_memory_tb"
+        },
+        "search2-dtlb1-data2": {
+          "exact": {
+            "cells": 612,
+            "data_ports": 2,
+            "dtlb_ports": 1,
+            "protection": 12,
+            "recovery": 8,
+            "resets": 20,
+            "resources": 68,
+            "search_ports": 2,
+            "split": 504,
+            "stale": 20
+          },
+          "group": "memory",
+          "marker": "CPU14_BOUNDED_MEMORY_PASS",
+          "minimum": {
+            "agu": 1,
+            "checks": 1,
+            "cycles": 1,
+            "replay": 80,
+            "results": 1,
+            "routes": 1,
+            "store": 1,
+            "walks": 1,
+            "writes": 1
+          },
+          "parameters": {
+            "DATA_PORTS": 2,
+            "DTLB_PORTS": 1,
+            "SEARCH_PORTS": 2
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu05/rtl/rv64c_decode.sv",
+            "cores/cpu05/rtl/cpu05_pmp.sv",
+            "cores/cpu05/rtl/cpu05_mmu.sv",
+            "cores/cpu05/rtl/cpu05_l2.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu08/rtl/cpu08_decode.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu11/rtl/cpu11_csr.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu11/rtl/cpu11_service.sv",
+            "cores/cpu06/rtl/cpu06_pkg.sv",
+            "cores/cpu06/rtl/cpu06_l1.sv",
+            "cores/cpu06/rtl/cpu06_fabric.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+            "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+            "cores/cpu14/rtl/cpu14_reset_guard.sv",
+            "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+            "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+            "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+          ],
+          "top": "cpu14_bounded_memory_tb"
+        },
+        "search2-dtlb2-data1": {
+          "exact": {
+            "cells": 612,
+            "data_ports": 1,
+            "dtlb_ports": 2,
+            "protection": 12,
+            "recovery": 8,
+            "resets": 20,
+            "resources": 68,
+            "search_ports": 2,
+            "split": 504,
+            "stale": 20
+          },
+          "group": "memory",
+          "marker": "CPU14_BOUNDED_MEMORY_PASS",
+          "minimum": {
+            "agu": 1,
+            "checks": 1,
+            "cycles": 1,
+            "replay": 80,
+            "results": 1,
+            "routes": 1,
+            "store": 1,
+            "walks": 1,
+            "writes": 1
+          },
+          "parameters": {
+            "DATA_PORTS": 1,
+            "DTLB_PORTS": 2,
+            "SEARCH_PORTS": 2
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu05/rtl/rv64c_decode.sv",
+            "cores/cpu05/rtl/cpu05_pmp.sv",
+            "cores/cpu05/rtl/cpu05_mmu.sv",
+            "cores/cpu05/rtl/cpu05_l2.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu08/rtl/cpu08_decode.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu11/rtl/cpu11_csr.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu11/rtl/cpu11_service.sv",
+            "cores/cpu06/rtl/cpu06_pkg.sv",
+            "cores/cpu06/rtl/cpu06_l1.sv",
+            "cores/cpu06/rtl/cpu06_fabric.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+            "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+            "cores/cpu14/rtl/cpu14_reset_guard.sv",
+            "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+            "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+            "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+          ],
+          "top": "cpu14_bounded_memory_tb"
+        },
+        "search2-dtlb2-data2": {
+          "exact": {
+            "cells": 612,
+            "data_ports": 2,
+            "dtlb_ports": 2,
+            "protection": 12,
+            "recovery": 8,
+            "resets": 20,
+            "resources": 68,
+            "search_ports": 2,
+            "split": 504,
+            "stale": 20
+          },
+          "group": "memory",
+          "marker": "CPU14_BOUNDED_MEMORY_PASS",
+          "minimum": {
+            "agu": 1,
+            "checks": 1,
+            "cycles": 1,
+            "replay": 80,
+            "results": 1,
+            "routes": 1,
+            "store": 1,
+            "walks": 1,
+            "writes": 1
+          },
+          "parameters": {
+            "DATA_PORTS": 2,
+            "DTLB_PORTS": 2,
+            "SEARCH_PORTS": 2
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu05/rtl/rv64c_decode.sv",
+            "cores/cpu05/rtl/cpu05_pmp.sv",
+            "cores/cpu05/rtl/cpu05_mmu.sv",
+            "cores/cpu05/rtl/cpu05_l2.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu08/rtl/cpu08_decode.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu11/rtl/cpu11_csr.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu11/rtl/cpu11_service.sv",
+            "cores/cpu06/rtl/cpu06_pkg.sv",
+            "cores/cpu06/rtl/cpu06_l1.sv",
+            "cores/cpu06/rtl/cpu06_fabric.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+            "cores/cpu14/rtl/cpu14_delivery_fabric.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+            "cores/cpu14/rtl/cpu14_reset_guard.sv",
+            "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+            "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+            "cores/cpu14/tb/cpu14_bounded_memory_tb.sv"
+          ],
+          "top": "cpu14_bounded_memory_tb"
+        }
+      },
+      "wave": 3,
+      "wave_milestones": [
+        "CPU14-V010-bounded-port-product",
+        "CPU14-V011-split-store-byte-age-coherence",
+        "CPU14-V012-memory-recovery",
+        "CPU14-V014-memory-drain"
+      ]
+    },
+    "cores/cpu14/verification/dtlb-sources.json": {
+      "coverage_sources": [],
+      "cpu": 14,
+      "evidence_inputs": [
+        "tools/cpu14-wave3.py"
+      ],
+      "lint": [
+        {
+          "name": "entries2-ports1",
+          "parameters": {
+            "ENTRIES": 2,
+            "PORTS": 1
+          },
+          "scope": "Exact-access DTLB leaf; package-only unused parameters suppressed; other warnings fatal.",
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv"
+          ],
+          "top": "cpu14_dtlb"
+        },
+        {
+          "name": "entries2-ports2",
+          "parameters": {
+            "ENTRIES": 2,
+            "PORTS": 2
+          },
+          "scope": "Exact-access DTLB leaf; package-only unused parameters suppressed; other warnings fatal.",
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv"
+          ],
+          "top": "cpu14_dtlb"
+        },
+        {
+          "name": "entries8-ports1",
+          "parameters": {
+            "ENTRIES": 8,
+            "PORTS": 1
+          },
+          "scope": "Exact-access DTLB leaf; package-only unused parameters suppressed; other warnings fatal.",
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv"
+          ],
+          "top": "cpu14_dtlb"
+        },
+        {
+          "name": "entries8-ports2",
+          "parameters": {
+            "ENTRIES": 8,
+            "PORTS": 2
+          },
+          "scope": "Exact-access DTLB leaf; package-only unused parameters suppressed; other warnings fatal.",
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv"
+          ],
+          "top": "cpu14_dtlb"
+        }
+      ],
+      "runs": [
+        {
+          "arguments": [],
+          "name": "entries2-ports1-seed1",
+          "seed": 1,
+          "tier": "entries2-ports1"
+        },
+        {
+          "arguments": [],
+          "name": "entries2-ports1-seed42",
+          "seed": 42,
+          "tier": "entries2-ports1"
+        },
+        {
+          "arguments": [
+            "+MUTATE_VALUE"
+          ],
+          "fatal_id": "CPU14_DTLB_PA_ORACLE",
+          "name": "entries2-ports1-value-negative",
+          "seed": 1,
+          "tier": "entries2-ports1"
+        },
+        {
+          "arguments": [
+            "+MUTATE_OWNER"
+          ],
+          "fatal_id": "CPU14_DTLB_OWNER_ORACLE",
+          "name": "entries2-ports1-owner-negative",
+          "seed": 1,
+          "tier": "entries2-ports1"
+        },
+        {
+          "arguments": [],
+          "name": "entries2-ports2-seed1",
+          "seed": 1,
+          "tier": "entries2-ports2"
+        },
+        {
+          "arguments": [],
+          "name": "entries2-ports2-seed42",
+          "seed": 42,
+          "tier": "entries2-ports2"
+        },
+        {
+          "arguments": [
+            "+MUTATE_VALUE"
+          ],
+          "fatal_id": "CPU14_DTLB_PA_ORACLE",
+          "name": "entries2-ports2-value-negative",
+          "seed": 1,
+          "tier": "entries2-ports2"
+        },
+        {
+          "arguments": [
+            "+MUTATE_OWNER"
+          ],
+          "fatal_id": "CPU14_DTLB_OWNER_ORACLE",
+          "name": "entries2-ports2-owner-negative",
+          "seed": 1,
+          "tier": "entries2-ports2"
+        },
+        {
+          "arguments": [],
+          "name": "entries8-ports1-seed1",
+          "seed": 1,
+          "tier": "entries8-ports1"
+        },
+        {
+          "arguments": [],
+          "name": "entries8-ports1-seed42",
+          "seed": 42,
+          "tier": "entries8-ports1"
+        },
+        {
+          "arguments": [
+            "+MUTATE_VALUE"
+          ],
+          "fatal_id": "CPU14_DTLB_PA_ORACLE",
+          "name": "entries8-ports1-value-negative",
+          "seed": 1,
+          "tier": "entries8-ports1"
+        },
+        {
+          "arguments": [
+            "+MUTATE_OWNER"
+          ],
+          "fatal_id": "CPU14_DTLB_OWNER_ORACLE",
+          "name": "entries8-ports1-owner-negative",
+          "seed": 1,
+          "tier": "entries8-ports1"
+        },
+        {
+          "arguments": [],
+          "name": "entries8-ports2-seed1",
+          "seed": 1,
+          "tier": "entries8-ports2"
+        },
+        {
+          "arguments": [],
+          "name": "entries8-ports2-seed42",
+          "seed": 42,
+          "tier": "entries8-ports2"
+        },
+        {
+          "arguments": [
+            "+MUTATE_VALUE"
+          ],
+          "fatal_id": "CPU14_DTLB_PA_ORACLE",
+          "name": "entries8-ports2-value-negative",
+          "seed": 1,
+          "tier": "entries8-ports2"
+        },
+        {
+          "arguments": [
+            "+MUTATE_OWNER"
+          ],
+          "fatal_id": "CPU14_DTLB_OWNER_ORACLE",
+          "name": "entries8-ports2-owner-negative",
+          "seed": 1,
+          "tier": "entries8-ports2"
+        }
+      ],
+      "schema_version": 1,
+      "scope": "Exact-access CPU14 translation ownership, context invalidation and one/two-port lookup/fill admission.",
+      "tiers": {
+        "entries2-ports1": {
+          "exact": {
+            "cells": 24,
+            "collisions": 1,
+            "entries": 2,
+            "faults": 2,
+            "ports": 1
+          },
+          "group": "memory",
+          "marker": "CPU14_DTLB_PASS",
+          "minimum": {
+            "checks": 1,
+            "under_walk": 1
+          },
+          "parameters": {
+            "ENTRIES": 2,
+            "PORTS": 1
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu14/tb/cpu14_dtlb_tb.sv"
+          ],
+          "top": "cpu14_dtlb_tb"
+        },
+        "entries2-ports2": {
+          "exact": {
+            "cells": 24,
+            "collisions": 0,
+            "entries": 2,
+            "faults": 2,
+            "ports": 2
+          },
+          "group": "memory",
+          "marker": "CPU14_DTLB_PASS",
+          "minimum": {
+            "checks": 1,
+            "under_walk": 2
+          },
+          "parameters": {
+            "ENTRIES": 2,
+            "PORTS": 2
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu14/tb/cpu14_dtlb_tb.sv"
+          ],
+          "top": "cpu14_dtlb_tb"
+        },
+        "entries8-ports1": {
+          "exact": {
+            "cells": 24,
+            "collisions": 1,
+            "entries": 8,
+            "faults": 2,
+            "ports": 1
+          },
+          "group": "memory",
+          "marker": "CPU14_DTLB_PASS",
+          "minimum": {
+            "checks": 1,
+            "under_walk": 1
+          },
+          "parameters": {
+            "ENTRIES": 8,
+            "PORTS": 1
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu14/tb/cpu14_dtlb_tb.sv"
+          ],
+          "top": "cpu14_dtlb_tb"
+        },
+        "entries8-ports2": {
+          "exact": {
+            "cells": 24,
+            "collisions": 0,
+            "entries": 8,
+            "faults": 2,
+            "ports": 2
+          },
+          "group": "memory",
+          "marker": "CPU14_DTLB_PASS",
+          "minimum": {
+            "checks": 1,
+            "under_walk": 2
+          },
+          "parameters": {
+            "ENTRIES": 8,
+            "PORTS": 2
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu14/tb/cpu14_dtlb_tb.sv"
+          ],
+          "top": "cpu14_dtlb_tb"
+        }
+      },
+      "wave": 3,
+      "wave_milestones": [
+        "CPU14-V010-exact-access-DTLB"
+      ]
+    },
+    "cores/cpu14/verification/recovery-composition-sources.json": {
+      "coverage_sources": [],
+      "cpu": 14,
+      "evidence_inputs": [
+        "tools/cpu14-wave3.py",
+        "cores/cpu14/verification/memory-qualification-contract.md"
+      ],
+      "lint": [
+        {
+          "name": "core6",
+          "parameters": {},
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+            "cores/cpu05/rtl/cpu05_fp_execute.sv",
+            "cores/cpu05/rtl/rv64c_decode.sv",
+            "cores/cpu05/rtl/rv64_execute.sv",
+            "cores/cpu05/rtl/cpu05_pmp.sv",
+            "cores/cpu05/rtl/cpu05_csr.sv",
+            "cores/cpu05/rtl/cpu05_mmu.sv",
+            "cores/cpu05/rtl/cpu05_l2.sv",
+            "cores/cpu07/rtl/cpu07_pkg.sv",
+            "cores/cpu07/rtl/cpu07_predictor.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu08/rtl/cpu08_decode.sv",
+            "cores/cpu08/rtl/cpu08_muldiv.sv",
+            "cores/cpu08/rtl/cpu08_execute_units.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_match.sv",
+            "cores/cpu13/rtl/cpu13_fused_execute.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+            "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+            "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+            "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+            "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+            "cores/cpu11/rtl/cpu11_csr.sv",
+            "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+            "cores/cpu11/rtl/cpu11_dcache.sv",
+            "cores/cpu11/rtl/cpu11_service.sv",
+            "cores/cpu12/rtl/cpu12_pkg.sv",
+            "cores/cpu14/rtl/cpu14_predictor.sv",
+            "cores/cpu12/rtl/cpu12_aligner4.sv",
+            "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+            "cores/cpu13/rtl/cpu13_opcache.sv",
+            "cores/cpu14/rtl/cpu14_frontend.sv",
+            "cores/cpu14/rtl/cpu14_reset_guard.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu14/rtl/cpu14_qualified_core.sv"
+          ],
+          "top": "cpu14_qualified_core"
+        },
+        {
+          "name": "core4",
+          "parameters": {
+            "AGU_PORTS": 1,
+            "FP_REGS": 40,
+            "INTEGER_REGS": 40,
+            "LSQ_ENTRIES": 4,
+            "WIDTH": 4,
+            "XLATE_DEPTH": 2
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+            "cores/cpu05/rtl/cpu05_fp_execute.sv",
+            "cores/cpu05/rtl/rv64c_decode.sv",
+            "cores/cpu05/rtl/rv64_execute.sv",
+            "cores/cpu05/rtl/cpu05_pmp.sv",
+            "cores/cpu05/rtl/cpu05_csr.sv",
+            "cores/cpu05/rtl/cpu05_mmu.sv",
+            "cores/cpu05/rtl/cpu05_l2.sv",
+            "cores/cpu07/rtl/cpu07_pkg.sv",
+            "cores/cpu07/rtl/cpu07_predictor.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu08/rtl/cpu08_decode.sv",
+            "cores/cpu08/rtl/cpu08_muldiv.sv",
+            "cores/cpu08/rtl/cpu08_execute_units.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_match.sv",
+            "cores/cpu13/rtl/cpu13_fused_execute.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+            "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+            "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+            "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+            "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+            "cores/cpu11/rtl/cpu11_csr.sv",
+            "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+            "cores/cpu11/rtl/cpu11_dcache.sv",
+            "cores/cpu11/rtl/cpu11_service.sv",
+            "cores/cpu12/rtl/cpu12_pkg.sv",
+            "cores/cpu14/rtl/cpu14_predictor.sv",
+            "cores/cpu12/rtl/cpu12_aligner4.sv",
+            "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+            "cores/cpu13/rtl/cpu13_opcache.sv",
+            "cores/cpu14/rtl/cpu14_frontend.sv",
+            "cores/cpu14/rtl/cpu14_reset_guard.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu14/rtl/cpu14_qualified_core.sv"
+          ],
+          "top": "cpu14_qualified_core"
+        }
+      ],
+      "runs": [
+        {
+          "arguments": [],
+          "name": "composition-seed1",
+          "seed": 1,
+          "tier": "composition"
+        },
+        {
+          "arguments": [],
+          "name": "composition-seed42",
+          "seed": 42,
+          "tier": "composition"
+        },
+        {
+          "arguments": [
+            "+MUTATE_PRIORITY"
+          ],
+          "fatal_id": "CPU14_RECOVERY_PRIORITY_ORACLE",
+          "name": "priority-negative",
+          "seed": 1,
+          "tier": "composition"
+        },
+        {
+          "arguments": [
+            "+MUTATE_ARCH"
+          ],
+          "fatal_id": "CPU14_RECOVERY_ARCH_ORACLE",
+          "name": "arch-negative",
+          "seed": 1,
+          "tier": "composition"
+        }
+      ],
+      "schema_version": 1,
+      "scope": "Original CPU14-V012 actual backend/LSQ/DTLB/cache/service/coherent-fabric same-cycle recovery and commit composition. Functional-unit arithmetic is an independent explicit boundary responder.",
+      "tiers": {
+        "composition": {
+          "exact": {
+            "cells": 256
+          },
+          "group": "memory",
+          "marker": "CPU14_RECOVERY_COMPOSITION_PASS",
+          "minimum": {
+            "checks": 1,
+            "cycles": 1
+          },
+          "parameters": {},
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+            "cores/cpu05/rtl/cpu05_fp_execute.sv",
+            "cores/cpu05/rtl/rv64c_decode.sv",
+            "cores/cpu05/rtl/rv64_execute.sv",
+            "cores/cpu05/rtl/cpu05_pmp.sv",
+            "cores/cpu05/rtl/cpu05_csr.sv",
+            "cores/cpu05/rtl/cpu05_mmu.sv",
+            "cores/cpu05/rtl/cpu05_l2.sv",
+            "cores/cpu07/rtl/cpu07_pkg.sv",
+            "cores/cpu07/rtl/cpu07_predictor.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu08/rtl/cpu08_decode.sv",
+            "cores/cpu08/rtl/cpu08_muldiv.sv",
+            "cores/cpu08/rtl/cpu08_execute_units.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+            "cores/cpu13/rtl/cpu13_fusion_match.sv",
+            "cores/cpu13/rtl/cpu13_fused_execute.sv",
+            "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+            "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+            "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+            "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+            "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+            "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+            "cores/cpu11/rtl/cpu11_csr.sv",
+            "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+            "cores/cpu11/rtl/cpu11_dcache.sv",
+            "cores/cpu11/rtl/cpu11_service.sv",
+            "cores/cpu12/rtl/cpu12_pkg.sv",
+            "cores/cpu14/rtl/cpu14_predictor.sv",
+            "cores/cpu12/rtl/cpu12_aligner4.sv",
+            "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+            "cores/cpu13/rtl/cpu13_opcache.sv",
+            "cores/cpu14/rtl/cpu14_frontend.sv",
+            "cores/cpu14/rtl/cpu14_reset_guard.sv",
+            "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+            "cores/cpu14/rtl/cpu14_dtlb.sv",
+            "cores/cpu14/rtl/cpu14_qualified_core.sv",
+            "cores/cpu06/rtl/cpu06_pkg.sv",
+            "cores/cpu06/rtl/cpu06_l1.sv",
+            "cores/cpu06/rtl/cpu06_fabric.sv",
+            "cores/cpu14/tb/cpu14_fabric_monitor.sv",
+            "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+            "cores/cpu14/tb/cpu14_recovery_composition_tb.sv"
+          ],
+          "top": "cpu14_recovery_composition_tb"
+        }
+      },
+      "wave": 3,
+      "wave_milestones": [
+        "CPU14-V012-actual-backend-memory-recovery-composition"
+      ]
+    },
+    "cores/cpu14/verification/search-isolation-sources.json": {
+      "coverage_sources": [],
+      "cpu": 14,
+      "evidence_inputs": [
+        "tools/cpu14-wave3.py"
+      ],
+      "lint": [
+        {
+          "name": "ports1",
+          "parameters": {
+            "SEARCH_PORTS": 1
+          },
+          "scope": "Bounded-search RTL leaf; package unused parameters suppressed, all other warnings fatal.",
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv"
+          ],
+          "top": "cpu14_lsq_bounded"
+        },
+        {
+          "name": "ports2",
+          "parameters": {
+            "SEARCH_PORTS": 2
+          },
+          "scope": "Bounded-search RTL leaf; package unused parameters suppressed, all other warnings fatal.",
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv"
+          ],
+          "top": "cpu14_lsq_bounded"
+        }
+      ],
+      "runs": [
+        {
+          "arguments": [],
+          "name": "ports1-seed1",
+          "seed": 1,
+          "tier": "ports1"
+        },
+        {
+          "arguments": [],
+          "name": "ports1-seed42",
+          "seed": 42,
+          "tier": "ports1"
+        },
+        {
+          "arguments": [],
+          "name": "ports2-seed1",
+          "seed": 1,
+          "tier": "ports2"
+        },
+        {
+          "arguments": [],
+          "name": "ports2-seed42",
+          "seed": 42,
+          "tier": "ports2"
+        },
+        {
+          "arguments": [
+            "+MUTATE_FAIRNESS"
+          ],
+          "fatal_id": "CPU14_SEARCH_FAIRNESS_ORACLE",
+          "name": "fairness-negative",
+          "seed": 1,
+          "tier": "ports1"
+        }
+      ],
+      "schema_version": 1,
+      "scope": "Isolated finite-search quota and per-owner opportunity fairness under periodic cache retry, delayed returns, hot slot reuse and blocked older-store data.",
+      "tiers": {
+        "ports1": {
+          "exact": {
+            "cells": 12,
+            "ports": 1
+          },
+          "group": "memory",
+          "marker": "CPU14_SEARCH_ISOLATION_PASS",
+          "minimum": {
+            "checks": 1,
+            "cycles": 1
+          },
+          "parameters": {
+            "SEARCH_PORTS": 1
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/tb/cpu14_search_isolation_tb.sv"
+          ],
+          "top": "cpu14_search_isolation_tb"
+        },
+        "ports2": {
+          "exact": {
+            "cells": 12,
+            "ports": 2
+          },
+          "group": "memory",
+          "marker": "CPU14_SEARCH_ISOLATION_PASS",
+          "minimum": {
+            "checks": 1,
+            "cycles": 1
+          },
+          "parameters": {
+            "SEARCH_PORTS": 2
+          },
+          "sources": [
+            "cores/cpu05/rtl/cpu05_pkg.sv",
+            "cores/cpu08/rtl/cpu08_pkg.sv",
+            "cores/cpu11/rtl/cpu11_pkg.sv",
+            "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+            "cores/cpu14/tb/cpu14_search_isolation_tb.sv"
+          ],
+          "top": "cpu14_search_isolation_tb"
+        }
+      },
+      "wave": 3,
+      "wave_milestones": [
+        "CPU14-V010-isolated-search-quota-fairness"
+      ]
+    }
+  },
+  "wave3_coverage_sources": [
+    "cores/cpu14/verification/uvm/cpu14_qualification_uvm_pkg.sv"
+  ],
+  "wave3_lint": [
+    {
+      "name": "core6",
+      "parameters": {},
+      "top": "cpu14_qualified_core"
+    },
+    {
+      "name": "core4",
+      "parameters": {
+        "AGU_PORTS": 1,
+        "FP_REGS": 40,
+        "INTEGER_REGS": 40,
+        "LSQ_ENTRIES": 4,
+        "WIDTH": 4,
+        "XLATE_DEPTH": 2
+      },
+      "top": "cpu14_qualified_core"
+    },
+    {
+      "name": "core6-bank1",
+      "parameters": {
+        "BANKS": 1
+      },
+      "top": "cpu14_qualified_core"
+    },
+    {
+      "name": "core4-bank1",
+      "parameters": {
+        "AGU_PORTS": 1,
+        "BANKS": 1,
+        "FP_REGS": 40,
+        "INTEGER_REGS": 40,
+        "LSQ_ENTRIES": 4,
+        "WIDTH": 4,
+        "XLATE_DEPTH": 2
+      },
+      "top": "cpu14_qualified_core"
+    },
+    {
+      "name": "core6-memory-wide",
+      "parameters": {
+        "AGU_PORTS": 3,
+        "CACHE_LINES": 16,
+        "LSQ_ENTRIES": 12,
+        "MSHRS": 8,
+        "STORE_DATA_PORTS": 2,
+        "XLATE_DEPTH": 8
+      },
+      "top": "cpu14_qualified_core"
+    },
+    {
+      "name": "core4-memory-wide",
+      "parameters": {
+        "AGU_PORTS": 2,
+        "CACHE_LINES": 16,
+        "FP_REGS": 40,
+        "INTEGER_REGS": 40,
+        "LSQ_ENTRIES": 8,
+        "MSHRS": 8,
+        "STORE_DATA_PORTS": 2,
+        "WIDTH": 4,
+        "XLATE_DEPTH": 4
+      },
+      "top": "cpu14_qualified_core"
+    }
+  ],
+  "wave3_runs": [
+    {
+      "arguments": [],
+      "name": "prediction-seed-1",
+      "seed": 1,
+      "tier": "prediction",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [],
+      "name": "prediction-seed-42",
+      "seed": 42,
+      "tier": "prediction",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MUTATE_LOST_SOURCE"
+      ],
+      "fatal_id": "CPU14_Q_ROUTE_DEADLINE",
+      "name": "prediction-lost-source-negative",
+      "seed": 1,
+      "tier": "prediction",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MUTATE_PREDICTION_DEADLINE"
+      ],
+      "fatal_id": "CPU14_Q_PREDICTION_TIMING",
+      "name": "prediction-timing-negative",
+      "seed": 1,
+      "tier": "prediction",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [],
+      "name": "reset-seed-1",
+      "seed": 1,
+      "tier": "reset",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MUTATE_EARLY_RESET"
+      ],
+      "fatal_id": "CPU14_QRESET_EARLY_RESET",
+      "name": "reset-negative-1",
+      "seed": 1,
+      "tier": "reset",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MUTATE_RECYCLE_ACK"
+      ],
+      "fatal_id": "CPU14_RESET_RECYCLE_ACK_WITHOUT_BARRIER",
+      "name": "reset-negative-2",
+      "seed": 1,
+      "tier": "reset",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [],
+      "name": "memory-seed-1",
+      "seed": 1,
+      "tier": "memory",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [],
+      "name": "memory-seed-42",
+      "seed": 42,
+      "tier": "memory",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MUTATE_MEMORY_VALUE"
+      ],
+      "fatal_id": "CPU14_QMEM_LOAD_VALUE",
+      "name": "memory-negative-1",
+      "seed": 1,
+      "tier": "memory",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [],
+      "name": "completion-seed-1",
+      "seed": 1,
+      "tier": "completion",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MUTATE_COMPLETION_VALUE"
+      ],
+      "fatal_id": "CPU14_W3_COMPLETION_VALUE",
+      "name": "completion-value-negative",
+      "seed": 1,
+      "tier": "completion",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=0",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=2"
+      ],
+      "exact": {
+        "bank_points": 32,
+        "mode": 0,
+        "read_ports": 2,
+        "remote_ports": 2,
+        "replica_points": 24
+      },
+      "name": "operand-centralized-seed-1",
+      "seed": 1,
+      "tier": "operand",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=0",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=2",
+        "+STEERING=0",
+        "+WRITE_PORTS=2"
+      ],
+      "exact": {
+        "mode": 0,
+        "steering": 0
+      },
+      "name": "uvm-centralized-seed-1",
+      "seed": 1,
+      "tier": "uvm",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=0",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=2"
+      ],
+      "exact": {
+        "bank_points": 32,
+        "mode": 0,
+        "read_ports": 2,
+        "remote_ports": 2,
+        "replica_points": 24
+      },
+      "name": "operand-centralized-seed-42",
+      "seed": 42,
+      "tier": "operand",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=0",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=2",
+        "+STEERING=0",
+        "+WRITE_PORTS=2"
+      ],
+      "exact": {
+        "mode": 0,
+        "steering": 0
+      },
+      "name": "uvm-centralized-seed-42",
+      "seed": 42,
+      "tier": "uvm",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=1",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4"
+      ],
+      "exact": {
+        "bank_points": 32,
+        "mode": 1,
+        "read_ports": 1,
+        "remote_ports": 1,
+        "replica_points": 24
+      },
+      "name": "operand-banked-seed-1",
+      "seed": 1,
+      "tier": "operand",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=1",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+STEERING=0",
+        "+WRITE_PORTS=1"
+      ],
+      "exact": {
+        "mode": 1,
+        "steering": 0
+      },
+      "name": "uvm-banked-seed-1",
+      "seed": 1,
+      "tier": "uvm",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=1",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4"
+      ],
+      "exact": {
+        "bank_points": 32,
+        "mode": 1,
+        "read_ports": 1,
+        "remote_ports": 1,
+        "replica_points": 24
+      },
+      "name": "operand-banked-seed-42",
+      "seed": 42,
+      "tier": "operand",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=1",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+STEERING=0",
+        "+WRITE_PORTS=1"
+      ],
+      "exact": {
+        "mode": 1,
+        "steering": 0
+      },
+      "name": "uvm-banked-seed-42",
+      "seed": 42,
+      "tier": "uvm",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4"
+      ],
+      "exact": {
+        "bank_points": 64,
+        "mode": 2,
+        "read_ports": 1,
+        "remote_ports": 1,
+        "replica_points": 48
+      },
+      "name": "operand-cluster-balance-seed-1",
+      "seed": 1,
+      "tier": "operand",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+STEERING=0",
+        "+WRITE_PORTS=1"
+      ],
+      "exact": {
+        "mode": 2,
+        "steering": 0
+      },
+      "name": "uvm-cluster-balance-seed-1",
+      "seed": 1,
+      "tier": "uvm",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4"
+      ],
+      "exact": {
+        "bank_points": 64,
+        "mode": 2,
+        "read_ports": 1,
+        "remote_ports": 1,
+        "replica_points": 48
+      },
+      "name": "operand-cluster-balance-seed-42",
+      "seed": 42,
+      "tier": "operand",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+STEERING=0",
+        "+WRITE_PORTS=1"
+      ],
+      "exact": {
+        "mode": 2,
+        "steering": 0
+      },
+      "name": "uvm-cluster-balance-seed-42",
+      "seed": 42,
+      "tier": "uvm",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=3"
+      ],
+      "exact": {
+        "bank_points": 64,
+        "mode": 2,
+        "read_ports": 2,
+        "remote_ports": 2,
+        "replica_points": 48
+      },
+      "name": "operand-cluster-locality-seed-1",
+      "seed": 1,
+      "tier": "operand",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=3",
+        "+STEERING=1",
+        "+WRITE_PORTS=2"
+      ],
+      "exact": {
+        "mode": 2,
+        "steering": 1
+      },
+      "name": "uvm-cluster-locality-seed-1",
+      "seed": 1,
+      "tier": "uvm",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=3"
+      ],
+      "exact": {
+        "bank_points": 64,
+        "mode": 2,
+        "read_ports": 2,
+        "remote_ports": 2,
+        "replica_points": 48
+      },
+      "name": "operand-cluster-locality-seed-42",
+      "seed": 42,
+      "tier": "operand",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=2",
+        "+READ_PORTS=2",
+        "+REMOTE_PORTS=2",
+        "+LOCAL_LATENCY=1",
+        "+REMOTE_LATENCY=3",
+        "+STEERING=1",
+        "+WRITE_PORTS=2"
+      ],
+      "exact": {
+        "mode": 2,
+        "steering": 1
+      },
+      "name": "uvm-cluster-locality-seed-42",
+      "seed": 42,
+      "tier": "uvm",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MUTATE_COLLECTOR_LOST"
+      ],
+      "fatal_id": "CPU14_W3_COLLECTOR_LOST",
+      "name": "operand-lost-source-negative",
+      "seed": 1,
+      "tier": "operand",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=2",
+        "+STEERING=0",
+        "+READ_PORTS=1",
+        "+WRITE_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+MUTATE_UVM_DURABLE"
+      ],
+      "fatal_id": "CPU14_W3_UVM_DURABLE_VALUE",
+      "name": "uvm-durable-value-negative",
+      "seed": 1,
+      "tier": "uvm",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=2",
+        "+STEERING=0",
+        "+READ_PORTS=1",
+        "+WRITE_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+MUTATE_UVM_EARLY_DURABLE"
+      ],
+      "fatal_id": "CPU14_W3_UVM_EARLY_DURABLE",
+      "name": "uvm-early-durable-negative",
+      "seed": 1,
+      "tier": "uvm",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MODE=2",
+        "+STEERING=0",
+        "+READ_PORTS=1",
+        "+WRITE_PORTS=1",
+        "+REMOTE_PORTS=1",
+        "+LOCAL_LATENCY=2",
+        "+REMOTE_LATENCY=4",
+        "+MUTATE_BUSY"
+      ],
+      "failure_protocol": "native",
+      "fatal_id": "CPU14_W3_BACKEND_EARLY_BUSY_CLEAR",
+      "name": "uvm-native-busy-negative",
+      "seed": 1,
+      "tier": "uvm",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [],
+      "exact": {
+        "branches": 900,
+        "comparisons": 33,
+        "csr_checks": 36,
+        "events": 8928,
+        "fp": 276,
+        "loads": 900,
+        "mdu": 36,
+        "pressure_cases": 18,
+        "stores": 504,
+        "tests": 36
+      },
+      "minimum": {
+        "cluster_checks": 1,
+        "local_routes": 1,
+        "partial_stores": 1,
+        "remote_routes": 1,
+        "wide_dispatch": 1,
+        "wide_retire": 1
+      },
+      "name": "core-seed-1",
+      "seed": 1,
+      "tier": "core",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+RESET_CAMPAIGN"
+      ],
+      "exact": {
+        "cases": 38,
+        "pause": 19,
+        "warm": 19,
+        "width": 6
+      },
+      "marker": "CPU14_W3_RESET_CORE_PASS",
+      "minimum": {
+        "events": 1,
+        "irq_blocked": 6,
+        "reset_edges": 38,
+        "stale": 38,
+        "stores": 1
+      },
+      "name": "core-reset-seed-1",
+      "seed": 1,
+      "tier": "core",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [],
+      "exact": {
+        "branches": 900,
+        "comparisons": 33,
+        "csr_checks": 36,
+        "events": 8928,
+        "fp": 276,
+        "loads": 900,
+        "mdu": 36,
+        "pressure_cases": 18,
+        "stores": 504,
+        "tests": 36
+      },
+      "minimum": {
+        "cluster_checks": 1,
+        "local_routes": 1,
+        "partial_stores": 1,
+        "remote_routes": 1,
+        "wide_dispatch": 1,
+        "wide_retire": 1
+      },
+      "name": "core-seed-42",
+      "seed": 42,
+      "tier": "core",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+RESET_CAMPAIGN"
+      ],
+      "exact": {
+        "cases": 38,
+        "pause": 19,
+        "warm": 19,
+        "width": 6
+      },
+      "marker": "CPU14_W3_RESET_CORE_PASS",
+      "minimum": {
+        "events": 1,
+        "irq_blocked": 6,
+        "reset_edges": 38,
+        "stale": 38,
+        "stores": 1
+      },
+      "name": "core-reset-seed-42",
+      "seed": 42,
+      "tier": "core",
+      "timeout_seconds": 1200
+    },
+    {
+      "arguments": [
+        "+MUTATE_ARCH=1"
+      ],
+      "fatal_id": "CPU14_W3_ARCH_MISMATCH",
+      "name": "core-architecture-negative",
+      "seed": 1,
+      "tier": "core",
+      "timeout_seconds": 1200
+    }
+  ],
+  "wave3_tiers": {
+    "completion": {
+      "exact": {
+        "cases": 120,
+        "duplicate": 120,
+        "reuse": 120
+      },
+      "group": "operand",
+      "marker": "CPU14_W3_COMPLETION_PASS",
+      "minimum": {
+        "checks": 1,
+        "discarded": 1,
+        "durable": 1,
+        "holds": 1,
+        "ingress": 1,
+        "stalls": 1
+      },
+      "top": "cpu14_qualification_completion_tb"
+    },
+    "core": {
+      "exact": {
+        "width": 6
+      },
+      "group": "core",
+      "includes": [
+        "cores/cpu14/tb/cpu14_qualification_reset_campaign.svh"
+      ],
+      "marker": "CPU14_W3_CORE_PASS",
+      "minimum": {
+        "fabric_checks": 1
+      },
+      "top": "cpu14_qualification_core_tb"
+    },
+    "memory": {
+      "exact": {
+        "cells": 194,
+        "recovery": 8,
+        "resets": 20,
+        "resources": 22,
+        "split": 144,
+        "stale": 20
+      },
+      "group": "memory",
+      "marker": "CPU14_QUALIFICATION_MEMORY_PASS",
+      "minimum": {
+        "agu": 1,
+        "checks": 1,
+        "cycles": 1,
+        "replay": 80,
+        "results": 1,
+        "routes": 1,
+        "store": 1,
+        "walks": 1,
+        "writes": 1
+      },
+      "parameters": {},
+      "top": "cpu14_qualification_memory_tb"
+    },
+    "operand": {
+      "exact": {
+        "collector_points": 108
+      },
+      "group": "operand",
+      "marker": "CPU14_W3_OPERAND_PASS",
+      "minimum": {
+        "arrivals": 1,
+        "bypass": 1,
+        "cancellations": 1,
+        "checks": 1000,
+        "partial": 1,
+        "reads": 1,
+        "resets": 1,
+        "reuse": 1
+      },
+      "parameters": {
+        "BANKS": 4
+      },
+      "top": "cpu14_qualification_operand_tb"
+    },
+    "prediction": {
+      "exact": {
+        "cases": 80,
+        "pressure": 20,
+        "reuse": 1,
+        "variable": 5
+      },
+      "group": "prediction",
+      "marker": "CPU14_QPRED_PASS",
+      "minimum": {
+        "cancelled": 162,
+        "checks": 1700,
+        "fulfilled": 108,
+        "monitor_checks": 50000,
+        "predicted": 270
+      },
+      "top": "cpu14_qualification_prediction_tb"
+    },
+    "reset": {
+      "exact": {
+        "cells": 128,
+        "exhaustion": 1,
+        "recycle": 1,
+        "reuse": 96
+      },
+      "group": "reset",
+      "marker": "CPU14_QUALIFICATION_RESET_PASS",
+      "minimum": {
+        "checks": 1,
+        "held": 160,
+        "quiet": 1,
+        "reset_edges": 130,
+        "stale": 193
+      },
+      "parameters": {},
+      "top": "cpu14_qualification_reset_tb"
+    },
+    "uvm": {
+      "binary_name": "cpu14_qualification_uvm",
+      "build_directory": "build/cpu14-wave3/uvm",
+      "exact": {
+        "rename_cases": 412,
+        "schedule_cases": 180
+      },
+      "group": "uvm",
+      "marker": "CPU14_W3_UVM_PASS",
+      "minimum": {
+        "allocations": 1,
+        "checks": 10000,
+        "durable": 1,
+        "ingress": 1,
+        "issues": 1,
+        "resets": 1,
+        "retired": 1,
+        "samples": 10000
+      },
+      "top": "cpu14_qualification_uvm_top",
+      "uvm": true
+    }
+  }
+}

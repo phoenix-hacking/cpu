@@ -25,6 +25,21 @@ port is restored and retirement is released after that finite interval. The
 oracle rejects duplicate or incompatible issues and requires all accepted target
 owners to issue and retire with their independently computed values.
 
+A separate actual-backend chain product crosses lengths 1/2/6, all five selected
+execution ports, local/alternating-home chains where the topology supports them,
+and latency pairs (1,2)/(2,5). Both seeds and four profiles give 360 checked cells.
+Each hop reaches the selected real execution port. Real queue skew or a durable
+source-zero steering anchor places ALUs at the required home; source one carries
+the dependent value. Every remote case must observe a cross-home data route at
+every link. The independent fabric monitor checks each launch, capture and exact
+due cycle, and the architectural/lifetime ledger checks all drained values.
+
+The actual-backend prediction/recovery supplement separately aligns an occupied
+prediction or its launched immutable data route with head-fault retirement,
+inclusive replay or explicit flush. All six cases run in each profile and seed.
+Each requires a real accepted ALU promise, its observed cancellation, no killed
+consumer issue, complete service drainage and checked collector/physical reuse.
+
 ## Operands and replicated storage
 
 Both one-bank and four-bank fabrics run all four runtime profiles. Every fixture

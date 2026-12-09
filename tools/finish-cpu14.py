@@ -59,6 +59,8 @@ GATE_INPUTS = (
     'tools/test-cpu14-inherited-optimized.py',
     'tools/test-cpu14-inherited-frontend-matrix.py',
     'tools/test-cpu14-inherited-publish.py',
+    'tools/test-cpu14-ci-handoff.py',
+    'tools/test-cpu14-ci-parent-case.py',
     'cores/cpu14/verification/qualification-baseline.json',
     'cores/cpu14/verification/wave3-baseline.json',
     'cores/cpu14/verification/backend-reset-domains.md',

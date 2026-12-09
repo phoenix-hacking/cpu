@@ -387,6 +387,8 @@ jobs:
       source_paths: ${{ steps.plan.outputs.source_paths }}
       resume_run_id: ${{ needs.inherited-plan.outputs.resume_run_id }}
       resume_sha: ${{ needs.inherited-plan.outputs.resume_sha }}
+      parent_case_run_id: ${{ steps.parent_sources.outputs.run_id }}
+      parent_case_sha: ${{ steps.parent_sources.outputs.sha }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -425,6 +427,130 @@ jobs:
               output.write('\n'.join(sorted(sources)) + '\nCPU14_ISSUE_SOURCE_PATHS\n')
           print('CPU14_ISSUE_PLAN cases=5 positive=4 negative=1 source_files=24')
           PY
+      - name: Test the optional exact-source parent-case cache
+        run: python3 tools/test-cpu14-ci-parent-case.py
+      - name: Check all 24 current proof inputs against the selected parent revision
+        id: parent_sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPU14_PARENT_RUN_ID: ${{ needs.inherited-plan.outputs.resume_run_id }}
+          CPU14_PARENT_SHA: ${{ needs.inherited-plan.outputs.resume_sha }}
+        run: |
+          python3 - <<'PY'
+          # CPU14_PARENT_CASE_SOURCE_CHECK
+          import hashlib
+          import subprocess
+          import sys
+          from pathlib import PurePosixPath
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import urllib.parse
+          import urllib.request
+
+          def require(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+          def repository():
+              value = os.environ['GITHUB_REPOSITORY']
+              require(re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', value), 'Invalid current repository')
+              return value
+
+          def parent_identity():
+              run_id = os.environ.get('CPU14_PARENT_RUN_ID', '')
+              sha = os.environ.get('CPU14_PARENT_SHA', '')
+              if not run_id and not sha:
+                  return None
+              require(re.fullmatch(r'[1-9][0-9]*', run_id) and re.fullmatch(r'[0-9a-f]{40}', sha)
+                      and sha != '0' * 40 and run_id != os.environ['GITHUB_RUN_ID'], 'Invalid parent run or revision')
+              ref = os.environ['GITHUB_REF']
+              require(ref.startswith('refs/heads/') and len(ref) > len('refs/heads/'), 'Parent cache requires the same branch')
+              repository_id = os.environ['GITHUB_REPOSITORY_ID']
+              require(re.fullmatch(r'[1-9][0-9]*', repository_id), 'Invalid current repository ID')
+              return {'run_id': run_id, 'sha': sha, 'branch': ref.removeprefix('refs/heads/'),
+                      'repository': repository(), 'repository_id': int(repository_id)}
+
+          def request_json(path, query=None, timeout=15):
+              require(timeout > 0, 'Parent cache request deadline expired')
+              url = os.environ['GITHUB_API_URL'].rstrip('/') + '/repos/' + repository() + '/' + path
+              if query:
+                  url += '?' + urllib.parse.urlencode(query)
+              request = urllib.request.Request(url, headers={
+                  'Accept': 'application/vnd.github+json',
+                  'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                  'X-GitHub-Api-Version': '2022-11-28',
+              }, method='GET')
+              with urllib.request.urlopen(request, timeout=timeout) as response:
+                  return json.load(response)
+
+          def check_parent_run(record, identity):
+              require(type(record.get('id')) is int and record['id'] == int(identity['run_id'])
+                      and record.get('head_sha') == identity['sha'] and record.get('head_branch') == identity['branch']
+                      and record.get('event') == 'push' and record.get('path') == '.github/workflows/cpu14.yml'
+                      and record.get('repository', {}).get('full_name') == identity['repository']
+                      and record.get('repository', {}).get('id') == identity['repository_id']
+                      and record.get('head_repository', {}).get('full_name') == identity['repository']
+                      and record.get('head_repository', {}).get('id') == identity['repository_id'],
+                      'Parent workflow identity differs from the selected same-repository branch push')
+
+          def matching_parent(root, sources):
+              identity = parent_identity()
+              if identity is None:
+                  return None
+              require(len(sources) == 24, 'The exact 24-file proof source inventory changed')
+              record = request_json('actions/runs/' + identity['run_id'])
+              check_parent_run(record, identity)
+              commit = request_json('git/commits/' + identity['sha'])
+              tree_sha = commit.get('tree', {}).get('sha', '')
+              require(commit.get('sha') == identity['sha'] and re.fullmatch(r'[0-9a-f]{40}', tree_sha),
+                      'Parent commit or tree identity differs')
+              tree = request_json('git/trees/' + tree_sha, {'recursive': 1})
+              require(tree.get('sha') == tree_sha and tree.get('truncated') is False and isinstance(tree.get('tree'), list),
+                      'Parent source tree is missing or truncated')
+              entries = {}
+              for entry in tree['tree']:
+                  require(isinstance(entry, dict) and isinstance(entry.get('path'), str), 'Malformed parent tree entry')
+                  require(entry['path'] not in entries, 'Duplicate parent tree path')
+                  entries[entry['path']] = entry
+              for name, expected_sha256 in sources.items():
+                  relative = PurePosixPath(name)
+                  require(not relative.is_absolute() and relative.as_posix() == name and '..' not in relative.parts,
+                          'Unsafe current proof source path')
+                  current = root
+                  for part in relative.parts:
+                      current = current / part
+                      require(not current.is_symlink(), 'Symlink in current proof source path')
+                  require(current.is_file() and current.resolve().is_relative_to(root), 'Missing current proof source file')
+                  data = current.read_bytes()
+                  require(hashlib.sha256(data).hexdigest() == expected_sha256, 'Current proof input changed during selection')
+                  entry = entries.get(name, {})
+                  require(entry.get('type') == 'blob' and entry.get('mode') in ('100644', '100755')
+                          and re.fullmatch(r'[0-9a-f]{40}', entry.get('sha', '')), 'Missing or nonregular parent proof source')
+                  blob = subprocess.check_output(['git', 'hash-object', '--stdin'], input=data, cwd=root).decode().strip()
+                  require(re.fullmatch(r'[0-9a-f]{40}', blob) and entry['sha'] == blob,
+                          'Parent proof source differs: ' + name)
+              return identity
+
+          def source_main(root, sources):
+              selected = None
+              try:
+                  selected = matching_parent(root, sources)
+              except Exception as error:
+                  print('CPU14_PARENT_CASE_COHORT_MISS ' + type(error).__name__ + ': ' + str(error))
+              with Path(os.environ['GITHUB_OUTPUT']).open('a') as output:
+                  output.write('run_id=' + (selected['run_id'] if selected else '') + '\n')
+                  output.write('sha=' + (selected['sha'] if selected else '') + '\n')
+              print('CPU14_PARENT_CASE_COHORT_MATCH source_files=24 parent=' + selected['sha'] if selected
+                    else 'CPU14_PARENT_CASE_COHORT_NONE no per-case wait; normal execution remains required')
+
+          if __name__ == '__main__':
+              sys.path.insert(0, str(Path('cores/cpu14/verification/formal-issue').resolve()))
+              import run as issue
+              document = issue.manifest()
+              source_main(Path.cwd().resolve(strict=True), issue.inputs(document['cases'][0], {})['source_hashes'])
+          PY
       - name: Run all source, lowering, projection, invariant and encoding controls
         run: |
           python3 - <<'PY'
@@ -451,7 +577,7 @@ jobs:
     name: Actual issue-formal ${{ matrix.case }}
     needs: issue-formal-plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 300
     permissions:
       contents: read
       actions: read
@@ -470,9 +596,187 @@ jobs:
         with:
           python-version: ${{ needs.issue-formal-plan.outputs.python_version }}
       - run: sh cores/cpu14/verification/formal/bootstrap.sh
+      - name: Wait for an exact compatible parent-case artifact
+        id: parent_case_wait
+        if: needs.issue-formal-plan.outputs.parent_case_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPU14_PARENT_RUN_ID: ${{ needs.issue-formal-plan.outputs.parent_case_run_id }}
+          CPU14_PARENT_SHA: ${{ needs.issue-formal-plan.outputs.parent_case_sha }}
+        run: |
+          python3 - <<'PY'
+          # CPU14_PARENT_CASE_ARTIFACT_WAIT
+          import sys
+          import time
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import urllib.parse
+          import urllib.request
+
+          def require(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+          def repository():
+              value = os.environ['GITHUB_REPOSITORY']
+              require(re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', value), 'Invalid current repository')
+              return value
+
+          def parent_identity():
+              run_id = os.environ.get('CPU14_PARENT_RUN_ID', '')
+              sha = os.environ.get('CPU14_PARENT_SHA', '')
+              if not run_id and not sha:
+                  return None
+              require(re.fullmatch(r'[1-9][0-9]*', run_id) and re.fullmatch(r'[0-9a-f]{40}', sha)
+                      and sha != '0' * 40 and run_id != os.environ['GITHUB_RUN_ID'], 'Invalid parent run or revision')
+              ref = os.environ['GITHUB_REF']
+              require(ref.startswith('refs/heads/') and len(ref) > len('refs/heads/'), 'Parent cache requires the same branch')
+              repository_id = os.environ['GITHUB_REPOSITORY_ID']
+              require(re.fullmatch(r'[1-9][0-9]*', repository_id), 'Invalid current repository ID')
+              return {'run_id': run_id, 'sha': sha, 'branch': ref.removeprefix('refs/heads/'),
+                      'repository': repository(), 'repository_id': int(repository_id)}
+
+          def request_json(path, query=None, timeout=15):
+              require(timeout > 0, 'Parent cache request deadline expired')
+              url = os.environ['GITHUB_API_URL'].rstrip('/') + '/repos/' + repository() + '/' + path
+              if query:
+                  url += '?' + urllib.parse.urlencode(query)
+              request = urllib.request.Request(url, headers={
+                  'Accept': 'application/vnd.github+json',
+                  'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                  'X-GitHub-Api-Version': '2022-11-28',
+              }, method='GET')
+              with urllib.request.urlopen(request, timeout=timeout) as response:
+                  return json.load(response)
+
+          def check_parent_run(record, identity):
+              require(type(record.get('id')) is int and record['id'] == int(identity['run_id'])
+                      and record.get('head_sha') == identity['sha'] and record.get('head_branch') == identity['branch']
+                      and record.get('event') == 'push' and record.get('path') == '.github/workflows/cpu14.yml'
+                      and record.get('repository', {}).get('full_name') == identity['repository']
+                      and record.get('repository', {}).get('id') == identity['repository_id']
+                      and record.get('head_repository', {}).get('full_name') == identity['repository']
+                      and record.get('head_repository', {}).get('id') == identity['repository_id'],
+                      'Parent workflow identity differs from the selected same-repository branch push')
+
+          WAIT_SECONDS = 3600
+          POLL_SECONDS = 50
+
+          def bounded_request(path, query, deadline):
+              remaining = deadline - time.monotonic()
+              require(remaining > 0, 'Parent artifact wait deadline expired')
+              return request_json(path, query, timeout=min(15, remaining))
+
+          def all_pages(path, key, query, deadline):
+              rows = []
+              total = None
+              page = 1
+              while total is None or len(rows) < total:
+                  document = bounded_request(path, {**query, 'per_page': 100, 'page': page}, deadline)
+                  require(type(document.get('total_count')) is int and document['total_count'] >= 0
+                          and isinstance(document.get(key), list) and len(document[key]) <= 100,
+                          'Malformed parent ' + key + ' inventory')
+                  if total is None:
+                      total = document['total_count']
+                  require(document['total_count'] == total, 'Parent inventory changed during pagination')
+                  batch = document[key]
+                  require(batch or len(rows) == total, 'Incomplete parent inventory page')
+                  rows.extend(batch)
+                  page += 1
+              require(len(rows) == total and all(isinstance(row, dict) and type(row.get('id')) is int and row['id'] > 0 for row in rows)
+                      and len({row['id'] for row in rows}) == len(rows), 'Duplicate or incomplete parent inventory')
+              return rows
+
+          def artifact_identity(artifact, identity, name):
+              expected = 'cpu14-issue-case-' + identity['sha'] + '-' + name
+              run = artifact.get('workflow_run', {})
+              require(artifact.get('name') == expected and artifact.get('expired') is False
+                      and type(artifact.get('id')) is int and artifact['id'] > 0
+                      and type(artifact.get('size_in_bytes')) is int and artifact['size_in_bytes'] > 0
+                      and run.get('id') == int(identity['run_id']) and run.get('head_sha') == identity['sha']
+                      and run.get('head_branch') == identity['branch']
+                      and run.get('repository_id') == identity['repository_id']
+                      and run.get('head_repository_id') == identity['repository_id'], 'Parent artifact identity differs')
+              return str(artifact['id'])
+
+          def wait_for_case(name):
+              identity = parent_identity()
+              if identity is None:
+                  return '', 'no compatible parent selected'
+              deadline = time.monotonic() + WAIT_SECONDS
+              expected_name = 'cpu14-issue-case-' + identity['sha'] + '-' + name
+              while time.monotonic() < deadline:
+                  parent = bounded_request('actions/runs/' + identity['run_id'], {}, deadline)
+                  check_parent_run(parent, identity)
+                  artifacts = all_pages('actions/runs/' + identity['run_id'] + '/artifacts', 'artifacts', {}, deadline)
+                  candidates = [artifact for artifact in artifacts if artifact.get('name') == expected_name]
+                  if len(candidates) > 1:
+                      return '', 'ambiguous exact parent case artifact'
+                  if candidates:
+                      if candidates[0].get('expired') is True:
+                          return '', 'exact parent case artifact expired'
+                      return artifact_identity(candidates[0], identity, name), 'exact parent case artifact is available'
+                  if parent.get('status') == 'completed':
+                      return '', 'parent run is terminal without a usable artifact'
+                  jobs = all_pages('actions/runs/' + identity['run_id'] + '/jobs', 'jobs', {'filter': 'latest'}, deadline)
+                  matches = [job for job in jobs if job.get('name') == 'Actual issue-formal ' + name]
+                  if len(matches) > 1:
+                      return '', 'ambiguous parent case job'
+                  if matches:
+                      case = matches[0]
+                      require(case.get('run_id') == int(identity['run_id']) and case.get('head_sha') == identity['sha'],
+                              'Parent case job belongs to another execution')
+                      if case.get('status') == 'completed':
+                          return '', 'parent case is terminal without a usable artifact'
+                      require(case.get('status') in ('queued', 'in_progress', 'waiting', 'pending', 'requested'),
+                              'Unknown parent case job state')
+                  else:
+                      if (parent.get('status') == 'completed' or
+                              any(job.get('name') == 'Actual backend accepted-issue proofs and controls' for job in jobs) or
+                              any(job.get('name', '').startswith('Actual issue-formal ') for job in jobs)):
+                          return '', 'parent has no live job for this exact case; aggregate fallback remains available'
+                  remaining = deadline - time.monotonic()
+                  if remaining <= 0:
+                      break
+                  print('CPU14_PARENT_CASE_WAIT case=' + name + ' remaining_seconds=' + str(int(remaining)), flush=True)
+                  time.sleep(min(POLL_SECONDS, remaining))
+              return '', 'bounded parent case wait expired'
+
+          def wait_main(name):
+              artifact_id = ''
+              reason = 'normal fresh execution'
+              try:
+                  artifact_id, reason = wait_for_case(name)
+              except Exception as error:
+                  reason = type(error).__name__ + ': ' + str(error)
+              with Path(os.environ['GITHUB_OUTPUT']).open('a') as output:
+                  output.write('artifact_id=' + artifact_id + '\n')
+              print('CPU14_PARENT_CASE_SELECTION artifact_id=' + (artifact_id or 'none') + ' reason=' + reason, flush=True)
+
+          if __name__ == '__main__':
+              sys.path.insert(0, str(Path('cores/cpu14/verification/formal-issue').resolve()))
+              import run as issue
+              document = issue.manifest()
+              name = os.environ['CPU14_ISSUE_CASE']
+              require(name in {case['name'] for case in document['cases'] + document['negatives']}, 'Unknown current formal case')
+              wait_main(name)
+          PY
+      - name: Download the exact optional parent-case artifact into an isolated cache
+        id: parent_case
+        if: steps.parent_case_wait.outcome == 'success' && steps.parent_case_wait.outputs.artifact_id != ''
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ steps.parent_case_wait.outputs.artifact_id }}
+          run-id: ${{ needs.issue-formal-plan.outputs.parent_case_run_id }}
+          github-token: ${{ github.token }}
+          path: build/cpu14/formal-issue-parent-case
+          merge-multiple: true
       - name: Download an optional parent formal artifact into an isolated cache
         id: parent_issue
-        if: needs.issue-formal-plan.outputs.resume_run_id != ''
+        if: steps.parent_case.outcome != 'success' && needs.issue-formal-plan.outputs.resume_run_id != ''
         continue-on-error: true
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -481,7 +785,9 @@ jobs:
           github-token: ${{ github.token }}
           path: build/cpu14/formal-issue-parent
       - name: Seed only this case without replacing current sources or granting proof credit
-        if: steps.parent_issue.outcome == 'success'
+        if: steps.parent_case.outcome == 'success' || steps.parent_issue.outcome == 'success'
+        env:
+          CPU14_PARENT_CASE_DOWNLOADED: ${{ steps.parent_case.outcome == 'success' }}
         run: |
           python3 - <<'PY'
           import hashlib
@@ -500,7 +806,9 @@ jobs:
           document = issue.manifest()
           if name not in {case['name'] for case in document['cases'] + document['negatives']}:
               raise SystemExit('Unknown current issue-formal case')
-          cache = issue.ROOT / 'build/cpu14/formal-issue-parent'
+          # Parent artifacts remain isolated; only this case directory is staged.
+          cache_name = 'formal-issue-parent-case' if os.environ.get('CPU14_PARENT_CASE_DOWNLOADED') == 'true' else 'formal-issue-parent'
+          cache = issue.ROOT / 'build/cpu14' / cache_name
           target = issue.BUILD / name
           prefix = 'build/cpu14/formal-issue/' + name + '/'
 

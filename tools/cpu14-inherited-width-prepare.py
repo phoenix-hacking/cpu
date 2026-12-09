@@ -15,14 +15,35 @@ def main():
     marker='  cpu13_core #('
     controls='''  // Only the public commit-ready/single-step controls vary. Program bytes,
   // scoreboards, random memory timing and all internal DUT state are unchanged.
-  int width_cycle=0;
+  // The original image repeats six-instruction groups ending in a word.
+  // Fill the public window, settle its ordinary ALU completions, then retire
+  // one instruction before a separate wide burst. Each round shifts the
+  // refill boundary; it does not depend on a particular fetch/execute latency.
+  // A bounded drain handles the final partial window without changing bytes.
+  int width_phase=0,width_wait=0;
   logic width_commit_ready=0,width_single_step=0;
   always @(negedge clk)begin
-    if(!vif.rst_n||!vif.active)begin width_cycle=0;width_commit_ready=0;width_single_step=0;end
+    if(!vif.rst_n||!vif.active)begin width_phase=0;width_wait=0;width_commit_ready=0;width_single_step=0;end
     else begin
-      width_cycle++;
-      width_commit_ready=(width_cycle%53)>=25;
-      width_single_step=(width_cycle%53)>=25&&(width_cycle%53)<32;
+      width_commit_ready=0;width_single_step=0;
+      case(width_phase)
+        0:begin
+          if(vif.debug.occupancy==16)begin width_phase=1;width_wait=0;end
+          else if(width_wait==255)begin width_phase=5;width_commit_ready=1;end
+          else width_wait++;
+        end
+        1:begin
+          if(width_wait==31)begin width_phase=2;width_wait=0;width_commit_ready=1;width_single_step=1;end
+          else width_wait++;
+        end
+        2:begin width_phase=3;width_wait=0;end
+        3:begin
+          if(width_wait==31)begin width_phase=4;width_wait=0;width_commit_ready=1;end
+          else width_wait++;
+        end
+        4:begin width_phase=0;width_wait=0;end
+        default:width_commit_ready=1;
+      endcase
     end
   end
 '''

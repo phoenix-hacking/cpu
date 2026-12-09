@@ -141,6 +141,12 @@ endmodule
             assert text.count(old)==1;text=text.replace(old,new)
         if name=='cpu13_context_tb.sv':
             text=text.replace('retired[4]','retired[6]').replace('lane<4;','lane<6;')
+            anchor='    active=0;\n  endtask'
+            replacement='''    // The provider and core share one cold-reset domain. Enter reset
+    // after the completed cell's checks and before withdrawing held responses.
+    rst_n=0;active=0;
+  endtask'''
+            assert text.count(anchor)==1;text=text.replace(anchor,replacement)
         if name in {'cpu13_backend_tb.sv','cpu13_backend_matrix_tb.sv','cpu13_fusion_backend_tb.sv'}:
             text=re.sub(r'\bdut\.(integer_|fp_)',r'dut.impl.\1',text)
         if name=='cpu13_fusion_backend_tb.sv':

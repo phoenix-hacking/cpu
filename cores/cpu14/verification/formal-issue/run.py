@@ -591,7 +591,7 @@ def certificate(records,tools,preflights,create):
         'execution_archive':archive(records,preflights,create),
         'reproduce':'python3 cores/cpu14/verification/formal-issue/run.py',
         'limitations':['Finite 32-state bound and reduced two-slot/four-owner ALU scenarios only.',
-          'Explicit fair service from cycle12; this is a bounded drainage claim under that premise.',
+          'Explicit fair service from cycle12 normally and cycle18 in flush cases; bounded drainage uses that premise.',
           'Original17 component proofs remain separately mandatory; auxiliary cursor and tool checks earn no primary credit.']}
 
 def validate_current(report):

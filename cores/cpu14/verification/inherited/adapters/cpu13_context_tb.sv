@@ -270,7 +270,9 @@ module cpu13_context_tb;
       $display("CPU13_MATRIX id=CPU13-V004 group=translated_fetch_fault cell=boundary=%0d,member=%0d,phase=%0d,cache=%0d,mode=%0d checks=%0d",fault_kind,member,phase,heat,mode,case_checks);fault_cells++;
     end
     $display("CPU13_CONTEXT_EXPERIMENT family=%0d mode=%0d cycles=%0d architectural=%0d decoded=%0d decoder_cycles=%0d hit_operations=%0d fused=%0d stores=%0d",family,mode,cycles,case_events,cache_debug.decoded_operations,cache_debug.decoder_active_cycles,cache_debug.hit_operations,fused_operations,stores);
-    active=0;
+    // The provider and core share one cold-reset domain. Enter reset
+    // after the completed cell's checks and before withdrawing held responses.
+    rst_n=0;active=0;
   endtask
   initial begin
     rst_n=0;active=0;done=0;busy=0;req_ready=0;rsp_valid=0;response='0;pending='0;time_value=0;

@@ -12,10 +12,13 @@ retirement and slot reuse are production RTL. No destination allocation, memory,
 fusion or arithmetic execution theorem is claimed by this issue-only supplement.
 
 The environment supplies finite ingress and a one-entry completion service per
-FU. Issue and commit ready may stall arbitrarily before cycle12. From cycle12 the
-service is fair: an available service register accepts issue and retirement is
+FU. Issue and commit ready may stall arbitrarily before cycle12 in normal cases
+and before cycle18 in flush cases. From the respective threshold the service is
+fair: an available service register accepts issue and retirement is
 ready; every accepted issue supplies its immutable result on the next cycle and
-retains it until acceptance. Flush cases flush at cycle6. The independent public
+retains it until acceptance. Flush cases flush at cycle6. The arbitrary-service
+window extends beyond post-flush operand delivery, so the held-request cover can
+exercise an offered request before service becomes mandatory. The independent public
 interface ledger checks accepted allocation ownership, unique same-edge and
 later issue, payload and operands, held-request immutability, retirement and live
 ownership, reuse and complete drainage by cycle30. Every safety query spans all

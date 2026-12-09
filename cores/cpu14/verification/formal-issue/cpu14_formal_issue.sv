@@ -11,7 +11,7 @@ module cpu14_formal_issue #(
   logic[5:0] cycle=0;
   wire rst_n=(cycle!=0);
   wire flush=FLUSH&&(cycle==6);
-  wire fair=(cycle>=12);
+  wire fair=(cycle>=(FLUSH?18:12));
   logic[2:0] sent=0;
   logic[1:0] dispatch_valid,dispatch_ready;
   uop_t dispatch[WIDTH];

@@ -104,6 +104,13 @@ may be imported only after source/model-bound proof against the original initial
 and transition equations, with a meaningful failed-control witness. Host memory
 or timeout exhaustion provides no proof credit.
 
+Any solver state encoding must preserve every unknown bit and full register
+width. Its range, identity on invariant states and independent corruption control
+are checked separately. Every expanded original function is audited against its
+unchanged source expression. Accepted covers and the duplicate-issue control must
+also satisfy the untouched original initial/transition model with their complete
+captured state values; a transformed-model trace alone earns no evidence credit.
+
 Stage graduation recomputes these facts from real receipts. Every original
 requirement receives an explicit observed-interaction certificate. The final
 certificate binds the source tree, reports, preserved archives, ledger and

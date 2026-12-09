@@ -32,6 +32,7 @@ module cpu13_snoop_campaign #(parameter int STAGE=13,WIDTH=6,ENTRIES=16,paramete
   smp_owners owners[2];
   allocation_t allocated[2][WIDTH],allocation_snapshot[2][WIDTH];
   issue_t issued[2][FU_COUNT];result_t completed[2][FU_COUNT],memory_result[2];
+  result_t durable[2][2];logic[1:0] durable_accept[2];
   logic[FU_COUNT-1:0] issue_ready[2],result_ready[2];
   logic[1:0] memory_ready,memory_issued,recover_valid,recover_inclusive;
   logic[63:0] memory_token[2],recover_token[2],recover_pc[2];
@@ -40,6 +41,7 @@ module cpu13_snoop_campaign #(parameter int STAGE=13,WIDTH=6,ENTRIES=16,paramete
   memory_policy_t memory_policy[2];
   logic[1:0] cache_offer_valid;data_req_t cache_offer[2];
   bit pending;
+  bit injected_durable_value,injected_durable_owner,injected_early_retire;
   int unsigned delay_count,seed=1,max_delay=7,policy_number=2;
   int unsigned cycles,checks,events,hart_events[2],memory_events,interrupts;
   int unsigned external_requests,held_cycles,held_hart_checks,peer_store_checks,peer_stores,traps;
@@ -131,6 +133,10 @@ module cpu13_snoop_campaign #(parameter int STAGE=13,WIDTH=6,ENTRIES=16,paramete
     for(genvar h=0;h<2;h++)begin: cache_offer_taps
       assign cache_offer_valid[h]=dut.harts[h].cpu.data_valid;
       assign cache_offer[h]=dut.harts[h].cpu.data_req;
+      assign durable_accept[h]=dut.harts[h].cpu.impl.durable_accept_o;
+      for(genvar p=0;p<2;p++)begin: durable_port_taps
+        assign durable[h][p]=dut.harts[h].cpu.impl.durable_result_o[p];
+      end
     end
   end
   assign time_value=64'(cycles);
@@ -183,10 +189,41 @@ module cpu13_snoop_campaign #(parameter int STAGE=13,WIDTH=6,ENTRIES=16,paramete
         for(int l=0;l<WIDTH;l++)allocation_snapshot[h][l]=allocated[h][l];
         recover_snapshot[h]=recover_valid[h];inclusive_snapshot[h]=recover_inclusive[h];cutoff_snapshot[h]=recover_token[h];
         results=0;
-        for(int p=0;p<FU_COUNT;p++)if(completed[h][p].valid&&result_ready[h][p])begin record_completion(h,completed[h][p]);owners[h].result(completed[h][p]);results++;end
-        for(int p=0;p<2;p++)if(fusion_results[h][p].valid&&fusion_result_ready[h][p])begin owners[h].result(fusion_results[h][p]);results++;end
-        if(memory_result[h].valid&&memory_ready[h])begin record_completion(h,memory_result[h]);owners[h].result(memory_result[h]);results++;end
-        require(results<=1,"one common completion acceptance");
+        for(int p=0;p<FU_COUNT;p++)if(completed[h][p].valid&&result_ready[h][p])begin owners[h].result(completed[h][p]);end
+        for(int p=0;p<2;p++)if(fusion_results[h][p].valid&&fusion_result_ready[h][p])begin owners[h].result(fusion_results[h][p]);end
+        if(memory_result[h].valid&&memory_ready[h])begin owners[h].result(memory_result[h]);end
+        // Mutate only passive observations; the DUT and ISA models are untouched.
+        if($test$plusargs("CPU14_SMP_EARLY_RETIRE_NEGATIVE")&&h==0&&!injected_early_retire)begin
+          bit[63:0] token;bit durable_on_edge;retire_t injected;string mismatch;
+          token=owners[h].first();durable_on_edge=0;
+          for(int p=0;p<2;p++)if(durable_accept[h][p]&&durable[h][p].valid&&durable[h][p].token==token)durable_on_edge=1;
+          if(token!=0&&owners[h].owner[token].complete&&!owners[h].owner[token].durable&&!durable_on_edge)begin
+            injected_early_retire=1;
+            $display("CPU14_SMP_ADAPTER_MUTATION kind=early-retire hart=0 token=%0d complete=1 durable=0 edge_durable=0",token);
+            injected='0;injected.valid=1;injected.pc=owners[h].owner[token].uop.pc;
+            injected.insn=owners[h].owner[token].uop.raw;injected.length=owners[h].owner[token].uop.length;
+            mismatch=owners[h].retire(injected,token);
+            if(mismatch!="CPU14_INHERITED_SMP_EARLY_RETIRE")
+              $fatal(1,"CPU14_INHERITED_SMP_NEGATIVE_NOT_REJECTED early retirement escaped durable guard: %s",mismatch);
+          end
+        end
+        for(int p=0;p<2;p++)if(durable_accept[h][p])begin
+          result_t observed;observed=durable[h][p];
+          if($test$plusargs("CPU14_SMP_DURABLE_VALUE_NEGATIVE")&&h==0&&!injected_durable_value)begin
+            injected_durable_value=1;
+            $display("CPU14_SMP_ADAPTER_MUTATION kind=durable-value hart=0 token=%0d",observed.token);
+            observed.value^=64'd1;
+          end
+          if($test$plusargs("CPU14_SMP_DURABLE_OWNER_NEGATIVE")&&h==0&&!injected_durable_owner)begin
+            injected_durable_owner=1;
+            $display("CPU14_SMP_ADAPTER_MUTATION kind=durable-owner hart=0 token=%0d",observed.token);
+            observed.token=64'hffff_ffff_ffff_ffff;
+          end
+          owners[h].durable_result(observed);
+          if(owners[h].owner.exists(observed.token)&&owners[h].owner[observed.token].durable)record_completion(h,observed);
+          results++;
+        end
+        require(results<=2,"two bounded actual durable completion ports");
         for(int p=0;p<FU_COUNT;p++)if(issued[h][p].valid&&issue_ready[h][p])begin
           owners[h].issue(issued[h][p]);
           if(h==0&&issued[h][p].uop.pc==DIV_PC)div_started=1;
@@ -263,6 +300,7 @@ module cpu13_snoop_campaign #(parameter int STAGE=13,WIDTH=6,ENTRIES=16,paramete
     end
   end
   initial begin
+    injected_durable_value=0;injected_durable_owner=0;injected_early_retire=0;
     void'($value$plusargs("SEED=%d",seed));void'($value$plusargs("MAX_DELAY=%d",max_delay));
     if($test$plusargs("NO_STALLS"))max_delay=0;
     void'($value$plusargs("POLICY=%d",policy_number));

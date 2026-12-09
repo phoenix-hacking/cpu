@@ -51,17 +51,23 @@ GATE_INPUTS = (
     'tools/cpu14-inherited-build-archive.py',
     'tools/cpu14-inherited-optimized.py',
     'tools/cpu14-inherited-frontend-matrix.py',
+    'tools/cpu14-inherited-publish.py',
+    'tools/cpu14-inherited-smp-controls.py',
     'tools/test-finish-cpu14.py', 'tools/test-cpu14-archive.py',
     'tools/test-cpu14-inherited.py', CONTRACT,
     'tools/test-cpu14-inherited-build-archive.py',
     'tools/test-cpu14-inherited-optimized.py',
     'tools/test-cpu14-inherited-frontend-matrix.py',
+    'tools/test-cpu14-inherited-publish.py',
     'cores/cpu14/verification/qualification-baseline.json',
     'cores/cpu14/verification/wave3-baseline.json',
     'cores/cpu14/verification/backend-reset-domains.md',
     'cores/cpu14/verification/memory-qualification-contract.md',
     'cores/cpu14/verification/inherited/sources.json',
+    'cores/cpu14/verification/inherited/README.md',
     'cores/cpu14/verification/inherited/width/sources.json',
+    'cores/cpu14/verification/formal/README.md',
+    'cores/cpu14/verification/formal-issue/README.md',
     'cores/cpu13/verification/sources.json',
 )
 
@@ -399,7 +405,8 @@ def validation_markdown(result, measured):
         'Formal proof cases and adversarial tests of the evidence tools are also separate.' %
         (format(totals['positive_runs'], ','), format(totals['checker_negatives'], ',')), '',
         'Every one of the 751 original CPU13 outcome contracts is retained: changed full-core and backend paths execute in all four profiles, '
-        'while unchanged isolated components execute once. This produces 2,419 canonical outcomes; eight explicit operand-adapter controls are additional. '
+        'while unchanged isolated components execute once. This produces 2,419 canonical outcomes; eight explicit UVM operand-adapter controls '
+        'and twenty-four SMP/SoC durable-owner, value and early-retirement controls are additional. '
         'The separate width supplement uses the original wide-straddle program images with external controls that expose the six-lane retirement boundary. '
         'Its sixteen outcomes do not replace canonical executions.', '',
         'The backend supplement covers all 32 execution-port masks and finite grant ages, prediction enabled and disabled, all legal rename products, '
@@ -517,7 +524,20 @@ def inherited_contracts(data, original, width):
             controls.append({**origin, 'name': origin['name'] + '--' + profiles[profile],
                              'profile': profile, 'campaign': 'adapter-negative',
                              'origin_contract': origin, 'origin_name': None})
-    require(data['adapter_controls'] == controls, 'one of the eight exact adapter controls changed')
+    for tier in ('smp', 'soc'):
+        for profile in range(4):
+            for kind in ('durable-value', 'durable-owner', 'early-retire'):
+                suffix = kind.upper().replace('-', '_')
+                origin = {'tier': tier, 'name': f'adapter-{tier}-{kind}-negative',
+                          'args': ['+SEED=1', '+MAX_DELAY=0', '+POLICY=0',
+                                   '+FUSION_OFF', '+OPCACHE_OFF',
+                                   '+CPU14_SMP_' + suffix + '_NEGATIVE'],
+                          'feature_mode': {'fusion': 0, 'opcache': 0},
+                          'standalone_fatal': 'CPU14_INHERITED_SMP_' + suffix}
+                controls.append({**origin, 'name': origin['name'] + '--' + profiles[profile],
+                                 'profile': profile, 'campaign': 'smp-adapter-negative',
+                                 'origin_contract': origin, 'origin_name': None})
+    require(data['adapter_controls'] == controls, 'one of the thirty-two exact adapter controls changed')
     expected_width = []
     for profile in range(4):
         for seed in (1, 42):
@@ -546,10 +566,16 @@ def formal_campaigns():
     expected = {'safety_cases': 4, 'reached_covers': 24, 'checker_negative_count': 1,
                 'auxiliary_cursor_proofs': 5, 'auxiliary_cursor_controls': 5,
                 'auxiliary_invariant_lemmas': 5, 'auxiliary_invariant_controls': 5,
-                'invariant_nonvacuity_checks': 15, 'preflight_scenarios': 7,
+                'invariant_nonvacuity_checks': 15,
+                'auxiliary_encoding_equivalences': 5, 'auxiliary_encoding_controls': 5,
+                'encoding_nonvacuity_checks': 5, 'lifted_cover_goals': 24,
+                'lifted_checker_controls': 1, 'preflight_scenarios': 7,
                 'preflight_artifacts': 28}
     require(all(issue.get(key) == value for key, value in expected.items()),
             'actual-issue primary or auxiliary proof inventory incomplete')
+    require(type(issue.get('original_trace_lifts')) is int and
+            5 <= issue['original_trace_lifts'] <= 25,
+            'missing original-model satisfiability checks for accepted formal traces')
     sources, artifacts = {}, {}
     for folder in ('formal', 'formal-issue'):
         path = BASE / folder / 'evidence.json'
@@ -595,7 +621,7 @@ def collect():
         artifacts.update(accepted['artifacts'])
     require(canonical['status'] == width['status'] == 'recorded_passing_campaign' and
             tuple(canonical['summary'][k] for k in ('executions', 'positive', 'negative', 'canonical_origin_outcomes')) ==
-            (2427, 2290, 137, 751) and
+            (2451, 2290, 161, 751) and
             tuple(width['summary'][k] for k in ('executions', 'positive', 'negative')) == (16, 8, 8),
             'the preserved inherited execution inventory is incomplete')
     for name, summary, directory in (
@@ -622,7 +648,7 @@ def collect():
         'checker_negatives': sum(c['accepted']['checker_negatives'] for n, c in campaigns.items() if n not in ('wave1', 'wave2')),
     }
     totals = {'positive_runs': native_totals['positive_runs'] + 2290 + 8,
-              'checker_negatives': native_totals['checker_negatives'] + 137 + 8,
+              'checker_negatives': native_totals['checker_negatives'] + 161 + 8,
               'canonical_origin_contracts': 751, 'requirements': 15,
               'native_uvm_ordinary_bins': 2434, 'inherited_ordinary_bins_per_profile': 144,
               'inherited_profiles': 4, 'positive_illegal_bins': 0,
@@ -630,13 +656,17 @@ def collect():
               'primary_formal_checker_negatives': 3, 'measurement_cases': 72, 'annotated_trace_cases': 8}
     gates = {**{'native/' + name: c['accepted']['positive_runs'] + c['accepted']['checker_negatives']
                 for name, c in campaigns.items()},
-             'inherited/original_contracts': 751, 'inherited/executions': 2427,
+             'inherited/original_contracts': 751, 'inherited/executions': 2451,
              'inherited/width_executions': 16, 'coverage/native_ordinary': 2434,
              'coverage/inherited_ordinary': 4 * 144, 'formal/primary_safety': 21,
              'formal/primary_covers': 122, 'formal/primary_controls': 3,
              'formal/cursor_proofs': 5, 'formal/cursor_controls': 5,
              'formal/invariant_lemmas': 5, 'formal/invariant_controls': 5,
              'formal/invariant_nonvacuity': 15, 'formal/tool_preflights': 7,
+             'formal/encoding_equivalences': 5, 'formal/encoding_controls': 5,
+             'formal/encoding_nonvacuity': 5,
+             'formal/original_trace_lifts': formal['issue']['original_trace_lifts'],
+             'formal/lifted_cover_goals': 24, 'formal/lifted_checker_controls': 1,
              'measurements/core_cases': 72, 'teaching/observed_recovery_edges': 8}
     certificates = {}
     for requirement in requirements:
@@ -815,12 +845,9 @@ Every original environment paragraph, scenario row, interaction product and grad
 
 ## Environment'''
     write(BASE.parent / 'verification.md', preface + plan[1])
-    wave_plan = (BASE.parent / 'wave-plan.md').read_text()
-    status = '**Status: all three engineering waves and the declared finite CPU14 graduation contract are complete.** See the [final validation record](validation.md).'
-    wave_plan = re.sub(r'^\*\*Status: all three engineering waves[^\n]*\n\n', '', wave_plan, flags=re.M)
-    heading, separator, rest = wave_plan.partition('\n\n')
-    require(separator, 'wave plan title missing')
-    write(BASE.parent / 'wave-plan.md', heading + '\n\n' + status + '\n\n' + rest)
+    # The original wave-one source snapshot includes wave-plan.md. Preserve
+    # that historical document exactly; current status belongs in the final
+    # validation record and stage metadata, not the source-bound old plan.
 
 
 def metadata():

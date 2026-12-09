@@ -4,6 +4,7 @@ The selected proof observes the unmodified DUT transition relation with its own
 public-boundary assertions. Native observer assertions are not selected a second
 time. Each removed observer is recorded verbatim; no assume statement is added.
 """
+import hashlib
 import importlib.util
 from pathlib import Path
 import re
@@ -14,6 +15,52 @@ component=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(component)
 
 TOKEN=re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|[A-Za-z_$][A-Za-z0-9_$]*|\S',re.S)
+
+
+# These complete procedural observers assign only block-local bookkeeping.
+# Their exact original bytes were reviewed independently; any change, including
+# a newly inserted DUT state/output write, must fail before observer selection.
+OBSERVER_BLOCKS={
+    'cpu14_qualified_backend.sv':(
+        5095,'01f35dd83a3d554f5d42d3a5f9c5d71e8a3d81e805f7a0f1b19c8497c8c92aa5'),
+    'cpu14_predictive_fabric.sv':(
+        2720,'7100e4d0a45c010004ca6f2c0c753decf5edebef2bcff8d580afa12afccb74b7'),
+}
+OBSERVER_HEADER='always_ff @(posedge clk_i)if(rst_ni)begin : invariants'
+
+def select_observer_blocks(text,name):
+    """Remove only the two byte-pinned, side-effect-free native observers."""
+    expected=OBSERVER_BLOCKS.get(name)
+    if expected is None:return text,[]
+    tokens=[m for m in TOKEN.finditer(text) if not m.group().startswith(('//','/*'))]
+    starts=[i for i,m in enumerate(tokens)
+            if m.group()=='always_ff' and text.startswith(OBSERVER_HEADER,m.start())]
+    full_module=any(m.group()=='module' for m in tokens)
+    # The lowering preflight also exercises small source fragments. Full module
+    # sources must always contain exactly the reviewed observer block.
+    if not starts and not full_module:return text,[]
+    if len(starts)!=1:raise ValueError('native observer block inventory changed: '+name)
+    start=starts[0];i=start
+    while i<len(tokens) and tokens[i].group()!='begin':i+=1
+    if i==len(tokens):raise ValueError('native observer block has no begin: '+name)
+    depth=0;end=None
+    while i<len(tokens):
+        value=tokens[i].group()
+        if value=='begin':depth+=1
+        if value=='end':
+            depth-=1
+            if depth==0:
+                end=tokens[i].end();break
+        i+=1
+    if end is None:raise ValueError('unterminated native observer block: '+name)
+    begin=tokens[start].start();original=text[begin:end]
+    encoded=original.encode('utf-8');digest=hashlib.sha256(encoded).hexdigest()
+    if (len(encoded),digest)!=expected:
+        raise ValueError('unreviewed native observer block change: '+name)
+    record={'begin':begin,'end':end,'original':original,'sha256':digest}
+    # Preserve source line numbering while removing only the audited process.
+    replacement='\n'*original.count('\n')
+    return text[:begin]+replacement+text[end:],[record]
 
 def select_observers(text):
     tokens=[m for m in TOKEN.finditer(text) if not m.group().startswith(('//','/*'))]
@@ -51,7 +98,8 @@ def select_observers(text):
     return result,removals
 
 def lower(text,name):
-    selected,removed=select_observers(text)
+    selected,blocks=select_observer_blocks(text,name)
+    selected,removed=select_observers(selected)
     lowered,changes=component.lower_concurrent_assertions(selected,0)
     target="cluster_load[int'(queue_d[q].cluster)]"
     if target+'++;' in lowered:
@@ -68,4 +116,5 @@ def lower(text,name):
         lowered=lowered.replace(original,replacement)
         changes.append({'original':original,'replacement':replacement,
                         'refinement':'Guarded static writes exactly match dynamic unpacked-struct assignment for every in-range index; out-of-range writes update no slot.'})
-    return lowered,{'unselected_native_observers':removed,'frontend_lowerings':changes}
+    return lowered,{'unselected_native_observers':removed,'unselected_observer_blocks':blocks,
+                    'frontend_lowerings':changes}

@@ -22,11 +22,36 @@ class InheritedContracts(unittest.TestCase):
         self.assertEqual(len(original['runs']),751)
         self.assertEqual(len(data['runs']),2419)
         self.assertEqual(sum(runner.is_negative(r) for r in data['runs']),129)
-        self.assertEqual(len(data['adapter_controls']),8)
+        self.assertEqual(len(data['adapter_controls']),32)
         names=[r['name'] for r in data['runs']+data['adapter_controls']]
         self.assertEqual(len(names),len(set(names)))
         for run in data['runs']:
             self.assertEqual(run['origin_contract'],next(r for r in original['runs'] if r['name']==run['origin_name']))
+
+    def test_smp_controls_preserve_program_and_exact_fatal_contracts(self):
+        data, original = runner.manifest()
+        helper = load('cpu14_smp_controls', 'cpu14-inherited-smp-controls.py')
+        controls = [row for row in data['adapter_controls'] if row['campaign'] == 'smp-adapter-negative']
+        self.assertEqual(controls, helper.controls(original))
+        self.assertEqual(len(controls), 24)
+        expected = {
+            'durable-value': ('+CPU14_SMP_DURABLE_VALUE_NEGATIVE', 'CPU14_INHERITED_SMP_DURABLE_VALUE'),
+            'durable-owner': ('+CPU14_SMP_DURABLE_OWNER_NEGATIVE', 'CPU14_INHERITED_SMP_DURABLE_OWNER'),
+            'early-retire': ('+CPU14_SMP_EARLY_RETIRE_NEGATIVE', 'CPU14_INHERITED_SMP_EARLY_RETIRE'),
+        }
+        for tier in ('smp', 'soc'):
+            self.assertIn(helper.ASSET, data['tiers'][tier]['assets'])
+            for profile, name in enumerate(runner.PROFILES):
+                for mutation, (argument, fatal) in expected.items():
+                    selected = [row for row in controls if row['name'] == f'adapter-{tier}-{mutation}-negative--{name}']
+                    self.assertEqual(len(selected), 1)
+                    row = selected[0]
+                    self.assertEqual(row['profile'], profile)
+                    self.assertIsNone(row['origin_name'])
+                    self.assertEqual(row['standalone_fatal'], fatal)
+                    self.assertEqual(row['args'], ['+SEED=1', '+MAX_DELAY=0', '+POLICY=0', '+FUSION_OFF', '+OPCACHE_OFF', argument])
+                    self.assertEqual(row['feature_mode'], {'fusion': 0, 'opcache': 0})
+                    self.assertEqual(row['origin_contract']['standalone_fatal'], fatal)
 
     def test_original_isa_and_checker_programs_retained(self):
         data,_=runner.manifest()

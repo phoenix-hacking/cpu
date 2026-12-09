@@ -76,6 +76,69 @@ endmodule
             text=text.replace('WIDTH=4','WIDTH=6')
         if name in {'cpu13_smp_tb.sv','cpu13_snoop_tb.sv'}:
             text=text.replace('.WIDTH(4)','.WIDTH(6)').replace('#(.HART(h))','#(.HART(h),.WIDTH(6))').replace('#(.HART(h),.REQUIRE_FENCE(0))','#(.HART(h),.WIDTH(6),.REQUIRE_FENCE(0))')
+        if name=='cpu13_smp_ref_pkg.sv':
+            old="bit live,complete,launched,"
+            new="bit live,complete,durable,launched,"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="e.complete=e.uop.fault;owner[token]=e;"
+            new="e.complete=e.uop.fault;e.durable=e.uop.fault;owner[token]=e;"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="    function void translation(input memory_event_t e,input rv64_memory coherent);"
+            new="    function void durable_result(input result_t observed);\n      if(!observed.valid||!owner.exists(observed.token))begin\n        $fatal(1,\"CPU14_INHERITED_SMP_DURABLE_OWNER actual durable port has no exact producer lifetime\");\n        return;\n      end\n      if(!owner[observed.token].live||!owner[observed.token].launched||\n         !owner[observed.token].complete||owner[observed.token].durable)begin\n        $fatal(1,\"CPU14_INHERITED_SMP_DURABLE_OWNER actual durable port has no unique live accepted producer\");\n        return;\n      end\n      if(owner[observed.token].result!==observed)begin\n        $fatal(1,\"CPU14_INHERITED_SMP_DURABLE_VALUE actual durable payload differs from independently stored accepted producer\");\n        return;\n      end\n      owner[observed.token].durable=1;checks++;\n    endfunction\n    function void translation(input memory_event_t e,input rv64_memory coherent);"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="      require(token==first()&&owner[token].live&&owner[token].complete,\"retirement is the completed oldest lifetime\");\n"
+            new="      require(token==first()&&owner[token].live&&owner[token].complete,\"retirement is the completed oldest lifetime\");\n      if(!owner[token].durable)begin\n        $fatal(1,\"CPU14_INHERITED_SMP_EARLY_RETIRE completed oldest owner retired before actual durable observation\");\n        return \"CPU14_INHERITED_SMP_EARLY_RETIRE\";\n      end\n"
+            assert text.count(old)==1;text=text.replace(old,new)
+        if name=="cpu13_smp_campaign.sv":
+            old="  issue_t issued[2][FU_COUNT];result_t completed[2][FU_COUNT],memory_result[2];"
+            new="  issue_t issued[2][FU_COUNT];result_t completed[2][FU_COUNT],memory_result[2];\n  result_t durable[2][2];logic[1:0] durable_accept[2];"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="  bit pending;"
+            new="  bit pending;\n  bit injected_durable_value,injected_durable_owner,injected_early_retire;"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="      assign cache_offer[h]=dut.harts[h].cpu.data_req;"
+            new="      assign cache_offer[h]=dut.harts[h].cpu.data_req;\n      assign durable_accept[h]=dut.harts[h].cpu.impl.durable_accept_o;\n      for(genvar p=0;p<2;p++)begin: durable_port_taps\n        assign durable[h][p]=dut.harts[h].cpu.impl.durable_result_o[p];\n      end"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="  initial begin\n    void'($value$plusargs(\"SEED=%d\",seed));"
+            new="  initial begin\n    injected_durable_value=0;injected_durable_owner=0;injected_early_retire=0;\n    void'($value$plusargs(\"SEED=%d\",seed));"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="owners[h].result(completed[h][p]);results++;"
+            new="owners[h].result(completed[h][p]);"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="owners[h].result(fusion_results[h][p]);results++;"
+            new="owners[h].result(fusion_results[h][p]);"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="owners[h].result(memory_result[h]);results++;"
+            new="owners[h].result(memory_result[h]);"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="        require(results<=1,\"one common completion acceptance\");"
+            new="        // Mutate only passive observations; the DUT and ISA models are untouched.\n        if($test$plusargs(\"CPU14_SMP_EARLY_RETIRE_NEGATIVE\")&&h==0&&!injected_early_retire)begin\n          bit[63:0] token;bit durable_on_edge;retire_t injected;string mismatch;\n          token=owners[h].first();durable_on_edge=0;\n          for(int p=0;p<2;p++)if(durable_accept[h][p]&&durable[h][p].valid&&durable[h][p].token==token)durable_on_edge=1;\n          if(token!=0&&owners[h].owner[token].complete&&!owners[h].owner[token].durable&&!durable_on_edge)begin\n            injected_early_retire=1;\n            $display(\"CPU14_SMP_ADAPTER_MUTATION kind=early-retire hart=0 token=%0d complete=1 durable=0 edge_durable=0\",token);\n            injected='0;injected.valid=1;injected.pc=owners[h].owner[token].uop.pc;\n            injected.insn=owners[h].owner[token].uop.raw;injected.length=owners[h].owner[token].uop.length;\n            mismatch=owners[h].retire(injected,token);\n            if(mismatch!=\"CPU14_INHERITED_SMP_EARLY_RETIRE\")\n              $fatal(1,\"CPU14_INHERITED_SMP_NEGATIVE_NOT_REJECTED early retirement escaped durable guard: %s\",mismatch);\n          end\n        end\n        for(int p=0;p<2;p++)if(durable_accept[h][p])begin\n          result_t observed;observed=durable[h][p];\n          if($test$plusargs(\"CPU14_SMP_DURABLE_VALUE_NEGATIVE\")&&h==0&&!injected_durable_value)begin\n            injected_durable_value=1;\n            $display(\"CPU14_SMP_ADAPTER_MUTATION kind=durable-value hart=0 token=%0d\",observed.token);\n            observed.value^=64'd1;\n          end\n          if($test$plusargs(\"CPU14_SMP_DURABLE_OWNER_NEGATIVE\")&&h==0&&!injected_durable_owner)begin\n            injected_durable_owner=1;\n            $display(\"CPU14_SMP_ADAPTER_MUTATION kind=durable-owner hart=0 token=%0d\",observed.token);\n            observed.token=64'hffff_ffff_ffff_ffff;\n          end\n          owners[h].durable_result(observed);\n\n          results++;\n        end\n        require(results<=2,\"two bounded actual durable completion ports\");"
+            assert text.count(old)==1;text=text.replace(old,new)
+        if name=="cpu13_snoop_campaign.sv":
+            old="  issue_t issued[2][FU_COUNT];result_t completed[2][FU_COUNT],memory_result[2];"
+            new="  issue_t issued[2][FU_COUNT];result_t completed[2][FU_COUNT],memory_result[2];\n  result_t durable[2][2];logic[1:0] durable_accept[2];"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="  bit pending;"
+            new="  bit pending;\n  bit injected_durable_value,injected_durable_owner,injected_early_retire;"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="      assign cache_offer[h]=dut.harts[h].cpu.data_req;"
+            new="      assign cache_offer[h]=dut.harts[h].cpu.data_req;\n      assign durable_accept[h]=dut.harts[h].cpu.impl.durable_accept_o;\n      for(genvar p=0;p<2;p++)begin: durable_port_taps\n        assign durable[h][p]=dut.harts[h].cpu.impl.durable_result_o[p];\n      end"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="  initial begin\n    void'($value$plusargs(\"SEED=%d\",seed));"
+            new="  initial begin\n    injected_durable_value=0;injected_durable_owner=0;injected_early_retire=0;\n    void'($value$plusargs(\"SEED=%d\",seed));"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="record_completion(h,completed[h][p]);owners[h].result(completed[h][p]);results++;"
+            new="owners[h].result(completed[h][p]);"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="owners[h].result(fusion_results[h][p]);results++;"
+            new="owners[h].result(fusion_results[h][p]);"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="record_completion(h,memory_result[h]);owners[h].result(memory_result[h]);results++;"
+            new="owners[h].result(memory_result[h]);"
+            assert text.count(old)==1;text=text.replace(old,new)
+            old="        require(results<=1,\"one common completion acceptance\");"
+            new="        // Mutate only passive observations; the DUT and ISA models are untouched.\n        if($test$plusargs(\"CPU14_SMP_EARLY_RETIRE_NEGATIVE\")&&h==0&&!injected_early_retire)begin\n          bit[63:0] token;bit durable_on_edge;retire_t injected;string mismatch;\n          token=owners[h].first();durable_on_edge=0;\n          for(int p=0;p<2;p++)if(durable_accept[h][p]&&durable[h][p].valid&&durable[h][p].token==token)durable_on_edge=1;\n          if(token!=0&&owners[h].owner[token].complete&&!owners[h].owner[token].durable&&!durable_on_edge)begin\n            injected_early_retire=1;\n            $display(\"CPU14_SMP_ADAPTER_MUTATION kind=early-retire hart=0 token=%0d complete=1 durable=0 edge_durable=0\",token);\n            injected='0;injected.valid=1;injected.pc=owners[h].owner[token].uop.pc;\n            injected.insn=owners[h].owner[token].uop.raw;injected.length=owners[h].owner[token].uop.length;\n            mismatch=owners[h].retire(injected,token);\n            if(mismatch!=\"CPU14_INHERITED_SMP_EARLY_RETIRE\")\n              $fatal(1,\"CPU14_INHERITED_SMP_NEGATIVE_NOT_REJECTED early retirement escaped durable guard: %s\",mismatch);\n          end\n        end\n        for(int p=0;p<2;p++)if(durable_accept[h][p])begin\n          result_t observed;observed=durable[h][p];\n          if($test$plusargs(\"CPU14_SMP_DURABLE_VALUE_NEGATIVE\")&&h==0&&!injected_durable_value)begin\n            injected_durable_value=1;\n            $display(\"CPU14_SMP_ADAPTER_MUTATION kind=durable-value hart=0 token=%0d\",observed.token);\n            observed.value^=64'd1;\n          end\n          if($test$plusargs(\"CPU14_SMP_DURABLE_OWNER_NEGATIVE\")&&h==0&&!injected_durable_owner)begin\n            injected_durable_owner=1;\n            $display(\"CPU14_SMP_ADAPTER_MUTATION kind=durable-owner hart=0 token=%0d\",observed.token);\n            observed.token=64'hffff_ffff_ffff_ffff;\n          end\n          owners[h].durable_result(observed);\n          if(owners[h].owner.exists(observed.token)&&owners[h].owner[observed.token].durable)record_completion(h,observed);\n          results++;\n        end\n        require(results<=2,\"two bounded actual durable completion ports\");"
+            assert text.count(old)==1;text=text.replace(old,new)
         if name=='cpu13_context_tb.sv':
             text=text.replace('retired[4]','retired[6]').replace('lane<4;','lane<6;')
         if name in {'cpu13_backend_tb.sv','cpu13_backend_matrix_tb.sv','cpu13_fusion_backend_tb.sv'}:

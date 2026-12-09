@@ -7,7 +7,7 @@ package cpu13_smp_ref_pkg;
   // This model never calls the DUT's decoder, LSQ or load-extension helpers.
   class smp_owners;
     typedef struct packed {
-      bit live,complete,launched,pa_known,data_ready,load_started,replay_required,atomic_valid,atomic_sc,offered;
+      bit live,complete,durable,launched,pa_known,data_ready,load_started,replay_required,atomic_valid,atomic_sc,offered;
       bit fused;bit[63:0] fused_expected;
       uop_t uop;bit[2:0][63:0] source,initial_value;result_t result;
       bit[63:0] pa,data,word,serial;bit[7:0] mask;bit[7:0][63:0] providers;data_req_t offer_payload;
@@ -52,7 +52,7 @@ package cpu13_smp_ref_pkg;
         end
         require(allocation_value.source_token[s]==latest,"youngest older architectural source version");e.source[s]=latest;
       end
-      e.complete=e.uop.fault;owner[token]=e;last_token=token;allocations++;
+      e.complete=e.uop.fault;e.durable=e.uop.fault;owner[token]=e;last_token=token;allocations++;
     endfunction
     function void issue(input issue_t issued);
       bit ready;bit[63:0] expected,t;t=issued.token;
@@ -89,6 +89,22 @@ package cpu13_smp_ref_pkg;
           r.next_pc==owner[r.token].uop.pc+64'(owner[r.token].uop.length),"independent fused original-boundary value");
         owner[r.token].complete=1;owner[r.token].result=r;
       end else stale_results++;
+    endfunction
+    function void durable_result(input result_t observed);
+      if(!observed.valid||!owner.exists(observed.token))begin
+        $fatal(1,"CPU14_INHERITED_SMP_DURABLE_OWNER actual durable port has no exact producer lifetime");
+        return;
+      end
+      if(!owner[observed.token].live||!owner[observed.token].launched||
+         !owner[observed.token].complete||owner[observed.token].durable)begin
+        $fatal(1,"CPU14_INHERITED_SMP_DURABLE_OWNER actual durable port has no unique live accepted producer");
+        return;
+      end
+      if(owner[observed.token].result!==observed)begin
+        $fatal(1,"CPU14_INHERITED_SMP_DURABLE_VALUE actual durable payload differs from independently stored accepted producer");
+        return;
+      end
+      owner[observed.token].durable=1;checks++;
     endfunction
     function void translation(input memory_event_t e,input rv64_memory coherent);
       rv64_model walk;bit ready,faulted;bit[63:0] va,pa,cause,imm,base;bit[31:0] i;bit[63:0] t;
@@ -181,6 +197,10 @@ package cpu13_smp_ref_pkg;
     function string retire(input retire_t e,input bit[63:0] token);
       bit[31:0] i;string mismatch;
       require(token==first()&&owner[token].live&&owner[token].complete,"retirement is the completed oldest lifetime");
+      if(!owner[token].durable)begin
+        $fatal(1,"CPU14_INHERITED_SMP_EARLY_RETIRE completed oldest owner retired before actual durable observation");
+        return "CPU14_INHERITED_SMP_EARLY_RETIRE";
+      end
       require(owner[token].uop.pc==e.pc&&owner[token].uop.raw==e.insn,"retirement matches instruction bytes and PC");
       require(!owner[token].replay_required,"invalidated load cannot retire before recovery");
       i=insn(token);isa.bus_result_valid=0;

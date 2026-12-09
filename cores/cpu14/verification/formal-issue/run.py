@@ -23,6 +23,8 @@ REPORT=HERE/'evidence.json'
 sys.path.insert(0,str(HERE))
 import lowering
 import projection
+import invariant
+import encoding
 component=lowering.component
 
 
@@ -33,14 +35,33 @@ def write(path,data):
     path.write_text(json.dumps(data,indent=2,sort_keys=True)+'\n')
 def filemeta(path):return {'path':relative(path),'sha256':sha(path),'bytes':path.stat().st_size}
 def env():return component.environment()
-def manifest():return json.loads((HERE/'cases.json').read_text())
+def manifest():
+    document=json.loads((HERE/'cases.json').read_text())
+    expected={('issue-'+mode+('-flush-reuse' if flush else '-reuse')):{'MODE':value,'FLUSH':flush,'NEGATIVE':0}
+              for mode,value in (('central',0),('clustered',2)) for flush in (0,1)}
+    expected['negative-duplicate-issue']={'MODE':0,'FLUSH':0,'NEGATIVE':1}
+    cases=document['cases']+document['negatives']
+    if len(document['cases'])!=4 or len(document['negatives'])!=1 or len({c['name'] for c in cases})!=5:
+        raise ValueError('issue manifest case inventory changed')
+    for case in cases:
+        if case['name'] not in expected or case['parameters']!=expected[case['name']] or case['bound']!=32 or case['covers']!=6:
+            raise ValueError('issue case scope or bound changed')
+        negative=bool(case['parameters']['NEGATIVE'])
+        if case['assertions']!=(25 if negative else 26) or case['top']!='cpu14_formal_issue':
+            raise ValueError('issue protected property inventory changed')
+        if negative and case.get('failure_label')!='formal_issue_unique':raise ValueError('negative marker changed')
+        if case['sources']!=document['cases'][0]['sources'] or case['sources'][-1]!='cores/cpu14/rtl/cpu14_qualified_backend.sv':
+            raise ValueError('issue actual-RTL source inventory changed')
+    if any(c['parameters']['NEGATIVE'] for c in document['cases']) or not document['negatives'][0]['parameters']['NEGATIVE']:
+        raise ValueError('primary and control case roles changed')
+    return document
 
 def inputs(case,tools):
     files=[ROOT/p for p in case['sources']]
-    files += [HERE/p for p in ('cpu14_formal_issue.sv','cases.json','README.md','run.py','lowering.py','projection.py','preflight.py')]
+    files += [HERE/p for p in ('cpu14_formal_issue.sv','cases.json','README.md','run.py','lowering.py','projection.py','preflight.py','invariant.py','encoding.py','bridge.py')]
     files += [HERE.parent/'formal'/p for p in ('run.py','requirements-linux-x86_64.txt','bootstrap.sh','counter_concat_regression.smt2')]
     return {'case':case,'tools':tools,'source_hashes':{relative(p):sha(p) for p in files},
-            'flow':'actual-backend-selected-observers-exact-cursor-cone-full32-v1'}
+            'flow':'actual-backend-selected-observers-proved-full-width-encoding-original-trace-lift-full32-v2'}
 
 def lowered_sources(case,out,create):
     paths=[];changes={}
@@ -62,13 +83,17 @@ def commands(case,out,sources):
         +'; opt -full; memory_map; opt -full; wreduce; opt -full; async2sync; dffunmap; opt_clean; write_smt2 -wires '+relative(out/'model.smt2'))
     base=[str(ROOT/'.tools/formal/bin/yowasp-yosys-smtbmc'),'-s','z3','-S','memory_max_size=6144',
           '--logic','QF_BV','--unroll','--presat','--noprogress']
-    full=base+['-t','0:4:32','--smtc',relative(out/'cursor-assumptions.smtc')]
+    full_base=['python3',relative(HERE/'bridge.py'),'--plan',relative(out/'encoding-plan.json')]+base[1:]
+    constraints=['--smtc',relative(out/'cursor-assumptions.smtc'),'--smtc',relative(out/'invariant-assumptions.smtc')]
+    full=full_base+['-t','0:4:32']+constraints
     auxiliary=base+['-t','32']
     return {'elaborate':[str(ROOT/'.tools/formal/bin/yowasp-yosys'),'-Q','-q','-p',script],
       'cursor':auxiliary+['--smtc',relative(out/'cursor-assertions.smtc'),'--dump-vcd',relative(out/'cursor-failure.vcd'),relative(out/'cursor.smt2')],
       'cursor_negative':auxiliary+['--smtc',relative(out/'cursor-corrupt.smtc'),'--dump-vcd',relative(out/'cursor-corrupt.vcd'),relative(out/'cursor.smt2')],
+      'invariant':[str(ROOT/'.tools/formal/bin/z3'),'memory_max_size=1536','-smt2',relative(out/'invariant-unrolled.smt2')],
+      'encoding':[str(ROOT/'.tools/formal/bin/z3'),'memory_max_size=1536','-smt2',relative(out/'encoding-proof.smt2')],
       'safety':full+['--dump-vcd',relative(out/'failure.vcd'),relative(out/'model.smt2')],
-      'cover':full+['-c','--dump-vcd',relative(out/'cover-%.vcd'),relative(out/'model.smt2')]}
+      'cover':full_base+['-t','32']+constraints+['-c','--dump-vcd',relative(out/'cover-%.vcd'),relative(out/'model.smt2')]}
 
 def memory_usage(pid):
     rows={}
@@ -157,7 +182,7 @@ def wire(snapshot,name):
 def model_inventory(case,out):
     model=(out/'model.smt2').read_text()
     if '(Array ' in model or '; yosys-smt2-assume ' in model:raise ValueError('unexpected model arrays or source assumptions')
-    assertions=re.findall(r'^; yosys-smt2-assert (\S+) (\S+) (.+)$',model,re.M)
+    assertions=re.findall(r'^; yosys-smt2-assert (\S+) (\S+)(?: ([^\n]+))?$',model,re.M)
     covers=re.findall(r'^; yosys-smt2-cover (\S+) (\S+) (.+)$',model,re.M)
     labels={}
     for n,line in enumerate((HERE/'cpu14_formal_issue.sv').read_text().splitlines(),1):
@@ -172,7 +197,7 @@ def model_inventory(case,out):
         raise ValueError('protected property count differs: '+str((len(assertions),len(labels),len(covers))))
     selected={}
     for name,location in labels.items():
-        matches=[{'id':a,'cell':b,'source':c} for a,b,c in assertions if c.startswith(location)]
+        matches=[{'id':a,'cell':b,'source':c or location} for a,b,c in assertions if (b==name if name!='formal_retire_loop_bound' else c.startswith(location))]
         if len(matches)!=1:raise ValueError('protected assertion not selected exactly once: '+name)
         selected[name]=matches[0]
     if len({v['id'] for v in selected.values()})!=len(assertions):raise ValueError('extra or aliased protected assertion')
@@ -189,21 +214,143 @@ def prepare_projection(out,create):
         if create:path.write_text(text)
         if path.read_text()!=text:raise ValueError('cursor projection or constraints differ: '+name)
         result[name]=filemeta(path)
-    return {'artifacts':result,'ast':audit,'values':[projection.cursor_value(n) for n in range(32)],
+    return {'artifacts':result,'ast':audit,'values':[projection.cursor_value(n) for n in range(32)],'cycle_values':list(range(32)),
             'negative_state':17,'credit':'auxiliary only; zero primary safety, cover or checker-negative credit'}
+
+def prepare_invariant(out,create):
+    model=(out/'model.smt2').read_text();audit=invariant.derive(model)
+    source=invariant.query(model,audit);expanded,unrolling=invariant.unroll_query(source)
+    contents={'invariant-candidates.json':json.dumps(audit,indent=2,sort_keys=True)+'\n',
+              'invariant.smt2':source,'invariant-unrolled.smt2':expanded,
+              'invariant-unrolling.json':json.dumps(unrolling,indent=2,sort_keys=True)+'\n',
+              'invariant-assumptions.smtc':invariant.assumptions(audit)}
+    artifacts={}
+    for name,text in contents.items():
+        path=out/name
+        if create:path.write_text(text)
+        if path.read_text()!=text:raise ValueError('inductive fact/query/unrolling differs: '+name)
+        artifacts[name]=filemeta(path)
+    return {'artifacts':artifacts,'fact_count':len(audit['facts']),'known_bits':audit['known_bits'],
+            'production_registers':audit['production_registers'],'derivation_iterations':audit['iterations'],
+            'base_queries':1,'step_queries':2,'nonvacuity_queries':3,'controlled_negatives':1,
+            'condition':'cycle != 0; synchronous-reset state at cycle0 is unrestricted',
+            'credit':'auxiliary induction only; no primary safety/cover/checker-negative credit'}
+
+def check_invariant(record,out,invocation):
+    expected=prepare_invariant(out,False)
+    if record['invariant']!=expected:raise ValueError('inductive-fact receipt differs')
+    text=check_command(record['invariant_proof'],invocation['invariant'],0)
+    audit=json.loads((out/'invariant-candidates.json').read_text())
+    unrolling=json.loads((out/'invariant-unrolling.json').read_text())
+    witness=invariant.inspect_unrolled_log(text,audit,unrolling)
+    if record['invariant_witness']!=witness:raise ValueError('inductive-fact controlled witness differs')
+
+def prepare_encoding(out,create):
+    candidates=json.loads((out/'invariant-candidates.json').read_text())
+    plan=encoding.make_plan((out/'model.smt2').read_text(),candidates)
+    contents={'encoding-plan.json':json.dumps(plan,indent=2,sort_keys=True)+'\n',
+              'encoding-proof.smt2':encoding.query(plan)}
+    for name,path in (('smtbmc.py',ROOT/'.tools/formal/yowasp_yosys/smtbmc.py'),
+                      ('smtio.py',ROOT/'.tools/formal/yowasp_yosys/share/python3/smtio.py')):
+        target=out/('encoding-'+name)
+        if create:target.write_bytes(path.read_bytes())
+        if sha(target)!=encoding.PINNED[name]:raise ValueError('encoding tool source differs')
+        contents['encoding-'+name]=target.read_text()
+    artifacts={}
+    for name,text in contents.items():
+        path=out/name
+        if create:path.write_text(text)
+        if path.read_text()!=text:raise ValueError('encoding plan or exact proof query differs')
+        artifacts[name]=filemeta(path)
+    return {'artifacts':artifacts,'fact_count':len(plan['facts']),'equivalence_queries':3,
+            'nonvacuity_queries':1,'controlled_negatives':1,'state0_unmodified':True,
+            'active_states':list(range(1,32)),'credit':'auxiliary state-encoding equivalence only; zero primary credit'}
+
+def check_encoding_lemma(record,out,invocation):
+    if record['encoding']!=prepare_encoding(out,False):raise ValueError('encoding equivalence receipt differs')
+    text=check_command(record['encoding_proof'],invocation['encoding'],0)
+    witness=encoding.inspect_log(text,json.loads((out/'encoding-plan.json').read_text()))
+    if record['encoding_witness']!=witness:raise ValueError('encoding bad-mask witness differs')
+
+def encoding_artifacts(out,kind):
+    return {suffix:filemeta(out/(kind+'-'+suffix)) for suffix in
+            ('encoding.json','expansions.jsonl.gz','solver-input.smt2.gz')}
+
+def check_encoding_execution(record,out,kind,code):
+    if record[kind+'_encoding']!=encoding_artifacts(out,kind):raise ValueError('encoding runtime artifacts differ')
+    plan=json.loads((out/'encoding-plan.json').read_text());meta=json.loads((out/(kind+'-encoding.json')).read_text())
+    _,instrumentation=encoding.instrument((out/'encoding-smtbmc.py').read_text())
+    if meta['schema_version']!=1 or meta['exit_code']!=code or meta['plan_sha256']!=sha(out/'encoding-plan.json') or meta['model_sha256']!=sha(out/'model.smt2') or meta['wrapper_sha256']!=sha(HERE/'bridge.py'):
+        raise ValueError('encoding runtime/source identity differs')
+    if meta['tool_sources']!=encoding.PINNED or meta['instrumentation']!=instrumentation or meta['unmatched_expansions']!=0:
+        raise ValueError('encoding pinned control flow or expansion completeness differs')
+    if kind=='safety' and meta['cover_helpers']:raise ValueError('cover helper introduced into safety query')
+    states=meta['states']
+    if not states or states!=['s'+str(n) for n in range(len(states))] or len(states)>32 or (kind=='safety' and code==0 and len(states)!=32):
+        raise ValueError('encoding execution changed the state bound')
+    if meta['encoding_by_state']!={state:len(plan['facts']) for state in states[1:]}:raise ValueError('encoding skipped or extended active accessor inventory')
+    encoding.validate_expansions(plan,(out/'model.smt2').read_text(),out/(kind+'-expansions.jsonl.gz'),out/(kind+'-solver-input.smt2.gz'),meta)
+    log=(out/(kind+'.log')).read_text();captures=re.findall(r'^CPU14_ORIGINAL_STATE_CAPTURE (.+)$',log,re.M)
+    if captures!=meta['captures'] or len(captures)!=len(set(captures)):raise ValueError('state capture inventory differs from solver execution')
+    return captures
+
+def lift_targets(case,out,inventory,log):
+    negative=bool(case['parameters']['NEGATIVE']);pending=[];targets={}
+    if negative:
+        path=out/'failure.states.json';capture=json.loads(path.read_text())
+        symbol='|'+projection.TOP+'_a '+inventory['assertions'][case['failure_label']]['id']+'|'
+        selected=[{'step':state['step'],'symbol':symbol,'value':False} for state in capture['states'] if state['properties'][symbol]=='false']
+        if not selected:raise ValueError('negative capture lacks exact original unique-issue failure')
+        return {relative(path):selected}
+    for line in log.splitlines():
+        match=re.search(r'Reached cover statement in step (\d+) at (.+)',line)
+        if match:
+            rows=[r for r in inventory['covers'] if r['source'] in match[2]]
+            if len(rows)!=1:raise ValueError('ambiguous original cover target')
+            pending.append({'step':int(match[1]),'symbol':'|'+projection.TOP+'_c '+rows[0]['id']+'|','value':True})
+        match=re.search(r'Writing trace to VCD file: (.+)',line)
+        if match:
+            path=PurePosixPath(match[1]).with_suffix('.states.json').as_posix()
+            if not pending or path in targets:raise ValueError('original cover targets lack unique trace')
+            targets[path]=pending;pending=[]
+    if pending or sum(len(v) for v in targets.values())!=6:raise ValueError('original lift does not cover all six exact goals')
+    return targets
+
+def prepare_lifts(case,out,inventory,create,timeout=900):
+    kind='safety' if case['parameters']['NEGATIVE'] else 'cover'
+    plan=json.loads((out/'encoding-plan.json').read_text());model=(out/'model.smt2').read_text()
+    targets=lift_targets(case,out,inventory,(out/(kind+'.log')).read_text());records=[]
+    expected_captures=json.loads((out/(kind+'-encoding.json')).read_text())['captures']
+    if set(expected_captures)!=set(targets):raise ValueError('uncredited or missing captured trace')
+    for name,goals in sorted(targets.items()):
+        path=ROOT/name;capture=json.loads(path.read_text());query,audit=encoding.lift_query(model,plan,capture,goals)
+        query_path=path.with_suffix('.lift.smt2');audit_path=path.with_suffix('.lift.json');log_path=path.with_suffix('.lift.log')
+        audit_text=json.dumps(audit,indent=2,sort_keys=True)+'\n'
+        if create:query_path.write_text(query);audit_path.write_text(audit_text)
+        if query_path.read_text()!=query or audit_path.read_text()!=audit_text:raise ValueError('original trace lift query/audit changed')
+        command=[str(ROOT/'.tools/formal/bin/z3'),'memory_max_size=1536','-smt2',relative(query_path)]
+        if create:
+            execution=run(command,log_path,timeout,elaboration=True)
+            write(path.with_suffix('.lift-execution.json'),execution)
+        else:execution=json.loads(path.with_suffix('.lift-execution.json').read_text())
+        result=encoding.inspect_lift(check_command(execution,command,0),query)
+        records.append({'capture':filemeta(path),'query':filemeta(query_path),'audit':filemeta(audit_path),
+                        'execution_file':filemeta(path.with_suffix('.lift-execution.json')),'execution':execution,'result':result})
+    return records
 
 def check_command(meta,expected,code):
     command=meta['command']
     # Archived executions may move checkout directories. Only an absolute
     # executable checkout prefix is relocatable; all remaining argv are exact.
-    executable=Path(expected[0]).relative_to(ROOT).as_posix()
-    if not command[0].startswith('/') or not command[0].endswith('/'+executable) or command[1:]!=expected[1:]:
+    executable=Path(expected[0]).relative_to(ROOT).as_posix() if Path(expected[0]).is_absolute() else None
+    matched=(command[0].startswith('/') and command[0].endswith('/'+executable)) if executable else command[0]==expected[0]
+    if not matched or command[1:]!=expected[1:]:
         raise ValueError('formal command changed')
     if expected[0].endswith('/yowasp-yosys'):
         directory=PurePosixPath(re.search(r'write_smt2 -wires (\S+)',expected[-1]).group(1)).parent
         log_name='elaborate.log';limit=2*1024**3
     elif expected[0].endswith('/z3'):
-        directory=PurePosixPath(expected[-1]).parent;log_name=PurePosixPath(expected[-1]).stem+'.log';limit=6656*1024**2
+        directory=PurePosixPath(expected[-1]).parent;log_name=PurePosixPath(expected[-1]).stem+'.log';limit=(2*1024**3 if 'memory_max_size=1536' in expected else 6656*1024**2)
     else:
         directory=PurePosixPath(expected[-1]).parent;limit=6656*1024**2
         if '--smtc' not in expected:log_name='check.log'
@@ -224,14 +371,15 @@ def check_projection(record,out,invocation):
     if record['projection']!=expected:raise ValueError('same-case cursor projection receipt differs')
     passed=check_command(record['cursor'],invocation['cursor'],0);pass_log(passed)
     failed=check_command(record['cursor_negative'],invocation['cursor_negative'],1)
-    if failed.count('Status: FAILED')!=1 or re.search(r'Status: (PASSED|PREUNSAT|UNKNOWN)',failed):
+    if failed.count('Solver: z3')!=1 or failed.count('Status: FAILED')!=1 or re.search(r'Status: (PASSED|PREUNSAT|UNKNOWN)',failed):
         raise ValueError('cursor corruption did not fail exactly')
     for action in ('assumptions','assertions'):
         if checked_steps(failed,action)!=list(range(18)):raise ValueError('cursor corruption failed at wrong state')
-    failures=re.findall(r'Assert failed in (.+)',failed)
-    # External SMTC assertions have a distinct diagnostic spelling.
-    if not failures:failures=re.findall(r'Assert failed: (.+)',failed)
-    if len(failures)!=1 or 'cursor-corrupt.smtc' not in failures[0]:raise ValueError('cursor corruption failed unintended assertion')
+    failures=re.findall(r'Assert (.+) failed: (.+)',failed)
+    expected_location=relative(out/'cursor-corrupt.smtc')+':36'
+    expected_expression='(and (= [cycle] (_ bv17 6)) (= [dut.delivery.priority_q] (_ bv5 32)))'
+    if failures!=[(expected_location,expected_expression)] or len(re.findall(r'Assert .*failed',failed))!=1:
+        raise ValueError('cursor corruption failed unintended assertion')
     witness=out/'cursor-corrupt.vcd'
     if record['cursor_witness']!=filemeta(witness):raise ValueError('cursor corruption witness differs')
     if re.findall(r'Writing trace to VCD file: (.+)',failed)!=[relative(witness)]:raise ValueError('cursor counterexample not solver-emitted')
@@ -294,11 +442,14 @@ def inspect(record,current):
     inventory=model_inventory(case,out)
     if record['properties']!=inventory:raise ValueError('protected property inventory differs')
     check_projection(record,out,invocation)
+    check_invariant(record,out,invocation)
+    check_encoding_lemma(record,out,invocation)
     safety=check_command(record['safety'],invocation['safety'],1 if negative else 0)
+    check_encoding_execution(record,out,'safety',1 if negative else 0)
     if negative:
-        if safety.count('Status: FAILED')!=1 or re.search(r'Status: (PASSED|PREUNSAT|UNKNOWN)',safety):raise ValueError('checker negative lacks exact failure')
+        if safety.count('Solver: z3')!=1 or safety.count('Status: FAILED')!=1 or re.search(r'Status: (PASSED|PREUNSAT|UNKNOWN)',safety):raise ValueError('checker negative lacks exact failure')
         failed=re.findall(r'Assert failed in (.+)',safety)
-        if len(failed)!=1 or inventory['assertions'][case['failure_label']]['source'] not in failed[0]:raise ValueError('checker negative failed an unintended assertion')
+        if len(failed)!=1 or failed[0]!='cpu14_formal_issue: '+inventory['assertions'][case['failure_label']]['cell']:raise ValueError('checker negative failed an unintended assertion')
         checked=checked_steps(safety,'assertions')
         if not checked or checked!=list(range(checked[-1]+1)) or checked[-1]>=32 or checked_steps(safety,'assumptions')!=checked:
             raise ValueError('negative skipped solver checks')
@@ -314,9 +465,10 @@ def inspect(record,current):
     else:
         pass_log(safety)
         cover=check_command(record['cover'],invocation['cover'],0)
-        if cover.count('Status: PASSED')!=1 or re.search(r'Status: (FAILED|PREUNSAT|UNKNOWN)|Unreached cover',cover):raise ValueError('cover command lacks exact pass')
+        check_encoding_execution(record,out,'cover',0)
+        if cover.count('Solver: z3')!=1 or cover.count('Status: PASSED')!=1 or re.search(r'Status: (FAILED|PREUNSAT|UNKNOWN)|Unreached cover',cover):raise ValueError('cover command lacks exact pass')
         cover_witnesses(record,case,out,cover,inventory)
-
+    if record['original_trace_lifts']!=prepare_lifts(case,out,inventory,False):raise ValueError('original-model trace lift receipt differs')
 
 def execute(case,tools,timeout=900,elaborate_only=False):
     out=BUILD/case['name'];out.mkdir(parents=True,exist_ok=True)
@@ -347,23 +499,41 @@ def execute(case,tools,timeout=900,elaborate_only=False):
         record['elaborate']=run(invocation['elaborate'],out/'elaborate.log',timeout,elaboration=True)
     else:
         print('ISSUE_ELABORATION_CURRENT',case['name'],flush=True);record['elaborate']=cached
-    record['model']=filemeta(out/'model.smt2');record['properties']=model_inventory(case,out)
+    record['model']=filemeta(out/'model.smt2');write(out/'elaboration.json',record)
+    record['properties']=model_inventory(case,out)
     record['projection']=prepare_projection(out,True)
     write(out/'elaboration.json',record)
     if elaborate_only:return record
+    record['invariant']=prepare_invariant(out,True)
+    record['encoding']=prepare_encoding(out,True)
     print('ISSUE_CURSOR',case['name'],flush=True)
     record['cursor']=run(invocation['cursor'],out/'cursor.log',timeout)
     record['cursor_negative']=run(invocation['cursor_negative'],out/'cursor-negative.log',timeout,1)
     record['cursor_witness']=filemeta(out/'cursor-corrupt.vcd');check_projection(record,out,invocation)
+    print('ISSUE_INVARIANT',case['name'],flush=True)
+    record['invariant_proof']=run(invocation['invariant'],out/'invariant-unrolled.log',timeout,elaboration=True)
+    record['invariant_witness']=invariant.inspect_unrolled_log((out/'invariant-unrolled.log').read_text(),
+        json.loads((out/'invariant-candidates.json').read_text()),json.loads((out/'invariant-unrolling.json').read_text()))
+    check_invariant(record,out,invocation);write(out/'proof-attempt.json',record)
+    print('ISSUE_ENCODING_EQUIVALENCE',case['name'],flush=True)
+    record['encoding_proof']=run(invocation['encoding'],out/'encoding-proof.log',timeout,elaboration=True)
+    record['encoding_witness']=encoding.inspect_log((out/'encoding-proof.log').read_text(),json.loads((out/'encoding-plan.json').read_text()))
+    check_encoding_lemma(record,out,invocation);write(out/'proof-attempt.json',record)
     negative=bool(case['parameters']['NEGATIVE'])
     print('ISSUE_NEGATIVE' if negative else 'ISSUE_SAFETY',case['name'],flush=True)
     record['safety']=run(invocation['safety'],out/'safety.log',timeout,1 if negative else 0)
+    record['safety_encoding']=encoding_artifacts(out,'safety')
+    write(out/'proof-attempt.json',record)
     if negative:record['witness']=filemeta(out/'failure.vcd')
     else:
         print('ISSUE_COVER',case['name'],flush=True)
         record['cover']=run(invocation['cover'],out/'cover.log',timeout)
+        record['cover_encoding']=encoding_artifacts(out,'cover')
+        write(out/'proof-attempt.json',record)
         emitted=re.findall(r'Writing trace to VCD file: (.+)',(out/'cover.log').read_text())
         record['witnesses']=[filemeta(ROOT/p) for p in sorted(set(emitted))]
+    print('ISSUE_ORIGINAL_TRACE_LIFT',case['name'],flush=True)
+    record['original_trace_lifts']=prepare_lifts(case,out,record['properties'],True,timeout)
     record['status']='expected_failure' if negative else 'pass'
     inspect(record,current);write(stamp,record)
     print('ISSUE_PASS',case['name'],flush=True)
@@ -376,7 +546,14 @@ def paths_for(records,preflights):
         paths.add(record['model']['path'])
         for item in record['lowered_rtl'].values():paths.add(item['path'])
         for item in record['projection']['artifacts'].values():paths.add(item['path'])
-        for step in ('elaborate','cursor','cursor_negative','safety','cover'):
+        for item in record['invariant']['artifacts'].values():paths.add(item['path'])
+        for item in record['encoding']['artifacts'].values():paths.add(item['path'])
+        for kind in ('safety','cover'):
+            for item in record.get(kind+'_encoding',{}).values():paths.add(item['path'])
+        for lift in record['original_trace_lifts']:
+            for key in ('capture','query','audit','execution_file'):paths.add(lift[key]['path'])
+            paths.add(lift['execution']['log'])
+        for step in ('elaborate','cursor','cursor_negative','invariant_proof','encoding_proof','safety','cover'):
             if step in record:paths.add(record[step]['log'])
         paths.add(record['cursor_witness']['path'])
         for item in record.get('witnesses',[]):paths.add(item['path'])
@@ -404,6 +581,11 @@ def certificate(records,tools,preflights,create):
         'scope':manifest()['scope'],'source_hashes':{k:v for r in records for k,v in r['inputs']['source_hashes'].items()},
         'tool_identity':tools,'safety_cases':len(positive),'reached_covers':sum(r['inputs']['case']['covers'] for r in positive),
         'checker_negative_count':len(negative),'auxiliary_cursor_proofs':len(records),'auxiliary_cursor_controls':len(records),
+        'auxiliary_invariant_lemmas':len(records),'auxiliary_invariant_controls':len(records),'invariant_nonvacuity_checks':3*len(records),
+        'auxiliary_encoding_equivalences':len(records),'auxiliary_encoding_controls':len(records),'encoding_nonvacuity_checks':len(records),
+        'original_trace_lifts':sum(len(r['original_trace_lifts']) for r in records),
+        'lifted_cover_goals':sum(sum(x['result']['target_count'] for x in r['original_trace_lifts']) for r in positive),
+        'lifted_checker_controls':len(negative),
         'preflights':preflights,'cases':[{**filemeta(BUILD/r['inputs']['case']['name']/'result.json'),'name':r['inputs']['case']['name'],
             'status':r['status'],'bound':32,'assertions':r['inputs']['case']['assertions'],'covers':0 if r in negative else 6} for r in records],
         'execution_archive':archive(records,preflights,create),
@@ -421,6 +603,10 @@ def validate_current(report):
     expected=certificate(records,tools,report['preflights'],False)
     if report!=expected:raise ValueError('issue certificate differs from independently derived receipts')
     return {'safety_cases':len(manifest()['cases']),'reached_covers':24,'checker_negative_count':1,
+            'auxiliary_cursor_proofs':5,'auxiliary_cursor_controls':5,'auxiliary_invariant_lemmas':5,'auxiliary_invariant_controls':5,
+            'invariant_nonvacuity_checks':15,'preflight_scenarios':7,'preflight_artifacts':28,
+            'auxiliary_encoding_equivalences':5,'auxiliary_encoding_controls':5,'encoding_nonvacuity_checks':5,
+            'original_trace_lifts':report['original_trace_lifts'],'lifted_cover_goals':24,'lifted_checker_controls':1,
             'archive_sha256':report['execution_archive']['sha256']}
 
 def validate_archive():

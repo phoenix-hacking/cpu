@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Adversarial tests for source lowering, exact cone projection and receipts."""
 import copy
+import ast
+import contextlib
 import hashlib
+import gzip
 import json
+import io
 from pathlib import Path
 import re
 import sys
@@ -13,6 +17,8 @@ import zipfile
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import lowering
 import projection
+import invariant
+import encoding
 import run
 
 FIXTURE='''(declare-sort |cpu14_formal_issue_s| 0)
@@ -61,6 +67,16 @@ class SourceAndIntervalTests(unittest.TestCase):
         text,_=lowering.select_observers('assert((a&&f(b))||c);');self.assertEqual(text,';')
     def test_comments_and_strings(self):
         text,_=lowering.select_observers('// assert(0);\n$display("assert(0)"); assert(a);');self.assertIn('$display("assert(0)")',text)
+    def test_observer_block_state_write_rejected(self):
+        source=(run.ROOT/'cores/cpu14/rtl/cpu14_qualified_backend.sv').read_text()
+        source=source.replace("live=0;used_x='0;used_f='0;","count_q<=0;live=0;used_x='0;used_f='0;")
+        with self.assertRaises(ValueError):lowering.lower(source,'cpu14_qualified_backend.sv')
+    def test_observer_block_exact_hash(self):
+        source=(run.ROOT/'cores/cpu14/rtl/cpu14_qualified_backend.sv').read_text()
+        _,audit=lowering.lower(source,'cpu14_qualified_backend.sv')
+        self.assertEqual(len(audit['unselected_observer_blocks']),1)
+        block=audit['unselected_observer_blocks'][0]
+        self.assertEqual(hashlib.sha256(block['original'].encode()).hexdigest(),block['sha256'])
     def test_unknown_assertion_action(self):
         with self.assertRaises(ValueError):lowering.select_observers('assert(a)else data=0;')
     def test_added_rtl_assumption(self):
@@ -102,6 +118,248 @@ class SourceAndIntervalTests(unittest.TestCase):
         with self.assertRaises(ValueError):run.wire({'cpu14_formal_issue.cycle':None},'cycle')
     def test_vcd_noncontiguous_states(self):
         with self.assertRaises(ValueError):run.vcd_values('$var integer 32 t smt_step $end\n$enddefinitions $end\nb0 t\nb10 t\n')
+
+class InvariantTests(unittest.TestCase):
+    def test_partial_add_all_represented_values(self):
+        samples=[invariant.Bits(4,m,v&m) for m,v in ((0,0),(15,0),(15,15),(12,4),(3,1),(10,2),(8,0),(8,8))]
+        for left in samples:
+            for right in samples:
+                result=invariant.add(left,right)
+                for a in range(16):
+                    for b in range(16):
+                        if a&left.mask==left.value and b&right.mask==right.value:
+                            self.assertEqual(((a+b)&15)&result.mask,result.value)
+    def test_join_preserves_only_common_known_bits(self):
+        result=invariant.known(4,5).meet(invariant.known(4,7))
+        self.assertEqual((result.mask,result.value),(13,5))
+    def evaluator(self,value):
+        model=invariant.Model.__new__(invariant.Model)
+        model.defs={'|x|':['declare-fun','|x|',[invariant.SORT],['_','BitVec',str(value.width)]]}
+        model.state={'|x|':value};model.cache={}
+        return model
+    def test_unsigned_remainder_upper_bits(self):
+        value=self.evaluator(invariant.unknown(32)).evaluate(['bvurem',['|x|','state'],['_','bv6','32']])
+        self.assertEqual((value.mask,value.value),(0xfffffff8,0))
+    def test_signed_remainder_preserves_unknown_sign(self):
+        value=self.evaluator(invariant.unknown(32)).evaluate(['bvsrem',['|x|','state'],['_','bv6','32']])
+        self.assertEqual(value.mask,0)
+    def test_signed_remainder_nonnegative_range(self):
+        value=self.evaluator(invariant.Bits(32,1<<31,0)).evaluate(['bvsrem',['|x|','state'],['_','bv6','32']])
+        self.assertEqual((value.mask,value.value),(0xfffffff8,0))
+    def small_query(self,extra=''):
+        return '(set-logic QF_UFBV)\n(declare-sort '+invariant.SORT+' 0)\n(declare-fun |q| ('+invariant.SORT+') (_ BitVec 4))\n(declare-fun cpu14_aux_s0 () '+invariant.SORT+')\n(declare-fun cpu14_aux_s1 () '+invariant.SORT+')\n'+extra+'\n(get-value ((|q| cpu14_aux_s0) (|q| cpu14_aux_s1) (|q| cpu14_aux_s0) (|q| cpu14_aux_s1)))\n'
+    def test_alpha_expansion_caches_exact_applications(self):
+        text,audit=invariant.unroll_query(self.small_query())
+        self.assertEqual(len(audit['expansions']),2)
+        self.assertEqual(audit['witness_expressions'][0],audit['witness_expressions'][2])
+        self.assertNotIn('(declare-sort',text)
+    def test_alpha_rejects_bare_state_comparison(self):
+        with self.assertRaises(ValueError):invariant.unroll_query(self.small_query('(assert (= cpu14_aux_s0 cpu14_aux_s1))'))
+    def test_alpha_rejects_nonstate_argument(self):
+        with self.assertRaises(ValueError):invariant.unroll_query(self.small_query().replace('('+invariant.SORT+') (_ BitVec 4)','((_ BitVec 4)) (_ BitVec 4)'))
+    def test_alpha_rejects_duplicate_definition(self):
+        with self.assertRaises(ValueError):invariant.unroll_query(self.small_query('(declare-fun |q| ('+invariant.SORT+') (_ BitVec 4))'))
+    def proof_log(self):
+        labels=['INIT_NONVACUOUS','BASE','STEP_NONVACUOUS','STEP_RESET','STEP_ACTIVE','ACTIVE_NONVACUOUS','CONTROL']
+        answers=['sat','unsat','sat','unsat','unsat','sat','sat']
+        return ''.join('CPU14_INVARIANT_'+name+'\n'+answer+'\n' for name,answer in zip(labels,answers))+'((a true) (b false) (c #b000001) (d #x0000))\n'
+    def inspect(self,text):return invariant.inspect_unrolled_log(text,{'control_symbol':'|q|'},{'witness_expressions':['a','b','c','d']})
+    def test_induction_receipt_exact(self):self.assertEqual(self.inspect(self.proof_log())['actual_value'],0)
+    def test_induction_rejects_missing_active_case(self):
+        with self.assertRaises(ValueError):self.inspect(self.proof_log().replace('CPU14_INVARIANT_STEP_ACTIVE\nunsat\n',''))
+    def test_induction_rejects_sat_step(self):
+        with self.assertRaises(ValueError):self.inspect(self.proof_log().replace('CPU14_INVARIANT_STEP_ACTIVE\nunsat','CPU14_INVARIANT_STEP_ACTIVE\nsat'))
+    def test_induction_rejects_false_original_conjunction(self):
+        with self.assertRaises(ValueError):self.inspect(self.proof_log().replace('(a true)','(a false)'))
+    def test_induction_rejects_incorrect_control_value(self):
+        with self.assertRaises(ValueError):self.inspect(self.proof_log().replace('(d #x0000)','(d #x0001)'))
+
+
+class EncodingTests(unittest.TestCase):
+    def setUp(self):
+        self.fact={'symbol':'|q|','width':8,'mask':255,'value':0,'sort':['_','BitVec','8'],'path':['\\dut','value_q']}
+        self.plan={'facts':[self.fact],'control_symbol':'|q|'}
+    def test_full_width_replacement(self):
+        self.assertEqual(encoding.replacement(self.fact,'x'),['bvor',['bvand','x',['_','bv0','8']],['_','bv0','8']])
+    def test_partial_mask_preserves_all_unknown_bits(self):
+        fact={**self.fact,'mask':240,'value':160}
+        for raw in range(256):
+            encoded=(raw&15)|160
+            self.assertEqual(encoded&15,raw&15);self.assertEqual(encoded&240,160)
+            if raw&240==160:self.assertEqual(encoded,raw)
+        self.assertIn('(_ bv15 8)',projection.emit(encoding.replacement(fact,'x')))
+    def test_control_changes_exact_bit(self):
+        self.assertEqual(encoding.replacement(self.fact,'x',True)[1][-1],['_','bv1','8'])
+    def test_no_partial_boolean(self):
+        with self.assertRaises(ValueError):encoding.replacement({**self.fact,'sort':'Bool','mask':0},'x')
+    def proof_log(self):
+        checks=list(zip(['NONVACUOUS','SURJECTIVE','RANGE','UNKNOWN_BITS','CONTROL'],['sat','unsat','unsat','unsat','sat']))
+        wanted=projection.parse(encoding.query(self.plan))[-1].ast[1]
+        pairs=[[expression,value] for expression,value in zip(wanted,['#x01','#x00','#x01','true','false'])]
+        return ''.join('CPU14_ENCODING_'+name+'\n'+answer+'\n' for name,answer in checks)+projection.emit(pairs)+'\n'
+    def test_exact_equivalence_and_control_receipt(self):self.assertTrue(encoding.inspect_log(self.proof_log(),self.plan)['correct_fact'])
+    def test_missing_surjectivity_rejected(self):
+        with self.assertRaises(ValueError):encoding.inspect_log(self.proof_log().replace('CPU14_ENCODING_SURJECTIVE\nunsat\n',''),self.plan)
+    def test_nonvacuity_unsat_rejected(self):
+        with self.assertRaises(ValueError):encoding.inspect_log(self.proof_log().replace('CPU14_ENCODING_NONVACUOUS\nsat','CPU14_ENCODING_NONVACUOUS\nunsat'),self.plan)
+    def test_bad_mask_actual_value_rejected(self):
+        with self.assertRaises(ValueError):encoding.inspect_log(self.proof_log().replace('#x01','#x00'),self.plan)
+    def test_concrete_width_checked(self):
+        with self.assertRaises(ValueError):encoding.concrete('#b0',['_','BitVec','8'])
+    def test_concrete_boolean_type_checked(self):
+        with self.assertRaises(ValueError):encoding.concrete('#b1','Bool')
+    def test_unknown_capture_bits_rejected(self):
+        with self.assertRaises((ValueError,TypeError)):encoding.concrete('#bxx',['_','BitVec','2'])
+    def test_added_source_command_rejected(self):
+        with self.assertRaises(ValueError):encoding.definitions(FIXTURE+'(assert false)')
+    def test_extra_source_sort_rejected(self):
+        with self.assertRaises(ValueError):encoding.definitions(FIXTURE+'(declare-sort |other| 0)')
+    def test_duplicate_source_rejected(self):
+        with self.assertRaises(ValueError):encoding.definitions(FIXTURE+FIXTURE.splitlines()[2])
+    def test_nonstate_source_function_rejected(self):
+        with self.assertRaises(ValueError):encoding.definitions(FIXTURE+'(declare-fun |extra| ((_ BitVec 1)) Bool)')
+    def test_unpinned_control_flow_rejected(self):
+        with self.assertRaises(ValueError):encoding.instrument('def write_trace(a,b,c): pass')
+    def test_parser_normalizes_only_whitespace_atoms(self):
+        self.assertEqual(encoding.parsed_ast(['and',['=','x','y',''],'']),['and',['=','x','y']])
+        self.assertEqual(encoding.parsed_ast(['""']),['""'])
+    def cover_helper(self,index=0,mask='#b01'):
+        names=['|cpu14_formal_issue_c 0|','|cpu14_formal_issue_c 1|']
+        body=['concat']+[['ite',[n,'state'],'#b1','#b0'] for n in names] if index==0 else ['bvand',['covers_'+str(index-1),'state'],mask]
+        return ['define-fun','covers_'+str(index),[['state',invariant.SORT]],['_','BitVec','2'],body],{'cover_symbols':names}
+    def test_exact_pinned_cover_helpers(self):
+        first,plan=self.cover_helper();second,_=self.cover_helper(1)
+        self.assertEqual(encoding.accept_cover_helper(first,plan,[]),first)
+        self.assertEqual(encoding.accept_cover_helper(second,plan,[first]),second)
+    def test_cover_helper_cannot_change_goal(self):
+        first,plan=self.cover_helper();first[4][1][1][0]='|different|'
+        with self.assertRaises(ValueError):encoding.accept_cover_helper(first,plan,[])
+    def test_cover_helper_cannot_reopen_goal(self):
+        first,plan=self.cover_helper();second,_=self.cover_helper(1);third,_=self.cover_helper(2,'#b11')
+        with self.assertRaises(ValueError):encoding.accept_cover_helper(third,plan,[first,second])
+    def test_cover_helper_must_remove_a_goal(self):
+        first,plan=self.cover_helper();second,_=self.cover_helper(1,'#b11')
+        with self.assertRaises(ValueError):encoding.accept_cover_helper(second,plan,[first])
+    def expansion_fixture(self):
+        source='(declare-sort '+invariant.SORT+' 0)\n(declare-fun |q| ('+invariant.SORT+') (_ BitVec 8))\n(define-fun |f| ((state '+invariant.SORT+')) Bool (= (|q| state) (_ bv0 8)))\n'
+        defs=encoding.definitions(source,[self.fact]);plan={**self.plan,'source_ast_hashes':{k:encoding.digest(projection.emit(v)) for k,v in defs.items()}}
+        rows=[{'generated':'|UNROLL#0|','source_symbol':'|q|','objects':['s0'],
+               'statements':['(declare-fun |UNROLL#0| () (_ BitVec 8))']},
+              {'generated':'|UNROLL#1|','source_symbol':'|q|','objects':['s1'],'raw':'|CPU14 RAW#0|',
+               'statements':['(declare-fun |CPU14 RAW#0| () (_ BitVec 8))',projection.emit(['define-fun','|UNROLL#1|',[],self.fact['sort'],encoding.replacement(self.fact,'|CPU14 RAW#0|')])]},
+              {'generated':'|UNROLL#2|','source_symbol':'|f|','objects':['s1'],
+               'statements':['(define-fun |UNROLL#2| () Bool (= |UNROLL#1| (_ bv0 8)))']}]
+        return source,plan,rows
+    def check_expansions(self,mutate=None,stream_mutate=None):
+        source,plan,rows=self.expansion_fixture()
+        if mutate:mutate(rows)
+        statements=''.join(s+'\n' for row in rows for s in row['statements'])
+        stream='(set-logic QF_BV)\n'+statements
+        if stream_mutate:stream=stream_mutate(stream)
+        meta={'expansions':len(rows),'encoded_accessors':1,'encoding_by_state':{'s1':1},
+              'generated_statements_sha256':encoding.digest(statements),'solver_input_sha256':encoding.digest(stream),'solver_input_bytes':len(stream)}
+        with tempfile.TemporaryDirectory() as temporary:
+            audit=Path(temporary)/'audit.gz';actual=Path(temporary)/'input.gz'
+            identities=[{k:v for k,v in r.items() if k!='statements'} for r in rows]
+            audit.write_bytes(gzip.compress(''.join(encoding.jsontext(r)+'\n' for r in identities).encode(),mtime=0));actual.write_bytes(gzip.compress(stream.encode(),mtime=0))
+            return encoding.validate_expansions(plan,source,audit,actual,meta)
+    def test_exact_source_congruence(self):self.assertEqual(self.check_expansions()['expansions'],3)
+    def test_changed_source_operator_rejected(self):
+        with self.assertRaises(ValueError):self.check_expansions(lambda r:r[2]['statements'].__setitem__(0,r[2]['statements'][0].replace('(= ','(distinct ')))
+    def test_cross_state_alias_rejected(self):
+        with self.assertRaises(ValueError):self.check_expansions(lambda r:r[2]['statements'].__setitem__(0,r[2]['statements'][0].replace('|UNROLL#1|','|UNROLL#0|')))
+    def test_unproved_unknown_bit_fix_rejected(self):
+        with self.assertRaises(ValueError):self.check_expansions(lambda r:r[1]['statements'].__setitem__(1,r[1]['statements'][1].replace('(_ bv0 8)','(_ bv1 8)',1)))
+    def test_original_state0_encoding_rejected(self):
+        with self.assertRaises(ValueError):self.check_expansions(lambda r:r[1].update(objects=['s0']))
+    def test_missing_actual_solver_definition_rejected(self):
+        with self.assertRaises(ValueError):self.check_expansions(stream_mutate=lambda s:s.replace('(declare-fun |UNROLL#0| () (_ BitVec 8))\n',''))
+    def test_extra_actual_solver_definition_rejected(self):
+        with self.assertRaises(ValueError):self.check_expansions(stream_mutate=lambda s:s+'(declare-fun |UNROLL#99| () Bool)\n')
+    def test_same_field_state_multiple_variables_rejected(self):
+        def duplicate(rows):
+            rows.append({'generated':'|UNROLL#3|','source_symbol':'|q|','objects':['s0'],
+                         'statements':['(declare-fun |UNROLL#3| () (_ BitVec 8))']})
+        with self.assertRaises(ValueError):self.check_expansions(duplicate)
+    def lift_fixture(self):
+        predicate='|cpu14_formal_issue_c 0|'
+        source=FIXTURE+'(define-fun '+predicate+' ((state '+invariant.SORT+')) Bool (= (|cpu14_formal_issue#0| state) (_ bv1 6)))\n'
+        defs=encoding.definitions(source)
+        plan={'model_sha256':encoding.digest(source),'declarations':{n:x[3] for n,x in defs.items() if x[0]=='declare-fun'},'predicates':{predicate:'Bool'}}
+        states=[]
+        for step in range(2):
+            values={'|cpu14_formal_issue_is|':'true' if step==0 else 'false','|cpu14_formal_issue#0|':encoding.bv(step,6),'|cpu14_formal_issue#1|':encoding.bv(0,32)}
+            states.append({'step':step,'values':values,'properties':{predicate:'true' if step else 'false'}})
+        capture={'schema_version':1,**plan,'states':states};targets=[{'step':1,'symbol':predicate,'value':True}]
+        return source,plan,capture,targets
+    def test_original_lift_keeps_full_transition_operators(self):
+        text,audit=encoding.lift_query(*self.lift_fixture())
+        self.assertIn('bvurem',text);self.assertIn('bvadd',text)
+        self.assertNotIn('cpu14_proved_register_invariant',text)
+        self.assertEqual(audit['states'],2);self.assertEqual(audit['state_fields'],3)
+    def test_capture_missing_original_field_rejected(self):
+        source,plan,capture,targets=self.lift_fixture();capture['states'][0]['values'].pop('|cpu14_formal_issue#1|')
+        with self.assertRaises(ValueError):encoding.lift_query(source,plan,capture,targets)
+    def test_capture_missing_property_rejected(self):
+        source,plan,capture,targets=self.lift_fixture();capture['states'][1]['properties'].clear()
+        with self.assertRaises(ValueError):encoding.lift_query(source,plan,capture,targets)
+    def test_capture_skipped_original_state_rejected(self):
+        source,plan,capture,targets=self.lift_fixture();capture['states'][1]['step']=2
+        with self.assertRaises(ValueError):encoding.lift_query(source,plan,capture,targets)
+    def test_lift_false_original_target_rejected(self):
+        source,plan,capture,targets=self.lift_fixture();targets[0]['step']=0
+        with self.assertRaises(ValueError):encoding.lift_query(source,plan,capture,targets)
+    def test_lift_no_target_rejected(self):
+        source,plan,capture,_=self.lift_fixture()
+        with self.assertRaises(ValueError):encoding.lift_query(source,plan,capture,[])
+    def test_lift_solver_unknown_rejected(self):
+        query,_=encoding.lift_query(*self.lift_fixture())
+        with self.assertRaises(ValueError):encoding.inspect_lift('CPU14_ORIGINAL_TRACE_LIFT\nunknown\n',query)
+
+
+class BatchCaptureTests(unittest.TestCase):
+    def capture(self,mutation=None,new_declaration=False):
+        plan={'model_sha256':'0'*64,'declarations':{'|r|':['_','BitVec','8']},'predicates':{'|p|':'Bool'}}
+        class Solver:
+            unroll_idcnt=12
+            def __init__(self):self.writes=[];self.reads=0;self.aliases={}
+            def parse(self,text):return projection.parse(text)[0].ast
+            def unroll_stmt(self,node):
+                if new_declaration:self.unroll_idcnt+=1
+                key=tuple(node)
+                if key not in self.aliases:self.aliases[key]='|v'+str(len(self.aliases))+'|'
+                return self.aliases[key]
+            def write(self,text):self.writes.append(text)
+            def read(self):
+                self.reads+=1
+                pairs=[[name,'#x01' if key[0]=='|r|' else 'true'] for key,name in self.aliases.items()]
+                if mutation:mutation(pairs)
+                return projection.emit(pairs)
+        solver=Solver();tree=ast.parse((run.HERE/'bridge.py').read_text())
+        functions=[node for node in ast.walk(tree) if isinstance(node,ast.FunctionDef) and node.name=='capture']
+        self.assertEqual(len(functions),1)
+        module=ast.fix_missing_locations(ast.Module(body=functions,type_ignores=[]))
+        with tempfile.TemporaryDirectory() as directory:
+            namespace={'plan':plan,'encoding':encoding,'Path':Path,'json':json,'traces':[]}
+            exec(compile(module,'<actual bridge capture>','exec'),namespace,namespace)
+            with contextlib.redirect_stdout(io.StringIO()):
+                namespace['capture']({'smt':solver,'vcdfile':str(Path(directory)/'trace-%.vcd')},0,3,'0')
+            result=json.loads((Path(directory)/'trace-0.states.json').read_text())
+        return solver,result
+    def test_single_read_contains_every_frame_and_field(self):
+        solver,result=self.capture()
+        self.assertEqual(solver.reads,1);self.assertEqual(len(solver.writes),1)
+        self.assertEqual([x['step'] for x in result['states']],[0,1,2])
+        self.assertEqual(len(projection.parse(solver.writes[0])[0].ast[1]),6)
+    def test_reordered_solver_values_rejected(self):
+        with self.assertRaises(ValueError):self.capture(lambda pairs:pairs.reverse())
+    def test_missing_solver_value_rejected(self):
+        with self.assertRaises(ValueError):self.capture(lambda pairs:pairs.pop())
+    def test_wrong_width_solver_value_rejected(self):
+        with self.assertRaises(ValueError):self.capture(lambda pairs:pairs[0].__setitem__(1,'#b1'))
+    def test_new_model_declaration_rejected(self):
+        with self.assertRaises(ValueError):self.capture(new_declaration=True)
+
 
 class ReceiptTests(unittest.TestCase):
     @classmethod

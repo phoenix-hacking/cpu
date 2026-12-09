@@ -114,7 +114,15 @@ class InheritedInventory(unittest.TestCase):
             self.check()
 
     def test_missing_internal_operand_control_is_rejected(self):
-        self.data['adapter_controls'].pop()
+        controls = self.data['adapter_controls']
+        controls.remove(next(row for row in controls if row['tier'] == 'uvm' and 'internal' in row['name']))
+        with self.assertRaises(finish.EvidenceError):
+            self.check()
+
+    def test_wrong_multicore_durable_owner_control_is_rejected(self):
+        row = next(row for row in self.data['adapter_controls']
+                   if row['tier'] == 'soc' and 'durable-owner' in row['name'])
+        row['standalone_fatal'] = 'UNRELATED_FAILURE'
         with self.assertRaises(finish.EvidenceError):
             self.check()
 
@@ -142,12 +150,13 @@ class MetadataPublication(unittest.TestCase):
                            'OUT': root / 'cores/cpu14/verification/evidence/qualification'}.items():
             self.stack.enter_context(patch.object(finish, key, value))
         self.result = {'status': 'pass', 'summary': {'requirements': 15,
-                       'positive_runs': 2412, 'checker_negatives': 183}}
+                       'positive_runs': 2412, 'checker_negatives': 207}}
 
     def test_publication_is_idempotent_and_preserves_other_stages(self):
         course_before = finish.read(finish.ROOT / self.names[0])
         suites_before = finish.read(finish.ROOT / self.names[1])
         plan_before = (finish.BASE.parent / 'verification.md').read_text().split('## Environment', 1)[1]
+        wave_before = (finish.BASE.parent / 'wave-plan.md').read_bytes()
         finish.publish_metadata(self.result)
         first = {name: (finish.ROOT / name).read_bytes() for name in self.names}
         finish.publish_metadata(self.result)
@@ -159,6 +168,7 @@ class MetadataPublication(unittest.TestCase):
         self.assertEqual([row for row in suites_before['suites'] if row['cpu'] != 'cpu14'],
                          [row for row in suites_after['suites'] if row['cpu'] != 'cpu14'])
         self.assertEqual(plan_before, (finish.BASE.parent / 'verification.md').read_text().split('## Environment', 1)[1])
+        self.assertEqual(wave_before, (finish.BASE.parent / 'wave-plan.md').read_bytes())
 
     def test_unqualified_result_cannot_publish_metadata(self):
         before = {name: (finish.ROOT / name).read_bytes() for name in self.names}

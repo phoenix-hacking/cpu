@@ -216,6 +216,10 @@ qualification:
 	python3 tools/test-cpu14-archive.py
 	python3 tools/test-finish-cpu14.py
 	python3 tools/test-cpu14-inherited.py
+	python3 tools/test-cpu14-inherited-build-archive.py
+	python3 tools/test-cpu14-inherited-optimized.py
+	python3 tools/test-cpu14-inherited-frontend-matrix.py
+	python3 tools/test-cpu14-inherited-publish.py
 	python3 tools/finish-cpu14.py --write --bind
 	$(MAKE) graduation CPU=14
 else

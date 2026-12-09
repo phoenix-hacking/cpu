@@ -36,6 +36,17 @@ separate negative controls corrupt external operand data or the internal
 predecessor under each delivery profile. These are supplemental adapter controls;
 they do not replace any original CPU13 outcome.
 
+The SMP and coherent-SoC passive monitors keep the original accepted-producer
+owner and value checks, then compare each of the two actual durable completion
+ports with that stored producer result. Retirement additionally requires the
+same owner to have completed durably. Coherence campaign completion milestones
+follow these durable observations. Twenty-four supplemental controls corrupt a
+copied durable value, corrupt its owner, or attempt to retire an accepted but
+not yet durable owner: three mutations in each of the four profiles and both
+tiers. They must stop at their exact value, owner, or early-retirement fatal
+identifier. Together with the eight operand controls, the inherited campaign
+contains 2,451 required outcomes: 2,290 positive and 161 intentional failures.
+
 The isolated LSQ return-race fixture synchronizes the two actual accepted
 provider jobs before releasing them on the same edge. It preserves the original
 scenario and oracle while removing a fixed translation-pipeline timing guess.
@@ -48,8 +59,12 @@ After the pinned CPU14 wave-three bootstrap, run:
 export VERILATOR_SOLVER="$PWD/.tools/python/bin/z3 --in"
 python3 tools/test-cpu14-inherited.py
 python3 tools/cpu14-inherited-frontend-matrix.py regress --jobs 1 --resume
-python3 tools/cpu14-inherited.py archive
+python3 tools/cpu14-inherited-optimized.py --width regress --jobs 1 --resume
+python3 tools/cpu14-inherited-publish.py
 python3 tools/cpu14-inherited.py validate-archive
+python3 tools/cpu14-inherited-width.py validate-archive
+python3 tools/cpu14-inherited-width.py validate-union
+python3 tools/cpu14-inherited-build-archive.py validate
 ```
 
 The root Makefile supplies the same solver setting. Direct Python invocations
@@ -58,11 +73,14 @@ solver. Use `cpu14-inherited-optimized.py` to build the UVM tier once, then exec
 its four profiles independently with
 `run --tier uvm --profile N --adapter-controls --resume`. Each run has a
 unique log, receipt and counter vector. Collect those products, the shared
-template, and the verified binary/build receipt before the aggregate `archive`
-operation. Build and run the separate width supplement through
+template, and the verified binary/build receipt before the aggregate publication.
+Build and run the separate width supplement through
 `tools/cpu14-inherited-optimized.py --width`; its source and evidence remain
-separate from the canonical campaign. Its archive and union operations use
-`tools/cpu14-inherited-width.py`.
+separate from the canonical campaign. Generic `regress` includes the supplemental
+controls; manual `run` commands for the canonical UVM, SMP, and SoC tiers must
+include `--adapter-controls`. Keep the worker count fixed when resuming a partly
+compiled target: changing the generator command can regenerate otherwise
+identical C++ and invalidate completed object timestamps.
 
 The source-bound `uvm-hot-o1-slow-o0-v1` and `core-hot-o1-slow-o0-v1` host recipes
 compile generated hot C++ with `-O1` and generated slow C++ with `-O0` for the
@@ -92,7 +110,8 @@ When deliberately regenerating the manifests before a new campaign, run
 width manifest preparation so the declared host recipes and source assets are
 restored before compilation. Follow it with
 `python3 tools/cpu14-inherited-frontend-matrix.py prepare` for the isolated
-frontend matrix. Generated objects from another complete-core host recipe must
+frontend matrix, then `python3 tools/cpu14-inherited-smp-controls.py prepare`
+for the explicit SMP/SoC control inventory. Generated objects from another complete-core host recipe must
 be removed or moved aside before the new build.
 
 ## Full native coverage archive
@@ -117,9 +136,15 @@ encoded raw databases. It does not require generated binaries or the build
 folder. These receipts are reproducibility bookkeeping, not cryptographic
 attestations or a claim of universal processor correctness.
 
-After both the complete canonical archive and the width archive exist, run
-`python3 tools/cpu14-inherited-build-archive.py prepare` before removing the build
-directories. This separate helper preserves each raw generation and link log
+The complete publication entrypoint first validates every current canonical and
+width outcome, the exact required inventories, and the current raw compiler
+logs. It replaces both owned evidence directories together, restores both old
+directories if any archive or validation step fails, and validates the explicit
+coverage union. Fresh directories prevent stale counter vectors or orphaned
+templates from surviving an earlier campaign.
+
+Publication calls `cpu14-inherited-build-archive.py prepare` before the build
+directories are removed. This separate helper preserves each raw generation and link log
 under the campaign's `evidence/build-logs/` directory without changing an
 executor or an existing build receipt. Its default `validate` action checks the
 exact recorded commands, source bytes, pinned UVM archive contents and raw log

@@ -63,9 +63,6 @@ report coverage: guard
 	@set -e; for campaign in banked-cache dtlb search-isolation bounded-memory recovery-composition backend-reset; do \
 	  python3 tools/cpu14-$$campaign.py report --publish --verilator '$(VERILATOR)' --jobs $(JOBS); \
 	done
-	python3 tools/cpu14-inherited.py archive
-	python3 tools/cpu14-inherited-width.py archive
-	python3 tools/cpu14-inherited-width.py union
-	python3 tools/cpu14-inherited-build-archive.py prepare
+	python3 tools/cpu14-inherited-publish.py
 uvm uvm-regress: guard
 	$(CPU14_WAVE3) test --group uvm

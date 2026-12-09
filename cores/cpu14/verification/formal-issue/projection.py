@@ -141,5 +141,5 @@ def constraints(kind,corrupt=False):
     lines=[]
     for step in range(32):
         value=cursor_value(step)+(1 if corrupt and step==17 else 0)
-        lines.extend(['state '+str(step),kind+' (= [dut.delivery.priority_q] (_ bv'+str(value)+' 32))'])
+        lines.extend(['state '+str(step),kind+' (and (= [cycle] (_ bv'+str(step)+' 6)) (= [dut.delivery.priority_q] (_ bv'+str(value)+' 32)))'])
     return '\n'.join(lines)+'\n'

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "scope": "runahead_component_foundation",
+  "mutations": {
+    "runahead-checkpoint-ack": {
+      "source": "cores/cpu15/rtl/runahead/cpu15_runahead_controller.sv",
+      "old": "if (checkpoint_ack_accepted_o) begin",
+      "new": "if (checkpoint_sent_q) begin",
+      "fatal_id": "CPU15_RA_CHECKPOINT_GATE"
+    },
+    "runahead-poison-edge": {
+      "source": "cores/cpu15/rtl/runahead/cpu15_runahead_poison_map.sv",
+      "old": "force_poison_i || source0_bad || source1_bad",
+      "new": "force_poison_i || source0_bad || (source1_bad && source0_bad)",
+      "fatal_id": "CPU15_RA_POISON"
+    },
+    "runahead-poisoned-store-byte": {
+      "source": "cores/cpu15/rtl/runahead/cpu15_runahead_temp_store.sv",
+      "old": "poison_d[index][offset]=store_poison_i[b];",
+      "new": "poison_d[index][offset]=store_poison_i[b] && !valid_d[index][offset];",
+      "fatal_id": "CPU15_RA_TEMP_BYTES"
+    },
+    "runahead-reserved-credit": {
+      "source": "cores/cpu15/rtl/runahead/cpu15_runahead_credits.sv",
+      "old": "!valid_q[i] && (i >= 2) && free_explore<0",
+      "new": "!valid_q[i] && (i >= 0) && free_explore<0",
+      "fatal_id": "CPU15_RA_RESERVATION"
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "scope": "reduced_actual_runahead_rtl",
+  "cases": [
+    {
+      "name": "controller",
+      "top": "cpu15_formal_runahead_controller",
+      "rtl": "cores/cpu15/rtl/runahead/cpu15_runahead_controller.sv",
+      "harness": "formal_controller.sv",
+      "bound": 14,
+      "assertions": 13,
+      "covers": 8,
+      "negative": false,
+      "assertion_names": [
+        "formal_checkpoint_gate",
+        "formal_permission",
+        "formal_entry_eligibility",
+        "formal_checkpoint_identity",
+        "formal_ack_identity",
+        "formal_population",
+        "formal_response_identity",
+        "formal_trigger_identity",
+        "formal_restore_snapshot",
+        "formal_stop_gate",
+        "formal_warm_completion",
+        "formal_held_checkpoint",
+        "formal_held_restore"
+      ],
+      "cover_names": [
+        "cover_exploration",
+        "cover_snapshot_restore",
+        "cover_cancel_draining",
+        "cover_warm_restored",
+        "cover_same_edge_checkpoint",
+        "cover_wrong_checkpoint_owner",
+        "cover_stale_response",
+        "cover_held_restore"
+      ]
+    },
+    {
+      "name": "credits",
+      "top": "cpu15_formal_runahead_credits",
+      "rtl": "cores/cpu15/rtl/runahead/cpu15_runahead_credits.sv",
+      "harness": "formal_credits.sv",
+      "bound": 12,
+      "assertions": 6,
+      "covers": 8,
+      "negative": false,
+      "assertion_names": [
+        "formal_credit_population",
+        "formal_credit_admission",
+        "formal_credit_response",
+        "formal_critical_reservation",
+        "formal_cancel_retains_credit",
+        "formal_critical_two_opportunities"
+      ],
+      "cover_names": [
+        "cover_reserved_at_full",
+        "cover_trigger_at_full",
+        "cover_demand_at_full",
+        "cover_killed_drain",
+        "cover_cancel_retained",
+        "cover_high_owner_bit_rejected",
+        "cover_zero_latency_critical",
+        "cover_critical_fair_turn"
+      ]
+    },
+    {
+      "name": "credit-progress",
+      "top": "cpu15_formal_runahead_credit_progress",
+      "rtl": "cores/cpu15/rtl/runahead/cpu15_runahead_credits.sv",
+      "harness": "formal_credit_progress.sv",
+      "bound": 12,
+      "assertions": 3,
+      "covers": 3,
+      "negative": false,
+      "assertion_names": [
+        "formal_demand_admission_bound",
+        "formal_demand_completion_bound",
+        "formal_demand_response_owner"
+      ],
+      "cover_names": [
+        "cover_competing_trigger_at_full",
+        "cover_demand_admitted_at_full",
+        "cover_fair_delayed_completion"
+      ]
+    },
+    {
+      "name": "checkpoint-ack-negative",
+      "top": "cpu15_formal_runahead_controller",
+      "rtl": "cores/cpu15/rtl/runahead/cpu15_runahead_controller.sv",
+      "harness": "formal_controller.sv",
+      "bound": 8,
+      "assertions": 13,
+      "covers": 8,
+      "negative": true,
+      "assertion_names": [
+        "formal_checkpoint_gate",
+        "formal_permission",
+        "formal_entry_eligibility",
+        "formal_checkpoint_identity",
+        "formal_ack_identity",
+        "formal_population",
+        "formal_response_identity",
+        "formal_trigger_identity",
+        "formal_restore_snapshot",
+        "formal_stop_gate",
+        "formal_warm_completion",
+        "formal_held_checkpoint",
+        "formal_held_restore"
+      ],
+      "cover_names": [
+        "cover_exploration",
+        "cover_snapshot_restore",
+        "cover_cancel_draining",
+        "cover_warm_restored",
+        "cover_same_edge_checkpoint",
+        "cover_wrong_checkpoint_owner",
+        "cover_stale_response",
+        "cover_held_restore"
+      ],
+      "failed_assertion": "formal_checkpoint_gate",
+      "mutation_from": "if (checkpoint_ack_accepted_o) begin",
+      "mutation_to": "if (checkpoint_ack_accepted_o || checkpoint_sent_q) begin"
+    }
+  ]
+}

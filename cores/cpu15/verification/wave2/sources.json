@@ -1,0 +1,886 @@
+{
+  "schema_version": 1,
+  "cpu": 15,
+  "wave": 2,
+  "scope": "integrated_head_load_value_prediction_and_standalone_runahead_foundations",
+  "stage_graduation": "open",
+  "verification_closure": "not_claimed",
+  "evidence_inputs": [
+    "cores/cpu15/verification/wave2/test_runner.py",
+    "cores/cpu15/verification/wave2/prepare_inherited.py",
+    "cores/cpu14/tb/cpu14_qualification_core_tb.sv",
+    "cores/cpu14/tb/cpu14_qualification_reset_campaign.svh",
+    "cores/cpu15/verification/wave2/integrated-testplan.md",
+    "cores/cpu15/verification/runahead/contract.md",
+    "cores/cpu15/verification/runahead/mutations.json",
+    "cores/cpu15/rtl/integrated/README.md",
+    "cores/cpu15/verification/runahead/testplan.md",
+    "cores/cpu15/verification/wave2/test_archive.py",
+    "cores/cpu15/verification/wave2/README.md",
+    "cores/cpu15/verification/wave2/publish.py",
+    ".github/workflows/cpu15-wave2.yml"
+  ],
+  "builds": {
+    "integrated-6": {
+      "top": "cpu15_integrated_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu14/rtl/cpu14_frontend.sv",
+        "cores/cpu14/rtl/cpu14_reset_guard.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu14/rtl/cpu14_qualified_core.sv",
+        "cores/cpu15/rtl/integrated/cpu15_integration_pkg.sv",
+        "cores/cpu15/rtl/cpu15_value_predictor.sv",
+        "cores/cpu15/rtl/cpu15_value_tracker.sv",
+        "cores/cpu15/rtl/integrated/cpu15_prediction_control.sv",
+        "cores/cpu15/rtl/integrated/cpu15_operand_fabric.sv",
+        "cores/cpu15/rtl/integrated/cpu15_backend.sv",
+        "cores/cpu15/rtl/integrated/cpu15_lsq.sv",
+        "cores/cpu15/rtl/integrated/cpu15_memory_pipeline.sv",
+        "cores/cpu15/rtl/integrated/cpu15_core.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+        "cores/cpu15/verification/wave2/cpu15_wave2_cov_pkg.sv",
+        "cores/cpu15/verification/wave2/cpu15_integrated_tb.sv"
+      ],
+      "parameters": {
+        "WIDTH": 6,
+        "ENTRIES": 16
+      },
+      "begin": "CPU15_W2_BEGIN",
+      "begin_fields": {
+        "width": 6
+      },
+      "pass": "CPU15_W2_PASS",
+      "metrics": [
+        "cases",
+        "cycles",
+        "checks",
+        "architectural_records",
+        "trace_comparisons",
+        "physical_reads",
+        "physical_writes",
+        "coherent_stores",
+        "predictions",
+        "predicted_captures",
+        "early_issues",
+        "early_results",
+        "early_store_data",
+        "validations",
+        "replays",
+        "trains",
+        "suppressed_retries",
+        "coverage_hit",
+        "coverage_defined",
+        "branch_issues",
+        "branch_results",
+        "branch_redirects",
+        "address_agu",
+        "address_cache",
+        "address_physical",
+        "late_responses",
+        "memory_after_validation"
+      ],
+      "exact": {
+        "cases": 10,
+        "architectural_records": 274,
+        "trace_comparisons": 164,
+        "physical_writes": 50,
+        "coherent_stores": 50,
+        "predictions": 6,
+        "validations": 6,
+        "replays": 4,
+        "trains": 32,
+        "coverage_hit": 42,
+        "coverage_defined": 42
+      },
+      "minimum": {
+        "cycles": 100,
+        "checks": 1000,
+        "physical_reads": 1,
+        "predicted_captures": 3,
+        "early_issues": 3,
+        "early_results": 3,
+        "early_store_data": 3,
+        "suppressed_retries": 4,
+        "branch_issues": 1,
+        "branch_results": 1,
+        "branch_redirects": 1,
+        "address_agu": 2,
+        "address_cache": 2,
+        "address_physical": 2,
+        "late_responses": 1,
+        "memory_after_validation": 1
+      },
+      "coverage_sources": [
+        "cores/cpu15/verification/wave2/cpu15_wave2_cov_pkg.sv"
+      ],
+      "coverage": {
+        "ordinary": 42,
+        "illegal": 6
+      },
+      "checker_sources": [
+        "cores/cpu15/verification/wave2/cpu15_integrated_tb.sv"
+      ]
+    },
+    "integrated-4": {
+      "top": "cpu15_integrated_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu14/rtl/cpu14_frontend.sv",
+        "cores/cpu14/rtl/cpu14_reset_guard.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu14/rtl/cpu14_qualified_core.sv",
+        "cores/cpu15/rtl/integrated/cpu15_integration_pkg.sv",
+        "cores/cpu15/rtl/cpu15_value_predictor.sv",
+        "cores/cpu15/rtl/cpu15_value_tracker.sv",
+        "cores/cpu15/rtl/integrated/cpu15_prediction_control.sv",
+        "cores/cpu15/rtl/integrated/cpu15_operand_fabric.sv",
+        "cores/cpu15/rtl/integrated/cpu15_backend.sv",
+        "cores/cpu15/rtl/integrated/cpu15_lsq.sv",
+        "cores/cpu15/rtl/integrated/cpu15_memory_pipeline.sv",
+        "cores/cpu15/rtl/integrated/cpu15_core.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+        "cores/cpu15/verification/wave2/cpu15_wave2_cov_pkg.sv",
+        "cores/cpu15/verification/wave2/cpu15_integrated_tb.sv"
+      ],
+      "parameters": {
+        "WIDTH": 4,
+        "ENTRIES": 16
+      },
+      "begin": "CPU15_W2_BEGIN",
+      "begin_fields": {
+        "width": 4
+      },
+      "pass": "CPU15_W2_PASS",
+      "metrics": [
+        "cases",
+        "cycles",
+        "checks",
+        "architectural_records",
+        "trace_comparisons",
+        "physical_reads",
+        "physical_writes",
+        "coherent_stores",
+        "predictions",
+        "predicted_captures",
+        "early_issues",
+        "early_results",
+        "early_store_data",
+        "validations",
+        "replays",
+        "trains",
+        "suppressed_retries",
+        "coverage_hit",
+        "coverage_defined",
+        "branch_issues",
+        "branch_results",
+        "branch_redirects",
+        "address_agu",
+        "address_cache",
+        "address_physical",
+        "late_responses",
+        "memory_after_validation"
+      ],
+      "exact": {
+        "cases": 10,
+        "architectural_records": 274,
+        "trace_comparisons": 164,
+        "physical_writes": 50,
+        "coherent_stores": 50,
+        "predictions": 6,
+        "validations": 6,
+        "replays": 4,
+        "trains": 32,
+        "coverage_hit": 42,
+        "coverage_defined": 42
+      },
+      "minimum": {
+        "cycles": 100,
+        "checks": 1000,
+        "physical_reads": 1,
+        "predicted_captures": 3,
+        "early_issues": 3,
+        "early_results": 3,
+        "early_store_data": 3,
+        "suppressed_retries": 4,
+        "branch_issues": 1,
+        "branch_results": 1,
+        "branch_redirects": 1,
+        "address_agu": 2,
+        "address_cache": 2,
+        "address_physical": 2,
+        "late_responses": 1,
+        "memory_after_validation": 1
+      },
+      "coverage_sources": [
+        "cores/cpu15/verification/wave2/cpu15_wave2_cov_pkg.sv"
+      ],
+      "coverage": {
+        "ordinary": 42,
+        "illegal": 6
+      },
+      "checker_sources": [
+        "cores/cpu15/verification/wave2/cpu15_integrated_tb.sv"
+      ]
+    },
+    "runahead-8": {
+      "top": "cpu15_runahead_tb",
+      "sources": [
+        "cores/cpu15/rtl/runahead/cpu15_runahead_controller.sv",
+        "cores/cpu15/rtl/runahead/cpu15_runahead_credits.sv",
+        "cores/cpu15/rtl/runahead/cpu15_runahead_poison_map.sv",
+        "cores/cpu15/rtl/runahead/cpu15_runahead_temp_store.sv",
+        "cores/cpu15/verification/runahead/cpu15_runahead_tb.sv"
+      ],
+      "parameters": {
+        "EXP_SLOTS": 2,
+        "STORE_BYTES": 8,
+        "STORE_WORDS": 2
+      },
+      "begin": "CPU15_RA_BEGIN",
+      "begin_fields": {
+        "explore_slots": 2,
+        "store_bytes": 8,
+        "store_words": 2
+      },
+      "pass": "CPU15_RA_PASS",
+      "metrics": [
+        "seed",
+        "checks",
+        "cycles",
+        "coverage_hit",
+        "coverage_defined"
+      ],
+      "exact": {
+        "coverage_hit": 606,
+        "coverage_defined": 606
+      },
+      "minimum": {
+        "checks": 600,
+        "cycles": 1
+      },
+      "coverage_sources": [
+        "cores/cpu15/verification/runahead/cpu15_runahead_tb.sv"
+      ],
+      "coverage": {
+        "ordinary": 606,
+        "illegal": 4
+      },
+      "checker_sources": [
+        "cores/cpu15/verification/runahead/cpu15_runahead_tb.sv"
+      ]
+    },
+    "runahead-4": {
+      "top": "cpu15_runahead_tb",
+      "sources": [
+        "cores/cpu15/rtl/runahead/cpu15_runahead_controller.sv",
+        "cores/cpu15/rtl/runahead/cpu15_runahead_credits.sv",
+        "cores/cpu15/rtl/runahead/cpu15_runahead_poison_map.sv",
+        "cores/cpu15/rtl/runahead/cpu15_runahead_temp_store.sv",
+        "cores/cpu15/verification/runahead/cpu15_runahead_tb.sv"
+      ],
+      "parameters": {
+        "EXP_SLOTS": 4,
+        "STORE_BYTES": 4,
+        "STORE_WORDS": 4
+      },
+      "begin": "CPU15_RA_BEGIN",
+      "begin_fields": {
+        "explore_slots": 4,
+        "store_bytes": 4,
+        "store_words": 4
+      },
+      "pass": "CPU15_RA_PASS",
+      "metrics": [
+        "seed",
+        "checks",
+        "cycles",
+        "coverage_hit",
+        "coverage_defined"
+      ],
+      "exact": {
+        "coverage_hit": 126,
+        "coverage_defined": 126
+      },
+      "minimum": {
+        "checks": 120,
+        "cycles": 1
+      },
+      "coverage_sources": [
+        "cores/cpu15/verification/runahead/cpu15_runahead_tb.sv"
+      ],
+      "coverage": {
+        "ordinary": 126,
+        "illegal": 4
+      },
+      "checker_sources": [
+        "cores/cpu15/verification/runahead/cpu15_runahead_tb.sv"
+      ]
+    },
+    "inherited-disabled": {
+      "top": "cpu15_disabled_inherited_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu14/rtl/cpu14_frontend.sv",
+        "cores/cpu14/rtl/cpu14_reset_guard.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu14/rtl/cpu14_qualified_core.sv",
+        "cores/cpu15/rtl/integrated/cpu15_integration_pkg.sv",
+        "cores/cpu15/rtl/cpu15_value_predictor.sv",
+        "cores/cpu15/rtl/cpu15_value_tracker.sv",
+        "cores/cpu15/rtl/integrated/cpu15_prediction_control.sv",
+        "cores/cpu15/rtl/integrated/cpu15_operand_fabric.sv",
+        "cores/cpu15/rtl/integrated/cpu15_backend.sv",
+        "cores/cpu15/rtl/integrated/cpu15_lsq.sv",
+        "cores/cpu15/rtl/integrated/cpu15_memory_pipeline.sv",
+        "cores/cpu15/rtl/integrated/cpu15_core.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu14/tb/cpu14_qualification_fabric_monitor.sv",
+        "cores/cpu15/verification/wave2/cpu15_disabled_inherited_tb.sv"
+      ],
+      "parameters": {
+        "WIDTH": 6,
+        "ENTRIES": 16
+      },
+      "begin": "CPU15_W2_INHERITED_BEGIN",
+      "begin_fields": {
+        "width": 6
+      },
+      "pass": "CPU15_W2_INHERITED_PASS",
+      "metrics": [
+        "width",
+        "tests",
+        "events",
+        "modes",
+        "policies",
+        "stalls",
+        "csr_checks",
+        "comparisons",
+        "stores",
+        "loads",
+        "branches",
+        "fp",
+        "mdu",
+        "pressure_cases",
+        "bus_checks",
+        "wide_dispatch",
+        "wide_retire",
+        "held",
+        "fused",
+        "hits",
+        "fabric_checks",
+        "memory_stage_checks",
+        "cluster_checks",
+        "partial_stores",
+        "reads",
+        "routes",
+        "local_routes",
+        "remote_routes",
+        "cancellations",
+        "bank_waits",
+        "remote_waits",
+        "writes",
+        "replica_writes",
+        "agu",
+        "store_data",
+        "translations",
+        "cache",
+        "seed"
+      ],
+      "exact": {
+        "width": 6,
+        "tests": 36,
+        "events": 8928,
+        "modes": 7,
+        "policies": 3,
+        "stalls": 3,
+        "csr_checks": 36,
+        "comparisons": 33,
+        "stores": 504,
+        "loads": 900,
+        "branches": 900,
+        "fp": 276,
+        "mdu": 36,
+        "pressure_cases": 18
+      },
+      "minimum": {
+        "bus_checks": 1,
+        "wide_dispatch": 1,
+        "wide_retire": 1,
+        "held": 1,
+        "fused": 1,
+        "hits": 1,
+        "fabric_checks": 1,
+        "memory_stage_checks": 1,
+        "cluster_checks": 1,
+        "partial_stores": 1,
+        "local_routes": 1,
+        "remote_routes": 1
+      },
+      "coverage_sources": [
+        "cores/cpu15/verification/wave2/cpu15_disabled_inherited_tb.sv"
+      ],
+      "coverage": {
+        "ordinary": 46,
+        "illegal": 4
+      },
+      "checker_sources": [
+        "cores/cpu15/verification/wave2/cpu15_disabled_inherited_tb.sv"
+      ]
+    },
+    "disconnected-offer": {
+      "base": "integrated-6",
+      "mutation": {
+        "source": "cores/cpu15/rtl/integrated/cpu15_operand_fabric.sv",
+        "old": "if(!eligible[e][s]&&value_offer_i.valid&&mode_i==MODE_CENTRAL&&!ns&&",
+        "new": "if(!eligible[e][s]&&1'b0&&mode_i==MODE_CENTRAL&&!ns&&",
+        "fatal_id": "CPU15_W2_PREDICTED_USE_BEFORE_ACTUAL"
+      },
+      "fatal_id": "CPU15_W2_PREDICTED_USE_BEFORE_ACTUAL"
+    },
+    "missing-order-revocation": {
+      "base": "integrated-6",
+      "mutation": {
+        "source": "cores/cpu15/rtl/integrated/cpu15_lsq.sv",
+        "old": "if(value_prediction_query_valid_i&&replay_valid_o&&replay_token_o==value_prediction_query_token_i)begin",
+        "new": "if(1'b0)begin",
+        "fatal_id": "CPU15_W2_ORDER_COMMIT_GATE"
+      },
+      "fatal_id": "CPU15_W2_ORDER_COMMIT_GATE"
+    },
+    "runahead-checkpoint-ack": {
+      "base": "runahead-8",
+      "mutation": {
+        "source": "cores/cpu15/rtl/runahead/cpu15_runahead_controller.sv",
+        "old": "if (checkpoint_ack_accepted_o) begin",
+        "new": "if (checkpoint_sent_q) begin",
+        "fatal_id": "CPU15_RA_CHECKPOINT_GATE"
+      }
+    },
+    "runahead-poison-edge": {
+      "base": "runahead-8",
+      "mutation": {
+        "source": "cores/cpu15/rtl/runahead/cpu15_runahead_poison_map.sv",
+        "old": "force_poison_i || source0_bad || source1_bad",
+        "new": "force_poison_i || source0_bad || (source1_bad && source0_bad)",
+        "fatal_id": "CPU15_RA_POISON"
+      }
+    },
+    "runahead-poisoned-store-byte": {
+      "base": "runahead-8",
+      "mutation": {
+        "source": "cores/cpu15/rtl/runahead/cpu15_runahead_temp_store.sv",
+        "old": "poison_d[index][offset]=store_poison_i[b];",
+        "new": "poison_d[index][offset]=store_poison_i[b] && !valid_d[index][offset];",
+        "fatal_id": "CPU15_RA_TEMP_BYTES"
+      }
+    },
+    "runahead-reserved-credit": {
+      "base": "runahead-8",
+      "mutation": {
+        "source": "cores/cpu15/rtl/runahead/cpu15_runahead_credits.sv",
+        "old": "!valid_q[i] && (i >= 2) && free_explore<0",
+        "new": "!valid_q[i] && (i >= 0) && free_explore<0",
+        "fatal_id": "CPU15_RA_RESERVATION"
+      }
+    }
+  },
+  "runs": [
+    {
+      "name": "integrated-6-seed-1",
+      "build": "integrated-6",
+      "seed": 1
+    },
+    {
+      "name": "integrated-6-seed-42",
+      "build": "integrated-6",
+      "seed": 42
+    },
+    {
+      "name": "integrated-4-seed-1",
+      "build": "integrated-4",
+      "seed": 1
+    },
+    {
+      "name": "integrated-4-seed-42",
+      "build": "integrated-4",
+      "seed": 42
+    },
+    {
+      "name": "runahead-8-seed-1",
+      "build": "runahead-8",
+      "seed": 1
+    },
+    {
+      "name": "runahead-8-seed-42",
+      "build": "runahead-8",
+      "seed": 42
+    },
+    {
+      "name": "runahead-4-seed-1",
+      "build": "runahead-4",
+      "seed": 1
+    },
+    {
+      "name": "runahead-4-seed-42",
+      "build": "runahead-4",
+      "seed": 42
+    },
+    {
+      "name": "inherited-disabled-seed-1",
+      "build": "inherited-disabled",
+      "seed": 1
+    },
+    {
+      "name": "inherited-disabled-seed-42",
+      "build": "inherited-disabled",
+      "seed": 42
+    },
+    {
+      "name": "disconnected-offer",
+      "build": "disconnected-offer",
+      "seed": 1,
+      "fatal_id": "CPU15_W2_PREDICTED_USE_BEFORE_ACTUAL"
+    },
+    {
+      "name": "missing-order-revocation",
+      "build": "missing-order-revocation",
+      "seed": 1,
+      "fatal_id": "CPU15_W2_ORDER_COMMIT_GATE"
+    },
+    {
+      "name": "runahead-checkpoint-ack-seed1",
+      "build": "runahead-checkpoint-ack",
+      "seed": 1,
+      "fatal_id": "CPU15_RA_CHECKPOINT_GATE"
+    },
+    {
+      "name": "runahead-poison-edge-seed1",
+      "build": "runahead-poison-edge",
+      "seed": 1,
+      "fatal_id": "CPU15_RA_POISON"
+    },
+    {
+      "name": "runahead-poisoned-store-byte-seed1",
+      "build": "runahead-poisoned-store-byte",
+      "seed": 1,
+      "fatal_id": "CPU15_RA_TEMP_BYTES"
+    },
+    {
+      "name": "runahead-reserved-credit-seed1",
+      "build": "runahead-reserved-credit",
+      "seed": 1,
+      "fatal_id": "CPU15_RA_RESERVATION"
+    }
+  ],
+  "lint": [
+    {
+      "name": "core-6",
+      "top": "cpu15_core",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu14/rtl/cpu14_frontend.sv",
+        "cores/cpu14/rtl/cpu14_reset_guard.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu14/rtl/cpu14_qualified_core.sv",
+        "cores/cpu15/rtl/integrated/cpu15_integration_pkg.sv",
+        "cores/cpu15/rtl/cpu15_value_predictor.sv",
+        "cores/cpu15/rtl/cpu15_value_tracker.sv",
+        "cores/cpu15/rtl/integrated/cpu15_prediction_control.sv",
+        "cores/cpu15/rtl/integrated/cpu15_operand_fabric.sv",
+        "cores/cpu15/rtl/integrated/cpu15_backend.sv",
+        "cores/cpu15/rtl/integrated/cpu15_lsq.sv",
+        "cores/cpu15/rtl/integrated/cpu15_memory_pipeline.sv",
+        "cores/cpu15/rtl/integrated/cpu15_core.sv"
+      ],
+      "parameters": {
+        "WIDTH": 6
+      }
+    },
+    {
+      "name": "core-4",
+      "top": "cpu15_core",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu14/rtl/cpu14_frontend.sv",
+        "cores/cpu14/rtl/cpu14_reset_guard.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu14/rtl/cpu14_qualified_core.sv",
+        "cores/cpu15/rtl/integrated/cpu15_integration_pkg.sv",
+        "cores/cpu15/rtl/cpu15_value_predictor.sv",
+        "cores/cpu15/rtl/cpu15_value_tracker.sv",
+        "cores/cpu15/rtl/integrated/cpu15_prediction_control.sv",
+        "cores/cpu15/rtl/integrated/cpu15_operand_fabric.sv",
+        "cores/cpu15/rtl/integrated/cpu15_backend.sv",
+        "cores/cpu15/rtl/integrated/cpu15_lsq.sv",
+        "cores/cpu15/rtl/integrated/cpu15_memory_pipeline.sv",
+        "cores/cpu15/rtl/integrated/cpu15_core.sv"
+      ],
+      "parameters": {
+        "WIDTH": 4
+      }
+    },
+    {
+      "name": "cpu15_runahead_controller",
+      "top": "cpu15_runahead_controller",
+      "sources": [
+        "cores/cpu15/rtl/runahead/cpu15_runahead_controller.sv"
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "cpu15_runahead_credits",
+      "top": "cpu15_runahead_credits",
+      "sources": [
+        "cores/cpu15/rtl/runahead/cpu15_runahead_credits.sv"
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "cpu15_runahead_poison_map",
+      "top": "cpu15_runahead_poison_map",
+      "sources": [
+        "cores/cpu15/rtl/runahead/cpu15_runahead_poison_map.sv"
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "cpu15_runahead_temp_store",
+      "top": "cpu15_runahead_temp_store",
+      "sources": [
+        "cores/cpu15/rtl/runahead/cpu15_runahead_temp_store.sv"
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "runahead-controller-minimum",
+      "top": "cpu15_runahead_controller",
+      "sources": [
+        "cores/cpu15/rtl/runahead/cpu15_runahead_controller.sv"
+      ],
+      "parameters": {
+        "EXP_SLOTS": 1
+      }
+    },
+    {
+      "name": "runahead-credits-minimum",
+      "top": "cpu15_runahead_credits",
+      "sources": [
+        "cores/cpu15/rtl/runahead/cpu15_runahead_credits.sv"
+      ],
+      "parameters": {
+        "EXP_SLOTS": 1
+      }
+    },
+    {
+      "name": "runahead-temp-store-minimum",
+      "top": "cpu15_runahead_temp_store",
+      "sources": [
+        "cores/cpu15/rtl/runahead/cpu15_runahead_temp_store.sv"
+      ],
+      "parameters": {
+        "WORDS": 1,
+        "BYTES": 1
+      }
+    },
+    {
+      "name": "runahead-poison-map-minimum",
+      "top": "cpu15_runahead_poison_map",
+      "sources": [
+        "cores/cpu15/rtl/runahead/cpu15_runahead_poison_map.sv"
+      ],
+      "parameters": {
+        "REGS": 2
+      }
+    }
+  ],
+  "functional_inventory": "cores/cpu15/verification/wave2/coverage-inventory.json"
+}

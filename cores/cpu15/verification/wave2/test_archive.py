@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""Corrupt copies of actual qualified artifacts; these controls earn no RTL credit."""
+from __future__ import annotations
+import gzip
+import importlib.util
+import json
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+import zipfile
+
+spec = importlib.util.spec_from_file_location("cpu15_wave2_archive_runner", Path(__file__).with_name("run.py"))
+runner = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = runner
+spec.loader.exec_module(runner)
+
+
+class ActualArchiveControls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.manifest = runner.manifest()
+        runner.validate(cls.manifest)
+        cls.certificate = runner.read(runner.CERTIFICATE)
+        with zipfile.ZipFile(runner.ARCHIVE) as archive:
+            cls.members = {name: archive.read(name) for name in archive.namelist()}
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory(prefix="cpu15-wave2-control-")
+        self.root = Path(self.directory.name)
+        for name, data in self.members.items():
+            target = runner.safe(name, self.root)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+
+    def tearDown(self):
+        self.directory.cleanup()
+
+    def path(self, relative):
+        return runner.safe(relative, self.root)
+
+    def receipt(self, name):
+        path = self.path("build/cpu15-wave2/receipts/" + name + ".json")
+        return path, runner.read(path)
+
+    def rewrite_log(self, name, transform):
+        path, receipt = self.receipt(name)
+        log = self.path(receipt["execution"]["log"])
+        log.write_text(transform(log.read_text()))
+        receipt["execution"]["log_sha256"] = runner.sha(log)
+        runner.save(path, receipt)
+
+    def rewrite_coverage(self, name, transform):
+        path, receipt = self.receipt(name)
+        target = self.path(receipt["coverage"]["path"])
+        raw = transform(gzip.decompress(target.read_bytes()), receipt)
+        target.write_bytes(gzip.compress(raw, compresslevel=9, mtime=0))
+        config = runner.configuration(self.manifest, receipt["run"]["build"])
+        # Construct a self-consistent *claim* even when an illegal bin was hit.
+        # The collector must derive and reject the actual database independently.
+        skeleton, values = runner.prior.cov.factor(raw)
+        index = runner.prior.cov.functional_index(skeleton, set(config["coverage_sources"]), Path(receipt["workspace"]))
+        receipt["coverage"] = {
+            "raw_sha256": runner.digest(raw), "raw_bytes": len(raw), "counters": len(values),
+            "skeleton_sha256": runner.digest(skeleton), "skeleton_bytes": len(skeleton),
+            "zero_counters": sum(value == 0 for value in values),
+            "functional": {kind: {key: values[i] for key, i in rows.items()} for kind, rows in index.items()},
+            "path": receipt["coverage"]["path"], "sha256": runner.sha(target)}
+        runner.save(path, receipt)
+
+    def reject(self, reason):
+        with self.assertRaisesRegex(ValueError, reason):
+            runner.collect(self.manifest, self.root)
+
+    def test_missing_native_execution(self):
+        self.receipt("integrated-6-seed-1")[0].unlink()
+        self.reject("Missing or extra receipts")
+
+    def test_extra_native_execution(self):
+        self.path("build/cpu15-wave2/receipts/undeclared.json").write_text("{}")
+        self.reject("Missing or extra receipts")
+
+    def test_rehashed_log_from_wrong_seed(self):
+        self.rewrite_log("integrated-6-seed-1", lambda text: text.replace("CPU15_W2_BEGIN seed=1 ", "CPU15_W2_BEGIN seed=2 "))
+        self.reject("Wrong or duplicate execution identity")
+
+    def test_rehashed_positive_with_zero_checks(self):
+        self.rewrite_log("integrated-6-seed-1", lambda text: re.sub(r"checks=[0-9]+", "checks=0", text))
+        self.reject("Vacuous execution")
+
+    def test_rehashed_negative_with_wrong_checker(self):
+        self.rewrite_log("runahead-checkpoint-ack-seed1", lambda text: text.replace("CPU15_RA_CHECKPOINT_GATE", "CPU15_RA_UNRELATED"))
+        self.reject("Missing or ambiguous exact independent checker")
+
+    def test_rehashed_negative_with_positive_marker(self):
+        self.rewrite_log("runahead-checkpoint-ack-seed1", lambda text: text + "CPU15_RA_PASS seed=1\n")
+        self.reject("Negative execution printed a positive completion")
+
+    def test_negative_cannot_earn_functional_coverage(self):
+        path, receipt = self.receipt("runahead-checkpoint-ack-seed1")
+        receipt["coverage"] = self.receipt("runahead-8-seed-1")[1]["coverage"]
+        runner.save(path, receipt)
+        self.reject("Negative execution earned functional coverage")
+
+    def test_negative_requires_nonzero_exit(self):
+        path, receipt = self.receipt("runahead-checkpoint-ack-seed1")
+        receipt["execution"]["exit_code"] = 0
+        runner.save(path, receipt)
+        self.reject("Changed native invocation/result")
+
+    def test_changed_build_parameter(self):
+        path = self.path("build/cpu15-wave2/builds/integrated-6.json")
+        receipt = runner.read(path)
+        receipt["identity"]["configuration"]["parameters"]["WIDTH"] = 4
+        runner.save(path, receipt)
+        self.reject("Changed build configuration")
+
+    def test_consistently_rewritten_build_without_assertions(self):
+        path = self.path("build/cpu15-wave2/builds/integrated-6.json")
+        receipt = runner.read(path)
+        receipt["identity"]["generate"].remove("--assert")
+        receipt["generate"]["command"].remove("--assert")
+        runner.save(path, receipt)
+        self.reject("Changed build configuration")
+
+    def test_changed_real_mutation_bytes(self):
+        path = self.path("build/cpu15-wave2/builds/runahead-checkpoint-ack.json")
+        receipt = runner.read(path)
+        mutation = receipt["identity"]["mutation"]
+        target = self.path(mutation["variant"])
+        target.write_bytes(runner.safe(mutation["source"]).read_bytes())
+        receipt["identity"]["sources"][mutation["variant"]] = runner.sha(target)
+        receipt["identity"]["mutation"]["variant_sha256"] = runner.sha(target)
+        runner.save(path, receipt)
+        self.reject("Altered real RTL mutant")
+
+    def test_missing_strict_lint_configuration(self):
+        path = self.path("build/cpu15-wave2/lint.json")
+        receipt = runner.read(path)
+        receipt["rows"].pop()
+        runner.save(path, receipt)
+        self.reject("Stale or incomplete lint")
+
+    def test_rehashed_zero_ordinary_bin_across_both_seeds(self):
+        def remove_hit(raw, receipt):
+            skeleton, values = runner.prior.cov.factor(raw)
+            config = runner.configuration(self.manifest, receipt["run"]["build"])
+            index = runner.prior.cov.functional_index(skeleton, set(config["coverage_sources"]), Path(receipt["workspace"]))
+            values[next(iter(index["ordinary"].values()))] = 0
+            return runner.prior.cov.reconstruct(skeleton, values)
+        for seed in (1, 42):
+            self.rewrite_coverage("integrated-6-seed-" + str(seed), remove_hit)
+        self.reject("Unclosed or illegal native functional coverage")
+
+    def test_rehashed_illegal_bin_hit(self):
+        def hit_illegal(raw, receipt):
+            skeleton, values = runner.prior.cov.factor(raw)
+            config = runner.configuration(self.manifest, receipt["run"]["build"])
+            index = runner.prior.cov.functional_index(skeleton, set(config["coverage_sources"]), Path(receipt["workspace"]))
+            values[next(iter(index["illegal"].values()))] = 1
+            return runner.prior.cov.reconstruct(skeleton, values)
+        self.rewrite_coverage("integrated-6-seed-1", hit_illegal)
+        self.reject("positive native database hit illegal bin")
+
+    def test_rehashed_coverage_from_another_capacity(self):
+        other = self.receipt("runahead-4-seed-1")[1]
+        raw = gzip.decompress(self.path(other["coverage"]["path"]).read_bytes())
+        for seed in (1, 42):
+            self.rewrite_coverage("runahead-8-seed-" + str(seed), lambda _raw, _receipt: raw)
+        self.reject("Changed native functional-bin identities")
+
+    def test_rehashed_same_binary_changed_counter_inventory(self):
+        # Keep all functional identities intact but alter another native-key
+        # field in just one seed. The same compiled binary cannot do that.
+        self.rewrite_coverage("integrated-6-seed-1", lambda raw, _receipt: raw.replace(b"\x01page\x02v_covergroup/", b"\x01page\x02changed_covergroup/", 1))
+        self.reject("Same binary changed its counter inventory")
+
+    def test_rehashed_both_seeds_wrong_functional_identity(self):
+        for seed in (1, 42):
+            self.rewrite_coverage("integrated-6-seed-" + str(seed), lambda raw, _receipt: raw.replace(b"held_actual_after_use", b"undeclared_actual_after_use"))
+        self.reject("Changed native functional-bin identities")
+
+    def test_stale_loose_formal_certificate(self):
+        certificate = self.path("cores/cpu15/verification/formal-wave2/evidence.json")
+        archive = self.path("cores/cpu15/verification/formal-wave2/evidence-run.zip")
+        claim = runner.read(certificate)
+        claim["status"] = "unrelated"
+        runner.save(certificate, claim)
+        with self.assertRaisesRegex(ValueError, "Loose formal outputs differ"):
+            runner.check_formal_companions(self.certificate, certificate, archive)
+
+    def test_stale_loose_formal_archive(self):
+        certificate = self.path("cores/cpu15/verification/formal-wave2/evidence.json")
+        archive = self.path("cores/cpu15/verification/formal-wave2/evidence-run.zip")
+        archive.write_bytes(archive.read_bytes() + b"unrelated")
+        with self.assertRaisesRegex(ValueError, "Loose formal outputs differ"):
+            runner.check_formal_companions(self.certificate, certificate, archive)
+
+    def test_source_cohort_does_not_mix_revisions(self):
+        path, receipt = self.receipt("integrated-6-seed-1")
+        key = "cores/cpu15/rtl/integrated/cpu15_core.sv"
+        receipt["source_hashes"][key] = "0" * 64
+        runner.save(path, receipt)
+        self.reject("Changed run identity/source")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

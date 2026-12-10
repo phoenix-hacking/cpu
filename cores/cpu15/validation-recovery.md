@@ -4,7 +4,7 @@
 
 The continuation starts from the published architectural-runahead checkpoint `bdd61578650cf9d1ec851f48ab702ef744a40572`. Existing production RTL and previously qualified source inputs remain unchanged. This document records the current qualification and remaining scope; source code alone earns no additional execution credit.
 
-**The new integrated recovery matrix is pending execution and archive validation.** Its exact observations, seeds, coverage and mutation results will be recorded here after acceptance. The recovered actual-adapter formal sources have been executed again with the pinned tools; bounded safety, cover reachability, the exact negative, archive validation and all six archive controls passed.
+**The integrated recovery matrix has passed source-bound archive revalidation.** The two preserved positive native executions (seeds 1 and 42) each complete all six warm-reset profiles, and the production restore mutation fails its exact independent checker. These are recovered execution records, independently revalidated in the continuation checkout; they are not relabeled as newly executed simulations. The recovered actual-adapter formal sources have been executed again with the pinned tools; bounded safety, cover reachability, the exact negative, archive validation and all six archive controls passed.
 
 The unpublished native explorer supplement from an earlier interrupted workspace is unavailable. Its previously reported checks and coverage are excluded from this report and the completion estimate. Existing wave-one, wave-two and wave-three evidence remains available in this repository.
 
@@ -26,7 +26,7 @@ The four primary ablations run matching programs under the same trigger-hold pol
 
 ## New recovery matrix
 
-Pending execution acceptance. One native binary per seed runs the following six independent cold-initialized profiles. Within each profile, the actual coherent provider is neither reset nor rewritten across its warm reset.
+Accepted results: **2 positive native executions, 1 exact production-mutation negative, 12 total warm-reset profiles, 588 independently checked architectural records, 48 physical/coherent stores and 12 rejected stale duplicates**. Each seed hits all **34 ordinary native functional bins**, with the illegal bin at zero. Across both databases, all 70 raw native counters are retained. The relocated archive check and 23 rehash-consistent archive controls pass. One native binary is executed at each seed across the following six independent cold-initialized profiles. Within each profile, the actual coherent provider is neither reset nor rewritten across its warm reset.
 
 | Profile | Warm-reset edge | Required memory ordering |
 |---|---|---|
@@ -51,7 +51,9 @@ The independently validated [formal certificate](verification/formal-adapter/evi
 
 The provider is assumed to return only a physically accepted live ID and to preserve a held response. Same-edge responses are allowed. No eventual-service or fairness assumption proves progress. The run starts from quiescent cold reset and uses one engine parent context, nonwrapping serials and a reduced symbolic payload/address/version space. It is not a warm-reset, whole-core, arbitrary-slot, epoch-rollover or coherence proof.
 
-## Completion estimate and remaining obligations
+## Historical pre-acceptance estimate and remaining obligations
+
+The numerical baseline below is preserved for comparison. See [current CPU15 status](../../CPU15_STATUS.md) for the continuation estimate after later campaigns are accepted.
 
 The following preliminary engineering estimate applies to the full finite CPU15 implementation and qualification, excluding physical ASIC signoff. It uses work streams rather than counting open scenario rows. The weight is the estimated share of total work; the completion column is judgment about that stream, not observed functional coverage.
 
@@ -89,4 +91,4 @@ python3 cores/cpu15/verification/formal-adapter/test_archive.py
 
 The new native archive binds the exact existing wave-three certificate and archive without re-embedding their unchanged bytes. It therefore requires the matching repository and preserved evidence companions; the validator independently validates those companions before accepting the extracted new results. Native build/run receipts, binaries, logs, coverage and mutated production bytes are retained in the new archive. This is reproducibility evidence, not external cryptographic execution attestation.
 
-The accepted native continuation will add its exact command and archive results here. Qualification software corruption controls establish validator behavior; they do not add RTL coverage or processor proof credit.
+The accepted native continuation is reproducible with `make -f cores/cpu15/recovery.mk recovery JOBS=1`. Revalidate the published native results with `python3 cores/cpu15/verification/recovery/run.py validate`; the archive is 3,094,837 bytes with SHA-256 `d592497e25f9f5955341d52cf8b5f124d4f11776e4a32b6f179c34aebeeed540`. The original recovery runner and testplan remain unchanged. Qualification software corruption controls establish validator behavior; they do not add RTL coverage or processor proof credit.

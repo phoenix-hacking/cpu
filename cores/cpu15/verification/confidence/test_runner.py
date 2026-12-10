@@ -23,7 +23,7 @@ class Parsing(unittest.TestCase):
             '\n'.join(reversed(self.good.strip().splitlines()))):
             with self.subTest(text=text):self.reject(text)
     def test_incomplete_mechanism_and_count(self):
-        for old,new in [('loads=52','loads=51'),('stores=52','stores=0'),('trains=48','trains=49'),
+        for old,new in [('records=326','records=325'),('loads=52','loads=51'),('stores=52','stores=0'),('trains=48','trains=49'),
             ('replays=1','replays=0'),('mismatches=1','mismatches=0'),('replacements=2','replacements=1'),
             ('domains=2','domains=0'),('disabled=4','disabled=0'),('flushes=6','flushes=0'),
             ('confidence_mask=15','confidence_mask=7'),('predictions=25','predictions=0'),
@@ -42,7 +42,11 @@ class Parsing(unittest.TestCase):
         stop='%Error: cores/cpu15/verification/confidence/cpu15_confidence_tb.sv:112: Verilog $stop\n'
         text=prefix+fatal+stop
         self.assertEqual(runner.outcome(text,'wrap-negative',1,self.m)['fatal_id'],'CPU15_CONF_CONFIDENCE')
+        native_text=prefix+fatal.replace('cores/cpu15/verification/confidence/','')+stop
+        self.assertEqual(runner.outcome(native_text,'wrap-negative',1,self.m),runner.outcome(text,'wrap-negative',1,self.m))
         for bad in (text.replace('CPU15_CONF_CONFIDENCE','CPU15_PRODUCTION_ASSERT'),text+self.good,
-            text+fatal,text.replace('112: Verilog','113: Verilog'),text+'%Fatal: unrelated\n',fatal+stop):
+            text+fatal,text.replace('112: Verilog','113: Verilog'),text+'%Fatal: unrelated\n',fatal+stop,
+            native_text.replace('%Fatal: cpu15_confidence_tb.sv','%Fatal: other_tb.sv'),
+            native_text.replace('%Error: cores/cpu15/verification/confidence/','%Error: ')):
             with self.subTest(bad=bad):self.reject(bad,'wrap-negative')
 if __name__=='__main__':unittest.main()

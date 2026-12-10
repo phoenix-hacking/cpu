@@ -110,16 +110,19 @@ def outcome(text,name,seed,m):
     require(not re.search(r'TIMEOUT|Segmentation fault|AddressSanitizer|runtime error:|%Warning',text),'Unexpected runtime diagnostic')
     if name=='wrap-negative':
         require(not passes and len(errors)==2,'Negative has a pass or unrelated errors')
-        pattern=r'^\[([0-9]+)\] %Fatal: (cores/cpu15/verification/confidence/cpu15_confidence_tb.sv):([0-9]+): Assertion failed in [^:]+: CPU15_CONF_CONFIDENCE(?: .*)?$'
+        checker='cores/cpu15/verification/confidence/cpu15_confidence_tb.sv'
+        # Verilator 5.054 uses the basename in Fatal and the declared source
+        # path in the following $stop diagnostic. Both must name this checker.
+        pattern=r'^\[([0-9]+)\] %Fatal: ('+re.escape(checker)+'|'+re.escape(Path(checker).name)+r'):([0-9]+): Assertion failed in [^:]+: CPU15_CONF_CONFIDENCE(?: .*)?$'
         match=re.fullmatch(pattern,errors[0]);require(match is not None,'Wrong independent negative checker')
-        require(errors[1]=='%Error: '+match.group(2)+':'+match.group(3)+': Verilog $stop' and
+        require(errors[1]=='%Error: '+checker+':'+match.group(3)+': Verilog $stop' and
            text.count('CPU15_CONF_CONFIDENCE')==1 and lines.index(begins[0])<lines.index(errors[0]),'Ambiguous negative outcome')
-        return {'fatal_id':'CPU15_CONF_CONFIDENCE','tick':int(match.group(1)),'checker_source':match.group(2),'checker_line':int(match.group(3))}
+        return {'fatal_id':'CPU15_CONF_CONFIDENCE','tick':int(match.group(1)),'checker_source':checker,'checker_line':int(match.group(3))}
     require(not errors and len(passes)==1 and passes[0].startswith('CPU15_CONF_PASS ') and
        lines.index(begins[0])<lines.index(passes[0]),'Missing clean native completion')
     row=fields(passes[0],'CPU15_CONF_PASS')
     require(set(row)==set('cycles checks records loads stores trains predictions uses replays mismatches replacements saturations domains disabled flushes confidence_mask hits misses ineligible eligible'.split()),'Changed result metrics')
-    fixed={'loads':52,'stores':52,'trains':48,'replays':1,'mismatches':1,'replacements':2,'domains':2,'disabled':4,'flushes':6,'confidence_mask':15}
+    fixed={'records':326,'loads':52,'stores':52,'trains':48,'replays':1,'mismatches':1,'replacements':2,'domains':2,'disabled':4,'flushes':6,'confidence_mask':15}
     require(all(row[k]==v for k,v in fixed.items()),'Missing confidence product')
     require(row['cycles']>0 and row['checks']>1000 and row['records']>300 and row['predictions']>0 and
        row['uses']>=row['predictions'] and all(row[k]>0 for k in ('saturations','hits','misses','ineligible','eligible')),'Vacuous matrix execution')

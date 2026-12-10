@@ -1,0 +1,31 @@
+name: CPU15 import verified publication bundle
+
+on:
+  push:
+    branches: [cpu15-publication-20261210]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cpu15-verified-publication-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: github.repository == 'phoenix-hacking/cpu'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Restore exact verified Git objects
+        run: python3 publication/restore.py
+      - name: Revalidate imported evidence independently
+        run: |
+          git worktree add --detach ../cpu15-verified bab5944e2eb4ddfe232614ec805f78b1b328a8a3
+          make -C ../cpu15-verified -f cores/cpu15/current.mk validate
+          make -C ../cpu15-verified curriculum-check
+      - name: Publish import branch for the final connector update
+        run: git push origin refs/heads/cpu15-verified-import-20261210:refs/heads/cpu15-verified-import-20261210

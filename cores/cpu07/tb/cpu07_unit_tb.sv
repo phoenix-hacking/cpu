@@ -36,6 +36,11 @@ module cpu07_unit_tb;
   );
 
   int unsigned pairing_checks = 0, predictor_checks = 0, hint_checks = 0;
+  // This is a finite, explicitly enumerated contract cross. A cell is marked
+  // only after the independent expected-result check has accepted the DUT.
+  bit pairing_cross_seen [32][32][8][4][4][2];
+  int unsigned pairing_cross_cells = 0;
+  int unsigned pairing_cross_reason [8];
   int unsigned total_lookups = 0, total_resolutions = 0, total_stale = 0;
   int unsigned cancellations = 0, resets = 0;
   logic [7:0] reasons_seen = 0;
@@ -240,6 +245,8 @@ module cpu07_unit_tb;
       27: result = result | 32'h103b;
       28: result = result | 32'h503b;
       29: result = result | 32'h4000503b;
+      30: result = result | 32'h3003; // LD is legal, but uses the serial LSU.
+      31: result = 32'h0000006f | (32'(rd) << 7); // JAL is serial control.
       default: result = 0;
     endcase
     return result;
@@ -364,6 +371,64 @@ module cpu07_unit_tb;
     check_pair(32'h300010f3, op(2, 5, 10, 11), PAIR_CLASS); // CSR.
     check_pair(32'h0200101b, op(2, 5, 10, 11), PAIR_CLASS); // Reserved SLLIW.
 
+    // Pairing priority must also hold when restrictions coincide. The earlier
+    // template/register sweep does not exercise faults and backpressure on
+    // dependent or serial-unit pairs. Enumerate 32 x 32 instruction templates,
+    // eight named register relations, four lane masks, four fault masks and
+    // both resource states: 262,144 separately observed contract cells.
+    for (int older = 0; older < 32; older++)
+      for (int younger = 0; younger < 32; younger++)
+        for (int relation = 0; relation < 8; relation++)
+          for (int lane_mask = 0; lane_mask < 4; lane_mask++)
+            for (int fault_mask = 0; fault_mask < 4; fault_mask++)
+              for (int ready_state = 0; ready_state < 2; ready_state++) begin
+                int older_rd, older_rs1, younger_rd, younger_rs1, younger_rs2;
+                older_rd = relation == 7 ? 0 : 7;
+                older_rs1 = relation == 6 ? 10 : 20;
+                younger_rd = (relation == 3 || relation == 5) ? older_rd : 10;
+                younger_rs1 = (relation == 1 || relation == 4 || relation == 5 || relation == 7) ? older_rd : 11;
+                younger_rs2 = (relation == 2 || relation == 4 || relation == 7) ? older_rd : 12;
+                valid0 = 1'(lane_mask); valid1 = 1'(lane_mask >> 1);
+                fault0 = 1'(fault_mask); fault1 = 1'(fault_mask >> 1);
+                resources = 1'(ready_state);
+                // Expected precedence is part of the public pairing policy:
+                // missing, older fault, younger fault, serial/illegal class,
+                // RAW, WAW, unavailable port, then acceptance. The oracle uses
+                // template identities; it never calls the RTL decode function.
+                expected = PAIR_ACCEPT;
+                if (lane_mask != 3) expected = PAIR_MISSING;
+                else if ((fault_mask & 1) != 0) expected = PAIR_OLDER_FAULT;
+                else if ((fault_mask & 2) != 0) expected = PAIR_YOUNGER_FAULT;
+                else if (older >= 30 || younger >= 30) expected = PAIR_CLASS;
+                else if (older_rd != 0 &&
+                    ((uses_one(younger) && younger_rs1 == older_rd) ||
+                     (uses_two(younger) && younger_rs2 == older_rd))) expected = PAIR_RAW;
+                else if (older_rd != 0 && older_rd == younger_rd) expected = PAIR_WAW;
+                else if (ready_state == 0) expected = PAIR_RESOURCE;
+                check_pair(op(older, older_rd, older_rs1, 21),
+                           op(younger, younger_rd, younger_rs1, younger_rs2), expected);
+                assert (!pairing_cross_seen[older][younger][relation][lane_mask][fault_mask][ready_state])
+                  else $fatal(1, "CPU07_PAIR_CROSS_DUPLICATE");
+                pairing_cross_seen[older][younger][relation][lane_mask][fault_mask][ready_state] = 1;
+                pairing_cross_cells++;
+                pairing_cross_reason[int'(reason)]++;
+              end
+    foreach (pairing_cross_seen[o,y,r,v,f,a])
+      assert (pairing_cross_seen[o][y][r][v][f][a])
+        else $fatal(1, "CPU07_PAIR_CROSS_MISSING older=%0d younger=%0d relation=%0d valid=%0d faults=%0d ready=%0d",o,y,r,v,f,a);
+    foreach (pairing_cross_reason[r])
+      assert (pairing_cross_reason[r] != 0)
+        else $fatal(1, "CPU07_PAIR_CROSS_VACUOUS reason=%0d",r);
+    assert (pairing_cross_cells == 262144) else $fatal(1, "CPU07_PAIR_CROSS_COUNT");
+    for(int o=0;o<32;o++)for(int y=0;y<32;y++)begin
+      bit [255:0] checked_cells;
+      checked_cells='0;
+      for(int r=0;r<8;r++)for(int v=0;v<4;v++)for(int f=0;f<4;f++)for(int a=0;a<2;a++)
+        checked_cells[r*32+v*8+f*2+a]=pairing_cross_seen[o][y][r][v][f][a];
+      $display("CPU07_PAIR_CELLS older=%0d younger=%0d checked=%064h",o,y,checked_cells);
+    end
+    valid0 = 1; valid1 = 1; fault0 = 0; fault1 = 0; resources = 1;
+
     for (int r = 0; r < 4; r++) begin
       rd = r == 0 ? 0 : r == 1 ? 1 : r == 2 ? 5 : 7;
       for (int s = 0; s < 4; s++) begin
@@ -438,8 +503,8 @@ module cpu07_unit_tb;
     end
     assert (reasons_seen == 8'hff && total_lookups > 450 && total_resolutions > 450 && total_stale >= 4)
       else $fatal(1, "CPU07_UNIT_STRENGTH");
-    $display("CPU07_UNIT_PASS pairing_checks=%0d predictor_checks=%0d hint_checks=%0d lookups=%0d resolutions=%0d stale=%0d cancellations=%0d resets=%0d",
-      pairing_checks, predictor_checks, hint_checks, total_lookups, total_resolutions, total_stale, cancellations, resets);
+    $display("CPU07_UNIT_PASS pairing_checks=%0d pairing_cross_cells=%0d predictor_checks=%0d hint_checks=%0d lookups=%0d resolutions=%0d stale=%0d cancellations=%0d resets=%0d",
+      pairing_checks, pairing_cross_cells, predictor_checks, hint_checks, total_lookups, total_resolutions, total_stale, cancellations, resets);
     $finish;
   end
   initial begin

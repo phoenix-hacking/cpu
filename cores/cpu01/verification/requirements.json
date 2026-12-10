@@ -382,41 +382,119 @@
     {
       "id": "CPU01-V012",
       "title": "Assert/deassert reset in every controller phase, before/at/after handshake; return an old response afterward where the interface allows it.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "run",
-          "path": "build/results/fast-seed-1.log.run.json",
-          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "path": "build/results/cpu01_reset_test-seed-1.log.run.json",
+          "result": "pass",
+          "detail": "All 34 legal phase/duration observations, 68 independently checked architectural epochs, 2108 zero-GPR checks and 2108 distinct dirty-GPR writes; exact acceptance/response collision flags and pre-reset retirement counts retained in the cell record."
         },
         {
           "kind": "run",
-          "path": "build/results/cpu01_reset_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu01_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "source",
-          "path": "cores/cpu01/verification/uvm/cpu01_uvm_pkg.sv",
-          "detail": "Expanded reset campaign targets 17 public-interface boundaries at one/four cycles after at least 62 retirements: each of all 31 writable GPRs is first read at zero and then dirtied with a distinct value. Restart repeats those zero checks. Explicit request acceptance and completed read/write boundaries augment held/pending/response-collision/execute/retirement/halt cases."
-        },
-        {
-          "kind": "source",
-          "path": "cores/cpu01/verification.md",
-          "detail": "Independent checker/formal obligation: Reset-domain contract checks restart PC, zero architectural reset state where specified, and no stale response attachment or duplicate store."
+          "path": "build/results/cpu01_reset_test-seed-42.log.run.json",
+          "result": "pass",
+          "detail": "All 34 legal phase/duration observations, 68 independently checked architectural epochs, 2108 zero-GPR checks and 2108 distinct dirty-GPR writes; exact acceptance/response collision flags and pre-reset retirement counts retained in the cell record."
         },
         {
           "kind": "coverage",
           "path": "cores/cpu01/verification/evidence/reset-matrix.json",
-          "detail": "The prior 24-cell measurement is retained until regeneration; the expanded source now requires 34 legal phase/duration cells and all-register dirty-to-zero checks, and must pass current-source validation before this requirement can close."
+          "detail": "Complete legal controller-phase/ownership/request-response-coincidence/duration matrix for the documented one-credit joint-endpoint reset contract, with explicit illegal combinations and dirty-to-zero GPR observations."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu01/verification/contract.md",
+          "detail": "Both endpoints reset together; old owners are canceled, and a pre-reset response is not permitted after reset release."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu01/verification/tests.md",
+          "detail": "Reviewed mapping of all six controller phases to the 17 legal public-interface reset boundaries and the dependent ownership/collision dimensions."
         }
       ],
       "required_interactions": [
         "Controller phase \u00d7 transaction accepted/pending \u00d7 response coincidence \u00d7 reset duration."
       ],
-      "open": [
-        "Execute both canonical expanded reset seeds and regenerate/validate all 34 named cells, 68 architectural epochs per seed, and all 31 dirty-to-zero GPR observations. The legal phase/ownership/collision mapping is documented; promote only after current-source evidence passes."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Controller phase \u00d7 transaction accepted/pending \u00d7 response coincidence \u00d7 reset duration.",
+          "required_cells": [
+            "data_read_completed:reset_cycles=1",
+            "data_read_completed:reset_cycles=4",
+            "data_read_request_acceptance_collision:reset_cycles=1",
+            "data_read_request_acceptance_collision:reset_cycles=4",
+            "data_read_request_held:reset_cycles=1",
+            "data_read_request_held:reset_cycles=4",
+            "data_read_response_collision:reset_cycles=1",
+            "data_read_response_collision:reset_cycles=4",
+            "data_read_response_pending:reset_cycles=1",
+            "data_read_response_pending:reset_cycles=4",
+            "data_write_completed:reset_cycles=1",
+            "data_write_completed:reset_cycles=4",
+            "data_write_request_acceptance_collision:reset_cycles=1",
+            "data_write_request_acceptance_collision:reset_cycles=4",
+            "data_write_request_held:reset_cycles=1",
+            "data_write_request_held:reset_cycles=4",
+            "data_write_response_collision:reset_cycles=1",
+            "data_write_response_collision:reset_cycles=4",
+            "data_write_response_pending:reset_cycles=1",
+            "data_write_response_pending:reset_cycles=4",
+            "execute_after_fetch:reset_cycles=1",
+            "execute_after_fetch:reset_cycles=4",
+            "fetch_request_acceptance_collision:reset_cycles=1",
+            "fetch_request_acceptance_collision:reset_cycles=4",
+            "fetch_request_held:reset_cycles=1",
+            "fetch_request_held:reset_cycles=4",
+            "fetch_response_collision:reset_cycles=1",
+            "fetch_response_collision:reset_cycles=4",
+            "fetch_response_pending:reset_cycles=1",
+            "fetch_response_pending:reset_cycles=4",
+            "successful_retirement:reset_cycles=1",
+            "successful_retirement:reset_cycles=4",
+            "terminal_halted:reset_cycles=1",
+            "terminal_halted:reset_cycles=4"
+          ],
+          "hit_cells": [
+            "data_read_completed:reset_cycles=1",
+            "data_read_completed:reset_cycles=4",
+            "data_read_request_acceptance_collision:reset_cycles=1",
+            "data_read_request_acceptance_collision:reset_cycles=4",
+            "data_read_request_held:reset_cycles=1",
+            "data_read_request_held:reset_cycles=4",
+            "data_read_response_collision:reset_cycles=1",
+            "data_read_response_collision:reset_cycles=4",
+            "data_read_response_pending:reset_cycles=1",
+            "data_read_response_pending:reset_cycles=4",
+            "data_write_completed:reset_cycles=1",
+            "data_write_completed:reset_cycles=4",
+            "data_write_request_acceptance_collision:reset_cycles=1",
+            "data_write_request_acceptance_collision:reset_cycles=4",
+            "data_write_request_held:reset_cycles=1",
+            "data_write_request_held:reset_cycles=4",
+            "data_write_response_collision:reset_cycles=1",
+            "data_write_response_collision:reset_cycles=4",
+            "data_write_response_pending:reset_cycles=1",
+            "data_write_response_pending:reset_cycles=4",
+            "execute_after_fetch:reset_cycles=1",
+            "execute_after_fetch:reset_cycles=4",
+            "fetch_request_acceptance_collision:reset_cycles=1",
+            "fetch_request_acceptance_collision:reset_cycles=4",
+            "fetch_request_held:reset_cycles=1",
+            "fetch_request_held:reset_cycles=4",
+            "fetch_response_collision:reset_cycles=1",
+            "fetch_response_collision:reset_cycles=4",
+            "fetch_response_pending:reset_cycles=1",
+            "fetch_response_pending:reset_cycles=4",
+            "successful_retirement:reset_cycles=1",
+            "successful_retirement:reset_cycles=4",
+            "terminal_halted:reset_cycles=1",
+            "terminal_halted:reset_cycles=4"
+          ],
+          "path": "cores/cpu01/verification/evidence/reset-matrix.json"
+        }
+      ]
     },
     {
       "id": "CPU01-G001",
@@ -483,7 +561,7 @@
     {
       "id": "CPU01-G003",
       "title": "Required checker-negative experiments",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "run",
@@ -506,15 +584,13 @@
         {
           "kind": "coverage",
           "path": "cores/cpu01/verification/evidence/checker-negatives.json",
-          "detail": "Every named mandatory checker-negative experiment observed exactly one intended fatal, no positive completion and no negative-run coverage; each has a passing unmutated counterpart."
+          "detail": "Every named mandatory checker negative observed exactly one intended fatal, no positive completion and no negative-run coverage, with a passing unmutated counterpart. CPU2/9 additionally require actual isolated RTL mutations; CPU7 requires exact architectural equivalence under its real wrong-predictor RTL experiment."
         }
       ],
       "required_interactions": [
         "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
       ],
-      "open": [
-        "Revalidate both exact checker-negative experiments against the expanded 34-cell reset-suite build, then regenerate checker-negative evidence."
-      ],
+      "open": [],
       "inapplicability_reason": null,
       "interaction_evidence": [
         {

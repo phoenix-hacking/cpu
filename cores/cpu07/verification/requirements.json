@@ -31,6 +31,11 @@
           "kind": "source",
           "path": "cores/cpu07/verification.md",
           "detail": "Independent checker/formal obligation: Pairing oracle checks accepted lanes have all required exclusive/shared resources and preserve order."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_unit_tb.sv",
+          "detail": "Exact 262,144-cell pairing-interface cross: 32x32 templates x eight alias relations x four valid masks x four fault masks x two resource states. All cells and eight output reasons must be observed after independent comparison. Together with the original exhaustive register/function sweeps this yields 381,452 checks. Integrated overlap and unsupported mixed-unit behavior are not inferred from unit input combinations."
         }
       ],
       "required_interactions": [
@@ -70,6 +75,11 @@
           "kind": "source",
           "path": "cores/cpu07/verification.md",
           "detail": "Independent checker/formal obligation: Value/age checker enforces defined same-bundle bypass or pair rejection; never use stale ARF data."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_unit_tb.sv",
+          "detail": "Exact 262,144-cell pairing-interface cross: 32x32 templates x eight alias relations x four valid masks x four fault masks x two resource states. All cells and eight output reasons must be observed after independent comparison. Together with the original exhaustive register/function sweeps this yields 381,452 checks. Integrated overlap and unsupported mixed-unit behavior are not inferred from unit input combinations."
         }
       ],
       "required_interactions": [
@@ -109,6 +119,11 @@
           "kind": "source",
           "path": "cores/cpu07/verification.md",
           "detail": "Independent checker/formal obligation: Explicit WAW/WAR policy checked against sequential ISA state; no hidden younger-wins fault-order bug."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_unit_tb.sv",
+          "detail": "Exact 262,144-cell pairing-interface cross: 32x32 templates x eight alias relations x four valid masks x four fault masks x two resource states. All cells and eight output reasons must be observed after independent comparison. Together with the original exhaustive register/function sweeps this yields 381,452 checks. Integrated overlap and unsupported mixed-unit behavior are not inferred from unit input combinations."
         }
       ],
       "required_interactions": [
@@ -188,6 +203,11 @@
           "kind": "source",
           "path": "cores/cpu07/verification.md",
           "detail": "Independent checker/formal obligation: Retirement prefix and precise-state checker prohibits younger effects beyond oldest fault."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_unit_tb.sv",
+          "detail": "Exact 262,144-cell pairing-interface cross: 32x32 templates x eight alias relations x four valid masks x four fault masks x two resource states. All cells and eight output reasons must be observed after independent comparison. Together with the original exhaustive register/function sweeps this yields 381,452 checks. Integrated overlap and unsupported mixed-unit behavior are not inferred from unit input combinations."
         }
       ],
       "required_interactions": [
@@ -228,6 +248,11 @@
           "kind": "source",
           "path": "cores/cpu07/verification.md",
           "detail": "Independent checker/formal obligation: Per-lane valid/identity stability; acceptance cannot consume resources for an unaccepted instruction."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_unit_tb.sv",
+          "detail": "Exact 262,144-cell pairing-interface cross: 32x32 templates x eight alias relations x four valid masks x four fault masks x two resource states. All cells and eight output reasons must be observed after independent comparison. Together with the original exhaustive register/function sweeps this yields 381,452 checks. Integrated overlap and unsupported mixed-unit behavior are not inferred from unit input combinations."
         }
       ],
       "required_interactions": [
@@ -548,6 +573,11 @@
           "kind": "run",
           "path": "build/cpu07/results/smp-seed-1-delay-0.log.run.json",
           "detail": "Actual CPU7 smp integration using independent RV64 architecture and memory/coherence oracles. Newly added; requires executed source-bound evidence."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_inherited_tb.sv",
+          "detail": "Actual CPU7 inherited corpus compares final GPR/FP arrays, non-mcycle CSR state, and all valid cached bytes before reset. Exact profile/rounding/fault masks and terminal counts are required. A deliberate dirty-byte monitor corruption must produce CPU07_INHERITED_FINAL_CACHE."
         }
       ],
       "required_interactions": [
@@ -612,6 +642,11 @@
           "kind": "source",
           "path": "tools/report-checker-negatives.py",
           "detail": "Prepared executable validation; source alone does not establish this requirement. Exact current binary/log/transcript evidence is required."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_inherited_tb.sv",
+          "detail": "Actual CPU7 inherited corpus compares final GPR/FP arrays, non-mcycle CSR state, and all valid cached bytes before reset. Exact profile/rounding/fault masks and terminal counts are required. A deliberate dirty-byte monitor corruption must produce CPU07_INHERITED_FINAL_CACHE."
         }
       ],
       "required_interactions": [
@@ -838,6 +873,11 @@
           "kind": "run",
           "path": "build/cpu07/results/smp-seed-1-delay-0.log.run.json",
           "detail": "Actual CPU7 smp integration using independent RV64 architecture and memory/coherence oracles. Newly added; requires executed source-bound evidence."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu07/tb/cpu07_inherited_tb.sv",
+          "detail": "Actual CPU7 inherited corpus compares final GPR/FP arrays, non-mcycle CSR state, and all valid cached bytes before reset. Exact profile/rounding/fault masks and terminal counts are required. A deliberate dirty-byte monitor corruption must produce CPU07_INHERITED_FINAL_CACHE."
         }
       ],
       "required_interactions": [

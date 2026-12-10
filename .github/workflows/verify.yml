@@ -79,6 +79,25 @@ jobs:
       - name: Refresh complete CPU1 reset interaction evidence
         if: matrix.cpu == 1
         run: python3 cores/cpu01/verification/report-reset-matrix.py --close-requirement
+      - name: Validate CPU2 dependency, complete-register reset and retained-register mutation
+        if: matrix.cpu == 2
+        run: |
+          python3 cores/cpu02/verification/report-interactions.py --bind
+          python3 cores/cpu02/verification/test-interactions.py
+          python3 cores/cpu02/verification/check-reset-mutation.py --jobs 2
+      - name: Require the CPU3 multiply and divide finite interaction products
+        if: matrix.cpu == 3
+        run: |
+          python3 cores/cpu03/verification/report-arithmetic-matrix.py --close-requirements
+          python3 cores/cpu03/verification/test-arithmetic-matrix.py
+      - name: Require CPU4 PMP boundary, priority and locked-CSR interaction products
+        if: matrix.cpu == 4
+        run: |
+          python3 cores/cpu04/verification/report-pmp-matrix.py --close-requirement
+          python3 cores/cpu04/verification/test-pmp-matrix.py
+      - name: Require CPU5-7 atomic, reservation, pairing and inherited-software matrices
+        if: contains(fromJSON('[5,6,7]'), matrix.cpu)
+        run: python3 tools/cpu05_07_matrix_report.py --cpu ${{ matrix.cpu }}
       - name: Record measured CPU11 unit interaction subsets
         if: matrix.cpu == 11
         run: python3 cores/cpu11/verification/report-unit-interactions.py
@@ -137,6 +156,7 @@ jobs:
             ${{ matrix.build }}/mutations/**/*.sv
             ${{ matrix.build }}/mutations/**/*.trace
             ${{ matrix.build }}/mutations/**/cpu??_*
+            ${{ matrix.build }}/reset-mutation/
             cores/${{ matrix.core }}/verification/requirements.json
             cores/${{ matrix.core }}/verification/evidence/*.json
             cores/${{ matrix.core }}/verification/formal/evidence.json

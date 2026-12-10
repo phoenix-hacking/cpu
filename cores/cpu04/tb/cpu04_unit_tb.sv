@@ -42,6 +42,18 @@ module cpu04_unit_tb;
   logic inject_error=0;
   logic [31:0] value;
   int before_count;
+  // Dedicated real PMP instance for the full finite edge product. Its oracle
+  // is specified by unencoded byte intervals, independently of the RTL's
+  // TOR/NA4/NAPOT decoder and first-intersection implementation.
+  logic [PMP_ENTRIES-1:0][7:0] edge_cfg='0;
+  logic [PMP_ENTRIES-1:0][31:0] edge_addr='0;
+  logic [1:0] edge_privilege=PRIV_U;
+  logic [31:0] edge_address=0;
+  logic [4:0] edge_bytes=0;
+  logic edge_write=0,edge_execute=0,edge_allow;
+  int edge_hits[3][6][2][2][3][4][6];
+  int edge_allowed[3][6][2][2][3][4][6];
+  int edge_checks=0;
 
   cpu04_csr csr (
     .clk_i(clk),.rst_ni(rst_n),.csr_valid_i(cv),.csr_addr_i(ca),.csr_op_i(cop),
@@ -55,6 +67,9 @@ module cpu04_unit_tb;
   );
   cpu04_pmp pmp (.cfg_i(state.pmpcfg),.addr_i(state.pmpaddr),.privilege_i(pp),
     .address_i(pa),.bytes_i(pn),.write_i(pw),.execute_i(px),.allow_o(allow));
+  cpu04_pmp edge_pmp (.cfg_i(edge_cfg),.addr_i(edge_addr),.privilege_i(edge_privilege),
+    .address_i(edge_address),.bytes_i(edge_bytes),.write_i(edge_write),
+    .execute_i(edge_execute),.allow_o(edge_allow));
   assign requests[0]=driven[0];
   assign requests[1]=driven[1];
   assign requests[2]=dma_override ? driven[2] : dma_req;
@@ -178,6 +193,148 @@ module cpu04_unit_tb;
     @(negedge clk);rxdata=data;rxvalid=1;
     do begin @(posedge clk);end while(!rxready);
     @(negedge clk);rxvalid=0;
+  endtask
+
+  task automatic pmp_edge_matrix;
+    longint unsigned low,high,span,start_byte,byte_address;
+    int widths[4],permissions[6];
+    bit touches,contained,expected,permission;
+    int count_cells;
+    widths='{1,2,4,16}; // RV32 byte/half/word and whole-cache-line permission.
+    permissions='{0,1,3,4,5,7}; // CSR WARL rejects W=1,R=0 encodings.
+    count_cells=0;
+    for(int encoding=0;encoding<3;encoding++)for(int permission_index=0;permission_index<6;permission_index++)
+      for(int locked=0;locked<2;locked++)for(int origin=0;origin<2;origin++)
+        for(int access_kind=0;access_kind<3;access_kind++)for(int width=0;width<4;width++)
+          for(int boundary=0;boundary<6;boundary++) begin
+            // A one-byte access cannot straddle a byte boundary. The other
+            // starts remain legal even when a width exceeds an NA4 region.
+            if(width==0 && (boundary==1 || boundary==4))continue;
+            for(int geometry=0;geometry<3;geometry++)begin
+              if(encoding==1)span=4;
+              else if(encoding==0)span=geometry==0?64:geometry==1?256:4096;
+              else span=geometry==0?8:geometry==1?16:64;
+              low=geometry==0?64'h1000:geometry==1?64'h80000000:64'h100000000-span;
+              high=low+span;
+              // TOR upper addresses obey the implemented 30-bit CSR WARL
+              // field, whose largest representable byte limit is fffffffc.
+              if(encoding==0 && geometry==2)begin high=64'hfffffffc;low=high-span;end
+              case(boundary)
+                0:start_byte=low-64'(widths[width]);
+                1:start_byte=low-64'(widths[width])+1;
+                2:start_byte=low;
+                3:start_byte=high-64'(widths[width]);
+                4:start_byte=high-1;
+                default:start_byte=high;
+              endcase
+              // 2**32 is not a representable architectural start address.
+              if(start_byte>=64'h100000000)continue;
+              edge_cfg='0;edge_addr='0;
+              case(encoding)
+                0:begin edge_addr[0]=32'(low>>2);edge_addr[1]=32'(high>>2);end
+                1:edge_addr[1]=32'(low>>2);
+                default:edge_addr[1]=32'((low>>2)|((span>>3)-1));
+              endcase
+              edge_cfg[1]=8'((encoding+1)*8 | permissions[permission_index] | (locked*128));
+              edge_privilege=origin==0?PRIV_U:PRIV_M;
+              edge_write=access_kind==1;edge_execute=access_kind==2;
+              edge_address=32'(start_byte);edge_bytes=5'(widths[width]);
+              // Byte-wise containment is intentionally independent of the
+              // DUT's widened interval-intersection expression.
+              touches=0;contained=1;
+              for(int b=0;b<widths[width];b++)begin
+                byte_address=start_byte+64'(b);
+                if(byte_address>=low && byte_address<high)touches=1;
+                else contained=0;
+              end
+              permission=(origin==1 && locked==0) ||
+                ((permissions[permission_index] & (1<<access_kind))!=0);
+              expected=touches ? contained && permission : origin==1;
+              if(start_byte+64'(widths[width])>64'h100000000)expected=0;
+              #1;
+              check(edge_allow===expected,$sformatf("PMP edge mode=%0d permission_index=%0d lock=%0d origin=%0d access=%0d bytes=%0d boundary=%0d geometry=%0d addr=%08x expected=%0d observed=%0d",encoding,permission_index,locked,origin,access_kind,widths[width],boundary,geometry,edge_address,expected,edge_allow));
+              edge_hits[encoding][permission_index][locked][origin][access_kind][width][boundary]++;
+              if(expected)edge_allowed[encoding][permission_index][locked][origin][access_kind][width][boundary]++;
+              edge_checks++;
+            end
+            if(edge_hits[encoding][permission_index][locked][origin][access_kind][width][boundary]!=((boundary==5 && encoding!=0)?2:3))
+              $fatal(1,"CPU04_PMP_EDGE_MISSING");
+            $display("CPU04_PMP_EDGE mode=%0d permission=%0d lock=%0d privilege=%0d access=%0d bytes=%0d boundary=%0d hits=%0d allowed=%0d",encoding,permissions[permission_index],locked,origin,access_kind,widths[width],boundary,edge_hits[encoding][permission_index][locked][origin][access_kind][width][boundary],edge_allowed[encoding][permission_index][locked][origin][access_kind][width][boundary]);
+            count_cells++;
+          end
+    if(count_cells!=4752 || edge_checks!=13680) $fatal(1,"CPU04_PMP_EDGE_COUNTS cells=%0d checks=%0d",count_cells,edge_checks);
+    // Empty accesses, wraparound and OFF/no-match behavior are independently
+    // checked as contract guards, outside the positive edge-cell denominator.
+    edge_cfg='0;edge_addr='0;edge_privilege=PRIV_M;edge_bytes=0;#1;
+    check(!edge_allow,"PMP zero-byte access denied");
+    edge_address=32'hffffffff;edge_bytes=4;#1;
+    check(!edge_allow,"PMP top-of-physical-space wrap denied");
+    edge_address=0;edge_bytes=4;#1;check(edge_allow,"PMP unmatched M allowed");
+    edge_privilege=PRIV_U;#1;check(!edge_allow,"PMP unmatched U denied");
+    $display("CPU04_PMP_MATRIX PASS cells=%0d edge_checks=%0d guards=4",count_cells,edge_checks);
+  endtask
+
+  task automatic pmp_priority_matrix;
+    bit expected;
+    int cells;
+    cells=0;
+    // All legal first-owner/match-count pairs: a later permissive match may
+    // never override the first matching entry's denial or lock semantics.
+    for(int first=0;first<PMP_ENTRIES;first++)
+      for(int match_count=1;match_count<=PMP_ENTRIES-first;match_count++)
+        for(int locked=0;locked<2;locked++)for(int origin=0;origin<2;origin++)
+          for(int access_kind=0;access_kind<3;access_kind++)for(int permitted=0;permitted<2;permitted++)begin
+            edge_cfg='0;edge_addr='0;
+            for(int entry=first;entry<first+match_count;entry++)begin
+              edge_addr[entry]=32'h407; // NAPOT [1000,1040), every match overlaps.
+              edge_cfg[entry]=8'h1f;
+            end
+            edge_cfg[first]=8'(24 | (permitted==1?7:0) | locked*128);
+            edge_privilege=origin==0?PRIV_U:PRIV_M;
+            edge_address=32'h1010;edge_bytes=4;
+            edge_write=access_kind==1;edge_execute=access_kind==2;
+            expected=(origin==1 && locked==0) || permitted==1;
+            #1;
+            check(edge_allow===expected,$sformatf("PMP first-entry priority first=%0d match_count=%0d lock=%0d privilege=%0d access=%0d first_permission=%0d",first,match_count,locked,origin,access_kind,permitted));
+            $display("CPU04_PMP_PRIORITY first=%0d match_count=%0d lock=%0d privilege=%0d access=%0d permission=%0d hits=1",first,match_count,locked,origin,access_kind,permitted);
+            cells++;
+          end
+    if(cells!=3264)$fatal(1,"CPU04_PMP_PRIORITY_MISSING cells=%0d",cells);
+    $display("CPU04_PMP_PRIORITY_MATRIX PASS cells=%0d",cells);
+  endtask
+
+  task automatic pmp_lock_write_matrix;
+    logic [31:0] original_addr,original_predecessor,cfg_word;
+    logic [7:0] original_cfg;
+    int cells;
+    cells=0;
+    for(int encoding=0;encoding<3;encoding++)for(int entry=0;entry<PMP_ENTRIES;entry++)
+      for(int locked=0;locked<2;locked++)begin
+        // Exercise the real CSR write path; direct PMP input assignment
+        // cannot establish lock persistence or the locked-TOR predecessor rule.
+        @(negedge clk);rst_n=0;ticks(3);@(negedge clk);rst_n=1;ticks(2);
+        if(entry!=0)csr_write(12'('h3b0+entry-1),32'h400);
+        original_addr=encoding==0 ? 32'h800 : encoding==1 ? 32'h400 : 32'h407;
+        csr_write(12'('h3b0+entry),original_addr);
+        original_cfg=8'((encoding+1)*8 | 7 | locked*128);
+        cfg_word=32'(original_cfg)<<(8*(entry%4));
+        csr_write(12'('h3a0+entry/4),cfg_word);
+        csr_write(12'('h3b0+entry),0);
+        check(state.pmpaddr[entry]==(locked!=0 ? original_addr : 0),"PMP address write obeys lock for every entry");
+        if(entry!=0)begin
+          original_predecessor=state.pmpaddr[entry-1];
+          csr_write(12'('h3b0+entry-1),0);
+          check(state.pmpaddr[entry-1]==((locked!=0 && encoding==0) ? original_predecessor : 0),"PMP predecessor locked exactly by locked TOR successor");
+        end
+        csr_write(12'('h3a0+entry/4),0);
+        check(state.pmpcfg[entry]==(locked!=0 ? original_cfg : 0),"PMP configuration write obeys lock for every byte/CSR word");
+        $display("CPU04_PMP_LOCKWRITE mode=%0d entry=%0d lock=%0d predecessor_checked=%0d hits=1",encoding,entry,locked,entry!=0);
+        cells++;
+      end
+    @(negedge clk);rst_n=0;ticks(3);@(negedge clk);rst_n=1;ticks(2);
+    check(state.pmpcfg=='0 && state.pmpaddr=='0,"all PMP locks and addresses clear on cold reset");
+    if(cells!=96)$fatal(1,"CPU04_PMP_LOCKWRITE_MISSING cells=%0d",cells);
+    $display("CPU04_PMP_LOCKWRITE_MATRIX PASS cells=%0d",cells);
   endtask
 
   initial begin
@@ -335,6 +492,9 @@ module cpu04_unit_tb;
     @(negedge clk);rst_n=0;ticks(3);@(negedge clk);rst_n=1;ticks(12);
     check(!dma_busy && !mem_req.valid && accepted_memory==0 && !io_rsp.valid,"cold reset cancels DMA/fabric/endpoint ownership");
     check(state.pmpcfg=='0 && state.privilege==PRIV_M && gpio_out==0 && console.size()==0,"cold reset clears locks and peripherals");
+    pmp_edge_matrix();
+    pmp_priority_matrix();
+    pmp_lock_write_matrix();
     $display("PASS CPU04_UNIT checks=%0d",checks);
     $finish;
   end

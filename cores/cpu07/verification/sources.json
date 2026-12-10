@@ -85,7 +85,7 @@
       "assets": [],
       "marker": "CPU07_UNIT_PASS",
       "minimum": {
-        "pairing_checks": 119308,
+        "pairing_checks": 381452,
         "predictor_checks": 14236,
         "hint_checks": 48,
         "lookups": 498,
@@ -94,7 +94,9 @@
         "cancellations": 2,
         "resets": 2
       },
-      "exact": {}
+      "exact": {
+        "pairing_cross_cells": 262144
+      }
     },
     "uvm": {
       "top": "cpu07_uvm_top",
@@ -171,11 +173,20 @@
       "marker": "CPU07_INHERITED_PASS",
       "minimum": {
         "events": 2800,
-        "bus_checks": 2000
+        "bus_checks": 2000,
+        "fp_events": 100,
+        "compressed_events": 1,
+        "atomic_events": 1,
+        "final_cache_bytes": 1
       },
       "exact": {
         "stage": 7,
-        "tests": 23
+        "tests": 23,
+        "case_mask": 8388607,
+        "rounding_mask": 31,
+        "fault_mask": 63,
+        "trap_events": 23,
+        "final_register_checks": 1472
       }
     },
     "smp": {
@@ -498,6 +509,16 @@
       "exact": {
         "gshare": 0
       }
+    },
+    {
+      "tier": "inherited",
+      "name": "inherited-final-cache-mutation",
+      "args": [
+        "+SEED=1",
+        "+MAX_DELAY=7",
+        "+MUTATE_FINAL_CACHE"
+      ],
+      "standalone_fatal": "CPU07_INHERITED_FINAL_CACHE"
     }
   ]
 }

@@ -1,5 +1,39 @@
 # CPU1 validation record
 
+## Current verification refresh — 2026-12-10
+
+The complete current canonical regression passes: four standalone timing/seed
+runs, ten positive UVM runs and both exact checker-negative experiments. The
+fresh [summary](verification/evidence/summary.json) records **121/121 defined
+ordinary UVM covergroup bins**, **192 completed UVM programs** and **17,200 UVM
+retirement comparisons**. The four standalone runs retain **19,014 retirement
+comparisons** and all 40 base-operation categories. The former 68-bin total in
+the historical record below predates the added reset phase/duration coverage.
+
+The [reset matrix](verification/evidence/reset-matrix.json) now validates all
+**34 legal phase/duration cells** in both canonical seeds: seventeen public
+interface boundaries crossed with one- and four-cycle reset duration. Across
+both seeds, the driver and independent architectural scoreboard check **136
+pre/post-reset epochs**, **4,216 zero-GPR observations** and **4,216 distinct
+dirty-GPR writes**. Every epoch reads all nonzero architectural registers before
+overwriting them. The extractor verifies the actual pending-owner and request/
+response-collision fields, complete masks, and current build/run provenance.
+
+`CPU01-V012` is checked for the documented joint core/endpoint reset contract.
+`CPU01-G003` is checked after both the corrupted-load and duplicated-retirement
+experiments fail at their exact required checker identifiers against the same
+passing source-bound binary. Negative-run coverage is discarded. These are
+specific closed obligations; full-stage interaction, formal, certification and
+physical qualification are not inferred from the ordinary-bin count.
+
+```sh
+make regress coverage report CPU=1 JOBS=1
+python3 cores/cpu01/verification/report-reset-matrix.py --close-requirement
+python3 tools/report-checker-negatives.py --cpu 1 --close-gate
+```
+
+## Historical development baseline — 2026-12-05
+
 This records measured CPU1 results from 2026-12-05. The [machine-readable evidence](verification/evidence/summary.json) contains source hashes, test identities, counts, and log hashes. The [GitHub workflow](../../.github/workflows/verify.yml) reproduces the regression and preserves its logs and coverage. A workflow definition is not itself evidence of a successful remote run; inspect the actual run for that revision.
 
 CPU2 now has its own [validation report](../cpu02/validation.md) and [machine-readable evidence](../cpu02/verification/evidence/summary.json). The historical CPU1 measurements below remain a separate record. Commands without a `CPU` argument select CPU1; the explicit contemporary form is `CPU=1`.
@@ -76,4 +110,4 @@ These requirements have partial executable evidence, not automatic full graduati
 
 CPU1 uses a terminal teaching execution environment. Privileged CSRs, interrupts, M/C/F/D/V extensions, caches, MMU, SMP and Linux are later curriculum work. No ISA certification, formal proof, four-state X-propagation study, CDC/RDC analysis, synthesis/PPA result, FPGA result, or silicon result is asserted here.
 
-CPU2 implements an overlapping RV32I pipeline with separate instruction/data interfaces and executable verification. Its measured results and remaining obligations belong to [the CPU2 validation record](../cpu02/validation.md). CPUs5–28 retain detailed lessons and suite specifications; their RTL and executable verification remain planned.
+CPU2 implements an overlapping RV32I pipeline with separate instruction/data interfaces and executable verification. Its measured results and remaining obligations belong to [the CPU2 validation record](../cpu02/validation.md). Each later CPU keeps its current implementation and qualification status in its own folder; this historical baseline does not determine later-stage completion.

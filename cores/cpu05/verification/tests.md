@@ -9,13 +9,21 @@
 | `make fast-regress CPU=5` | 23 full-core programs under seeds 1/42, no stalls, and seed 20261205 with up to 31 delayed response cycles; independent instruction/memory checking |
 | `make arch-test CPU=5` | Independent integer high products, RV64C encoding, CSR/WARL, PMP and Sv39/TLB/walker tests |
 | `make fp-test CPU=5` | 17,856 external golden arithmetic vectors plus hand-derived boxing/classification/sign/rounding cases |
-| `make l2-test CPU=5` | Refill, dirty eviction, errors/retry, flush, all AMO widths and LR/SC behavior |
+| `make l2-test CPU=5` | Refill, dirty eviction, errors/retry, flush, LR/SC, and an exact 1,350-cell AMO operand/lane/residency cross |
 | `make soc-regress CPU=5` | Actual M/S/U firmware at three timing/seed configurations; ABI, RX/TX, timer, both PLIC contexts, exact MMIO side effects and signatures |
 | `make uvm-regress CPU=5` | Nine positive UVM classes at two seeds, then two required checker rejections |
 
 Positive classes are `cpu05_smoke_test`, `cpu05_integer_test`, `cpu05_atomic_test`, `cpu05_compressed_test`, `cpu05_fp_test`, `cpu05_csr_test`, `cpu05_memory_test`, `cpu05_fault_test` and `cpu05_reset_test`. Every program must reach its independently declared terminal PC and cause. The reset class must actually reset while an accepted memory transaction is outstanding and then finish the restarted program. FP runs cover all five rounding-mode program selections. Fault runs execute each of the six configured fault kinds.
 
 The memory agent and scoreboard have separate byte stores. The passive monitor observes accepted core requests, matching responses, physical writeback requests and retirement. The scoreboard compares raw load/AMO values and SC outcomes at the bus boundary and interprets each instruction independently at retirement. A writeback cannot earn correctness merely by being stored and read back by the same driver.
+
+### Atomic operand and residency cross
+
+The L2 unit now enumerates **1,350 distinct checked cells**: nine AMO operations × three lane/width modes (lower AMO.W, upper AMO.W, AMO.D) × five old-value categories × five operand categories × hit/miss. Each value category has a width-specific representative: zero, one, signed maximum, signed minimum, and all ones. The old-value and new-operand categories vary independently, so signed and unsigned min/max cannot pass solely by receiving equal-sign operands.
+
+The test establishes residency through ordinary accepted writes and conflicting reads. It samples the DUT's hit/miss counters around the AMO and requires the requested residency outcome before recording the cell. An independent byte-memory and arithmetic oracle checks the returned old word, full resulting word, and preservation of the unselected AMO.W half. Every response is held for three cycles and must preserve both valid and payload. The completion marker requires all 1,350 cells, not merely a nonzero aggregate; the canonical manifest rejects a shorter campaign. Fault/retry and LR/SC scenarios remain in the same unit after the cross.
+
+This finite cross qualifies the stated operand categories on the implemented serialized L2 interface. Arbitrary operands, multi-outstanding cache implementations, and general RVWMO ordering remain separate obligations.
 
 | Checker sensitivity test | Deliberately altered observation | Required rejection |
 |---|---|---|

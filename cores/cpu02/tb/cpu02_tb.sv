@@ -89,7 +89,14 @@ module cpu02_tb;
   int unsigned tests, comparisons, program_end, current_scenario;
   int unsigned scenario_hits [13];
   int unsigned dependency_hits [4][2];
+  int unsigned dependency_cells [4][2][10][3][2];
+  bit dependency_active;
+  bit [31:0] dependency_pc;
+  int unsigned dependency_source,dependency_executions,dependency_retirements;
+  int unsigned dependency_forward;
   int unsigned reset_hits [10];
+  bit reset_prelude_active;
+  bit [31:0] reset_zero_mask,reset_dirty_mask;
   int unsigned metamorphic_mode, metamorphic_index, metamorphic_events;
   bit mutate_trace, mutation_done;
   string test_name;
@@ -154,6 +161,10 @@ module cpu02_tb;
       if (debug_data.forward_rs1==1 || debug_data.forward_rs2==1) forward_wb <= forward_wb+1;
       if (debug_data.ex_stall && (debug_data.forward_rs1==1 || debug_data.forward_rs2==1))
         wb_operand_captures <= wb_operand_captures+1;
+      if (dependency_active && debug_data.ex_fire && debug_data.ex_pc==dependency_pc) begin
+        dependency_executions <= dependency_executions+1;
+        dependency_forward <= dependency_source==0 ? int'(debug_data.forward_rs1) : int'(debug_data.forward_rs2);
+      end
       if (i_req_valid && i_req_ready && i_rsp_valid && i_rsp_ready) fetch_turnovers <= fetch_turnovers+1;
       if (debug_data.redirect && i_req_valid && !i_req_ready) redirect_held_fetch <= redirect_held_fetch+1;
       if (d_req_valid && d_req_write && !debug_data.store_authorized)
@@ -389,6 +400,9 @@ module cpu02_tb;
     delay_i_at_addr = 0; delay_d_at_addr = 0;
     i_slow_addr = 0; d_slow_addr = 0; i_slow_cycles = 0; d_slow_cycles = 0;
     metamorphic_mode = 0; metamorphic_index = 0;
+    dependency_active=0;dependency_pc=0;dependency_source=0;
+    dependency_executions=0;dependency_retirements=0;dependency_forward=0;
+    reset_prelude_active=0;reset_zero_mask=0;reset_dirty_mask=0;
   endtask
 
   // Precompute an architectural data-transaction permission list. This catches
@@ -465,6 +479,23 @@ module cpu02_tb;
       $fatal(1,"Architectural retirement mismatch");
     end
     if (observed.rd_we && observed.rd_addr == 0) $fatal(1,"x0 write");
+    if(dependency_active && observed.pc==dependency_pc) begin
+      if(observed.trap || !observed.rd_we)
+        $fatal(1,"Dependency consumer did not retire a valid architectural result");
+      dependency_retirements++;
+    end
+    if(reset_prelude_active && observed.pc<248) begin
+      if(observed.pc<124) begin
+        if(!observed.rd_we || observed.rd_addr!=5'(observed.pc/4+1) || observed.rd_wdata!=0)
+          $fatal(1,"CPU02_RESET_GPR: reset did not clear every architectural register");
+        reset_zero_mask[observed.rd_addr]=1;
+      end else begin
+        if(!observed.rd_we || observed.rd_addr!=5'((observed.pc-124)/4+1) ||
+           observed.rd_wdata!=32'(observed.rd_addr))
+          $fatal(1,"CPU02_RESET_GPR: dirty-register prelude was not observed");
+        reset_dirty_mask[observed.rd_addr]=1;
+      end
+    end
     if (observed.trap) terminal_trace = observed;
     if (metamorphic_mode == 1) baseline_trace.push_back(observed);
     if (metamorphic_mode == 2) begin
@@ -586,6 +617,7 @@ module cpu02_tb;
     mutation_done=0;mutate_trace=$test$plusargs("MUTATE_TRACE");
     foreach(scenario_hits[i])scenario_hits[i]=0;
     foreach(dependency_hits[i,j])dependency_hits[i][j]=0;
+    foreach(dependency_cells[i,j,k,l,m])dependency_cells[i][j][k][l][m]=0;
     foreach(reset_hits[i])reset_hits[i]=0;
     test_name="startup";
     if($value$plusargs("SEED=%d",seed))begin end
@@ -768,7 +800,8 @@ module cpu02_tb;
       run_test();
     end
 
-    // V001: real dependency distance matrix, both source ports, zero and alias.
+    // V001: existing hand-calculated distance witnesses remain as independent
+    // controls alongside the larger executed ALU/source/alias/timing product.
     for(int distance=1;distance<=4;distance++)begin
       for(int source=0;source<2;source++)begin
         begin_test($sformatf("dependency_distance_%0d_source_%0d",distance,source),1);
@@ -786,6 +819,59 @@ module cpu02_tb;
         if(reference.regs[3] !== (source==0?32'd38:32'hffffffda))
           $fatal(1,"Hand-calculated dependency result differs");
         dependency_hits[distance-1][source]++;
+      end
+    end
+
+    // Each cell executes one identified consumer and checks its retirement
+    // against the independent ISA model. The selected forwarding source is an
+    // observation, never the arithmetic oracle. Delayed-MEM cells require a
+    // real memory stall, so a generated program label cannot claim pressure.
+    for(int distance=1;distance<=4;distance++) begin
+      for(int source=0;source<2;source++) begin
+        for(int operation=0;operation<10;operation++) begin
+          for(int alias_kind=0;alias_kind<3;alias_kind++) begin
+            for(int pressure=0;pressure<2;pressure++) begin
+              int unsigned before_memory_stalls;
+              begin_test($sformatf("dependency_alu_%0d_distance_%0d_source_%0d_alias_%0d_pressure_%0d",
+                operation,distance,source,alias_kind,pressure),1);
+              hazard_timing();
+              li(30,32'h8000);put_word(32'h8000,32'h76543210);
+              emit(enc_i(3,0,0,2));
+              if(pressure!=0) begin
+                delay_d_at_addr=1;d_slow_addr=32'h8000;d_slow_cycles=23;
+                emit(enc_i(0,30,2,9,7'h03));
+              end
+              emit(enc_i(41,0,0,1));
+              for(int gap=1;gap<distance;gap++) emit(enc_i(gap,0,0,20+gap));
+              case(operation)
+                0:begin f3=0;f7=0;end
+                1:begin f3=0;f7=32;end
+                2:begin f3=1;f7=0;end
+                3:begin f3=2;f7=0;end
+                4:begin f3=3;f7=0;end
+                5:begin f3=4;f7=0;end
+                6:begin f3=5;f7=0;end
+                7:begin f3=5;f7=32;end
+                8:begin f3=6;f7=0;end
+                default:begin f3=7;f7=0;end
+              endcase
+              rd=alias_kind==0?3:(alias_kind==1?1:2);
+              dependency_pc=program_end;dependency_source=unsigned'(source);
+              dependency_active=1;
+              emit(enc_r(f7,source==0?2:1,source==0?1:2,f3,rd));
+              emit(enc_i(0,rd,0,10));emit(32'h00100073);
+              before_memory_stalls=memory_stalls;
+              run_test();
+              if(dependency_executions!=1 || dependency_retirements!=1 || dependency_forward>2)
+                $fatal(1,"Dependency cell lacks one executed and independently checked consumer");
+              if(pressure!=0 && memory_stalls==before_memory_stalls)
+                $fatal(1,"Dependency pressure cell did not observe a memory stall");
+              dependency_cells[distance-1][source][operation][alias_kind][pressure]++;
+              $display("COVER CPU02_DEPENDENCY distance=%0d source=%0d operation=%0d alias=%0d pressure=%0d forwarding=%0d execute=%0d retirement=%0d",
+                distance,source,operation,alias_kind,pressure,dependency_forward,dependency_executions,dependency_retirements);
+            end
+          end
+        end
       end
     end
 
@@ -965,20 +1051,26 @@ module cpu02_tb;
     // contract; injecting a stale response after reset would violate that contract.
     for(int phase=0;phase<10;phase++)begin
       begin_test($sformatf("reset_setup_phase_%0d",phase),12);hazard_timing();
+      // Expose every reset value before writing it, then give every register a
+      // distinct nonzero value. The same sequence is checked after restart.
+      for(int r=1;r<32;r++) emit(enc_i(0,r,0,r));
+      for(int r=1;r<32;r++) emit(enc_i(r,0,0,r));
+      reset_prelude_active=1;
       li(30,32'h8000);put_word(32'h8000,32'd40);
       emit(enc_i(0,30,2,1,7'h03));
       emit(enc_i(2,1,0,2));emit(enc_s(4,2,30,2));
       emit(enc_b(12,0,0,0));emit(32'hffffffff);emit(32'hffffffff);
       emit(enc_i(42,0,0,3));emit(32'h00100073);
-      if(phase==0)begin hold_i_request=1;i_hold_addr=0;i_hold_left=40;end
-      if(phase==1)begin delay_i_at_addr=1;i_slow_addr=0;i_slow_cycles=40;end
+      if(phase==0)begin hold_i_request=1;i_hold_addr=248;i_hold_left=40;end
+      if(phase==1)begin delay_i_at_addr=1;i_slow_addr=248;i_slow_cycles=40;end
       if(phase==6)begin hold_d_request=1;d_hold_addr=32'h8000;d_hold_left=40;end
       if(phase==7)begin delay_d_at_addr=1;d_slow_addr=32'h8000;d_slow_cycles=40;end
       prepare_access_plan();
       @(negedge clk);rst_n=1;
       cancel_ticks=0;reset_condition=0;
-      while(cancel_ticks<200 && !reset_condition)begin
+      while(cancel_ticks<1000 && !reset_condition)begin
         @(negedge clk);cancel_ticks++;
+        if(trace_data.valid) compare_event();
         case(phase)
           0:reset_condition=i_req_valid && !i_req_ready;
           1:reset_condition=i_pending && !i_rsp_valid;
@@ -991,15 +1083,25 @@ module cpu02_tb;
           8:reset_condition=debug_data.stage_valid[0];
           default:reset_condition=debug_data.redirect;
         endcase
+        reset_condition=reset_condition && reset_zero_mask==32'hfffffffe &&
+          reset_dirty_mask==32'hfffffffe;
       end
       if(!reset_condition)$fatal(1,"Reset phase %0d was never reached",phase);
+      $display("COVER CPU02_RESET phase=%0d epoch=before zero_mask=%08x dirty_mask=%08x occupied=%b redirect=%0b ipending=%0b dpending=%0b",
+        phase,reset_zero_mask,reset_dirty_mask,debug_data.stage_valid,debug_data.redirect,i_pending,d_pending);
       reset_hits[phase]++;
       rst_n=0; // Reset at the observed phase, before another active clock edge.
       // begin_test resets both agents and the independent architectural state.
       begin_test($sformatf("restart_after_reset_phase_%0d",phase),12);hazard_timing();
+      for(int r=1;r<32;r++) emit(enc_i(0,r,0,r));
+      for(int r=1;r<32;r++) emit(enc_i(r,0,0,r));
+      reset_prelude_active=1;
       emit(enc_i(42,0,0,1));emit(enc_i(1,1,0,2));emit(32'h00100073);run_test();
-      if(reference.regs[1]!=42 || reference.regs[2]!=43 || instret!=2)
+      if(reference.regs[1]!=42 || reference.regs[2]!=43 || instret!=64 ||
+         reset_zero_mask!=32'hfffffffe || reset_dirty_mask!=32'hfffffffe)
         $fatal(1,"Reset did not establish a clean architectural restart");
+      $display("COVER CPU02_RESET phase=%0d epoch=after zero_mask=%08x dirty_mask=%08x retired=%0d",
+        phase,reset_zero_mask,reset_dirty_mask,instret);
     end
 
     for(int op=0;op<40;op++)begin
@@ -1012,6 +1114,8 @@ module cpu02_tb;
     end
     foreach(dependency_hits[i,j])
       if(dependency_hits[i][j]==0)$fatal(1,"Missing dependency distance/source bin");
+    foreach(dependency_cells[i,j,k,l,m])
+      if(dependency_cells[i][j][k][l][m]!=1)$fatal(1,"Missing or repeated dependency ALU/source/alias/pressure cell");
     foreach(reset_hits[i])
       if(reset_hits[i]==0)$fatal(1,"Missing reset phase %0d",i);
     if(occupied_stages!=5'b11111 || pipeline_overlap==0 || forward_mem==0 || forward_wb==0 ||

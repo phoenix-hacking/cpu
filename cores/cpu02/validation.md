@@ -1,5 +1,48 @@
 # CPU2 validation record
 
+## Current standalone verification refresh — 2026-12-10
+
+The current standalone suite passes all four canonical configurations with
+**552 scenarios per run**, **2,208 scenario executions** and **50,096 complete
+retirement comparisons**. The counts are repeated executions of the declared
+scenarios under different seed/timing settings, not that many independently
+designed scenarios.
+
+| Configuration | Scenarios | Compared retirements |
+|---|---:|---:|
+| Seed 1, default delays | 552 | 12,519 |
+| Seed 42, default delays | 552 | 12,529 |
+| Seed 1, no background stalls | 552 | 12,519 |
+| Seed 20261205, maximum random delay 31 | 552 | 12,529 |
+
+The additional 480 dependency cases cross ten register ALU operations, four
+producer/consumer distances, both source ports, three destination aliases and
+two older-memory schedules. Each case requires one observed execute transfer
+and one retirement accepted by the independent ISA model. Delayed-memory cells
+require an actual MEM stall. The observed forwarding source is retained in the
+[500-cell interaction record](verification/evidence/interactions.json), alongside
+the twenty reset antecedent/restart epochs. All 500 finite cells are validated
+in each of the four canonical runs.
+
+Each of the ten reset phases now checks all 31 GPRs before reset and again after
+restart, exposing zero values before overwriting them and then writing distinct
+nonzero values. Across four configurations this produces **80 checked epochs,
+2,480 zero-value reads and 2,480 dirty writes**. A separate actual-RTL mutation
+that preserves x31 across reset compiled successfully and failed exactly at
+`restart_after_reset_phase_0`: the observed x31 value was 31 and the independent
+reference expected zero. The [mutation record](verification/evidence/reset-mutation.json)
+retains its passing unmodified baseline, executable hash, isolated source,
+commands and exact checker failure. Production RTL was not changed.
+
+The [interaction extractor](verification/report-interactions.py) rejects missing
+or duplicated cells, incomplete execution/retirement witnesses and incomplete
+reset GPR masks; all fifteen acceptance tests pass. These measured products are
+recorded as partial evidence in V001 and V012. Arbitrary producer-stage/stall
+combinations, the full reset-coincidence product and formal graduation remain
+separate requirements.
+
+## Earlier development baseline
+
 CPU2 implements a five-stage, in-order RV32I pipeline while preserving CPU1's architectural retirement and terminal execution-environment contract. This page records measured execution, the checks supporting it, and the remaining qualification gates. The [machine-readable results](verification/evidence/summary.json) identify source hashes, tool versions, test names, seeds, counts and log hashes. [RTL mutation evidence](verification/evidence/rtl-mutations.json) records deliberately broken isolated implementations and their checker failures.
 
 The checked implementation and tests are SystemVerilog. Python and shell orchestrate builds and record evidence; they do not implement the CPU or its architectural oracle. Read the [interface contract](verification/contract.md), [lesson](README.md), and [test mapping](verification/tests.md) alongside this record.
@@ -111,4 +154,4 @@ CPU2 preserves the 40-operation RV32I teaching execution environment: no privile
 
 The [PDF audit](../../docs/source-pdf-update.md) checked all 21 newly attached exports, comprising 666 pages, against the previously read source bodies. The canonical CPU2 architecture and verification rows and revised recovery report do not require a different CPU2 architecture. Clipped wide PDF tables are documented, with complete recovered report text retained as the source for truncated content.
 
-No ISA certification, complete functional/code coverage, formal proof, four-state X-propagation analysis, CDC/RDC result, synthesis timing/PPA, FPGA result or silicon result is claimed. Those require separate evidence. CPU5–28 retain their lessons and verification plans and remain unimplemented.
+No ISA certification, complete functional/code coverage, formal proof, four-state X-propagation analysis, CDC/RDC result, synthesis timing/PPA, FPGA result or silicon result is claimed. Those require separate evidence. Later-stage implementation and qualification status is maintained in each CPU’s own folder.

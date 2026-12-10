@@ -8,6 +8,7 @@ module cpu15_policy_backend #(
   parameter int INTEGER_REGS=48,
   parameter int FP_REGS=48,
   parameter int BANKS=4,WRITE_PORTS=2,
+  parameter int VALUE_PREDICTOR_ENTRIES=16,VALUE_PREDICTOR_THRESHOLD=2,
   parameter logic[63:0] HART_ID=0
 )(
   input logic clk_i,rst_ni,
@@ -284,7 +285,8 @@ module cpu15_policy_backend #(
         prediction_head.owner.generation=integer_owner_q[int'(queue_q[head_q].destination_physical)];
     end
   end
-  cpu15_policy_prediction_control #(.WIDTH(WIDTH)) value_prediction(
+  cpu15_policy_prediction_control #(.WIDTH(WIDTH),.PREDICTOR_ENTRIES(VALUE_PREDICTOR_ENTRIES),
+    .PREDICTOR_THRESHOLD(VALUE_PREDICTOR_THRESHOLD)) value_prediction(
     .clk_i,.rst_ni,.enable_i(value_scope_enable),.table_flush_i(value_table_flush_i),.domain_i(value_domain_i),
     .head_i(prediction_head),.memory_candidate_i(value_prediction_candidate_i),
     .memory_result_i,.memory_result_accepted_i(memory_result_i.valid&&memory_result_ready_o),

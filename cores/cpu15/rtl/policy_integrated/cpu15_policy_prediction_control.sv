@@ -1,7 +1,9 @@
 `timescale 1ns/1ps
 // One real ROB-head LD prediction. Completion, retirement and a revocable LSQ
 // verdict remain separate events. The mirror below breaks ready/recovery loops.
-module cpu15_policy_prediction_control #(parameter int WIDTH=6)(
+module cpu15_policy_prediction_control #(
+  parameter int WIDTH=6,PREDICTOR_ENTRIES=16,PREDICTOR_THRESHOLD=2
+)(
   input logic clk_i,rst_ni,enable_i,table_flush_i,
   input logic[15:0] domain_i,
   input cpu15_integration_pkg::prediction_head_t head_i,
@@ -110,7 +112,7 @@ module cpu15_policy_prediction_control #(parameter int WIDTH=6)(
       (!order_seen_q||order_legal_q)&&!actual_fault_q;
     value_offer_o.owner=owner_q;value_offer_o.pc=pc_q;value_offer_o.value=prediction_q;
   end
-  cpu15_value_predictor #(.ENTRIES(16),.CONF_BITS(2),.THRESHOLD(2)) predictor(
+  cpu15_value_predictor #(.ENTRIES(PREDICTOR_ENTRIES),.CONF_BITS(2),.THRESHOLD(PREDICTOR_THRESHOLD)) predictor(
     .clk(clk_i),.rst_n(rst_ni),.enable_i,
     .lookup_valid_i(head_i.valid&&head_i.eligible),.lookup_pc_i(head_i.pc),
     .lookup_domain_i(head_i.owner.domain),.lookup_hit_o(predictor_hit),

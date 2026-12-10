@@ -11,6 +11,7 @@ module cpu15_policy_core #(
   parameter int BANKS=4,LSQ_ENTRIES=8,AGU_PORTS=2,STORE_DATA_PORTS=1,XLATE_DEPTH=4,
   parameter int LSQ_SEARCH_PORTS=2,DTLB_PORTS=1,DATA_BANKS=4,DATA_PORTS=1,TRANSPORT_MAX_TAGS=65536,
   parameter int RUNAHEAD_THRESHOLD=128,EXP_SLOTS=2,MAX_PSEUDO=64,
+  parameter int VALUE_PREDICTOR_ENTRIES=16,VALUE_PREDICTOR_THRESHOLD=2,
   parameter bit PREFETCH_ENABLE=1
 )(
   input logic clk_i,rst_ni,input logic[11:0] irq_i,input logic[63:0] time_i,
@@ -144,7 +145,8 @@ module cpu15_policy_core #(
   assign recover_pc_o=service_redirect?service_pc:(ra_redirect?ra_redirect_pc:backend_pc);
   assign recover_token_o=service_redirect?64'b0:(ra_redirect?ra_redirect_token:backend_token);
   assign recover_inclusive_o=service_redirect||ra_redirect||backend_inclusive;
-  cpu15_policy_backend #(.WIDTH(WIDTH),.ENTRIES(ENTRIES),.INTEGER_REGS(INTEGER_REGS),.FP_REGS(FP_REGS),.BANKS(BANKS),.HART_ID(HART_ID)) backend(
+  cpu15_policy_backend #(.WIDTH(WIDTH),.ENTRIES(ENTRIES),.INTEGER_REGS(INTEGER_REGS),.FP_REGS(FP_REGS),.BANKS(BANKS),.HART_ID(HART_ID),
+    .VALUE_PREDICTOR_ENTRIES(VALUE_PREDICTOR_ENTRIES),.VALUE_PREDICTOR_THRESHOLD(VALUE_PREDICTOR_THRESHOLD)) backend(
     .clk_i,.rst_ni(core_reset_no),.predictive_enable_i,.prediction_o,.prediction_cancel_o,.prediction_debug_o,.fusion_enable_i,.single_step_i,
     .runahead_restore_i(ra_restore),.runahead_restore_x_i(ra_restore_x),.runahead_restore_f_i(ra_restore_f),
     .runahead_head_o(ra_head),.runahead_head_rd_o(ra_head_rd),.runahead_head_length_o(ra_head_length),.runahead_head_issued_o(ra_head_issued),

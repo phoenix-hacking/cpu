@@ -54,6 +54,15 @@ The source list in the [policy campaign](../../verification/policy-completion/) 
 
 ## Qualification boundary
 
+The policy core exposes `VALUE_PREDICTOR_ENTRIES` (default 16) and
+`VALUE_PREDICTOR_THRESHOLD` (default 2) as elaboration parameters. They propagate
+through the real backend and prediction controller to the last-value table.
+Confidence remains two bits. The predictor's existing parameter checks require
+a positive power-of-two table and a threshold from 1 through 3. The
+[confidence campaign](../../verification/confidence/) qualifies the finite
+capacity 1/4/16 by threshold 1/2/3 product on the six-wide core; these results do
+not imply that every legal table size has been qualified.
+
 The [current status](../../../../CPU15_STATUS.md) and the policy campaign's accepted certificate state which native executions have actually passed. The intended finite product covers real CSR forms and access suppression, reserved-bit behavior, delayed retirement, U/S denial, software domain transitions, effective privilege, disable/reenable training and software-controlled runahead with a nonzero owner domain. Mutation controls must independently detect premature state changes and domain/flush errors.
 
 Runahead retains its original admission envelope: a suitable unresolved ROB-head load, machine mode with bare translation, no active PMP configuration, MPRV clear, no live value-prediction cohort, hart zero and centralized operands. Adding policy controls does not broaden that architectural envelope. Complete CPU15 UVM, cumulative software, recovery-product, identity-lifetime and performance obligations remain governed by the original requirement register.

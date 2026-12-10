@@ -19,6 +19,7 @@ CAMPAIGNS = (
     ('control-completion', 'architectural_boundary_controls'),
     ('adapter-pressure', 'actual_adapter_bounded_provider_pressure'),
     ('formal-adapter', 'bounded_actual_adapter_safety'),
+    ('policy-completion', 'integrated_privileged_prediction_policy'),
 )
 
 def sha(path):

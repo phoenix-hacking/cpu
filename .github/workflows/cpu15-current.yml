@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'cores/cpu15/verification/*completion/**'
+      - 'cores/cpu15/rtl/policy_integrated/**'
       - 'cores/cpu15/verification/current/**'
       - 'cores/cpu15/verification/adapter-pressure/**'
       - 'cores/cpu15/current.mk'
@@ -29,6 +30,8 @@ jobs:
             directory: explorer-completion
           - target: control
             directory: control-completion
+          - target: policy
+            directory: policy-completion
           - target: adapter-pressure
             directory: adapter-pressure
     steps:

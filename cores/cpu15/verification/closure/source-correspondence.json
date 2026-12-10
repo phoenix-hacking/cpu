@@ -1,0 +1,240 @@
+{
+  "claim": "exact_textual_delta_and_documented_mathematical_relation",
+  "cpu": 15,
+  "limits": [
+    "Does not grant new nonzero-domain or disabled-policy behavior from old tests.",
+    "Does not replace new integration tests for the added CSR path and owner namespace.",
+    "Does not prove finite identity allocation, arbitrary reset histories or unbounded progress.",
+    "Does not promote the original CPU15 graduation requirements."
+  ],
+  "new_processor_executions": 0,
+  "owner_relation": {
+    "cross_class_disjointness": "t=~t_has_no_boolean_bit_vector_solution",
+    "exploration": "identity_map; generation=token",
+    "lifetime": "unchanged_nonreuse_and_exhaustion_contracts",
+    "normal": "(token=t,generation=t)->(token=t,generation=~t)",
+    "within_class_equality": "preserved_because_token_and_all_other_identity_fields_are_preserved"
+  },
+  "pairs": [
+    {
+      "derived": "cores/cpu15/rtl/closure/cpu15_closure_service.sv",
+      "derived_sha256": "824f7ff41f8bf081cf3bf1d143960e970db21e0b9db953656ca885099b63c723",
+      "exact_transform": true,
+      "original": "cores/cpu11/rtl/cpu11_service.sv",
+      "original_sha256": "d7efd3167837100d24a3f29e99c004b51c289c55f136d120391e9ad9e3038107",
+      "reviewed_transformations": [
+        {
+          "after_sha256": "34abdbe1010f416f2031e9aa9a5228a8f5a09b2fa10bf9874b4d9ac7f0a21fe6",
+          "before_sha256": "921d5af08205d9a6a8154332e983f314c7499b272f284142b2a9de2d1c8771be",
+          "label": "add_policy_ports"
+        },
+        {
+          "after_sha256": "c2d160fdb5941da74c54a24a4a61493aad1b78552c0eb0e969c3c4312517c83a",
+          "before_sha256": "037db0257bf28142578742f0f58e4269a931bfc10ae20a585c7ead0bcb014c89",
+          "label": "delegate_csr_through_policy_wrapper"
+        },
+        {
+          "after_sha256": "29896b4fa9f83ef58e166f073e7da68937c5c2a0c84f3253da5d9f5e42ad27a2",
+          "before_sha256": "1a6481d9ef0c52d7143a3e52fd20675d184a207e68b4705c3bce1cc9c47ac262",
+          "label": "connect_new_policy_observations"
+        }
+      ]
+    },
+    {
+      "derived": "cores/cpu15/rtl/closure/cpu15_closure_backend.sv",
+      "derived_sha256": "bf35adc0e409e4d2f40f0cf0af78cdb6f5a2076f30737430a957d59b8c58935b",
+      "exact_transform": true,
+      "original": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_backend.sv",
+      "original_sha256": "a0365d3c4ca3c8adde675a1f98747fdea29450ccb7975e56e8580fd97739f2ba",
+      "reviewed_transformations": [
+        {
+          "after_sha256": "a0c2dd67d495042c53f2683c93e5a6acb6ddc24ec854043f7087fa24b572c535",
+          "before_sha256": "469e3a793a5b03f5c5127aed76067a783c97edf346cc4fe8bd24775edb25eb01",
+          "label": "rename_module"
+        },
+        {
+          "after_sha256": "0b527e0b2dadf1d41102395a1acb390b9a7eeb7a81f548881bd83de5ddb8b6c4",
+          "before_sha256": "4bca2a1eabe47e79a82ccce2031ed8a9b471b64a645b8155c77a559d4f740a73",
+          "label": "retain_default_predictor_parameters"
+        },
+        {
+          "after_sha256": "fb61bb19325bebcc0fb08709d71ff64c69e5238d0f3cc3dba544df22ad66d0af",
+          "before_sha256": "f2a4d9f72c60a63a8a93df6ea803c5e219f62a561718fade31bdd168a8883e50",
+          "label": "add_domain_input"
+        },
+        {
+          "after_sha256": "41eac99e0a08bc2fc1285bdaa1ff3fe89f41bd92b5d97166a01846cd8ebe53d8",
+          "before_sha256": "d9c4374b3d09b185e9046748363e9ba8fe535952d56a5f90131813444c4b024a",
+          "label": "tag_prediction_with_policy_domain"
+        },
+        {
+          "after_sha256": "9c9777431ed1e1f07ebb49174586689c912cde1ec7fb9cad21deba27c24a22ea",
+          "before_sha256": "c3784c8b8eee67cff5b89af6d03d77427fa06a18413d8ab6c2939744f14b37ea",
+          "label": "select_parameterized_control"
+        },
+        {
+          "after_sha256": "9d9a33a4a68e3f303d3a8feef4a2b14f81cdb24c9c3b8922b789d89884d321a0",
+          "before_sha256": "c583048e1f3b23b5b640f06185c78dfb15298bf064650687b203eec9e8b2d2e8",
+          "label": "connect_control_domain"
+        }
+      ]
+    },
+    {
+      "derived": "cores/cpu15/rtl/closure/cpu15_closure_prediction_control.sv",
+      "derived_sha256": "34a8a17b4951b3bfa7409761b9b480290261af763fe5591e1adae644d2b7a153",
+      "exact_transform": true,
+      "original": "cores/cpu15/rtl/integrated/cpu15_prediction_control.sv",
+      "original_sha256": "4bb516758ef4e2d18741efa4f5bd7120a8930b6fb386563ac3ebb245d570bdcf",
+      "reviewed_transformations": [
+        {
+          "after_sha256": "f0e541d37a21aaf920bf8117c6715d45e340ff0273c3dd25671cfea29b5a757e",
+          "before_sha256": "a96ed6c97ba75a524c4905912ec74ad1cd0246dbeb1c43f6d37372fb46960262",
+          "label": "parameterize_module"
+        },
+        {
+          "after_sha256": "107ef5065192225925c6a08146f701b7e6489327e393b48f9813c11634c0013c",
+          "before_sha256": "192b2fc40dc9a4b7ee3b155d6652c08e8895067d7ade41d1cec3b45a8fdd5460",
+          "label": "add_domain_input"
+        },
+        {
+          "after_sha256": "fc612f83a20444f16c8b429b1ee7ce1a1ba276e83d7066ad44b7ede4d3a926bc",
+          "before_sha256": "5ab0d35c2cf03730d98c6020865dfee44c0d74d0b71cb43bd00ce44a9a43ae0f",
+          "label": "retain_default_predictor_geometry"
+        },
+        {
+          "after_sha256": "98e7a60272ce07700a6e2c5a6903eac3583a8e467e73f334b0bea65878d92fe5",
+          "before_sha256": "471aacefdf3b55508e45817ac38c4c3d1117149dbacba4a48f3b9ed7b3a77f63",
+          "label": "tag_committed_training"
+        },
+        {
+          "after_sha256": "b7ad33b5d2fa46713e21fb0c8824671e4f46294c78936ab85fcc2d5bdb2a6a36",
+          "before_sha256": "8350ea2d55cb7ed01de499b8a799945a8153a6294043a43b90fe3f11eebb2a6e",
+          "label": "assert_current_domain"
+        }
+      ]
+    },
+    {
+      "derived": "cores/cpu15/rtl/closure/cpu15_closure_core.sv",
+      "derived_sha256": "6ca88a1bdd5be345e055b50a01ec37b175e93ff132ce37e502901c7819a8487e",
+      "exact_transform": true,
+      "original": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_core.sv",
+      "original_sha256": "bc0d0b269f7a4f506d24aebe6b480dc58cb2ffcca3a013cf1e4d58027fe12835",
+      "reviewed_transformations": [
+        {
+          "after_sha256": "978f9898a66ec97fdca892eb7f469cd7e272e3ee2614046a7296898eee6e8b4a",
+          "before_sha256": "04fb14234fddf234c38e161f5f225487251e1264db79055968d9e34956916b23",
+          "label": "name_and_document_policy"
+        },
+        {
+          "after_sha256": "b73a9218503fa5274e5ff6f0ed51aca16895d77cc8510813657c96e2c8ca300a",
+          "before_sha256": "e389d2d248a74c946a3e7915ecf4a9e5c8665a9fd13eadf6a5f94f67f52884ba",
+          "label": "retain_predictor_defaults"
+        },
+        {
+          "after_sha256": "b51c684f11e6bc9329c175cd1445f069ddb7b04d99beb4a8fe43ef59ac04dc6a",
+          "before_sha256": "b605fc3682c63a2c9d20e9b0c65621ba7b56623d5b2d6e3cdfc405dc492b46ff",
+          "label": "export_policy"
+        },
+        {
+          "after_sha256": "969f339d863387f340b7e8957f8ab10f019e961f2b0cc483f9796755ce4548de",
+          "before_sha256": "cfe2fe9d12888cea224e3eb07e43901d05fe2ceabc2160c9a9e8c728e3f4a3cb",
+          "label": "expose_existing_counters"
+        },
+        {
+          "after_sha256": "1dfeee5891e421f98786f26c50446a0ed6142878b690cf19a2c2bad46136ffec",
+          "before_sha256": "b056775c7986b827e6eee204f545d0ebc80a080b477bd0402db09e2f9c42dd2f",
+          "label": "flush_on_committed_policy_change"
+        },
+        {
+          "after_sha256": "2c5d0d379a215f6b29759a514a9d1c04b8abc5db1d0084a023f4fcfcfbe7eb3a",
+          "before_sha256": "42a26b7724a92bf5f3b332df956ab8ddf8d7899a0497cdba4dd88f55e896fd57",
+          "label": "select_policy_backend"
+        },
+        {
+          "after_sha256": "33e0802ad853d76a459d7777d3cdc4843a5e5a33a0cc4bf4eb5675d0bb9c0881",
+          "before_sha256": "af0c988bdd24f1b8fc6246a00c3c9ff12a314f71365d6e3fd5879f35549e0ce1",
+          "label": "gate_value_prediction_and_pass_domain"
+        },
+        {
+          "after_sha256": "ffc48c12905357cd9254e92266bcb152d6bc45a318a5ec99b7d1d31d83ddadaf",
+          "before_sha256": "e36d6dcb8f69d2a136e2ded6753d5f6ae3529930b9a2bf5b484017eb8725c209",
+          "label": "select_policy_service"
+        },
+        {
+          "after_sha256": "76ace40218d5450bb373fd199cba2a3c5dee8886b3e9c9972b2e16716d66bb6f",
+          "before_sha256": "4b06627ff28d78814edaeb9cf78fed433951d280a40256b3d874f55dbb0e4878",
+          "label": "gate_runahead_entry"
+        },
+        {
+          "after_sha256": "abf6a89b96ffe8f107a2430fbec297f93e30e7b89bd18274d36d054a61c652bd",
+          "before_sha256": "810f739983f2a66a7a89ea01dd5c8a444262b5e4f4f18637a29f89400ac655f0",
+          "label": "cancel_runahead_on_disable"
+        },
+        {
+          "after_sha256": "34b6f4dfded10f40eb0bb6321499bc6665c7127d795cdb282e7bcd4b13c6559b",
+          "before_sha256": "e13e7ecd07f4aa0a64155c61fe6e92e526999a7f936b318cb93525a9f3d6518e",
+          "label": "select_disjoint_owner_adapter"
+        }
+      ]
+    },
+    {
+      "derived": "cores/cpu15/rtl/closure/cpu15_closure_adapter.sv",
+      "derived_sha256": "859e42e0cb946c8059f318d5456a3ae340a23631989910391cc189d334ba6d2f",
+      "exact_transform": true,
+      "original": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_adapter.sv",
+      "original_sha256": "cff6b9c8573948aa4b90867efd52ed554eefab324a653a64569f2f2acade419e",
+      "reviewed_transformations": [
+        {
+          "after_sha256": "ea6034cee199614c1d9d4f613e371d82f455925bc3730183d87b162fe1348e4e",
+          "before_sha256": "88b5e477d91c7a2cd6bcf21302a8fb61f2cbe94cdfc5fa08c7aec362f0399ea2",
+          "label": "update_scope_comment"
+        },
+        {
+          "after_sha256": "1ea3c06fcdb40e6622ec8a60be2712897ff04a892229ec18b63ec9fa6f08d094",
+          "before_sha256": "5f82745a31fca9f3a2daab63c1da9ef1d972076dd0f414c6515d114d71fbaa49",
+          "label": "rename_module"
+        },
+        {
+          "after_sha256": "82511eae0a2afa7936cd1fde34b6c3d0677259aecf6b43acca76df4610258182",
+          "before_sha256": "7d859ced6ad1e47a9a9153996fe2392b30015be4999781a900e5564c03502852",
+          "label": "embed_normal_owner_in_disjoint_generation_namespace"
+        },
+        {
+          "after_sha256": "a9f7c757ee19deda1cb9f9eb3e50dd60e5db24146262ca1297a4b8fcfa22120b",
+          "before_sha256": "a9e5391efc3f30c42e39c647e67f4e0fd6c7cfe6943d539771c53317ec15c41c",
+          "label": "allow_domains_while_asserting_exploration_namespace"
+        }
+      ]
+    }
+  ],
+  "policy_wrapper": {
+    "path": "cores/cpu15/rtl/closure/cpu15_policy_csr.sv",
+    "premises": {
+      "committed_machine_control": "b2298cf47c9bf789751fc6ed800075e8f85cc8ff33446f5a0dbbcbfe3c97f5a5",
+      "guarded_update": "0391bfb430c2e8d19245c1e95b87479863ffac3543708273b4a1fb52327994f1",
+      "reset_policy": "b71224719e6e44aefdd28c4bf7cb103f3e8ab7cc0586ead2ba7da454ba953f33",
+      "standard_csr_commit": "0a2910d1186c8b4c7911f5a4b621796dbf9b128ec15a9e8ac3811dcaa779e055",
+      "standard_csr_data": "b3e879e8924f16d2fd991354b4d5a10ff43dfe37edd558c6a263603a841fd13a",
+      "standard_csr_reads": "e4ba1446a1919414cf8bb0925ea5e4628f93706f55d6ce506f43cd489d18999c",
+      "standard_csr_result": "6253ac79406879db8abb9bf720814de32bfe9c8962083652818e4ca5bf26d9eb"
+    },
+    "sha256": "db66221223b773f92821569f8d62770943d53bb03f3ed26df2f5fccd8b3274ef"
+  },
+  "prior_certificate": {
+    "path": "cores/cpu15/verification/wave3/evidence.json",
+    "sha256": "4252348d7633676df562f6da4cb74506ebc6596cbb6f4feb16a0d18497e44276"
+  },
+  "schema_version": 1,
+  "scope": "reviewed_source_correspondence",
+  "script_sha256": "79e6c5abe3962181a852a8e55daff993646ccf93a87c8d6066c06fd8ea3b5c57",
+  "specialization": {
+    "control": 3,
+    "custom_csr_accesses": "none",
+    "domain": 0,
+    "other_parameters": "identical_to_the_reused_archived_profile",
+    "vp_entries": 16,
+    "vp_threshold": 2
+  },
+  "status": "pass",
+  "whole_core_formal_equivalence": false
+}

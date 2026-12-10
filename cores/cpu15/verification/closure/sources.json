@@ -1,0 +1,1153 @@
+{
+  "schema_version": 1,
+  "cpu": 15,
+  "scope": "additive_cpu15_requirement_evidence",
+  "stage_graduation": "open",
+  "frozen_contracts": {
+    "cores/cpu15/verification/requirements.json": "f85603d5186940187ad157fe5c1a82df690711acbd4dbd90fe10b97ac8f04045",
+    "cores/cpu15/verification/stage-baseline.json": "a2d32afcffa1e2d3170d89d28f2662702f89a223a7f583022f334c99cbcb6c25",
+    "cores/cpu15/verification.md": "e3dffdaa2e13d2744bc776b13e4475f492b362e53f20113b4ff04bd4515021a0",
+    "cores/cpu15/README.md": "84690373104fa431b21293c8a98f0f804a9cafd2c8442ca5641af7a776f44b43"
+  },
+  "prior_qualification": {
+    "cores/cpu15/verification/wave3/evidence.json": "4252348d7633676df562f6da4cb74506ebc6596cbb6f4feb16a0d18497e44276",
+    "cores/cpu15/verification/wave3/evidence-run.zip": "99fd9caa77be8240c29e8795abd27cb8d3d51c269f9516d3fc7842ad01f110d9"
+  },
+  "evidence_inputs": [
+    "docs/cpu15-requirement-audit.md",
+    "cores/cpu15/rtl/closure/policy-contract.md",
+    "cores/cpu15/verification/closure/README.md",
+    "CPU15.md",
+    "tools/cpu15-archived-summary.py",
+    "docs/cpu15-archived-measurements.md",
+    "cores/cpu15/verification/closure/archived-measurements.json",
+    "cores/cpu15/verification/closure/Makefile",
+    ".github/workflows/cpu15-closure.yml",
+    "cores/cpu15/verification/closure/test_evidence.py",
+    "tools/cpu15-source-correspondence.py",
+    "docs/cpu15-source-correspondence.md",
+    "cores/cpu15/verification/closure/source-correspondence.json"
+  ],
+  "builds": {
+    "consumers-6": {
+      "top": "cpu15_closure_consumers_tb",
+      "source_set": {
+        "manifest": "cores/cpu15/verification/wave3/sources.json",
+        "build": "inherited-prediction-6",
+        "remove": [
+          "cores/cpu15/verification/wave2/cpu15_wave2_cov_pkg.sv",
+          "cores/cpu15/verification/wave3/cpu15_runahead_inherited_prediction_tb.sv"
+        ],
+        "append": [
+          "cores/cpu15/rtl/closure/cpu15_policy_csr.sv",
+          "cores/cpu15/rtl/closure/cpu15_closure_service.sv",
+          "cores/cpu15/rtl/closure/cpu15_closure_prediction_control.sv",
+          "cores/cpu15/rtl/closure/cpu15_closure_backend.sv",
+          "cores/cpu15/rtl/closure/cpu15_closure_adapter.sv",
+          "cores/cpu15/rtl/closure/cpu15_closure_core.sv",
+          "cores/cpu15/verification/closure/cpu15_closure_consumers_tb.sv"
+        ]
+      },
+      "parameters": {
+        "WIDTH": 6,
+        "ENTRIES": 16
+      },
+      "begin": "CPU15_CONSUMERS_BEGIN",
+      "begin_fields": {
+        "width": 6
+      },
+      "pass": "CPU15_CONSUMERS_PASS",
+      "metrics": [
+        "cases",
+        "cells",
+        "checks",
+        "cycles",
+        "records",
+        "comparisons",
+        "predictions",
+        "validations",
+        "replays",
+        "captures",
+        "early",
+        "late",
+        "canceled",
+        "writes",
+        "coherent"
+      ],
+      "exact": {
+        "cases": 24,
+        "cells": 12,
+        "predictions": 12,
+        "validations": 12,
+        "replays": 6
+      },
+      "minimum": {
+        "checks": 1000,
+        "cycles": 100,
+        "records": 100,
+        "comparisons": 100,
+        "captures": 4,
+        "early": 4,
+        "late": 4,
+        "canceled": 4,
+        "writes": 1,
+        "coherent": 1
+      },
+      "coverage_sources": [
+        "cores/cpu15/verification/closure/cpu15_closure_consumers_tb.sv"
+      ],
+      "coverage": {
+        "ordinary": 20,
+        "illegal": 0,
+        "ignored": 3
+      },
+      "checker_sources": [
+        "cores/cpu15/verification/closure/cpu15_closure_consumers_tb.sv"
+      ]
+    },
+    "policy-csr-8-1": {
+      "top": "policy_csr_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu15/rtl/cpu15_value_predictor.sv",
+        "cores/cpu15/rtl/closure/cpu15_policy_csr.sv",
+        "cores/cpu15/verification/closure/policy_csr_tb.sv"
+      ],
+      "parameters": {
+        "VP_ENTRIES": 8,
+        "VP_THRESHOLD": 1
+      },
+      "begin": "CPU15_CLOSURE_POLICY_CSR_BEGIN",
+      "begin_fields": {
+        "entries": 8,
+        "threshold": 1
+      },
+      "pass": "CPU15_CLOSURE_POLICY_CSR_PASS",
+      "metrics": [
+        "seed",
+        "cases",
+        "checks",
+        "cycles",
+        "machine_writes",
+        "denied_accesses",
+        "counter_reads",
+        "flushes",
+        "predictions",
+        "trained"
+      ],
+      "exact": {
+        "cases": 104,
+        "machine_writes": 6,
+        "denied_accesses": 68,
+        "counter_reads": 12,
+        "flushes": 6
+      },
+      "minimum": {
+        "checks": 350,
+        "cycles": 100,
+        "predictions": 3,
+        "trained": 16
+      },
+      "checker_sources": [
+        "cores/cpu15/verification/closure/policy_csr_tb.sv"
+      ]
+    },
+    "policy-csr-16-2": {
+      "top": "policy_csr_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu15/rtl/cpu15_value_predictor.sv",
+        "cores/cpu15/rtl/closure/cpu15_policy_csr.sv",
+        "cores/cpu15/verification/closure/policy_csr_tb.sv"
+      ],
+      "parameters": {
+        "VP_ENTRIES": 16,
+        "VP_THRESHOLD": 2
+      },
+      "begin": "CPU15_CLOSURE_POLICY_CSR_BEGIN",
+      "begin_fields": {
+        "entries": 16,
+        "threshold": 2
+      },
+      "pass": "CPU15_CLOSURE_POLICY_CSR_PASS",
+      "metrics": [
+        "seed",
+        "cases",
+        "checks",
+        "cycles",
+        "machine_writes",
+        "denied_accesses",
+        "counter_reads",
+        "flushes",
+        "predictions",
+        "trained"
+      ],
+      "exact": {
+        "cases": 104,
+        "machine_writes": 6,
+        "denied_accesses": 68,
+        "counter_reads": 12,
+        "flushes": 6
+      },
+      "minimum": {
+        "checks": 350,
+        "cycles": 100,
+        "predictions": 3,
+        "trained": 16
+      },
+      "checker_sources": [
+        "cores/cpu15/verification/closure/policy_csr_tb.sv"
+      ]
+    },
+    "policy-csr-32-3": {
+      "top": "policy_csr_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu15/rtl/cpu15_value_predictor.sv",
+        "cores/cpu15/rtl/closure/cpu15_policy_csr.sv",
+        "cores/cpu15/verification/closure/policy_csr_tb.sv"
+      ],
+      "parameters": {
+        "VP_ENTRIES": 32,
+        "VP_THRESHOLD": 3
+      },
+      "begin": "CPU15_CLOSURE_POLICY_CSR_BEGIN",
+      "begin_fields": {
+        "entries": 32,
+        "threshold": 3
+      },
+      "pass": "CPU15_CLOSURE_POLICY_CSR_PASS",
+      "metrics": [
+        "seed",
+        "cases",
+        "checks",
+        "cycles",
+        "machine_writes",
+        "denied_accesses",
+        "counter_reads",
+        "flushes",
+        "predictions",
+        "trained"
+      ],
+      "exact": {
+        "cases": 104,
+        "machine_writes": 6,
+        "denied_accesses": 68,
+        "counter_reads": 12,
+        "flushes": 6
+      },
+      "minimum": {
+        "checks": 350,
+        "cycles": 100,
+        "predictions": 3,
+        "trained": 16
+      },
+      "checker_sources": [
+        "cores/cpu15/verification/closure/policy_csr_tb.sv"
+      ]
+    },
+    "policy-csr-privilege": {
+      "base": "policy-csr-16-2",
+      "mutation": {
+        "source": "cores/cpu15/rtl/closure/cpu15_policy_csr.sv",
+        "old": "state_o.privilege!=PRIV_M||(custom_counter&&write_i)",
+        "new": "(custom_counter&&write_i)",
+        "fatal_id": "CPU15_CLOSURE_POLICY_CSR CSR privilege/read-only decision differs from policy"
+      }
+    },
+    "policy-csr-commit": {
+      "base": "policy-csr-16-2",
+      "mutation": {
+        "source": "cores/cpu15/rtl/closure/cpu15_policy_csr.sv",
+        "old": "&&write_i&&commit_i&&!custom_denied",
+        "new": "&&write_i&&!custom_denied",
+        "fatal_id": "CPU15_CLOSURE_POLICY_CSR flush event is not exactly accepted policy write"
+      }
+    },
+    "policy-core": {
+      "top": "policy_core_tb",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu14/rtl/cpu14_frontend.sv",
+        "cores/cpu14/rtl/cpu14_reset_guard.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu14/rtl/cpu14_qualified_core.sv",
+        "cores/cpu15/rtl/integrated/cpu15_integration_pkg.sv",
+        "cores/cpu15/rtl/cpu15_value_predictor.sv",
+        "cores/cpu15/rtl/cpu15_value_tracker.sv",
+        "cores/cpu15/rtl/integrated/cpu15_prediction_control.sv",
+        "cores/cpu15/rtl/integrated/cpu15_operand_fabric.sv",
+        "cores/cpu15/rtl/integrated/cpu15_backend.sv",
+        "cores/cpu15/rtl/integrated/cpu15_lsq.sv",
+        "cores/cpu15/rtl/integrated/cpu15_memory_pipeline.sv",
+        "cores/cpu15/rtl/integrated/cpu15_core.sv",
+        "cores/cpu15/rtl/runahead/cpu15_runahead_controller.sv",
+        "cores/cpu15/rtl/runahead/cpu15_runahead_credits.sv",
+        "cores/cpu15/rtl/runahead/cpu15_runahead_temp_store.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_system_pkg.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_integration_pkg.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_operand_map.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_engine.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_adapter.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_guard.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_operand_fabric.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_backend.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_dcache.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_core.sv",
+        "cores/cpu15/rtl/closure/cpu15_policy_csr.sv",
+        "cores/cpu15/rtl/closure/cpu15_closure_service.sv",
+        "cores/cpu15/rtl/closure/cpu15_closure_prediction_control.sv",
+        "cores/cpu15/rtl/closure/cpu15_closure_backend.sv",
+        "cores/cpu15/rtl/closure/cpu15_closure_adapter.sv",
+        "cores/cpu15/rtl/closure/cpu15_closure_core.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu05/tb/cpu05_ref_pkg.sv",
+        "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+        "cores/cpu15/verification/closure/policy_core_tb.sv"
+      ],
+      "parameters": {
+        "WIDTH": 6,
+        "ENTRIES": 16,
+        "VP_ENTRIES": 16,
+        "VP_THRESHOLD": 2
+      },
+      "begin": "CPU15_CLOSURE_POLICY_BEGIN",
+      "begin_fields": {
+        "width": 6,
+        "entries": 16,
+        "threshold": 2
+      },
+      "pass": "CPU15_CLOSURE_POLICY_PASS",
+      "metrics": [
+        "seed",
+        "cases",
+        "checks",
+        "cycles",
+        "records",
+        "policy_writes",
+        "counter_reads",
+        "predictions",
+        "uses",
+        "validations",
+        "trains",
+        "physical_writes",
+        "ra_gate_cycles"
+      ],
+      "exact": {
+        "cases": 6,
+        "policy_writes": 12,
+        "counter_reads": 6,
+        "trains": 20,
+        "physical_writes": 60,
+        "ra_gate_cycles": 300
+      },
+      "minimum": {
+        "predictions": 4,
+        "uses": 4,
+        "validations": 4,
+        "records": 200,
+        "checks": 1000,
+        "cycles": 1000
+      },
+      "checker_sources": [
+        "cores/cpu15/verification/closure/policy_core_tb.sv"
+      ]
+    },
+    "reset-matrix": {
+      "top": "cpu15_runahead_reset_matrix_tb",
+      "source_set": {
+        "manifest": "cores/cpu15/verification/wave3/sources.json",
+        "build": "runahead-reset",
+        "remove": [
+          "cores/cpu15/verification/wave3/cpu15_wave3_cov_pkg.sv",
+          "cores/cpu15/verification/wave3/cpu15_reset_cov_pkg.sv",
+          "cores/cpu15/verification/wave3/cpu15_runahead_reset_tb.sv"
+        ],
+        "append": [
+          "cores/cpu15/rtl/closure/cpu15_policy_csr.sv",
+          "cores/cpu15/rtl/closure/cpu15_closure_service.sv",
+          "cores/cpu15/rtl/closure/cpu15_closure_prediction_control.sv",
+          "cores/cpu15/rtl/closure/cpu15_closure_backend.sv",
+          "cores/cpu15/rtl/closure/cpu15_closure_adapter.sv",
+          "cores/cpu15/rtl/closure/cpu15_closure_core.sv",
+          "cores/cpu15/verification/closure/cpu15_runahead_reset_matrix_tb.sv"
+        ]
+      },
+      "parameters": {},
+      "begin": "CPU15_CLOSURE_RESET_BEGIN",
+      "begin_fields": {
+        "width": 6
+      },
+      "pass": "CPU15_CLOSURE_RESET_PASS",
+      "metrics": [
+        "case",
+        "resets",
+        "cycles",
+        "checks",
+        "architectural_records",
+        "before_records",
+        "after_records",
+        "physical_reads",
+        "physical_writes",
+        "coherent_stores",
+        "entries",
+        "captures",
+        "acknowledgements",
+        "restores",
+        "pseudo",
+        "prefetch_admissions",
+        "canceled_prefetches",
+        "held_reset_cycles",
+        "reset_wait_cycles",
+        "late_responses",
+        "pending_at_reset",
+        "state",
+        "case_hit",
+        "domain",
+        "domain_writes",
+        "domain_entries"
+      ],
+      "exact": {
+        "resets": 2,
+        "after_records": 39,
+        "case_hit": 1
+      },
+      "minimum": {
+        "cycles": 1,
+        "checks": 1000,
+        "architectural_records": 39,
+        "physical_reads": 1,
+        "physical_writes": 1,
+        "coherent_stores": 1
+      },
+      "coverage_sources": [
+        "cores/cpu15/verification/closure/cpu15_runahead_reset_matrix_tb.sv"
+      ],
+      "coverage": {
+        "ordinary": 11,
+        "illegal": 1
+      },
+      "checker_sources": [
+        "cores/cpu15/verification/closure/cpu15_runahead_reset_matrix_tb.sv"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "name": "consumers-6-seed-1",
+      "build": "consumers-6",
+      "seed": 1
+    },
+    {
+      "name": "consumers-6-seed-42",
+      "build": "consumers-6",
+      "seed": 42
+    },
+    {
+      "name": "policy-csr-8-1-seed-1",
+      "build": "policy-csr-8-1",
+      "seed": 1
+    },
+    {
+      "name": "policy-csr-8-1-seed-42",
+      "build": "policy-csr-8-1",
+      "seed": 42
+    },
+    {
+      "name": "policy-csr-16-2-seed-1",
+      "build": "policy-csr-16-2",
+      "seed": 1
+    },
+    {
+      "name": "policy-csr-16-2-seed-42",
+      "build": "policy-csr-16-2",
+      "seed": 42
+    },
+    {
+      "name": "policy-csr-32-3-seed-1",
+      "build": "policy-csr-32-3",
+      "seed": 1
+    },
+    {
+      "name": "policy-csr-32-3-seed-42",
+      "build": "policy-csr-32-3",
+      "seed": 42
+    },
+    {
+      "name": "policy-csr-privilege",
+      "build": "policy-csr-privilege",
+      "seed": 1,
+      "negative_kind": "rtl_mutation",
+      "fatal_id": "CPU15_CLOSURE_POLICY_CSR CSR privilege/read-only decision differs from policy"
+    },
+    {
+      "name": "policy-csr-commit",
+      "build": "policy-csr-commit",
+      "seed": 1,
+      "negative_kind": "rtl_mutation",
+      "fatal_id": "CPU15_CLOSURE_POLICY_CSR flush event is not exactly accepted policy write"
+    },
+    {
+      "name": "policy-core-seed-1",
+      "build": "policy-core",
+      "seed": 1
+    },
+    {
+      "name": "policy-core-seed-42",
+      "build": "policy-core",
+      "seed": 42
+    },
+    {
+      "name": "reset-matrix-case-0-seed-1",
+      "build": "reset-matrix",
+      "seed": 1,
+      "arguments": [
+        "+CASE=0"
+      ],
+      "begin_fields": {
+        "case": 0,
+        "target_state": 0,
+        "domain": 17
+      },
+      "exact": {
+        "case": 0,
+        "state": 0,
+        "domain": 17,
+        "domain_writes": 1,
+        "domain_entries": 0
+      }
+    },
+    {
+      "name": "reset-matrix-case-0-seed-42",
+      "build": "reset-matrix",
+      "seed": 42,
+      "arguments": [
+        "+CASE=0"
+      ],
+      "begin_fields": {
+        "case": 0,
+        "target_state": 0,
+        "domain": 65535
+      },
+      "exact": {
+        "case": 0,
+        "state": 0,
+        "domain": 65535,
+        "domain_writes": 1,
+        "domain_entries": 0
+      }
+    },
+    {
+      "name": "reset-matrix-case-1-seed-1",
+      "build": "reset-matrix",
+      "seed": 1,
+      "arguments": [
+        "+CASE=1"
+      ],
+      "begin_fields": {
+        "case": 1,
+        "target_state": 0,
+        "domain": 17
+      },
+      "exact": {
+        "case": 1,
+        "state": 0,
+        "domain": 17,
+        "domain_writes": 3,
+        "domain_entries": 0
+      },
+      "minimum": {
+        "late_responses": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-1-seed-42",
+      "build": "reset-matrix",
+      "seed": 42,
+      "arguments": [
+        "+CASE=1"
+      ],
+      "begin_fields": {
+        "case": 1,
+        "target_state": 0,
+        "domain": 65535
+      },
+      "exact": {
+        "case": 1,
+        "state": 0,
+        "domain": 65535,
+        "domain_writes": 3,
+        "domain_entries": 0
+      },
+      "minimum": {
+        "late_responses": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-2-seed-1",
+      "build": "reset-matrix",
+      "seed": 1,
+      "arguments": [
+        "+CASE=2"
+      ],
+      "begin_fields": {
+        "case": 2,
+        "target_state": 1,
+        "domain": 17
+      },
+      "exact": {
+        "case": 2,
+        "state": 1,
+        "domain": 17,
+        "domain_writes": 3,
+        "domain_entries": 2
+      },
+      "minimum": {
+        "late_responses": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-2-seed-42",
+      "build": "reset-matrix",
+      "seed": 42,
+      "arguments": [
+        "+CASE=2"
+      ],
+      "begin_fields": {
+        "case": 2,
+        "target_state": 1,
+        "domain": 65535
+      },
+      "exact": {
+        "case": 2,
+        "state": 1,
+        "domain": 65535,
+        "domain_writes": 3,
+        "domain_entries": 2
+      },
+      "minimum": {
+        "late_responses": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-3-seed-1",
+      "build": "reset-matrix",
+      "seed": 1,
+      "arguments": [
+        "+CASE=3"
+      ],
+      "begin_fields": {
+        "case": 3,
+        "target_state": 2,
+        "domain": 17
+      },
+      "exact": {
+        "case": 3,
+        "state": 2,
+        "domain": 17,
+        "domain_writes": 3,
+        "domain_entries": 2
+      },
+      "minimum": {
+        "late_responses": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-3-seed-42",
+      "build": "reset-matrix",
+      "seed": 42,
+      "arguments": [
+        "+CASE=3"
+      ],
+      "begin_fields": {
+        "case": 3,
+        "target_state": 2,
+        "domain": 65535
+      },
+      "exact": {
+        "case": 3,
+        "state": 2,
+        "domain": 65535,
+        "domain_writes": 3,
+        "domain_entries": 2
+      },
+      "minimum": {
+        "late_responses": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-4-seed-1",
+      "build": "reset-matrix",
+      "seed": 1,
+      "arguments": [
+        "+CASE=4"
+      ],
+      "begin_fields": {
+        "case": 4,
+        "target_state": 2,
+        "domain": 17
+      },
+      "exact": {
+        "case": 4,
+        "state": 2,
+        "domain": 17,
+        "domain_writes": 3,
+        "domain_entries": 2
+      },
+      "minimum": {
+        "late_responses": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-4-seed-42",
+      "build": "reset-matrix",
+      "seed": 42,
+      "arguments": [
+        "+CASE=4"
+      ],
+      "begin_fields": {
+        "case": 4,
+        "target_state": 2,
+        "domain": 65535
+      },
+      "exact": {
+        "case": 4,
+        "state": 2,
+        "domain": 65535,
+        "domain_writes": 3,
+        "domain_entries": 2
+      },
+      "minimum": {
+        "late_responses": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-5-seed-1",
+      "build": "reset-matrix",
+      "seed": 1,
+      "arguments": [
+        "+CASE=5"
+      ],
+      "begin_fields": {
+        "case": 5,
+        "target_state": 3,
+        "domain": 17
+      },
+      "exact": {
+        "case": 5,
+        "state": 3,
+        "domain": 17,
+        "domain_writes": 3,
+        "domain_entries": 2
+      },
+      "minimum": {
+        "late_responses": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-5-seed-42",
+      "build": "reset-matrix",
+      "seed": 42,
+      "arguments": [
+        "+CASE=5"
+      ],
+      "begin_fields": {
+        "case": 5,
+        "target_state": 3,
+        "domain": 65535
+      },
+      "exact": {
+        "case": 5,
+        "state": 3,
+        "domain": 65535,
+        "domain_writes": 3,
+        "domain_entries": 2
+      },
+      "minimum": {
+        "late_responses": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-6-seed-1",
+      "build": "reset-matrix",
+      "seed": 1,
+      "arguments": [
+        "+CASE=6"
+      ],
+      "begin_fields": {
+        "case": 6,
+        "target_state": 3,
+        "domain": 17
+      },
+      "exact": {
+        "case": 6,
+        "state": 3,
+        "domain": 17,
+        "domain_writes": 3,
+        "domain_entries": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-6-seed-42",
+      "build": "reset-matrix",
+      "seed": 42,
+      "arguments": [
+        "+CASE=6"
+      ],
+      "begin_fields": {
+        "case": 6,
+        "target_state": 3,
+        "domain": 65535
+      },
+      "exact": {
+        "case": 6,
+        "state": 3,
+        "domain": 65535,
+        "domain_writes": 3,
+        "domain_entries": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-7-seed-1",
+      "build": "reset-matrix",
+      "seed": 1,
+      "arguments": [
+        "+CASE=7"
+      ],
+      "begin_fields": {
+        "case": 7,
+        "target_state": 4,
+        "domain": 17
+      },
+      "exact": {
+        "case": 7,
+        "state": 4,
+        "domain": 17,
+        "domain_writes": 3,
+        "domain_entries": 2
+      },
+      "minimum": {
+        "late_responses": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-7-seed-42",
+      "build": "reset-matrix",
+      "seed": 42,
+      "arguments": [
+        "+CASE=7"
+      ],
+      "begin_fields": {
+        "case": 7,
+        "target_state": 4,
+        "domain": 65535
+      },
+      "exact": {
+        "case": 7,
+        "state": 4,
+        "domain": 65535,
+        "domain_writes": 3,
+        "domain_entries": 2
+      },
+      "minimum": {
+        "late_responses": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-8-seed-1",
+      "build": "reset-matrix",
+      "seed": 1,
+      "arguments": [
+        "+CASE=8"
+      ],
+      "begin_fields": {
+        "case": 8,
+        "target_state": 4,
+        "domain": 17
+      },
+      "exact": {
+        "case": 8,
+        "state": 4,
+        "domain": 17,
+        "domain_writes": 3,
+        "domain_entries": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-8-seed-42",
+      "build": "reset-matrix",
+      "seed": 42,
+      "arguments": [
+        "+CASE=8"
+      ],
+      "begin_fields": {
+        "case": 8,
+        "target_state": 4,
+        "domain": 65535
+      },
+      "exact": {
+        "case": 8,
+        "state": 4,
+        "domain": 65535,
+        "domain_writes": 3,
+        "domain_entries": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-9-seed-1",
+      "build": "reset-matrix",
+      "seed": 1,
+      "arguments": [
+        "+CASE=9"
+      ],
+      "begin_fields": {
+        "case": 9,
+        "target_state": 1,
+        "domain": 17
+      },
+      "exact": {
+        "case": 9,
+        "state": 1,
+        "domain": 17,
+        "domain_writes": 3,
+        "domain_entries": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-9-seed-42",
+      "build": "reset-matrix",
+      "seed": 42,
+      "arguments": [
+        "+CASE=9"
+      ],
+      "begin_fields": {
+        "case": 9,
+        "target_state": 1,
+        "domain": 65535
+      },
+      "exact": {
+        "case": 9,
+        "state": 1,
+        "domain": 65535,
+        "domain_writes": 3,
+        "domain_entries": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-10-seed-1",
+      "build": "reset-matrix",
+      "seed": 1,
+      "arguments": [
+        "+CASE=10"
+      ],
+      "begin_fields": {
+        "case": 10,
+        "target_state": 2,
+        "domain": 17
+      },
+      "exact": {
+        "case": 10,
+        "state": 2,
+        "domain": 17,
+        "domain_writes": 3,
+        "domain_entries": 2
+      }
+    },
+    {
+      "name": "reset-matrix-case-10-seed-42",
+      "build": "reset-matrix",
+      "seed": 42,
+      "arguments": [
+        "+CASE=10"
+      ],
+      "begin_fields": {
+        "case": 10,
+        "target_state": 2,
+        "domain": 65535
+      },
+      "exact": {
+        "case": 10,
+        "state": 2,
+        "domain": 65535,
+        "domain_writes": 3,
+        "domain_entries": 2
+      }
+    },
+    {
+      "name": "reset-neg-checkpoint",
+      "build": "reset-matrix",
+      "seed": 1,
+      "arguments": [
+        "+CASE=4",
+        "+NEG_CHECKPOINT"
+      ],
+      "begin_fields": {
+        "case": 4,
+        "target_state": 2,
+        "domain": 17
+      },
+      "negative_kind": "checker_control",
+      "control_argument": "+NEG_CHECKPOINT",
+      "fatal_id": "CPU15_CLOSURE_RESET_ARCHITECTURAL_HOLD",
+      "exact": {
+        "domain": 17,
+        "domain_writes": 3,
+        "domain_entries": 2
+      }
+    },
+    {
+      "name": "reset-neg-terminal",
+      "build": "reset-matrix",
+      "seed": 1,
+      "arguments": [
+        "+CASE=4",
+        "+NEG_TERMINAL"
+      ],
+      "begin_fields": {
+        "case": 4,
+        "target_state": 2,
+        "domain": 17
+      },
+      "negative_kind": "checker_control",
+      "control_argument": "+NEG_TERMINAL",
+      "fatal_id": "CPU15_CLOSURE_RESET_TRANSPORT_RESPONSE",
+      "exact": {
+        "domain": 17,
+        "domain_writes": 3,
+        "domain_entries": 2
+      }
+    }
+  ],
+  "lint": [
+    {
+      "name": "policy-csr",
+      "top": "cpu15_policy_csr",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu15/rtl/closure/cpu15_policy_csr.sv"
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "closure-core-6",
+      "top": "cpu15_closure_core",
+      "sources": [
+        "cores/cpu05/rtl/cpu05_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu05/rtl/cpu05_fp_execute.sv",
+        "cores/cpu05/rtl/rv64c_decode.sv",
+        "cores/cpu05/rtl/rv64_execute.sv",
+        "cores/cpu05/rtl/cpu05_pmp.sv",
+        "cores/cpu05/rtl/cpu05_csr.sv",
+        "cores/cpu05/rtl/cpu05_mmu.sv",
+        "cores/cpu05/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu11/rtl/cpu11_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+        "cores/cpu13/rtl/cpu13_fusion_match.sv",
+        "cores/cpu13/rtl/cpu13_fused_execute.sv",
+        "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+        "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+        "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+        "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+        "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+        "cores/cpu11/rtl/cpu11_csr.sv",
+        "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+        "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+        "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+        "cores/cpu11/rtl/cpu11_dcache.sv",
+        "cores/cpu11/rtl/cpu11_service.sv",
+        "cores/cpu12/rtl/cpu12_pkg.sv",
+        "cores/cpu14/rtl/cpu14_predictor.sv",
+        "cores/cpu12/rtl/cpu12_aligner4.sv",
+        "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+        "cores/cpu13/rtl/cpu13_opcache.sv",
+        "cores/cpu14/rtl/cpu14_frontend.sv",
+        "cores/cpu14/rtl/cpu14_reset_guard.sv",
+        "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+        "cores/cpu14/rtl/cpu14_dtlb.sv",
+        "cores/cpu14/rtl/cpu14_qualified_core.sv",
+        "cores/cpu15/rtl/integrated/cpu15_integration_pkg.sv",
+        "cores/cpu15/rtl/cpu15_value_predictor.sv",
+        "cores/cpu15/rtl/cpu15_value_tracker.sv",
+        "cores/cpu15/rtl/integrated/cpu15_prediction_control.sv",
+        "cores/cpu15/rtl/integrated/cpu15_operand_fabric.sv",
+        "cores/cpu15/rtl/integrated/cpu15_backend.sv",
+        "cores/cpu15/rtl/integrated/cpu15_lsq.sv",
+        "cores/cpu15/rtl/integrated/cpu15_memory_pipeline.sv",
+        "cores/cpu15/rtl/integrated/cpu15_core.sv",
+        "cores/cpu15/rtl/runahead/cpu15_runahead_controller.sv",
+        "cores/cpu15/rtl/runahead/cpu15_runahead_credits.sv",
+        "cores/cpu15/rtl/runahead/cpu15_runahead_temp_store.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_system_pkg.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_integration_pkg.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_operand_map.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_engine.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_adapter.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_guard.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_operand_fabric.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_backend.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_dcache.sv",
+        "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_core.sv",
+        "cores/cpu15/rtl/closure/cpu15_policy_csr.sv",
+        "cores/cpu15/rtl/closure/cpu15_closure_service.sv",
+        "cores/cpu15/rtl/closure/cpu15_closure_prediction_control.sv",
+        "cores/cpu15/rtl/closure/cpu15_closure_backend.sv",
+        "cores/cpu15/rtl/closure/cpu15_closure_adapter.sv",
+        "cores/cpu15/rtl/closure/cpu15_closure_core.sv"
+      ],
+      "parameters": {
+        "WIDTH": 6,
+        "ENTRIES": 16
+      }
+    }
+  ]
+}

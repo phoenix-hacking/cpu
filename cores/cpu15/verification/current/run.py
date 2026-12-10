@@ -20,6 +20,10 @@ CAMPAIGNS = (
     ('adapter-pressure', 'actual_adapter_bounded_provider_pressure'),
     ('formal-adapter', 'bounded_actual_adapter_safety'),
     ('policy-completion', 'integrated_privileged_prediction_policy'),
+    ('confidence', 'integrated_confidence_capacity_threshold_matrix'),
+    ('policy-uvm', 'architectural_uvm_and_inherited_policy_core'),
+    ('policy-recovery', 'policy_core_warm_reset_and_prediction_ownership'),
+    ('evaluation', 'policy_core_workload_ablations_and_parameter_sweeps'),
 )
 
 def sha(path):
@@ -30,6 +34,8 @@ def load(path):
 
 def collect(execute=True):
     rows = []
+    if execute:
+        subprocess.run([sys.executable, str(BASE/'inherited/run.py'), 'validate'], cwd=ROOT, check=True)
     for directory, scope in CAMPAIGNS:
         base = BASE.parent / directory
         certificate, archive = base/'evidence.json', base/'evidence-run.zip'
@@ -56,11 +62,13 @@ def collect(execute=True):
     if any(row['status'] != 'open' or not row['remaining'] for row in remaining['requirements']):
         raise ValueError('A partial current campaign cannot close the original full-stage contract')
     protected = {str(p.relative_to(ROOT)):sha(p) for p in (
-        Path(__file__),BASE/'remaining.json',ROOT/'cores/cpu15/current.mk')}
+        Path(__file__),BASE/'remaining.json',BASE/'integration-boundaries.md',ROOT/'cores/cpu15/current.mk',
+        BASE/'inherited/run.py',BASE/'inherited/inventory.json',BASE/'inherited/README.md')}
     return {'schema_version':1, 'cpu':15, 'status':'pass',
             'scope':'current_finite_campaign_index', 'stage_graduation':'open',
             'verification_closure':'not_claimed', 'original_requirements_open':len(expected),
             'campaigns':rows, 'source_hashes':protected,
+            'inherited_obligation_inventory':'cores/cpu15/verification/current/inherited/inventory.json',
             'interpretation':'Every named campaign revalidated against its own current inputs. '
                 'Counts and scopes remain separate; this index is not a CPU correctness percentage or graduation.'}
 

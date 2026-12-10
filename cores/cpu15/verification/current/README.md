@@ -60,3 +60,7 @@ the actual prior software level. `make -f cores/cpu15/current.mk inventory`
 recomputes that read-only inventory. Both `report` and `validate` require it and
 bind its files. It supplies no new native execution credit and is not a
 thirteenth qualification campaign.
+
+That inventory describes the highest software actually executed in the retained
+corpus. It does not waive the original CPU15 plan's cumulative Linux/VM and
+assessment obligations; a preserved M/S/U synchronization test is not an OS boot.

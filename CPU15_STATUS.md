@@ -19,6 +19,12 @@ The confidence fault changes a saturating production counter into a wrapping cou
 
 The UVM/inherited campaign separately detects a copied-retirement observation fault with its independent UVM scoreboard and a compiled production fault that writes the policy CSR before retirement. Its validator rejects 23 semantic evidence corruptions. The recovery validator passes 17 checks, including rejection of 13 adversarial evidence corruptions. The evaluation validator rejects seven semantic corruptions and has passed relocation into a source-only checkout. Confidence has strict positive/negative parser controls. Native covergroups, independently checked event counters, architectural traces, and bounded proofs remain separate evidence types. Their totals are not a CPU coverage percentage.
 
+The [ordinary trigger-return matrix](cores/cpu15/verification/policy-trigger/README.md)
+also passes on the actual policy core at widths four and six. Across two
+seeds per width, all 64 cases pass with 3,904 architectural records and all
+62 ordinary native bins hit per run, with zero illegal hits. Its scope is
+ordinary trigger return; the remaining combined recovery products stay open.
+
 ## Preserved and renewed evidence
 
 The first seven campaigns below retain their exact earlier CPU15/component source scopes. The final policy campaign has been freshly rerun and republished against the parameterized production RTL. Evidence for an older top is not automatically promoted into coverage of the new policy core.
@@ -90,7 +96,7 @@ The remaining work is now concrete:
    original [verification plan](cores/cpu15/verification.md) remains binding;
    CPU5 reference boot and bare-metal CPU15 interrupts are prerequisites,
    not substitute results.
-3. **Close the remaining recovery and identity products.** These include reachable same-edge branch/value/trap/interrupt/trigger coincidences, complete ordinary trigger-return timing on the policy derivative, minimum-width exhaustion, epoch/counter lifetime and provider-certified transport recycling. Six observed local tuple reuses are finite witnesses, not an unbounded lifetime proof.
+3. **Close the remaining recovery and identity products.** These include reachable same-edge branch/value/trap/interrupt/trigger coincidences, composition of the now-qualified ordinary trigger-return matrix with other recovery states, minimum-width exhaustion, epoch/counter lifetime and provider-certified transport recycling. Six observed local tuple reuses are finite witnesses, not an unbounded lifetime proof.
 4. **Complete ordering, training, and service composition.** Resolve older-store/fence causes against ROB-head-only prediction admission; establish the required integrated squash/training-rejection controls; compose supported core/adapter/provider bounds and the remaining configuration products. Source exclusion arguments and bounded simulation are not exhaustive proofs.
 5. **Finish the original evaluation negatives and applicable event classes.** The new missing-validation fault detects bounded replay failure while a separate retirement barrier remains effective. The original specific retirement/visibility-failure negative and forced late/pollution/rejection products remain open. Physical timing, area and power are unmeasured.
 

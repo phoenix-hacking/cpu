@@ -1,0 +1,31 @@
+# Inherited single-hart full-core fixtures
+
+The native CPU14 inherited corpus is mapped to the **actual CPU15 policy core**
+through the same published adapter as the two-hart campaigns. The exact
+program, independent oracle, seed, feature settings, positive gates and named
+negative checker are retained. The log must identify one actual six-wide
+CPU15 policy hart running the declared centralized, banked, clustered or
+steered profile. The original source for the independent fixtures is unchanged.
+
+The CPU15 value-prediction and runahead features are disabled for this
+compatibility layer; CPU14-era operand promises, frontend prediction and
+fixture-selected features remain available. This is not the selective-replay
+qualification target. An inventory, build, or partial log earns no completed
+tier credit. Only a corresponding accepted evidence archive counts.
+
+```sh
+python3 tools/cpu15-inherited-core.py inventory
+# Run only an unvalidated tier. Existing receipts are revalidated, not rerun.
+python3 tools/cpu15-inherited-core.py run --tier context --jobs 3 --workers 3
+python3 tools/cpu15-inherited-core.py validate-archive --tier context
+```
+
+The `fast` and `inherited` tiers use the same binary but have distinct original
+outcome contracts. Runs retain both the original requirement IDs and the
+production CPU15 source hashes. The portable archives retain simulator logs
+and provenance; archive validation launches no simulator or proof runs.
+
+## Accepted results
+
+- [Capacity and decode-cache pressure](capacity-evidence.zip): eight positive
+  executions, two fixed seeds across all four delivery profiles.

@@ -29,3 +29,22 @@ the saved architectural CSR, not the page-table address or any guest memory.
 [Observations](vm-observations.log), [resolved kernel symbols](vm-symbols.txt),
 and the [Sv39 receipt](vm-receipt.json) bind this result to the original
 kernel-entry run. It does not qualify userspace or secondary-hart boot.
+
+## Reproduce the full-run fixture
+
+The [full kernel config](linux-smp.full.config) is the originally executed
+configuration with its local initramfs path replaced by a placeholder. The
+[build and resume recipe](reproduce-linux-smp.sh) takes pinned Linux 6.12.60
+and OpenSBI 1.6 source archives, builds the compact board, and creates a
+fresh local device-tree seed on the first build only. It refuses changed
+input bytes or a duplicate runner. It returns 75 after a bounded batch
+without a checked terminal result; use `resume` for a later batch.
+
+    bash cores/cpu15/verification/linux/platform/linux-smp/reproduce-linux-smp.sh build /path/to/linux-6.12.60.tar.xz /path/to/opensbi-v1.6.tar.gz /path/to/output
+    bash cores/cpu15/verification/linux/platform/linux-smp/reproduce-linux-smp.sh resume /path/to/output
+
+The independently rebuilt init `.text` matches the actual workload. The
+[host check](test-host-recipe.sh) verified exit 75, checkpoint-fragment
+receipt parsing, skipping a completed run, and rejection of changed
+inputs using a local stub. It does not assert a new native boot pass or
+byte-identical host builds. See the [host-only receipt](host-recipe-receipt.json).

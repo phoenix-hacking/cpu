@@ -113,3 +113,10 @@ drain and certified tag reuse on the actual CPU15 board within its defined
 provider contract. A 64-tag calibration crossed 125 epochs on hart 0 and
 checked final copy bytes with zero stale responses. This test does not
 establish default-limit OpenSBI HSM or Linux SMP.
+
+## Resumable simulation
+
+The [checkpoint runner](checkpoint/README.md) restores the actual CPU15
+board simulation in a new process with the exact same input identity.
+A saved/resumed bare-metal copy test matches uninterrupted execution at
+the same cycle and retirement counts. This is not Linux boot evidence.

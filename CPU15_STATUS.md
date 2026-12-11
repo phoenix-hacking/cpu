@@ -34,7 +34,7 @@ restoration. This evidence is distinct from Linux and the still-open
 broader recovery coincidences.
 
 The [same-cycle replay/branch check](cores/cpu15/verification/policy-age-priority/README.md)
-passed six scoped cases on the actual six-wide policy core. A younger
+passed six cases on six-wide and [six additional cases on four-wide](cores/cpu15/verification/policy-age-priority/width-four/README.md) actual policy cores. A younger
 dependent branch and older load replay competed on the same edge; the
 older inclusive replay won in every case. This does not qualify selective
 replay or other event coincidences.

@@ -60,3 +60,10 @@ and provenance; archive validation launches no simulator or proof runs.
   64 original positive executions passed against the preserved independent
   oracle on CPU15 policy RTL, across all four delivery profiles. This is
   separate from the fast regression and the CPU15 speculation-active suites.
+- [Eight-entry fetch queue, prefetch enabled](ablation-ftq8-pf1-ledger.json):
+  all 32 original executions passed across both seeds and all four delivery
+  profiles. The ledger pins the raw evidence archive. Verify it with
+  `python3 tools/cpu15-inherited-core.py validate-archive --tier ablation-ftq8-pf1`.
+
+See the [complete inherited compatibility scope](../INHERITED_COMPATIBILITY.md)
+for the exact aggregate and what it does not close.

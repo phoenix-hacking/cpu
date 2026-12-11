@@ -1,0 +1,4 @@
+platform-objs-y += platform.o
+FW_PAYLOAD=y
+FW_PAYLOAD_OFFSET=0x200000
+FW_PAYLOAD_FDT_OFFSET=0x2200000

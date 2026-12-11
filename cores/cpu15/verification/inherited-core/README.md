@@ -29,3 +29,7 @@ and provenance; archive validation launches no simulator or proof runs.
 
 - [Capacity and decode-cache pressure](capacity-evidence.zip): eight positive
   executions, two fixed seeds across all four delivery profiles.
+- [Translated instruction identity and fetch faults](context-evidence.zip):
+  eight positive executions and four exact stale-code checker negatives
+  across all four delivery profiles. Both Sv39 context and translated fetch
+  fault matrices use the original independent checker.

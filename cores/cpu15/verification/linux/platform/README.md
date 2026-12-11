@@ -49,3 +49,19 @@ verilator --binary --timing --assert -Wall -Wno-UNUSEDPARAM -Wno-UNUSEDSIGNAL \
 ```
 
 Neither test proves architectural interrupt delivery on a CPU15 hart.
+
+## Architectural machine-timer delivery
+
+An independent ROM on the real pair of CPU15 policy cores programs both hardware
+compares and checks the actual architectural machine timer interrupt. Each hart
+retired exactly one machine timer trap and wrote its own mailbox signature. Both
+compares were cleared at completion after 1,651 cycles. A deliberate wrong
+signature was rejected. This uses the centralized inherited compatibility
+profile, with value prediction/runahead disabled, and the CPU14 compatibility
+variant of the CPU13 SMP shell. It does not establish supervisor timer delivery
+on CPU15, CPU15 Linux userspace, or the final speculation-enabled profile.
+
+From the repository root run
+`bash cores/cpu15/verification/linux/platform/run-harts.sh`.
+See the [machine-timer result](hart-interrupt.json),
+[positive log](hart-interrupt.log), and [negative log](hart-interrupt-negative.log).

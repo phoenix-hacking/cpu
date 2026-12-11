@@ -26,3 +26,26 @@ The standalone run passed **86 checks**, including exact-deadline hart
 selection, distinct compares, partial writes, held responses and invalid
 accesses without side effects. See [the run log](timer.log). This is not yet a
 test through the CPU15 fabric or through architectural interrupt retirement.
+
+## Fabric boundary
+
+`cpu15_boot_timer_route` registers the owner of each outstanding response and
+passes non-timer memory requests on unchanged. The dedicated test drives
+both hart ports of the actual CPU6 fabric used in the CPU15 compatibility
+shell, without instantiating the cores. Its **38 checks** cover cross-hart
+compare writes, fabric-owned MSIP, rejected instruction reads to the timer,
+ROM bypass, and held responses. See [the result](timer-route.json) and
+[run log](timer-route.log).
+
+```sh
+m=cores/cpu15/verification/linux/platform
+verilator --binary --timing --assert -Wall -Wno-UNUSEDPARAM -Wno-UNUSEDSIGNAL \
+  -Wno-PINCONNECTEMPTY -j 3 --top-module cpu15_boot_timer_route_tb \
+  --Mdir /tmp/cpu15-boot-timer-route -o timer_route_tb \
+  cores/cpu05/rtl/{cpu05_pkg,cpu05_l2}.sv \
+  cores/cpu06/rtl/{cpu06_pkg,cpu06_l1,cpu06_fabric}.sv \
+  "$m"/cpu15_boot_timer{,_route,_route_tb}.sv
+/tmp/cpu15-boot-timer-route/timer_route_tb
+```
+
+Neither test proves architectural interrupt delivery on a CPU15 hart.

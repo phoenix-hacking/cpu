@@ -37,3 +37,9 @@ and provenance; archive validation launches no simulator or proof runs.
   eight positive executions and four exact collapsed-retirement checker
   negatives across all four delivery profiles. The original decode/fusion
   comparisons and independent retirement model are unchanged.
+- [Two-entry fetch queue, prefetch disabled](ablation-ftq2-pf0-ledger.json):
+  32 positive executions across two seeds, four delivery profiles, and four
+  fixture-selected fusion/op-cache combinations. The ledger pins the lossless
+  raw archive. To verify an archive copy, put it beside the ledger under
+  its recorded filename and run
+  `python3 tools/cpu15-inherited-core.py validate-archive --tier ablation-ftq2-pf0`.

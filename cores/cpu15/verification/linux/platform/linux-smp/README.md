@@ -17,3 +17,15 @@ The build identity commits to those input bytes without publishing raw data. The
 [checkpoint monitor](../checkpoint/cpu15_boot_linux_smp_tb.sv) separately requires
 kernel and init messages, Sv39 userspace retirement on both harts, and the
 [u-mode program](smp-init.S)'s affinity and shared-counter result for a full SMP pass.
+
+## Supervisor virtual memory
+
+The same boot-hart execution advanced to the linked kernel's high virtual
+addresses. Across two later checkpoints, that hart was in supervisor mode
+with the actual registered `satp.MODE` set to 8 (Sv39) and its supervisor
+retirement count increased by 18,410. The other hart was still in machine
+mode. The read-only observer decodes only the mode and privilege bits from
+the saved architectural CSR, not the page-table address or any guest memory.
+[Observations](vm-observations.log), [resolved kernel symbols](vm-symbols.txt),
+and the [Sv39 receipt](vm-receipt.json) bind this result to the original
+kernel-entry run. It does not qualify userspace or secondary-hart boot.

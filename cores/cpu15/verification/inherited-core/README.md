@@ -48,3 +48,7 @@ and provenance; archive validation launches no simulator or proof runs.
   fixture-selected fusion/op-cache combinations. The ledger pins the lossless
   raw archive. Validate the archive with
   `python3 tools/cpu15-inherited-core.py validate-archive --tier ablation-ftq2-pf1`.
+- [Full-core fast regression](fast-evidence.zip): all 64 positive executions,
+  preserving the original seed, delay, fusion and decoded-op-cache settings
+  and all four delivery profiles. The inherited-program tier remains
+  separate even though it shares the compiled DUT.

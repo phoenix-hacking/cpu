@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "cpu": 15,
+  "scope": "actual_adapter_finite_reserved_service",
+  "stage_graduation": "open",
+  "top": "cpu15_adapter_pressure_tb",
+  "slots": [1, 2, 4],
+  "seeds": [1, 42],
+  "sources": [
+    "cores/cpu05/rtl/cpu05_pkg.sv",
+    "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+    "cores/cpu15/rtl/integrated/cpu15_integration_pkg.sv",
+    "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_system_pkg.sv",
+    "cores/cpu15/rtl/runahead/cpu15_runahead_credits.sv",
+    "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_adapter.sv",
+    "cores/cpu15/verification/adapter-pressure/cpu15_adapter_pressure_tb.sv"
+  ],
+  "mutation": {
+    "source": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_adapter.sv",
+    "old": "else if(slots_q[0].valid&&!slots_q[0].sent)selection=0;",
+    "new": "else if(slots_q[0].valid&&!slots_q[0].sent)selection=-1;",
+    "fatal": "CPU15_AP_DEMAND_PROGRESS",
+    "slots": 4,
+    "cell": 0
+  }
+}

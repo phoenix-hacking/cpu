@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "cpu": 15,
+  "scope": "actual_explorer_poison_and_temporary_byte_products",
+  "stage_graduation": "open",
+  "top": "cpu15_explorer_completion_tb",
+  "sources": [
+    "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_integration_pkg.sv",
+    "cores/cpu15/rtl/runahead/cpu15_runahead_temp_store.sv",
+    "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_operand_map.sv",
+    "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_engine.sv",
+    "cores/cpu15/verification/wave3/cpu15_wave3_ref_pkg.sv",
+    "cores/cpu15/verification/explorer-completion/cpu15_explorer_completion_tb.sv"
+  ],
+  "seeds": [
+    1,
+    42
+  ],
+  "products": {
+    "poison": 84,
+    "memory": 15232,
+    "boundary": 8
+  },
+  "mutations": {
+    "source0_poison": {
+      "source": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_operand_map.sv",
+      "old": "result_poison_o=force_poison_i || source0_bad || source1_bad;",
+      "new": "result_poison_o=force_poison_i || source1_bad;",
+      "fatal": "CPU15_EC_POISON",
+      "fatal_cell": 0
+    },
+    "source1_poison": {
+      "source": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_operand_map.sv",
+      "old": "result_poison_o=force_poison_i || source0_bad || source1_bad;",
+      "new": "result_poison_o=force_poison_i || source0_bad;",
+      "fatal": "CPU15_EC_POISON",
+      "fatal_cell": 14
+    },
+    "unknown_temporary_byte": {
+      "source": "cores/cpu15/rtl/runahead/cpu15_runahead_temp_store.sv",
+      "old": "poison_d[index][offset]=store_poison_i[b];",
+      "new": "poison_d[index][offset]=1'b0;",
+      "fatal": "CPU15_EC_POISON",
+      "fatal_cell": 12
+    },
+    "evicted_alias_fallback": {
+      "source": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_engine.sv",
+      "old": "temporary_forward!='0||temporary_poison!='0||eviction_seen_q;",
+      "new": "temporary_forward!='0||temporary_poison!='0;",
+      "fatal": "CPU15_EC_PREFETCH",
+      "fatal_cell": 85
+    },
+    "signed_byte_extension": {
+      "source": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_engine.sv",
+      "old": "0:return {{56{value[7]}},value[7:0]};",
+      "new": "0:return {56'b0,value[7:0]};",
+      "fatal": "CPU15_EC_RESULT",
+      "fatal_cell": 116
+    },
+    "trigger_poison": {
+      "source": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_engine.sv",
+      "old": "map_alloc_poison=init_index_q!=0&&init_index_q==trigger_rd_q;",
+      "new": "map_alloc_poison=1'b0;",
+      "fatal": "CPU15_EC_POISON",
+      "fatal_cell": 0
+    }
+  }
+}

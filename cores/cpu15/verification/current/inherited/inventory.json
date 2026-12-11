@@ -1,0 +1,3014 @@
+{
+  "cpu": 15,
+  "delivery_profiles": [
+    {
+      "backend_compat_predictive_enable": 0,
+      "backend_compat_write_ports": 1,
+      "core_predictive_enable": 1,
+      "core_write_ports": 2,
+      "id": 0,
+      "local_latency": 1,
+      "mode": 0,
+      "name": "centralized",
+      "read_ports": 2,
+      "remote_latency": 2,
+      "remote_ports": 2,
+      "steering": 0
+    },
+    {
+      "backend_compat_predictive_enable": 0,
+      "backend_compat_write_ports": 1,
+      "core_predictive_enable": 1,
+      "core_write_ports": 2,
+      "id": 1,
+      "local_latency": 1,
+      "mode": 1,
+      "name": "banked",
+      "read_ports": 2,
+      "remote_latency": 2,
+      "remote_ports": 2,
+      "steering": 0
+    },
+    {
+      "backend_compat_predictive_enable": 0,
+      "backend_compat_write_ports": 1,
+      "core_predictive_enable": 1,
+      "core_write_ports": 2,
+      "id": 2,
+      "local_latency": 1,
+      "mode": 2,
+      "name": "clustered",
+      "read_ports": 2,
+      "remote_latency": 2,
+      "remote_ports": 2,
+      "steering": 0
+    },
+    {
+      "backend_compat_predictive_enable": 0,
+      "backend_compat_write_ports": 1,
+      "core_predictive_enable": 1,
+      "core_write_ports": 2,
+      "id": 3,
+      "local_latency": 1,
+      "mode": 2,
+      "name": "steered",
+      "read_ports": 2,
+      "remote_latency": 2,
+      "remote_ports": 2,
+      "steering": 1
+    }
+  ],
+  "executable_campaign": false,
+  "input_hashes": {
+    "cores/cpu05/rtl/cpu05_csr.sv": "60ce7dbeb73d8d36f8d879978331211581ce3dd136b7fc3b2bb7ec3019278690",
+    "cores/cpu05/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+    "cores/cpu05/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+    "cores/cpu05/rtl/cpu05_l2.sv": "ff8110c9923714ac4444afb87e64ed5561f55722e84f6eb7683ae334318222bd",
+    "cores/cpu05/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+    "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu05/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+    "cores/cpu05/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+    "cores/cpu05/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+    "cores/cpu05/tb/cpu05_program_pkg.sv": "453d982da1dead10c8628f1a25d7b20547defc726dd7c08b35ad9772244533ca",
+    "cores/cpu05/tb/cpu05_ref_pkg.sv": "3ceb717d21ba781e2e3a4572c3e6f0792b53c77ebdd89eacd2eedd99c94948bc",
+    "cores/cpu05/verification/generate-fp-vectors.py": "ae80ef81050117e8d1f05ab0238ea3bef8a4f7de25a735a4d895902f66a63977",
+    "cores/cpu05/verification/vectors/fp/SOFTFLOAT-LICENSE.txt": "145ea96b4a4a04a1a7738d2a2bf9e830f861971e69606187b018d9e8fc0b95c7",
+    "cores/cpu05/verification/vectors/fp/TESTFLOAT-LICENSE.txt": "862c7f1238c07addea5e7af00ae4a9b6e59150029091c4261c896bcdce02a059",
+    "cores/cpu05/verification/vectors/fp/f32_add.hex": "63dab1e461a1b2f51120c68a8b6e62f0203525248d2cddac7ef15e4df282979d",
+    "cores/cpu05/verification/vectors/fp/f32_div.hex": "0c8a1f0ee86d121fd06351912c370775925944959fb0d55d1fcefa4ea86a84ec",
+    "cores/cpu05/verification/vectors/fp/f32_eq.hex": "f2d96161191515da3a4ec02c162854d4ef93894cb9e3e72aabe6d87faa79bd67",
+    "cores/cpu05/verification/vectors/fp/f32_le.hex": "8d6f47380fc0eb5531924a9d6d4396738b389a996975dd4062c86b150763cf63",
+    "cores/cpu05/verification/vectors/fp/f32_lt.hex": "e18afe4e32f2e3e0c3e6851f7955f99ecdf6be9c28856681c6454e907d7ff80a",
+    "cores/cpu05/verification/vectors/fp/f32_mul.hex": "1e5e254e9220a58a41746630857481dec33b3157dbc5e45624f33c0e114255bb",
+    "cores/cpu05/verification/vectors/fp/f32_mulAdd.hex": "2042da8490d310991bef901700096da2c0132bd7de3fb1e4c18c448cc325e661",
+    "cores/cpu05/verification/vectors/fp/f32_sqrt.hex": "0c458001f5f4b65053817483f5799e7de04e34429823a0ce4c5f4fba13b29098",
+    "cores/cpu05/verification/vectors/fp/f32_sub.hex": "8871b2bb859df522a2b8e170a36092d7fc112102a383f4000847824c822f2933",
+    "cores/cpu05/verification/vectors/fp/f32_to_f64.hex": "f924100e2e9fed14d1eb47d8fe2503ae20b5669d6fc8e8943912b7e3c076542d",
+    "cores/cpu05/verification/vectors/fp/f32_to_i32.hex": "d4d79e10b967f16e4cc34a6128fde01ded6fa1af4c602509097ac2285a7c8633",
+    "cores/cpu05/verification/vectors/fp/f32_to_i64.hex": "58cea4ec3b5bfb4b25722340a94bd11e0a19c4c3ed8cdcfcd373ceae84027e8f",
+    "cores/cpu05/verification/vectors/fp/f32_to_ui32.hex": "e4d0e00379756cb23b8f39a98ff47158514a287a50bb8d786f596d2a19e42d95",
+    "cores/cpu05/verification/vectors/fp/f32_to_ui64.hex": "04705f4c2aebd28e863851fd54ff5ee450fe0a6b979aae25ca43e4623db0d3e3",
+    "cores/cpu05/verification/vectors/fp/f64_add.hex": "f081627d164ce0a60602f2410f8d7896ea69561d5a0f52e7240187159042ff06",
+    "cores/cpu05/verification/vectors/fp/f64_div.hex": "aa6f6b71e4ed08d4f107b40d5316091248cbfe2fd9ee9d5010c2496683f5e689",
+    "cores/cpu05/verification/vectors/fp/f64_eq.hex": "acc475f21df278e9bcda99b212b61bbb8a2ae59df923db1a87efb4ade5021e6b",
+    "cores/cpu05/verification/vectors/fp/f64_le.hex": "8e2c3d8c8a029c375d975d4592b4d45367e3e790fb3c5daf0d4fc990275376bd",
+    "cores/cpu05/verification/vectors/fp/f64_lt.hex": "2de630e96274f43481faea928b36f3b646a71e019621d4719b45f3b25b13697c",
+    "cores/cpu05/verification/vectors/fp/f64_mul.hex": "6e011f494166a618e9c295b3e04f2338c27333476187d56216db9cb0042e44fb",
+    "cores/cpu05/verification/vectors/fp/f64_mulAdd.hex": "128987d293d24d1ef4538a6cf6be280bfca6c885388f3f5787df60a3b006d574",
+    "cores/cpu05/verification/vectors/fp/f64_sqrt.hex": "a2e0158b4744791c47aade42425e63eb031b0b11c0a415a3849c3b823712e0ae",
+    "cores/cpu05/verification/vectors/fp/f64_sub.hex": "859b4132cc6b73466ff7a2bd737efac7a444172db2c8e5b9db53e8d23c8fb1e7",
+    "cores/cpu05/verification/vectors/fp/f64_to_f32.hex": "338b43dd2537ca938a38dff507d087315e46f7f26a5ec52d7fab922b7578dadb",
+    "cores/cpu05/verification/vectors/fp/f64_to_i32.hex": "6212a329aba98693a7ee6ea6d79cc72831aada1d451ee36befc8a24dbfaa0a82",
+    "cores/cpu05/verification/vectors/fp/f64_to_i64.hex": "a0493f6472088ce9da16ad7d52c3ef9ea2af03c03228fb673bee2f01adb26db2",
+    "cores/cpu05/verification/vectors/fp/f64_to_ui32.hex": "bf72b04ed3ffa4f99f75c61d4de242eb83ad5182abd88fa1b4960d2211e33584",
+    "cores/cpu05/verification/vectors/fp/f64_to_ui64.hex": "b07d7be0a3d74390e22fa3db66e1803723b6267b874067cbc5beb34e64d0a76d",
+    "cores/cpu05/verification/vectors/fp/i32_to_f32.hex": "4c7034a21efd64320b38bb7dbd2806046c26b89120bb2493690f9e09ca9437b6",
+    "cores/cpu05/verification/vectors/fp/i32_to_f64.hex": "ac44c278a34014eb12640096558df93014a5aee2be92e594906fec581b3c1982",
+    "cores/cpu05/verification/vectors/fp/i64_to_f32.hex": "c93b12accf6b491fe34d4afbe9bcb72e0df035f518e4245d53f365400e930772",
+    "cores/cpu05/verification/vectors/fp/i64_to_f64.hex": "ada946e61295b2ce8ac0ec1187ef3e0adfd9e1d2dd7f104efc233320e97cb665",
+    "cores/cpu05/verification/vectors/fp/index.txt": "04cffb335f087ec1b92300e5555ddd2cf5b98ee496b823ef20e999e63209c899",
+    "cores/cpu05/verification/vectors/fp/manifest.json": "69a8ee8befbbfb59c9d27f562dceaae5b92371f08ec95230563e4757addbaefe",
+    "cores/cpu05/verification/vectors/fp/ui32_to_f32.hex": "bcffbcf422684d03fdcc7824327c29965f62ea7f83ac359e73650cfade4a2883",
+    "cores/cpu05/verification/vectors/fp/ui32_to_f64.hex": "eae76e30cf4df90cd0e18d470a44a054a052c5eb4f1b698ccea328891bf4e06e",
+    "cores/cpu05/verification/vectors/fp/ui64_to_f32.hex": "806a7e10c393b864ed62a3e42557875d1067561b368960f1021e8ba16dc34c93",
+    "cores/cpu05/verification/vectors/fp/ui64_to_f64.hex": "cc3798db8b98afa4a43bcee0bea5965366eb59736a7b89fcda5f213534a8c0d7",
+    "cores/cpu06/rtl/cpu06_fabric.sv": "c25a4844546b81745a7e390a8a7393f910ab1e9808ab1ef320fb43cc4f11784f",
+    "cores/cpu06/rtl/cpu06_l1.sv": "1f5a5b304d636a16126c7fe19b967df4bb0fea5c60d561aea73816459c04ca83",
+    "cores/cpu06/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+    "cores/cpu06/tb/cpu06_program_pkg.sv": "ebf4e0e4eb8519103bcfa0e35ffcbc077f737688377df3cba68372ef4fd5c875",
+    "cores/cpu06/tb/cpu06_ref_pkg.sv": "71962944476c8aaa597b9d2f89d6b78014c9205e561ba5582441d293c272a1fe",
+    "cores/cpu06/validation.md": "a36ff0b227137071fa78cb2a135da1f5577bb9a962b84bcbfc5b5f24de735195",
+    "cores/cpu07/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+    "cores/cpu07/rtl/cpu07_predictor.sv": "8cfdf40cea414627bcc7025888fc40b2eefb7600964d33874b49c8613baf8178",
+    "cores/cpu08/rtl/cpu08_decode.sv": "1230a21f4e39d1d7a71f0f1d6ff1c3a224be7ef685299a4a51d5e294737da293",
+    "cores/cpu08/rtl/cpu08_execute_units.sv": "f853df9e27856d5e4b2767c4de3bbdd91a11895c5732df19f6e8b26a3e4e9385",
+    "cores/cpu08/rtl/cpu08_muldiv.sv": "92979f6f955273934c2926b33d0c0065b05059ded39ca80552d1b50a657c7186",
+    "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+    "cores/cpu08/tb/cpu08_program_pkg.sv": "a6c360ef816ba348e27b7bbaca91e7dc89a6bf8e7dbeda39fd71416b71c0c03d",
+    "cores/cpu11/rtl/cpu11_csr.sv": "574e14add3d74ec7dcb50ec738e15f6e01aeaef142983e645e4b157ade759d0b",
+    "cores/cpu11/rtl/cpu11_dcache.sv": "c17bd0c43a2f8fa1e04ab00b61db9aebe77ef8a8c597bbaebf2a653c83c66da4",
+    "cores/cpu11/rtl/cpu11_lsq.sv": "be94c3a20b3a0c4ac24f2704437bbf49c60e97ba6ea168692fb7725ffe6ee187",
+    "cores/cpu11/rtl/cpu11_pkg.sv": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4",
+    "cores/cpu11/rtl/cpu11_service.sv": "d7efd3167837100d24a3f29e99c004b51c289c55f136d120391e9ad9e3038107",
+    "cores/cpu11/tb/cpu11_cache_tb.sv": "099e92d196dc3458d089c05eafd8f560fb2abc12639388426808a7222f8e870a",
+    "cores/cpu11/tb/cpu11_program_pkg.sv": "1c8cfa2a8f433cad4324cea4a6ca62e73362d6400ede0a42801cebe9497d2c3a",
+    "cores/cpu11/tb/cpu11_service_matrix_tb.sv": "d4bc74b5a328191d9b69e747d3704e278e901bcd2e3d7a839cf92083fd5c9f17",
+    "cores/cpu11/verification/uvm/cpu11_verif_pkg.sv": "4efbc69f98bec94126cc21248aa9aba2a093579bdd980b66db9447276703668e",
+    "cores/cpu12/rtl/cpu12_aligner4.sv": "a77989188f008f93fb7cf6d05078b6f16d8a3a25d59ce9f994e3a3eebc47ffc8",
+    "cores/cpu12/rtl/cpu12_pkg.sv": "46b1a45a1b3268bdd251275c67df53359018848348c4f7ab3dec0b6d62abbdfa",
+    "cores/cpu12/rtl/cpu12_predictor.sv": "5d6cb9f86decfcd71e849b4b06410e372252f2e35b526beb3d32d4b449bc64fa",
+    "cores/cpu12/tb/cpu12_aligner_tb.sv": "70f2764045fdd839875e1a4dd7d4308c49a6fa5a3df86d6c5c25764fbefc0cd7",
+    "cores/cpu12/tb/cpu12_consumed_stale_tasks.svh": "7e8348e4793e2689109ab34d68c2a44b35001b0bac5eadf4bae4c856e9c9fe1a",
+    "cores/cpu12/tb/cpu12_frontend_owner_monitor.sv": "e5f769ed6df147b066c3c97ce0e905d0d5ea2511ff60697668f8b3ac5f2935fc",
+    "cores/cpu12/tb/cpu12_predictor_matrix_tb.sv": "9ead328612ad229b8a3126755d9d8626be3631229396b229154f9a78ea155fb0",
+    "cores/cpu12/tb/cpu12_predictor_tb.sv": "597e2b8ec09e6e662c6ab79f3e0eb04adffb0cbe48688fe20a066d35a27ad21e",
+    "cores/cpu12/tb/cpu12_service_matrix_tb.sv": "b463eda4979086366342852bcc14762386ae37ae75ddc4a4f93096ce68755a0d",
+    "cores/cpu13/rtl/cpu13_decode_pkg.sv": "f00ee2684394f8c6244a280ceb6d6122790d5ceb365359c91b327d39e4c1fc68",
+    "cores/cpu13/rtl/cpu13_frontend.sv": "7f6165214382b8143bf438d87b8be1e4825b99bce392f78add5120fad7420884",
+    "cores/cpu13/rtl/cpu13_fused_execute.sv": "262f29770cc1d4c6536d6455b6859fbbdbc901822391689d013d70ea17bd299f",
+    "cores/cpu13/rtl/cpu13_fusion_match.sv": "dda0b9ef390425fa01c1bea75dd6996eaa9ab3faa82a89c0a3278fe72ea64d51",
+    "cores/cpu13/rtl/cpu13_fusion_pkg.sv": "dc55183b912005c93442cd5de57e46464785f67c96f6b8c43a9a6a316079f08e",
+    "cores/cpu13/rtl/cpu13_opcache.sv": "e1671eb20771a01ec4d41f620881f30bd59b51902c1f0ec1c96c6a95bd1db752",
+    "cores/cpu13/tb/cpu13_frontend_owner_matrix_tb.sv": "b27b37d6afd4fa52760913ca0aaab72e7ccde1971859972f508aba1a19bf470c",
+    "cores/cpu13/tb/cpu13_frontend_tb.sv": "914b27942108f4260fe06e6e12ba03994a1610e90273cff47670a2b9988ba7d5",
+    "cores/cpu13/tb/cpu13_fusion_tb.sv": "5edd4e26093ba89264f6fcacf7a3c1349d81939225f66b54a382814a7431e372",
+    "cores/cpu13/tb/cpu13_opcache_tb.sv": "566a6f72e2bf0e672fb6e09fd50f18350c83e6b3a3d99281ed271e5266b607ec",
+    "cores/cpu13/verification/contract.md": "86eaee4f9ebcd41ed8639f87cee44674235ddc787b903b4d7a9e171271810c94",
+    "cores/cpu13/verification/sources.json": "16040d146efd2e2809684f6596cb76d1c4db76490f7f34e4a4f5521330fb1064",
+    "cores/cpu14/rtl/cpu14_banked_dcache.sv": "6729762996715555552c204c862cfed269e52c8bd5ded36c9f35ba645ef3c2ee",
+    "cores/cpu14/rtl/cpu14_completion_buffer.sv": "9b008ea9c6b6bb33ec6871322f843f6dda75d03e76738a45471839634b54dbbd",
+    "cores/cpu14/rtl/cpu14_completion_pkg.sv": "238ae9d3b87f83b3fbdf1df5dc1ec6a6e80352938c737b6d806dc765589281e6",
+    "cores/cpu14/rtl/cpu14_delivery_fabric.sv": "4ad726edf7a799cabbf0325e99c554db8ec89381c1a91670915472aa7ce9e2ad",
+    "cores/cpu14/rtl/cpu14_dtlb.sv": "ab3a781ded6cf268d8425c9dfcf27cb2b63084547f2dfcd4c8008494c5b5fdf8",
+    "cores/cpu14/rtl/cpu14_frontend.sv": "c7c92a79ba032b7048980471fdec4fb2b9e7b6a7b84a74bbccd6b3067f5f866b",
+    "cores/cpu14/rtl/cpu14_lsq_bounded.sv": "65c3f760a58930942a51c7a0e24971ae624621d9e247a575f06e72c1d30f5a0d",
+    "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv": "10b4999f1eed444d0425bf6220701f665116b511e48e279bd65dbbd81b939c2c",
+    "cores/cpu14/rtl/cpu14_memory_pkg.sv": "33e5c9ed994b7deca4028889784b87c6d1ad2d306396d804620aa29f341a459b",
+    "cores/cpu14/rtl/cpu14_predictive_fabric.sv": "521f93e8c372199750bdd7dbfba6b4b3e68d337caa615f5fff08074a7760549a",
+    "cores/cpu14/rtl/cpu14_predictor.sv": "84e93b74a15da79ff0b1281a20d3fcce4a798dde4d85590b266cc0ed60908579",
+    "cores/cpu14/rtl/cpu14_qualification_pkg.sv": "340eff4d632c3706f5a3da078a82b10b5058d608fe1b8bbc5cd10ad462005d74",
+    "cores/cpu14/rtl/cpu14_qualified_backend.sv": "913a6e374b919dfb3dc2bbc148458fa6b5c9710153bc436e28b75c9f95d5798b",
+    "cores/cpu14/rtl/cpu14_qualified_core.sv": "7b1e2bca461fa80cc32d7333136239836df08460d52ec3141967e725d4c44f47",
+    "cores/cpu14/rtl/cpu14_reset_guard.sv": "5f84c20b733dd61a236445c36e3badbafb835b387bb1a4a55094fcde4870674d",
+    "cores/cpu14/rtl/cpu14_scalable_pkg.sv": "9ac71e3e998abd4884085a3fe1d98b1ed19aa019c51f467f9317b5b4c9008db1",
+    "cores/cpu14/verification/inherited/README.md": "1485298bf49d1bc366f1ba35ba53cbeea04ec8acde95c5c46a775b9b32ef56d3",
+    "cores/cpu14/verification/inherited/adapters/cpu11_lsq_tb.sv": "0358f15228340c3f12b0af0ecabc1a29ba8f1ba086b6050732ef5246e38ce536",
+    "cores/cpu14/verification/inherited/adapters/cpu13_ablation_tb.sv": "8548c74f483e8b47fdb9e8b4c06f4ae6621ec7edf1e58ee827469902936eec8e",
+    "cores/cpu14/verification/inherited/adapters/cpu13_backend.sv": "b8cb4d8cd56b7fc13a17d8efb9d68db1e8162bba4292b93fa40b0ab8f20e8d0e",
+    "cores/cpu14/verification/inherited/adapters/cpu13_backend_matrix_tb.sv": "43fe2147920fe9d0a83040893b1d161427135d7d7ec94279527a1174762581cf",
+    "cores/cpu14/verification/inherited/adapters/cpu13_backend_tb.sv": "83d6889e26e7f84083e460ae0bef498f1bec75816cf595a6eaaf5fd38e0477cd",
+    "cores/cpu14/verification/inherited/adapters/cpu13_backend_wide_tb.sv": "e929a80a1fe5561d41c37e0d1d34160a5ea223940674df8df2a8b5f9ba1f7782",
+    "cores/cpu14/verification/inherited/adapters/cpu13_base_uvm_if.sv": "01c99396ca7c79eedcdb1138cfe5aa92bee1d587dabc8951ebdf24e3376f2162",
+    "cores/cpu14/verification/inherited/adapters/cpu13_base_uvm_pkg.sv": "614328a6cde75dcb336a962156595400c8edfcf88986846fc68d5cfbade2bc70",
+    "cores/cpu14/verification/inherited/adapters/cpu13_capacity_tb.sv": "137710cd1f0290608a39e695ef1ce58a20566f0ab80f7730a52968b5411d06db",
+    "cores/cpu14/verification/inherited/adapters/cpu13_context_tb.sv": "8d946a7c21de9979bdf40f05f44e90274f93558f57cabbfa10c1f23336e84925",
+    "cores/cpu14/verification/inherited/adapters/cpu13_core.sv": "6901b014933eb4394129dcae5dd5b508fddf320853933334100584578599a5df",
+    "cores/cpu14/verification/inherited/adapters/cpu13_frontend_ablation_tb.sv": "820042e4bedd21a289f70918590887a1becee2bf991f1db0028743a00e506b5a",
+    "cores/cpu14/verification/inherited/adapters/cpu13_fullcore_tb.sv": "2b471afcbfba3b319bb9e51294741228e0901f38078791245d81633570aa5e2a",
+    "cores/cpu14/verification/inherited/adapters/cpu13_fusion_backend_tb.sv": "30d66e5531db88e7b57451cd7668be9429e91b94b98e45d16d15709413e1b62a",
+    "cores/cpu14/verification/inherited/adapters/cpu13_smp.sv": "6566755ace0506c0b00521e64423b4c8cadb5931b359ad8432b46fac390ce1e9",
+    "cores/cpu14/verification/inherited/adapters/cpu13_smp_campaign.sv": "edc186195edd9319045dd461ef02f955f7e773c76bc2a1ec695b3d1609e13c44",
+    "cores/cpu14/verification/inherited/adapters/cpu13_smp_ref_pkg.sv": "98f6571bee497b8c1651164e089fe4f34bf1a427c53bbff3793f81474b15ab49",
+    "cores/cpu14/verification/inherited/adapters/cpu13_smp_tb.sv": "c218aaedf2c406a5308a339298244bec885cf42eb9df4741d231c305522519e0",
+    "cores/cpu14/verification/inherited/adapters/cpu13_snoop_campaign.sv": "54ec95d23d45f125e2d149c2c9bc7d4edb34c4a92e849bad0d8ba746080301df",
+    "cores/cpu14/verification/inherited/adapters/cpu13_snoop_tb.sv": "4526e2bc4c5fc03a6d755587d4032b069e6c969195783bff94e6300f17392c94",
+    "cores/cpu14/verification/inherited/adapters/cpu13_tb.sv": "f9f92b76df31525f5c8596ab2cf50d26bef729405b1f387972a9357a4b127983",
+    "cores/cpu14/verification/inherited/adapters/cpu13_uvm_harness.sv": "770464e673d7d9e2dfa67328ed5a496639ed59be200c488802d84d7e3f930aa6",
+    "cores/cpu14/verification/inherited/adapters/cpu13_uvm_pkg.sv": "dad5669bc4518f436bde9bbccbb713e5f835fbd690aec3eca0c3c40afc6854e1",
+    "cores/cpu14/verification/inherited/adapters/cpu13_uvm_top.sv": "4fc8df93c5c64e3c5e4bcbf2ff579c72e0cee1f6b3774f14d73edfb99c24b44d",
+    "cores/cpu14/verification/inherited/adapters/mapping.json": "46aa277e456bebd0c9dcdda27e9e9a680943683e885d3d8ede00ae4b63f0f6de",
+    "cores/cpu14/verification/inherited/evidence/coverage-union.json": "cab22ea3f76371ff5ae4671fe0b33fe1bcd030710ecafed9e4f8566c1f2e1d84",
+    "cores/cpu14/verification/inherited/evidence/summary.json": "04323b2419ae3d76ce1c530e7a68224872d2ba0835228730da54648ed72456bb",
+    "cores/cpu14/verification/inherited/sources.json": "919591500848dc7f2eefcbe349463ce85c2336238b6856bc3d3f51e4a895b13a",
+    "cores/cpu14/verification/inherited/width/README.md": "9b81964e7edd563921f866e9bb7540c7ba729e99eb5bd7ecf43fc896cb2431a6",
+    "cores/cpu14/verification/inherited/width/cpu14_inherited_width_harness.sv": "35b486e42b9864c9275307c90e586cf85241845c395919c755611551ac1615e7",
+    "cores/cpu14/verification/inherited/width/cpu14_inherited_width_pkg.sv": "b979dbf79e007ab24c19022cebf7c985e1e0c9b501a262f7a5298212a3795453",
+    "cores/cpu14/verification/inherited/width/cpu14_inherited_width_top.sv": "5d84bab5dfa33a3c90e4e1a6835b356494940c4677ddfef5879a67f46100aa29",
+    "cores/cpu14/verification/inherited/width/evidence/summary.json": "c9c709146966c43f4276df00f3fc84401e4f7c16db4d75aaf43c72e17ba1dd40",
+    "cores/cpu14/verification/inherited/width/sources.json": "bf28d2d4e8f455b244733799ffd035d533e8993195a63ab45549038cfced5893",
+    "cores/cpu14/verification/qualification-contract.md": "1e8704cb3d59782c228f7a0c00e0580ada9222da141d11837bb084f9d25ab5a4",
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_backend.sv": "5bc25565bcb349115af60f672985f17611b010de0169db56d65022ec4f39f43a",
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_core.sv": "bcfdefb7c100727b52f1736a441a506f0a23b31b177c6f182decbbe0b8c260ea",
+    "cores/cpu15/verification/current/inherited/run.py": "c9e22a208ad48cfba44109d7491db3e340fcb09ce42867877d5edfdace27eac5",
+    "cores/cpu15/verification/policy-uvm/README.md": "7d64346a033fd5f0302580b4c678f05aee9c4852b55ae57fb56c16be51ddbb02",
+    "tools/cpu14-inherited-frontend-matrix.py": "6412901881944999aeb7b7b94592dc16ce45caf8c7d81fdff4dac08d9d415c2c",
+    "tools/cpu14-inherited-optimized.py": "5b6da80bbedb3b2169c501822dab3ee60d68953bf449f23ae78643ffd300a8f2",
+    "tools/cpu14-inherited-smp-controls.py": "98e410d23d2938d7b4483c65abf32c3095c9761af4e7acf0f2383401dcac561f",
+    "tools/cpu14-inherited-width-prepare.py": "83bc797a3d9f4ee29271e7aef0b22ff23300b0f86953da4c0b978714bd5bcb8e",
+    "tools/cpu14-inherited-width.py": "d7bb5a6f844d452efa7bfe347303074dd5d4e8c4b29a095efe69bf08b183eaad"
+  },
+  "kind": "inherited_obligation_inventory",
+  "native_execution_credit": 0,
+  "preserved_evidence_boundary": {
+    "build_groups": 34,
+    "coverage_union_metadata": {
+      "banked": {
+        "ignore": {
+          "canonical_hit": 0,
+          "defined": 2,
+          "supplemental_hit": 0,
+          "union_hit": 0
+        },
+        "illegal": {
+          "canonical_hit": 0,
+          "defined": 10,
+          "supplemental_hit": 0,
+          "union_hit": 0
+        },
+        "ordinary": {
+          "canonical_hit": 143,
+          "defined": 144,
+          "supplemental_hit": 69,
+          "union_hit": 144
+        }
+      },
+      "centralized": {
+        "ignore": {
+          "canonical_hit": 0,
+          "defined": 2,
+          "supplemental_hit": 0,
+          "union_hit": 0
+        },
+        "illegal": {
+          "canonical_hit": 0,
+          "defined": 10,
+          "supplemental_hit": 0,
+          "union_hit": 0
+        },
+        "ordinary": {
+          "canonical_hit": 143,
+          "defined": 144,
+          "supplemental_hit": 69,
+          "union_hit": 144
+        }
+      },
+      "clustered": {
+        "ignore": {
+          "canonical_hit": 0,
+          "defined": 2,
+          "supplemental_hit": 0,
+          "union_hit": 0
+        },
+        "illegal": {
+          "canonical_hit": 0,
+          "defined": 10,
+          "supplemental_hit": 0,
+          "union_hit": 0
+        },
+        "ordinary": {
+          "canonical_hit": 143,
+          "defined": 144,
+          "supplemental_hit": 69,
+          "union_hit": 144
+        }
+      },
+      "steered": {
+        "ignore": {
+          "canonical_hit": 0,
+          "defined": 2,
+          "supplemental_hit": 0,
+          "union_hit": 0
+        },
+        "illegal": {
+          "canonical_hit": 0,
+          "defined": 10,
+          "supplemental_hit": 0,
+          "union_hit": 0
+        },
+        "ordinary": {
+          "canonical_hit": 143,
+          "defined": 144,
+          "supplemental_hit": 69,
+          "union_hit": 144
+        }
+      }
+    },
+    "full_archive_revalidated": false,
+    "native_execution_performed": false,
+    "policy_core_execution_credit": 0,
+    "recorded_outcomes": 2451,
+    "recorded_results": {
+      "expected_failure": 161,
+      "pass": 2290
+    },
+    "recorded_status": "recorded_passing_campaign",
+    "review_scope": "metadata_membership_origin_contracts_and_retained_source_bytes_only",
+    "source_binding_differences": [],
+    "source_bindings_checked": 140,
+    "verification_closure": "finite_campaign_only"
+  },
+  "schema_version": 1,
+  "scope_limits": [
+    "CPU14 core/backend archive observations do not execute or qualify cpu15_policy_core/cpu15_policy_backend.",
+    "The 195 unchanged isolated outcomes retain only their original component scope; exact reuse and CPU15 integration applicability require an explicit disposition.",
+    "The current finite policy-UVM products remain separate; this inventory does not subtract presumed overlap without a one-to-one preserved-contract mapping.",
+    "The source-derived obligations are not a thirteenth executable campaign or a new native/full-archive validation.",
+    "SMP Linux remains unclaimed in the originating records; it is not an existing manifest workload or a new prerequisite introduced by this inventory.",
+    "CPU14-specific backend, memory, reset and formal qualification outside this inherited corpus is not inventoried or granted CPU15 execution credit here."
+  ],
+  "separate_width_supplement": {
+    "counts": {
+      "intentional_failure": 8,
+      "outcomes": 16,
+      "positive": 8
+    },
+    "disposition": "separate_changed_core_mapping_and_execution_required; not included in 2451",
+    "manifest": "cores/cpu14/verification/inherited/width/sources.json",
+    "recorded_boundary": {
+      "build_groups": 1,
+      "recorded_outcomes": 16,
+      "recorded_results": {
+        "expected_failure": 8,
+        "pass": 8
+      },
+      "recorded_status": "recorded_passing_campaign",
+      "verification_closure": "finite_campaign_only"
+    },
+    "top": "cpu14_inherited_width_top"
+  },
+  "software_platform_obligations": [
+    {
+      "behavior": "Two coherent harts execute M/S/U software, Sv39 user mappings, shared AMOADD.D, delegated user ECALLs, one MSIP synchronization interrupt, and acknowledged remote SFENCE.VMA/FENCE.I after code/PTE updates.",
+      "boundary": "Highest preserved software level in this corpus; self-contained emitted instructions, not an operating-system or Linux boot. DMA requests are inactive.",
+      "id": "privileged_two_hart_smp",
+      "mapping_obligation": "Map both real HART_ID 0/1 instances to the policy core, retain accepted-producer/durable-retirement observations and all 96 canonical plus 12 exact adapter-control outcomes.",
+      "program": "cpu06_program_pkg::load_image",
+      "sources": [
+        "cores/cpu06/validation.md",
+        "cores/cpu06/tb/cpu06_program_pkg.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_smp_campaign.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_smp.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_smp_ref_pkg.sv"
+      ],
+      "tiers": [
+        "smp"
+      ]
+    },
+    {
+      "behavior": "A real peer store invalidates the reader line after two loads and dependent results; inclusive replay preserves the older divide and recomputes the affected descendants.",
+      "boundary": "Focused physical-memory two-hart workload with exactly zero traps and interrupts; no active DMA qualification.",
+      "id": "coherent_peer_replay",
+      "mapping_obligation": "Retain both harts, actual coherent intervention, load/descendant owner checks, architectural final checks, 96 canonical outcomes and 12 exact durable controls.",
+      "program": "cpu13_snoop_campaign::load_snoop_image",
+      "sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_snoop_campaign.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_smp.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_smp_ref_pkg.sv"
+      ],
+      "tiers": [
+        "soc"
+      ]
+    },
+    {
+      "behavior": "Real Sv39 tables, PMP and fetched CSR/fence code exercise remaps, aliases, context changes, executable permission changes and instruction-halfword faults.",
+      "boundary": "224-cell declared program product: 128 context cells, 96 fault cells and 56 hot cases; not an operating-system image.",
+      "id": "translated_instruction_context",
+      "mapping_obligation": "Route the context fixture through the policy core while retaining its independent architectural model and original exact/minimum/negative gates.",
+      "program": "context_image / boot_code",
+      "sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_context_tb.sv"
+      ],
+      "tiers": [
+        "context"
+      ]
+    },
+    {
+      "behavior": "Generated instruction programs cover architectural execution, dependency/recovery, memory speculation, virtual aliases and width/straddle/fault cases.",
+      "boundary": "A byte-backed uncached address is not UART/PLIC peripheral qualification; no compiled kernel boot is supplied by these fixtures.",
+      "id": "ordinary_architectural_programs",
+      "mapping_obligation": "Keep original program selection, feature modes, seeds, independent oracles and all exact negative identities in an explicit current-top mapping.",
+      "program": "program_image / scheduling_image / speculation_image",
+      "sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_fullcore_tb.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_base_uvm_pkg.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_uvm_pkg.sv"
+      ],
+      "tiers": [
+        "fast",
+        "inherited",
+        "uvm"
+      ]
+    }
+  ],
+  "source_manifest": "cores/cpu14/verification/inherited/sources.json",
+  "source_references": {
+    "S1": "cores/cpu14/verification/inherited/sources.json",
+    "S10": "cores/cpu14/verification/inherited/adapters/cpu13_context_tb.sv",
+    "S11": "cores/cpu15/rtl/policy_integrated/cpu15_policy_core.sv",
+    "S12": "cores/cpu15/verification/policy-uvm/README.md",
+    "S13": "cores/cpu14/verification/qualification-contract.md",
+    "S14": "cores/cpu13/verification/contract.md",
+    "S15": "cores/cpu14/verification/inherited/evidence/summary.json",
+    "S16": "cores/cpu14/verification/inherited/evidence/coverage-union.json",
+    "S17": "cores/cpu14/verification/inherited/adapters/cpu13_smp.sv",
+    "S18": "cores/cpu14/verification/inherited/adapters/cpu13_smp_ref_pkg.sv",
+    "S19": "cores/cpu14/verification/inherited/adapters/cpu13_base_uvm_pkg.sv",
+    "S2": "cores/cpu14/verification/inherited/README.md",
+    "S3": "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+    "S4": "cores/cpu14/verification/inherited/adapters/cpu13_backend.sv",
+    "S5": "cores/cpu14/verification/inherited/width/README.md",
+    "S6": "cores/cpu06/validation.md",
+    "S7": "cores/cpu06/tb/cpu06_program_pkg.sv",
+    "S8": "cores/cpu14/verification/inherited/adapters/cpu13_smp_campaign.sv",
+    "S9": "cores/cpu14/verification/inherited/adapters/cpu13_snoop_campaign.sv"
+  },
+  "stage_graduation": "open",
+  "tiers": [
+    {
+      "acceptance": {
+        "exact": {
+          "csr_checks": 48,
+          "ftq": 2,
+          "prefetch": 0,
+          "tests": 48
+        },
+        "marker": "CPU12_ABLATION_PASS",
+        "minimum": {
+          "bus_checks": 1,
+          "events": 1,
+          "store_checks": 1
+        }
+      },
+      "actual_processor_module": "cpu14_qualified_core",
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_frontend_ablation_tb.sv"
+      ],
+      "build_group": "ablation-ftq2-pf0",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 32,
+        "positive": 32
+      },
+      "compiled_source_count": 47,
+      "declared_path": "qualified_core",
+      "disposition": "explicit_current_processor_mapping_and_execution_required",
+      "mapping_target": "cpu15_policy_core",
+      "original_contract_set_sha256": "10bcf4e3d2729481552c371d175184c7842107493dafae95c465a08e147113e3",
+      "original_outcomes": 8,
+      "parameters": {
+        "FTQ": 2,
+        "PREFETCH": 0
+      },
+      "processor_adapter": "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+      "profile_instances": 1,
+      "profiles": {
+        "banked": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        },
+        "centralized": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        },
+        "clustered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        },
+        "steered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        }
+      },
+      "tier": "ablation-ftq2-pf0",
+      "top": "cpu13_frontend_ablation_tb",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu13_frontend_ablation_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "csr_checks": 48,
+          "ftq": 2,
+          "prefetch": 1,
+          "tests": 48
+        },
+        "marker": "CPU12_ABLATION_PASS",
+        "minimum": {
+          "bus_checks": 1,
+          "events": 1,
+          "store_checks": 1
+        }
+      },
+      "actual_processor_module": "cpu14_qualified_core",
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_frontend_ablation_tb.sv"
+      ],
+      "build_group": "ablation-ftq2-pf1",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 32,
+        "positive": 32
+      },
+      "compiled_source_count": 47,
+      "declared_path": "qualified_core",
+      "disposition": "explicit_current_processor_mapping_and_execution_required",
+      "mapping_target": "cpu15_policy_core",
+      "original_contract_set_sha256": "321a2a494bb68b68b023d20b4eb4cde1e1e131271e2db1d304ba4267adfcdcf0",
+      "original_outcomes": 8,
+      "parameters": {
+        "FTQ": 2,
+        "PREFETCH": 1
+      },
+      "processor_adapter": "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+      "profile_instances": 1,
+      "profiles": {
+        "banked": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        },
+        "centralized": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        },
+        "clustered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        },
+        "steered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        }
+      },
+      "tier": "ablation-ftq2-pf1",
+      "top": "cpu13_frontend_ablation_tb",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu13_frontend_ablation_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "csr_checks": 48,
+          "ftq": 8,
+          "prefetch": 0,
+          "tests": 48
+        },
+        "marker": "CPU12_ABLATION_PASS",
+        "minimum": {
+          "bus_checks": 1,
+          "events": 1,
+          "store_checks": 1
+        }
+      },
+      "actual_processor_module": "cpu14_qualified_core",
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_frontend_ablation_tb.sv"
+      ],
+      "build_group": "ablation-ftq8-pf0",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 32,
+        "positive": 32
+      },
+      "compiled_source_count": 47,
+      "declared_path": "qualified_core",
+      "disposition": "explicit_current_processor_mapping_and_execution_required",
+      "mapping_target": "cpu15_policy_core",
+      "original_contract_set_sha256": "7e35c9fc26d585cd25de0cfcaa13756bc3ecb18ff27ebe50a5be460f9a750baf",
+      "original_outcomes": 8,
+      "parameters": {
+        "FTQ": 8,
+        "PREFETCH": 0
+      },
+      "processor_adapter": "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+      "profile_instances": 1,
+      "profiles": {
+        "banked": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        },
+        "centralized": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        },
+        "clustered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        },
+        "steered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        }
+      },
+      "tier": "ablation-ftq8-pf0",
+      "top": "cpu13_frontend_ablation_tb",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu13_frontend_ablation_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "csr_checks": 48,
+          "ftq": 8,
+          "prefetch": 1,
+          "tests": 48
+        },
+        "marker": "CPU12_ABLATION_PASS",
+        "minimum": {
+          "bus_checks": 1,
+          "events": 1,
+          "store_checks": 1
+        }
+      },
+      "actual_processor_module": "cpu14_qualified_core",
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_frontend_ablation_tb.sv"
+      ],
+      "build_group": "ablation-ftq8-pf1",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 32,
+        "positive": 32
+      },
+      "compiled_source_count": 47,
+      "declared_path": "qualified_core",
+      "disposition": "explicit_current_processor_mapping_and_execution_required",
+      "mapping_target": "cpu15_policy_core",
+      "original_contract_set_sha256": "b15eec278eaeb5453a7279c9fe7ef9331a584d4cde5dff7c2681fbacbc7f1597",
+      "original_outcomes": 8,
+      "parameters": {
+        "FTQ": 8,
+        "PREFETCH": 1
+      },
+      "processor_adapter": "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+      "profile_instances": 1,
+      "profiles": {
+        "banked": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        },
+        "centralized": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        },
+        "clustered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        },
+        "steered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        }
+      },
+      "tier": "ablation-ftq8-pf1",
+      "top": "cpu13_frontend_ablation_tb",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu13_frontend_ablation_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "cells": 832,
+          "cpu": 13,
+          "width": 4
+        },
+        "marker": "CPU11_BACKEND_MATRIX_PASS",
+        "minimum": {
+          "checks": 1
+        }
+      },
+      "actual_processor_module": "cpu14_qualified_backend",
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_backend.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_backend_matrix_tb.sv"
+      ],
+      "build_group": "backend-matrix",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 8,
+        "positive": 8
+      },
+      "compiled_source_count": 16,
+      "declared_path": "qualified_backend",
+      "disposition": "explicit_current_processor_mapping_and_execution_required",
+      "mapping_target": "cpu15_policy_backend",
+      "original_contract_set_sha256": "9c28a11e4a060577f5165104e557461a9d091838815195ff87c3a398487431e3",
+      "original_outcomes": 2,
+      "parameters": {
+        "CPU_ID": 13,
+        "ENTRIES": 16,
+        "FP_REGS": 40,
+        "INTEGER_REGS": 40,
+        "WIDTH": 4
+      },
+      "processor_adapter": "cores/cpu14/verification/inherited/adapters/cpu13_backend.sv",
+      "profile_instances": 1,
+      "profiles": {
+        "banked": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 2,
+            "positive": 2
+          }
+        },
+        "centralized": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 2,
+            "positive": 2
+          }
+        },
+        "clustered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 2,
+            "positive": 2
+          }
+        },
+        "steered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 2,
+            "positive": 2
+          }
+        }
+      },
+      "tier": "backend-matrix",
+      "top": "cpu13_backend_matrix_tb",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu13_backend_matrix_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "generations": 8,
+          "resets": 2,
+          "write_races": 8
+        },
+        "marker": "CPU11_CACHE_PASS",
+        "minimum": {
+          "checks": 1,
+          "errors": 1,
+          "held": 1,
+          "hit_under_miss": 1,
+          "merge": 1,
+          "partial_kill": 1,
+          "pressure": 1
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "cache",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 2,
+        "positive": 2
+      },
+      "compiled_source_count": 5,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "706928b9412ee3218884cf2c507c38deaa75f9b6afe5b2d5d30c9526541d08d0",
+      "original_outcomes": 2,
+      "parameters": {},
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 2,
+            "positive": 2
+          }
+        }
+      },
+      "tier": "cache",
+      "top": "cpu11_cache_tb",
+      "top_source": "cores/cpu11/tb/cpu11_cache_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "comparisons": 36,
+          "csr_checks": 48,
+          "tests": 48
+        },
+        "marker": "CPU13_CAPACITY_PASS",
+        "minimum": {
+          "provenance_checks": 1,
+          "trace_checks": 1
+        }
+      },
+      "actual_processor_module": "cpu14_qualified_core",
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_capacity_tb.sv"
+      ],
+      "build_group": "capacity",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 8,
+        "positive": 8
+      },
+      "compiled_source_count": 47,
+      "declared_path": "qualified_core",
+      "disposition": "explicit_current_processor_mapping_and_execution_required",
+      "mapping_target": "cpu15_policy_core",
+      "original_contract_set_sha256": "fbedd35d73a998dc40b19b9471eac6fb4efb07bb4dbfad6f2ba0189a9af0c9b4",
+      "original_outcomes": 2,
+      "parameters": {},
+      "processor_adapter": "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+      "profile_instances": 1,
+      "profiles": {
+        "banked": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 2,
+            "positive": 2
+          }
+        },
+        "centralized": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 2,
+            "positive": 2
+          }
+        },
+        "clustered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 2,
+            "positive": 2
+          }
+        },
+        "steered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 2,
+            "positive": 2
+          }
+        }
+      },
+      "tier": "capacity",
+      "top": "cpu13_capacity_tb",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu13_capacity_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "cells": 224,
+          "context_cells": 128,
+          "fault_cells": 96,
+          "hot_cases": 56
+        },
+        "marker": "CPU13_CONTEXT_PASS",
+        "minimum": {
+          "checks": 1
+        }
+      },
+      "actual_processor_module": "cpu14_qualified_core",
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_context_tb.sv"
+      ],
+      "build_group": "context",
+      "canonical": {
+        "intentional_failure": 4,
+        "outcomes": 12,
+        "positive": 8
+      },
+      "compiled_source_count": 45,
+      "declared_path": "qualified_core",
+      "disposition": "explicit_current_processor_mapping_and_execution_required",
+      "mapping_target": "cpu15_policy_core",
+      "original_contract_set_sha256": "58ec351e888b842b20ff52dfcade346012140440998bbad9097beebda50c963f",
+      "original_outcomes": 3,
+      "parameters": {},
+      "processor_adapter": "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+      "profile_instances": 1,
+      "profiles": {
+        "banked": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 1,
+            "outcomes": 3,
+            "positive": 2
+          }
+        },
+        "centralized": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 1,
+            "outcomes": 3,
+            "positive": 2
+          }
+        },
+        "clustered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 1,
+            "outcomes": 3,
+            "positive": 2
+          }
+        },
+        "steered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 1,
+            "outcomes": 3,
+            "positive": 2
+          }
+        }
+      },
+      "tier": "context",
+      "top": "cpu13_context_tb",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu13_context_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "comparisons": 150,
+          "csr_checks": 160,
+          "tests": 160
+        },
+        "marker": "CPU13_ABLATION_PASS",
+        "minimum": {
+          "fused": 1,
+          "hits": 1,
+          "provenance_checks": 1,
+          "trace_checks": 1
+        }
+      },
+      "actual_processor_module": "cpu14_qualified_core",
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_ablation_tb.sv"
+      ],
+      "build_group": "decode-ablation",
+      "canonical": {
+        "intentional_failure": 4,
+        "outcomes": 12,
+        "positive": 8
+      },
+      "compiled_source_count": 47,
+      "declared_path": "qualified_core",
+      "disposition": "explicit_current_processor_mapping_and_execution_required",
+      "mapping_target": "cpu15_policy_core",
+      "original_contract_set_sha256": "bf68bb1e5df339ca6ed676a9821dd36bd6dcd773df09190f22519b9ec248b416",
+      "original_outcomes": 3,
+      "parameters": {},
+      "processor_adapter": "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+      "profile_instances": 1,
+      "profiles": {
+        "banked": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 1,
+            "outcomes": 3,
+            "positive": 2
+          }
+        },
+        "centralized": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 1,
+            "outcomes": 3,
+            "positive": 2
+          }
+        },
+        "clustered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 1,
+            "outcomes": 3,
+            "positive": 2
+          }
+        },
+        "steered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 1,
+            "outcomes": 3,
+            "positive": 2
+          }
+        }
+      },
+      "tier": "decode-ablation",
+      "top": "cpu13_ablation_tb",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu13_ablation_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "stage": 13,
+          "tests": 75
+        },
+        "marker": "CPU11_FULLCORE_PASS",
+        "minimum": {
+          "bus_checks": 1,
+          "events": 1000,
+          "policy_comparisons": 50,
+          "store_checks": 1
+        }
+      },
+      "actual_processor_module": "cpu14_qualified_core",
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_fullcore_tb.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_tb.sv"
+      ],
+      "build_group": "fast",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 64,
+        "positive": 64
+      },
+      "compiled_source_count": 48,
+      "declared_path": "qualified_core",
+      "disposition": "explicit_current_processor_mapping_and_execution_required",
+      "mapping_target": "cpu15_policy_core",
+      "original_contract_set_sha256": "d4a5a6270d515be4cb85564b02ebe17130879a5376c5672d120a9c9e186e1f2e",
+      "original_outcomes": 16,
+      "parameters": {},
+      "processor_adapter": "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+      "profile_instances": 1,
+      "profiles": {
+        "banked": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 16,
+            "positive": 16
+          }
+        },
+        "centralized": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 16,
+            "positive": 16
+          }
+        },
+        "clustered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 16,
+            "positive": 16
+          }
+        },
+        "steered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 16,
+            "positive": 16
+          }
+        }
+      },
+      "tier": "fast",
+      "top": "cpu13_tb",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu13_tb.sv"
+    },
+    {
+      "acceptance": {
+        "marker": "CPU12_FRONTEND_PASS",
+        "minimum": {
+          "ownership_checks": 1001
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "frontend",
+      "canonical": {
+        "intentional_failure": 8,
+        "outcomes": 20,
+        "positive": 12
+      },
+      "compiled_source_count": 14,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "acc8aa1c1dc5ffa0d67f9c3615418dab301664931f8dd07eceb8803d6638f105",
+      "original_outcomes": 20,
+      "parameters": {},
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 8,
+            "outcomes": 20,
+            "positive": 12
+          }
+        }
+      },
+      "tier": "frontend",
+      "top": "cpu13_frontend_tb",
+      "top_source": "cores/cpu13/tb/cpu13_frontend_tb.sv"
+    },
+    {
+      "acceptance": {
+        "marker": "CPU12_MATRIX_PASS",
+        "minimum": {
+          "checks": 1
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "frontend-matrix",
+      "canonical": {
+        "intentional_failure": 16,
+        "outcomes": 64,
+        "positive": 48
+      },
+      "compiled_source_count": 14,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "1f542fe598c1d06d8659dd0bfbab3dac5c266e66005a84b9b0ea3e35664e030b",
+      "original_outcomes": 64,
+      "parameters": {
+        "BACKING": 4,
+        "FTQ": 8
+      },
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 16,
+            "outcomes": 64,
+            "positive": 48
+          }
+        }
+      },
+      "tier": "frontend-matrix",
+      "top": "cpu13_frontend_tb",
+      "top_source": "cores/cpu13/tb/cpu13_frontend_tb.sv"
+    },
+    {
+      "acceptance": {
+        "marker": "CPU12_FRONTEND_OWNER_MATRIX_PASS",
+        "minimum": {
+          "cells": 1,
+          "ownership_checks": 1
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "frontend-owner-l1",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 8,
+        "positive": 8
+      },
+      "compiled_source_count": 14,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "8c3f70bbd483a45ea8c7289841be288c54ac17f0efc1dffc4fba93caf5fea2d7",
+      "original_outcomes": 8,
+      "parameters": {
+        "BACKING": 1,
+        "FTQ": 8
+      },
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        }
+      },
+      "tier": "frontend-owner-l1",
+      "top": "cpu13_frontend_owner_matrix_tb",
+      "top_source": "cores/cpu13/tb/cpu13_frontend_owner_matrix_tb.sv"
+    },
+    {
+      "acceptance": {
+        "marker": "CPU12_FRONTEND_OWNER_MATRIX_PASS",
+        "minimum": {
+          "cells": 1,
+          "ownership_checks": 1
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "frontend-owner-l2",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 8,
+        "positive": 8
+      },
+      "compiled_source_count": 14,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "24550dc9f09ab563678f27dabf2357e2f4d2d76148600135d3f10b07e6fcb33a",
+      "original_outcomes": 8,
+      "parameters": {
+        "BACKING": 2,
+        "FTQ": 8
+      },
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        }
+      },
+      "tier": "frontend-owner-l2",
+      "top": "cpu13_frontend_owner_matrix_tb",
+      "top_source": "cores/cpu13/tb/cpu13_frontend_owner_matrix_tb.sv"
+    },
+    {
+      "acceptance": {
+        "marker": "CPU12_FRONTEND_OWNER_MATRIX_PASS",
+        "minimum": {
+          "cells": 1,
+          "ownership_checks": 1
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "frontend-owner-l3",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 8,
+        "positive": 8
+      },
+      "compiled_source_count": 14,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "f66d47bb3fa5e62c5bdc954614bbaab674411efd8f9df33dcd3699f2b7356426",
+      "original_outcomes": 8,
+      "parameters": {
+        "BACKING": 3,
+        "FTQ": 8
+      },
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        }
+      },
+      "tier": "frontend-owner-l3",
+      "top": "cpu13_frontend_owner_matrix_tb",
+      "top_source": "cores/cpu13/tb/cpu13_frontend_owner_matrix_tb.sv"
+    },
+    {
+      "acceptance": {
+        "marker": "CPU12_FRONTEND_OWNER_MATRIX_PASS",
+        "minimum": {
+          "cells": 1,
+          "ownership_checks": 1
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "frontend-owner-l4",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 16,
+        "positive": 16
+      },
+      "compiled_source_count": 14,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "72c9ce3bff228dd2fc9a17f06a9d529a1c90c07e18c64428a7b2b72b8381777d",
+      "original_outcomes": 16,
+      "parameters": {
+        "BACKING": 4,
+        "FTQ": 8
+      },
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 16,
+            "positive": 16
+          }
+        }
+      },
+      "tier": "frontend-owner-l4",
+      "top": "cpu13_frontend_owner_matrix_tb",
+      "top_source": "cores/cpu13/tb/cpu13_frontend_owner_matrix_tb.sv"
+    },
+    {
+      "acceptance": {
+        "marker": "CPU12_FRONTEND_OWNER_MATRIX_PASS",
+        "minimum": {
+          "cells": 1,
+          "ownership_checks": 1
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "frontend-owner-l5",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 8,
+        "positive": 8
+      },
+      "compiled_source_count": 14,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "2051c2daac1315ee4660a5f9c26e800a1c83d41550feb860088c357ac2230c4d",
+      "original_outcomes": 8,
+      "parameters": {
+        "BACKING": 5,
+        "FTQ": 8
+      },
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        }
+      },
+      "tier": "frontend-owner-l5",
+      "top": "cpu13_frontend_owner_matrix_tb",
+      "top_source": "cores/cpu13/tb/cpu13_frontend_owner_matrix_tb.sv"
+    },
+    {
+      "acceptance": {
+        "marker": "CPU12_FRONTEND_OWNER_MATRIX_PASS",
+        "minimum": {
+          "cells": 1,
+          "ownership_checks": 1
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "frontend-owner-l6",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 8,
+        "positive": 8
+      },
+      "compiled_source_count": 14,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "53d98b96e60d395bd4e8d31a28447c4af64810dca68d749e587ee92af3dc0882",
+      "original_outcomes": 8,
+      "parameters": {
+        "BACKING": 6,
+        "FTQ": 8
+      },
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        }
+      },
+      "tier": "frontend-owner-l6",
+      "top": "cpu13_frontend_owner_matrix_tb",
+      "top_source": "cores/cpu13/tb/cpu13_frontend_owner_matrix_tb.sv"
+    },
+    {
+      "acceptance": {
+        "marker": "CPU12_FRONTEND_OWNER_MATRIX_PASS",
+        "minimum": {
+          "cells": 1,
+          "ownership_checks": 1
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "frontend-owner-l7",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 8,
+        "positive": 8
+      },
+      "compiled_source_count": 14,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "5ae374121d1341d86e09b7449edef8a6419b08de66b1ccd2d16b302a90c10151",
+      "original_outcomes": 8,
+      "parameters": {
+        "BACKING": 7,
+        "FTQ": 8
+      },
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        }
+      },
+      "tier": "frontend-owner-l7",
+      "top": "cpu13_frontend_owner_matrix_tb",
+      "top_source": "cores/cpu13/tb/cpu13_frontend_owner_matrix_tb.sv"
+    },
+    {
+      "acceptance": {
+        "marker": "CPU12_FRONTEND_OWNER_MATRIX_PASS",
+        "minimum": {
+          "cells": 1,
+          "ownership_checks": 1
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "frontend-owner-l8",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 8,
+        "positive": 8
+      },
+      "compiled_source_count": 14,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "fac29c654b9c1befac04f1cd3ed6a196cd829b340a2211f0a1c69c37e20920a9",
+      "original_outcomes": 8,
+      "parameters": {
+        "BACKING": 8,
+        "FTQ": 8
+      },
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        }
+      },
+      "tier": "frontend-owner-l8",
+      "top": "cpu13_frontend_owner_matrix_tb",
+      "top_source": "cores/cpu13/tb/cpu13_frontend_owner_matrix_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "cells": 147
+        },
+        "marker": "CPU12_MATRIX_PASS",
+        "minimum": {
+          "checks": 1,
+          "lookup_checks": 1,
+          "return_checks": 1
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "frontend-reset-matrix",
+      "canonical": {
+        "intentional_failure": 4,
+        "outcomes": 12,
+        "positive": 8
+      },
+      "compiled_source_count": 14,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "e6278fdd4790604dc2c0b270dc6230425144624812910a86b10e67ddb1ad1157",
+      "original_outcomes": 12,
+      "parameters": {
+        "BACKING": 8,
+        "FTQ": 8
+      },
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 4,
+            "outcomes": 12,
+            "positive": 8
+          }
+        }
+      },
+      "tier": "frontend-reset-matrix",
+      "top": "cpu13_frontend_tb",
+      "top_source": "cores/cpu13/tb/cpu13_frontend_tb.sv"
+    },
+    {
+      "acceptance": {
+        "marker": "CPU13_FUSION_PASS",
+        "minimum": {
+          "checks": 1,
+          "completions": 128
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "fusion",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 2,
+        "positive": 2
+      },
+      "compiled_source_count": 8,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "a7cda33bf60c49d269b9ea08a477a74c570b0a4c1c2b9dfe4f3316714b8a8fc1",
+      "original_outcomes": 2,
+      "parameters": {},
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 2,
+            "positive": 2
+          }
+        }
+      },
+      "tier": "fusion",
+      "top": "cpu13_fusion_tb",
+      "top_source": "cores/cpu13/tb/cpu13_fusion_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "coverage": 65535
+        },
+        "marker": "CPU13_FUSION_BACKEND_PASS",
+        "minimum": {
+          "checks": 1,
+          "ordinary": 1,
+          "pairs": 1,
+          "retired": 1,
+          "stale": 1
+        }
+      },
+      "actual_processor_module": "cpu14_qualified_backend",
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_backend.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_fusion_backend_tb.sv"
+      ],
+      "build_group": "fusion-backend",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 8,
+        "positive": 8
+      },
+      "compiled_source_count": 17,
+      "declared_path": "qualified_backend",
+      "disposition": "explicit_current_processor_mapping_and_execution_required",
+      "mapping_target": "cpu15_policy_backend",
+      "original_contract_set_sha256": "3cab3469e8dc9447d96d2d49e16b1f26e46e848fc4e0dfe1dba59d33633f9e3f",
+      "original_outcomes": 2,
+      "parameters": {},
+      "processor_adapter": "cores/cpu14/verification/inherited/adapters/cpu13_backend.sv",
+      "profile_instances": 1,
+      "profiles": {
+        "banked": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 2,
+            "positive": 2
+          }
+        },
+        "centralized": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 2,
+            "positive": 2
+          }
+        },
+        "clustered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 2,
+            "positive": 2
+          }
+        },
+        "steered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 2,
+            "positive": 2
+          }
+        }
+      },
+      "tier": "fusion-backend",
+      "top": "cpu13_fusion_backend_tb",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu13_fusion_backend_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "stage": 13,
+          "tests": 23
+        },
+        "marker": "CPU11_FULLCORE_PASS",
+        "minimum": {
+          "bus_checks": 1,
+          "events": 1000,
+          "store_checks": 1
+        }
+      },
+      "actual_processor_module": "cpu14_qualified_core",
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_fullcore_tb.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_tb.sv"
+      ],
+      "build_group": "fast",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 64,
+        "positive": 64
+      },
+      "compiled_source_count": 48,
+      "declared_path": "qualified_core",
+      "disposition": "explicit_current_processor_mapping_and_execution_required",
+      "mapping_target": "cpu15_policy_core",
+      "original_contract_set_sha256": "57c7c52dd369a4ff480648878750beac4c38274a7fbbe98a19760b098fb1bff4",
+      "original_outcomes": 16,
+      "parameters": {},
+      "processor_adapter": "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+      "profile_instances": 1,
+      "profiles": {
+        "banked": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 16,
+            "positive": 16
+          }
+        },
+        "centralized": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 16,
+            "positive": 16
+          }
+        },
+        "clustered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 16,
+            "positive": 16
+          }
+        },
+        "steered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 16,
+            "positive": 16
+          }
+        }
+      },
+      "tier": "inherited",
+      "top": "cpu13_tb",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu13_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "aliases": 2,
+          "overlaps": 3,
+          "permissions": 2,
+          "policies": 3,
+          "random": 80,
+          "readiness": 2,
+          "serial": 3,
+          "width_cells": 28,
+          "widths": 435
+        },
+        "marker": "CPU11_LSQ_PASS",
+        "minimum": {
+          "aging": 1,
+          "checks": 1,
+          "collisions": 1,
+          "full_forward": 1,
+          "held": 1,
+          "learned_wait": 1,
+          "partial": 1,
+          "return_races": 1,
+          "snoop_replays": 1,
+          "stale_lfst": 1,
+          "unknown": 1,
+          "violations": 4
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu11_lsq_tb.sv"
+      ],
+      "build_group": "lsq",
+      "canonical": {
+        "intentional_failure": 2,
+        "outcomes": 4,
+        "positive": 2
+      },
+      "compiled_source_count": 5,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "2b26a53fbca2f5571cf15518456ce6dbad63ec73c8e0b893ba976f57cae8c752",
+      "original_outcomes": 4,
+      "parameters": {},
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 2,
+            "outcomes": 4,
+            "positive": 2
+          }
+        }
+      },
+      "tier": "lsq",
+      "top": "cpu11_lsq_tb",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu11_lsq_tb.sv"
+    },
+    {
+      "acceptance": {
+        "marker": "CPU13_OPCACHE_PASS",
+        "minimum": {
+          "checks": 1,
+          "deliveries": 1,
+          "installs": 1,
+          "rejects": 1
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "opcache",
+      "canonical": {
+        "intentional_failure": 1,
+        "outcomes": 3,
+        "positive": 2
+      },
+      "compiled_source_count": 7,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "fd54875dfe5966c5ced2ddecfc0bda5b55279a1d3089bc9f4b4f5b5805e8452e",
+      "original_outcomes": 3,
+      "parameters": {},
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 1,
+            "outcomes": 3,
+            "positive": 2
+          }
+        }
+      },
+      "tier": "opcache",
+      "top": "cpu13_opcache_tb",
+      "top_source": "cores/cpu13/tb/cpu13_opcache_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "backing_context": 1,
+          "counter_mask": 255,
+          "indirect": 8,
+          "provider_mask": 15,
+          "ras": 144,
+          "ras_cross_mask": 68719476735,
+          "saved_context": 64
+        },
+        "marker": "CPU12_PREDICTOR_PASS",
+        "minimum": {
+          "checks": 1802,
+          "metadata": 434
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "predictor",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 1,
+        "positive": 1
+      },
+      "compiled_source_count": 4,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "4e48217ffbfaa28839b52491815040b354eccd8c4eaef840b286711a9b1c7365",
+      "original_outcomes": 1,
+      "parameters": {},
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 1,
+            "positive": 1
+          }
+        }
+      },
+      "tier": "predictor",
+      "top": "cpu12_predictor_tb",
+      "top_source": "cores/cpu12/tb/cpu12_predictor_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "experiment_rows": 8,
+          "matrix_cells": 1108
+        },
+        "marker": "CPU12_PREDICTOR_MATRIX_PASS",
+        "minimum": {
+          "checks": 10000
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "predictor-matrix",
+      "canonical": {
+        "intentional_failure": 2,
+        "outcomes": 4,
+        "positive": 2
+      },
+      "compiled_source_count": 4,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "65402c7a520b3c6c10b2088ae453ce51ab2c79258586916948d853af3c146402",
+      "original_outcomes": 4,
+      "parameters": {},
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 2,
+            "outcomes": 4,
+            "positive": 2
+          }
+        }
+      },
+      "tier": "predictor-matrix",
+      "top": "cpu12_predictor_matrix_tb",
+      "top_source": "cores/cpu12/tb/cpu12_predictor_matrix_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "cells": 102,
+          "satp_cases": 18
+        },
+        "marker": "CPU12_SERVICE_MATRIX_PASS",
+        "minimum": {
+          "bus_checks": 1,
+          "checks": 1,
+          "fetch_checks": 1
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "service-matrix",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 2,
+        "positive": 2
+      },
+      "compiled_source_count": 12,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "d96854b57367c53df3ffb92118273b60f033a0b83a170a05248ee1ea2a12fbbe",
+      "original_outcomes": 2,
+      "parameters": {},
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 2,
+            "positive": 2
+          }
+        }
+      },
+      "tier": "service-matrix",
+      "top": "cpu12_service_matrix_tb",
+      "top_source": "cores/cpu12/tb/cpu12_service_matrix_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "interrupts": 1,
+          "programs": 1,
+          "stage": 13
+        },
+        "marker": "CPU11_SMP_PASS",
+        "minimum": {
+          "atomics": 30,
+          "coherence_events": 300,
+          "events": 300,
+          "ifences": 2,
+          "interventions": 1,
+          "invalidations": 1,
+          "load_checks": 1,
+          "memory_events": 70,
+          "owner_checks": 1,
+          "ptw_requests": 1,
+          "sfences": 2,
+          "user_ecalls": 3
+        }
+      },
+      "actual_processor_module": "cpu14_qualified_core",
+      "adapter_controls": {
+        "intentional_failure": 12,
+        "outcomes": 12,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_smp.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_smp_ref_pkg.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_smp_tb.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_smp_campaign.sv"
+      ],
+      "build_group": "smp",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 96,
+        "positive": 96
+      },
+      "compiled_source_count": 53,
+      "declared_path": "qualified_core",
+      "disposition": "explicit_current_processor_mapping_and_execution_required",
+      "mapping_target": "cpu15_policy_core",
+      "original_contract_set_sha256": "958e8d60b203a61e1a2f18ef8e9181227d506f1c070345e7f71fe21f005e8bdd",
+      "original_outcomes": 24,
+      "parameters": {},
+      "processor_adapter": "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+      "profile_instances": 2,
+      "profiles": {
+        "banked": {
+          "adapter_controls": {
+            "intentional_failure": 3,
+            "outcomes": 3,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 24,
+            "positive": 24
+          }
+        },
+        "centralized": {
+          "adapter_controls": {
+            "intentional_failure": 3,
+            "outcomes": 3,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 24,
+            "positive": 24
+          }
+        },
+        "clustered": {
+          "adapter_controls": {
+            "intentional_failure": 3,
+            "outcomes": 3,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 24,
+            "positive": 24
+          }
+        },
+        "steered": {
+          "adapter_controls": {
+            "intentional_failure": 3,
+            "outcomes": 3,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 24,
+            "positive": 24
+          }
+        }
+      },
+      "tier": "smp",
+      "top": "cpu13_smp_tb",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu13_smp_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "interrupts": 0,
+          "peer_stores": 1,
+          "programs": 1,
+          "stage": 13,
+          "traps": 0
+        },
+        "marker": "CPU11_SOC_PASS",
+        "minimum": {
+          "coherence_events": 2,
+          "corrected_loads": 2,
+          "events": 20,
+          "final_checks": 8,
+          "held_cycles": 1,
+          "held_hart_checks": 1,
+          "invalidations": 1,
+          "load_checks": 2,
+          "new_descendants": 1,
+          "old_descendants": 1,
+          "old_loads": 1,
+          "owner_checks": 100,
+          "peer_store_checks": 1,
+          "replays": 1,
+          "squashed_descendants": 1
+        }
+      },
+      "actual_processor_module": "cpu14_qualified_core",
+      "adapter_controls": {
+        "intentional_failure": 12,
+        "outcomes": 12,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_smp.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_smp_ref_pkg.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_snoop_tb.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_snoop_campaign.sv"
+      ],
+      "build_group": "soc",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 96,
+        "positive": 96
+      },
+      "compiled_source_count": 53,
+      "declared_path": "qualified_core",
+      "disposition": "explicit_current_processor_mapping_and_execution_required",
+      "mapping_target": "cpu15_policy_core",
+      "original_contract_set_sha256": "c88703908b5ee50c17ec78ce31c7917b17800d020a3ad23bfd4cd6477ad71deb",
+      "original_outcomes": 24,
+      "parameters": {},
+      "processor_adapter": "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+      "profile_instances": 2,
+      "profiles": {
+        "banked": {
+          "adapter_controls": {
+            "intentional_failure": 3,
+            "outcomes": 3,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 24,
+            "positive": 24
+          }
+        },
+        "centralized": {
+          "adapter_controls": {
+            "intentional_failure": 3,
+            "outcomes": 3,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 24,
+            "positive": 24
+          }
+        },
+        "clustered": {
+          "adapter_controls": {
+            "intentional_failure": 3,
+            "outcomes": 3,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 24,
+            "positive": 24
+          }
+        },
+        "steered": {
+          "adapter_controls": {
+            "intentional_failure": 3,
+            "outcomes": 3,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 24,
+            "positive": 24
+          }
+        }
+      },
+      "tier": "soc",
+      "top": "cpu13_snoop_tb",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu13_snoop_tb.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "fault_lanes": 15,
+          "prefixes": 31,
+          "priorities": 3,
+          "scenarios": 4095,
+          "width": 4
+        },
+        "marker": "CPU11_BACKEND_PASS",
+        "minimum": {
+          "allocations": 501,
+          "checks": 10000,
+          "dual_dispatch": 1,
+          "dual_retire": 1,
+          "fp_exhaustion": 1,
+          "held": 1,
+          "inclusive_replays": 1,
+          "integer_exhaustion": 1,
+          "killed": 11,
+          "old_sources": 1,
+          "recoveries": 11,
+          "replay_descendants": 2,
+          "result_conflicts": 1,
+          "retired": 401,
+          "serial": 1,
+          "stale": 1,
+          "wide_dispatch": 1,
+          "wide_retire": 1
+        }
+      },
+      "actual_processor_module": "cpu14_qualified_backend",
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_backend.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_backend_tb.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_backend_wide_tb.sv"
+      ],
+      "build_group": "unit",
+      "canonical": {
+        "intentional_failure": 8,
+        "outcomes": 16,
+        "positive": 8
+      },
+      "compiled_source_count": 16,
+      "declared_path": "qualified_backend",
+      "disposition": "explicit_current_processor_mapping_and_execution_required",
+      "mapping_target": "cpu15_policy_backend",
+      "original_contract_set_sha256": "72ee2634728a4942a86ba52496606710cb94f392aeba667b85a3fa5974237b2e",
+      "original_outcomes": 4,
+      "parameters": {},
+      "processor_adapter": "cores/cpu14/verification/inherited/adapters/cpu13_backend.sv",
+      "profile_instances": 1,
+      "profiles": {
+        "banked": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 2,
+            "outcomes": 4,
+            "positive": 2
+          }
+        },
+        "centralized": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 2,
+            "outcomes": 4,
+            "positive": 2
+          }
+        },
+        "clustered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 2,
+            "outcomes": 4,
+            "positive": 2
+          }
+        },
+        "steered": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 2,
+            "outcomes": 4,
+            "positive": 2
+          }
+        }
+      },
+      "tier": "unit",
+      "top": "cpu13_backend_wide_tb",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu13_backend_wide_tb.sv"
+    },
+    {
+      "acceptance": {
+        "marker": "CPU12_FRONTEND_PASS",
+        "minimum": {
+          "ownership_checks": 1001
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "unit-small",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 8,
+        "positive": 8
+      },
+      "compiled_source_count": 14,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "002c90faddb41cf44d3041a188c7b7a4e3517ea92f3e049088fa4b228324da04",
+      "original_outcomes": 8,
+      "parameters": {
+        "BACKING": 8,
+        "FTQ": 2
+      },
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 8,
+            "positive": 8
+          }
+        }
+      },
+      "tier": "unit-small",
+      "top": "cpu13_frontend_tb",
+      "top_source": "cores/cpu13/tb/cpu13_frontend_tb.sv"
+    },
+    {
+      "acceptance": {
+        "marker": "CPU13_CHECKED",
+        "minimum": {
+          "allocations": 1,
+          "bus_checks": 1,
+          "compared_events": 1,
+          "completed_cases": 1,
+          "issue_checks": 1
+        }
+      },
+      "actual_processor_module": "cpu14_qualified_core",
+      "adapter_controls": {
+        "intentional_failure": 8,
+        "outcomes": 8,
+        "positive": 0
+      },
+      "adapter_sources": [
+        "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_base_uvm_if.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_base_uvm_pkg.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_uvm_pkg.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_uvm_harness.sv",
+        "cores/cpu14/verification/inherited/adapters/cpu13_uvm_top.sv"
+      ],
+      "build_group": "uvm",
+      "canonical": {
+        "intentional_failure": 80,
+        "outcomes": 1712,
+        "positive": 1632
+      },
+      "compiled_source_count": 52,
+      "declared_path": "qualified_core",
+      "disposition": "explicit_current_processor_mapping_and_execution_required",
+      "mapping_target": "cpu15_policy_core",
+      "original_contract_set_sha256": "36f5339917e7538794a7aa488774ef2fe332ae58439e3d23db4b7d92f7ee5ad5",
+      "original_outcomes": 428,
+      "parameters": {},
+      "processor_adapter": "cores/cpu14/verification/inherited/adapters/cpu13_core.sv",
+      "profile_instances": 1,
+      "profiles": {
+        "banked": {
+          "adapter_controls": {
+            "intentional_failure": 2,
+            "outcomes": 2,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 20,
+            "outcomes": 428,
+            "positive": 408
+          }
+        },
+        "centralized": {
+          "adapter_controls": {
+            "intentional_failure": 2,
+            "outcomes": 2,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 20,
+            "outcomes": 428,
+            "positive": 408
+          }
+        },
+        "clustered": {
+          "adapter_controls": {
+            "intentional_failure": 2,
+            "outcomes": 2,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 20,
+            "outcomes": 428,
+            "positive": 408
+          }
+        },
+        "steered": {
+          "adapter_controls": {
+            "intentional_failure": 2,
+            "outcomes": 2,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 20,
+            "outcomes": 428,
+            "positive": 408
+          }
+        }
+      },
+      "tier": "uvm",
+      "top": "cpu13_uvm_top",
+      "top_source": "cores/cpu14/verification/inherited/adapters/cpu13_uvm_top.sv"
+    },
+    {
+      "acceptance": {
+        "exact": {
+          "fault_lanes": 4,
+          "layout_mask": 340282366920938463463374607431768211455,
+          "layouts": 128,
+          "length_masks": 16,
+          "offsets": 8,
+          "permissions": 768
+        },
+        "marker": "CPU12_ALIGNER_PASS",
+        "minimum": {
+          "cases": 1666
+        }
+      },
+      "actual_processor_module": null,
+      "adapter_controls": {
+        "intentional_failure": 0,
+        "outcomes": 0,
+        "positive": 0
+      },
+      "adapter_sources": [],
+      "build_group": "wide",
+      "canonical": {
+        "intentional_failure": 0,
+        "outcomes": 1,
+        "positive": 1
+      },
+      "compiled_source_count": 2,
+      "declared_path": "unchanged_isolated_component",
+      "disposition": "retain_isolated_scope_subject_to_applicability_review",
+      "mapping_target": null,
+      "original_contract_set_sha256": "ac23f30609a9d5239b4cbc934eaa98db63607d7b306ffb0c8551dfc7da88950f",
+      "original_outcomes": 1,
+      "parameters": {},
+      "processor_adapter": null,
+      "profile_instances": 0,
+      "profiles": {
+        "isolated": {
+          "adapter_controls": {
+            "intentional_failure": 0,
+            "outcomes": 0,
+            "positive": 0
+          },
+          "canonical": {
+            "intentional_failure": 0,
+            "outcomes": 1,
+            "positive": 1
+          }
+        }
+      },
+      "tier": "wide",
+      "top": "cpu12_aligner_tb",
+      "top_source": "cores/cpu12/tb/cpu12_aligner_tb.sv"
+    }
+  ],
+  "totals": {
+    "adapter_controls": {
+      "intentional_failure": 32,
+      "outcomes": 32,
+      "positive": 0
+    },
+    "by_path": {
+      "qualified_backend": {
+        "adapter_controls": {
+          "intentional_failure": 0,
+          "outcomes": 0,
+          "positive": 0
+        },
+        "canonical": {
+          "intentional_failure": 8,
+          "outcomes": 32,
+          "positive": 24
+        },
+        "original_outcomes": 8
+      },
+      "qualified_core": {
+        "adapter_controls": {
+          "intentional_failure": 32,
+          "outcomes": 32,
+          "positive": 0
+        },
+        "canonical": {
+          "intentional_failure": 88,
+          "outcomes": 2192,
+          "positive": 2104
+        },
+        "original_outcomes": 548
+      },
+      "unchanged_isolated_component": {
+        "adapter_controls": {
+          "intentional_failure": 0,
+          "outcomes": 0,
+          "positive": 0
+        },
+        "canonical": {
+          "intentional_failure": 33,
+          "outcomes": 195,
+          "positive": 162
+        },
+        "original_outcomes": 195
+      }
+    },
+    "canonical": {
+      "intentional_failure": 129,
+      "outcomes": 2419,
+      "positive": 2290
+    },
+    "combined": {
+      "intentional_failure": 161,
+      "outcomes": 2451,
+      "positive": 2290
+    },
+    "original_outcomes": 751,
+    "tiers": 35
+  }
+}

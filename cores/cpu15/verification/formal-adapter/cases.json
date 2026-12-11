@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "scope": "actual_runahead_adapter_rtl",
+  "cases": [
+    {
+      "name": "adapter-safety",
+      "top": "cpu15_formal_runahead_adapter",
+      "rtl": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_adapter.sv",
+      "harness": "formal_adapter.sv",
+      "bound": 12,
+      "negative": false,
+      "assertions": 13,
+      "production_assertions": 10,
+      "assertion_names": [
+        "formal_population",
+        "formal_admission",
+        "formal_sent_payload",
+        "formal_sent_owner",
+        "formal_response_owner",
+        "formal_core_response",
+        "formal_engine_response",
+        "formal_fill_valid",
+        "formal_fill_payload",
+        "formal_reserved_core",
+        "formal_held_request",
+        "formal_cancel_retains",
+        "formal_response_backpressure"
+      ],
+      "covers": 8,
+      "cover_names": [
+        "cover_reserved_at_full",
+        "cover_core_at_full",
+        "cover_fetch_at_full",
+        "cover_held_cancel",
+        "cover_killed_drain",
+        "cover_same_edge_response",
+        "cover_error_drain",
+        "cover_core_response_under_pressure"
+      ]
+    },
+    {
+      "name": "canceled-fill-negative",
+      "top": "cpu15_formal_runahead_adapter",
+      "rtl": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_adapter.sv",
+      "harness": "formal_adapter.sv",
+      "bound": 10,
+      "negative": true,
+      "assertions": 13,
+      "production_assertions": 10,
+      "assertion_names": [
+        "formal_population",
+        "formal_admission",
+        "formal_sent_payload",
+        "formal_sent_owner",
+        "formal_response_owner",
+        "formal_core_response",
+        "formal_engine_response",
+        "formal_fill_valid",
+        "formal_fill_payload",
+        "formal_reserved_core",
+        "formal_held_request",
+        "formal_cancel_retains",
+        "formal_response_backpressure"
+      ],
+      "covers": 8,
+      "cover_names": [
+        "cover_reserved_at_full",
+        "cover_core_at_full",
+        "cover_fetch_at_full",
+        "cover_held_cancel",
+        "cover_killed_drain",
+        "cover_same_edge_response",
+        "cover_error_drain",
+        "cover_core_response_under_pressure"
+      ],
+      "failed_assertion": "formal_fill_valid",
+      "mutation_from": "response_o.valid&&response_index>=2&&!response_o.killed&&!mem_response_i.error",
+      "mutation_to": "response_o.valid&&response_index>=2&&!mem_response_i.error"
+    }
+  ]
+}

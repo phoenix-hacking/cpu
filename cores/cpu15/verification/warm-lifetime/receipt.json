@@ -1,0 +1,32 @@
+{
+  "base": "d89a16521b716935b58484b67005898bffba204e",
+  "scope": "Sealed verification-only guard derivative, not default CPU15 RTL.",
+  "toolchain": "Verilator 5.054 2026-11-01 rev v5.054",
+  "source_hashes": {
+    "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_guard.sv": "71d6f02c6dcba5ca7c67cfb62163ddda9476efdee47940c3bd93a0e4295adc18"
+  },
+  "experiment_hashes": {
+    "generate.py": "9e370e647c9b603ce0d73d82a89db7b85e2a7aad26e8a8f71c98631a63f055fe",
+    "cpu15_lifetime_tb.sv": "25e0f1cbc3e57cd6d638f7804824f2805e7f7fb03004d4d59a31609027ca3681"
+  },
+  "generated_hashes": {
+    "cpu15_lifetime_guard.sv": "550adeb32c8126295c544d88a62795daa7bcfff87d40218d842e05987f973aca"
+  },
+  "outcomes": [
+    {
+      "epoch_bits": 1,
+      "block_epoch": 1
+    },
+    {
+      "epoch_bits": 2,
+      "block_epoch": 3
+    },
+    {
+      "epoch_bits": 2,
+      "mutation": "unsafe wrap at exact bound",
+      "observed_epoch": 0,
+      "expected_checker": "CPU15_LIFETIME_NO_WRAP_OR_ACK"
+    }
+  ]
+}

@@ -88,3 +88,20 @@ dtc -I dts -O dtb "$m/cpu15-boot.dts" -o /tmp/cpu15-boot.dtb
 ```
 
 See [the console and PLIC test log](console-irq.log).
+
+## Architectural external interrupt delivery
+
+The integrated boot SoC connects the actual CPU15 cores and coherent fabric
+to the timer, UART, and PLIC. The bare-metal ROM drove the UART transmitter
+empty interrupt through the PLIC, first to hart 0 in machine mode (cause 11)
+and then to hart 1 in supervisor mode (cause 9). Each handler claimed and
+completed UART source 10; the final monitor checked both IRQ pins were clear.
+The centralized compatibility profile passed in 3,405 cycles, with value
+speculation and runahead disabled. Changing the expected supervisor cause
+was rejected. This qualifies architectural external interrupts, not OpenSBI
+HSM or Linux SMP boot.
+
+Reproduce from the root with
+`bash cores/cpu15/verification/linux/platform/run-ext-irq.sh`.
+See the [receipt](ext-irq.json), [positive log](ext-irq.log), and
+[negative log](ext-irq-negative.log).

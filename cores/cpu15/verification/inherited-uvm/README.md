@@ -25,7 +25,7 @@ python3 tools/cpu15-inherited-uvm-pilot-evidence.py validate
 The [source-bound result ledger](profile-0-ledger.json) records the complete
 centralized profile: 408 positive and 22 exact checker-negative outcomes.
 The independently reconstructed native coverage hits 142 of 144 ordinary bins
-and zero illegal bins. The two unhit bins are compressed instructions at retire
+and zero illegal bins. The two unhit bins are compressed instructions allocated in
 lanes 4 and 5; they remain open. The other delivery profiles are separate.
 
 The ledger pins every raw log and coverage database and the SHA-256 of the
@@ -34,3 +34,11 @@ The ledger pins every raw log and coverage database and the SHA-256 of the
 ```sh
 python3 tools/cpu15-inherited-uvm-profile-evidence.py validate 0 --archive profile-0-evidence.zip
 ```
+
+## Banked profile
+
+The [banked ledger](profile-1-ledger.json) records 408 positive and 22
+exact checker-negative outcomes. Native coverage reaches 142 of
+144 ordinary bins and hits zero illegal bins. The archive is
+validated independently using
+`python3 tools/cpu15-inherited-uvm-profile-evidence.py validate 1 --archive profile-1-evidence.zip`.

@@ -12,3 +12,15 @@ The separate six-wide fallback fixture enables ordinary result prediction, outsi
 ```sh
 bash cores/cpu15/verification/selective-plan/execution-deltas/reproduce-delta.sh fallback-predictive /tmp/cpu15-selective-fallback
 ```
+
+A second six-wide fallback fixture keeps ordinary result prediction disabled and
+adds an actual younger competing branch and timer request on the load replay edge.
+Both runs selected immediate inclusive recovery with no hold or selective reissue.
+The precise interrupt entered at the restarted load two cycles later; the runs
+check MRET, a fresh load transport owner (38 to 44, true value 9), correct stores,
+and 80 reference retirement events. This is a finite overlap result, not proof of
+arbitrary interrupt and recovery combinations.
+
+```sh
+bash cores/cpu15/verification/selective-plan/execution-deltas/reproduce-delta.sh fallback-timer /tmp/cpu15-selective-fallback-timer
+```

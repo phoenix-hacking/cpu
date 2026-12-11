@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-if (($# != 2)) || [[ $1 != width-four && $1 != fallback-predictive ]]; then
-  echo "usage: $0 {width-four|fallback-predictive} OUTPUT_DIRECTORY" >&2
+if (($# != 2)) || [[ $1 != width-four && $1 != fallback-predictive && $1 != fallback-timer ]]; then
+  echo "usage: $0 {width-four|fallback-predictive|fallback-timer} OUTPUT_DIRECTORY" >&2
   exit 2
 fi
 here=$(cd "$(dirname "$0")" && pwd)
@@ -27,7 +27,7 @@ delta=json.loads((here/mode/'receipt.json').read_text())
 if hashlib.sha256(baseline).hexdigest()!=delta['ordered_input_manifest_sha256']:
     raise SystemExit('Base source manifest identity changed')
 base=json.loads(baseline)['ordered_inputs']
-if mode=='fallback-predictive':
+if mode in ('fallback-predictive','fallback-timer'):
     assert base[-1][0]=='bench'
     base=base[:-1]+[delta['replacement_bench']]
 paths=[]
@@ -44,6 +44,9 @@ if [[ "$mode" = width-four ]]; then
   top=cpu15_selective_execute_tb
   args+=(-GWIDTH=4)
   checker=verify-width-four.py
+elif [[ "$mode" = fallback-timer ]]; then
+  top=cpu15_selective_fallback_timer_tb
+  checker=verify-fallback-timer.py
 else
   top=cpu15_selective_fallback_tb
   checker=verify-fallback.py

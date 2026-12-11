@@ -33,3 +33,7 @@ and provenance; archive validation launches no simulator or proof runs.
   eight positive executions and four exact stale-code checker negatives
   across all four delivery profiles. Both Sv39 context and translated fetch
   fault matrices use the original independent checker.
+- [Decode acceleration and retirement equivalence](decode-ablation-evidence.zip):
+  eight positive executions and four exact collapsed-retirement checker
+  negatives across all four delivery profiles. The original decode/fusion
+  comparisons and independent retirement model are unchanged.

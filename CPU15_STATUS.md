@@ -25,6 +25,14 @@ seeds per width, all 64 cases pass with 3,904 architectural records and all
 62 ordinary native bins hit per run, with zero illegal hits. Its scope is
 ordinary trigger return; the remaining combined recovery products stay open.
 
+The [timer/trigger overlap campaign](cores/cpu15/verification/policy-trigger-irq/README.md)
+additionally qualifies a timer IRQ raised on the same edge as the genuine
+trigger response in all four controller states. Four runs on actual
+policy RTL check 16 cases and 1,120 architectural events across both
+widths. Each timer interrupt is taken at the precise restart PC after
+restoration. This evidence is distinct from Linux and the still-open
+broader recovery coincidences.
+
 ## Preserved and renewed evidence
 
 The first seven campaigns below retain their exact earlier CPU15/component source scopes. The final policy campaign has been freshly rerun and republished against the parameterized production RTL. Evidence for an older top is not automatically promoted into coverage of the new policy core.

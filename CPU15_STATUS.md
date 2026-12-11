@@ -33,6 +33,12 @@ widths. Each timer interrupt is taken at the precise restart PC after
 restoration. This evidence is distinct from Linux and the still-open
 broader recovery coincidences.
 
+The [same-cycle replay/branch check](cores/cpu15/verification/policy-age-priority/README.md)
+passed six scoped cases on the actual six-wide policy core. A younger
+dependent branch and older load replay competed on the same edge; the
+older inclusive replay won in every case. This does not qualify selective
+replay or other event coincidences.
+
 ## Preserved and renewed evidence
 
 The first seven campaigns below retain their exact earlier CPU15/component source scopes. The final policy campaign has been freshly rerun and republished against the parameterized production RTL. Evidence for an older top is not automatically promoted into coverage of the new policy core.

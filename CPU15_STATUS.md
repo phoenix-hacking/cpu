@@ -54,7 +54,8 @@ reacquired corrected operands and reissued only the two dependent instructions
 without refetching the head or reissuing the checked independent operations.
 Both seeds passed 272 total reference retirement checks across the same narrow
 settled integer profile. The canonical recovery path is unchanged; mixed
-windows, other widths, and integration still require qualification.
+windows and integration still require qualification. A [four-wide delta](cores/cpu15/verification/selective-plan/execution-deltas/README.md)
+passed two additional runs and 272 retirement checks in the same narrow profile.
 
 ## Preserved and renewed evidence
 

@@ -1,0 +1,45 @@
+{
+  "dut_scope": "CPU5 single-hart reference SoC, not CPU15 RTL",
+  "rtl_revision": "8e938bc4625c4f6bfc57e098f4454f78b92e9a69",
+  "rtl_subtree": "f43b2582828b2bf48ca923bd06404c618dd329e9",
+  "tools": {
+    "verilator": "5.054 rev v5.054",
+    "riscv_gcc": "Debian 14.2.0-19",
+    "riscv_binutils": "2.44"
+  },
+  "result": "supervisor_kernel_entry_verified; userspace_not_verified",
+  "guest": {
+    "opensbi": "1.6 generic upstream defconfig",
+    "linux": "6.12.60",
+    "kernel_sha256": "f03e81856de0b0a2b21d8294a4b46af2e4ff49b8f446323cff20b817fd321932",
+    "guest_sha256": "e5836fffc099269604a64638c31f665ee9ef331aa2307be35b55d46f4e830780",
+    "kernel_config_sha256": "1981682a56578e215aef184078534a9eb90f77a95d851cab62175f3539a24ee7",
+    "init_sha256": "586d9cf9e9a7834ece3eb1f32835fb2a0b06126b6d24d06b3f72d0cc2e2c2fe7",
+    "dtb_sha256": "6cdec67b5f284344419248bb485f995d63d4ed2d9ad582cbd2043439eb68e619",
+    "rom_fdt": "0x87f00000",
+    "handoff_fdt": "0x82200000",
+    "payload": "0x80200000"
+  },
+  "outcome": {
+    "stop": "watchdog",
+    "cycles": 80000000,
+    "retired_events": 7884704,
+    "user_events": 0,
+    "init_seen": false,
+    "last_privilege": "S",
+    "last_pc": "0xffffffff8007cf7a",
+    "observations": [
+      "native uart8250",
+      "Linux banner",
+      "S-mode physical entry",
+      "S-mode high-half kernel address reached",
+      "Linux detects SBI TIME, IPI, RFENCE and DBCN; not an independent interrupt-delivery test"
+    ]
+  },
+  "evidence": {
+    "file": "cpu05-linux-80m.log",
+    "published_sha256": "c6a4611f702c2e834d056a5f6cd2dc184aa83022c73c144a2f4bd3b0aaa7f6e3",
+    "raw_sha256": "a2a7a9f3b7c82123f4a3f0ca89d70894d11254e451b00c866927225c00a5cae2",
+    "normalization": "CRLF to LF and trailing spaces stripped; the Linux banner's build-user/host string redacted"
+  }
+}

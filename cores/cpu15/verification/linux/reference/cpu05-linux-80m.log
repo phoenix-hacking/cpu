@@ -1,0 +1,120 @@
+LINUX_PROBE image_bytes=5043720 dtb_bytes=1434 RAM_BYTES=134217728 max_cycles=80000000
+LINUX_PROBE trap pc=0000000080012894 insn=00100073 cause=0000000000000003 tval=0000000080012894 mode=3 target=0000000080012870
+LINUX_PROBE events=1000000 cycles=9764350 pc=0000000080014dd6 mode=3 traps=1
+LINUX_PROBE trap pc=000000008000ea3a insn=3c002873 cause=0000000000000002 tval=000000003c002873 mode=3 target=0000000080000b98
+LINUX_PROBE trap pc=000000008000f880 insn=b0302873 cause=0000000000000002 tval=00000000b0302873 mode=3 target=0000000080000b98
+LINUX_PROBE trap pc=000000008000f8ce insn=b0381073 cause=0000000000000002 tval=00000000b0381073 mode=3 target=0000000080000b98
+LINUX_PROBE trap pc=000000008000f958 insn=b0402873 cause=0000000000000002 tval=00000000b0402873 mode=3 target=0000000080000b98
+LINUX_PROBE trap pc=000000008000f994 insn=b0502873 cause=0000000000000002 tval=00000000b0502873 mode=3 target=0000000080000b98
+LINUX_PROBE trap pc=000000008000f9d0 insn=b0602873 cause=0000000000000002 tval=00000000b0602873 mode=3 target=0000000080000b98
+LINUX_PROBE trap pc=000000008000fa0c insn=b0702873 cause=0000000000000002 tval=00000000b0702873 mode=3 target=0000000080000b98
+LINUX_PROBE trap pc=000000008000fa48 insn=b0802873 cause=0000000000000002 tval=00000000b0802873 mode=3 target=0000000080000b98
+LINUX_PROBE trap pc=000000008000fa84 insn=b0902873 cause=0000000000000002 tval=00000000b0902873 mode=3 target=0000000080000b98
+LINUX_PROBE trap pc=000000008000fac0 insn=b0a02873 cause=0000000000000002 tval=00000000b0a02873 mode=3 target=0000000080000b98
+LINUX_PROBE trap pc=000000008000fafc insn=b0b02873 cause=0000000000000002 tval=00000000b0b02873 mode=3 target=0000000080000b98
+LINUX_PROBE trap pc=000000008000fb38 insn=b0c02873 cause=0000000000000002 tval=00000000b0c02873 mode=3 target=0000000080000b98
+LINUX_PROBE trap pc=000000008000fb74 insn=b0d02873 cause=0000000000000002 tval=00000000b0d02873 mode=3 target=0000000080000b98
+LINUX_PROBE trap pc=000000008000fbb0 insn=b0e02873 cause=0000000000000002 tval=00000000b0e02873 mode=3 target=0000000080000b98
+LINUX_PROBE trap pc=000000008000fbec insn=b0f02873 cause=0000000000000002 tval=00000000b0f02873 mode=3 target=0000000080000b98
+
+OpenSBI v1.6
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+LINUX_PROBE events=2000000 cycles=19742179 pc=0000000080005844 mode=3 traps=36
+LINUX_PROBE events=3000000 cycles=29573116 pc=0000000080014c4e mode=3 traps=36
+LINUX_PROBE events=4000000 cycles=39393657 pc=0000000080014db0 mode=3 traps=36
+Platform Name               : CPU5 SystemVerilog application platform
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 100000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : ---
+Platform Shutdown Device    : ---
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 325 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 69 KB
+Firmware Heap Offset        : 0x48000
+Firmware Heap Size          : 37 KB (total), 2 KB (reserved), 11 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 432 B (used), 3664 B (free)
+Runtime SBI Version         : 2.0
+Standard SBI Extensions     : ipi,pmu,hsm,rfnc,time,base,legacy,dbcn
+Experimental SBI Extensions : sse,fwft
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region01            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region02            : 0x0000000080040000-0x000000008005ffff M: (R,W) S/U: ()
+Domain0 Region03            : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region04            : 0x000000000c000000-0x000000000fffffff M: (I,R,W) S/U: (R,W)
+Domain0 Region05            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x0000000082200000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.11
+Boot HART Base ISA          : rv64imafdc
+Boot HART ISA Extensions    : zicntr
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 0 (0x00000000)
+Boot HART Debug Triggers    : 0 triggers
+Boot HART MIDELEG           : 0x0000000000000222
+Boot HART MEDELEG           : 0x000000000000b109
+LINUX_PROBE events=5000000 cycles=49094239 pc=00000000802010b8 mode=1 traps=36
+Linux version 6.12.60 (build host redacted) (riscv64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 Fri Dec 11 08:50:04 PST 2026
+Machine model: CPU5 SystemVerilog application platform
+Forcing kernel command line to: console=ttyS0,115200 earlycon=uart8250,mmio,0x10000000 rdinit=/init nokaslr no4lvl no5lvl
+SBI specification v2.0 detected
+SBI implementation ID=0x1 Version=0x10006
+SBI TIME extension detected
+SBI IPI extension detected
+SBI RFENCE extension detected
+SBI DBCN extension detected
+earlycon: uart8250 at MMIO 0x0000000010000000 (options '')
+printk: legacy bootconsole [uart8250] enabled
+Disabled 4-level and 5-level paging
+Disabled 5-level paging
+efi: UEFI not found.
+OF: reserved mem: 0x0000000080000000..0x000000008003ffff (256 KiB) nomap non-reusable mmode_resv1@80000000
+OF: reserved mem: 0x0000000080040000..0x000000008005ffff (128 KiB) nomap non-reusable mmode_resv0@80040000
+LINUX_PROBE events=6000000 cycles=59164535 pc=ffffffff801616be mode=1 traps=45
+Zone ranges:
+  DMA32    [mem 0x0000000080000000-0x0000000087ffffff]
+  Normal   empty
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000080000000-0x000000008005ffff]
+  node   0: [mem 0x0000000080060000-0x0000000087ffffff]
+Initmem setup node 0 [mem 0x0000000080000000-0x0000000087ffffff]
+LINUX_PROBE events=7000000 cycles=69781043 pc=ffffffff80190db0 mode=1 traps=45
+riscv: base ISA extensions
+riscv: ELF capabilities
+Kernel command line: console=ttyS0,115200 earlycon=uart8250,mmio,0x10000000 rdinit=/init nokaslr no4lvl no5lvl
+Unknown kernel command line parameters "nokaslr", will be passed to user space.
+Dentry cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+Inode-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+Built 1 zonelists, mobility grouping on.  Total pages: 32768
+mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[800000055000] %Fatal: cpu05_matched_boot_tb.sv:93: Assertion failed in cpu05_matched_boot_tb: CPU05_LINUX watchdog cycles=80000000 events=7884704 user_events=0 pc=ffffffff8007cf7a insn=038a0a13 privilege=1 linux_seen=1 init_seen=0
+%Error: work/cpu05_matched_boot_tb.sv:93: Verilog $stop
+Aborting...

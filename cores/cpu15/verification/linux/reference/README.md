@@ -45,3 +45,8 @@ kernel. It expired at 80 million cycles after 7,884,704 retired events, with
 no userspace. See the [result record](cpu05-linux-80m.json) and
 [UART and retirement log](cpu05-linux-80m.log). This is evidence of a kernel
 handoff, not a successful userspace boot or a CPU15 graduation result.
+
+The separate SBI reference smoke completed its supervisor timer check in
+38,883,065 cycles. See the [record](cpu05-sbi-timer.json) and
+[log](cpu05-sbi-timer.log). It verified SBI timer delivery on one CPU5 hart,
+not on the CPU15 shell.

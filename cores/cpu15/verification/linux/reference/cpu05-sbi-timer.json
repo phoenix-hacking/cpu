@@ -1,0 +1,42 @@
+{
+  "result": "checked CPU5 supervisor timer trap",
+  "rtl_revision": "8e938bc4625c4f6bfc57e098f4454f78b92e9a69",
+  "rtl_subtree": "f43b2582828b2bf48ca923bd06404c618dd329e9",
+  "tools": {
+    "opensbi": "1.6 with opensbi-smoke.defconfig",
+    "riscv_gcc": "Debian 14.2.0-19",
+    "riscv_binutils": "2.44",
+    "verilator": "5.054 rev v5.054"
+  },
+  "inputs": {
+    "defconfig_sha256": "33d617bb48c43eb3239156a3bfdf163fcff7ef38a59b72f6a386e3766807e50c",
+    "assembly_sha256": "2e3adcaaad40aed6b0172b27dc8ccc255c93e51dae3f6f0a4f51588195e486d2",
+    "payload_sha256": "3cf1fac440d895988f1002511647f2008fc94be2434403c6d1caebe54863a408",
+    "guest_sha256": "10c77bd008ddcc0599e8aabfd2142e9002eb877025838eabd22ac06b8b56982a",
+    "dtb_sha256": "6cdec67b5f284344419248bb485f995d63d4ed2d9ad582cbd2043439eb68e619"
+  },
+  "observations": {
+    "cycles": 38883065,
+    "events": 4054100,
+    "traps": 39,
+    "console_bytes": 2663
+  },
+  "assertions": [
+    "a0 is hart 0",
+    "a1 is relocated FDT at 0x82200000 with valid magic",
+    "satp is bare",
+    "SBI BASE reports TIME support",
+    "SBI TIME accepts a deadline",
+    "actual supervisor timer trap sets scause=0x8000000000000005"
+  ],
+  "evidence": {
+    "file": "cpu05-sbi-timer.log",
+    "raw_sha256": "93ca5d655c8042b41f393dd18172271afc47d90c8128a0e5e6c144c13d6986d0",
+    "published_sha256": "a979794f6cb8abf85bc8dd16c6e78b8f813eb96444dcbfa753257dce3df3cbcd",
+    "normalization": "CRLF to LF and trailing spaces stripped"
+  },
+  "does_not_establish": [
+    "Linux userspace boot",
+    "CPU15 timer or Linux integration"
+  ]
+}

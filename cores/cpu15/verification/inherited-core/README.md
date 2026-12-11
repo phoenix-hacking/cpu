@@ -56,3 +56,7 @@ and provenance; archive validation launches no simulator or proof runs.
   32 positive executions across both seeds, all four delivery profiles and
   all four fixture-selected fusion/op-cache combinations. Verify a raw
   archive with `python3 tools/cpu15-inherited-core.py validate-archive --tier ablation-ftq8-pf0`.
+- [Inherited architectural program regression](inherited-evidence.zip): all
+  64 original positive executions passed against the preserved independent
+  oracle on CPU15 policy RTL, across all four delivery profiles. This is
+  separate from the fast regression and the CPU15 speculation-active suites.

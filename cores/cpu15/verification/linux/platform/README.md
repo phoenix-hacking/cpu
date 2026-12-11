@@ -105,3 +105,11 @@ Reproduce from the root with
 `bash cores/cpu15/verification/linux/platform/run-ext-irq.sh`.
 See the [receipt](ext-irq.json), [positive log](ext-irq.log), and
 [negative log](ext-irq-negative.log).
+
+## Boot-board transport epoch barrier
+
+The separate [boot epoch fixture](epoch/README.md) verifies provider
+drain and certified tag reuse on the actual CPU15 board within its defined
+provider contract. A 64-tag calibration crossed 125 epochs on hart 0 and
+checked final copy bytes with zero stale responses. This test does not
+establish default-limit OpenSBI HSM or Linux SMP.

@@ -59,16 +59,37 @@ Value prediction is admitted for a plain integer ROB-head load. Runahead require
 
 The adapter has one ordinary slot shared by the trigger and normal demand, plus separate exploration slots. Bounded queued-demand progress does not imply two simultaneously live ordinary requests or a service guarantee for an unspecified provider. The [integration boundaries](cores/cpu15/verification/current/integration-boundaries.md) distinguish actual runtime evidence, source-level reachability arguments, bounded proof assumptions and remaining obligations.
 
-## Completion estimate and remaining work
+## Verified progress and remaining work
 
-**Engineering planning judgment: approximately 85% complete, with approximately 15% remaining**. This is a rough assessment of the scoped implementation and qualification, not a calculation from weighted work estimates, functional coverage, a probability of correctness, or ASIC signoff. The explicit remaining gates below are the authoritative completion criteria. The earlier approximately 70–75% estimate preceded these confidence, architectural-UVM, repeated-recovery and measured-evaluation products.
+**Inherited compatibility is complete within its released inventory:** the
+2,451 required CPU14 outcome identities and 16 additional width outcomes
+are accounted for, including 195 valid unchanged archives. This count is
+not a completion percentage for CPU15.
+
+The [CPU15 board tests](cores/cpu15/verification/linux/platform/README.md)
+now verify hardware machine timers and architectural UART interrupts on the
+actual pair of CPU15 cores, in the centralized compatibility profile with
+value prediction and runahead disabled. The separate [CPU5 reference
+board](cores/cpu15/verification/linux/reference/README.md) reaches real
+Linux supervisor execution and its interrupt-controller and console
+drivers. It has not yet reached userspace. None of these scopes establishes
+CPU15 Linux SMP boot or CPU15 graduation.
 
 The original requirement register retains **13 broad open rows**, comprising twelve scenario products and the graduation gate. The [maintained remaining-work ledger](cores/cpu15/verification/current/remaining.json) records progress and unresolved work for every original ID. Passing a finite subset does not silently close its entire parent requirement.
 
 The remaining work is now concrete:
 
-1. **Complete the cumulative inherited mapping and qualification.** The [new deterministic inventory](cores/cpu15/verification/current/inherited/README.md) records 2,419 canonical CPU14 outcomes plus 32 adapter controls across 35 tiers, and a separate 16-outcome width supplement. Of the canonical outcomes, 2,192 use the qualified core, 32 use the qualified backend and 195 are isolated-component cases. The changed core/backend paths need explicit policy-top mappings and execution. The isolated cases need an applicability/source review retaining their original scope. The current finite policy UVM does not replace this corpus, or the additional CPU14-specific backend/memory/reset/proof campaigns outside it.
-2. **Retain the actual prior software level and the original software obligations.** The highest executed inherited workload uses two coherent harts running M/S/U/Sv39 synchronization software with atomics, ECALLs, MSIP and acknowledged instruction/TLB synchronization, alongside translated-context and coherent replay programs. Linux is not an existing successful program in that corpus. The original [CPU15 verification plan](cores/cpu15/verification.md) also retains cumulative Linux/VM workloads appropriate to the stage; those broader software/platform obligations remain open and are not waived by this inventory.
+1. **Keep the inherited evidence at its accepted scope.** The
+   [qualification inventory](cores/cpu15/verification/current/inherited/README.md)
+   binds the original 2,419 CPU14 outcomes plus 32 adapter controls across
+   35 tiers and 16 additional width outcomes. The qualified compatibility
+   profile does not execute the complete speculation and recovery product.
+2. **Finish CPU15 Linux/VM bring-up.** Verify OpenSBI starts the second
+   hart, Linux enables translation and reaches userspace on both harts,
+   and the cumulative assessment cases pass at their stated scope. The
+   original [verification plan](cores/cpu15/verification.md) remains binding;
+   CPU5 reference boot and bare-metal CPU15 interrupts are prerequisites,
+   not substitute results.
 3. **Close the remaining recovery and identity products.** These include reachable same-edge branch/value/trap/interrupt/trigger coincidences, complete ordinary trigger-return timing on the policy derivative, minimum-width exhaustion, epoch/counter lifetime and provider-certified transport recycling. Six observed local tuple reuses are finite witnesses, not an unbounded lifetime proof.
 4. **Complete ordering, training, and service composition.** Resolve older-store/fence causes against ROB-head-only prediction admission; establish the required integrated squash/training-rejection controls; compose supported core/adapter/provider bounds and the remaining configuration products. Source exclusion arguments and bounded simulation are not exhaustive proofs.
 5. **Finish the original evaluation negatives and applicable event classes.** The new missing-validation fault detects bounded replay failure while a separate retirement barrier remains effective. The original specific retirement/visibility-failure negative and forced late/pollution/rejection products remain open. Physical timing, area and power are unmeasured.

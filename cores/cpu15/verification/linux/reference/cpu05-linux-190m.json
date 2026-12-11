@@ -1,0 +1,30 @@
+{
+  "scope": "CPU5 reference RTL Linux kernel drivers; not CPU15 or userspace",
+  "outcome": "watchdog reached after entropy, interrupt-controller and console initialization",
+  "platform": "in-tree CPU5 DTB with fresh 32-byte chosen/rng-seed",
+  "cycles": 190000000,
+  "retired_events": 18394070,
+  "user_retirements": 0,
+  "watchdog_pc": "0xffffffff800d5206",
+  "watchdog_symbol": "kernfs_add_one",
+  "linux": "6.12.60",
+  "opensbi": "1.6",
+  "sha256": {
+    "firmware_and_payload": "52a331853b2144b0910901e1ce26f5a085762a46971ee5ec6ec64f847cea15cc",
+    "kernel_image": "2f8eacfa1b48d50cab9bdb01ba7c2ffd9d51ba09b919d9a23a221f138d099f49",
+    "exact_generated_kernel_config": "c695e6859540876c43871c1788375ff30ac67a605681c7d786246528d2b569c2",
+    "portable_kernel_fragment": "2eca0c90cbd74966b1b6e514fe6229d317829c0bda2f83c4ca00ea0e47e6b199",
+    "init_elf": "586d9cf9e9a7834ece3eb1f32835fb2a0b06126b6d24d06b3f72d0cc2e2c2fe7",
+    "source_dtb": "6cdec67b5f284344419248bb485f995d63d4ed2d9ad582cbd2043439eb68e619",
+    "run_dtb": "fd0b140f050f945ffd3380eb24b7bffea1f4b8542f09aa723945780ed251b282",
+    "sim_executable": "12cc0ed040bf931d077b653636c514b00498d1010d00cb347ccf47354d22c5e8",
+    "sim_source": "772db076cb38c9fe5d635eb005675cf7e405488210263e783aefe07480d84d06",
+    "raw_log": "2b33544802b216440f1c26855b451703a637dc08031b155cbd9b406a6304a218",
+    "published_log": "1f3a92e7dfbc03240cbb75e8511dc92a94bc81d14aed14f76b090b3263a36172"
+  },
+  "normalizations": [
+    "CRLF and trailing whitespace removed",
+    "build hostname and local directory omitted"
+  ],
+  "reproduction_notes": "Generate a fresh DTB seed. Kernel build metadata and seeded DTB need not be byte-identical. This bounded run did not start init."
+}

@@ -50,3 +50,22 @@ The separate SBI reference smoke completed its supervisor timer check in
 38,883,065 cycles. See the [record](cpu05-sbi-timer.json) and
 [log](cpu05-sbi-timer.log). It verified SBI timer delivery on one CPU5 hart,
 not on the CPU15 shell.
+
+## Reference kernel interrupt and console handover
+
+An independent 190-million-cycle run uses the simulator-oriented kernel fragment
+and injects fresh entropy through `/chosen/rng-seed`. It confirms the Linux
+random subsystem initialized, the PLIC driver mapped 31 sources, and the 8250
+driver took over the UART console. The watchdog fired after 18,394,070 retired
+events, with no userspace retirement. This is a bounded **CPU5 reference board**
+driver result, not a Linux userspace pass or CPU15 hardware sign-off.
+
+With `fdtput` installed, reproduce the profile using the same archives and tools:
+
+```sh
+MAX_CYCLES=190000000 bash cores/cpu15/verification/linux/reference/build-and-run.sh   linux-entropy /path/to/downloads /path/to/build
+```
+
+The launcher still returns a failure if the full userspace check does not pass.
+See the [receipt](cpu05-linux-190m.json) and [log](cpu05-linux-190m.log).
+The random seed and the generated seed-bearing DTB are not published.

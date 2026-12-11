@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # Run from repository root. Build trees and downloaded sources are kept outside git.
-if [[ $# != 3 || ! "$1" =~ ^(sbi|linux)$ ]]; then
-  echo "usage: $0 {sbi|linux} SOURCE_ARCHIVE_DIRECTORY OUTPUT_DIRECTORY" >&2
+if [[ $# != 3 || ! "$1" =~ ^(sbi|linux|linux-entropy)$ ]]; then
+  echo "usage: $0 {sbi|linux|linux-entropy} SOURCE_ARCHIVE_DIRECTORY OUTPUT_DIRECTORY" >&2
   exit 2
 fi
 mode=$1
@@ -15,7 +15,7 @@ cd "$dist"
 sha256sum -c <<'HASHES'
 d11702103f177a2914e94eec57ce5ed820296d874f6b6525c4482e55d71a3667  opensbi-v1.6.tar.gz
 HASHES
-if [[ "$mode" == linux ]]; then
+if [[ "$mode" != sbi ]]; then
   sha256sum -c <<'HASHES'
 a63096b2147411d683cecbf87622bb2ff4885bac2b3641d3d4f10250c89cdcf8  linux-6.12.60.tar.xz
 HASHES
@@ -25,6 +25,20 @@ fi
 cd "$root"
 dtb=cores/cpu05/firmware/cpu05.dtb
 printf '%s  %s\n' '6cdec67b5f284344419248bb485f995d63d4ed2d9ad582cbd2043439eb68e619' "$dtb" | sha256sum -c
+fragment="$here/linux.fragment"
+if [[ "$mode" == linux-entropy ]]; then
+  fragment="$here/linux-entropy.fragment"
+  cp "$dtb" "$build/boot-entropy.dtb"
+  dtb="$build/boot-entropy.dtb"
+  # Give each simulation fresh entropy; never copy this DTB into evidence.
+  python3 - "$dtb" <<'PYSEED'
+import secrets
+import subprocess
+import sys
+subprocess.run(['fdtput', '-t', 'bx', sys.argv[1], '/chosen', 'rng-seed',
+                *[f'{n:02x}' for n in secrets.token_bytes(32)]], check=True)
+PYSEED
+fi
 cross=${CROSS_COMPILE:-riscv64-linux-gnu-}
 jobs=${JOBS:-3}
 v=${VERILATOR:-verilator}
@@ -43,7 +57,7 @@ else
     -Wl,--build-id=none,-e,_start "$here/init.S" -o "$build/init"
   printf '%s\n' 'dir /dev 0755 0 0' 'nod /dev/console 0600 0 0 c 5 1' \
     "file /init $build/init 0755 0 0" > "$build/initramfs.list"
-  sed "s|@INITRAMFS@|$build/initramfs.list|" "$here/linux.fragment" > "$build/linux.fragment"
+  sed "s|@INITRAMFS@|$build/initramfs.list|" "$fragment" > "$build/linux.fragment"
   make -C "$build/linux-6.12.60" ARCH=riscv CROSS_COMPILE="$cross" O="$build/kernel" \
     KCONFIG_ALLCONFIG="$build/linux.fragment" allnoconfig
   make -C "$build/linux-6.12.60" ARCH=riscv CROSS_COMPILE="$cross" O="$build/kernel" -j"$jobs" Image

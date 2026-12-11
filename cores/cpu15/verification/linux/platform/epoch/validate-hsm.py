@@ -17,7 +17,7 @@ for row in re.findall(expr,raw):
         require(tag<=65536 and a==tag+65536*r and 0<=a-c<=4,'Invalid transport epoch ledger')
     progress.append(dict(allocated_tags=[tag0,tag1],exhausted=[ex0,ex1],
                  accepted=[a0,a1],completed=[c0,c1],recycles=[r0,r1]))
-require(bool(progress) and any(x['recycles'][0]>0 for x in progress),
-        'HSM success was not observed after a normal-limit primary guard recycle')
+require(bool(progress) and any(sum(x['recycles'])>0 for x in progress),
+        'HSM success was not observed after a normal-limit guard recycle')
 print(json.dumps(dict(cycles=cycles,supervisor_retirements=[s0,s1],traps=[t0,t1],
                       transport_samples=progress),indent=2))

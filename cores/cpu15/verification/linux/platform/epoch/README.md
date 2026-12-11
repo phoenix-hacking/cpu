@@ -52,8 +52,29 @@ barrier was connected, the same firmware stopped at 95,703 retirements
 and was still stuck there when the five-million-cycle watchdog fired.
 
 These [comparison records](normal-limit-progress.json) establish the
-transport repair for this observed firmware prefix. They do not yet
-establish successful secondary-hart startup or Linux userspace. Rebuild
+transport repair for this observed firmware prefix. The snapshot alone
+does not establish secondary-hart startup or Linux userspace. Rebuild
 the matched firmware and new board using `bash cores/cpu15/verification/linux/platform/epoch/run-hsm.sh` with
 the pinned OpenSBI v1.6 archive and an output directory; the launcher
 still returns failure unless the full HSM monitor accepts.
+
+## Actual two-hart OpenSBI HSM
+
+The compact PLIC profile sizes the declared region to 4 MiB, which covers
+all four hardware contexts; the 64 MiB board definition is unchanged.
+The upstream OpenSBI flag selects quiet firmware without changing init
+or device operations. On the same actual CPU15 policy RTL and normal
+65,536-ID limit, the checked HSM workload completed after 2,669,591 cycles.
+OpenSBI ran hart 1 as the boot hart; it started hart 0 in supervisor mode.
+The payload validated the secondary's argument and coherent signature,
+and the RTL monitor counted 1,317 and 56,994 S-mode retirements by hart.
+The boot hart completed a provider-certified tag recycle before success.
+
+This is a firmware plus supervisor-mode payload test. It is not a Linux
+SMP, userspace, full speculation, or CPU15 graduation result. To reproduce:
+
+```sh
+bash cores/cpu15/verification/linux/platform/epoch/run-hsm-compact-quiet.sh   /path/to/opensbi-v1.6.tar.gz /path/to/output
+```
+
+See the [receipt](hsm-compact-quiet.json) and [positive log](hsm-compact-quiet.log).

@@ -98,8 +98,9 @@ The remaining work is now concrete:
    binds the original 2,419 CPU14 outcomes plus 32 adapter controls across
    35 tiers and 16 additional width outcomes. The qualified compatibility
    profile does not execute the complete speculation and recovery product.
-2. **Finish CPU15 Linux/VM bring-up.** Verify OpenSBI starts the second
-   hart, Linux enables translation and reaches userspace on both harts,
+2. **Finish CPU15 Linux/VM bring-up.** The compact OpenSBI board now starts the second
+   CPU15 hart in supervisor mode. Verify that Linux enables translation
+   and reaches userspace on both harts,
    and the cumulative assessment cases pass at their stated scope. The
    original [verification plan](cores/cpu15/verification.md) remains binding;
    CPU5 reference boot and bare-metal CPU15 interrupts are prerequisites,

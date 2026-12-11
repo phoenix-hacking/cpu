@@ -120,3 +120,7 @@ The [checkpoint runner](checkpoint/README.md) restores the actual CPU15
 board simulation in a new process with the exact same input identity.
 A saved/resumed bare-metal copy test matches uninterrupted execution at
 the same cycle and retirement counts. This is not Linux boot evidence.
+
+The [compact normal-limit HSM test](epoch/README.md#actual-two-hart-opensbi-hsm)
+also starts the second actual CPU15 hart and verifies coherent shared
+memory in supervisor mode. Linux SMP and userspace remain separate.

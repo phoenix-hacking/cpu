@@ -42,3 +42,10 @@ exact checker-negative outcomes. Native coverage reaches 142 of
 144 ordinary bins and hits zero illegal bins. The archive is
 validated independently using
 `python3 tools/cpu15-inherited-uvm-profile-evidence.py validate 1 --archive profile-1-evidence.zip`.
+
+## Clustered profile
+
+The [clustered ledger](profile-2-ledger.json) records 408 positive and 22
+exact checker-negative outcomes. Native coverage reaches 143 of
+144 ordinary bins with zero illegal hits. Validate the raw archive
+with `python3 tools/cpu15-inherited-uvm-profile-evidence.py validate 2 --archive profile-2-evidence.zip`.

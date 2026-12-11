@@ -1,0 +1,78 @@
+/dts-v1/;
+/memreserve/ 0x80000000 0x00200000;
+/ {
+    compatible = "cpu-curriculum,cpu15";
+    model = "CPU15 two-hart SystemVerilog boot platform";
+    #address-cells = <2>;
+    #size-cells = <2>;
+    aliases { serial0 = &uart; };
+    chosen { stdout-path = "serial0:115200n8"; };
+    memory@80000000 {
+        device_type = "memory";
+        reg = <0 0x80000000 0 0x08000000>;
+    };
+    cpus {
+        #address-cells = <1>;
+        #size-cells = <0>;
+        timebase-frequency = <100000000>;
+        cpu@0 {
+            device_type = "cpu";
+            compatible = "riscv";
+            reg = <0>;
+            status = "okay";
+            riscv,isa = "rv64imafdc";
+            riscv,isa-base = "rv64i";
+            riscv,isa-extensions = "i", "m", "a", "f", "d", "c", "zicsr", "zifencei", "zicntr";
+            mmu-type = "riscv,sv39";
+            intc0: interrupt-controller {
+                compatible = "riscv,cpu-intc";
+                interrupt-controller;
+                #interrupt-cells = <1>;
+                #address-cells = <0>;
+            };
+        };
+        cpu@1 {
+            device_type = "cpu";
+            compatible = "riscv";
+            reg = <1>;
+            status = "okay";
+            riscv,isa = "rv64imafdc";
+            riscv,isa-base = "rv64i";
+            riscv,isa-extensions = "i", "m", "a", "f", "d", "c", "zicsr", "zifencei", "zicntr";
+            mmu-type = "riscv,sv39";
+            intc1: interrupt-controller {
+                compatible = "riscv,cpu-intc";
+                interrupt-controller;
+                #interrupt-cells = <1>;
+                #address-cells = <0>;
+            };
+        };
+    };
+    soc {
+        compatible = "simple-bus";
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+        clint@2000000 {
+            compatible = "riscv,clint0";
+            reg = <0 0x02000000 0 0x00010000>;
+            interrupts-extended = <&intc0 3 &intc0 7 &intc1 3 &intc1 7>;
+        };
+        plic: interrupt-controller@c000000 {
+            compatible = "sifive,plic-1.0.0", "riscv,plic0";
+            reg = <0 0x0c000000 0 0x04000000>;
+            interrupt-controller;
+            #interrupt-cells = <1>;
+            #address-cells = <0>;
+            riscv,ndev = <31>;
+            interrupts-extended = <&intc0 11 &intc0 9 &intc1 11 &intc1 9>;
+        };
+        uart: serial@10000000 {
+            compatible = "ns8250", "ns16550";
+            reg = <0 0x10000000 0 8>;
+            clock-frequency = <1843200>;
+            interrupt-parent = <&plic>;
+            interrupts = <10>;
+        };
+    };
+};

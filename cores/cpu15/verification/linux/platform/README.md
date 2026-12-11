@@ -65,3 +65,26 @@ From the repository root run
 `bash cores/cpu15/verification/linux/platform/run-harts.sh`.
 See the [machine-timer result](hart-interrupt.json),
 [positive log](hart-interrupt.log), and [negative log](hart-interrupt-negative.log).
+
+## Console and interrupt controller
+
+The no-FIFO byte-stream UART supplies a level interrupt to PLIC source 10.
+The four contexts are ordered M0, S0, M1 and S1. The companion device tree
+compiles with these same PLIC, UART and timer addresses. The isolated console
+and PLIC route passed **181 checks** covering divisor access, TX backpressure,
+RX and TX interrupt acknowledgement, context thresholds, claim ownership,
+protection against instruction-read side effects, and bypass memory responses.
+These are device-level checks, not architectural external interrupt delivery
+or a Linux console-driver run.
+
+```sh
+m=cores/cpu15/verification/linux/platform
+verilator --binary --timing --assert -Wall -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM \
+  -j 3 --top-module cpu15_boot_console_irq_tb --Mdir /tmp/cpu15-console-irq \
+  -o console_irq_tb cores/cpu05/rtl/cpu05_pkg.sv \
+  "$m"/cpu15_boot_{uart,plic,console_irq,console_irq_tb}.sv
+/tmp/cpu15-console-irq/console_irq_tb
+dtc -I dts -O dtb "$m/cpu15-boot.dts" -o /tmp/cpu15-boot.dtb
+```
+
+See [the console and PLIC test log](console-irq.log).

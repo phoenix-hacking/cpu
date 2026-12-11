@@ -39,6 +39,12 @@ dependent branch and older load replay competed on the same edge; the
 older inclusive replay won in every case. This does not qualify selective
 replay or other event coincidences.
 
+The [minimum-tag board check](cores/cpu15/verification/linux/platform/epoch/min-epoch/README.md)
+passed 32 two-hart coherent rounds with one tag per hart and 2,089
+provider-certified reuse barriers. This verifies the smallest allocation
+limit on the qualified board, not concurrent warm reset or arbitrary
+provider behavior.
+
 ## Preserved and renewed evidence
 
 The first seven campaigns below retain their exact earlier CPU15/component source scopes. The final policy campaign has been freshly rerun and republished against the parameterized production RTL. Evidence for an older top is not automatically promoted into coverage of the new policy core.

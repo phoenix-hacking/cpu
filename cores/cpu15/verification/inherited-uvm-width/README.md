@@ -11,16 +11,16 @@ exact negative outcomes across all four delivery profiles. The positive
 coverage records preserve the entire lossless Verilator databases. No
 positive database hits an illegal bin.
 
-The union with the completed centralized, banked and clustered canonical UVM
+The union with the completed centralized, banked, clustered and steered canonical UVM
 archives reaches 144/144 ordinary bins in each of those profiles. The
 supplement's coverage stays separately identified. This closes the previously
-unhit compressed allocation-lane bins in those three unions, not the
-remaining steered canonical profile, final selective-replay qualification,
-or CPU15 stage graduation.
+unhit compressed allocation-lane bins in all four unions, not final selective-replay qualification or CPU15
+stage graduation.
 
 ```sh
 python3 tools/cpu15-inherited-uvm-width-evidence.py validate --archive width-evidence.zip \
   --profile-ledger cores/cpu15/verification/inherited-uvm/profile-0-ledger.json \
   --profile-ledger cores/cpu15/verification/inherited-uvm/profile-1-ledger.json \
-  --profile-ledger cores/cpu15/verification/inherited-uvm/profile-2-ledger.json
+  --profile-ledger cores/cpu15/verification/inherited-uvm/profile-2-ledger.json \
+  --profile-ledger cores/cpu15/verification/inherited-uvm/profile-3-ledger.json
 ```

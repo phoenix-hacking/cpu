@@ -49,3 +49,17 @@ The [clustered ledger](profile-2-ledger.json) records 408 positive and 22
 exact checker-negative outcomes. Native coverage reaches 143 of
 144 ordinary bins with zero illegal hits. Validate the raw archive
 with `python3 tools/cpu15-inherited-uvm-profile-evidence.py validate 2 --archive profile-2-evidence.zip`.
+
+## Steered profile and aggregate
+
+The [steered ledger](profile-3-ledger.json) records 408 positive and 22 exact
+checker-negative outcomes. Native coverage hits 143/144 ordinary bins
+with zero illegal hits. Combined with the separate width supplement,
+[the aggregate ledger](aggregate-ledger.json) accepts all 1,720 canonical
+outcomes and 16 width outcomes and reaches 144/144 ordinary bins in all
+four delivery profiles. This is inherited UVM compatibility on the policy
+core with CPU15 speculation disabled; CPU15 stage graduation is open.
+
+```sh
+python3 tools/cpu15-inherited-uvm-aggregate.py validate
+```

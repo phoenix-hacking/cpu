@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "checked-early-kernel-entry-only",
+  "source_tree": "1fcb6117168d79e62d1a12a80df8c83466bdf178",
+  "board": "CPU15 six-wide centralized compatibility profile; two harts; 4 MiB PLIC aperture; 65,536 transport tags",
+  "software": {
+    "linux": "6.12.60",
+    "opensbi": "1.6, FW_OPTIONS=0x1"
+  },
+  "build_sha256": {
+    "simulator": "2d00d9f48a27a3a0ed3eba20a8ab8d85516a8ea848af2a87537ebcc90f17f674",
+    "opensbi_payload": "01fbcdeadc93b51799a12aa51ce2c80b505205b41bc87db406dce9d57b525835",
+    "seeded_board_dtb": "24b8f207d4e5ad5ccf16ad5e95550fee2bde1b1a30d2f56ea5042c00d8b3b3b6",
+    "linux_image": "1af0b419b944c29ed7931372836f6373162d7b95315215109196ab59f6ead41d",
+    "linux_vmlinux": "6243e24081898bf585e55a1891d789078d430b470d79f254398b9c3e8bc82184",
+    "linux_release_archive": "a63096b2147411d683cecbf87622bb2ff4885bac2b3641d3d4f10250c89cdcf8",
+    "opensbi_release_archive": "d11702103f177a2914e94eec57ce5ed820296d874f6b6525c4482e55d71a3667",
+    "init_elf": "dec829808287dd60679ebb603247043f8312b59a41eb7e96bd54fcf32ea5f142"
+  },
+  "entry_mapping": {
+    "physical_load_base": "0x80200000",
+    "linked_image_base": "0xffffffff80000000",
+    "physical_observation_pc": "0x80201100",
+    "linked_observation_pc": "0xffffffff80001100",
+    "symbol": "_start_kernel",
+    "operation": "Linux BSS initialization loop internals"
+  },
+  "published_file_sha256": {
+    "entry-observations.log": "cf227b3867a77e9b624e8dc3f9266377a415f656ebe38bb164dc32b604b458d8",
+    "entry-symbols.txt": "b71099086d94cc2adda63799fb99b7df7ab03aa790a69c06c2994d8cea68afa8",
+    "inspect-checkpoint.cpp": "93527e9c77e5539ebd2c314acbdf0a18a6e605f5ec3e259ab5149b9c07f3a077",
+    "linux-smp.config": "1e997305437c8354f09d702948bc2b88f6b1b8cc208ea09ff1d239ca8d769f9b",
+    "smp-init.S": "7063aa8ba44fc1e193550d67afd01ef25af35d515d4769f025607278c50e3796",
+    "../checkpoint/driver.cpp": "7e0e46fb54c9b7fce2fb68f2bb4158f0816b42cf1cd2e2932622dd4c13ed80f7",
+    "../checkpoint/cpu15_boot_linux_smp_tb.sv": "019451abab47013c53950f6e213366b34acc90d12d56132d1d310db041b72492",
+    "../epoch/hsm-compact-quiet.json": "8b865761aacbed60610913fb8830b134bda3285e011afdb78596aa798c5157b0",
+    "../epoch/cpu15_boot_epoch_barrier.sv": "69f4a149439bf94fd5530f65994e45a2063fc04c73efbc8b2356f22afd8f893b",
+    "../epoch/prepare.py": "37144815ddaa1f9958f87b360942d1d492141997817c24dfec2459b0f451ff34",
+    "../sources.f": "f9ea739a3a3ff006880dda1cbee2112ee546051ea5ca83c4f9fc4743c40f7eac"
+  }
+}

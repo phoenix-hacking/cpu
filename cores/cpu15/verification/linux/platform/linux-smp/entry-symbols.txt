@@ -1,0 +1,21 @@
+
+
+
+Disassembly of section .head.text:
+
+ffffffff800010cc <_start_kernel>:
+ffffffff800010cc:	10401073          	csrw	sie,zero
+ffffffff800010d0:	14401073          	csrw	sip,zero
+ffffffff800010d4:	0032c197          	auipc	gp,0x32c
+ffffffff800010d8:	68c18193          	addi	gp,gp,1676 # ffffffff8032d760 <__global_pointer$>
+ffffffff800010dc:	6299                	lui	t0,0x6
+ffffffff800010de:	6002829b          	addiw	t0,t0,1536 # 6600 <section_count+0x65fe>
+ffffffff800010e2:	1002b073          	csrc	sstatus,t0
+ffffffff800010e6:	0032d697          	auipc	a3,0x32d
+ffffffff800010ea:	f1a68693          	addi	a3,a3,-230 # ffffffff8032e000 <initcall_calltime>
+ffffffff800010ee:	0037b717          	auipc	a4,0x37b
+ffffffff800010f2:	7fa70713          	addi	a4,a4,2042 # ffffffff8037c8e8 <__bss_stop>
+ffffffff800010f6:	00e6d763          	bge	a3,a4,ffffffff80001104 <_start_kernel+0x38>
+ffffffff800010fa:	0006b023          	sd	zero,0(a3)
+ffffffff800010fe:	06a1                	addi	a3,a3,8
+ffffffff80001100:	fee6cde3          	blt	a3,a4,ffffffff800010fa <_start_kernel+0x2e>

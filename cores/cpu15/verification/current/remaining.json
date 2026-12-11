@@ -23,10 +23,11 @@
         "evidence/wave1.json",
         "control-completion",
         "confidence",
-        "policy-recovery"
+        "policy-recovery",
+        "squash-training"
       ],
-      "progress": "The actual policy core executes the 1/4/16-entry by 1/2/3-threshold matrix under two seeds, checking all four confidence levels, saturation, real wrong-value replay, full-PC replacement, domain writes, enable transitions and retirement-bound training against independent history. The actual wrapping-counter fault is detected. Warm-reset evidence separately covers the default predictor configuration.",
-      "remaining": "Complete squash/training rejection and recovery composition across the declared integrated configurations, including the original update-on-squash negative at the integrated boundary. The nine confidence points are a finite product, not every legal table capacity or every reset/consumer cross-product."
+      "progress": "The actual policy core executes the 1/4/16-entry by 1/2/3-threshold matrix under two seeds, checking all four confidence levels, saturation, real wrong-value replay, full-PC replacement, domain writes, enable transitions and retirement-bound training against independent history. The actual wrapping-counter fault is detected. Warm-reset evidence separately covers the default predictor configuration. A separate integrated six-wide test checks that a real squashed load does not train and that its fresh correct retry trains only on retirement (272 reference retirements). A compiled update-on-squash fault triggers the exact wrong-owner checker.",
+      "remaining": "Extend the checked squash/training boundary to the remaining configurations and complete recovery composition. The nine confidence points are a finite product, not every legal table capacity or every reset/consumer cross-product."
     },
     {
       "id": "CPU15-V003",

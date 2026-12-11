@@ -42,8 +42,7 @@ replay or other event coincidences.
 The [minimum-tag board check](cores/cpu15/verification/linux/platform/epoch/min-epoch/README.md)
 passed 32 two-hart coherent rounds with one tag per hart and 2,089
 provider-certified reuse barriers. This verifies the smallest allocation
-limit on the qualified board, not concurrent warm reset or arbitrary
-provider behavior.
+limit on the qualified board. The [warm-reset delta](cores/cpu15/verification/linux/platform/epoch/warm-epoch/README.md) verifies one coincident reset/reuse and coherent restart, not arbitrary provider behavior.
 
 ## Preserved and renewed evidence
 

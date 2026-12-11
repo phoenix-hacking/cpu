@@ -52,3 +52,7 @@ and provenance; archive validation launches no simulator or proof runs.
   preserving the original seed, delay, fusion and decoded-op-cache settings
   and all four delivery profiles. The inherited-program tier remains
   separate even though it shares the compiled DUT.
+- [Eight-entry fetch queue, prefetch disabled](ablation-ftq8-pf0-ledger.json):
+  32 positive executions across both seeds, all four delivery profiles and
+  all four fixture-selected fusion/op-cache combinations. Verify a raw
+  archive with `python3 tools/cpu15-inherited-core.py validate-archive --tier ablation-ftq8-pf0`.

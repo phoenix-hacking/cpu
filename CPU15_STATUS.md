@@ -44,6 +44,11 @@ passed 32 two-hart coherent rounds with one tag per hart and 2,089
 provider-certified reuse barriers. This verifies the smallest allocation
 limit on the qualified board. The [warm-reset delta](cores/cpu15/verification/linux/platform/epoch/warm-epoch/README.md) verifies one coincident reset/reuse and coherent restart, not arbitrary provider behavior.
 
+The [timer request and replay coincidence](cores/cpu15/verification/policy-irq-replay/README.md)
+adds two six-wide cases. A timer request on the conflicting recovery edge
+was taken at the precise restarted load two cycles later, and MRET and
+the new physical load passed the architectural checker.
+
 ## Preserved and renewed evidence
 
 The first seven campaigns below retain their exact earlier CPU15/component source scopes. The final policy campaign has been freshly rerun and republished against the parameterized production RTL. Evidence for an older top is not automatically promoted into coverage of the new policy core.

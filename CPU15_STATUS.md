@@ -49,6 +49,13 @@ adds two six-wide and [two four-wide cases](cores/cpu15/verification/policy-irq-
 was taken at the precise restarted load two cycles later, and MRET and
 the new physical load passed the architectural checker.
 
+The [opt-in six-wide selective reissue experiment](cores/cpu15/verification/selective-plan/live-execute/README.md)
+reacquired corrected operands and reissued only the two dependent instructions
+without refetching the head or reissuing the checked independent operations.
+Both seeds passed 272 total reference retirement checks across the same narrow
+settled integer profile. The canonical recovery path is unchanged; mixed
+windows, other widths, and integration still require qualification.
+
 ## Preserved and renewed evidence
 
 The first seven campaigns below retain their exact earlier CPU15/component source scopes. The final policy campaign has been freshly rerun and republished against the parameterized production RTL. Evidence for an older top is not automatically promoted into coverage of the new policy core.

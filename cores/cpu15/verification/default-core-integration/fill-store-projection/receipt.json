@@ -1,0 +1,23 @@
+{
+  "candidate": "6468285166334f80b05d4eead917baf05ac46f52",
+  "scope": "controller credit-count induction and LSQ held-request proof projection; adapter/controller correspondence uses an existing composed assertion; pre-held store exclusion at runahead entry is a separate unmet premise.",
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "source_sha256": {
+    "cores/cpu15/rtl/runahead/cpu15_runahead_controller.sv": "43010f83c7c96837272eb6e3ab61ffb2b327abb4aee81d3dfd1aaaa637547daf",
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_core.sv": "3ea18b4a0054a5fa5cfff5025b89f8dfc3409dc6812dbfe2fa0ece1ebc03a424",
+    "cores/cpu15/rtl/integrated/cpu15_lsq.sv": "90f682e26105c2c4d94d8f54cf978bb837f681d33014c7e9b68024636def889d",
+    "cores/cpu15/rtl/integrated/cpu15_memory_pipeline.sv": "a347d8bbe0c916e9495a5687af632240d921647cbb60a02df6271d521ac614d0",
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_adapter.sv": "bcd432e26342c684bd09d8ff1ccf5b03ecd314022f4b0310b6b9d354d0c8df78"
+  },
+  "results": {
+    "controller-reset-clears-owners": "unsat",
+    "controller-owner-count-inductive": "unsat",
+    "accepted-fill-not-outside-explore-or-drain": "unsat",
+    "active-runahead-blocks-new-store": "unsat",
+    "no-held-store-is-inductive-during-barrier": "unsat",
+    "fill-and-cache-write-excluded-if-entry-slot-clean": "unsat",
+    "preexisting-stalled-store-is-not-cleared-by-barrier": "sat",
+    "dropping-store-gate-admits-new-write": "sat",
+    "real-draining-fill-remains-possible": "sat"
+  }
+}

@@ -60,10 +60,11 @@
         "explorer-completion",
         "wave3",
         "policy-recovery",
-        "evaluation"
+        "evaluation",
+        "default-core-integration/runahead-uvm"
       ],
-      "progress": "Actual-engine poison products retain independent operand/depth checks. Policy-core recovery and workload evaluation add independent checkpoints, restored architectural state, real poison-dependent pointer behavior, and coherent visibility checks.",
-      "remaining": "Complete architectural-UVM runahead/poison interaction and the remaining integrated recovery/configuration product. The policy-control UVM keeps runahead disabled, and native explorer coverage is not whole-core UVM coverage."
+      "progress": "Actual-engine poison products retain independent operand/depth checks. Policy-core recovery and workload evaluation add independent checkpoints, restored architectural state, real poison-dependent pointer behavior, and coherent visibility checks. The six-wide default-source release candidate additionally passes 12 native architectural UVM runahead/warm-reset cases over two seeds and 660 independent retirement checks. The passive observer sees poison propagate through a real ALU, pointer and load without issuing memory traffic for the poisoned address.",
+      "remaining": "Extend the native architectural UVM witness to the four-wide configuration and remaining recovery/ownership populations. The scoped witness does not cover the full integrated product."
     },
     {
       "id": "CPU15-V006",
@@ -72,10 +73,11 @@
         "explorer-completion",
         "wave3",
         "policy-recovery",
-        "evaluation"
+        "evaluation",
+        "default-core-integration/runahead-uvm"
       ],
-      "progress": "Independent byte-history engine tests remain qualified. Policy-core native executions independently authorize physical stores and forbid coherent stores and ordinary retirement during the runahead barrier; warm reset preserves committed memory while speculative owners drain.",
-      "remaining": "Compose the full widths/offsets/overlaps/poisoned-byte/eviction product with the policy core under remaining recovery/ownership configurations, including architectural-UVM observation. Native coherent visibility witnesses do not instantiate every engine byte-history cross-product."
+      "progress": "Independent byte-history engine tests remain qualified. Policy-core native executions independently authorize physical stores and forbid coherent stores and ordinary retirement during the runahead barrier; warm reset preserves committed memory while speculative owners drain. The six-wide release candidate now also passes a native architectural UVM observer across the same 12 reset cases: exploratory stores remain local, and the checked architectural restart preserves coherent memory.",
+      "remaining": "Compose the full widths/offsets/overlaps/poisoned-byte/eviction product with the policy core under remaining recovery/ownership configurations. The six-wide UVM witness covers one temporary-store shape and not every engine byte-history cross-product."
     },
     {
       "id": "CPU15-V007",
@@ -103,9 +105,10 @@
         "policy-age-priority",
         "policy-irq-replay",
         "selective-plan/live-execute",
-        "selective-plan/execution-deltas"
+        "selective-plan/execution-deltas",
+        "default-core-integration"
       ],
-      "progress": "The policy derivative now observes producer-bound younger branch recovery, real value failure and inclusive older-producer replay through repeated warm resets. Its runahead reset products check actual controller and retained-response states. Admission exclusions are stated only for the active ENTRY-through-RESTORE interval. Native four- and six-wide policy-core executions now cover twelve actual instances of same-edge older load replay and younger dependent branch, with correct inclusive age priority and no younger durable result. Two runs at each of widths four and six also assert the machine timer on that same replay/branch edge, check a precise interrupt two cycles later and validate MRET and a fresh physical retry. A separate opt-in six-wide derivative repairs a settled integer dependency chain using corrected operands: two seed runs pass 272 retirement checks without reissue of the observed independent work. The four-wide delta passes 272 more checks of the same narrow reissue profile. The six-wide derivative also passes immediate inclusive fallback with ordinary result prediction enabled, retiring a fresh corrected load token in both seeds (272 checks). With ordinary result prediction disabled, two separate opt-in six-wide runs also retain immediate inclusive recovery on a real younger branch and same-edge timer request; precise trap return and a fresh load pass 80 reference retirement records. Default RTL and the broader event product remain unqualified by this experiment.",
+      "progress": "The policy derivative now observes producer-bound younger branch recovery, real value failure and inclusive older-producer replay through repeated warm resets. Its runahead reset products check actual controller and retained-response states. Admission exclusions are stated only for the active ENTRY-through-RESTORE interval. Native four- and six-wide policy-core executions now cover twelve actual instances of same-edge older load replay and younger dependent branch, with correct inclusive age priority and no younger durable result. Two runs at each of widths four and six also assert the machine timer on that same replay/branch edge, check a precise interrupt two cycles later and validate MRET and a fresh physical retry. A separate opt-in six-wide derivative repairs a settled integer dependency chain using corrected operands: two seed runs pass 272 retirement checks without reissue of the observed independent work. The four-wide delta passes 272 more checks of the same narrow reissue profile. The six-wide derivative also passes immediate inclusive fallback with ordinary result prediction enabled, retiring a fresh corrected load token in both seeds (272 checks). With ordinary result prediction disabled, two separate opt-in six-wide runs also retain immediate inclusive recovery on a real younger branch and same-edge timer request; precise trap return and a fresh load pass 80 reference retirement records. Default RTL and the broader event product remain unqualified by this experiment. The production-named release candidate separately passes four- and six-wide targeted reissue and timer/branch fallback (704 reference retirements over eight runs), and its six-wide ordinary-result-prediction fallback passes 272 more retirements. These are exact candidate inputs, not a production promotion.",
       "remaining": "Complete other reachable same-edge value/branch/trap/interrupt/trigger-return products across the supported profiles. Formally justify excluded combinations or extend admission. A delayed physical trigger can outlive restoration and is not excluded by the active-controller argument."
     },
     {
@@ -118,9 +121,10 @@
         "policy-recovery",
         "linux/platform/epoch/min-epoch",
         "linux/platform/epoch/warm-epoch",
-        "warm-lifetime"
+        "warm-lifetime",
+        "default-core-integration/guard-miter"
       ],
-      "progress": "Two active-reset seeds check repeated warm epochs, distinct full prediction owners, genuine old responses delayed across one and two resets, and six observed exact local ROB-token/generation/physical-register tuple reuses under changed epochs. Every retained 344-bit owner remains tracked until drainage and external tags stay monotonic. The actual two-hart boot board now checks 32 coherent rounds at one transport tag per hart, with 2,089 total provider-certified reuse barriers and zero stale responses. On the same board a separate one-tag case checks a warm request coincident with certified reuse, exactly one restart, coherent retained data and zero stale responses. A separate verification-only guard locks at one- and two-bit warm-epoch exhaustion after accepted owner drainage and stale rejection, resumes only after cold reset, and detects exact wrap in its negative control. The named six-wide policy core then exhausts the one-bit limit with real matching and wrong predictions, rejects a prior response while the new owner is live, drains without a second acknowledgment, and passes 212 reference retirements. A separately elaborated four-wide delta passed all four cases with another 212 checked retirements. A seeded 64-bit component check separately reaches the exact full-width boundary and detects wrap in its compiled control.",
+      "progress": "Two active-reset seeds check repeated warm epochs, distinct full prediction owners, genuine old responses delayed across one and two resets, and six observed exact local ROB-token/generation/physical-register tuple reuses under changed epochs. Every retained 344-bit owner remains tracked until drainage and external tags stay monotonic. The actual two-hart boot board now checks 32 coherent rounds at one transport tag per hart, with 2,089 total provider-certified reuse barriers and zero stale responses. On the same board a separate one-tag case checks a warm request coincident with certified reuse, exactly one restart, coherent retained data and zero stale responses. A separate verification-only guard locks at one- and two-bit warm-epoch exhaustion after accepted owner drainage and stale rejection, resumes only after cold reset, and detects exact wrap in its negative control. The named six-wide policy core then exhausts the one-bit limit with real matching and wrong predictions, rejects a prior response while the new owner is live, drains without a second acknowledgment, and passes 212 reference retirements. A separately elaborated four-wide delta passed all four cases with another 212 checked retirements. A seeded 64-bit component check separately reaches the exact full-width boundary and detects wrap in its compiled control. The full-width candidate guard also matches the previous observed interface under 386 non-exhaustion cycles including held owners, stale responses and provider-certified recycle.",
       "remaining": "Extend identity lifetime, warm reset and transport exhaustion/recycle to active speculation/recovery and additional provider/configuration envelopes. Observed local and single-tag reuse does not prove arbitrary lifetime or unrestricted providers."
     },
     {
@@ -166,10 +170,11 @@
       "id": "CPU15-G001",
       "status": "open",
       "campaigns": [
-        "current"
+        "current",
+        "default-core-integration/linux-sv39"
       ],
-      "progress": "Twelve source-bound campaign families preserve exact source/configuration boundaries. Four new policy-core families add native architectural UVM/inherited products, confidence/parameter qualification, repeated recovery/ownership evidence and measured ablations. The maintained CI requires fresh artifacts from all eleven native jobs and the separate bounded proof before aggregation. The inherited compatibility inventory now includes all 2,451 original identities and 16 additional width outcomes. Both actual CPU15 harts pass timer and UART external interrupt smoke tests on the compatibility profile.",
-      "remaining": "Demonstrate the original cumulative Linux/VM assessments on CPU15 itself and complete the remaining recovery, ownership, ordering, proof and evaluation obligations. Finish the reviewed source/requirements audit. Physical signoff is not claimed."
+      "progress": "Twelve source-bound campaign families preserve exact source/configuration boundaries. Four new policy-core families add native architectural UVM/inherited products, confidence/parameter qualification, repeated recovery/ownership evidence and measured ablations. The maintained CI requires fresh artifacts from all eleven native jobs and the separate bounded proof before aggregation. The inherited compatibility inventory now includes all 2,451 original identities and 16 additional width outcomes. Both actual CPU15 harts pass timer and UART external interrupt smoke tests on the compatibility profile. The exact production-named release candidate separately starts both harts through OpenSBI HSM and then cold-boots a pinned Linux image through physical entry and boot-hart supervisor Sv39 with speculation disabled. Those campaigns do not demonstrate Linux secondary-hart execution or userspace.",
+      "remaining": "Demonstrate the original cumulative Linux/VM assessments on actual CPU15, including secondary Linux entry and both harts executing checked userspace; complete the remaining recovery, ownership, ordering, proof and evaluation obligations and audit the final release source. Physical signoff is not claimed."
     }
   ]
 }

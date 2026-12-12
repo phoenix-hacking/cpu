@@ -99,6 +99,28 @@ a missing workload and an unrelated failure. The campaign covers the
 default parameter point and the indicated part of CPU15-V012. Other
 mechanism parameters and the full-stage scenario inventory remain open.
 
+## Two-hart timer delivery
+
+The [eight boot profiles](verification/harts/results.json) instantiate two
+local CPU15 cores and their coherent fabric. Both harts read their own
+hart ID, program separate timer compares, retire exactly one machine
+timer interrupt each, clear the interrupt and write distinct signatures.
+Both widths finish in 1,651 cycles for centralized and banked delivery
+and 1,646 cycles for clustered and steered delivery.
+
+The [ROM bytes](verification/harts/timer.hex) come from the existing
+[timer assembly](verification/linux/platform/boot_timer_harts.S) assembled
+with LLVM 19 for RV64IMA with Zicsr and Zifencei, without relaxation or
+compressed instructions. The 132-byte text section has no relocations.
+Each line stores four bytes in increasing address order. The
+[runner](verification/harts/run.py) substitutes one instruction to change
+the expected cause or the success signature. All 16 bad images were
+rejected by the signature checker.
+
+This inherited firmware check disables value prediction and runahead.
+Supervisor interrupt routing, simultaneous speculation, Linux and
+userspace still require separate runs on this core.
+
 ## Open graduation work
 
 The full [requirement ledger](verification/current/remaining.json) applies

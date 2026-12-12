@@ -91,15 +91,18 @@ hardware-boundary:
 	$(STAGE_MAKE) local-hardware
 	$(STAGE_MAKE) hardware-test
 ifeq ($(CPU_NUMBER),15)
-.PHONY: ablation transport-check
+.PHONY: ablation transport-check timer-harts
+timer-harts:
+	python3 cores/cpu15/verification/harts/run.py run --verilator '$(VERILATOR)' --jobs $(JOBS)
 ablation:
 	python3 cores/cpu15/verification/ablation/run.py run --verilator '$(VERILATOR)' --jobs $(JOBS)
 transport-check:
 	python3 cores/cpu15/verification/transport/run.py run --verilator '$(VERILATOR)' --jobs $(JOBS)
-regress: transport-check ablation
+regress: transport-check ablation timer-harts
 report: cpu15-extended-report
 .PHONY: cpu15-extended-report
 cpu15-extended-report:
+	python3 cores/cpu15/verification/harts/run.py validate
 	python3 cores/cpu15/verification/transport/run.py validate
 	python3 cores/cpu15/verification/ablation/run.py validate
 	python3 cores/cpu15/verification/ablation/test_archive.py

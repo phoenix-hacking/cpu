@@ -76,9 +76,10 @@
         "policy-recovery",
         "evaluation",
         "default-core-integration/runahead-uvm",
-        "default-core-integration/runahead-uvm-four"
+        "default-core-integration/runahead-uvm-four",
+        "default-core-integration/exploration-write-isolation"
       ],
-      "progress": "Independent byte-history engine tests remain qualified. Policy-core native executions independently authorize physical stores and forbid coherent stores and ordinary retirement during the runahead barrier; warm reset preserves committed memory while speculative owners drain. The six-wide release candidate now also passes a native architectural UVM observer across the same 12 reset cases: exploratory stores remain local, and the checked architectural restart preserves coherent memory. The separately elaborated four-wide delta passes the same 12 cases, 660 more independently checked retirements and 48 physical writes.",
+      "progress": "Independent byte-history engine tests remain qualified. Policy-core native executions independently authorize physical stores and forbid coherent stores and ordinary retirement during the runahead barrier; warm reset preserves committed memory while speculative owners drain. The six-wide release candidate now also passes a native architectural UVM observer across the same 12 reset cases: exploratory stores remain local, and the checked architectural restart preserves coherent memory. The separately elaborated four-wide delta passes the same 12 cases, 660 more independently checked retirements and 48 physical writes. The exact candidate now has an inductive adapter projection proving that admitted exploration/fetch slots carry only reads with zero write data, including retained canceled sends. Temporary-store byte histories and global coherence remain separate.",
       "remaining": "Compose the full widths/offsets/overlaps/poisoned-byte/eviction product with the policy core under remaining recovery/ownership configurations. The two-width UVM witness covers one temporary-store shape and not every engine byte-history cross-product."
     },
     {

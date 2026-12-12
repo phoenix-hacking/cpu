@@ -1,0 +1,18 @@
+{
+  "candidate_commit": "6468285166334f80b05d4eead917baf05ac46f52",
+  "scope": "Inductive one-slot projection: no architectural write from an owned engine request. Valid-slot hold and legitimate free-index premises; covers normal request store/read path separately, not memory ordering or pseudo-store byte history.",
+  "source_sha256": {
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_adapter.sv": "bcd432e26342c684bd09d8ff1ccf5b03ecd314022f4b0310b6b9d354d0c8df78",
+    "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_engine.sv": "523fa6ff8836c2586e8fb1516f4560586b83c3f04e754c4c9996218999ee3878",
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_core.sv": "3ea18b4a0054a5fa5cfff5025b89f8dfc3409dc6812dbfe2fa0ece1ebc03a424"
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "results": {
+    "reset-establishes-read-only-invariant": "unsat",
+    "inductive-slot-write-invariant": "unsat",
+    "owned-engine-send-cannot-write": "unsat",
+    "cancel-cannot-change-held-engine-payload": "unsat",
+    "ordinary-slot-still-allows-write": "sat",
+    "engine-write-admission-control-breaks-invariant": "sat"
+  }
+}

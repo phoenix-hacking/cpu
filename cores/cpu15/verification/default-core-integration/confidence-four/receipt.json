@@ -1,0 +1,993 @@
+{
+  "scope": "V002 width-four native finite geometry matrix and exact saturation-wrap checker control, not full-stage acceptance.",
+  "candidate": "6468285166334f80b05d4eead917baf05ac46f52",
+  "candidate_tree": "8ee6077dcc041f1be848e2d757cd744ce0953600",
+  "toolchain": {
+    "verilator": "5.054",
+    "gcc": "14.2.0"
+  },
+  "ordered_sources": [
+    {
+      "path": "cores/cpu05/rtl/cpu05_pkg.sv",
+      "sha256": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2"
+    },
+    {
+      "path": "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+      "sha256": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626"
+    },
+    {
+      "path": "cores/cpu05/rtl/cpu05_fp_execute.sv",
+      "sha256": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f"
+    },
+    {
+      "path": "cores/cpu05/rtl/rv64c_decode.sv",
+      "sha256": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b"
+    },
+    {
+      "path": "cores/cpu05/rtl/rv64_execute.sv",
+      "sha256": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806"
+    },
+    {
+      "path": "cores/cpu05/rtl/cpu05_pmp.sv",
+      "sha256": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772"
+    },
+    {
+      "path": "cores/cpu05/rtl/cpu05_csr.sv",
+      "sha256": "60ce7dbeb73d8d36f8d879978331211581ce3dd136b7fc3b2bb7ec3019278690"
+    },
+    {
+      "path": "cores/cpu05/rtl/cpu05_mmu.sv",
+      "sha256": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b"
+    },
+    {
+      "path": "cores/cpu05/rtl/cpu05_l2.sv",
+      "sha256": "ff8110c9923714ac4444afb87e64ed5561f55722e84f6eb7683ae334318222bd"
+    },
+    {
+      "path": "cores/cpu07/rtl/cpu07_pkg.sv",
+      "sha256": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162"
+    },
+    {
+      "path": "cores/cpu07/rtl/cpu07_predictor.sv",
+      "sha256": "8cfdf40cea414627bcc7025888fc40b2eefb7600964d33874b49c8613baf8178"
+    },
+    {
+      "path": "cores/cpu08/rtl/cpu08_pkg.sv",
+      "sha256": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e"
+    },
+    {
+      "path": "cores/cpu08/rtl/cpu08_decode.sv",
+      "sha256": "1230a21f4e39d1d7a71f0f1d6ff1c3a224be7ef685299a4a51d5e294737da293"
+    },
+    {
+      "path": "cores/cpu08/rtl/cpu08_muldiv.sv",
+      "sha256": "92979f6f955273934c2926b33d0c0065b05059ded39ca80552d1b50a657c7186"
+    },
+    {
+      "path": "cores/cpu08/rtl/cpu08_execute_units.sv",
+      "sha256": "f853df9e27856d5e4b2767c4de3bbdd91a11895c5732df19f6e8b26a3e4e9385"
+    },
+    {
+      "path": "cores/cpu11/rtl/cpu11_pkg.sv",
+      "sha256": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4"
+    },
+    {
+      "path": "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+      "sha256": "dc55183b912005c93442cd5de57e46464785f67c96f6b8c43a9a6a316079f08e"
+    },
+    {
+      "path": "cores/cpu13/rtl/cpu13_fusion_match.sv",
+      "sha256": "dda0b9ef390425fa01c1bea75dd6996eaa9ab3faa82a89c0a3278fe72ea64d51"
+    },
+    {
+      "path": "cores/cpu13/rtl/cpu13_fused_execute.sv",
+      "sha256": "262f29770cc1d4c6536d6455b6859fbbdbc901822391689d013d70ea17bd299f"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+      "sha256": "9ac71e3e998abd4884085a3fe1d98b1ed19aa019c51f467f9317b5b4c9008db1"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+      "sha256": "238ae9d3b87f83b3fbdf1df5dc1ec6a6e80352938c737b6d806dc765589281e6"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+      "sha256": "340eff4d632c3706f5a3da078a82b10b5058d608fe1b8bbc5cd10ad462005d74"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+      "sha256": "521f93e8c372199750bdd7dbfba6b4b3e68d337caa615f5fff08074a7760549a"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+      "sha256": "9b008ea9c6b6bb33ec6871322f843f6dda75d03e76738a45471839634b54dbbd"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+      "sha256": "913a6e374b919dfb3dc2bbc148458fa6b5c9710153bc436e28b75c9f95d5798b"
+    },
+    {
+      "path": "cores/cpu11/rtl/cpu11_csr.sv",
+      "sha256": "574e14add3d74ec7dcb50ec738e15f6e01aeaef142983e645e4b157ade759d0b"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+      "sha256": "33e5c9ed994b7deca4028889784b87c6d1ad2d306396d804620aa29f341a459b"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+      "sha256": "65c3f760a58930942a51c7a0e24971ae624621d9e247a575f06e72c1d30f5a0d"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+      "sha256": "10b4999f1eed444d0425bf6220701f665116b511e48e279bd65dbbd81b939c2c"
+    },
+    {
+      "path": "cores/cpu11/rtl/cpu11_dcache.sv",
+      "sha256": "c17bd0c43a2f8fa1e04ab00b61db9aebe77ef8a8c597bbaebf2a653c83c66da4"
+    },
+    {
+      "path": "cores/cpu11/rtl/cpu11_service.sv",
+      "sha256": "d7efd3167837100d24a3f29e99c004b51c289c55f136d120391e9ad9e3038107"
+    },
+    {
+      "path": "cores/cpu12/rtl/cpu12_pkg.sv",
+      "sha256": "46b1a45a1b3268bdd251275c67df53359018848348c4f7ab3dec0b6d62abbdfa"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_predictor.sv",
+      "sha256": "84e93b74a15da79ff0b1281a20d3fcce4a798dde4d85590b266cc0ed60908579"
+    },
+    {
+      "path": "cores/cpu12/rtl/cpu12_aligner4.sv",
+      "sha256": "a77989188f008f93fb7cf6d05078b6f16d8a3a25d59ce9f994e3a3eebc47ffc8"
+    },
+    {
+      "path": "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+      "sha256": "f00ee2684394f8c6244a280ceb6d6122790d5ceb365359c91b327d39e4c1fc68"
+    },
+    {
+      "path": "cores/cpu13/rtl/cpu13_opcache.sv",
+      "sha256": "e1671eb20771a01ec4d41f620881f30bd59b51902c1f0ec1c96c6a95bd1db752"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_frontend.sv",
+      "sha256": "c7c92a79ba032b7048980471fdec4fb2b9e7b6a7b84a74bbccd6b3067f5f866b"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_reset_guard.sv",
+      "sha256": "5f84c20b733dd61a236445c36e3badbafb835b387bb1a4a55094fcde4870674d"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+      "sha256": "6729762996715555552c204c862cfed269e52c8bd5ded36c9f35ba645ef3c2ee"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_dtlb.sv",
+      "sha256": "ab3a781ded6cf268d8425c9dfcf27cb2b63084547f2dfcd4c8008494c5b5fdf8"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_qualified_core.sv",
+      "sha256": "7b1e2bca461fa80cc32d7333136239836df08460d52ec3141967e725d4c44f47"
+    },
+    {
+      "path": "cores/cpu15/rtl/integrated/cpu15_integration_pkg.sv",
+      "sha256": "ce8c08978d098e8cedf41dce7f8c10908132984fbb50e9424a365f83f8e5448d"
+    },
+    {
+      "path": "cores/cpu15/rtl/cpu15_value_predictor.sv",
+      "sha256": "602f6e6089ce64c381d245f19575eeeb254020e9fc6b66c6db25c36c2559d8c3"
+    },
+    {
+      "path": "cores/cpu15/rtl/cpu15_value_tracker.sv",
+      "sha256": "3e3b176a627b7851521b978c1603512d4afe51000353a311d27e0541d9bf550e"
+    },
+    {
+      "path": "cores/cpu15/rtl/integrated/cpu15_prediction_control.sv",
+      "sha256": "4bb516758ef4e2d18741efa4f5bd7120a8930b6fb386563ac3ebb245d570bdcf"
+    },
+    {
+      "path": "cores/cpu15/rtl/integrated/cpu15_operand_fabric.sv",
+      "sha256": "407247006724a7b9b4f32fe3cb7688197eb89142ceecf8992d59eedba38a5036"
+    },
+    {
+      "path": "cores/cpu15/rtl/integrated/cpu15_backend.sv",
+      "sha256": "ebf2b2a45701d9331110f69c0d5f2773fad48a9249c6576c6d184b78036d9bbe"
+    },
+    {
+      "path": "cores/cpu15/rtl/integrated/cpu15_lsq.sv",
+      "sha256": "90f682e26105c2c4d94d8f54cf978bb837f681d33014c7e9b68024636def889d"
+    },
+    {
+      "path": "cores/cpu15/rtl/integrated/cpu15_memory_pipeline.sv",
+      "sha256": "a347d8bbe0c916e9495a5687af632240d921647cbb60a02df6271d521ac614d0"
+    },
+    {
+      "path": "cores/cpu15/rtl/integrated/cpu15_core.sv",
+      "sha256": "8ecc6fce03e319ced7c0ec6462d2b77c46b429d61bf715eff0e4ad2b87eabea8"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead/cpu15_runahead_controller.sv",
+      "sha256": "43010f83c7c96837272eb6e3ab61ffb2b327abb4aee81d3dfd1aaaa637547daf"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead/cpu15_runahead_credits.sv",
+      "sha256": "dea119a38c39242927313ba041e51f8b24d3c286efeaf17ba963c54741ffaf1d"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead/cpu15_runahead_temp_store.sv",
+      "sha256": "fda2520da3fc23827247916b68509cf14b4aa3096c415225fc6ae4bc915d8213"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_system_pkg.sv",
+      "sha256": "4b7fe7a8e363c0f85ff266edeb70e9f41d68a0608d4a758257db22b98b9393ae"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_integration_pkg.sv",
+      "sha256": "9a635cf215a8e975d3a7482ef99e41136763b5cfa8381cc9ee3399c3a6b1cef9"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_operand_map.sv",
+      "sha256": "e02b2dbee168ca16b447157501b28e221f8d56e7aa3d4f8022cb4d0510a0e070"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_engine.sv",
+      "sha256": "523fa6ff8836c2586e8fb1516f4560586b83c3f04e754c4c9996218999ee3878"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_adapter.sv",
+      "sha256": "cff6b9c8573948aa4b90867efd52ed554eefab324a653a64569f2f2acade419e"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_guard.sv",
+      "sha256": "71d6f02c6dcba5ca7c67cfb62163ddda9476efdee47940c3bd93a0e4295adc18"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_operand_fabric.sv",
+      "sha256": "c8de1aba55ace6e83893d2d3c8a7ba6c406cb2c16249da4f1147a7a786e99780"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_backend.sv",
+      "sha256": "a0365d3c4ca3c8adde675a1f98747fdea29450ccb7975e56e8580fd97739f2ba"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_dcache.sv",
+      "sha256": "e5cca72025911f0f574378897c616104d4d892b4922c7976686aeb995ddfccc5"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_core.sv",
+      "sha256": "bc0d0b269f7a4f506d24aebe6b480dc58cb2ffcca3a013cf1e4d58027fe12835"
+    },
+    {
+      "path": "cores/cpu06/rtl/cpu06_pkg.sv",
+      "sha256": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6"
+    },
+    {
+      "path": "cores/cpu06/rtl/cpu06_l1.sv",
+      "sha256": "1f5a5b304d636a16126c7fe19b967df4bb0fea5c60d561aea73816459c04ca83"
+    },
+    {
+      "path": "cores/cpu06/rtl/cpu06_fabric.sv",
+      "sha256": "c25a4844546b81745a7e390a8a7393f910ab1e9808ab1ef320fb43cc4f11784f"
+    },
+    {
+      "path": "cores/cpu05/tb/cpu05_ref_pkg.sv",
+      "sha256": "3ceb717d21ba781e2e3a4572c3e6f0792b53c77ebdd89eacd2eedd99c94948bc"
+    },
+    {
+      "path": "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+      "sha256": "af7121375f147f4cf5177d3a5d593543a0a3daea69f56535fe65c74838123b32"
+    },
+    {
+      "path": "cores/cpu15/rtl/policy_integrated/cpu15_policy_pkg.sv",
+      "sha256": "4813c195595a8fcf4f0664588cf00f6bba1c69be671c2fbf6b9990335e77a0c3"
+    },
+    {
+      "path": "cores/cpu15/rtl/policy_integrated/cpu15_policy_csr.sv",
+      "sha256": "282006bffd43556c80cbf249525a9983cb8faffe675e0de539758f225d4ef404"
+    },
+    {
+      "path": "cores/cpu15/rtl/policy_integrated/cpu15_policy_service.sv",
+      "sha256": "2c8d858642d7bb77eeded81797f2b00bfeaa4383b88301d9bb0b3857498cf747"
+    },
+    {
+      "path": "cores/cpu15/rtl/policy_integrated/cpu15_policy_prediction_control.sv",
+      "sha256": "698caddab3fc7ea6ac1cedd26a0555abca62c99da67469b5f50e6c5c8be32835"
+    },
+    {
+      "path": "cores/cpu15/rtl/policy_integrated/cpu15_policy_backend.sv",
+      "sha256": "6d0c3d0b4e45a4951fc9dd5ea6ca481330e08b5dd54711d438ad667e4d0276fa"
+    },
+    {
+      "path": "cores/cpu15/rtl/policy_integrated/cpu15_policy_adapter.sv",
+      "sha256": "bcd432e26342c684bd09d8ff1ccf5b03ecd314022f4b0310b6b9d354d0c8df78"
+    },
+    {
+      "path": "cores/cpu15/rtl/policy_integrated/cpu15_policy_core.sv",
+      "sha256": "3ea18b4a0054a5fa5cfff5025b89f8dfc3409dc6812dbfe2fa0ece1ebc03a424"
+    },
+    {
+      "path": "cores/cpu15/verification/policy-completion/cpu15_policy_ref_pkg.sv",
+      "sha256": "bbf4fd1abe3eb2cd1084743fbd969c4fc28cce19101a5a1573915360bedb2531"
+    },
+    {
+      "path": "cores/cpu15/verification/confidence/cpu15_confidence_tb.sv",
+      "sha256": "3650bdc4560717ca068c651cddcdeaf2a5bc4b26fd9d2ee1d051cccafc44617e"
+    }
+  ],
+  "archived_oracle_sha256": {
+    "cores/cpu15/verification/confidence/sources.json": "e527cc06941a2f1d08968cdff3ed94b252e8c96fb32be83c8c9845a0ccdcc721",
+    "cores/cpu15/verification/confidence/run.py": "9fbe0c7de50f34ad434bfe9545a4947c293fbc1266f238b250ee5fc6e43b6641"
+  },
+  "portable_driver_sha256": {
+    "verify.py": "09c04ff83c8094423f9a6dae06e31c877564426b7dffb276e659193d71a8b186",
+    "reproduce.sh": "894106a8866ed2811038c58548cd7788282608975029c7ad5bc06a2d1e9f7e4e"
+  },
+  "configurations": [
+    {
+      "name": "e1-t1",
+      "binary_sha256": "ea9afc751e358e0ee736b10cd5e7fe5598f39cf66b9d7e1c27a00c76d0afcb7c",
+      "source_list_sha256": "cf59502f98b3d025dfac809bdd7f45fd61dd93f0bb13c30b8692524fed627231",
+      "source_inputs_file_sha256": "1f603e7b2ee61e3e35dd93bc3bcc8231c6b7d3663e60c4d19319adb3814f7af7",
+      "generated_mutation_sha256": null,
+      "verilator_log_sha256": "03699de2c23f4aef59dfef67a9d84302072877a4ee67cd8dcfafc3e4174fdd79",
+      "link_log_sha256": "16be5b244e8f47791356b56d0937014449d9c998ba7d11bc160e338837328ba7",
+      "runs": [
+        {
+          "name": "e1-t1",
+          "seed": 1,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13659,
+            "checks": 58518,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 33,
+            "uses": 33,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4359,
+            "misses": 1171,
+            "ineligible": 2013,
+            "eligible": 3517
+          },
+          "raw_log_sha256": "271fa10e00529ad31c2133a086d6e9b581a855d9f72e10b95e2be738a966c290",
+          "published_log_sha256": "271fa10e00529ad31c2133a086d6e9b581a855d9f72e10b95e2be738a966c290"
+        },
+        {
+          "name": "e1-t1",
+          "seed": 42,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13485,
+            "checks": 57805,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 33,
+            "uses": 33,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4302,
+            "misses": 1160,
+            "ineligible": 1995,
+            "eligible": 3467
+          },
+          "raw_log_sha256": "41ec2d2aae8ce501b4f62a205786faaa1959a54098c56dd1368e16d292c3d0d4",
+          "published_log_sha256": "41ec2d2aae8ce501b4f62a205786faaa1959a54098c56dd1368e16d292c3d0d4"
+        }
+      ]
+    },
+    {
+      "name": "e1-t2",
+      "binary_sha256": "5a69120be996638a9401f69cdf1fcb1e3148a2a364c9119949bc1b97e8631dcd",
+      "source_list_sha256": "cf59502f98b3d025dfac809bdd7f45fd61dd93f0bb13c30b8692524fed627231",
+      "source_inputs_file_sha256": "1f603e7b2ee61e3e35dd93bc3bcc8231c6b7d3663e60c4d19319adb3814f7af7",
+      "generated_mutation_sha256": null,
+      "verilator_log_sha256": "d2280aab7afb46c1d791da0b87cd8cdf5746121413fbdfb1e666ad022516af86",
+      "link_log_sha256": "9261c32c7e8fbb35bdee0d4cd71f825fd8cba9aec4694b8f5ebedbb9e59abffb",
+      "runs": [
+        {
+          "name": "e1-t2",
+          "seed": 1,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13659,
+            "checks": 58502,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 25,
+            "uses": 25,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4359,
+            "misses": 1171,
+            "ineligible": 2861,
+            "eligible": 2669
+          },
+          "raw_log_sha256": "f3acf3f036677eb6b192505cf8a4236b2923a214d0fb937c7208b7223df377d2",
+          "published_log_sha256": "f3acf3f036677eb6b192505cf8a4236b2923a214d0fb937c7208b7223df377d2"
+        },
+        {
+          "name": "e1-t2",
+          "seed": 42,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13485,
+            "checks": 57789,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 25,
+            "uses": 25,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4302,
+            "misses": 1160,
+            "ineligible": 2836,
+            "eligible": 2626
+          },
+          "raw_log_sha256": "14e904e549898af5fa9ff450101dc9af5817aedaf44a66058085831b277a116b",
+          "published_log_sha256": "14e904e549898af5fa9ff450101dc9af5817aedaf44a66058085831b277a116b"
+        }
+      ]
+    },
+    {
+      "name": "e1-t3",
+      "binary_sha256": "1c5a31b392a25b162120a6c43ed3d9d19e7c4bf8c0193b60b3a861ba9a511174",
+      "source_list_sha256": "cf59502f98b3d025dfac809bdd7f45fd61dd93f0bb13c30b8692524fed627231",
+      "source_inputs_file_sha256": "1f603e7b2ee61e3e35dd93bc3bcc8231c6b7d3663e60c4d19319adb3814f7af7",
+      "generated_mutation_sha256": null,
+      "verilator_log_sha256": "97c4166a2a374ea33e71f51e9f9676cba68cbe4cc91683d7cf173ff64e86604f",
+      "link_log_sha256": "faa2fdfccab85e3c8f7c27f28b3c080c710a322ac83393aa949c2a28ed515efa",
+      "runs": [
+        {
+          "name": "e1-t3",
+          "seed": 1,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13659,
+            "checks": 58486,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 17,
+            "uses": 17,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4359,
+            "misses": 1171,
+            "ineligible": 3710,
+            "eligible": 1820
+          },
+          "raw_log_sha256": "0e05690b566424db93b521f442c3c44647cc85898dd0c4d3bc72a69215f5b758",
+          "published_log_sha256": "0e05690b566424db93b521f442c3c44647cc85898dd0c4d3bc72a69215f5b758"
+        },
+        {
+          "name": "e1-t3",
+          "seed": 42,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13485,
+            "checks": 57773,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 17,
+            "uses": 17,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4302,
+            "misses": 1160,
+            "ineligible": 3667,
+            "eligible": 1795
+          },
+          "raw_log_sha256": "3bdb9f2851e243d2e72f708cd1b999639f4bf5be099500c6dbfc5c5cffaad8dc",
+          "published_log_sha256": "3bdb9f2851e243d2e72f708cd1b999639f4bf5be099500c6dbfc5c5cffaad8dc"
+        }
+      ]
+    },
+    {
+      "name": "e4-t1",
+      "binary_sha256": "22a8b7ff737b7dce3307380d7253249e30bcd7da6216845feaebc1d966b0d432",
+      "source_list_sha256": "cf59502f98b3d025dfac809bdd7f45fd61dd93f0bb13c30b8692524fed627231",
+      "source_inputs_file_sha256": "1f603e7b2ee61e3e35dd93bc3bcc8231c6b7d3663e60c4d19319adb3814f7af7",
+      "generated_mutation_sha256": null,
+      "verilator_log_sha256": "8be605db1c95b50cc4b72dad456642ca37680fb88787bdc0a6ce15a19b950154",
+      "link_log_sha256": "8db07a4acc1213d6aa37b31c9d5ba53c851f665247df208ec2de0e11ca955656",
+      "runs": [
+        {
+          "name": "e4-t1",
+          "seed": 1,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13612,
+            "checks": 58375,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 33,
+            "uses": 33,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4352,
+            "misses": 1178,
+            "ineligible": 2022,
+            "eligible": 3508
+          },
+          "raw_log_sha256": "ee046f10e98ed44ab7a42d9215a62cc6e888f59dc691a81c6ae993d330de726e",
+          "published_log_sha256": "ee046f10e98ed44ab7a42d9215a62cc6e888f59dc691a81c6ae993d330de726e"
+        },
+        {
+          "name": "e4-t1",
+          "seed": 42,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13433,
+            "checks": 57616,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 33,
+            "uses": 33,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4296,
+            "misses": 1162,
+            "ineligible": 1999,
+            "eligible": 3459
+          },
+          "raw_log_sha256": "6b77eb5d0ec2f5f76d2251387f1f29c0ba351ae6095c35aee7b1175d3853b851",
+          "published_log_sha256": "6b77eb5d0ec2f5f76d2251387f1f29c0ba351ae6095c35aee7b1175d3853b851"
+        }
+      ]
+    },
+    {
+      "name": "e4-t2",
+      "binary_sha256": "399f0576a91e424c5836be3c05be578a3df6f6fcbabb5c7f0b7b064bf994f684",
+      "source_list_sha256": "cf59502f98b3d025dfac809bdd7f45fd61dd93f0bb13c30b8692524fed627231",
+      "source_inputs_file_sha256": "1f603e7b2ee61e3e35dd93bc3bcc8231c6b7d3663e60c4d19319adb3814f7af7",
+      "generated_mutation_sha256": null,
+      "verilator_log_sha256": "fd3ec4ee86b4edbab39aff8d8977557d9343adc105ff92a25503be813201d2ad",
+      "link_log_sha256": "4c4b5d9729dc2990717a51459863e2c6d2d9deff66659c9d7c629e719982e7c0",
+      "runs": [
+        {
+          "name": "e4-t2",
+          "seed": 1,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13612,
+            "checks": 58359,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 25,
+            "uses": 25,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4352,
+            "misses": 1178,
+            "ineligible": 2872,
+            "eligible": 2658
+          },
+          "raw_log_sha256": "39a211ebf02fe626ea7857021ea0bf4d87f60a787ae5cbe8a018ac81e39f66a0",
+          "published_log_sha256": "39a211ebf02fe626ea7857021ea0bf4d87f60a787ae5cbe8a018ac81e39f66a0"
+        },
+        {
+          "name": "e4-t2",
+          "seed": 42,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13433,
+            "checks": 57600,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 25,
+            "uses": 25,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4296,
+            "misses": 1162,
+            "ineligible": 2834,
+            "eligible": 2624
+          },
+          "raw_log_sha256": "d6a9f43547d4773431b237bd23cd93ba058ace0013623e6decc630c3a8ba7293",
+          "published_log_sha256": "d6a9f43547d4773431b237bd23cd93ba058ace0013623e6decc630c3a8ba7293"
+        }
+      ]
+    },
+    {
+      "name": "e4-t3",
+      "binary_sha256": "804d15f1d90fa878e352e57546403a3742e7da4862202ea4fd5bf5a0e3d7e93e",
+      "source_list_sha256": "cf59502f98b3d025dfac809bdd7f45fd61dd93f0bb13c30b8692524fed627231",
+      "source_inputs_file_sha256": "1f603e7b2ee61e3e35dd93bc3bcc8231c6b7d3663e60c4d19319adb3814f7af7",
+      "generated_mutation_sha256": null,
+      "verilator_log_sha256": "08e8f777aa517361958214b25380ee07b4447c88dd8982579a990353904637e1",
+      "link_log_sha256": "f08a4420fa231a0bba611c0ec1ba3ba261d4bf72a5b3024a0b0e202e520d872d",
+      "runs": [
+        {
+          "name": "e4-t3",
+          "seed": 1,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13612,
+            "checks": 58343,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 17,
+            "uses": 17,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4352,
+            "misses": 1178,
+            "ineligible": 3721,
+            "eligible": 1809
+          },
+          "raw_log_sha256": "faca24bc20b3bbbb7bb92db0cf87bbf8b38c6ecf0be1c8073e89462dc493ff73",
+          "published_log_sha256": "faca24bc20b3bbbb7bb92db0cf87bbf8b38c6ecf0be1c8073e89462dc493ff73"
+        },
+        {
+          "name": "e4-t3",
+          "seed": 42,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13433,
+            "checks": 57584,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 17,
+            "uses": 17,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4296,
+            "misses": 1162,
+            "ineligible": 3665,
+            "eligible": 1793
+          },
+          "raw_log_sha256": "3f8db2413012d2ced4bae49b6bf514f6985bdb6367bc3bc5e732b8ee4fcb750c",
+          "published_log_sha256": "3f8db2413012d2ced4bae49b6bf514f6985bdb6367bc3bc5e732b8ee4fcb750c"
+        }
+      ]
+    },
+    {
+      "name": "e16-t1",
+      "binary_sha256": "f7ff4d7a8acd019f4e52f7c7e377740864d9b0e4919041686d5a1795aa149123",
+      "source_list_sha256": "cf59502f98b3d025dfac809bdd7f45fd61dd93f0bb13c30b8692524fed627231",
+      "source_inputs_file_sha256": "1f603e7b2ee61e3e35dd93bc3bcc8231c6b7d3663e60c4d19319adb3814f7af7",
+      "generated_mutation_sha256": null,
+      "verilator_log_sha256": "2b5711d27ff68a21a88fd76a616e755ead7cf2ae3a7095de2d815fe423e5d078",
+      "link_log_sha256": "6fd6552fdb9f472b514b08d34650f0d468c2fd2d3ae958f078f0d1709499ca58",
+      "runs": [
+        {
+          "name": "e16-t1",
+          "seed": 1,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13612,
+            "checks": 58386,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 33,
+            "uses": 33,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4355,
+            "misses": 1179,
+            "ineligible": 2026,
+            "eligible": 3508
+          },
+          "raw_log_sha256": "1b905066a042d68e82c1dbd4127b89a5aa4a55c764800fad654af973fc506088",
+          "published_log_sha256": "1b905066a042d68e82c1dbd4127b89a5aa4a55c764800fad654af973fc506088"
+        },
+        {
+          "name": "e16-t1",
+          "seed": 42,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13485,
+            "checks": 57805,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 33,
+            "uses": 33,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4299,
+            "misses": 1166,
+            "ineligible": 2001,
+            "eligible": 3464
+          },
+          "raw_log_sha256": "36ff9bd744c854320439e59973b49618c0b556eb41e188a038e37d8cb5dbd7ad",
+          "published_log_sha256": "36ff9bd744c854320439e59973b49618c0b556eb41e188a038e37d8cb5dbd7ad"
+        }
+      ]
+    },
+    {
+      "name": "e16-t2",
+      "binary_sha256": "a68e898cd6f80a804eae318385af6fc01ffc639dfd7c644ad814ed775c778819",
+      "source_list_sha256": "cf59502f98b3d025dfac809bdd7f45fd61dd93f0bb13c30b8692524fed627231",
+      "source_inputs_file_sha256": "1f603e7b2ee61e3e35dd93bc3bcc8231c6b7d3663e60c4d19319adb3814f7af7",
+      "generated_mutation_sha256": null,
+      "verilator_log_sha256": "6a194236f3110a1020f262d3139beae2a613a3de5813a5315614466fccac0612",
+      "link_log_sha256": "3db6a87545d2ea3fa39809e3e265b6812fa3e081305b876a880b50a8f5aaba0a",
+      "runs": [
+        {
+          "name": "e16-t2",
+          "seed": 1,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13612,
+            "checks": 58370,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 25,
+            "uses": 25,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4355,
+            "misses": 1179,
+            "ineligible": 2874,
+            "eligible": 2660
+          },
+          "raw_log_sha256": "6406e7eff9117857e6e5791b6b71bc3c9c220c415d906448ad5e7f3dc9030723",
+          "published_log_sha256": "6406e7eff9117857e6e5791b6b71bc3c9c220c415d906448ad5e7f3dc9030723"
+        },
+        {
+          "name": "e16-t2",
+          "seed": 42,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13485,
+            "checks": 57789,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 25,
+            "uses": 25,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4299,
+            "misses": 1166,
+            "ineligible": 2839,
+            "eligible": 2626
+          },
+          "raw_log_sha256": "ddf10b651ee8dee049d1a15db9fd9e447e8cf6c6f6c74df27689a55d7ef197a3",
+          "published_log_sha256": "ddf10b651ee8dee049d1a15db9fd9e447e8cf6c6f6c74df27689a55d7ef197a3"
+        }
+      ]
+    },
+    {
+      "name": "e16-t3",
+      "binary_sha256": "4c0d244036890a260a3d5e55298af87f06f3eeccc02f16534f1e27601523a36b",
+      "source_list_sha256": "cf59502f98b3d025dfac809bdd7f45fd61dd93f0bb13c30b8692524fed627231",
+      "source_inputs_file_sha256": "1f603e7b2ee61e3e35dd93bc3bcc8231c6b7d3663e60c4d19319adb3814f7af7",
+      "generated_mutation_sha256": null,
+      "verilator_log_sha256": "1b73a04aa0beb1fc936811d455ec353c3638aa0e52d818b283144f287128ba58",
+      "link_log_sha256": "00ddb64df6e57475f1008a3f0571656cddee56b128914625718e58253d37e1a7",
+      "runs": [
+        {
+          "name": "e16-t3",
+          "seed": 1,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13612,
+            "checks": 58354,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 17,
+            "uses": 17,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4355,
+            "misses": 1179,
+            "ineligible": 3726,
+            "eligible": 1808
+          },
+          "raw_log_sha256": "b7cc4921b85cfaa9c9a566817041bed756f43a5a6058ce0aae6d63bc0f405a68",
+          "published_log_sha256": "b7cc4921b85cfaa9c9a566817041bed756f43a5a6058ce0aae6d63bc0f405a68"
+        },
+        {
+          "name": "e16-t3",
+          "seed": 42,
+          "width": 4,
+          "exit": 0,
+          "outcome": {
+            "cycles": 13485,
+            "checks": 57773,
+            "records": 326,
+            "loads": 52,
+            "stores": 52,
+            "trains": 48,
+            "predictions": 17,
+            "uses": 17,
+            "replays": 1,
+            "mismatches": 1,
+            "replacements": 2,
+            "saturations": 16,
+            "domains": 2,
+            "disabled": 4,
+            "flushes": 6,
+            "confidence_mask": 15,
+            "hits": 4299,
+            "misses": 1166,
+            "ineligible": 3671,
+            "eligible": 1794
+          },
+          "raw_log_sha256": "f644aca54978b780536a5c83f421b68d0fdaed136397a184a7b21b2722b51415",
+          "published_log_sha256": "f644aca54978b780536a5c83f421b68d0fdaed136397a184a7b21b2722b51415"
+        }
+      ]
+    },
+    {
+      "name": "wrap-negative",
+      "binary_sha256": "3694f01e118f226a4c58c6927704f16cf58ff08e6b0cf25af763f68591485721",
+      "source_list_sha256": "eeb28f1327bece6ab469aa7a39c6ca6d267f580cfce57aa3d8da62a7836dca10",
+      "source_inputs_file_sha256": "c5de1b42bb09638ddc155db7003ff16eaf4ba0213b6fc9dfb8361f8f7ba4e9b6",
+      "generated_mutation_sha256": "bd962c9934db5cc91ddc386601574a63eb652ebaffa8be3c3aeebfe4984bdfed",
+      "verilator_log_sha256": "b5a514221fc15da2e69e42ea4df6bec8e59b8e5225c0f4f0e3bbc7960c05be43",
+      "link_log_sha256": "53ee39544a8b46e7aa0b66dc5d0ac85373d6f0371b419394351889cbd8e06cdf",
+      "runs": [
+        {
+          "name": "wrap-negative",
+          "seed": 1,
+          "width": 4,
+          "exit": 1,
+          "outcome": {
+            "fatal_id": "CPU15_CONF_CONFIDENCE",
+            "tick": 15865000,
+            "checker_source": "cores/cpu15/verification/confidence/cpu15_confidence_tb.sv",
+            "checker_line": 116
+          },
+          "raw_log_sha256": "84fa5073d392ce67542c0b9e606bed82084622557516cc20e240daf18f23e457",
+          "published_log_sha256": "84fa5073d392ce67542c0b9e606bed82084622557516cc20e240daf18f23e457"
+        }
+      ]
+    }
+  ]
+}

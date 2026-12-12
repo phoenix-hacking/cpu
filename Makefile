@@ -42,7 +42,7 @@ help:
 	@echo 'make hardware-boundary CPU=14   Exercise synthesis-defined RTL with randomized initialization'
 	@echo 'make csr-mutation CPU=5  Reproduce three interrupt defects in a disposable RTL copy'
 	@echo 'make boundary CPU=6    Check architectural edge cases for one stage'
-	@echo 'make flat-check        Check standalone build inputs for CPU1 through CPU14'
+	@echo 'make flat-check        Check standalone build inputs for CPU1 through CPU16'
 	@echo 'make regress-all        Run CPU1 through CPU14 regressions sequentially'
 	@echo 'make unit-test CPU=3    Exhaustive C decode, iterative M and cache ownership tests'
 	@echo 'make soc-test CPU=4     Execute protected MCU firmware against the SoC'
@@ -68,10 +68,36 @@ help:
 	@echo 'make qualification CPU=13  Execute and bind the complete finite CPU13 contract'
 	@echo 'make qualification CPU=14  Execute and bind every declared CPU14 qualification gate'
 	@echo 'make graduation CPU=14  Revalidate archived CPU14 evidence without installed simulation tools'
-	@echo 'CPU1 through CPU14 have executable suites. CPU15 is in progress.'
+	@echo 'CPU15 and CPU16 have partial standalone suites. Use make regress CPU=15 or CPU=16.'
 bootstrap:
 	sh tools/bootstrap.sh
-ifeq ($(CPU_NUMBER),14)
+ifneq ($(filter 15 16,$(CPU_NUMBER)),)
+# These stages have independent builds. The original CPU15 Makefile and
+# historical source inventories remain bound to their archived releases.
+guard:
+	@test -s cores/$(CORE)/rtl.f
+STAGE_MAKE = $(MAKE) -C cores/$(CORE) VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' SEED=$(SEED) JOBS=$(JOBS)
+lint:
+	$(STAGE_MAKE) local-lint
+test:
+	$(STAGE_MAKE) local-fast
+uvm:
+	$(STAGE_MAKE) local-uvm
+regress:
+	$(STAGE_MAKE) regress
+report:
+	python3 tools/standalone-results.py $(CPU_NUMBER)
+hardware-boundary:
+	$(STAGE_MAKE) local-hardware
+	$(STAGE_MAKE) hardware-test
+ifeq ($(CPU_NUMBER),15)
+boundary:
+	$(STAGE_MAKE) store-guard rob-proof local-fallback
+else
+boundary:
+	$(STAGE_MAKE) matrix
+endif
+else ifeq ($(CPU_NUMBER),14)
 include tools/cpu14.mk
 else ifeq ($(CPU_NUMBER),13)
 include tools/cpu13.mk
@@ -180,17 +206,28 @@ plan:
 	  test '$(CPU)' -ge 1 && test '$(CPU)' -le 28 || exit 2; \
 	  num=$$(echo '$(CPU)' | sed 's/^0*//'); core=$$(printf 'cpu%02d' "$$num"); cat "cores/$$core/verification.md"
 .PHONY: isolated-uvm isolated-fullcore-uvm
+ifneq ($(filter 15 16,$(CPU_NUMBER)),)
+isolated-uvm isolated-fullcore-uvm: flat-check
+	@set -eu; d=$$(mktemp -d); trap 'rm -rf "$$d"' EXIT; \
+	  (cd cores/$(CORE) && tar cf - $$(cat uvm.f) *.f *.mk Makefile $(if $(filter 15,$(CPU_NUMBER)),GNUmakefile)) | tar xf - -C "$$d"; \
+	  $(MAKE) -C "$$d" local-uvm VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' SEED=$(SEED) JOBS=$(JOBS)
+else
 isolated-uvm isolated-fullcore-uvm: flat-check
 	python3 tools/standalone-uvm.py --cpu $(CPU_NUMBER) --jobs $(JOBS) --workers $(UVM_WORKERS) \
 		--verilator '$(VERILATOR)' --uvm-home '$(UVM_HOME)' $(if $(filter isolated-fullcore-uvm,$@),--full-core)
+
+endif
 
 .PHONY: flat-check boundary hardware-boundary hardware-check csr-mutation
 flat-check:
 	python3 tools/check-flat.py
 	python3 tools/test-portability.py
 
+ifeq ($(filter 15 16,$(CPU_NUMBER)),)
 boundary hardware-boundary: guard
 	python3 tools/boundary.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)' --jobs $(JOBS) $(if $(filter hardware-boundary,$@),--hardware)
+
+endif
 
 csr-mutation: guard
 	python3 tools/check-csr-mutations.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)' --jobs $(JOBS)
@@ -222,7 +259,11 @@ endif
 hardware-check: guard
 	python3 tools/rtl-hardware.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)'
 
+ifneq ($(filter 15 16,$(CPU_NUMBER)),)
+regress: hardware-check
+else
 regress: boundary hardware-check
+endif
 curriculum-check: flat-check
 	sh tools/check-curriculum.sh
 clean:

@@ -1,6 +1,13 @@
 # CPU16 — RVV vector processor
 
-**Status: curriculum defined; RTL and stage verification are planned, not implemented or passed.** Build on CPU15 and retain its architectural and platform contracts. The DUT, verification components, and independent behavioral models are written in SystemVerilog.
+**Wave one runs independently.** The [integer vector execution unit](contract.md) accepts RVV instructions from an irrevocable scalar command port. Read the [validation results](validation.md) and [remaining milestones](wave-plan.md). The scalar CPU15 integration described below is pending.
+
+```sh
+make bootstrap
+make test CPU=16 SEED=42
+make uvm CPU=16 SEED=1
+make regress CPU=16
+```
 
 ## Why this machine exists
 

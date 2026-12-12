@@ -33,12 +33,27 @@ def check(n):
         require(all(s.suffix == '.sv' for s in sources), f"Unexpected input in {path}")
         lists[path.stem] = [str(s.relative_to(ROOT)) for s in sources]
         if path.stem == 'rtl':
-            require(all(s.parent == base / 'rtl' for s in sources), f"Non-RTL input in {path}")
+            require(all((s.parent == base / 'rtl' or (n == 15 and s.is_relative_to(base / 'rtl'))) for s in sources), f"Non-RTL input in {path}")
         if path.stem in ('rtl', 'fast', 'uvm'):
             top = tops[path.stem.upper()]
             require(sum(bool(re.search(rf'\bmodule\s+{top}\b', s.read_text())) for s in sources) == 1,
                     f"{path} must define {top} exactly once")
     require({'rtl', 'fast', 'uvm'} <= lists.keys(), f"Missing file lists for {base.name}")
+    if n in (15, 16):
+        # These builds use the file lists directly. Do not interpret the
+        # preserved historical CPU15 reproduction archives as build inputs.
+        for tier, paths in lists.items():
+            if paths[:len(lists['rtl'])] != lists['rtl']:
+                raise SystemExit(f"{base.name} {tier} must start with the exact RTL list")
+            for path in paths:
+                text = (ROOT / path).read_text()
+                for target in re.findall(r'`include\s+"([^"]+)"', text):
+                    if target != 'uvm_macros.svh':
+                        local(base, target)
+                for owner in re.findall(r'\b(cpu\d+)_(?:core|soc|smp)\b', text):
+                    require(owner == base.name, f"Cross-stage top {owner} in {path}")
+        print(f"{base.name}  {len(lists['rtl']):2} RTL files  {len(lists['uvm']):2} UVM build inputs")
+        return
     compatibility = ('verification/inherited/adapters', 'verification/inherited/width')
     for folder in ['rtl', 'tb', 'verification/uvm', *compatibility, 'verification/formal']:
         for src in (base / folder).rglob('*.sv*'):
@@ -85,5 +100,5 @@ def check(n):
 
 
 if __name__ == '__main__':
-    for number in range(1, 15):
+    for number in range(1, 17):
         check(number)

@@ -1,5 +1,7 @@
 # CPU15 — value prediction and architectural runahead
 
+> The [standalone core](cores/cpu15/standalone.md) and its [current validation](cores/cpu15/standalone-validation.md) supersede the build instructions below. The following historical results remain specific to their original revisions.
+
 CPU15 has executable SystemVerilog value prediction, real dependent consumers,
 precise validation/replay, and architectural runahead. The current additive core
 is `cpu15_closure_core` in [`cores/cpu15/rtl/closure`](cores/cpu15/rtl/closure).

@@ -22,7 +22,7 @@ def check(text):
     scopes = []
     for loop in LOOP.finditer(clean):
         init, test, step = (s.strip() for s in loop.groups())
-        index = re.fullmatch(r'(?:(?:int|integer|genvar)\s+)?(\w+)\s*=\s*(.+)', init)
+        index = re.fullmatch(r'(?:(?:int(?:\s+unsigned)?|integer|genvar)\s+)?(\w+)\s*=\s*(.+)', init)
         if not index:
             raise ValueError(loop.group())
         name = index[1]
@@ -53,12 +53,14 @@ def check(text):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--cpu', required=True, type=int, choices=range(1, 15))
+    parser.add_argument('--cpu', required=True, type=int, choices=range(1, 17))
     parser.add_argument('--verilator', default='verilator')
     opts = parser.parse_args()
     stage = ROOT / 'cores' / f'cpu{opts.cpu:02}'
     top = re.search(r'^RTL_TOP := (\w+)', (stage / 'tops.mk').read_text(), re.M)[1]
     command = [opts.verilator, '-DSYNTHESIS', '-f', 'rtl.f']
+    if opts.cpu == 15:
+        command += ['--unroll-count', '4']
     text = subprocess.check_output([*command, '-E', '-P'], cwd=stage, text=True)
     loops = check(text)
     # Checker-only taps become unused when assertions are compiled out.

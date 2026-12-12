@@ -1,6 +1,6 @@
 # CPU16 verification plan
 
-**Status: planned requirements and scenarios. No CPU16 DUT, executable stage suite, coverage result, or proof is claimed by this document.** Inherit every applicable CPU01–CPU15 suite; a changed implementation must re-establish the same contract. Unsupported configuration features are excluded explicitly in the manifest, never silently counted as passes.
+**Partial suite.** See the [standalone results](validation.md) and [execution contract](contract.md). The following table defines the full graduation requirements, including inherited suites. All rows remain open at full scope.
 
 ## Environment and observation
 

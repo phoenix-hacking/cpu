@@ -1,0 +1,101 @@
+`timescale 1ns/1ps
+module cpu16_decode #(parameter int VLEN = 256) (
+  input logic [31:0] insn_i,
+  input logic [63:0] rs1_i, rs2_i,
+  input logic [63:0] vtype_i,
+  input logic [15:0] vl_i, vstart_i,
+  output cpu16_pkg::decoded_t dec_o,
+  output logic [63:0] next_type_o,
+  output logic [15:0] next_vl_o, vlmax_o
+);
+  import cpu16_pkg::*;
+  logic [31:0] inst;
+  logic [2:0] form;
+  logic [4:0] align_mask;
+  logic [63:0] avl, requested;
+  logic [15:0] capacity;
+  logic keep_vl, legal, memory, single, reduction;
+  logic [2:0] mem_width;
+
+  function automatic logic [15:0] capacity_for(input logic [63:0] typ);
+    if ((typ & ~64'hdb) != 0) return 0;
+    return 16'(((VLEN/8) << typ[1:0]) >> typ[4:3]);
+  endfunction
+
+  always_comb begin
+    inst = insn_i;
+    form = inst[14:12];
+    dec_o = '0;
+    dec_o.op = INVALID;
+    dec_o.vd = inst[11:7];
+    dec_o.vs1 = inst[19:15];
+    dec_o.vs2 = inst[24:20];
+    dec_o.unmasked = inst[25];
+    dec_o.scalar_src = form == 3'b100;
+    dec_o.immediate_src = form == 3'b011;
+    vlmax_o = capacity_for(vtype_i);
+    align_mask = (5'd1 << vtype_i[1:0]) - 1'b1;
+    requested = '1;
+    avl = rs1_i;
+    keep_vl = 0;
+    mem_width = vtype_i[4:3] == 0 ? 3'b000 : {1'b1,vtype_i[4:3]};
+    memory = inst[6:0] == 7'h07 || inst[6:0] == 7'h27;
+    if (inst[6:0] == 7'h57 && form == 7) begin
+      if (inst[31:30] == 2'b11) begin
+        dec_o.op = CONFIGURE; // vsetivli
+        avl = 64'(dec_o.vs1);
+        requested = 64'(inst[29:20]);
+      end else if (!inst[31] || inst[31:25] == 7'b1000000) begin
+        dec_o.op = CONFIGURE; // vsetvli or vsetvl
+        requested = inst[31] ? rs2_i : 64'(inst[30:20]);
+        if (dec_o.vs1 == 0) begin
+          keep_vl = dec_o.vd == 0;
+          avl = keep_vl ? 64'(vl_i) : '1;
+        end
+      end
+    end else if (inst[6:0] == 7'h57) begin
+      if (form == 0 || form == 4 || form == 3) begin
+        case (inst[31:26])
+          6'h00: dec_o.op = ADD;
+          6'h02: if (form != 3) dec_o.op = SUB;
+          6'h04: if (form != 3) dec_o.op = MINU;
+          6'h06: if (form != 3) dec_o.op = MAXU;
+          6'h09: dec_o.op = AND_OP;
+          6'h0a: dec_o.op = OR_OP;
+          6'h0b: dec_o.op = XOR_OP;
+          6'h0c: dec_o.op = GATHER;
+          6'h0e: if (form != 0) dec_o.op = SLIDE_UP;
+          6'h0f: if (form != 0) dec_o.op = SLIDE_DOWN;
+          default: dec_o.op = INVALID;
+        endcase
+      end else if (form == 2 && inst[31:26] == 0) dec_o.op = RED_SUM;
+    end else if (memory && inst[31:28] == 0 && form == mem_width) begin
+      // Single field. Both data and index EEW must equal SEW in this profile.
+      dec_o.strided = inst[27:26] == 2'b10;
+      dec_o.indexed = inst[26];
+      if (dec_o.strided || dec_o.indexed || inst[24:20] == 0)
+        dec_o.op = inst[5] ? STORE : LOAD;
+    end
+
+    capacity = capacity_for(requested);
+    next_type_o = capacity == 0 ? 64'h8000_0000_0000_0000 : requested;
+    next_vl_o = avl < 64'(capacity) ? avl[15:0] : capacity;
+    single = dec_o.scalar_src || dec_o.immediate_src;
+    reduction = dec_o.op == RED_SUM;
+    legal = vlmax_o != 0;
+    if (dec_o.op == CONFIGURE) begin
+      // Changing VLMAX while requesting the preserve-vl form is reserved.
+      legal = !keep_vl || (vlmax_o != 0 && vlmax_o == capacity);
+    end else begin
+      if (!reduction && (dec_o.vd & align_mask) != 0) legal = 0;
+      if (!dec_o.unmasked && dec_o.vd == 0 && dec_o.op != STORE && !reduction) legal = 0;
+      if ((!memory || dec_o.indexed) && (dec_o.vs2 & align_mask) != 0) legal = 0;
+      if (!memory && !single && !reduction && (dec_o.vs1 & align_mask) != 0) legal = 0;
+      if (dec_o.op == GATHER &&
+          (dec_o.vd == dec_o.vs2 || (!single && dec_o.vd == dec_o.vs1))) legal = 0;
+      if (dec_o.op == SLIDE_UP && dec_o.vd == dec_o.vs2) legal = 0;
+      if (reduction && vstart_i != 0) legal = 0;
+    end
+    if (!legal) dec_o.op = INVALID;
+  end
+endmodule

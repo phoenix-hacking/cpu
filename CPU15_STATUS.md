@@ -1,5 +1,7 @@
 # CPU15 current status
 
+> The [standalone core](cores/cpu15/standalone.md) and its [current validation](cores/cpu15/standalone-validation.md) supersede the build instructions below. The following historical results remain specific to their original revisions.
+
 CPU15 implements scoped value prediction and architectural runahead on the CPU14-derived four- and six-wide cores. **All twelve current finite campaign families are accepted; the complete CPU15 curriculum stage remains open.**
 
 This page supplements the preserved historical READMEs and original requirement register. Those files are inputs to earlier certificates and remain at their certified versions. Their historical `planned` labels do not describe the implementation summarized here.

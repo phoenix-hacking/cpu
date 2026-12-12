@@ -11,13 +11,18 @@
           "kind": "source",
           "path": "cores/cpu16/verification.md",
           "detail": "Independent configuration model checks vl selection constraints, vill handling, and legal register-group alignment."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/validation.md",
+          "detail": "Partial standalone results and exclusions."
         }
       ],
       "required_interactions": [
         "AVL 0,1,VLMAX-1,VLMAX,VLMAX+1,2VLMAX \u00d7 SEW \u00d7 LMUL \u00d7 supported/illegal."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Extend to fractional LMUL, complete reserved encodings and every legal AVL form."
       ],
       "inapplicability_reason": null
     },
@@ -30,13 +35,18 @@
           "kind": "source",
           "path": "cores/cpu16/verification.md",
           "detail": "Element model checks active results and undisturbed preservation; agnostic elements are checked only against permitted choices."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/validation.md",
+          "detail": "Partial standalone results and exclusions."
         }
       ],
       "required_interactions": [
         "Mask pattern \u00d7 vl tail length \u00d7 policy \u00d7 destination/source overlap."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Expand mask and overlap crosses to all supported integer forms and future widening/narrowing operations."
       ],
       "inapplicability_reason": null
     },
@@ -55,7 +65,7 @@
         "One/two/all lane conflicts \u00d7 read/write \u00d7 widening operation \u00d7 backpressure."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement bank arbitration and inject read/write conflicts under backpressure."
       ],
       "inapplicability_reason": null
     },
@@ -68,13 +78,18 @@
           "kind": "source",
           "path": "cores/cpu16/verification.md",
           "detail": "Partial-progress model checks fault PC/cause and restart index; younger retirement remains blocked as required."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/validation.md",
+          "detail": "Partial standalone results and exclusions."
         }
       ],
       "required_interactions": [
         "Fault index first/middle/last \u00d7 permission/page/access fault \u00d7 mask enabled/disabled \u00d7 restart."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Repeat the restart matrix through real translation and protection with younger scalar retirement blocked."
       ],
       "inapplicability_reason": null
     },
@@ -87,13 +102,18 @@
           "kind": "source",
           "path": "cores/cpu16/verification.md",
           "detail": "Byte-level memory and element-identity models check accesses, overlap order where specified, and fault-only-first rules."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/validation.md",
+          "detail": "Partial standalone results and exclusions."
         }
       ],
       "required_interactions": [
         "Access class \u00d7 positive/negative/zero stride \u00d7 cache/page crossing \u00d7 aliasing \u00d7 legal mask."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Add mixed EEW, segments, fault-only-first, aliasing and byte-level coherence checks."
       ],
       "inapplicability_reason": null
     },
@@ -112,7 +132,7 @@
         "Operand class \u00d7 rounding mode \u00d7 opcode \u00d7 masked/unmasked; explicit cases distinguish FMA from mul+add."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Implement vector FP and independently check rounding, flags and special values."
       ],
       "inapplicability_reason": null
     },
@@ -125,13 +145,18 @@
           "kind": "source",
           "path": "cores/cpu16/verification.md",
           "detail": "Architectural reference checks specified reduction order and legal nondeterminism; multiset equality alone is insufficient."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/validation.md",
+          "detail": "Partial standalone results and exclusions."
         }
       ],
       "required_interactions": [
         "Lane-boundary crossing \u00d7 vl short/full \u00d7 destination overlap \u00d7 all-zero mask."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Add compress, wider permutation and reduction classes, and exhaustive destination overlap checks."
       ],
       "inapplicability_reason": null
     },
@@ -150,7 +175,7 @@
         "Producer beat first/middle/last \u00d7 branch/value/memory replay \u00d7 scalar/vector consumer."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Connect speculative chaining, squash and descendant invalidation."
       ],
       "inapplicability_reason": null
     },
@@ -169,7 +194,7 @@
         "Clean/dirty/off state \u00d7 interrupt/trap/yield \u00d7 nonzero vstart \u00d7 different configuration."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Add architectural vector status, CSR and OS context preservation under interrupts."
       ],
       "inapplicability_reason": null
     },
@@ -182,13 +207,18 @@
           "kind": "source",
           "path": "cores/cpu16/verification.md",
           "detail": "Visibility model follows the declared reset boundary; stale responses cannot write new vector context or complete a new instruction."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/validation.md",
+          "detail": "Partial standalone results and exclusions."
         }
       ],
       "required_interactions": [
         "Reset at every sequencer state \u00d7 outstanding element count \u00d7 response after reset."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Cover every reset state including return and retirement stalls with a persistent memory provider."
       ],
       "inapplicability_reason": null
     },
@@ -207,7 +237,7 @@
         "Queue empty/full \u00d7 scalar/vector request \u00d7 probe/PTW arbitration; bounded progress witnesses."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Integrate shared scalar memory, probes and page-table service with bounded progress checks."
       ],
       "inapplicability_reason": null
     },
@@ -220,13 +250,18 @@
           "kind": "source",
           "path": "cores/cpu16/verification.md",
           "detail": "Each seeded mutation must fail a named independent element, exception, or flag checker."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/validation.md",
+          "detail": "Partial standalone results and exclusions."
         }
       ],
       "required_interactions": [
         "All mutation classes detected; cross-configuration architectural traces agree for shared supported programs."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Add vector FP flag mutations and complete checker negatives after scalar integration."
       ],
       "inapplicability_reason": null
     },

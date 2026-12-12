@@ -42,6 +42,63 @@ to match controller ownership and reset is shared. Both scripts check RTL
 source expressions and prove reduced transition models. They do not prove
 equivalence to the complete elaborated cores.
 
+## Transport identity and reset
+
+The [transport checks](verification/transport/results.json) elaborate the
+guard directly from the standalone RTL list. Both the assertion-enabled
+and hardware builds ran 262,164 checks each. Of 65,536 distinct physical
+tags, 65,533 returned on the acceptance edge. The final three returned out
+of order. A duplicate was discarded before a provider-certified recycle.
+Tag zero could then serve a different, stalled local owner. Warm reset
+finished only after its response was consumed.
+
+A second test changes only the 64-bit warm-reset counter's starting value
+to 2⁶⁴ − 2. It checks the last legal reset, a delayed owner, a duplicate,
+saturation without acknowledgement, and reopening on a cold reset.
+Removing the acknowledgement hold and allowing warm-counter wrap each
+triggered the intended checker. These cases assume the provider acknowledges
+only a requested barrier and guarantees that old replies cannot recur
+after reuse. The provider itself remains outside this proof.
+
+## Four-way workload results
+
+The [ablation campaign](verification/ablation/results.json) uses four
+programs, four feature settings, two widths and seeds 1 and 42. All
+64 cases passed. The independent ISA model checked 8,832 retirements.
+The three enabled variants also matched 6,624 complete retirement records
+against the baseline. The [raw traces](verification/ablation/traces.zip)
+were byte-identical across widths and seeds. The comparison includes the
+complete retirement payload and excludes timing.
+
+Each table entry is a mean cycle count across the four width and seed pairs.
+For this experiment both widths took the same cycles for a given seed.
+All variants use the same program and memory image for each workload, with
+a deliberate additional 600-cycle delay for each physical root read.
+
+| Workload | Both off | Prediction only | Runahead only | Both on |
+|---|---:|---:|---:|---:|
+| Dependent pointer | 5,612 | 6,448 | 6,065.5 | 6,707.5 |
+| Independent misses | 8,297.5 | 9,032.5 | 7,994.5 | 8,709.5 |
+| Streaming | 8,383 | 9,113 | 7,982 | 8,697.5 |
+| Integer compute | 2,820 | 2,820 | 2,820 | 2,820 |
+
+Runahead alone reduced cycles by 3.65% on independent misses and 4.78% on
+streaming. It increased cycles by 8.08% on the dependent pointer chain.
+Prediction alone cost cycles on all three memory workloads even though
+248 of 280 predictions were correct across the campaign. There were 32
+replays for 32 mismatches, 120 checkpoint restores for 120 entries and
+380 useful, zero late and 80 unused fills. These synthetic runs give no
+basis for enabling both features by default.
+
+In a separate four-wide binary, replacing the actual load data with the
+predicted data at the tracker validation port let the baseline finish.
+The prediction-only case then failed the expected
+`CPU15_EVAL_VALUE_REPLAY` check at cycle 5,500. Four additional archive
+tests reject a modified trace, a correlated edit to all four variants,
+a missing workload and an unrelated failure. The campaign covers the
+default parameter point and the indicated part of CPU15-V012. Other
+mechanism parameters and the full-stage scenario inventory remain open.
+
 ## Open graduation work
 
 The full [requirement ledger](verification/current/remaining.json) applies
@@ -55,5 +112,5 @@ prefix and held-store obligations. The full product is still open.
   coincident recovery events, reset and exhaustion. Complete the dependent
   replay and byte-overlap matrices under memory pressure.
 - Compose the bounded service assumptions across translation, fetch,
-  demand and exploration. Reproduce the four workload variants, negative
-  controls and utility measurements on this exact source selection.
+  demand and exploration. Extend the default workload comparison
+  to the remaining parameter points and checker controls.

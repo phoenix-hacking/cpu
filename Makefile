@@ -91,6 +91,18 @@ hardware-boundary:
 	$(STAGE_MAKE) local-hardware
 	$(STAGE_MAKE) hardware-test
 ifeq ($(CPU_NUMBER),15)
+.PHONY: ablation transport-check
+ablation:
+	python3 cores/cpu15/verification/ablation/run.py run --verilator '$(VERILATOR)' --jobs $(JOBS)
+transport-check:
+	python3 cores/cpu15/verification/transport/run.py run --verilator '$(VERILATOR)' --jobs $(JOBS)
+regress: transport-check ablation
+report: cpu15-extended-report
+.PHONY: cpu15-extended-report
+cpu15-extended-report:
+	python3 cores/cpu15/verification/transport/run.py validate
+	python3 cores/cpu15/verification/ablation/run.py validate
+	python3 cores/cpu15/verification/ablation/test_archive.py
 boundary:
 	$(STAGE_MAKE) store-guard rob-proof local-fallback
 else

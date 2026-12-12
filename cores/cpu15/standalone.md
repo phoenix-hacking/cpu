@@ -16,7 +16,9 @@ would combine incompatible module definitions.
 | `make uvm CPU=15 WIDTH=4` | Accellera UVM policy campaign |
 | `make -C cores/cpu15 local-runahead-uvm WIDTH=6` | Runahead, warm resets, poison, store and late-response monitoring |
 | `make -C cores/cpu15 local-active WIDTH=4` | Repeated warm reset with matching and mismatching prediction validation |
-| `make regress CPU=15 JOBS=2` | Both widths, both seeds, all five profiles and focused proofs |
+| `make transport-check CPU=15` | Exercise all 65,536 transport tags, provider reuse, seeded epoch exhaustion and two broken controls |
+| `make ablation CPU=15` | Run all four workloads with prediction and runahead independently enabled and disabled, then inject a validation error |
+| `make regress CPU=15 JOBS=2` | Both widths, both seeds, all five profiles, focused proofs, transport checks and ablations |
 | `make report CPU=15` | Check the published [results](verification/standalone-results.json) against the source files |
 
 Run `make bootstrap` at the root for the pinned tools. For a detached build,

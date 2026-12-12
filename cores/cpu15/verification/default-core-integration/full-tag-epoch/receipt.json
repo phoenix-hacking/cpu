@@ -1,0 +1,50 @@
+{
+  "candidate_commit": "6468285166334f80b05d4eead917baf05ac46f52",
+  "candidate_tree": "8ee6077dcc041f1be848e2d757cd744ce0953600",
+  "scope": "Actual release guard at all 65,536 external tags, scripted certified-provider epoch and warm timer-free reset. Isolated transport, not a full-core or arbitrary-provider proof.",
+  "source_sha256": {
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_core.sv": "3ea18b4a0054a5fa5cfff5025b89f8dfc3409dc6812dbfe2fa0ece1ebc03a424",
+    "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2"
+  },
+  "driver_sha256": {
+    "extract.py": "e96b34e54b5faf0a76fa291c7b37127424dc607d2ba550864b137b4db12b9bf0",
+    "cpu15_full_tag_epoch_tb.sv": "70be70cf6167b10070c2f89a0d22f01162c84c61b524e4bc02e7024ffbd1681e",
+    "reproduce.sh": "9da9b2ccff946fa9317f01c092ca7aa82513a03e34b7e874f07594e12dce9053",
+    "verify.py": "a860f164ca76c3ac9bd65a4399fa33b5f01260a680353cdf07e573bcfc369377"
+  },
+  "runs": [
+    {
+      "name": "healthy",
+      "raw_log_sha256": "4af34c018bc3aaabaafb405420effa4c765c3d0e661b3fc4a06859494be32d97",
+      "published_log_sha256": "a49bea1102cd10dd7f7df055a35aac856213cf8bc49fc113b008426f73c0dfca",
+      "elf_sha256": "2626fba415899e87ee442c55aa5f957ffb04904f170fa6ca64c858b50aa91778",
+      "build_log_sha256": "028286dd942f4c6e48782e23a348afe5fa21f88bc6a5c5005daf07abee22b522",
+      "extracted_guard_sha256": "59cf18fd6f3580681a72c1efaf30282fbad2716f8df7c6759bea5454dd8e4766"
+    },
+    {
+      "name": "mutant",
+      "raw_log_sha256": "33b673bfe642510be25f2bb9c28491235adca1d667d769d71d14e6b1d4aef065",
+      "published_log_sha256": "b74d6b8bfaf7733e812c7b150add6ca0378fe4e0d3fdbbbeb9c888611d34aa5d",
+      "elf_sha256": "eb5ac2fe8a38c1a1d268102bd0ea511c45e8f50a28fdc5d713bd7ab16d6ddcff",
+      "build_log_sha256": "5ce1adc5b41d24ebe49b6a80f3695c561179fa8868e870f07269301c2f2941fe",
+      "extracted_guard_sha256": "d88d4396075d44579856a9bdb01e2d1ec36da03e60c55aa66f5c718684b90ae5"
+    }
+  ],
+  "observation": {
+    "healthy": {
+      "unique": 65536,
+      "zero_latency": 65533,
+      "delayed": 3,
+      "stale": 1,
+      "recycled": 1,
+      "warm": 1,
+      "reset_edges": 2,
+      "checks": 262164
+    },
+    "negative": {
+      "checker": "CPU15_FULL_TAG_ACK_HOLD",
+      "exit": 1,
+      "tick": 655436000
+    }
+  }
+}

@@ -39,7 +39,8 @@ def check(n):
             require(sum(bool(re.search(rf'\bmodule\s+{top}\b', s.read_text())) for s in sources) == 1,
                     f"{path} must define {top} exactly once")
     require({'rtl', 'fast', 'uvm'} <= lists.keys(), f"Missing file lists for {base.name}")
-    for folder in ['rtl', 'tb', 'verification/uvm', 'verification/inherited/adapters', 'verification/formal']:
+    compatibility = ('verification/inherited/adapters', 'verification/inherited/width')
+    for folder in ['rtl', 'tb', 'verification/uvm', *compatibility, 'verification/formal']:
         for src in (base / folder).rglob('*.sv*'):
             if src.suffix not in ('.sv', '.svh'):
                 continue
@@ -49,10 +50,12 @@ def check(n):
                     local(base, target)
             for target in re.findall(r'"((?:cores/cpu\d+|shared)/[^"]*)"', text):
                 require(target.startswith(f'cores/{base.name}/'), f"{src} references {target}")
-            if folder != 'verification/inherited/adapters':
-                for owner in re.findall(r'\b(cpu\d+)_(?:core|soc|smp)\b', text):
-                    require(owner == base.name, f"Cross-stage top {owner} in {src}")
-    manifests = [*verify.glob('*sources.json'), verify / 'inherited/sources.json', verify / 'formal/cases.json']
+            for owner, top in re.findall(r'\b(cpu\d+)_(core|soc|smp)\b', text):
+                adapter = (n == 14 and owner == 'cpu13' and folder in compatibility and
+                           (top == 'core' or (top == 'smp' and folder == compatibility[0])))
+                require(owner == base.name or adapter, f"Cross-stage top {owner} in {src}")
+    manifests = [*verify.glob('*sources.json'), verify / 'inherited/sources.json',
+                 verify / 'inherited/width/sources.json', verify / 'formal/cases.json']
     for manifest in manifests:
         if manifest.exists():
             for path in re.findall(r'"([^"]+\.svh?)"', manifest.read_text()):
@@ -68,9 +71,16 @@ def check(n):
             adapter = verify / 'inherited/adapters/cpu13_core.sv'
             require(re.search(r'\bcpu14_qualified_core\s*#', adapter.read_text()),
                     'CPU14 architectural adapter must instantiate the local six-lane core')
+            smp = verify / 'inherited/adapters/cpu13_smp.sv'
+            require(re.search(r'\bmodule\s+cpu13_smp\b', smp.read_text()) and
+                    re.search(r'\bcpu13_core\s*#', smp.read_text()),
+                    'CPU14 verification SMP must use the local adapter')
             inherited = json.loads((verify / 'inherited/sources.json').read_text())
             require(inherited['tiers']['uvm']['sources'] == lists['fullcore-uvm'],
                     "CPU14 full-core UVM list differs from the inherited contract")
+            width = json.loads((verify / 'inherited/width/sources.json').read_text())['tiers']['uvm']
+            require(width['sources'] == lists['width-uvm'] and width['top'] == 'cpu14_inherited_width_top',
+                    'CPU14 width supplement differs from the local file list or top')
     print(f"{base.name}  {len(lists['rtl']):2} RTL files  {len(lists['uvm']):2} UVM build inputs")
 
 

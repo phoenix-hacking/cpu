@@ -157,6 +157,32 @@ module cpu11_cache_tb #(parameter int ENTRIES=4,LINES=2,MSHRS=2);
   endtask
   initial begin : campaign
     logic[63:0] a,b,c,d,old_misses,old_merges,old_reads,address;
+    // These counters span both DUT resets. Initialize the scoreboard once
+    // even when the simulator randomizes otherwise uninitialized storage.
+    checks = 0;
+    cycles = 0;
+    accepted = 0;
+    responses = 0;
+    lower_reads = 0;
+    lower_writes = 0;
+    killed_responses = 0;
+    merge_cases = 0;
+    hit_under_miss = 0;
+    partial_kills = 0;
+    generation_cases = 0;
+    write_races = 0;
+    held_cases = 0;
+    pressure_cases = 0;
+    error_cases = 0;
+    reset_cases = 0;
+    generation = 0;
+    ordering_cases = 0;
+    ordering_watch = 0;
+    ordering_store_accepted = 0;
+    ordering_write_seen = 0;
+    ordering_store_token = 0;
+    pending_req = '0;
+    pending_rsp = '0;
     void'($value$plusargs("SEED=%d",seed));rng=seed==0?1:seed;
     reset_machine();memory[64'h80000100>>3]=64'h1122334455667788;memory[64'h80000108>>3]=64'h9999888877776666;
     latency=14;

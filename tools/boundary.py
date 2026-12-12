@@ -80,8 +80,9 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     for top, extra, cases in suites(opts.cpu):
         with tempfile.TemporaryDirectory(dir=output) as work:
-            command = [opts.verilator, '--binary', '--timing', '--assert', '-j', str(opts.jobs),
-                       '-MAKEFLAGS', 'OPT_FAST=-O0 OPT_SLOW=-O0', '--output-split-cfuncs', '500',
+            command = [opts.verilator, '--cc', '--exe', '--main', '--timing', '--assert',
+                       '-j', str(opts.jobs),
+                       '--output-split-cfuncs', '500',
                        '--output-groups', '32', '--output-groups-size', '8388608',
                        '-Wall', '-Wno-PINMISSING', '-Wno-UNUSEDSIGNAL', '-Wno-UNUSEDPARAM',
                        '-Wno-PINCONNECTEMPTY', '-Wno-DECLFILENAME',
@@ -90,10 +91,14 @@ def main():
             if opts.hardware:
                 command += ['-DSYNTHESIS', '--x-initial', 'unique', '--x-assign', 'unique']
             if opts.cpu >= 12:
-                command += ['--unroll-count', '4' if opts.cpu == 14 else '16']
+                command += ['--unroll-count', '4' if opts.cpu == 14 else '8']
             log = output / (top + ('-split' if '-GSPLIT=1' in extra else '') + '.log')
             with log.open('w') as stream:
                 build = subprocess.run(command, cwd=stage, stdout=stream, stderr=subprocess.STDOUT)
+                if not build.returncode:
+                    compile_cpp = ['make', '-C', work, '-f', f'V{top}.mk', '-j', str(opts.jobs),
+                                   'OPT_FAST=-O0', 'OPT_SLOW=-O0']
+                    build = subprocess.run(compile_cpp, cwd=stage, stdout=stream, stderr=subprocess.STDOUT)
             if build.returncode:
                 raise SystemExit(f'Build failed. See {log}\n{log.read_text()[-2500:]}')
             for args, pattern in cases:

@@ -199,6 +199,14 @@ ifneq ($(filter 5 11,$(CPU_NUMBER)),)
 regress: csr-mutation
 endif
 
+ifneq ($(filter 10 11 12 13 14,$(CPU_NUMBER)),)
+.PHONY: queue-check
+queue-check: guard
+	python3 tools/check-queue-wrap.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)'
+
+hardware-check: queue-check
+endif
+
 hardware-check: guard
 	python3 tools/rtl-hardware.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)'
 

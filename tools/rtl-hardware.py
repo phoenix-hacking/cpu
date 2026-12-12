@@ -31,10 +31,12 @@ def check(text):
         scopes = [(idx, end) for idx, end in scopes if end > loop.start()]
         bounds = [r'\d+', '[A-Z][A-Z_0-9]*', *(idx for idx, _ in scopes)]
         start = '(?:' + '|'.join(bounds) + r')(?:\s*[+-]\s*\d+)?'
-        if not (re.fullmatch(start, index[2])
-                and re.fullmatch(rf'{name}\s*(?:<=?|>=?|!=)\s*{start}', test)
-                and re.fullmatch(rf'(?:{name}\+\+|{name}--|\+\+{name}|--{name})', step)):
+        bound = re.fullmatch(rf'{name}\s*([<>])=?\s*{start}', test)
+        if not re.fullmatch(start, index[2]) or not bound:
             raise ValueError(f"review loop bounds in {loop.group()}")
+        step_op = '++' if bound[1] == '<' else '--'
+        if step not in (name + step_op, step_op + name):
+            raise ValueError(f"loop does not advance toward its bound in {loop.group()}")
         block = re.compile(r'\s*begin\b').match(clean, loop.end())
         if block:
             depth = 1

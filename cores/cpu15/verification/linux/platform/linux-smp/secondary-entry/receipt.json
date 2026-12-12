@@ -1,0 +1,51 @@
+{
+  "scope": "Baseline exact CPU15 compatibility simulator: actual Linux secondary entry and two-hart S-mode/Sv39 progress; neither userspace nor release-candidate Linux acceptance.",
+  "baseline_source_tree": "1fcb6117168d79e62d1a12a80df8c83466bdf178",
+  "build_sha256": {
+    "simulator": "2d00d9f48a27a3a0ed3eba20a8ab8d85516a8ea848af2a87537ebcc90f17f674",
+    "opensbi_payload": "01fbcdeadc93b51799a12aa51ce2c80b505205b41bc87db406dce9d57b525835",
+    "seeded_board_dtb": "24b8f207d4e5ad5ccf16ad5e95550fee2bde1b1a30d2f56ea5042c00d8b3b3b6",
+    "linux_image": "1af0b419b944c29ed7931372836f6373162d7b95315215109196ab59f6ead41d",
+    "linux_vmlinux": "6243e24081898bf585e55a1891d789078d430b470d79f254398b9c3e8bc82184",
+    "linux_release_archive": "a63096b2147411d683cecbf87622bb2ff4885bac2b3641d3d4f10250c89cdcf8",
+    "opensbi_release_archive": "d11702103f177a2914e94eec57ce5ed820296d874f6b6525c4482e55d71a3667",
+    "init_elf": "dec829808287dd60679ebb603247043f8312b59a41eb7e96bd54fcf32ea5f142"
+  },
+  "original_entry_receipt_sha256": "6251d195a558fd727a1eb54b4625aed680b8a0ca42c9ce9ab409a3b19875444d",
+  "prior_boot_hart_virtual_entry_commit": "2e531b1f0365dcf5519c2d5fb231a89b6e66b2bb",
+  "observer_source_sha256": "a9a1a06b3d02eeea9abae2e22324bd9a2032f09d9c63b238ea133ff0fa935f52",
+  "observer_binary_sha256": "b2d0eee3cedbfe72a3f5cbc9bbcdce9b40c5c32cf88b00cbcdb37c1889306065",
+  "observations_sha256": "d307a5416f51c755be997a18cff60c246e4e6f0ddc80c661147c255836c160e4",
+  "observations": [
+    {
+      "cycle": 77250000,
+      "secondary_pc": "0x80002fd2",
+      "secondary_symbol": "sbi_pmu_init",
+      "supervisor_retirements": [
+        0,
+        3889354
+      ],
+      "msip": 1
+    },
+    {
+      "cycle": 77750000,
+      "secondary_pc": "0xffffffff801ceadc",
+      "secondary_symbol": "arch_cpu_idle",
+      "supervisor_retirements": [
+        12498,
+        3897025
+      ],
+      "msip": 0
+    },
+    {
+      "cycle": 78000000,
+      "secondary_pc": "0xffffffff8005654c",
+      "secondary_symbol": "rcu_core",
+      "supervisor_retirements": [
+        16354,
+        3902861
+      ],
+      "msip": 0
+    }
+  ]
+}

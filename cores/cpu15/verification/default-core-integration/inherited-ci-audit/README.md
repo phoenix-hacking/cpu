@@ -16,9 +16,11 @@ ZIP. This does not substitute for the cancelled final validation step.
 
 CPU14 workflow 48915284170 completed all 30 jobs successfully. Its separate
 publication manifest (artifact 16600787404) names this exact checkout and
-lists 6,735 outputs. This audit checks that manifest and its listed final
-receipt identity only; it does not independently revalidate all payloads.
+lists 6,735 outputs. Against the separate full archive (16601001949), this
+audit checks all 6,735 payload digests, 269 candidate source digests, and
+6,706 artifact identities in the checked finite graduation certificate.
+These are archived evidence checks, not repetitions of the jobs.
 
 Both are inherited evidence, not CPU15 architecture graduation.
 
-    python3 verify.py /path/to/exact-candidate /path/to/cpu13-zip /path/to/cpu14-manifest-zip /path/to/output.json
+    python3 verify.py /path/to/exact-candidate /path/to/cpu13-zip /path/to/cpu14-manifest-zip /path/to/output.json /path/to/cpu14-full-zip

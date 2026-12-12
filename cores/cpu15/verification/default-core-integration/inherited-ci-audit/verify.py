@@ -3,7 +3,8 @@ from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 import json,subprocess,sys,zipfile
-root,a13,a14,out=map(Path,sys.argv[1:])
+root,a13,a14,out=map(Path,sys.argv[1:5])
+cpu14_full=Path(sys.argv[5]) if len(sys.argv)==6 else None
 sha=lambda b:sha256(b).hexdigest()
 candidate='6468285166334f80b05d4eead917baf05ac46f52'
 g='cores/cpu13/verification/evidence/graduation.json'
@@ -53,4 +54,22 @@ with zipfile.ZipFile(a14) as z:
   'manifest_archive_sha256':sha(a14.read_bytes()),'handoff_files_declared':len(a['files']),
   'graduation_file_identity':a['files']['cores/cpu14/verification/evidence/qualification/graduation.json'],
   'qualification_payloads_revalidated_by_this_script':False}
+if cpu14_full:
+ with zipfile.ZipFile(cpu14_full) as z:
+  names=z.namelist()
+  assert len(set(names))==len(names) and set(names)==set(a['files'])
+  for n,d in a['files'].items():
+   assert z.getinfo(n).file_size==d['bytes'] and sha(z.read(n))==d['sha256'],n
+  cert=json.loads(z.read('cores/cpu14/verification/evidence/qualification/graduation.json'))
+  assert cert['status']=='pass' and cert['graduation_status']=='checked'
+  assert cert['graduation_scope']=='declared_finite_stage_contract' and cert['verification_closure']=='not_claimed'
+  for name,dig in cert['source_hashes'].items():
+   assert sha(source(name))==dig,name
+  for name,dig in cert['artifact_hashes'].items():
+   assert a['files'][name]['sha256']==dig,name
+  cpu14.update({'full_archive_artifact':16601001949,'full_archive_sha256':sha(cpu14_full.read_bytes()),
+    'qualification_payloads_revalidated_by_this_script':True,'payloads_sha256_checked':len(names),
+    'candidate_source_hashes_checked':len(cert['source_hashes']),
+    'graduation_artifact_identities_checked':len(cert['artifact_hashes']),
+    'finite_stage_cells_checked':cert['cells'],'declared_graduation_certificate_status':cert['graduation_status']})
 out.write_text(json.dumps({'cpu15_candidate':candidate,'scope':'Inherited-run receipt audit only','cpu13':cpu13,'cpu14':cpu14,'cpu15_stage_graduation':'open'},indent=2)+'\n')

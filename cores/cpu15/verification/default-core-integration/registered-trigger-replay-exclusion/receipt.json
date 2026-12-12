@@ -1,0 +1,21 @@
+{
+  "candidate": "6468285166334f80b05d4eead917baf05ac46f52",
+  "scope": "Projection using the prior source-bound active-cohort exclusion as a premise. Registered runahead controller trigger acceptance cannot overlap ordinary value-prediction replay request or acknowledgement. A physical transport return is distinct; SAT does not prove such a schedule is reachable.",
+  "active_exclusion_proof_sha256": "a7aa70953497d396413d93b0c1a553e59ca64368e0cb71f70403c37d3617b480",
+  "source_sha256": {
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_core.sv": "3ea18b4a0054a5fa5cfff5025b89f8dfc3409dc6812dbfe2fa0ece1ebc03a424",
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_backend.sv": "6d0c3d0b4e45a4951fc9dd5ea6ca481330e08b5dd54711d438ad667e4d0276fa",
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_prediction_control.sv": "698caddab3fc7ea6ac1cedd26a0555abca62c99da67469b5f50e6c5c8be32835",
+    "cores/cpu15/rtl/runahead/cpu15_runahead_controller.sv": "43010f83c7c96837272eb6e3ab61ffb2b327abb4aee81d3dfd1aaaa637547daf"
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "results": {
+    "registered-controller-trigger-excludes-live-value-replay-request": "unsat",
+    "registered-controller-trigger-excludes-value-replay-ack": "unsat",
+    "registered-all-events-cell-unreachable": "unsat",
+    "restore-suppresses-future-trigger-register": "unsat",
+    "removed-active-exclusion-control": "sat",
+    "physical-return-is-not-same-as-controller-event": "sat",
+    "physical-restore-suppression-allowed": "sat"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "conditional ROB-head token admission cone, not a sequential queue proof or global memory ordering qualification",
+  "premise": "Visible valid ROB prefix is age-ordered with nonwrapping tokens. Older-serial means an entry still in that ROB, not an already retired store draining in the provider.",
+  "source_sha256": {
+    "cpu15_policy_backend.sv": "5bc25565bcb349115af60f672985f17611b010de0169db56d65022ec4f39f43a",
+    "cpu15_policy_prediction_control.sv": "ca297bba8b54916f239a7c10b328ff76e9cb36edc89f226affcc4ac89d947b52"
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "results": [
+    {
+      "entries": 16,
+      "case": "unresolved-older",
+      "verdict": "unsat",
+      "query_sha256": "eaab361289b75fb414fd67c1af745e8327266fb7d60681cca9dfe2e15ed7c9ac"
+    },
+    {
+      "entries": 16,
+      "case": "eligible-head",
+      "verdict": "sat",
+      "query_sha256": "187625c4bea9d4b15de4778e5e1c3b7892d6d1f29bd8d6f5ff0ae7eccc8a8f29"
+    },
+    {
+      "entries": 16,
+      "case": "removed-owner-check",
+      "verdict": "sat",
+      "query_sha256": "268018f609c243d0c09e645a396bde84963059d4ef81b5dfcdd2f36a9c33463c"
+    },
+    {
+      "entries": 32,
+      "case": "unresolved-older",
+      "verdict": "unsat",
+      "query_sha256": "a22ffcde7a3641898efa21b6752cfe1ab78937c9ba8bf50701935d585b5da9f6"
+    },
+    {
+      "entries": 32,
+      "case": "eligible-head",
+      "verdict": "sat",
+      "query_sha256": "dc9f7fd73b2c61729bb95fad3c9ed7da205ea6f88cedc24c659d676506c25fd6"
+    },
+    {
+      "entries": 32,
+      "case": "removed-owner-check",
+      "verdict": "sat",
+      "query_sha256": "5c5e8a8e9cd63556531dcff4c60715cde360bbe5a56192134cee2269763865f0"
+    }
+  ]
+}

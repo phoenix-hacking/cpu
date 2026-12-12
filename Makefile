@@ -123,8 +123,10 @@ boundary:
 	$(STAGE_MAKE) store-guard rob-proof local-fallback
 else
 CPU16_PROGRAMS := cores/cpu16/verification/programs
-CPU16_SWEEPS := mask-sweep reset-sweep restart-sweep context-sweep workloads permute-sweep traffic-sweep pressure-sweep banks-sweep reduction-sweep
+CPU16_SWEEPS := mask-sweep reset-sweep restart-sweep context-sweep workloads permute-sweep traffic-sweep pressure-sweep banks-sweep reduction-sweep window-sweep
 .PHONY: cpu16-configuration-report wave3 wave3-check $(CPU16_SWEEPS)
+window-sweep:
+	python3 cores/cpu16/verification/window/run.py run --verilator '$(VERILATOR)' --uvm-home '$(UVM_HOME)' --jobs $(JOBS)
 reduction-sweep:
 	python3 cores/cpu16/verification/reductions/run.py run --verilator '$(VERILATOR)' --uvm-home '$(UVM_HOME)' --jobs $(JOBS)
 traffic-sweep pressure-sweep banks-sweep:
@@ -141,6 +143,8 @@ regress: $(CPU16_SWEEPS)
 wave3: $(CPU16_SWEEPS)
 	$(STAGE_MAKE) wave3
 wave3-check:
+	python3 cores/cpu16/verification/window/run.py validate
+	python3 cores/cpu16/verification/window/test_archive.py
 	python3 cores/cpu16/verification/reductions/run.py validate
 	python3 cores/cpu16/verification/reductions/test_archive.py
 	python3 cores/cpu16/verification/memory/run.py validate

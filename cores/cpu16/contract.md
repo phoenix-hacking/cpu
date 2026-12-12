@@ -50,6 +50,53 @@ the next beat. Reads are combinational with unrestricted ports. Reductions
 and compression process one source element per cycle. Masked, tail and
 prestart data stay undisturbed, including when agnostic results are legal.
 
+## Optional issue window
+
+[CPU16 window](rtl/cpu16_window.sv) wraps the same CPU16 core. It accepts
+one command or one dependent group at a time. Ordinary operations still
+use the base command and memory ports. No change to the host ROB or its
+serial issue policy is required to run the baseline. The window is an
+alternative issue boundary for a caller that can supply prediction outcomes.
+
+The added instructions require LMUL 1, `vstart=0` and unmasked execution.
+Reserved group shapes and malformed chains return a single illegal
+instruction completion for the parent. They preserve architectural state.
+
+| Issue form | Accepted group |
+|---|---|
+| Single widening | `vwaddu.vv`, `vwadd.vv`, `vwsubu.vv`, `vwsub.vv` from SEW 8, 16 or 32 to twice that width. An even destination starts an EMUL 2 group. Narrow sources may alias the upper register only. Empty bodies succeed. |
+| Vector chain | A nonempty SEW 32 `vfadd.vv` feeds `vfadd.vf` through the element bypass. Both use the existing FP lane with separate rounding modes and flag accumulators. |
+| Scalar chain | The same producer feeds `vmv.x.s`, then a dependent RV64 `addi` through the [host integer datapath](rtl/scalar/rv64_execute.sv). Both scalar destinations must be nonzero. |
+
+The caller supplies the entire group at command acceptance. Each descendant
+must identify its immediate source, use the same epoch and have a unique
+tag. The scalar path takes element zero as soon as it executes. Later
+producer elements can still be canceled. The vector path forwards each
+element before the producer starts its next beat.
+
+The [private vector file](rtl/cpu16_versions.sv) uses four slots, one
+32-bit read and one 32-bit write port per bank. The two operand slots are
+filled through internal unit stores from the committed core. The other
+two slots hold low and high SEW-sized halves, or parent and child results.
+The bank is the starting register number plus the element index modulo
+the bank count. The row is unique to the slot and element quotient.
+Oldest element wins a contested bank, with the lower slot winning ties.
+Unserved requests retain ownership until granted. Eventual progress
+requires ready ports, eventual resolution and a draining completion sink.
+
+For a chain, the resolution identity is the parent epoch and tag.
+A valid resolution is sampled only with `resolve_ready_o`. Kind 0 approves
+the finished group. Kinds 1, 2 and 3 cancel for a branch redirect, value
+misprediction or memory replay. The caller supplies these events and
+withdraws stale tokens. It must avoid reusing a live identity. Cancellation
+takes priority over execution, revokes all descendants and discards any
+in-flight source export. No cancellation is accepted after approval.
+On approval, internal loads install the versions in program order and
+completions report scalar results and flags in that order. No other
+command can observe a partial group. Internal transfers are isolated
+from external memory and stale replies. Reset clears committed state
+and revokes all private ownership. Unowned physical rows need no clearing.
+
 ## Permutations and reductions
 
 The 16-bit gather uses unsigned indices with EMUL equal to
@@ -148,8 +195,8 @@ drains accepted vector instructions through retirement, resets local
 state, then tests duplicate replies from the previous boot.
 
 Excluded operations include vector FP divide, square root, conversions,
-comparisons and widening reductions. Arithmetic widening or narrowing, speculative
-chaining, read-port arbitration, vector request coalescing and Linux
-qualification also remain open. The [verification plan](verification.md)
+comparisons, narrowing and widening reductions. The optional window
+limits read ports on its private versions. General host-side speculative
+issue, vector request coalescing and Linux qualification remain open. The [verification plan](verification.md)
 tracks the remaining obligations. The bounded contention runs do not
 establish deadlock freedom for an arbitrary coherent system.

@@ -15,6 +15,7 @@ make context-sweep CPU=16
 make permute-sweep CPU=16
 make reduction-sweep CPU=16
 make banks-sweep CPU=16
+make window-sweep CPU=16
 make traffic-sweep CPU=16
 make pressure-sweep CPU=16
 make wave3 CPU=16 JOBS=2
@@ -49,6 +50,14 @@ also preserves nonzero `vstart`, this time across two supervisor contexts.
 
 Use `make banks-sweep CPU=16` to compare the same randomized instructions
 on [nine register-file layouts](validation.md#register-bank-pressure).
+Use `make window-sweep CPU=16` to exercise the optional
+[issue window](rtl/cpu16_window.sv). Follow a widening add through
+the [physical banks](rtl/cpu16_versions.sv) and back into an ordinary
+vector add. Then follow the first element of a speculative FP add into
+a vector consumer or a scalar extract and RV64 ADDI. The
+[scoreboard](tb/cpu16_window_tb.sv) checks the effect of canceling
+that chain. The regular out-of-order host retains its serial issue policy.
+
 Run `make traffic-sweep CPU=16` to inspect how a snoop forces a load
 to replay while its old response is in flight. In
 `make pressure-sweep CPU=16`, [two harts](tb/cpu16_pressure_tb.sv)

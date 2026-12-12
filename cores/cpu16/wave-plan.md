@@ -14,8 +14,10 @@
    forward progress with competing translations and DMA traffic under
    bounded arbitration. The [bank sweep](tb/cpu16_banks_tb.sv) checks
    write scheduling and measures simultaneous operand demand across
-   nine configurations. Remaining work includes read-port limits,
-   widening and safe producer-to-consumer forwarding.
+   nine configurations. The optional [issue window](rtl/cpu16_window.sv)
+   adds bounded read and write ports, widening, element forwarding and
+   cancellation of vector and scalar descendants. Speculative issue
+   from the full scalar ROB remains future integration work.
 3. **Architectural qualification is in progress.** The arithmetic
    [tests](validation.md) exercise mask policy, destination aliasing,
    binary32 and binary64 results, single rounding and sticky flags. The

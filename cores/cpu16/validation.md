@@ -2,8 +2,8 @@
 
 Wave 3 is underway alongside the remaining Wave 2 integration work.
 The record uses `wave` for the last completed milestone and `active_wave`
-for current work. Nine of twelve stage scenarios have source-bound
-checks for the [implemented profile](contract.md). Three scenarios and
+for current work. Eleven of twelve stage scenarios have source-bound
+checks for the [implemented profile](contract.md). V009 and
 the cumulative graduation gate remain open in the
 [requirements register](verification/requirements.json).
 
@@ -11,10 +11,12 @@ the cumulative graduation gate remain open in the
 |---|---|---|
 | V001 | [Configuration](verification/configuration-results.json) | 128 type groups with 12 AVL checks each |
 | V002 | [Masks and aliasing](verification/masks/results.json) | 48,384 cases at each VLEN |
+| V003 | [Bank contention and widening](verification/window/results.json) | Nine fixed-VLEN configurations, 4,320 trials and 864 dependent kernels |
 | V004 | [Translated restart](verification/programs/restart.json) | 256 traps and retries plus 32 masked-out fault controls |
 | V005 | [Memory and peer traffic](verification/memory/traffic.json) | 26,880 standalone cases and 73 programs on each host width |
 | V006 | [Vector FP](verification/fp/results.json) | 11,378 operations per run, four runs |
 | V007 | [Integer](verification/permute/results.json) and [extended permutation and reduction tests](verification/reductions/results.json) | 24,192 + 31,200 trials per VLEN, two UVM runs and eight stencil runs |
+| V008 | [Speculative chains](verification/window/results.json) | 324 scheduled squashes and 360 approved chains with ordered completion |
 | V010 | [Reset](verification/reset/results.json) | 24 standalone cases and eight host warm resets |
 | V011 | [Shared-port contention](verification/memory/pressure.json) | 12 two-hart runs with all eight arbitration combinations per seed |
 | V012 | [Checker sensitivity](verification/standalone-results.json) | Twelve targeted mutations and trace comparisons |
@@ -281,7 +283,7 @@ seed 1 or 42 produced 76 retirement records including four traps.
 This is one directed machine-mode program using MPRV for user-address
 translation. It exercises the real ROB, MMU, PMP and scalar service. The
 provider is single-hart and blocking. Separate [peer tests](#vector-memory-and-snoop-replay)
-exercise concurrent traffic. Speculative vector chaining, the complete V
+exercise concurrent traffic. Speculative issue from the full scalar host, the complete V
 instruction set and Linux context switching remain unqualified.
 
 ## Integer reductions and permutations
@@ -510,8 +512,68 @@ to retry. Multiple elements in one word can share a write.
 At four lanes, four banks saved 580 and 589 compute beats compared
 with one bank. The peak read count measures distinct vector source
 words requested by active candidate lanes before write arbitration.
-It excludes mask and scalar reads. V003 remains open for limited read
-ports and widening instructions. Both can change this schedule.
+It excludes mask and scalar reads. The optional window below tests a
+separate, port-limited physical file.
+
+## Widening and speculative chains
+
+Run `make window-sweep CPU=16` to lint and simulate the [issue window](rtl/cpu16_window.sv).
+The [SystemVerilog scoreboard](tb/cpu16_window_tb.sv) drives actual CPU16
+loads, stores, configuration and arithmetic. It keeps a separate unbanked
+byte image, checks every grant and destination byte, and reads back all
+six registers in the source and destination groups. It injects stale
+responses into the private transfer path and checks that no private
+request reaches external memory.
+
+At VLEN 256, seeds 1 and 42 each run the same 240 widening cases on all
+nine combinations of 1, 2 and 4 lanes and banks. Independent timing
+randomization varies port availability without changing the data stream.
+A further 48 kernels per run consume an EMUL 2 result with a regular
+`vadd.vv`. The complete readback digests agree across all layouts for
+each seed. The table counts cycles in operand collection and private
+writeback across the whole bench, excluding snapshot and installation.
+
+| Four lanes | Seed 1 | Seed 42 |
+|---|---:|---:|
+| One bank | 15,585 | 15,590 |
+| Two banks | 8,971 | 8,972 |
+| Four banks | 5,829 | 5,823 |
+
+The [record](verification/window/results.json) checks 144 V003 cells.
+Each combines a source width, one of four widening operations, a read
+or write conflict, an available or stalled port and one, two or four
+contending lanes. A conflict requires multiple rows at the same bank.
+A single lane can request two source rows or both halves of its result.
+The validator requires all three conflict sizes independently on the
+four-lane designs with four, two and one banks respectively.
+
+For V008, every run kills after producer element 1, 4 or 8 of eight.
+Each cut crosses branch redirect, value misprediction and memory replay
+with a forwarded vector add or a scalar extract followed by RV64 ADDI.
+The monitor requires that the descendant actually executed, checks the
+live epoch, tags, forwarded values and provisional flags, then rejects
+any canceled architectural byte, completion or flag. Inexact addition
+sets NX in the producer. A signaling NaN sets NV only in the vector child.
+An approved clean chain reuses the tags in a new epoch after each squash.
+Two more approvals per run check that live flags survive. Each run also
+kills a stalled source transfer and resets during a partially executed chain.
+These checks use externally supplied recovery events. The integrated
+host still serializes its vector instructions.
+
+A separate [passive UVM monitor](verification/window/cpu16_window_uvm.sv)
+observes the four-lane, one-bank workload on both seeds. It derives
+conflicts from live port requests and reconstructs group order from
+accepted commands, resolution identities and completions. Each run
+checks 50 approved retirement slots. All 144 native bank cross bins
+and 18 native cancellation bins must match the separate SV run count
+for count. These replays are excluded from the trial totals above.
+
+Ten [RTL fault injections](verification/window/mutate.py) challenge row
+selection, dropped and repeated writes, signed extension, stale epoch
+acceptance, bad forwarding, retained flags, premature installation,
+retained scalar ancestry and the scalar destination. Each must trigger
+its expected first failure. The injected build must also match the
+production control run with all faults disabled.
 
 ## UVM and checker coverage
 
@@ -571,14 +633,15 @@ make report CPU=16
 ```
 
 Use `make wave3 CPU=16` to refresh the program, memory, contention, bank,
-permutation, reduction, mask, FP and reset records. `make wave3-check CPU=16`
+window, permutation, reduction, mask, FP and reset records. `make wave3-check CPU=16`
 validates those records offline.
 Run the full regression to include the integrated arithmetic program,
 UVM, the integer sweep and the other ten mutations.
 
 The focused root targets are `make workloads CPU=16`,
 `make context-sweep CPU=16`, `make restart-sweep CPU=16`,
-`make banks-sweep CPU=16`, `make traffic-sweep CPU=16`, `make pressure-sweep CPU=16`,
+`make banks-sweep CPU=16`, `make window-sweep CPU=16`,
+`make traffic-sweep CPU=16`, `make pressure-sweep CPU=16`,
 `make permute-sweep CPU=16` and `make reduction-sweep CPU=16`.
 The [program runner](verification/programs/run.py)
 checks the elaboration manifest and log timestamps at collection. The

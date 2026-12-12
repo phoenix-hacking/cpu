@@ -1,0 +1,20 @@
+{
+  "scope": "Exact-source guarded counter projection and initial inclusive fallback branch. Assumes known-valued guards, live effective replay and no competing flush for deadline. Does not prove planner inputs, final redirect arbitration, provider response latency, or full CPU15 V008.",
+  "candidate_commit": "6468285166334f80b05d4eead917baf05ac46f52",
+  "sources": {
+    "cpu15_policy_backend.sv": "6d0c3d0b4e45a4951fc9dd5ea6ca481330e08b5dd54711d438ad667e4d0276fa",
+    "cpu15_policy_core.sv": "3ea18b4a0054a5fa5cfff5025b89f8dfc3409dc6812dbfe2fa0ece1ebc03a424"
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "results": {
+    "reset-establishes-counter-bound": "unsat",
+    "step-preserves-counter-bound": "unsat",
+    "fire-wait-exclusive": "unsat",
+    "unsupported-context-never-defers": "unsat",
+    "root-ready-fires-without-wait": "unsat",
+    "four-waits-then-inclusive-fallback-branch": "unsat",
+    "expired-window-with-ready-root-still-fires": "unsat",
+    "ordinary-nondeferred-fallback-can-occur": "sat",
+    "missing-timeout-control": "sat"
+  }
+}

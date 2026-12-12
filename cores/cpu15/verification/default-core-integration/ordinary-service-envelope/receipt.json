@@ -1,0 +1,28 @@
+{
+  "candidate": "6468285166334f80b05d4eead917baf05ac46f52",
+  "source_sha256": {
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_service.sv": "2c8d858642d7bb77eeded81797f2b00bfeaa4383b88301d9bb0b3857498cf747"
+  },
+  "premise_receipt_sha256": {
+    "ordinary-slot-composition": "c1a159d1097ba245771c1e9ed7e839dbbb0a9fc93bc1f28407c0ae4b3d0a74b1",
+    "sv39-service-bound": "aa07690e96d5c4acf5c94faebfb321d5c7d9b3a6ccdf26c219697b4cdfe0aba7",
+    "service-queued-admission": "9d23482851222c2a9fd5546fe4c1f8c66b22ed9bc17e7b39d6017116704add99"
+  },
+  "scope": "Conservative ordinary service composition while the candidate stays enabled, no serial preemption/reset/flush or response-buffer ineligibility during the measured wait. No platform guarantee on provider or endpoint bounds.",
+  "terms": {
+    "physical": "H=3R+D+5",
+    "ordinary_service": "B=4H+6",
+    "ordinary_admission": "3B",
+    "response_presented": "4B",
+    "response_consumed": "4B+Q"
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "results": {
+    "ordinary-fetch-translate-or-data-service-bounded": "unsat",
+    "ordinary-eligible-offer-admitted-within-three-service-windows": "unsat",
+    "ordinary-response-presented-by-four-service-windows": "unsat",
+    "endpoint-consumption-adds-only-declared-response-envelope": "unsat",
+    "longest-fetch-can-include-three-walk-reads-and-one-demand-read": "sat",
+    "unbounded-serial-preemption-is-not-covered": "sat"
+  }
+}

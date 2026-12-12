@@ -9,9 +9,11 @@
    vector operations. The [execution contract](contract.md) includes the
    memory modes, fractional groups and write-bank arbitration. The
    [reset tests](tb/cpu16_warm_tb.sv) now cover outstanding loads and stores.
-   Remaining work includes active scalar replay, snoops,
-   competing translations, read-port limits and safe
-   producer-to-consumer forwarding.
+   The [peer tests](tb/cpu16_peer_tb.sv) check scalar replay on snoops.
+   The [shared-port workload](validation.md#two-hart-contention) checks
+   forward progress with competing translations and DMA traffic under
+   bounded arbitration. Remaining work includes read-port limits,
+   widening and safe producer-to-consumer forwarding.
 3. **Architectural qualification is in progress.** The arithmetic
    [tests](validation.md) exercise mask policy, destination aliasing,
    binary32 and binary64 results, single rounding and sticky flags. The
@@ -21,7 +23,7 @@
    check FP and compaction loops. The [supervisor test](tb/cpu16_context_tb.sv)
    saves and restores two vector contexts on one hart. The Wave 2 work
    above remains open. Graduation also
-   requires the remaining V profile, broader independent ISA comparisons,
+   requires the remaining V profile including FP reductions, broader independent ISA comparisons,
    inherited suites, Linux context switches, interference and performance
    experiments. The [requirements register](verification/requirements.json)
    tracks each obligation.

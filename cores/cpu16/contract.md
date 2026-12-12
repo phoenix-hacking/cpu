@@ -106,7 +106,11 @@ steers bytes to and from the 64-bit physical bus. Vector traffic bypasses
 the scalar data cache. A serializing retirement or trap invalidates local
 cached state before resumed execution. The host marks VS dirty conservatively
 on vector state changes, including partial memory faults. VS off raises an
-illegal instruction. The host test uses one hart and a blocking provider.
+illegal instruction. The single-hart peer and two-hart contention tests
+use a shared memory model. Service order determines visibility and peer
+writes drive the scalar snoop input. The [two-hart provider](tb/cpu16_pressure_tb.sv)
+reserves one request slot and one response slot per hart. Its arbitration
+and fairness assumptions apply only to this test environment.
 
 ## Reset and limits
 
@@ -123,5 +127,6 @@ state, then tests duplicate replies from the previous boot.
 Excluded operations include vector FP divide, square root, conversions,
 comparisons and reductions. Arithmetic widening or narrowing, speculative
 chaining, read-port arbitration, vector request coalescing and Linux
-qualification also remain open. The [verification plan](verification.md) tracks remaining
-requirements including shared coherence, reset and replay stress.
+qualification also remain open. The [verification plan](verification.md)
+tracks the remaining obligations. The bounded contention runs do not
+establish deadlock freedom for an arbitrary coherent system.

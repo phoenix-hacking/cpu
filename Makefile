@@ -61,7 +61,9 @@ help:
 	@echo 'make wave3 CPU=14       Run finite prediction/reset, UVM and formal qualification'
 	@echo 'make coverage CPU=2     Merge successful UVM coverage and annotate source'
 	@echo 'make report CPU=2       Record checked results and source/log hashes'
-	@echo 'make wave3 CPU=16       Run CPU16 programs, permutations, masks, FP and resets'
+	@echo 'make wave3 CPU=16       Run CPU16 programs, memory, contention, permutations, masks, FP and resets'
+	@echo 'make traffic-sweep CPU=16   Check vector memory, peer accesses and snoop replay'
+	@echo 'make pressure-sweep CPU=16  Run the shared-port two-hart workload'
 	@echo 'make workloads CPU=16   Run six vector kernels and the scalar checksum'
 	@echo 'make restart-sweep CPU=16   Run every translated restart and suppression case'
 	@echo 'make context-sweep CPU=16   Run the supervisor context-switch programs'
@@ -119,8 +121,10 @@ boundary:
 	$(STAGE_MAKE) store-guard rob-proof local-fallback
 else
 CPU16_PROGRAMS := cores/cpu16/verification/programs
-CPU16_SWEEPS := mask-sweep reset-sweep restart-sweep context-sweep workloads permute-sweep
+CPU16_SWEEPS := mask-sweep reset-sweep restart-sweep context-sweep workloads permute-sweep traffic-sweep pressure-sweep
 .PHONY: cpu16-configuration-report wave3 wave3-check $(CPU16_SWEEPS)
+traffic-sweep pressure-sweep:
+	python3 cores/cpu16/verification/memory/run.py run --suite $(@:-sweep=) --verilator '$(VERILATOR)' --jobs $(JOBS)
 restart-sweep context-sweep workloads:
 	python3 $(CPU16_PROGRAMS)/run.py run --test $(@:-sweep=) --verilator '$(VERILATOR)' --jobs $(JOBS)
 permute-sweep:
@@ -133,6 +137,8 @@ regress: $(CPU16_SWEEPS)
 wave3: $(CPU16_SWEEPS)
 	$(STAGE_MAKE) wave3
 wave3-check:
+	python3 cores/cpu16/verification/memory/run.py validate
+	python3 cores/cpu16/verification/memory/test_archive.py
 	python3 $(CPU16_PROGRAMS)/run.py validate
 	python3 $(CPU16_PROGRAMS)/test_archive.py
 	python3 cores/cpu16/verification/permute/run.py validate

@@ -2,8 +2,8 @@
 
 Wave 3 is underway alongside the remaining Wave 2 integration work.
 The record uses `wave` for the last completed milestone and `active_wave`
-for current work. Six of twelve stage scenarios have source-bound
-checks for the [implemented profile](contract.md). Six scenarios and
+for current work. Eight of twelve stage scenarios have source-bound
+checks for the [implemented profile](contract.md). Four scenarios and
 the cumulative graduation gate remain open in the
 [requirements register](verification/requirements.json).
 
@@ -12,8 +12,10 @@ the cumulative graduation gate remain open in the
 | V001 | [Configuration](verification/configuration-results.json) | 128 type groups with 12 AVL checks each |
 | V002 | [Masks and aliasing](verification/masks/results.json) | 48,384 cases at each VLEN |
 | V004 | [Translated restart](verification/programs/restart.json) | 256 traps and retries plus 32 masked-out fault controls |
+| V005 | [Memory and peer traffic](verification/memory/traffic.json) | 26,880 standalone cases and 73 programs on each host width |
 | V006 | [Vector FP](verification/fp/results.json) | 11,378 operations per run, four runs |
 | V010 | [Reset](verification/reset/results.json) | 24 standalone cases and eight host warm resets |
+| V011 | [Shared-port contention](verification/memory/pressure.json) | 12 two-hart runs with all eight arbitration combinations per seed |
 | V012 | [Checker sensitivity](verification/standalone-results.json) | Twelve targeted mutations and trace comparisons |
 
 ## Executable workloads
@@ -133,6 +135,102 @@ excluded from that count. V004 covers these aligned e32 unit-stride
 operations. Segmented replay, coherence and multiple outstanding
 requests are outside this sweep.
 
+## Vector memory and snoop replay
+
+The [standalone bench](tb/cpu16_memory_cross_tb.sv) issues commands to
+the four-lane, one-write-bank core at VLEN 256, LMUL 1 and length four.
+A byte model derives the ordered element and field list before issuing
+each command. It checks tag, epoch, element, field, address, width,
+payload and completion. Each trial compares a 512-byte memory image and
+reads back all four elements of every data register through vector stores.
+The implementation chooses element order even for unordered operations.
+The test checks that implementation choice.
+
+The [400 standalone bitmaps](verification/memory/traffic.json) cover
+8-, 16-, 32- and 64-bit elements with one through eight fields.
+Unit stride, positive and negative gaps, zero stride and both indexed
+orders include disjoint or repeated addresses where applicable. Partial
+overlap requires two or more fields. Index widths vary independently.
+Seed 42 controls request and completion stalls, peer byte selection
+and stale replies with an incorrect field.
+
+| Group | Required bits per group | Trials |
+|---|---|---:|
+| 368 ordinary groups | Three placements × four masks × two peer locations × load/store | 17,664 |
+| 32 fault-only-first groups | Two boundary placements × four masks × two peer locations × four fault positions × field count | 9,216 |
+
+Placements include a page interior, a 64-byte boundary and a 4 KiB
+boundary. The masks are unmasked, 0xb, 0xe and zero. Suppression, early
+termination or repeated addresses can prevent a crossing. Of the 26,880
+cases, 13,696 touched multiple 64-byte regions, 5,696 touched multiple
+pages and 6,720 repeated an address. These counts overlap. Of 283,392
+target transfers, 141,696 had a peer byte write in the requested field.
+Fault-only-first cases produced 1,152 traps at element zero, 4,608
+reductions of `vl` and 3,456 masked fault targets.
+
+The [peer bench](tb/cpu16_peer_tb.sv) boots the four- and six-wide hosts
+independently with two lanes, VLEN 256, Sv39 and PMP. Each host runs 70
+e32 load/store pairs plus three delayed scalar replay trials at seed 42.
+The address model maps adjacent virtual pages to disjoint physical pages.
+One-field zero stride cannot span the boundary and runs at one placement.
+The peer wins a slot before each target access and each page-table read.
+It writes and snoops a fresh word before loads and samples both halves of
+the containing doubleword around stores. Scalar loads check the two sides
+of the boundary and an unmasked dump includes inactive elements. Each
+width produced 409 target loads, 409 target stores and 1,419 PTE reads.
+
+In each delayed trial the provider samples the old scalar payload,
+then the peer overwrites the word and snoops it before the delayed
+response. Delays of 8, 16 and 32 cycles each require one replay, two
+physical reads and the new value at retirement and at its dependent add.
+The three-entry LSQ, single translation slot and single MSHR must each
+reach capacity and subsequently drain.
+
+## Two-hart contention
+
+The [shared-port bench](tb/cpu16_pressure_tb.sv) executes two four-wide
+CPU16 hosts with VLEN 256 and two lanes. Hart 0 verifies 96 scalar loads.
+Hart 1 runs four rounds of an eight-element e32 load across noncontiguous
+pages, adds the round number and stores the result. It fences and publishes
+a flag. Hart 0 polls, fences and checks all four result doublewords.
+The provider sends each store snoop to the other hart. An independent
+Sv39 walker repeatedly fetches three PTEs and a DMA writer issues snoops
+to both harts on a disjoint address.
+
+The provider reserves a request and a reply slot per hart and grants one
+of four clients every P cycles in round-robin order. The bench checks
+all 128 combinations of request mask, cursor and hart order for a legal
+winner and decreasing distance to service. A persistent request must
+win within 4P cycles. Each admitted hart request must return within
+4P + 12 cycles. The bench also bounds retirement gaps at 2,048 cycles,
+limits runs to 40,000 cycles and requires the queues and replies to drain.
+
+Each row below summarizes four [runs](verification/memory/pressure.json)
+using seeds 1 and 42 with both hart orders. An overlap cycle requires
+hart 0's LSQ and MSHR to be full while hart 1 offers vector data and
+both external clients request service.
+
+| P in cycles | Completion cycles | Overlap cycles per run | Longest wait in cycles | Largest retirement gap in cycles |
+|---:|---:|---:|---:|---:|
+| 1 | 1,947–1,985 | 43–55 | 4 | 162 |
+| 2 | 2,171–2,183 | 123–149 | 8 | 193 |
+| 3 | 2,283–2,319 | 177–206 | 12 | 206 |
+
+An arbitration hit requires an actual grant to the walker or DMA writer
+while a scalar or vector demand waits. The request slot is empty for
+a new arrival and full for a queued demand. All eight combinations must
+occur for each seed across its six runs. The walker won against a queued
+vector demand only once per seed, with the harts swapped and P = 2.
+These are bounded progress witnesses for this provider. Whole-system
+deadlock freedom with arbitrary fabric stalls remains unproved.
+
+The [runner](verification/memory/run.py) requires the expected first fatal
+for each of ten controls. They change a response tag, a stored byte,
+a fault-only-first reply, a scalar snoop, a physical store, a vector
+read or a published result, or deny service to the walker, DMA writer
+or vector-producing hart. The [archive tests](verification/memory/test_archive.py)
+exercise missing cells, incorrect measurements and stale evidence.
+
 ## Integrated program
 
 The [SystemVerilog program and checker](tb/cpu16_ooo_tb.sv) observe
@@ -153,9 +251,9 @@ seed 1 or 42 produced 76 retirement records including four traps.
 
 This is one directed machine-mode program using MPRV for user-address
 translation. It exercises the real ROB, MMU, PMP and scalar service. The
-provider is single-hart and blocking. Speculative vector chaining,
-concurrent peer traffic, the complete V instruction set and Linux context
-switching remain unqualified.
+provider is single-hart and blocking. Separate [peer tests](#vector-memory-and-snoop-replay)
+exercise concurrent traffic. Speculative vector chaining, the complete V
+instruction set and Linux context switching remain unqualified.
 
 ## Integer reductions and permutations
 
@@ -242,7 +340,8 @@ each interrupted response, checks that ownership drains before reset,
 and sends a duplicate error with the old external tag during the next
 boot's vector load. Each run observes three load and two store retirements,
 two stale returns, cleared vector state and persistent memory. This uses a
-single blocking provider. Concurrent peer and translation traffic are open.
+single blocking provider. Reset during simultaneous peer and translation
+traffic remains outside this test.
 
 ## Configuration and alignment
 
@@ -335,7 +434,7 @@ digests. The [configuration record](verification/configuration-results.json)
 has its own source and interaction checks. The main record contains 24
 runs, comprising 16 lane and bank runs, two synthesis-view simulations,
 two UVM runs and four integrated programs. The separate decoder audit,
-programs, permutations, masks, FP, reset and negative tests fall outside
+programs, memory, contention, permutations, masks, FP, reset and negative tests fall outside
 that count.
 
 ```sh
@@ -347,13 +446,14 @@ make regress CPU=16 JOBS=2
 make report CPU=16
 ```
 
-Use `make wave3 CPU=16` to refresh the program, permutation, mask, FP
+Use `make wave3 CPU=16` to refresh the program, memory, contention, permutation, mask, FP
 and reset records. `make wave3-check CPU=16` validates those records offline.
 Run the full regression to include the integrated arithmetic program,
 UVM, the integer sweep and the other ten mutations.
 
 The focused root targets are `make workloads CPU=16`,
-`make context-sweep CPU=16`, `make restart-sweep CPU=16` and
+`make context-sweep CPU=16`, `make restart-sweep CPU=16`,
+`make traffic-sweep CPU=16`, `make pressure-sweep CPU=16` and
 `make permute-sweep CPU=16`. The [program runner](verification/programs/run.py)
 checks the elaboration manifest and log timestamps at collection. The
 offline checks compare source hashes and require the full inventory of

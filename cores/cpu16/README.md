@@ -13,6 +13,8 @@ make workloads CPU=16
 make restart-sweep CPU=16
 make context-sweep CPU=16
 make permute-sweep CPU=16
+make traffic-sweep CPU=16
+make pressure-sweep CPU=16
 make wave3 CPU=16 JOBS=2
 make test CPU=16 SEED=42
 make uvm CPU=16 SEED=1
@@ -36,8 +38,14 @@ Try `make restart-sweep CPU=16` to see what survives a fault. The
 [handler](tb/cpu16_restart_tb.sv) snapshots the destination before
 repairing the mapping or access rights. The [context program](tb/cpu16_context_tb.sv)
 also preserves nonzero `vstart`, this time across two supervisor contexts.
-The root targets above are individual campaigns. `make wave3 CPU=16`
-includes all four and the arithmetic and reset suites.
+
+Run `make traffic-sweep CPU=16` to inspect how a snoop forces a load
+to replay while its old response is in flight. In
+`make pressure-sweep CPU=16`, [two harts](tb/cpu16_pressure_tb.sv)
+exchange a result through shared memory while a second walker and a
+DMA writer compete for service. The [observed waits](validation.md#two-hart-contention)
+depend on the provider's grant period. The root target `make wave3 CPU=16`
+includes these campaigns and the arithmetic and reset suites.
 
 ## Follow a vector instruction through the core
 
@@ -75,7 +83,7 @@ all five rounding modes and every implemented vector FP form.
 
 ## Why this machine exists
 
-A wide scalar backend repeatedly fetches, renames, and schedules the same loop body for adjacent elements. CPU16 amortizes that control work across a vector. The local scalar host retains CPU15 mechanisms, while vector retirement serializes at the ROB head. The [open requirements](verification.md) include coherent peer traffic and Linux qualification. The architectural contract is the selected ratified RISC-V V extension configuration; the physical lane count is an implementation parameter. The [V specification](https://docs.riscv.org/reference/isa/unpriv/v-st-ext.html) is normative, while [Ara](https://github.com/pulp-platform/ara) is an inspectable SystemVerilog implementation reference.
+A wide scalar backend repeatedly fetches, renames, and schedules the same loop body for adjacent elements. CPU16 amortizes that control work across a vector. The local scalar host retains CPU15 mechanisms, while vector retirement serializes at the ROB head. The [open requirements](verification.md) include widening, speculative chaining and Linux qualification. The architectural contract covers a subset of the ratified RISC-V V extension. The physical lane count is an implementation parameter. The [V specification](https://docs.riscv.org/reference/isa/unpriv/v-st-ext.html) is normative, while [Ara](https://github.com/pulp-platform/ara) is an inspectable SystemVerilog implementation reference.
 
 The project report **Floating Point, SIMD, Vector, and Matrix Execution** explains why numerical semantics precede throughput. Study its vector register grouping, masking, restart, and local-data-reuse sections. Historical register-vector machines introduced pipelined vector operations and chaining; fixed-width SIMD later made packed arithmetic common. RVV lets software discover a suitable active length without hard-coding the implementation's datapath width.
 

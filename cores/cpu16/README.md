@@ -1,13 +1,38 @@
 # CPU16 — RVV vector processor
 
-**Wave one runs independently.** The [integer vector execution unit](contract.md) accepts RVV instructions from an irrevocable scalar command port. Read the [validation results](validation.md) and [remaining milestones](wave-plan.md). The scalar CPU15 integration described below is pending.
+**The integer vector unit now runs on a local four- or six-wide out-of-order
+host.** The [integrated file list](ooo.f) includes the complete scalar RTL
+in this directory. The [unit file list](rtl.f) is a smaller build for
+datapath experiments and UVM. Both implement the same [subset](contract.md).
+See [validation](validation.md) and [remaining work](wave-plan.md).
 
 ```sh
 make bootstrap
 make test CPU=16 SEED=42
 make uvm CPU=16 SEED=1
+make -C cores/cpu16 ooo-regress
+make -C cores/cpu16 test LANES=4 WRITE_BANKS=1
 make regress CPU=16
+make report CPU=16
 ```
+
+## Follow a vector instruction through the core
+
+Start at [decode](rtl/scalar/cpu08_decode.sv) and follow a serializing
+instruction through the [ROB](rtl/scalar/cpu15_replay_backend.sv) to the
+[service](rtl/scalar/cpu16_service.sv). The service uses the ROB token as
+the command tag. For a load, the [sequencer](rtl/cpu16_core.sv) issues one
+field at a time. The shared walker translates each address, and the service
+checks access permissions and returns the field to the vector register file.
+The scalar ROB receives one result for the instruction.
+
+The [mixed program](tb/cpu16_ooo_tb.sv) places the start of an eight-element
+16-bit load six bytes before a page boundary. The next page starts unmapped.
+Its trap handler reads `vstart`, installs the missing mapping, executes
+`sfence.vma` and returns. After a scalar-dependent `vadd.vx`, the provider
+rejects a store once. Check the external transfers and the scalar loads
+afterward to see which elements survived both retries. Use
+`make -C cores/cpu16 ooo-test WIDTH=4 SEED=42` for a single run.
 
 ## Why this machine exists
 

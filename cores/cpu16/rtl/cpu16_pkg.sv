@@ -14,6 +14,7 @@ package cpu16_pkg;
     logic [31:0] epoch;
     logic [63:0] tag;
     logic [15:0] element;
+    logic [2:0] field;
   } element_id_t;
 
   typedef struct packed {
@@ -42,13 +43,39 @@ package cpu16_pkg;
 
   typedef enum logic [4:0] {
     INVALID, CONFIGURE, ADD, SUB, AND_OP, OR_OP, XOR_OP, MINU, MAXU,
-    GATHER, SLIDE_UP, SLIDE_DOWN, RED_SUM, LOAD, STORE
+    GATHER, SLIDE_UP, SLIDE_DOWN, REDUCE, COMPRESS, LOAD, STORE, VECTOR_CSR
   } op_t;
+
+  typedef struct packed {
+    logic strided, indexed, fof;
+    logic [1:0] data_size, index_size;
+    logic [2:0] nf;
+    logic [3:0] spacing;
+    logic [15:0] length;
+  } memory_t;
+
+  function automatic logic vector_csr(input logic [11:0] addr);
+    return addr inside {12'h008,12'h009,12'h00a,12'h00f,12'hc20,12'hc21,12'hc22};
+  endfunction
+
+  // LOAD-FP and STORE-FP share major opcodes with vector memory.
+  function automatic logic vector_instruction(input logic [31:0] raw);
+    logic unused;
+    unused = ^{raw[19:15],raw[11:7]};
+    case (raw[6:0])
+      7'h07,7'h27: return raw[14:12] inside {0,5,6,7};
+      7'h57: return 1;
+      7'h73: return raw[13:12] != 0 && vector_csr(raw[31:20]);
+      default: return 0;
+    endcase
+  endfunction
 
   typedef struct packed {
     op_t op;
     logic [4:0] vd, vs1, vs2;
-    logic unmasked, scalar_src, immediate_src, strided, indexed;
+    logic unmasked, scalar_src, immediate_src;
+    logic [2:0] reduction_fn;
+    memory_t mem;
   } decoded_t;
 
   function automatic logic [63:0] width_mask(input logic [1:0] size);

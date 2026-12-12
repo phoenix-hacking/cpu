@@ -15,11 +15,19 @@ module cpu16_decode #(parameter int VLEN = 256) (
   logic [63:0] avl, requested;
   logic [15:0] capacity;
   logic keep_vl, legal, memory, single, reduction;
-  logic [2:0] mem_width;
+  memory_t mem;
+  logic mem_legal;
+
+  cpu16_memory_decode #(.VLEN(VLEN)) geometry(
+    .inst_i(insn_i), .vtype_i(vtype_i), .vl_i(vl_i), .mem_o(mem), .legal_o(mem_legal)
+  );
 
   function automatic logic [15:0] capacity_for(input logic [63:0] typ);
-    if ((typ & ~64'hdb) != 0) return 0;
-    return 16'(((VLEN/8) << typ[1:0]) >> typ[4:3]);
+    integer exp;
+    exp = int'($signed(typ[2:0]));
+    // ELEN=64. Fractional types support SEW through LMUL*ELEN.
+    if ((typ & ~64'hdf) != 0 || exp < -3 || int'(typ[4:3]) > exp+3) return 0;
+    return 16'(VLEN >> (3 + int'(typ[4:3]) - exp));
   endfunction
 
   always_comb begin
@@ -34,11 +42,11 @@ module cpu16_decode #(parameter int VLEN = 256) (
     dec_o.scalar_src = form == 3'b100;
     dec_o.immediate_src = form == 3'b011;
     vlmax_o = capacity_for(vtype_i);
-    align_mask = (5'd1 << vtype_i[1:0]) - 1'b1;
+    align_mask = vtype_i[2] ? 0 : (5'd1 << vtype_i[1:0]) - 1'b1;
     requested = '1;
     avl = rs1_i;
     keep_vl = 0;
-    mem_width = vtype_i[4:3] == 0 ? 3'b000 : {1'b1,vtype_i[4:3]};
+    dec_o.mem = mem;
     memory = inst[6:0] == 7'h07 || inst[6:0] == 7'h27;
     if (inst[6:0] == 7'h57 && form == 7) begin
       if (inst[31:30] == 2'b11) begin
@@ -68,29 +76,37 @@ module cpu16_decode #(parameter int VLEN = 256) (
           6'h0f: if (form != 0) dec_o.op = SLIDE_DOWN;
           default: dec_o.op = INVALID;
         endcase
-      end else if (form == 2 && inst[31:26] == 0) dec_o.op = RED_SUM;
-    end else if (memory && inst[31:28] == 0 && form == mem_width) begin
-      // Single field. Both data and index EEW must equal SEW in this profile.
-      dec_o.strided = inst[27:26] == 2'b10;
-      dec_o.indexed = inst[26];
-      if (dec_o.strided || dec_o.indexed || inst[24:20] == 0)
-        dec_o.op = inst[5] ? STORE : LOAD;
+      end else if (form == 2 && inst[31:29] == 0) begin
+        dec_o.op = REDUCE;
+        dec_o.reduction_fn = inst[28:26];
+      end else if (form == 2 && inst[31:26] == 6'h17) dec_o.op = COMPRESS;
+    end else if (memory && mem_legal) begin
+      dec_o.op = inst[5] ? STORE : LOAD;
+    end else if (inst[6:0] == 7'h73 && form[1:0] != 0 && vector_csr(inst[31:20])) begin
+      if (inst[31:30] != 3 || (form[1:0] != 1 && dec_o.vs1 == 0)) dec_o.op = VECTOR_CSR;
     end
 
     capacity = capacity_for(requested);
     next_type_o = capacity == 0 ? 64'h8000_0000_0000_0000 : requested;
     next_vl_o = avl < 64'(capacity) ? avl[15:0] : capacity;
     single = dec_o.scalar_src || dec_o.immediate_src;
-    reduction = dec_o.op == RED_SUM;
+    reduction = dec_o.op == REDUCE;
     legal = vlmax_o != 0;
     if (dec_o.op == CONFIGURE) begin
       // Changing VLMAX while requesting the preserve-vl form is reserved.
       legal = !keep_vl || (vlmax_o != 0 && vlmax_o == capacity);
-    end else begin
+    end else if (memory) legal = mem_legal;
+    else if (dec_o.op == VECTOR_CSR) legal = 1;
+    else begin
       if (!reduction && (dec_o.vd & align_mask) != 0) legal = 0;
       if (!dec_o.unmasked && dec_o.vd == 0 && dec_o.op != STORE && !reduction) legal = 0;
-      if ((!memory || dec_o.indexed) && (dec_o.vs2 & align_mask) != 0) legal = 0;
-      if (!memory && !single && !reduction && (dec_o.vs1 & align_mask) != 0) legal = 0;
+      if ((dec_o.vs2 & align_mask) != 0) legal = 0;
+      if (dec_o.op == COMPRESS) begin
+        if (!dec_o.unmasked || vstart_i != 0 || dec_o.vd == dec_o.vs2 ||
+            (dec_o.vs1 & ~align_mask) == dec_o.vd ||
+            (dec_o.vs1 & ~align_mask) == dec_o.vs2) legal = 0;
+      end else if (!single && !reduction && (dec_o.vs1 & align_mask) != 0) legal = 0;
+      if (!dec_o.unmasked && (dec_o.vs2 == 0 || (!single && dec_o.vs1 == 0))) legal = 0;
       if (dec_o.op == GATHER &&
           (dec_o.vd == dec_o.vs2 || (!single && dec_o.vd == dec_o.vs1))) legal = 0;
       if (dec_o.op == SLIDE_UP && dec_o.vd == dec_o.vs2) legal = 0;

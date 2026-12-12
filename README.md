@@ -21,7 +21,7 @@ The [build and verification guide](docs/standalone.md) covers detached builds, C
 | Stage | Current target | Run |
 |---|---|---|
 | [CPU15](cores/cpu15/standalone.md) | Four- and six-wide scalar core with value prediction, selective repair, runahead and warm-reset protection | `make regress CPU=15` |
-| [CPU16](cores/cpu16/README.md) | Integer RVV command processor with configurable lanes, grouped registers and restartable memory | `make regress CPU=16` |
+| [CPU16](cores/cpu16/README.md) | Four- and six-wide out-of-order host with integer RVV, banked writes and restartable translated vector memory | `make regress CPU=16` |
 
 Use `make report CPU=15` or `make report CPU=16` for a quick check of the
 source-bound records. See [CPU15 results](cores/cpu15/standalone-validation.md)

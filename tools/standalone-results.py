@@ -17,7 +17,9 @@ PROFILES = {
 }
 NEGATIVES = {'mask': 'CPU16_ELEMENT_INDEX', 'element': 'CPU16_ELEMENT_INDEX',
              'restart': 'CPU16_RESTART_INDEX', 'masked-add': 'CPU16_STORE_DATA',
-             'epoch': 'CPU16_STALE_OWNER'}
+             'epoch': 'CPU16_STALE_OWNER', 'field': 'CPU16_SEGMENT_FIELD',
+             'field-owner': 'CPU16_STALE_OWNER', 'trim': 'CPU16_CONFIGURATION',
+             'pack': 'CPU16_STORE_DATA', 'bank': 'CPU16_STORE_DATA'}
 
 
 # Check each solver answer by name, including satisfiable control cases.
@@ -68,6 +70,7 @@ def inputs(stage):
         files.update((stage / 'verification/standalone').glob('*.py'))
     else:
         files.update((stage / 'verification').glob('*.py'))
+        files.add(stage / 'tb/cpu16_ooo_tb.sv')
     return {p.relative_to(ROOT).as_posix(): hash_file(p) for p in sorted(files)}
 
 
@@ -94,7 +97,12 @@ def inventory(cpu):
         for length in (128, 256):
             for lanes in (1, 2, 4):
                 yield f'{length}-{lanes}/fast', 'fast'
+        for banks in (1, 4):
+            yield f'256-4-b{banks}/fast', 'fast'
+        yield 'hardware-256-2/fast', 'hardware'
         yield '256-2/uvm', 'uvm'
+        for width in (4, 6):
+            yield f'ooo-{width}-256-2', 'ooo'
 
 
 def collect(stage, cpu, verilator):
@@ -124,6 +132,9 @@ def collect(stage, cpu, verilator):
         data['projections'] = {k: json.loads((obj / k / 'receipt.json').read_text())
                                for k in ('rob', 'store-guard')}
     else:
+        # The curriculum's wave field denotes the last fully completed wave.
+        data['active_wave'] = 2
+        data['scope'] = 'Standalone vector engine and local out-of-order integration. Wave 2 remains in progress.'
         data['mutations'] = {}
         for key in NEGATIVES:
             lines = (obj / f'mutation-{key}.log').read_text().splitlines()
@@ -134,11 +145,12 @@ def collect(stage, cpu, verilator):
 
 def verify(stage, cpu, data):
     require((data['cpu'], data['status'], data['stage_graduation'], data['verification_closure'],
-             data['wave']) == (cpu, 'pass', 'open', 'not_claimed', 2 if cpu==15 else 1), 'scope')
+             data['wave']) == (cpu, 'pass', 'open', 'not_claimed', 2 if cpu == 15 else 1), 'scope')
     require(data['source_hashes'] == inputs(stage), 'Source or file list changed')
     require(set(data['runs']) == {f'{base}/{s}' for base, _ in inventory(cpu) for s in SEEDS},
             'Incorrect run inventory')
     traces = {}
+    cycles = {}
     for folder, profile in inventory(cpu):
         for seed in SEEDS:
             name = f'{folder}/{seed}'
@@ -151,7 +163,7 @@ def verify(stage, cpu, data):
                 bins = row['bins']
                 hits = bins['ordinary']
                 require(not any(bins['illegal'].values()), name)
-                goal = PROFILES[profile][1:] if cpu == 15 else (102, 102)
+                goal = PROFILES[profile][1:] if cpu == 15 else (308, 308)
                 require((sum(n>0 for n in hits.values()), len(hits)) == goal, name + ' native bins')
             if cpu == 15:
                 require(log.count(PROFILES[profile][0]) == 1 and re.search(rf'\bseed={seed}\b', log)
@@ -163,17 +175,40 @@ def verify(stage, cpu, data):
                             and 'warm_resets=6 ' in log and 'duplicate_responses=6 ' in log, name)
                 if profile == 'active':
                     require('warm_resets=4 ' in log and 'duplicate_responses=6 ' in log, name)
+            elif profile == 'ooo':
+                width = folder.split('-')[1]
+                require(len(row['summary']) == 1 and re.fullmatch(
+                    rf'CPU16_OOO_PASS width={width} seed={seed} records=50 traps=3 loads=8 '
+                    r'store_attempts=9 requests=\d+ cycles=\d+', log), name)
             else:
-                require(('CPU16_PASS ' if profile == 'fast' else 'CPU16_UVM_PASS') in log, name)
+                require(log.count('CPU16_UVM_PASS' if profile == 'uvm' else 'CPU16_PASS ') == 1, name)
+                geometry = folder.removeprefix('hardware-').split('/')[0].split('-')
+                length, lanes = geometry[:2]
+                if profile != 'uvm':
+                    banks = geometry[2][1:] if len(geometry) == 3 else '2'
+                    require(f'vlen={length} lanes={lanes} seed={seed} banks={banks} '
+                            'config=228 masked=1024 restart=192' in log, name)
+                records = [x for x in row['summary'] if x.startswith('CPU16_CHECKED ')]
+                require(len(records) == 1, name)
+                record = records[0]
+                require(record.startswith('CPU16_CHECKED commands=21586 completions=21576 '
+                                          'illegal=5120 faults=520 resets=10 trims=72 '), name)
+                metrics = dict(re.findall(r'(\w+)=(\w+)', record))
+                require(len(metrics['digest']) == 16 and all(int(metrics[field]) > 0 for field in
+                        ('segment_requests', 'wrong_fields', 'backing_reads', 'stalls', 'active')), name)
                 if profile == 'fast':
-                    length, lanes = folder.split('/')[0].split('-')
-                    require(f'vlen={length} lanes={lanes} seed={seed} ' in log, name)
-                record = next(x for x in row['summary'] if x.startswith('CPU16_CHECKED '))
-                require('commands=6330 completions=6322 illegal=415 faults=196 resets=8' in record, name)
-                token = (folder.split('-')[0], seed)
+                    cycles[int(length), seed, int(lanes), int(banks)] = int(metrics['cycles'])
+                token = (length, seed)
                 signature = re.sub(r' cycles=\d+', '', record)
                 require(traces.setdefault(token, signature)==signature, name + ' architectural mismatch')
     if cpu == 16:
+        require(data.get('active_wave') == 2, 'Incorrect integration milestone')
+        for seed in SEEDS:
+            for length in (128, 256):
+                values = [cycles[length, seed, lanes, 2] for lanes in (1, 2, 4)]
+                require(values[0] > values[1] > values[2], 'Lane sweep')
+            values = [cycles[256, seed, 4, banks] for banks in (1, 2, 4)]
+            require(values[0] > values[1] > values[2], 'Write bank sweep')
         require(set(data['mutations'])==set(NEGATIVES), 'Missing mutation')
         for k, target in NEGATIVES.items():
             require(target in data['mutations'][k], 'Wrong negative ' + k)

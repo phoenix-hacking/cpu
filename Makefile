@@ -114,6 +114,12 @@ cpu15-extended-report:
 boundary:
 	$(STAGE_MAKE) store-guard rob-proof local-fallback
 else
+.PHONY: cpu16-configuration-report
+report: cpu16-configuration-report
+cpu16-configuration-report:
+	python3 cores/cpu16/verification/configuration.py
+	python3 cores/cpu16/verification/test_archive.py
+	python3 tools/coverage-audit.py --cpu 16 --validate-evidence
 boundary:
 	$(STAGE_MAKE) matrix
 endif

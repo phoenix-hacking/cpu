@@ -3,7 +3,8 @@
 // returns right-justified data and makes stores visible only on success.
 module cpu16_core #(
   parameter int VLEN = 256,
-  parameter int LANES = 2
+  parameter int LANES = 2,
+  parameter int WRITE_BANKS = 2
 ) (
   input logic clk_i, rst_ni,
   input logic cmd_valid_i, output logic cmd_ready_o,
@@ -29,8 +30,22 @@ module cpu16_core #(
   completion_t done_q;
   logic [63:0] type_q, next_type, accumulator_q, sum;
   logic [15:0] vl_q, start_q, next_vl, capacity, max_q, index_q;
-  logic [1:0] size;
-  logic [63:0] vrf [WORDS];
+  logic [1:0] size, write_size;
+  logic [2:0] field_q, vcsr_q;
+  logic [4:0] field_reg, write_reg;
+  logic [63:0] csr_old;
+  logic [INDEX_BITS-1:0] csr_new, csr_operand;
+  logic csr_write;
+  logic memory_op;
+  localparam int ROWS = WORDS/WRITE_BANKS;
+  localparam int BANK_BITS = WRITE_BANKS > 1 ? $clog2(WRITE_BANKS) : 1;
+  localparam int ROW_BITS = $clog2(ROWS);
+  logic [63:0] vrf [WRITE_BANKS][ROWS];
+  logic [7:0] bank_mask [WRITE_BANKS];
+  logic [63:0] bank_data [WRITE_BANKS];
+  logic [ROW_BITS-1:0] bank_row [WRITE_BANKS];
+  logic [15:0] advance, packed_count_q;
+  logic compressing, selected;
   logic [63:0] left [LANES], right [LANES], result [LANES];
   logic [63:0] write_data [LANES];
   logic [15:0] write_index [LANES];
@@ -48,8 +63,33 @@ module cpu16_core #(
   assign vl_o = vl_q;
   assign vstart_o = start_q;
   assign size = type_q[4:3];
-  assign reducing = op_q.op == RED_SUM;
-  assign last = index_q + 16'd1 >= vl_q;
+  assign reducing = op_q.op == REDUCE;
+  assign compressing = op_q.op == COMPRESS;
+  assign memory_op = op_q.op == LOAD || op_q.op == STORE;
+  assign last = index_q + 16'd1 >= (memory_op ? op_q.mem.length : vl_q);
+  assign field_reg = op_q.vd + 5'(field_q) * 5'(op_q.mem.spacing);
+  assign write_reg = memory_op ? field_reg : op_q.vd;
+  assign write_size = memory_op ? op_q.mem.data_size : size;
+
+  // Scalar CSR instructions can inspect and restore state even while vill is set.
+  always_comb begin
+    case (cmd_i.insn[31:20])
+      12'h008: csr_old = 64'(start_q);
+      12'h009: csr_old = 64'(vcsr_q[0]);
+      12'h00a: csr_old = 64'(vcsr_q[2:1]);
+      12'h00f: csr_old = 64'(vcsr_q);
+      12'hc20: csr_old = 64'(vl_q);
+      12'hc21: csr_old = type_q;
+      default: csr_old = 64'(VLEN/8);
+    endcase
+    csr_operand = cmd_i.insn[14] ? INDEX_BITS'(cmd_i.insn[19:15]) : cmd_i.rs1[INDEX_BITS-1:0];
+    csr_write = cmd_i.insn[13:12] == 1 || cmd_i.insn[19:15] != 0;
+    case (cmd_i.insn[13:12])
+      2: csr_new = csr_old[INDEX_BITS-1:0] | csr_operand;
+      3: csr_new = csr_old[INDEX_BITS-1:0] & ~csr_operand;
+      default: csr_new = csr_operand;
+    endcase
+  end
 
   // Each element lies within one 64-bit word. Aligned LMUL groups span
   // adjacent registers. The only cross-element write is the final reduction.
@@ -59,16 +99,22 @@ module cpu16_core #(
     return (WORD_BITS+3)'(int'(regno) * (VLEN/8) + (int'(idx) << sew));
   endfunction
 
+  function automatic logic [63:0] read_word(input logic [WORD_BITS-1:0] word_no);
+    return vrf[int'(word_no)%WRITE_BANKS][int'(word_no)/WRITE_BANKS];
+  endfunction
+
   function automatic logic [63:0] read_element(
-    input logic [4:0] regno, input logic [15:0] idx
+    input logic [4:0] regno, input logic [15:0] idx, input logic [1:0] eew
   );
     logic [WORD_BITS+2:0] pos;
-    pos = address(regno,idx,size);
-    return (vrf[pos[WORD_BITS+2:3]] >> {pos[2:0],3'b000}) & width_mask(size);
+    pos = address(regno,idx,eew);
+    return (read_word(pos[WORD_BITS+2:3]) >> {pos[2:0],3'b000}) & width_mask(eew);
   endfunction
 
   function automatic logic mask_bit(input logic [INDEX_BITS-1:0] idx);
-    return vrf[WORD_BITS'(idx[INDEX_BITS-1:6])][idx[5:0]];
+    logic [63:0] word_data;
+    word_data = read_word(WORD_BITS'(idx[INDEX_BITS-1:6]));
+    return word_data[idx[5:0]];
   endfunction
 
   for (genvar p=0; p<LANES; p++) begin : lanes
@@ -78,7 +124,7 @@ module cpu16_core #(
       idx = index_q + 16'(p);
       lane_enable[p] = idx < vl_q && (op_q.unmasked || mask_bit(INDEX_BITS'(idx)));
       offset = op_q.immediate_src ? 64'(op_q.vs1) : rs1_q;
-      right[p] = read_element(op_q.vs1,idx);
+      right[p] = read_element(op_q.vs1,idx,size);
       if (op_q.scalar_src) right[p] = rs1_q & width_mask(size);
       if (op_q.immediate_src) right[p] = {{59{op_q.vs1[4]}},op_q.vs1} & width_mask(size);
       src = 64'(idx);
@@ -91,26 +137,48 @@ module cpu16_core #(
         SLIDE_DOWN: src = offset >= 64'(max_q) ? '1 : 64'(idx) + offset;
         default: ;
       endcase
-      left[p] = src < 64'(max_q) ? read_element(op_q.vs2,src[15:0]) : '0;
+      left[p] = src < 64'(max_q) ? read_element(op_q.vs2,src[15:0],size) : '0;
     end
     cpu16_lane arithmetic (
       .op_i(op_q.op), .left_i(left[p]), .right_i(right[p]), .result_o(result[p])
     );
   end
-  assign sum = accumulator_q + (lane_enable[0] ? left[0] : 64'd0);
+  always_comb begin : reduction_step
+    logic [63:0] bias;
+    // Flipping the SEW sign bit maps signed order to unsigned order.
+    bias = op_q.reduction_fn[0] ? (64'd1 << ((8 << size)-1)) : 0;
+    sum = accumulator_q;
+    if (lane_enable[0]) begin
+      case (op_q.reduction_fn)
+        0: sum = accumulator_q + left[0];
+        1: sum = accumulator_q & left[0];
+        2: sum = accumulator_q | left[0];
+        3: sum = accumulator_q ^ left[0];
+        4,5: if ((left[0]^bias) < (accumulator_q^bias)) sum = left[0];
+        6,7: if ((left[0]^bias) > (accumulator_q^bias)) sum = left[0];
+      endcase
+    end
+  end
+  always_comb begin : compress_mask
+    logic [63:0] word_data;
+    word_data = read_element(op_q.vs1,index_q >> 6,3);
+    selected = word_data[index_q[5:0]];
+  end
 
   // Masked or prestart elements never enter the memory interface. A stale
   // response is drained without consuming the current element's ownership.
   assign memory_enabled = op_q.unmasked || mask_bit(INDEX_BITS'(index_q));
   assign req_valid_o = rst_ni && state_q == REQUEST && memory_enabled;
   always_comb begin
-    req_o.id = {done_q.epoch,done_q.tag,index_q};
+    logic [63:0] offset;
+    req_o.id = {done_q.epoch,done_q.tag,index_q,field_q};
     req_o.write = op_q.op == STORE;
-    req_o.size = size;
-    req_o.data = req_o.write ? read_element(op_q.vd,index_q) : '0;
-    if (op_q.indexed) req_o.addr = rs1_q + read_element(op_q.vs2,index_q);
-    else if (op_q.strided) req_o.addr = rs1_q + rs2_q * 64'(index_q);
-    else req_o.addr = rs1_q + (64'(index_q) << size);
+    req_o.size = op_q.mem.data_size;
+    req_o.data = req_o.write ? read_element(field_reg,index_q,op_q.mem.data_size) : '0;
+    if (op_q.mem.indexed) offset = read_element(op_q.vs2,index_q,op_q.mem.index_size);
+    else if (op_q.mem.strided) offset = rs2_q * 64'(index_q);
+    else offset = (64'(index_q) * (64'(op_q.mem.nf)+1)) << op_q.mem.data_size;
+    req_o.addr = rs1_q + offset + (64'(field_q) << op_q.mem.data_size);
   end
   assign rsp_ready_o = rst_ni;
   assign matching = state_q == RESPONSE && rsp_i.id == req_o.id;
@@ -118,9 +186,14 @@ module cpu16_core #(
 
   always_comb begin
     for (int p=0; p<LANES; p++) begin
-      write_enable[p] = state_q == COMPUTE && !reducing && lane_enable[p];
+      write_enable[p] = state_q == COMPUTE && !reducing && !compressing && lane_enable[p];
       write_data[p] = result[p];
       write_index[p] = index_q + 16'(p);
+    end
+    if (state_q == COMPUTE && compressing && selected) begin
+      write_enable[0] = 1;
+      write_index[0] = packed_count_q;
+      write_data[0] = left[0];
     end
     if (state_q == COMPUTE && reducing && last) begin
       write_enable[0] = 1;
@@ -133,18 +206,48 @@ module cpu16_core #(
     end
   end
 
-  // Disjoint byte enables allow adjacent lanes to update a common word.
-  // Inactive, tail and masked bytes keep their old values for both policies.
-  always_ff @(posedge clk_i) begin : register_file
-    if (!rst_ni) begin
-      for (int w=0; w<WORDS; w++) vrf[w] <= '0;
-    end else begin
-      for (int p=0; p<LANES; p++) begin
-        logic [WORD_BITS+2:0] pos;
-        pos = address(op_q.vd,write_index[p],size);
+  // Each bank writes one row per beat. Coalesce disjoint bytes in the
+  // same word. On a conflicting row stop before that lane, then retry the
+  // entire suffix from the new index (including any intervening mask bits).
+  always_comb begin : schedule_writes
+    logic blocked;
+    blocked = 0;
+    advance = reducing || compressing ? 16'd1 : 16'(LANES);
+    for (int k=0; k<WRITE_BANKS; k++) begin
+      bank_mask[k] = 0;
+      bank_row[k] = 0;
+      bank_data[k] = 0;
+    end
+    for (int p=0; p<LANES; p++) begin
+      logic [WORD_BITS+2:0] pos;
+      logic [ROW_BITS-1:0] row;
+      logic [BANK_BITS-1:0] bank;
+      pos = address(write_reg,write_index[p],write_size);
+      bank = BANK_BITS'(int'(pos[WORD_BITS+2:3])%WRITE_BANKS);
+      row = ROW_BITS'(int'(pos[WORD_BITS+2:3])/WRITE_BANKS);
+      if (!blocked && write_enable[p]) begin
+        if (bank_mask[bank] != 0 && bank_row[bank] != row) begin
+          blocked = 1;
+          advance = 16'(p);
+        end else begin
+          bank_row[bank] = row;
+          for (int b=0; b<8; b++) begin
+            if (b < (1 << write_size)) begin
+              bank_mask[bank][int'(pos[2:0])+b] = 1;
+              bank_data[bank][(int'(pos[2:0])+b)*8 +: 8] = write_data[p][b*8 +: 8];
+            end
+          end
+        end
+      end
+    end
+  end
+  for (genvar k=0; k<WRITE_BANKS; k++) begin : register_banks
+    always_ff @(posedge clk_i) begin
+      if (!rst_ni) begin
+        for (int r=0; r<ROWS; r++) vrf[k][r] <= '0;
+      end else begin
         for (int b=0; b<8; b++) begin
-          if (write_enable[p] && b < (1 << size))
-            vrf[pos[WORD_BITS+2:3]][(int'(pos[2:0])+b)*8 +: 8] <= write_data[p][b*8 +: 8];
+          if (bank_mask[k][b]) vrf[k][bank_row[k]][b*8+:8] <= bank_data[k][b*8+:8];
         end
       end
     end
@@ -153,6 +256,8 @@ module cpu16_core #(
   always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       state_q <= IDLE;
+      field_q <= 0;
+      vcsr_q <= 0;
       vl_q <= 0;
       type_q <= 64'h8000_0000_0000_0000;
       start_q <= 0;
@@ -163,14 +268,17 @@ module cpu16_core #(
       max_q <= 0;
       index_q <= 0;
       accumulator_q <= 0;
+      packed_count_q <= 0;
     end else begin
       case (state_q)
         IDLE: if (cmd_valid_i) begin
           rs1_q <= cmd_i.rs1;
           rs2_q <= cmd_i.rs2;
           op_q <= incoming;
+          packed_count_q <= 0;
           max_q <= capacity;
           index_q <= start_q;
+          field_q <= 0;
           done_q <= '{epoch:cmd_i.epoch, tag:cmd_i.tag, pc:cmd_i.pc, default:'0};
           state_q <= FINISH;
           case (incoming.op)
@@ -178,6 +286,23 @@ module cpu16_core #(
               done_q.trap <= 1;
               done_q.cause <= 2;
               done_q.tval <= 64'(cmd_i.insn);
+            end
+            VECTOR_CSR: begin
+              done_q.rd <= incoming.vd;
+              done_q.scalar <= csr_old;
+              if (csr_write) begin
+                case (cmd_i.insn[31:20])
+                  12'h008: start_q <= 16'(csr_new[INDEX_BITS-1:0]);
+                  12'h009: vcsr_q[0] <= csr_new[0];
+                  12'h00a: vcsr_q[2:1] <= csr_new[1:0];
+                  12'h00f: vcsr_q <= csr_new[2:0];
+                  default: ;
+                endcase
+              end
+            end
+            LOAD, STORE: begin
+              if (start_q >= incoming.mem.length) start_q <= 0;
+              else state_q <= REQUEST;
             end
             CONFIGURE: begin
               vl_q <= next_vl;
@@ -188,9 +313,8 @@ module cpu16_core #(
             end
             default: begin
               if (start_q >= vl_q) start_q <= 0;
-              else if (incoming.op == LOAD || incoming.op == STORE) state_q <= REQUEST;
               else begin
-                accumulator_q <= read_element(incoming.vs1,0);
+                accumulator_q <= read_element(incoming.vs1,0,size);
                 state_q <= COMPUTE;
               end
             end
@@ -198,10 +322,11 @@ module cpu16_core #(
         end
         COMPUTE: begin
           if (reducing) accumulator_q <= sum;
-          if (reducing ? last : (int'(index_q) + LANES >= int'(vl_q))) begin
+          if (compressing && selected) packed_count_q <= packed_count_q + 1'b1;
+          if (index_q + advance >= vl_q) begin
             state_q <= FINISH;
             start_q <= 0;
-          end else index_q <= index_q + (reducing ? 16'd1 : 16'(LANES));
+          end else index_q <= index_q + advance;
         end
         REQUEST: begin
           if (!memory_enabled) begin
@@ -213,16 +338,27 @@ module cpu16_core #(
         end
         RESPONSE: if (rsp_valid_i && matching) begin
           if (rsp_i.fault) begin
-            done_q.trap <= 1;
-            done_q.cause <= rsp_i.cause;
-            done_q.tval <= req_o.addr;
-            start_q <= index_q;
+            // A synchronous fault after segment zero trims vl for FF loads.
+            // Earlier successful fields may be visible. Retry starts at field 0.
+            if (op_q.mem.fof && index_q != 0) begin
+              vl_q <= index_q;
+              start_q <= 0;
+            end else begin
+              done_q.trap <= 1;
+              done_q.cause <= rsp_i.cause;
+              done_q.tval <= req_o.addr;
+              start_q <= index_q;
+            end
             state_q <= FINISH;
+          end else if (field_q != op_q.mem.nf) begin
+            field_q <= field_q + 1'b1;
+            state_q <= REQUEST;
           end else if (last) begin
             state_q <= FINISH;
             start_q <= 0;
           end else begin
             index_q <= index_q + 1'b1;
+            field_q <= 0;
             state_q <= REQUEST;
           end
         end
@@ -235,15 +371,18 @@ module cpu16_core #(
 `ifndef SYNTHESIS
   initial begin
     assert (VLEN == 128 || VLEN == 256) else $fatal(1,"CPU16_VLEN");
+    assert (WRITE_BANKS inside {1,2,4}) else $fatal(1,"CPU16_WRITE_BANKS");
     assert (LANES == 1 || LANES == 2 || LANES == 4) else $fatal(1,"CPU16_LANES");
   end
+  assert property (@(posedge clk_i) disable iff (!rst_ni)
+    state_q == COMPUTE |-> advance > 0 && advance <= 16'(LANES));
   assert property (@(posedge clk_i) disable iff (!rst_ni)
     req_valid_o && !req_ready_i |=> req_valid_o && $stable(req_o));
   assert property (@(posedge clk_i) disable iff (!rst_ni)
     done_valid_o && !done_ready_i |=> done_valid_o && $stable(done_o));
   assert property (@(posedge clk_i) disable iff (!rst_ni)
-    req_valid_o |-> index_q < vl_q && index_q >= start_q);
+    req_valid_o |-> index_q < op_q.mem.length && index_q >= start_q && field_q <= op_q.mem.nf);
   assert property (@(posedge clk_i) disable iff (!rst_ni)
-    state_q == RESPONSE && stale_o |=> state_q == RESPONSE && $stable(index_q));
+    state_q == RESPONSE && stale_o |=> state_q == RESPONSE && $stable(index_q) && $stable(field_q));
 `endif
 endmodule

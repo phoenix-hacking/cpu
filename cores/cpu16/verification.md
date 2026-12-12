@@ -1,6 +1,10 @@
 # CPU16 verification plan
 
-**Partial suite.** See the [standalone results](validation.md) and [execution contract](contract.md). The following table defines the full graduation requirements, including inherited suites. All rows remain open at full scope.
+**Partial suite.** See the [standalone results](validation.md) and [execution contract](contract.md). The following table defines the full graduation requirements, including inherited suites. CPU16-V001 is checked for the declared ELEN and VLENs. Its
+[deterministic decoder audit](tb/cpu16_geometry_tb.sv) and
+[interaction record](verification/configuration-results.json) cover both
+supported and rejected shapes. The other rows remain open at full scope.
+Use `make report CPU=16` to verify the evidence and list the remaining count.
 
 ## Environment and observation
 

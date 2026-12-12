@@ -11,6 +11,8 @@ interface cpu16_if(input logic clk);
   response_t rsp, late;
   completion_t done;
   bit late_valid;
+  // Little-endian persistent memory for context saves, aliases and warm reset.
+  byte unsigned backing[4096];
   int unsigned seed, lfsr, vlen;
 
   function automatic sample_t observe();
@@ -44,13 +46,15 @@ interface cpu16_if(input logic clk);
     response_t reply;
     reply = '0;
     reply.id = r.id;
-    reply.fault = item.fault != 0 && r.id.element == item.fault_index;
+    reply.fault = item.fault != 0 && r.id.element == item.fault_index && r.id.field == item.fault_field;
     reply.cause = item.fault;
     case (item.pattern)
       1: reply.data = 0;
       2: reply.data = '1;
       3: reply.data = 64'haa;
       4: reply.data = 64'(random_word());
+      6: for (int b=0;b<(1<<r.size);b++)
+           reply.data[8*b+:8]=backing[12'(r.addr+b)];
       5: reply.data = r.id.element % 3 == 0 ? 255 : r.id.element / 2;
       default: reply.data = {random_word(),random_word()} ^ r.addr;
     endcase
@@ -73,6 +77,7 @@ interface cpu16_if(input logic clk);
 
   task automatic execute(input step_t step);
     response_t reply;
+    request_t accepted;
     int delay_cycles;
     // Drive only on falling edges. Monitor transfers on rising edges.
     if (!ready) @(negedge clk);
@@ -93,9 +98,10 @@ interface cpu16_if(input logic clk);
       @(posedge clk);
       if (!req_valid) $fatal(1,"CPU16_DROPPED_REQUEST");
       reply = produce(req);
+      accepted = req;
       @(negedge clk);
       req_ready = 0;
-      if (step.cancel && reply.id.element==step.fault_index) begin
+      if (step.cancel && reply.id.element==step.fault_index && reply.id.field==step.fault_field) begin
         late = reply;
         late_valid = 1;
         rst_n = 0;
@@ -113,10 +119,11 @@ interface cpu16_if(input logic clk);
       end
       if ((random_word()%16)==0) begin
         rsp = reply;
-        case (random_word()%3)
+        case (random_word()%4)
           0: rsp.id.epoch ^= 1;
           1: rsp.id.tag ^= 1;
           2: rsp.id.element ^= 1;
+          3: rsp.id.field ^= 1;
         endcase
         rsp.data = ~reply.data;
         rsp.fault = 1;
@@ -130,6 +137,9 @@ interface cpu16_if(input logic clk);
       rsp_valid = 1;
       @(posedge clk);
       if (!rsp_ready) $fatal(1,"CPU16_RESPONSE_STUCK");
+      if (step.pattern==6 && accepted.write && !reply.fault)
+        for (int b=0;b<(1<<accepted.size);b++)
+          backing[12'(accepted.addr+b)]=accepted.data[8*b+:8];
       @(negedge clk);
       rsp_valid = 0;
     end

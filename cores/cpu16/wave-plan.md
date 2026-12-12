@@ -1,14 +1,18 @@
 # CPU16 milestones
 
-1. **Standalone integer execution** covers configuration, grouped registers,
-   masking, integer lanes, reductions, slides, gathers, single-field memory,
-   precise element restart and late-response rejection. See the
-   [tested profile](contract.md) and [results](validation.md).
-2. **Scalar and memory integration** must connect the local scalar pipeline,
-   ROB, translation, coherence, vector CSRs and traps. Add fault-only-first,
-   segment and mixed-width operations, forwarding and bank conflict handling.
-   Verify reset and replay with scalar traffic.
-3. **Architectural qualification** includes FP, the remaining selected V
-   profile, independent ISA differential testing, cumulative suites, Linux
-   context switching, interference and performance experiments. Require
-   every [scenario](verification.md) and the original graduation gate.
+1. **Standalone integer execution** introduced the scalar command channel,
+   integer lanes, masks, selected permutations, precise element restart and
+   stale-response rejection.
+2. **Scalar and memory integration is in progress.** The
+   [out-of-order build](ooo.f) runs a mixed program on the local four- and
+   six-wide host. The shared translation, PMP, trap and CSR paths now handle
+   vector operations. The [execution contract](contract.md) includes the
+   memory modes, fractional groups and write-bank arbitration. The next
+   integration work is to exercise active scalar replay, warm reset, snoops
+   and competing translation traffic, then add read-port limits and safe
+   producer-to-consumer forwarding.
+3. **Architectural qualification** requires the remaining selected V
+   instructions, FP results and accrued flags, independent ISA differential
+   testing, inherited suites, Linux context switches and performance
+   experiments. The [stage requirements](verification.md) remain the
+   graduation gate. See [measured results](validation.md) for current scope.

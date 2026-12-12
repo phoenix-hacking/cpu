@@ -5,26 +5,290 @@
     {
       "id": "CPU16-V001",
       "title": "Generate supported and unsupported vtype/AVL settings including zero and boundary lengths.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "source",
-          "path": "cores/cpu16/verification.md",
-          "detail": "Independent configuration model checks vl selection constraints, vill handling, and legal register-group alignment."
+          "kind": "coverage",
+          "path": "cores/cpu16/verification/configuration-results.json",
+          "detail": "Independent SystemVerilog configuration and alignment audit for both VLENs. Every encoded type group requires all six AVL boundary positions and six reserved-bit controls. The coverage verifier checks all twelve observations for each group."
         },
         {
           "kind": "source",
-          "path": "cores/cpu16/validation.md",
-          "detail": "Partial standalone results and exclusions."
+          "path": "cores/cpu16/tb/cpu16_geometry_tb.sv",
+          "detail": "Deterministic enumeration of all immediate encodings, current and requested keep-vl pairs, high reserved bits, arithmetic operand alignment and ordinary memory geometry."
         }
       ],
       "required_interactions": [
         "AVL 0,1,VLMAX-1,VLMAX,VLMAX+1,2VLMAX \u00d7 SEW \u00d7 LMUL \u00d7 supported/illegal."
       ],
-      "open": [
-        "Extend to fractional LMUL, complete reserved encodings and every legal AVL form."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "AVL 0,1,VLMAX-1,VLMAX,VLMAX+1,2VLMAX \u00d7 SEW \u00d7 LMUL \u00d7 supported/illegal.",
+          "path": "cores/cpu16/verification/configuration-results.json",
+          "required_cells": [
+            "vlen128/vsew0/vlmul0",
+            "vlen128/vsew0/vlmul1",
+            "vlen128/vsew0/vlmul2",
+            "vlen128/vsew0/vlmul3",
+            "vlen128/vsew0/vlmul4",
+            "vlen128/vsew0/vlmul5",
+            "vlen128/vsew0/vlmul6",
+            "vlen128/vsew0/vlmul7",
+            "vlen128/vsew1/vlmul0",
+            "vlen128/vsew1/vlmul1",
+            "vlen128/vsew1/vlmul2",
+            "vlen128/vsew1/vlmul3",
+            "vlen128/vsew1/vlmul4",
+            "vlen128/vsew1/vlmul5",
+            "vlen128/vsew1/vlmul6",
+            "vlen128/vsew1/vlmul7",
+            "vlen128/vsew2/vlmul0",
+            "vlen128/vsew2/vlmul1",
+            "vlen128/vsew2/vlmul2",
+            "vlen128/vsew2/vlmul3",
+            "vlen128/vsew2/vlmul4",
+            "vlen128/vsew2/vlmul5",
+            "vlen128/vsew2/vlmul6",
+            "vlen128/vsew2/vlmul7",
+            "vlen128/vsew3/vlmul0",
+            "vlen128/vsew3/vlmul1",
+            "vlen128/vsew3/vlmul2",
+            "vlen128/vsew3/vlmul3",
+            "vlen128/vsew3/vlmul4",
+            "vlen128/vsew3/vlmul5",
+            "vlen128/vsew3/vlmul6",
+            "vlen128/vsew3/vlmul7",
+            "vlen128/vsew4/vlmul0",
+            "vlen128/vsew4/vlmul1",
+            "vlen128/vsew4/vlmul2",
+            "vlen128/vsew4/vlmul3",
+            "vlen128/vsew4/vlmul4",
+            "vlen128/vsew4/vlmul5",
+            "vlen128/vsew4/vlmul6",
+            "vlen128/vsew4/vlmul7",
+            "vlen128/vsew5/vlmul0",
+            "vlen128/vsew5/vlmul1",
+            "vlen128/vsew5/vlmul2",
+            "vlen128/vsew5/vlmul3",
+            "vlen128/vsew5/vlmul4",
+            "vlen128/vsew5/vlmul5",
+            "vlen128/vsew5/vlmul6",
+            "vlen128/vsew5/vlmul7",
+            "vlen128/vsew6/vlmul0",
+            "vlen128/vsew6/vlmul1",
+            "vlen128/vsew6/vlmul2",
+            "vlen128/vsew6/vlmul3",
+            "vlen128/vsew6/vlmul4",
+            "vlen128/vsew6/vlmul5",
+            "vlen128/vsew6/vlmul6",
+            "vlen128/vsew6/vlmul7",
+            "vlen128/vsew7/vlmul0",
+            "vlen128/vsew7/vlmul1",
+            "vlen128/vsew7/vlmul2",
+            "vlen128/vsew7/vlmul3",
+            "vlen128/vsew7/vlmul4",
+            "vlen128/vsew7/vlmul5",
+            "vlen128/vsew7/vlmul6",
+            "vlen128/vsew7/vlmul7",
+            "vlen256/vsew0/vlmul0",
+            "vlen256/vsew0/vlmul1",
+            "vlen256/vsew0/vlmul2",
+            "vlen256/vsew0/vlmul3",
+            "vlen256/vsew0/vlmul4",
+            "vlen256/vsew0/vlmul5",
+            "vlen256/vsew0/vlmul6",
+            "vlen256/vsew0/vlmul7",
+            "vlen256/vsew1/vlmul0",
+            "vlen256/vsew1/vlmul1",
+            "vlen256/vsew1/vlmul2",
+            "vlen256/vsew1/vlmul3",
+            "vlen256/vsew1/vlmul4",
+            "vlen256/vsew1/vlmul5",
+            "vlen256/vsew1/vlmul6",
+            "vlen256/vsew1/vlmul7",
+            "vlen256/vsew2/vlmul0",
+            "vlen256/vsew2/vlmul1",
+            "vlen256/vsew2/vlmul2",
+            "vlen256/vsew2/vlmul3",
+            "vlen256/vsew2/vlmul4",
+            "vlen256/vsew2/vlmul5",
+            "vlen256/vsew2/vlmul6",
+            "vlen256/vsew2/vlmul7",
+            "vlen256/vsew3/vlmul0",
+            "vlen256/vsew3/vlmul1",
+            "vlen256/vsew3/vlmul2",
+            "vlen256/vsew3/vlmul3",
+            "vlen256/vsew3/vlmul4",
+            "vlen256/vsew3/vlmul5",
+            "vlen256/vsew3/vlmul6",
+            "vlen256/vsew3/vlmul7",
+            "vlen256/vsew4/vlmul0",
+            "vlen256/vsew4/vlmul1",
+            "vlen256/vsew4/vlmul2",
+            "vlen256/vsew4/vlmul3",
+            "vlen256/vsew4/vlmul4",
+            "vlen256/vsew4/vlmul5",
+            "vlen256/vsew4/vlmul6",
+            "vlen256/vsew4/vlmul7",
+            "vlen256/vsew5/vlmul0",
+            "vlen256/vsew5/vlmul1",
+            "vlen256/vsew5/vlmul2",
+            "vlen256/vsew5/vlmul3",
+            "vlen256/vsew5/vlmul4",
+            "vlen256/vsew5/vlmul5",
+            "vlen256/vsew5/vlmul6",
+            "vlen256/vsew5/vlmul7",
+            "vlen256/vsew6/vlmul0",
+            "vlen256/vsew6/vlmul1",
+            "vlen256/vsew6/vlmul2",
+            "vlen256/vsew6/vlmul3",
+            "vlen256/vsew6/vlmul4",
+            "vlen256/vsew6/vlmul5",
+            "vlen256/vsew6/vlmul6",
+            "vlen256/vsew6/vlmul7",
+            "vlen256/vsew7/vlmul0",
+            "vlen256/vsew7/vlmul1",
+            "vlen256/vsew7/vlmul2",
+            "vlen256/vsew7/vlmul3",
+            "vlen256/vsew7/vlmul4",
+            "vlen256/vsew7/vlmul5",
+            "vlen256/vsew7/vlmul6",
+            "vlen256/vsew7/vlmul7"
+          ],
+          "hit_cells": [
+            "vlen128/vsew0/vlmul0",
+            "vlen128/vsew0/vlmul1",
+            "vlen128/vsew0/vlmul2",
+            "vlen128/vsew0/vlmul3",
+            "vlen128/vsew0/vlmul4",
+            "vlen128/vsew0/vlmul5",
+            "vlen128/vsew0/vlmul6",
+            "vlen128/vsew0/vlmul7",
+            "vlen128/vsew1/vlmul0",
+            "vlen128/vsew1/vlmul1",
+            "vlen128/vsew1/vlmul2",
+            "vlen128/vsew1/vlmul3",
+            "vlen128/vsew1/vlmul4",
+            "vlen128/vsew1/vlmul5",
+            "vlen128/vsew1/vlmul6",
+            "vlen128/vsew1/vlmul7",
+            "vlen128/vsew2/vlmul0",
+            "vlen128/vsew2/vlmul1",
+            "vlen128/vsew2/vlmul2",
+            "vlen128/vsew2/vlmul3",
+            "vlen128/vsew2/vlmul4",
+            "vlen128/vsew2/vlmul5",
+            "vlen128/vsew2/vlmul6",
+            "vlen128/vsew2/vlmul7",
+            "vlen128/vsew3/vlmul0",
+            "vlen128/vsew3/vlmul1",
+            "vlen128/vsew3/vlmul2",
+            "vlen128/vsew3/vlmul3",
+            "vlen128/vsew3/vlmul4",
+            "vlen128/vsew3/vlmul5",
+            "vlen128/vsew3/vlmul6",
+            "vlen128/vsew3/vlmul7",
+            "vlen128/vsew4/vlmul0",
+            "vlen128/vsew4/vlmul1",
+            "vlen128/vsew4/vlmul2",
+            "vlen128/vsew4/vlmul3",
+            "vlen128/vsew4/vlmul4",
+            "vlen128/vsew4/vlmul5",
+            "vlen128/vsew4/vlmul6",
+            "vlen128/vsew4/vlmul7",
+            "vlen128/vsew5/vlmul0",
+            "vlen128/vsew5/vlmul1",
+            "vlen128/vsew5/vlmul2",
+            "vlen128/vsew5/vlmul3",
+            "vlen128/vsew5/vlmul4",
+            "vlen128/vsew5/vlmul5",
+            "vlen128/vsew5/vlmul6",
+            "vlen128/vsew5/vlmul7",
+            "vlen128/vsew6/vlmul0",
+            "vlen128/vsew6/vlmul1",
+            "vlen128/vsew6/vlmul2",
+            "vlen128/vsew6/vlmul3",
+            "vlen128/vsew6/vlmul4",
+            "vlen128/vsew6/vlmul5",
+            "vlen128/vsew6/vlmul6",
+            "vlen128/vsew6/vlmul7",
+            "vlen128/vsew7/vlmul0",
+            "vlen128/vsew7/vlmul1",
+            "vlen128/vsew7/vlmul2",
+            "vlen128/vsew7/vlmul3",
+            "vlen128/vsew7/vlmul4",
+            "vlen128/vsew7/vlmul5",
+            "vlen128/vsew7/vlmul6",
+            "vlen128/vsew7/vlmul7",
+            "vlen256/vsew0/vlmul0",
+            "vlen256/vsew0/vlmul1",
+            "vlen256/vsew0/vlmul2",
+            "vlen256/vsew0/vlmul3",
+            "vlen256/vsew0/vlmul4",
+            "vlen256/vsew0/vlmul5",
+            "vlen256/vsew0/vlmul6",
+            "vlen256/vsew0/vlmul7",
+            "vlen256/vsew1/vlmul0",
+            "vlen256/vsew1/vlmul1",
+            "vlen256/vsew1/vlmul2",
+            "vlen256/vsew1/vlmul3",
+            "vlen256/vsew1/vlmul4",
+            "vlen256/vsew1/vlmul5",
+            "vlen256/vsew1/vlmul6",
+            "vlen256/vsew1/vlmul7",
+            "vlen256/vsew2/vlmul0",
+            "vlen256/vsew2/vlmul1",
+            "vlen256/vsew2/vlmul2",
+            "vlen256/vsew2/vlmul3",
+            "vlen256/vsew2/vlmul4",
+            "vlen256/vsew2/vlmul5",
+            "vlen256/vsew2/vlmul6",
+            "vlen256/vsew2/vlmul7",
+            "vlen256/vsew3/vlmul0",
+            "vlen256/vsew3/vlmul1",
+            "vlen256/vsew3/vlmul2",
+            "vlen256/vsew3/vlmul3",
+            "vlen256/vsew3/vlmul4",
+            "vlen256/vsew3/vlmul5",
+            "vlen256/vsew3/vlmul6",
+            "vlen256/vsew3/vlmul7",
+            "vlen256/vsew4/vlmul0",
+            "vlen256/vsew4/vlmul1",
+            "vlen256/vsew4/vlmul2",
+            "vlen256/vsew4/vlmul3",
+            "vlen256/vsew4/vlmul4",
+            "vlen256/vsew4/vlmul5",
+            "vlen256/vsew4/vlmul6",
+            "vlen256/vsew4/vlmul7",
+            "vlen256/vsew5/vlmul0",
+            "vlen256/vsew5/vlmul1",
+            "vlen256/vsew5/vlmul2",
+            "vlen256/vsew5/vlmul3",
+            "vlen256/vsew5/vlmul4",
+            "vlen256/vsew5/vlmul5",
+            "vlen256/vsew5/vlmul6",
+            "vlen256/vsew5/vlmul7",
+            "vlen256/vsew6/vlmul0",
+            "vlen256/vsew6/vlmul1",
+            "vlen256/vsew6/vlmul2",
+            "vlen256/vsew6/vlmul3",
+            "vlen256/vsew6/vlmul4",
+            "vlen256/vsew6/vlmul5",
+            "vlen256/vsew6/vlmul6",
+            "vlen256/vsew6/vlmul7",
+            "vlen256/vsew7/vlmul0",
+            "vlen256/vsew7/vlmul1",
+            "vlen256/vsew7/vlmul2",
+            "vlen256/vsew7/vlmul3",
+            "vlen256/vsew7/vlmul4",
+            "vlen256/vsew7/vlmul5",
+            "vlen256/vsew7/vlmul6",
+            "vlen256/vsew7/vlmul7"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU16-V002",
@@ -59,13 +323,18 @@
           "kind": "source",
           "path": "cores/cpu16/verification.md",
           "detail": "Result scoreboard and bank exclusivity assertions detect dropped/duplicated writes; physical scheduling must not alter semantics."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification/matrix.py",
+          "detail": "Compare four-lane traces using one, two and four write banks. A dropped conflicting suffix fails store readback."
         }
       ],
       "required_interactions": [
         "One/two/all lane conflicts \u00d7 read/write \u00d7 widening operation \u00d7 backpressure."
       ],
       "open": [
-        "Implement bank arbitration and inject read/write conflicts under backpressure."
+        "Cover limited read ports, widening traffic, randomized bank pressure and per-port assertions."
       ],
       "inapplicability_reason": null
     },
@@ -83,13 +352,18 @@
           "kind": "source",
           "path": "cores/cpu16/validation.md",
           "detail": "Partial standalone results and exclusions."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/tb/cpu16_ooo_tb.sv",
+          "detail": "The integrated host checks precise Sv39 load page fault at element 3 and store access fault at element 2, handler PC, cause, tval, vstart and ordered restart."
         }
       ],
       "required_interactions": [
         "Fault index first/middle/last \u00d7 permission/page/access fault \u00d7 mask enabled/disabled \u00d7 restart."
       ],
       "open": [
-        "Repeat the restart matrix through real translation and protection with younger scalar retirement blocked."
+        "Extend integrated translation and PMP faults to each active element, masked accesses and the full fault cross."
       ],
       "inapplicability_reason": null
     },
@@ -107,13 +381,18 @@
           "kind": "source",
           "path": "cores/cpu16/validation.md",
           "detail": "Partial standalone results and exclusions."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/tb/cpu16_test_pkg.sv",
+          "detail": "Mixed-width, segment, stride, indexed, alias, mask and fault-only-first command tests with field identity and byte readback."
         }
       ],
       "required_interactions": [
         "Access class \u00d7 positive/negative/zero stride \u00d7 cache/page crossing \u00d7 aliasing \u00d7 legal mask."
       ],
       "open": [
-        "Add mixed EEW, segments, fault-only-first, aliasing and byte-level coherence checks."
+        "Exercise the complete access, stride, alias, crossing and mask interaction with a coherent memory provider and peer traffic."
       ],
       "inapplicability_reason": null
     },
@@ -150,13 +429,18 @@
           "kind": "source",
           "path": "cores/cpu16/validation.md",
           "detail": "Partial standalone results and exclusions."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/tb/cpu16_test_pkg.sv",
+          "detail": "All eight integer reductions and vcompress.vm are checked alongside slides and gathers."
         }
       ],
       "required_interactions": [
         "Lane-boundary crossing \u00d7 vl short/full \u00d7 destination overlap \u00d7 all-zero mask."
       ],
       "open": [
-        "Add compress, wider permutation and reduction classes, and exhaustive destination overlap checks."
+        "Complete destination overlap and short/full length crosses, wider permutation forms and floating-point ordered and unordered reductions."
       ],
       "inapplicability_reason": null
     },
@@ -188,13 +472,18 @@
           "kind": "source",
           "path": "cores/cpu16/verification.md",
           "detail": "Saved-state reference and privilege model check complete restoration and absence of previous-context observations."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/tb/cpu16_ooo_tb.sv",
+          "detail": "Host program checks VS off, initial and dirty, scalar CSR aliases and trap handler state. Standalone sequences transfer all 32 registers through persistent memory."
         }
       ],
       "required_interactions": [
         "Clean/dirty/off state \u00d7 interrupt/trap/yield \u00d7 nonzero vstart \u00d7 different configuration."
       ],
       "open": [
-        "Add architectural vector status, CSR and OS context preservation under interrupts."
+        "Switch two complete software contexts under interrupt, trap and yield, including clean VS, with Linux workloads and isolation checks."
       ],
       "inapplicability_reason": null
     },
@@ -212,13 +501,18 @@
           "kind": "source",
           "path": "cores/cpu16/validation.md",
           "detail": "Partial standalone results and exclusions."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/tb/cpu16_if.sv",
+          "detail": "Persistent byte memory and wrong-field replies cover outstanding segmented requests across reset."
         }
       ],
       "required_interactions": [
         "Reset at every sequencer state \u00d7 outstanding element count \u00d7 response after reset."
       ],
       "open": [
-        "Cover every reset state including return and retirement stalls with a persistent memory provider."
+        "Check reset during all sequencer states, integrated warm-reset draining, completion stalls and reissue."
       ],
       "inapplicability_reason": null
     },
@@ -231,13 +525,18 @@
           "kind": "source",
           "path": "cores/cpu16/verification.md",
           "detail": "No-deadlock obligations require fair downstream service; reservations protect demand/probe progress."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/rtl/scalar/cpu16_service.sv",
+          "detail": "Vector requests use shared translation, protection and physical transport with serialized scalar retirement."
         }
       ],
       "required_interactions": [
         "Queue empty/full \u00d7 scalar/vector request \u00d7 probe/PTW arbitration; bounded progress witnesses."
       ],
       "open": [
-        "Integrate shared scalar memory, probes and page-table service with bounded progress checks."
+        "Bound progress under simultaneous scalar, vector, page-table and coherence pressure."
       ],
       "inapplicability_reason": null
     },
@@ -255,13 +554,18 @@
           "kind": "source",
           "path": "cores/cpu16/validation.md",
           "detail": "Partial standalone results and exclusions."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification/mutations.py",
+          "detail": "Ten independent corruptions include field identity, vector-length trimming, write-bank retry and compression."
         }
       ],
       "required_interactions": [
         "All mutation classes detected; cross-configuration architectural traces agree for shared supported programs."
       ],
       "open": [
-        "Add vector FP flag mutations and complete checker negatives after scalar integration."
+        "Add FP flag-gate and integrated host mutations and expand differential program coverage."
       ],
       "inapplicability_reason": null
     },

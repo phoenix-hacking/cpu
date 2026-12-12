@@ -70,6 +70,33 @@ package cpu16_uvm_pkg;
     reference model;
     bit [63:0] shapes;
     bit [15:0] positions;
+    bit [127:0] addresses;
+    bit [15:0] widths, first_faults;
+    bit [7:0] reductions;
+    bit [3:0] compressed;
+    covergroup accesses with function sample(bit wr, bit [1:0] mop, bit [2:0] nf, bit vm);
+      operation: coverpoint wr { bins direction[] = {[0:1]}; }
+      addressing: coverpoint mop { bins modes[] = {[0:3]}; }
+      segment: coverpoint nf { bins fields[] = {[0:7]}; }
+      masking: coverpoint vm { bins enabled[] = {[0:1]}; }
+      memory_cross: cross operation, addressing, segment, masking;
+    endgroup
+    covergroup geometry with function sample(bit [1:0] sew, bit [1:0] eew);
+      base_width: coverpoint sew { bins sizes[] = {[0:3]}; }
+      encoded_width: coverpoint eew { bins sizes[] = {[0:3]}; }
+      width_cross: cross base_width, encoded_width;
+    endgroup
+    covergroup fault_first with function sample(bit trap, bit [2:0] nf);
+      result_kind: coverpoint trap { bins trim={0}; bins exception={1}; }
+      field_count: coverpoint nf { bins sizes[] = {[0:7]}; }
+      ff_cross: cross result_kind, field_count;
+    endgroup
+    covergroup integer_reduce with function sample(bit [2:0] fn);
+      reduction_op: coverpoint fn { bins operations[] = {[0:7]}; }
+    endgroup
+    covergroup integer_pack with function sample(bit [1:0] sew);
+      compress_width: coverpoint sew { bins sizes[] = {[0:3]}; }
+    endgroup
     covergroup vec_shape with function sample(bit [1:0] sew, bit [1:0] group, bit [1:0] policy);
       element_width: coverpoint sew { bins sizes[] = {[0:3]}; }
       register_group: coverpoint group { bins groups[] = {[0:3]}; }
@@ -83,13 +110,42 @@ package cpu16_uvm_pkg;
     endgroup
     function new(string name, uvm_component parent);
       super.new(name,parent);
+      accesses = new();
+      geometry = new();
+      fault_first = new();
+      integer_reduce = new();
+      integer_pack = new();
       vec_shape = new();
       exception_path = new();
     endfunction
     function void write(vector_sample t);
       sample_t s;
+      logic [31:0] raw;
       s = t.pins;
+      raw = s.step.cmd.insn;
       model.tick(s);
+      // Count only accepted ordinary transfers. Whole register and packed
+      // mask transfers do not have segment semantics.
+      if (s.request && (raw[27:26]!=0 || raw[24:20]==0)) begin
+        accesses.sample(s.req.write,raw[27:26],raw[31:29],raw[25]);
+        addresses[{s.req.write,raw[27:26],raw[31:29],raw[25]}] = 1;
+        geometry.sample(s.vtype[4:3],raw[13:12]);
+        widths[{s.vtype[4:3],raw[13:12]}] = 1;
+      end
+      if (s.complete && raw[6:0]==7'h07 && raw[27:26]==0 &&
+          raw[24:20]==16 && s.step.fault!=0 && !s.step.illegal) begin
+        fault_first.sample(s.done.trap,raw[31:29]);
+        first_faults[{s.done.trap,raw[31:29]}] = 1;
+      end
+      if (s.complete && !s.done.trap && raw[6:0]==7'h57 && raw[14:12]==2 && s.vl!=0) begin
+        if (raw[31:26]==23) begin
+          integer_pack.sample(s.vtype[4:3]);
+          compressed[s.vtype[4:3]]=1;
+        end else if (raw[31:29]==0) begin
+          integer_reduce.sample(raw[28:26]);
+          reductions[raw[28:26]]=1;
+        end
+      end
       if (s.complete && !s.done.trap && s.step.cmd.insn[6:0]==7'h57 &&
           s.step.cmd.insn[14:12]==0 && !s.step.cmd.insn[25] && s.vl!=0) begin
         vec_shape.sample(s.vtype[4:3],s.vtype[1:0],s.vtype[7:6]);
@@ -136,7 +192,10 @@ package cpu16_uvm_pkg;
       scoreboard.model.finish(seq.plan.items.size());
       if (!(&scoreboard.shapes) || !(&scoreboard.positions))
         `uvm_fatal("COVERAGE","Missing active shape or restart position")
-      `uvm_info("CPU16_UVM_PASS","64 masked configurations and 16 fault positions checked",UVM_NONE)
+      if (!(&scoreboard.addresses) || !(&scoreboard.widths) || !(&scoreboard.first_faults) ||
+          !(&scoreboard.reductions) || !(&scoreboard.compressed))
+        `uvm_fatal("COVERAGE","Missing memory, fault-only-first, reduction or compression bin")
+      `uvm_info("CPU16_UVM_PASS","Checked 64 shapes, 16 restarts, 128 accesses, 16 widths, 16 FF outcomes, 8 reductions and 4 compression widths",UVM_NONE)
       phase.drop_objection(this);
     endtask
   endclass

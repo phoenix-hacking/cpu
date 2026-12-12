@@ -11,7 +11,9 @@ module cpu15_policy_prediction_control #(
   input cpu08_pkg::result_t memory_result_i,
   input logic memory_result_accepted_i,
   input logic order_valid_i,order_ok_i,input logic[63:0] order_token_i,
-  input logic recover_valid_i,recover_inclusive_i,
+  input logic recover_valid_i,recover_inclusive_i,repair_ack_i,
+  output logic repair_value_safe_o,
+  output logic[63:0] repair_actual_o,
   input logic[63:0] recover_token_i,recover_pc_i,
   input cpu05_pkg::retire_t retire_i[WIDTH],input logic[63:0] retire_token_i[WIDTH],
   input cpu15_integration_pkg::training_observation_t training_i,
@@ -103,8 +105,11 @@ module cpu15_policy_prediction_control #(
   // Acknowledge only the actual accepted matching inclusive redirect.
   assign replay_valid_o=active_q&&tracker_replay_valid;
   assign replay_token_o=replay_owner.token;assign replay_pc_o=tracker_replay_pc;
-  assign tracker_replay_ready=replay_valid_o&&recover_valid_i&&recover_inclusive_i&&
-    recover_token_i==replay_owner.token&&recover_pc_i==tracker_replay_pc;
+  assign tracker_replay_ready=replay_valid_o&&(repair_ack_i||(recover_valid_i&&recover_inclusive_i&&
+    recover_token_i==replay_owner.token&&recover_pc_i==tracker_replay_pc));
+  assign repair_actual_o=actual_q;
+  assign repair_value_safe_o=active_q&&replay_reason==2'd1&&actual_seen_q&&!actual_match_q&&!actual_fault_q&&
+    !order_failure&&((order_seen_q&&order_legal_q)||(order_valid_i&&order_ok_i&&order_token_i==owner_q.token));
   always_comb begin
     value_offer_o='0;
     value_offer_o.valid=active_q&&enable_i&&!cancel_pending_q&&
@@ -195,7 +200,7 @@ module cpu15_policy_prediction_control #(
         if(!tracker_replay_ready)cancel_pending_q<=1;
       end
       if(tracker_replay_ready)begin
-        active_q<=0;retry_pending_q<=1;retry_bound_q<=0;
+        active_q<=0;retry_pending_q<=!repair_ack_i;retry_bound_q<=0;
         retry_pc_q<=pc_q;retry_token_q<=0;replays_q<=replays_q+1;
       end
       if(retry_bind)begin retry_bound_q<=1;retry_token_q<=head_i.owner.token;end

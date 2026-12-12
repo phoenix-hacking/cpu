@@ -18,6 +18,8 @@ make isolated-uvm CPU=14
 
 The [build and verification guide](docs/standalone.md) covers detached builds, CPU14's additional whole-core campaign, checked negative tests, coverage and the limits of RTL validation. [CPU15](cores/cpu15/README.md) is under development. The current independent-build contract covers the first fourteen stages.
 
+[Independent verification results](verification/standalone/README.md) include 2,450 positive UVM outcomes, 150 expected checker rejections and the per-stage coverage and open requirement counts.
+
 ## Earlier validation records
 
 The table summarizes earlier milestones. It predates the independent source trees and revised interrupt, retirement and cache logic. Re-run qualification against the selected revision before relying on any earlier result.

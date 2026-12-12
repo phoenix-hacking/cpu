@@ -1,5 +1,7 @@
 # Verification assets
 
+[CPU1–14 standalone results and open requirements](standalone/README.md)
+
 - [Methodology and closure rules](../docs/verification.md)
 - [UVM component guide](../docs/uvm.md)
 - [Reproduction and toolchain](../docs/toolchain.md)

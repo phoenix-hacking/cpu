@@ -38,6 +38,7 @@ make flat-check
 make hardware-check CPU=12
 make queue-check CPU=14
 make boundary CPU=12
+make byte-memory CPU=1
 make hardware-boundary CPU=14
 make csr-mutation CPU=11
 make isolated-uvm CPU=12 JOBS=2 UVM_WORKERS=2
@@ -82,5 +83,7 @@ An accepted byte store invalidates a cache line before it can issue to lower mem
 The CSR mutation target compiles a temporary copy of the selected unit. It first demands the unchanged positive count. It then injects loss of a hidden supervisor pending bit, external interrupt latching, and reversed interrupt destination priority separately. The expected checker name, failure site and exit code must match. An unrelated simulator failure fails the target.
 
 ## Evidence scope
+
+The [standalone verification report](../verification/standalone/README.md) links the run and coverage ledgers, individual requirement lists and source digests.
 
 The original [qualification records](https://github.com/phoenix-hacking/cpu/tree/b64d6ae5ab20c12dcd6955838c483800170dd9df) refer to earlier file trees. Their formal results and coverage hashes cannot be transferred to this revision. The isolated suite measures functional covergroups. The canonical regression and qualification targets retain their additional code coverage, mutation, matrix and formal obligations. None of these finite checks provides physical signoff. Memory implementation, multiport resource costs, reset distribution, timing, CDC/RDC, four-state simulation and physical verification remain separate work.

@@ -195,6 +195,14 @@ boundary hardware-boundary: guard
 csr-mutation: guard
 	python3 tools/check-csr-mutations.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)' --jobs $(JOBS)
 
+ifeq ($(CPU_NUMBER),1)
+.PHONY: byte-memory
+byte-memory: guard
+	python3 cores/cpu01/verification/byte-memory.py --verilator '$(VERILATOR)' --jobs $(JOBS)
+
+regress: byte-memory
+endif
+
 ifneq ($(filter 5 11,$(CPU_NUMBER)),)
 regress: csr-mutation
 endif

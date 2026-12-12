@@ -1,0 +1,58 @@
+{
+  "candidate_commit": "6468285166334f80b05d4eead917baf05ac46f52",
+  "simulator_sha256": "3aa3f6a67eecd4cf938becf887d0f78a3deb5f9cea2d3aa3962d36a9f459aa66",
+  "software_sha256": {
+    "firmware_payload": "01fbcdeadc93b51799a12aa51ce2c80b505205b41bc87db406dce9d57b525835",
+    "board_dtb": "24b8f207d4e5ad5ccf16ad5e95550fee2bde1b1a30d2f56ea5042c00d8b3b3b6",
+    "linked_linux": "6243e24081898bf585e55a1891d789078d430b470d79f254398b9c3e8bc82184",
+    "linux_image": "1af0b419b944c29ed7931372836f6373162d7b95315215109196ab59f6ead41d"
+  },
+  "candidate_checkpoint_observer_sha256": "3539b3276b532170c846614c77ab6c495801d58efe3b984300411b842c4bc416",
+  "scope": "Actual default CPU15 release candidate: two physical harts executing Linux kernel in S/Sv39; zero userspace/init at these observations.",
+  "inventory_only_audit_commit": "8ddb73226cedc50bab08d0a85b3ae67ddfb72004",
+  "previous_boot_hart_receipt_sha256": "b233e120d113bef5ecb3b1dce0f3cf63ba5e249db84c53aa93e7161c6647a808",
+  "observations_sha256": "ca59f8ea4b2ce679b1784c4ed4e63534d1179d362aeadc27d3b18e7e5ee228c4",
+  "observations": [
+    {
+      "cycle": 77000000,
+      "privilege": "3/1",
+      "satp_mode": "0/8",
+      "supervisor_retirements": [
+        0,
+        3880533
+      ],
+      "last_pc": [
+        "0x8000fbce",
+        "0xffffffff8002e400"
+      ]
+    },
+    {
+      "cycle": 77500000,
+      "privilege": "1/1",
+      "satp_mode": "8/8",
+      "supervisor_retirements": [
+        5760,
+        3892589
+      ],
+      "last_pc": [
+        "0xffffffff80049f90",
+        "0xffffffff801ceadc"
+      ],
+      "secondary_pc_symbol": "enable_percpu_irq"
+    },
+    {
+      "cycle": 77750000,
+      "privilege": "1/1",
+      "satp_mode": "8/8",
+      "supervisor_retirements": [
+        12498,
+        3897025
+      ],
+      "last_pc": [
+        "0xffffffff801ceadc",
+        "0xffffffff8002c71a"
+      ],
+      "secondary_pc_symbol": "arch_cpu_idle"
+    }
+  ]
+}

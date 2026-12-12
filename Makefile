@@ -62,6 +62,7 @@ help:
 	@echo 'make coverage CPU=2     Merge successful UVM coverage and annotate source'
 	@echo 'make report CPU=2       Record checked results and source/log hashes'
 	@echo 'make wave3 CPU=16       Run CPU16 programs, memory, contention, permutations, masks, FP and resets'
+	@echo 'make banks-sweep CPU=16     Check vector writes across nine lane and bank layouts'
 	@echo 'make traffic-sweep CPU=16   Check vector memory, peer accesses and snoop replay'
 	@echo 'make pressure-sweep CPU=16  Run the shared-port two-hart workload'
 	@echo 'make workloads CPU=16   Run six vector kernels and the scalar checksum'
@@ -121,9 +122,9 @@ boundary:
 	$(STAGE_MAKE) store-guard rob-proof local-fallback
 else
 CPU16_PROGRAMS := cores/cpu16/verification/programs
-CPU16_SWEEPS := mask-sweep reset-sweep restart-sweep context-sweep workloads permute-sweep traffic-sweep pressure-sweep
+CPU16_SWEEPS := mask-sweep reset-sweep restart-sweep context-sweep workloads permute-sweep traffic-sweep pressure-sweep banks-sweep
 .PHONY: cpu16-configuration-report wave3 wave3-check $(CPU16_SWEEPS)
-traffic-sweep pressure-sweep:
+traffic-sweep pressure-sweep banks-sweep:
 	python3 cores/cpu16/verification/memory/run.py run --suite $(@:-sweep=) --verilator '$(VERILATOR)' --jobs $(JOBS)
 restart-sweep context-sweep workloads:
 	python3 $(CPU16_PROGRAMS)/run.py run --test $(@:-sweep=) --verilator '$(VERILATOR)' --jobs $(JOBS)

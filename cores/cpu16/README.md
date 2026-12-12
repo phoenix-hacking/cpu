@@ -13,6 +13,7 @@ make workloads CPU=16
 make restart-sweep CPU=16
 make context-sweep CPU=16
 make permute-sweep CPU=16
+make banks-sweep CPU=16
 make traffic-sweep CPU=16
 make pressure-sweep CPU=16
 make wave3 CPU=16 JOBS=2
@@ -39,6 +40,8 @@ Try `make restart-sweep CPU=16` to see what survives a fault. The
 repairing the mapping or access rights. The [context program](tb/cpu16_context_tb.sv)
 also preserves nonzero `vstart`, this time across two supervisor contexts.
 
+Use `make banks-sweep CPU=16` to compare the same randomized instructions
+on [nine register-file layouts](validation.md#register-bank-pressure).
 Run `make traffic-sweep CPU=16` to inspect how a snoop forces a load
 to replay while its old response is in flight. In
 `make pressure-sweep CPU=16`, [two harts](tb/cpu16_pressure_tb.sv)

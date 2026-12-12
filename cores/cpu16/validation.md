@@ -389,6 +389,47 @@ schedule includes random stalls, configuration cases, readback and a
 serial memory interface. These figures measure this regression only.
 The two-lane VLEN 256 synthesis-view simulation also matches both seeds.
 
+## Register bank pressure
+
+The [bank bench](tb/cpu16_banks_tb.sv) runs the same instructions on nine
+instances with VLEN 256, LMUL 2 and all combinations of one, two and four
+lanes and write banks. Each geometry runs 1,280 trials per seed. Four
+element widths, five instructions and four predicate patterns give 80
+groups of 16 trials. Instructions include add, subtract, XOR, indexed
+gather and scalar slide-down. Trials vary the data, indices, destination
+aliasing where allowed, `vl`, `vstart` and stalls. The mask patterns
+are unmasked, all off, alternating and seeded random.
+
+An unbanked register image supplies expected operands and results. On
+each compute beat the checker counts distinct destination words per bank
+to find the longest legal prefix. It checks the retry index, each row,
+all byte enables and the enabled data. It compares all 128 register
+words after each beat, rejects duplicate or missing element writes,
+checks that completion stalls cause no writes and reads back the full
+destination group through eight 64-bit stores. Five controls corrupt
+the observed byte mask, row, progress, input data or stalled write.
+
+All 23,040 [trial executions](verification/banks/results.json) passed.
+The nine configurations produced identical destination digests within
+each seed. Each pair of counts below gives seeds 1 and 42 respectively.
+Beats count compute cycles only. A conflict forces the unissued suffix
+to retry. Multiple elements in one word can share a write.
+
+| Lanes | Banks | Compute beats | Conflicting beats | Most active lanes deferred together | Peak source words per bank |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1, 2 or 4 | 14,046 / 13,404 | 0 / 0 | 0 | 2 |
+| 2 | 1 | 7,530 / 7,192 | 323 / 316 | 1 | 4 |
+| 2 | 2 or 4 | 7,370 / 7,037 | 0 / 0 | 0 | 3 |
+| 4 | 1 | 4,545 / 4,389 | 922 / 943 | 3 | 8 |
+| 4 | 2 | 4,078 / 3,919 | 180 / 205 | 2 | 5 |
+| 4 | 4 | 3,965 / 3,800 | 0 / 0 | 0 | 3 |
+
+At four lanes, four banks saved 580 and 589 compute beats compared
+with one bank. The peak read count measures distinct vector source
+words requested by active candidate lanes before write arbitration.
+It excludes mask and scalar reads. V003 remains open for limited read
+ports and widening instructions. Both can change this schedule.
+
 ## UVM and checker coverage
 
 The UVM driver and passive monitor run the same command plan and
@@ -434,7 +475,7 @@ digests. The [configuration record](verification/configuration-results.json)
 has its own source and interaction checks. The main record contains 24
 runs, comprising 16 lane and bank runs, two synthesis-view simulations,
 two UVM runs and four integrated programs. The separate decoder audit,
-programs, memory, contention, permutations, masks, FP, reset and negative tests fall outside
+programs, memory, contention, bank pressure, permutations, masks, FP, reset and negative tests fall outside
 that count.
 
 ```sh
@@ -446,14 +487,15 @@ make regress CPU=16 JOBS=2
 make report CPU=16
 ```
 
-Use `make wave3 CPU=16` to refresh the program, memory, contention, permutation, mask, FP
-and reset records. `make wave3-check CPU=16` validates those records offline.
+Use `make wave3 CPU=16` to refresh the program, memory, contention, bank,
+permutation, mask, FP and reset records. `make wave3-check CPU=16`
+validates those records offline.
 Run the full regression to include the integrated arithmetic program,
 UVM, the integer sweep and the other ten mutations.
 
 The focused root targets are `make workloads CPU=16`,
 `make context-sweep CPU=16`, `make restart-sweep CPU=16`,
-`make traffic-sweep CPU=16`, `make pressure-sweep CPU=16` and
+`make banks-sweep CPU=16`, `make traffic-sweep CPU=16`, `make pressure-sweep CPU=16` and
 `make permute-sweep CPU=16`. The [program runner](verification/programs/run.py)
 checks the elaboration manifest and log timestamps at collection. The
 offline checks compare source hashes and require the full inventory of

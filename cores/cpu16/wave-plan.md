@@ -12,7 +12,9 @@
    The [peer tests](tb/cpu16_peer_tb.sv) check scalar replay on snoops.
    The [shared-port workload](validation.md#two-hart-contention) checks
    forward progress with competing translations and DMA traffic under
-   bounded arbitration. Remaining work includes read-port limits,
+   bounded arbitration. The [bank sweep](tb/cpu16_banks_tb.sv) checks
+   write scheduling and measures simultaneous operand demand across
+   nine configurations. Remaining work includes read-port limits,
    widening and safe producer-to-consumer forwarding.
 3. **Architectural qualification is in progress.** The arithmetic
    [tests](validation.md) exercise mask policy, destination aliasing,

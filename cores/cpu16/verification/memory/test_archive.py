@@ -93,5 +93,48 @@ class PressureTests(unittest.TestCase):
         self.check_invalid('Incorrect coverage record')
 
 
+class BankTests(unittest.TestCase):
+    def setUp(self):
+        self.data = read('banks')
+        self.lines = self.data['runs']['banks/s1']
+        self.index = next(i for i, line in enumerate(self.lines) if 'lanes=4 banks=1' in line)
+
+    def check_invalid(self, cause):
+        with self.assertRaisesRegex(ValueError, cause):
+            run.validate('banks', self.data)
+
+    def corrupt(self, field, value):
+        self.lines[self.index] = re.sub(rf'{field}=[0-9a-f]+', f'{field}={value}',
+                                        self.lines[self.index])
+
+    def test_duplicate_design(self):
+        self.lines[0] = self.lines[1]
+        self.check_invalid('Duplicate bank geometry')
+
+    def test_no_retry(self):
+        self.corrupt('splits', 0)
+        self.check_invalid('Bank conflicts')
+
+    def test_wrong_suffix(self):
+        self.corrupt('blocked', 2)
+        self.check_invalid('Bank conflicts')
+
+    def test_no_merge(self):
+        self.corrupt('merged', 0)
+        self.check_invalid('Bank merging')
+
+    def test_no_stalls(self):
+        self.corrupt('holds', 0)
+        self.check_invalid('Bank activity')
+
+    def test_disagreement(self):
+        self.corrupt('digest', '0000000000000000')
+        self.check_invalid('Inconsistent results')
+
+    def test_missing_trial(self):
+        self.corrupt('cases', 1279)
+        self.check_invalid('Bank geometry')
+
+
 if __name__ == '__main__':
     unittest.main()

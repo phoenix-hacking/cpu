@@ -424,13 +424,23 @@
           "kind": "source",
           "path": "cores/cpu16/verification/matrix.py",
           "detail": "Compare four-lane traces using one, two and four write banks. A dropped conflicting suffix fails store readback."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/tb/cpu16_banks_tb.sv",
+          "detail": "An unbanked scoreboard checks operand data, retry position, bank byte enables, row and payload on all nine geometries, followed by full destination readback."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu16/verification/banks/results.json",
+          "detail": "Two seeds at VLEN 256 with randomized write conflicts, masks, vstart, data, gather indices and stalls. This measures demand on unrestricted read ports. Five negative controls challenge the checker."
         }
       ],
       "required_interactions": [
         "One/two/all lane conflicts \u00d7 read/write \u00d7 widening operation \u00d7 backpressure."
       ],
       "open": [
-        "Cover limited read ports, widening traffic, randomized bank pressure and per-port assertions."
+        "Implement limited read ports and widening operations, then cross their conflicts with write arbitration and stalls. The current bank checks cover same-width arithmetic and permutations."
       ],
       "inapplicability_reason": null
     },

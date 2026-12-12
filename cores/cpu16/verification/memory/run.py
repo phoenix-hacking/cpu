@@ -1,4 +1,4 @@
-"""CPU16 vector memory, coherent peer and two-hart contention evidence."""
+"""CPU16 register banks, vector memory, coherent peer and contention evidence."""
 import argparse
 import hashlib
 import json
@@ -12,13 +12,17 @@ STAGE = HERE.parents[1]
 ROOT = STAGE.parents[1]
 OBJ = STAGE / 'obj_dir'
 BUILDS = {
-    'memory-cross': ('memory_cross', 'rtl.f', 'cross.mk', (42,)),
-    'peer-4': ('peer', 'ooo.f', 'tests.mk', (42,)),
-    'peer-6': ('peer', 'ooo.f', 'tests.mk', (42,)),
-    'pressure': ('pressure', 'ooo.f', 'pressure.mk', (1, 42)),
+    'banks': ('banks', 'rtl.f', 'banks/banks.mk', (1, 42)),
+    'memory-cross': ('memory_cross', 'rtl.f', 'memory/cross.mk', (42,)),
+    'peer-4': ('peer', 'ooo.f', 'memory/tests.mk', (42,)),
+    'peer-6': ('peer', 'ooo.f', 'memory/tests.mk', (42,)),
+    'pressure': ('pressure', 'ooo.f', 'memory/pressure.mk', (1, 42)),
 }
-SUITES = {'traffic': ('memory-cross', 'peer-4', 'peer-6'), 'pressure': ('pressure',)}
+SUITES = {'traffic': ('memory-cross', 'peer-4', 'peer-6'), 'pressure': ('pressure',), 'banks': ('banks',)}
 NEGATIVES = {
+    'banks': {'DROP_BYTE': 'CPU16_BANKS_BYTES', 'BAD_ROW': 'CPU16_BANKS_ROW',
+              'SKIP_RETRY': 'CPU16_BANKS_RETRY', 'BAD_INPUT': 'CPU16_BANKS_OPERAND',
+              'LATE_WRITE': 'CPU16_BANKS_HELD_WRITE'},
     'memory-cross': {'WRONG_TAG': 'CPU16_MEMORY_REPLY', 'CORRUPT_BYTE': 'CPU16_MEMORY_PEER_STORE',
                      'IGNORE_FF': 'CPU16_MEMORY_EXCESS'},
     'peer-4': {'DROP_PROBE': 'CPU16_PEER_STALE_SCALAR', 'CORRUPT_STORE': 'CPU16_PEER_AFTER',
@@ -48,7 +52,7 @@ def inputs(suite):
     files = {Path(__file__).resolve()}
     for name in SUITES[suite]:
         files.update(STAGE / path for path in sources(name))
-        files.add(HERE / BUILDS[name][2])
+        files.add(HERE.parent / BUILDS[name][2])
     return {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in sorted(files)}
 
@@ -72,7 +76,7 @@ def checked_logs(name):
         stat = (STAGE / path).stat()
         require(stamps.get(path) == (stat.st_size, stat.st_mtime_ns), f'Rebuild {name} for {path}')
     built = (folder / 'sim').stat().st_mtime_ns
-    require(built >= (HERE / makefile).stat().st_mtime_ns, f'Outdated recipe {name}')
+    require(built >= (HERE.parent / makefile).stat().st_mtime_ns, f'Outdated recipe {name}')
     for seed in seeds:
         path = folder / f'seed-{seed}.log'
         require(path.stat().st_mtime_ns >= built, f'Rerun {name} seed {seed}')
@@ -215,6 +219,39 @@ def pressure(seed, lines, cells):
         cells[f's{seed}/{source}/{occupancy}/{competitor}'] = count
 
 
+def banks(seed, lines, cells):
+    require(len(lines) == 10, 'Bank inventory')
+    cohort = set()
+    designs = set()
+    for line in lines[:-1]:
+        match = re.fullmatch(
+            rf'CPU16_BANKS_CELL seed={seed} lanes=([124]) banks=([124]) groups=80 cases=1280 '
+            r'beats=(\d+) splits=(\d+) blocked=(\d+) merged=(\d+) reads=(\d+) peak=(\d+) '
+            r'writes=(\d+) holds=(\d+) digest=([0-9a-f]{16})', line)
+        require(match, f'Bank geometry {seed}: {line}')
+        lanes, ports, beats, splits, blocked, merged, reads, peak, writes, holds = map(
+            int, match.groups()[:-1])
+        key = f's{seed}/lanes{lanes}/banks{ports}'
+        require(key not in designs, 'Duplicate bank geometry')
+        designs.add(key)
+        require(0 < writes <= lanes*beats and 0 < reads <= 2*beats*lanes and
+                2 <= peak <= 2*lanes and 0 < holds <= 3*1280, 'Bank activity')
+        require(0 <= merged < writes and (merged > 0) == (lanes > 1), 'Bank merging')
+        require(splits <= beats and (splits > 0) == (lanes > ports) and
+                blocked == max(lanes-ports, 0), 'Bank conflicts')
+        cohort.add((writes, holds, match[11]))
+        cells[key+'/trials'] = 1280
+        cells[key+'/writes'] = writes
+        cells[key+'/peak_reads'] = peak
+        if lanes > 1:
+            cells[key+'/merged'] = merged
+        if lanes > ports:
+            cells[key+'/splits'] = splits
+    require(len(cohort) == 1, 'Inconsistent results across bank geometries')
+    _, _, digest = cohort.pop()
+    require(lines[-1] == f'CPU16_BANKS_PASS configurations=9 digest={digest}', 'Bank signature')
+
+
 def decode(suite, runs):
     expected = {f'{name}/s{seed}' for name in SUITES[suite] for seed in BUILDS[name][3]}
     require(set(runs) == expected, 'Run inventory')
@@ -224,8 +261,9 @@ def decode(suite, runs):
         for width in (4, 6):
             peer(width, runs[f'peer-{width}/s42'], cells)
     else:
+        check = pressure if suite == 'pressure' else banks
         for seed in (1, 42):
-            pressure(seed, runs[f'pressure/s{seed}'], cells)
+            check(seed, runs[f'{suite}/s{seed}'], cells)
     return cells
 
 
@@ -244,6 +282,8 @@ def validate(suite, data):
 
 
 def archive(suite):
+    if suite == 'banks':
+        return HERE.parent / 'banks/results.json'
     return HERE / f'{suite}.json'
 
 
@@ -258,12 +298,12 @@ def main():
         if args.action == 'run':
             for name in SUITES[suite]:
                 makefile = BUILDS[name][2]
-                cmd = ['make', '-f', f'verification/memory/{makefile}',
+                cmd = ['make', '-f', f'verification/{makefile}',
                        f'VERILATOR={args.verilator}', f'JOBS={args.jobs}']
                 if name.startswith('peer-'):
                     cmd += ['peer', f'WIDTH={name[-1]}']
                 else:
-                    cmd.append('cross' if name == 'memory-cross' else 'pressure')
+                    cmd.append('cross' if name == 'memory-cross' else name)
                 subprocess.run(cmd, cwd=STAGE, check=True)
         path = archive(suite)
         if args.action == 'validate':

@@ -4,9 +4,12 @@ This is a read-only audit of Actions archives for exact CPU15 candidate
 6468285166334f80b05d4eead917baf05ac46f52. No tests were rerun.
 
 In CPU13 workflow 48915284140, the ten component jobs passed. Its aggregate
-validation step was **cancelled**. The always-run upload preserved archive
-16598579670, which includes a finite graduation certificate but does not
-change the Actions job's cancellation. In the ZIP, 751 independent
+validation step was **cancelled** at 05:15:06 UTC. The authenticated job
+log had already emitted the finite CPU13 graduation PASS at 04:46:14 UTC
+(751 outcomes, 694 positives, 57 checker negatives). The always-run
+upload preserved archive 16598579670 and the same finite graduation
+certificate. This is evidence of the logged finite gate, not a green
+final Actions job. In the ZIP, 751 independent
 result logs match their run-receipt hashes (694 positive and 57 declared
 checker controls). 139 certificate input digests match the candidate tree;
 two derived reports match the generated copies within the same archive.

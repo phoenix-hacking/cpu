@@ -1,5 +1,9 @@
 # CPU8 — Scoreboard dynamic scheduler
 
+**Independent build** · `make local-lint` · `make local-hardware` · `make local-fast` · `make local-uvm`
+
+[Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
+
 **Status:** executable educational milestone. Read the [implemented contract](verification/contract.md), [test mapping](verification/tests.md) and [source-bound validation](validation.md). Prerequisite: [CPU7](../cpu07/README.md). Next: [CPU9](../cpu09/README.md).
 
 ## Let independent work pass a long operation

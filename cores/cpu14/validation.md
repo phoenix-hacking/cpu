@@ -1,5 +1,7 @@
 # CPU14 finite curriculum qualification
 
+> This record describes the earlier implementation. See [independent builds and verification](../../docs/standalone.md) for the current source sets and reruns.
+
 **CPU14 has passed its declared finite stage contract.** All fourteen original CPU14-V001–V014 requirements and CPU14-G001 are checked. Their wording, interaction products and normative verification plan remain preserved. The [graduation certificate](verification/evidence/qualification/graduation.json) and [requirement ledger](verification/requirements.json) are recomputed from actual source-bound archives.
 
 ## Delivered implementation

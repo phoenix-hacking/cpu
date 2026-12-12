@@ -92,9 +92,13 @@ module cpu14_banked_dcache #(
     end
     if(mem_rsp_valid_i&&mem_rsp_ready_o)begin
       out_d=0;
+`ifndef SYNTHESIS
       assert(mem_rsp_i.token==lower_q.token)else $fatal(1,"CPU11_MSHR_TRANSPORT");
+`endif
       if(out_bypass_q)begin
+`ifndef SYNTHESIS
         assert(!response_valid_d)else $fatal(1,"CPU11_BYPASS_RESPONSE_CAPACITY");
+`endif
         response_valid_d=1;response_d.token=bypass_q.token;response_d.response=mem_rsp_i.response;response_d.response.id=bypass_q.request.id;
         bypass_valid_d=0;bypass_sent_d=0;
       end else begin
@@ -205,17 +209,21 @@ module cpu14_banked_dcache #(
       bank_conflicts_q<=bank_conflicts_q+64'(|denied_bank_o);
       bank_reads_q<=bank_reads_q+64'(|demand_bank_o);
       bank_writes_q<=bank_writes_q+64'(|refill_bank_o);
+`ifndef SYNTHESIS
       for(int b=0;b<DATA_BANKS;b++)
         assert(int'(demand_bank_o[b])+int'(refill_bank_o[b])<=DATA_PORTS)
           else $fatal(1,"CPU14_CACHE_BANK_PORTS");
       assert(!(req_valid_i&&req_ready_o&&(|denied_bank_o)))
         else $fatal(1,"CPU14_CACHE_DENIED_ACCEPT");
       assert(next_d>=next_q&&next_d!=0)else $fatal(1,"CPU11_CACHE_TOKEN_EXHAUSTED");
+`endif
     end
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i)disable iff(!rst_ni)mem_valid_o&&!mem_ready_i|=>mem_valid_o&&$stable(mem_req_o));
   assert property(@(posedge clk_i)disable iff(!rst_ni)rsp_valid_o&&!rsp_ready_i|=>rsp_valid_o&&$stable(rsp_o));
   initial assert(LINES>=1&&MSHRS>=1&&MSHRS<=16&&ENTRIES>=2&&
                  DATA_BANKS>=1&&DATA_BANKS<=LINES&&LINES%DATA_BANKS==0&&
                  (DATA_PORTS==1||DATA_PORTS==2))else $fatal(1,"CPU14_CACHE_CONFIGURATION");
+`endif
 endmodule

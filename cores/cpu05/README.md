@@ -1,5 +1,9 @@
 # CPU5 — RV64 application processor
 
+**Independent build** · `make local-lint` · `make local-hardware` · `make local-fast` · `make local-uvm`
+
+[Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
+
 **Status:** executable RV64IMAFDC/M/S/U/Sv39 implementation, independent SV checking, real Accellera UVM, unit campaigns and an executed supervisor platform. See the [implementation contract](verification/contract.md), [executable mapping](verification/tests.md) and [validation record](validation.md) for scope and evidence. This is an implementation milestone; full Linux/SBI qualification, coverage/formal closure and physical performance remain separate graduation gates. Prerequisite: [CPU4](../cpu04/README.md). Next: [CPU6](../cpu06/README.md).
 
 ## Run the implementation

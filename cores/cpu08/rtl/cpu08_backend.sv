@@ -256,7 +256,9 @@ module cpu08_backend #(
     x_d[0]=0;
   end
 
+`ifndef SYNTHESIS
   initial assert(ENTRIES>=2 && ENTRIES<=32)else $fatal(1,"CPU08_QUEUE_CONFIGURATION");
+`endif
   always_ff @(posedge clk_i)begin
     if(!rst_ni)begin
       head_q<=0;tail_q<=0;count_q<=0;token_q<=1;order_q<=0;result_rr_q<=0;stats_q<='0;
@@ -264,6 +266,7 @@ module cpu08_backend #(
       for(int p=0;p<FU_COUNT;p++)hold_q[p]<='0;
       for(int r=0;r<32;r++)begin x_q[r]<=0;f_q[r]<=0;end
     end else begin
+`ifndef SYNTHESIS
       assert(!bad_completion)else $fatal(1,"CPU08_COMPLETION_OWNER");
       assert(!token_exhaustion)else $fatal(1,"CPU08_TOKEN_EXHAUSTION");
       assert(!dispatch_valid_i[1]||dispatch_valid_i[0])else $fatal(1,"CPU08_DISPATCH_PREFIX");
@@ -283,6 +286,7 @@ module cpu08_backend #(
           end
         end
       end
+`endif
       head_q<=head_d;tail_q<=tail_d;count_q<=count_d;token_q<=token_d;order_q<=order_d;result_rr_q<=result_rr_d;stats_q<=stats_d;
       for(int i=0;i<ENTRIES;i++)q[i]<=d[i];
       for(int p=0;p<FU_COUNT;p++)hold_q[p]<=hold_d[p];

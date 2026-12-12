@@ -1,5 +1,9 @@
 # CPU9 — Tomasulo + ROB
 
+**Independent build** · `make local-lint` · `make local-hardware` · `make local-fast` · `make local-uvm`
+
+[Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
+
 **Implementation:** SystemVerilog Tomasulo backend with speculative values in
 the reorder buffer, connected to the shared processor frontend and separate
 CPU9 core/SMP wrappers. The [backend evidence](verification/backend.md) records

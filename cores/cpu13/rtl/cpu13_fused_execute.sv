@@ -24,9 +24,11 @@ module cpu13_fused_execute(
   assign owner_o=owner_q;
   for(genvar k=0;k<2;k++)begin: completion_observation
     assign result_o[k]=results_q[k];
+`ifndef SYNTHESIS
     assert property(@(posedge clk_i) disable iff(!rst_ni)
       result_o[k].valid&&!result_ready_i[k] |=> result_o[k].valid&&$stable(result_o[k]))
       else $fatal(1,"CPU13_FUSED_HELD_RESULT");
+`endif
   end
   always_ff @(posedge clk_i)begin
     if(!rst_ni)begin
@@ -34,10 +36,12 @@ module cpu13_fused_execute(
     end else begin
       for(int k=0;k<2;k++)if(results_q[k].valid&&result_ready_i[k])results_q[k].valid<=0;
       if(request_i.valid&&ready_o)begin
+`ifndef SYNTHESIS
         assert(lui_addi_pair(request_i.first_uop,request_i.second_uop))
           else $fatal(1,"CPU13_FUSED_INELIGIBLE_REQUEST");
         assert(request_i.first_token!=0&&request_i.second_token==request_i.first_token+1)
           else $fatal(1,"CPU13_FUSED_OWNER_ORDER");
+`endif
         owner_q<=request_i;operations_q<=operations_q+1;
         results_q[0]<='0;results_q[0].valid<=1;results_q[0].token<=request_i.first_token;
         results_q[0].value<=first_value;

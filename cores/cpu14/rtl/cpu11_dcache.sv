@@ -68,9 +68,13 @@ module cpu11_dcache #(parameter int ENTRIES=8,LINES=8,MSHRS=4)(
     end
     if(mem_rsp_valid_i&&mem_rsp_ready_o)begin
       out_d=0;
+`ifndef SYNTHESIS
       assert(mem_rsp_i.token==lower_q.token)else $fatal(1,"CPU11_MSHR_TRANSPORT");
+`endif
       if(out_bypass_q)begin
+`ifndef SYNTHESIS
         assert(!response_valid_d)else $fatal(1,"CPU11_BYPASS_RESPONSE_CAPACITY");
+`endif
         response_valid_d=1;response_d.token=bypass_q.token;response_d.response=mem_rsp_i.response;response_d.response.id=bypass_q.request.id;
         bypass_valid_d=0;bypass_sent_d=0;
       end else begin
@@ -158,10 +162,14 @@ module cpu11_dcache #(parameter int ENTRIES=8,LINES=8,MSHRS=4)(
       next_q<=next_d;version_q<=version_d;out_q<=out_d;out_bypass_q<=out_bypass_d;out_mshr_q<=out_mshr_d;lower_q<=lower_d;lower_valid_q<=lower_valid_d;
       bypass_q<=bypass_d;bypass_valid_q<=bypass_valid_d;bypass_sent_q<=bypass_sent_d;response_q<=response_d;response_valid_q<=response_valid_d;
       hits_q<=hits_d;misses_q<=misses_d;merges_q<=merges_d;stale_q<=stale_d;max_q<=max_d;
+`ifndef SYNTHESIS
       assert(next_d>=next_q&&next_d!=0)else $fatal(1,"CPU11_CACHE_TOKEN_EXHAUSTED");
+`endif
     end
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i)disable iff(!rst_ni)mem_valid_o&&!mem_ready_i|=>mem_valid_o&&$stable(mem_req_o));
   assert property(@(posedge clk_i)disable iff(!rst_ni)rsp_valid_o&&!rsp_ready_i|=>rsp_valid_o&&$stable(rsp_o));
   initial assert(LINES>=1&&MSHRS>=1&&MSHRS<=16&&ENTRIES>=2)else $fatal(1,"CPU11_CACHE_CONFIGURATION");
+`endif
 endmodule

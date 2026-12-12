@@ -9,7 +9,7 @@ and the separate UVM results for their scope.
 ## Independent checking
 
 The architectural oracle is the **unchanged**
-[`cpu01_ref_pkg::cpu01_reference`](../../cpu01/tb/cpu01_ref_pkg.sv). It executes original
+[`cpu01_ref_pkg::cpu01_reference`](../tb/cpu01_ref_pkg.sv). It executes original
 instructions in program order without calling the DUT decoder, ALU, forwarding,
 or stage-control logic. Every complete retirement record is compared, including
 PC, next PC, original instruction, order, destination write, memory address/masks,
@@ -150,8 +150,8 @@ The repository's CPU2 make targets select this bench. For a direct build:
 mkdir -p build/cpu02/fast
 .tools/python/verilator/bin/verilator --binary --timing --assert --trace -Wall \
   -j 2 --top-module cpu02_tb --Mdir build/cpu02/fast -o cpu02_tb \
-  cores/cpu01/rtl/cpu01_pkg.sv cores/cpu02/rtl/cpu02_pkg.sv shared/rtl/rv32i_decode.sv shared/rtl/rv32i_alu.sv \
-  cores/cpu02/rtl/cpu02_core.sv cores/cpu01/tb/cpu01_ref_pkg.sv cores/cpu02/tb/cpu02_tb.sv
+  cores/cpu02/rtl/cpu01_pkg.sv cores/cpu02/rtl/cpu02_pkg.sv cores/cpu02/rtl/rv32i_decode.sv cores/cpu02/rtl/rv32i_alu.sv \
+  cores/cpu02/rtl/cpu02_core.sv cores/cpu02/tb/cpu01_ref_pkg.sv cores/cpu02/tb/cpu02_tb.sv
 build/cpu02/fast/cpu02_tb +SEED=1
 build/cpu02/fast/cpu02_tb +SEED=42
 build/cpu02/fast/cpu02_tb +SEED=1 +NO_STALLS

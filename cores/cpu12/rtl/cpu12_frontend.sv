@@ -597,6 +597,7 @@ module cpu12_frontend #(
       for(int k=0;k<FETCH_SLOTS;k++)flights_q[k]<=flights_d[k];
       for(int k=0;k<FIFO_DEPTH;k++)fifo_q[k]<=fifo_d[k];
       for(int k=0;k<OWNERS;k++)owners_q[k]<=owners_d[k];
+`ifndef SYNTHESIS
       if(fetch_rsp_valid_i)for(int k=0;k<FETCH_SLOTS;k++)if(flights_q[k].valid&&flights_q[k].request.token==fetch_rsp_i.token&&flights_q[k].request.epoch==fetch_rsp_i.epoch)
         assert(flights_q[k].request.address==fetch_rsp_i.address)else $fatal(1,"CPU12_FETCH_ADDRESS_OWNER");
       assert(event_count_used<=FRONT_EVENTS)else $fatal(1,"CPU12_FRONT_EVENT_OVERFLOW");
@@ -604,17 +605,24 @@ module cpu12_frontend #(
       assert(next_id_q!=0&&next_fetch_q!=0&&epoch_q!=64'hffff_ffff_ffff_ffff)else $fatal(1,"CPU12_FRONTEND_LIFETIME_EXHAUSTED");
       for(int k=1;k<WIDTH;k++)assert(!dispatch_ready_i[k]||dispatch_ready_i[k-1])else $fatal(1,"CPU12_DISPATCH_PREFIX");
       for(int k=0;k<FTQ_ENTRIES;k++)assert(!regions_q[k].valid||int'(regions_q[k].references)<=OWNERS+FIFO_DEPTH)else $fatal(1,"CPU12_FTQ_REFERENCE_UNDERFLOW");
+`endif
       for(int lane=0;lane<WIDTH;lane++)if(retire_i[lane].valid)begin
         logic found;found=0;
         for(int k=0;k<OWNERS;k++)if(owners_q[k].valid&&owners_q[k].token==retire_token_i[lane])found=1;
+`ifndef SYNTHESIS
         assert(found)else $fatal(1,"CPU12_RETIRE_OWNER");
+`endif
       end
+`ifndef SYNTHESIS
       for(int lane=0;lane<WIDTH;lane++)if(dispatch_valid_o[lane]&&dispatch_ready_i[lane])
         assert(allocation_i[lane].valid&&allocation_i[lane].token!=0)else $fatal(1,"CPU12_DISPATCH_OWNER");
+`endif
     end
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i)disable iff(!rst_ni)fetch_valid_o&&!fetch_ready_i |=> fetch_valid_o&&$stable(fetch_req_o));
   initial assert(WIDTH==4&&FTQ_ENTRIES>=2&&FTQ_ENTRIES<=16&&IC_WORDS>=4&&FETCH_SLOTS>=2&&FETCH_SLOTS<=8)else $fatal(1,"CPU12_FRONTEND_PARAMETERS");
+`endif
   logic unused_observations;
   assign unused_observations=^{wake_i,gshare_i,backend_occupancy_i,irq_cause_i,fast_prediction,slow_prediction};
 endmodule

@@ -1,5 +1,9 @@
 # CPU10 — Explicit physical-register OoO
 
+**Independent build** · `make local-lint` · `make local-hardware` · `make local-fast` · `make local-uvm`
+
+[Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
+
 **Status:** SystemVerilog RTL, independent backend verification and the complete declared regression campaign are implemented. The [validation report](validation.md) records 56 passing declared runs, including four expected checker rejections; the [manifest](verification/sources.json) defines the reproducible campaign. The [verification plan](verification.md) retains open graduation obligations. Prerequisite: [CPU9](../cpu09/README.md). Next: [CPU11](../cpu11/README.md).
 
 CPU10 contains its own [backend](rtl/cpu10_backend.sv), [core](rtl/cpu10_core.sv) and [two-hart wrapper](rtl/cpu10_smp.sv). It reuses the shared [frontend, execution and serial-service contract](../cpu08/verification/frontend-contract.md) so this stage can focus on the transition from data-in-ROB renaming to explicit physical registers. The default core has an eight-entry ROB, 48 integer and 48 FP physical registers, two ALU issue ports, one iterative MDU, one FP port and one oldest-only serial port. One fair result bus accepts a response per cycle; dispatch and retirement each accept up to two instructions in order.

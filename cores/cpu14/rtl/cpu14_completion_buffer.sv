@@ -114,6 +114,7 @@ module cpu14_completion_buffer #(
       for(int p=0;p<OUTPUTS;p++)output_q[p]<=output_d[p];
     end
   end
+`ifndef SYNTHESIS
   initial assert(INPUTS>=1&&OUTPUTS>=1&&OUTPUTS<=2&&DEPTH>=1&&ENTRIES>=1)
     else $fatal(1,"CPU14_COMPLETION_CONFIGURATION");
   always_ff @(posedge clk_i)if(rst_ni)begin
@@ -126,4 +127,5 @@ module cpu14_completion_buffer #(
       assert(output_q[p].valid&&live_owner(output_q[p].token)&&!killed(output_q[p].token))
         else $fatal(1,"CPU14_COMPLETION_STALE_DURABLE");
   end
+`endif
 endmodule

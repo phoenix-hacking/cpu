@@ -171,7 +171,12 @@ module cpu11_service #(parameter int WIDTH=2,parameter logic[63:0] HART_ID=0)(
       cache_invalidate_o<=mmu_flush||(serial_retirement&&serial_owner_q.uop.insn[6:0]==7'h2f);
       for(int l=0;l<WIDTH;l++)begin retire_o[l]<=accepted[l];retire_token_o[l]<=retire_token_i[l];end
       if(req_valid_o&&req_ready_i)begin active_id_q<=next_id_q;next_id_q<=next_id_q+1'b1;outstanding_q<=1;end
-      if(rsp_valid_i&&rsp_ready_o)begin assert(outstanding_q&&rsp_i.id==active_id_q)else $fatal(1,"CPU11_SERVICE_RESPONSE_OWNER");outstanding_q<=0;end
+      if(rsp_valid_i&&rsp_ready_o)begin
+`ifndef SYNTHESIS
+        assert(outstanding_q&&rsp_i.id==active_id_q)else $fatal(1,"CPU11_SERVICE_RESPONSE_OWNER");
+`endif
+        outstanding_q<=0;
+      end
       if(fetch_response_valid_q&&fetch_rsp_ready_i)fetch_response_valid_q<=0;
       if(translate_response_valid_q&&translate_rsp_ready_i)translate_response_valid_q<=0;
       if(data_response_valid_q&&data_rsp_ready_i)data_response_valid_q<=0;
@@ -328,11 +333,13 @@ module cpu11_service #(parameter int WIDTH=2,parameter logic[63:0] HART_ID=0)(
       endcase
     end
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i)disable iff(!rst_ni)req_valid_o&&!req_ready_i|=>req_valid_o&&$stable(req_o));
   assert property(@(posedge clk_i)disable iff(!rst_ni)fetch_rsp_valid_o&&!fetch_rsp_ready_i|=>fetch_rsp_valid_o&&$stable(fetch_rsp_o));
   assert property(@(posedge clk_i)disable iff(!rst_ni)translate_rsp_valid_o&&!translate_rsp_ready_i|=>translate_rsp_valid_o&&$stable(translate_rsp_o));
   assert property(@(posedge clk_i)disable iff(!rst_ni)data_rsp_valid_o&&!data_rsp_ready_i|=>data_rsp_valid_o&&$stable(data_rsp_o));
   assert property(@(posedge clk_i)disable iff(!rst_ni)serial_result_o.valid&&!serial_result_ready_i|=>serial_result_o.valid&&$stable(serial_result_o));
+`endif
   logic unused_service;
   assign unused_service=^{return_target,restarts,serial_instruction,fetch_q,last_fetch_va_q,last_fetch_pa_q,translate_q.va,translate_q.store,translate_q.size,data_q.request,serial_owner_q};
 endmodule

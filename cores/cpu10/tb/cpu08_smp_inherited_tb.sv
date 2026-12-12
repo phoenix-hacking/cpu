@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-module cpu08_smp_inherited_tb #(parameter int STAGE=8);
+module cpu08_smp_inherited_tb #(parameter int STAGE=10);
   import cpu05_pkg::*;
   import cpu05_ref_pkg::*;
   import cpu06_pkg::*;
@@ -37,33 +37,7 @@ module cpu08_smp_inherited_tb #(parameter int STAGE=8);
   int unsigned sfences,ifences,ptw_requests,external_requests;
   logic [3:0] modes[2];
   bit finished;
-  if(STAGE==8)begin: stage_8
-  cpu08_smp #(.RESET_PC(BASE),.L1_LINES(CACHE_LINES),.L2_LINES(64)) dut(
-    .clk_i(clk),.rst_ni(rst_n),.prediction_enable_i(2'b11),.gshare_i(2'b11),.commit_ready_i(2'b11),.irq_i(irq),.time_i(time_value),.hart_reset_i(hart_reset),
-    .quiesce_i(quiesce),.quiesce_done_o(quiesce_done),.quiesce_error_o(quiesce_error),
-    .dma_req_valid_i(1'b0),.dma_req_ready_o(unused_dma_req_ready),.dma_req_i('0),
-    .dma_rsp_valid_o(unused_dma_rsp_valid),.dma_rsp_ready_i(1'b1),.dma_rsp_o(unused_dma_rsp),
-    .mem_req_valid_o(mem_req_valid),.mem_req_ready_i(mem_req_ready),.mem_req_o(mem_req),
-    .mem_rsp_valid_i(mem_rsp_valid),.mem_rsp_ready_o(mem_rsp_ready),.mem_rsp_i(mem_rsp),
-    .retire0_o(retire0),.retire1_o(retire1),.csr_state_o(csr_state),.halted_o(halted),.msip_o(msip),.reservation_clear_o(reservation_clear),
-    .event_o(ev),.cache_o(cache_state),.l2_hits_o(l2_hits),.l2_misses_o(l2_misses),.l2_writebacks_o(l2_writebacks),
-    .debug_o(),.allocation_o(),.issue_o(),.issue_ready_o(),.result_o(),.result_ready_o(),
-    .predictor_debug_o(),.fetches_o(),.dispatch_pairs_o(),.fetch_discards_o(),.service_requests_o(),.context_flushes_o());
-  end
-  else if(STAGE==9)begin: stage_9
-  cpu09_smp #(.RESET_PC(BASE),.L1_LINES(CACHE_LINES),.L2_LINES(64)) dut(
-    .clk_i(clk),.rst_ni(rst_n),.prediction_enable_i(2'b11),.gshare_i(2'b11),.commit_ready_i(2'b11),.irq_i(irq),.time_i(time_value),.hart_reset_i(hart_reset),
-    .quiesce_i(quiesce),.quiesce_done_o(quiesce_done),.quiesce_error_o(quiesce_error),
-    .dma_req_valid_i(1'b0),.dma_req_ready_o(unused_dma_req_ready),.dma_req_i('0),
-    .dma_rsp_valid_o(unused_dma_rsp_valid),.dma_rsp_ready_i(1'b1),.dma_rsp_o(unused_dma_rsp),
-    .mem_req_valid_o(mem_req_valid),.mem_req_ready_i(mem_req_ready),.mem_req_o(mem_req),
-    .mem_rsp_valid_i(mem_rsp_valid),.mem_rsp_ready_o(mem_rsp_ready),.mem_rsp_i(mem_rsp),
-    .retire0_o(retire0),.retire1_o(retire1),.csr_state_o(csr_state),.halted_o(halted),.msip_o(msip),.reservation_clear_o(reservation_clear),
-    .event_o(ev),.cache_o(cache_state),.l2_hits_o(l2_hits),.l2_misses_o(l2_misses),.l2_writebacks_o(l2_writebacks),
-    .debug_o(),.allocation_o(),.issue_o(),.issue_ready_o(),.result_o(),.result_ready_o(),
-    .predictor_debug_o(),.fetches_o(),.dispatch_pairs_o(),.fetch_discards_o(),.service_requests_o(),.context_flushes_o());
-  end
-  else if(STAGE==10)begin: stage_10
+  if(STAGE==10)begin: stage_10
   cpu10_smp #(.RESET_PC(BASE),.L1_LINES(CACHE_LINES),.L2_LINES(64)) dut(
     .clk_i(clk),.rst_ni(rst_n),.prediction_enable_i(2'b11),.gshare_i(2'b11),.commit_ready_i(2'b11),.irq_i(irq),.time_i(time_value),.hart_reset_i(hart_reset),
     .quiesce_i(quiesce),.quiesce_done_o(quiesce_done),.quiesce_error_o(quiesce_error),

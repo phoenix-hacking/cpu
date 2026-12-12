@@ -189,8 +189,10 @@ module cpu07_predictor (
       end
       if (resolve_valid_i && (!match_resolution || flush_i || invalidate_i))
         counts_q.stale_resolutions <= counts_q.stale_resolutions + 1;
+`ifndef SYNTHESIS
       assert (ras_q.count <= 8) else $fatal(1, "CPU07_RAS_RANGE");
       assert (!(lookup_accept_i && !lookup_ready_o)) else $fatal(1, "CPU07_PREDICTOR_BUSY");
+`endif
     end
   end
 endmodule

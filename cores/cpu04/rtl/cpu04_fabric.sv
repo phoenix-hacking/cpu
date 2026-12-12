@@ -119,6 +119,7 @@ module cpu04_fabric (
     end
   end
 
+`ifndef SYNTHESIS
   assert property (@(posedge clk_i) disable iff (!rst_ni)
     $onehot0(master_req_ready_o));
   assert property (@(posedge clk_i) disable iff (!rst_ni)
@@ -127,4 +128,5 @@ module cpu04_fabric (
     mmio_req_o.valid && !mmio_req_ready_i |=> mmio_req_o.valid && $stable(mmio_req_o));
   assert property (@(posedge clk_i) disable iff (!rst_ni)
     mem_req_o.valid && owner_q == 2 |-> in_shared(mem_req_o.addr));
+`endif
 endmodule

@@ -176,6 +176,7 @@ module cpu04_csr (
     end
   end
 
+`ifndef SYNTHESIS
   assert property (@(posedge clk_i) disable iff (!rst_ni)
     !(trap_valid_i && (csr_commit_i || mret_commit_i)));
   assert property (@(posedge clk_i) disable iff (!rst_ni)
@@ -186,4 +187,5 @@ module cpu04_csr (
     assert property (@(posedge clk_i) disable iff (!rst_ni)
       state_q.pmpcfg[p][7] |=> $stable(state_q.pmpcfg[p]) && $stable(state_q.pmpaddr[p]));
   end
+`endif
 endmodule

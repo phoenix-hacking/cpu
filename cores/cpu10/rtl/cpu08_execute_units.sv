@@ -31,7 +31,9 @@ module cpu08_execute_units(
         end
       end
     end
+`ifndef SYNTHESIS
     assert property(@(posedge clk_i) disable iff(!rst_ni) result_o[k].valid&&!result_ready_i[k] |=> result_o[k].valid&&$stable(result_o[k]));
+`endif
   end
   cpu08_muldiv muldiv(.clk_i,.rst_ni,.issue_i(issue_i[FU_MDU]),.ready_o(ready_o[FU_MDU]),
     .result_o(result_o[FU_MDU]),.result_ready_i(result_ready_i[FU_MDU]));
@@ -60,5 +62,7 @@ module cpu08_execute_units(
   for(genvar k=0;k<FU_COUNT-1;k++)begin: owner_observations
     assign owner_o[k]=owner_q[k];
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i) disable iff(!rst_ni) result_o[FU_FP].valid&&!result_ready_i[FU_FP] |=> result_o[FU_FP].valid&&$stable(result_o[FU_FP]));
+`endif
 endmodule

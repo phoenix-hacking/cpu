@@ -66,29 +66,6 @@ module cpu11_smp_tb #(parameter int STAGE=11,WIDTH=2,ENTRIES=8,parameter bit EXT
     end
 `endif
   end
-  if(STAGE==12)begin: stage_12
-    cpu12_smp #(.RESET_PC(BASE),.WIDTH(WIDTH),.ENTRIES(ENTRIES),.L1_LINES(CACHE_LINES),.L2_LINES(64)) dut(
-      .clk_i(clk),.rst_ni(rst_n),.prediction_enable_i(2'b11),.gshare_i(2'b11),.commit_ready_i(2'b11),.memory_policy_i(memory_policy),
-      .irq_i(irq),.time_i(time_value),.hart_reset_i(hart_reset),
-      .quiesce_i(quiesce),.quiesce_done_o(quiesce_done),.quiesce_error_o(quiesce_error),
-      .dma_req_valid_i(1'b0),.dma_req_ready_o(unused_dma_req_ready),.dma_req_i('0),
-      .dma_rsp_valid_o(unused_dma_rsp_valid),.dma_rsp_ready_i(1'b1),.dma_rsp_o(unused_dma_rsp),
-      .mem_req_valid_o(mem_req_valid),.mem_req_ready_i(mem_req_ready),.mem_req_o(mem_req),
-      .mem_rsp_valid_i(mem_rsp_valid),.mem_rsp_ready_o(mem_rsp_ready),.mem_rsp_i(mem_rsp),
-      .retire_o(retired_values),.retire_token_o(retired_tokens),.csr_state_o(csr_state),.halted_o(halted),.msip_o(msip),.reservation_clear_o(reservation_clear),
-      .event_o(ev),.cache_o(cache_state),.l2_hits_o(l2_hits),.l2_misses_o(l2_misses),.l2_writebacks_o(l2_writebacks),
-      .debug_o(),.allocation_o(allocated),.issue_o(issued),.issue_ready_o(issue_ready),.result_o(completed),.result_ready_o(result_ready),.live_o(),
-      .memory_result_o(memory_result),.memory_result_ready_o(memory_ready),.memory_issue_o(memory_issued),.memory_token_o(memory_token),
-      .memory_event_o(memory_launch),.memory_completion_o(memory_completion),.memory_replay_o(memory_replay),.memory_translation_o(memory_translation),.memory_debug_o(),
-      .recover_valid_o(recover_valid),.recover_pc_o(recover_pc),.recover_token_o(recover_token),.recover_inclusive_o(recover_inclusive),
-      .predictor_debug_o(),.fetches_o(),.dispatch_pairs_o(),.fetch_discards_o(),.service_requests_o(),.context_flushes_o(),.frontend_debug_o(),.front_event_o()    );
-`ifdef CPU12_SMP_BENCH
-    for(genvar h=0;h<2;h++)begin: cache_offer_taps
-      assign cache_offer_valid[h]=dut.harts[h].cpu.data_valid;
-      assign cache_offer[h]=dut.harts[h].cpu.data_req;
-    end
-`endif
-  end
   assign time_value=64'(cycles);
   always @(negedge clk)mem_req_ready=rst_n&&!pending&&!mem_rsp_valid&&(max_delay==0||cycles%7!=2);
   task automatic require(input bit condition,input string why);

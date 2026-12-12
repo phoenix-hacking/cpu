@@ -25,8 +25,10 @@ module cpu06_l1 #(
   for(genvar g=0;g<LINES;g++) begin: expose_entries
     assign entries_o[g]=entries_q[g];
   end
+`ifndef SYNTHESIS
   initial assert(LINES>=2 && (LINES&(LINES-1))==0)
     else $fatal(1,"CPU06 L1 requires a power-of-two number of lines");
+`endif
   always_ff @(posedge clk_i) begin
     if(!rst_ni) begin
       busy_q<=0; cmd_q<='0; rsp_q<='0;
@@ -54,9 +56,11 @@ module cpu06_l1 #(
       end
     end
   end
+`ifndef SYNTHESIS
   property held_response;
     @(posedge clk_i) disable iff(!rst_ni)
       rsp_valid_o&&!rsp_ready_i |=> rsp_valid_o&&$stable(rsp_o);
   endproperty
   assert property(held_response) else $fatal(1,"CPU06_L1_HELD_RESPONSE");
+`endif
 endmodule

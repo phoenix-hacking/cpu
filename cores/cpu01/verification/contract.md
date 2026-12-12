@@ -108,9 +108,9 @@ x0 still access memory and still report errors.
 
 ## Reading the implementation
 
-1. [`rv32i_decode.sv`](../../../shared/rtl/rv32i_decode.sv) recognizes encodings and reconstructs
+1. [`rv32i_decode.sv`](../rtl/rv32i_decode.sv) recognizes encodings and reconstructs
    immediates. Check its legal funct7 combinations before extending the ISA.
-2. [`rv32i_alu.sv`](../../../shared/rtl/rv32i_alu.sv) gives arithmetic and address generation a
+2. [`rv32i_alu.sv`](../rtl/rv32i_alu.sv) gives arithmetic and address generation a
    common datapath. Separate branch predicates and PC+4 logic keep the control
    decisions visible to a beginner.
 3. [`cpu01_core.sv`](../rtl/cpu01_core.sv) owns the PC, GPR file and transaction

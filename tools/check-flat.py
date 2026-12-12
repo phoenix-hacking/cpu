@@ -49,7 +49,7 @@ def check(n):
                     local(base, target)
             for target in re.findall(r'"((?:cores/cpu\d+|shared)/[^"]*)"', text):
                 require(target.startswith(f'cores/{base.name}/'), f"{src} references {target}")
-            if folder == 'rtl':
+            if folder != 'verification/inherited/adapters':
                 for owner in re.findall(r'\b(cpu\d+)_(?:core|soc|smp)\b', text):
                     require(owner == base.name, f"Cross-stage top {owner} in {src}")
     manifests = [*verify.glob('*sources.json'), verify / 'inherited/sources.json', verify / 'formal/cases.json']
@@ -65,6 +65,9 @@ def check(n):
             require(tier['sources'] == lists[name] and tier['top'] == tops[name.upper()],
                     f"{base.name} {name} differs from the root regression")
         if n == 14:
+            adapter = verify / 'inherited/adapters/cpu13_core.sv'
+            require(re.search(r'\bcpu14_qualified_core\s*#', adapter.read_text()),
+                    'CPU14 architectural adapter must instantiate the local six-lane core')
             inherited = json.loads((verify / 'inherited/sources.json').read_text())
             require(inherited['tiers']['uvm']['sources'] == lists['fullcore-uvm'],
                     "CPU14 full-core UVM list differs from the inherited contract")

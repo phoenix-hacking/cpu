@@ -335,20 +335,26 @@ module cpu14_lsq_bounded #(
       for(int i=0;i<ENTRIES;i++)q[i]<=d[i];
       for(int i=0;i<SSIT_ENTRIES;i++)begin ssit_pc_q[i]<=ssit_pc_d[i];ssit_set_q[i]<=ssit_set_d[i];lfst_q[i]<=lfst_d[i];end
       search_cursor_q<=search_cursor_d;search_cycles_q<=search_cycles_d;search_candidates_q<=search_candidates_d;search_limited_q<=search_limited_d;
+`ifndef SYNTHESIS
       assert($countones(search_mask_o)<=SEARCH_PORTS)else $fatal(1,"CPU14_SEARCH_QUOTA");
+`endif
       ssit_valid_q<=ssit_valid_d;age_q<=age_d;xreq_q<=xreq_d;xv_q<=xv_d;req_q<=req_d;rv_q<=rv_d;result_q<=result_d;counters_q<=counters_d;
       if(result_q.valid&&result_ready_i)result_q.valid<=0;
       if(data_valid_o&&data_ready_i&&data_req_o.request.kind==MEM_WRITE)begin
         logic found;found=0;
         for(int i=0;i<ENTRIES;i++)if(live_i[i].valid&&live_i[i].head&&live_i[i].token==data_req_o.token)found=1;
+`ifndef SYNTHESIS
         assert(found)else $fatal(1,"CPU14_MEMORY_STORE_HEAD");
+`endif
       end
     end
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i)disable iff(!rst_ni)translate_valid_o&&!translate_ready_i|=>translate_valid_o&&$stable(translate_req_o));
   assert property(@(posedge clk_i)disable iff(!rst_ni)data_valid_o&&!data_ready_i|=>data_valid_o&&$stable(data_req_o));
   assert property(@(posedge clk_i)disable iff(!rst_ni)result_o.valid&&!result_ready_i|=>result_o.valid&&$stable(result_o));
   initial begin
     assert(ENTRIES>=2&&ENTRIES<=32&&SEARCH_PORTS>=1&&SEARCH_PORTS<=ENTRIES&&SSIT_ENTRIES>=2&&SSIT_ENTRIES<=64&&AGING_INTERVAL>=1)else $fatal(1,"CPU14_MEMORY_LSQ_CONFIGURATION");
   end
+`endif
 endmodule

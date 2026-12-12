@@ -314,14 +314,18 @@ module cpu14_lsq_wave2 #(
       if(data_valid_o&&data_ready_i&&data_req_o.request.kind==MEM_WRITE)begin
         logic found;found=0;
         for(int i=0;i<ENTRIES;i++)if(live_i[i].valid&&live_i[i].head&&live_i[i].token==data_req_o.token)found=1;
+`ifndef SYNTHESIS
         assert(found)else $fatal(1,"CPU14_MEMORY_STORE_HEAD");
+`endif
       end
     end
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i)disable iff(!rst_ni)translate_valid_o&&!translate_ready_i|=>translate_valid_o&&$stable(translate_req_o));
   assert property(@(posedge clk_i)disable iff(!rst_ni)data_valid_o&&!data_ready_i|=>data_valid_o&&$stable(data_req_o));
   assert property(@(posedge clk_i)disable iff(!rst_ni)result_o.valid&&!result_ready_i|=>result_o.valid&&$stable(result_o));
   initial begin
     assert(ENTRIES>=2&&ENTRIES<=32&&SSIT_ENTRIES>=2&&SSIT_ENTRIES<=64&&AGING_INTERVAL>=1)else $fatal(1,"CPU14_MEMORY_LSQ_CONFIGURATION");
   end
+`endif
 endmodule

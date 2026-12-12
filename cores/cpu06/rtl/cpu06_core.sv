@@ -61,9 +61,11 @@ module cpu06_core #(
     else begin
       for(int h=0;h<2;h++) begin
         if(!hart_reset_i[h]) hart_was_running_q[h]<=1;
+`ifndef SYNTHESIS
         if(hart_was_running_q[h]&&hart_reset_i[h]&&!previous_reset_q[h])
           assert(quiesce_done_o[h]&&!quiesce_error_o[h])
             else $fatal(1,"CPU06_CORE_RESET_REQUIRES_DIRTY_QUIESCE");
+`endif
       end
       previous_reset_q<=hart_reset_i;
     end

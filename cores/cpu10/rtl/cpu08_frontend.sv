@@ -318,7 +318,9 @@ module cpu08_frontend #(
       else if(retire0_i.valid)committed_pc_q<=accepted0.next_pc;
       if(req_valid_o&&req_ready_i)begin active_id_q<=next_id_q;next_id_q<=next_id_q+1'b1;outstanding_q<=1;end
       if(rsp_valid_i&&rsp_ready_o)begin
+`ifndef SYNTHESIS
         assert(outstanding_q&&rsp_i.id==active_id_q)else $fatal(1,"CPU08_RESPONSE_OWNER");
+`endif
         outstanding_q<=0;
       end
       if(serial_result_q.valid&&result_ready_i[FU_SERIAL])serial_result_q.valid<=0;
@@ -361,9 +363,11 @@ module cpu08_frontend #(
       if(predictor_debug_o.pending&&predicted_backend_token_q==0&&pop_count!=0)begin
         if(predicted_dispatch_ahead_q<3'(pop_count))begin
           predicted_backend_token_q<=allocation_i[predicted_dispatch_ahead_q[0]].token;
+`ifndef SYNTHESIS
           assert(allocation_i[predicted_dispatch_ahead_q[0]].valid&&
             allocation_i[predicted_dispatch_ahead_q[0]].uop.pc==predicted_pc_q)
             else $fatal(1,"CPU08_PREDICTION_DISPATCH_OWNER");
+`endif
         end else predicted_dispatch_ahead_q<=predicted_dispatch_ahead_q-3'(pop_count);
       end
       if(accepted_control&&accepted_control_token==predicted_backend_token_q)begin
@@ -372,10 +376,14 @@ module cpu08_frontend #(
       end
       if(predictor_debug_o.pending&&!predictor_flush&&!predictor_invalidate)begin
         if(predictor_resolve)begin
+`ifndef SYNTHESIS
           assert((predicted_retire_distance_q==1?retire0_i.pc:retire1_i.pc)==predicted_pc_q)
             else $fatal(1,"CPU08_PREDICTION_RETIRE_OWNER");
+`endif
         end else begin
+`ifndef SYNTHESIS
           assert(predicted_retire_distance_q>17'(retire_count))else $fatal(1,"CPU08_PREDICTION_RESULT_MISSING");
+`endif
           predicted_retire_distance_q<=predicted_retire_distance_q-17'(retire_count);
         end
       end
@@ -525,12 +533,16 @@ module cpu08_frontend #(
         context_flushes_o<=context_flushes_o+1;
         if(retire0_i.valid&&retire0_i.trap)begin irq_drain_q<=0;interrupt_sent_q<=0;sleep_q<=0;end
       end
+`ifndef SYNTHESIS
       assert(fifo_count_q<=4)else $fatal(1,"CPU08_FETCH_QUEUE_RANGE");
       assert(!dispatch_ready_i[1]||dispatch_ready_i[0])else $fatal(1,"CPU08_DISPATCH_PREFIX");
+`endif
     end
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i) disable iff(!rst_ni) req_valid_o&&!req_ready_i |=> req_valid_o&&$stable(req_o));
   assert property(@(posedge clk_i) disable iff(!rst_ni) serial_result_q.valid&&!result_ready_i[FU_SERIAL] |=> serial_result_q.valid&&$stable(serial_result_q));
+`endif
   logic unused_observations;
   assign unused_observations=^{return_target,tlb_hits,walks,restarts,predictor_ready,predictor_recovery,shifted_word,serial_owner_q,irq_cause,serial_instruction,prediction};
 endmodule

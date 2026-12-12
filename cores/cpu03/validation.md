@@ -1,5 +1,7 @@
 # CPU3 validation record
 
+> This record describes the earlier implementation. See [independent builds and verification](../../docs/standalone.md) for the current source sets and reruns.
+
 CPU3 implements a five-stage RV32IMC core with local Zifencei synchronization,
 an iterative M unit, and independent blocking instruction/data caches. This
 record distinguishes the implemented checks, observed development runs, the

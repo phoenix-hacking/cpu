@@ -353,6 +353,7 @@ module cpu10_backend #(
     end
   end
 
+`ifndef SYNTHESIS
   initial begin
     assert(ENTRIES>=2&&ENTRIES<=32)else $fatal(1,"CPU10_ENTRIES_CONFIGURATION");
     assert(INTEGER_REGS>=33&&INTEGER_REGS<=256&&FP_REGS>=33&&FP_REGS<=256)else $fatal(1,"CPU10_PRF_CONFIGURATION");
@@ -411,4 +412,5 @@ module cpu10_backend #(
       redirect_valid_o||flush_i||(issue_o[p].valid&&$stable(issue_o[p])))
       else $fatal(1,"CPU10_HELD_ISSUE");
   end
+`endif
 endmodule

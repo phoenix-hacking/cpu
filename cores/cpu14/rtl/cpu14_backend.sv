@@ -532,6 +532,7 @@ module cpu14_backend #(
     end
   end
 
+`ifndef SYNTHESIS
   initial begin
     assert(WIDTH>=1&&WIDTH<=6&&ENTRIES>=WIDTH&&ENTRIES<=32)else $fatal(1,"CPU14_ENTRIES_CONFIGURATION");
     assert(INTEGER_REGS>=33&&INTEGER_REGS<=256&&FP_REGS>=33&&FP_REGS<=256)else $fatal(1,"CPU14_PRF_CONFIGURATION");
@@ -608,4 +609,5 @@ module cpu14_backend #(
       redirect_valid_o||flush_i||(issue_o[p].valid&&$stable(issue_o[p])))
       else $fatal(1,"CPU14_HELD_ISSUE");
   end
+`endif
 endmodule

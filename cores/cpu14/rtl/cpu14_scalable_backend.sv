@@ -650,6 +650,7 @@ module cpu14_scalable_backend #(
     end
   end
 
+`ifndef SYNTHESIS
   initial begin
     assert(WRITE_PORTS==2&&BANKS>=1&&BANKS<=16)else $fatal(1,"CPU14_SCALABLE_CONFIGURATION");
     assert(WIDTH>=1&&WIDTH<=6&&ENTRIES>=WIDTH&&ENTRIES<=32)else $fatal(1,"CPU14_ENTRIES_CONFIGURATION");
@@ -737,4 +738,5 @@ module cpu14_scalable_backend #(
       redirect_valid_o||flush_i||(issue_o[p].valid&&$stable(issue_o[p])))
       else $fatal(1,"CPU14_HELD_ISSUE");
   end
+`endif
 endmodule

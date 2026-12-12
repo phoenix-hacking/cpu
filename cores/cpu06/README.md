@@ -1,5 +1,9 @@
 # CPU6 — Two-core coherent SMP
 
+**Independent build** · `make local-lint` · `make local-hardware` · `make local-fast` · `make local-uvm`
+
+[Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
+
 **Status:** implemented as a conservative two-hart coherent teaching system,
 with real private MSI caches, a shared L2, independent protocol/architectural
 checkers and a class-based UVM environment. Actual M/S/U software with Sv39,

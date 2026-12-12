@@ -260,7 +260,9 @@ module cpu05_engine #(
       retire0_o.valid<=0; retire1_o.valid<=0;
       if(req_valid_o&&req_ready_i)begin active_id<=next_id; next_id<=next_id+1; outstanding<=1; end
       if(rsp_valid_i&&rsp_ready_o)begin
+`ifndef SYNTHESIS
         assert(outstanding && rsp_i.id==active_id) else $fatal(1,"CPU05_RESPONSE_OWNER");
+`endif
         outstanding<=0;
       end
       case(state)
@@ -461,8 +463,10 @@ module cpu05_engine #(
       endcase
     end
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i) disable iff(!rst_ni) req_valid_o&&!req_ready_i |=> req_valid_o&&$stable(req_o));
   assert property(@(posedge clk_i) disable iff(!rst_ni) x[0]==0);
+`endif
   logic unused_observe;
   assign unused_observe=^{unused_target1,unused_control,shifted_second,alu_legal1,
     saved_mem_va,return_target,tlb_hits,walks,restarts};

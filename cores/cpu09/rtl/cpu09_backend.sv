@@ -316,6 +316,7 @@ module cpu09_backend #(
     end
   end
 
+`ifndef SYNTHESIS
   initial begin
     assert(ENTRIES>=2&&ENTRIES<=256)else $fatal(1,"CPU09_ENTRIES");
   end
@@ -372,4 +373,5 @@ module cpu09_backend #(
       flush_i||redirect_valid_o||(issue_o[p].valid&&$stable(issue_o[p])))
       else $fatal(1,"CPU09_HELD_REQUEST");
   end
+`endif
 endmodule

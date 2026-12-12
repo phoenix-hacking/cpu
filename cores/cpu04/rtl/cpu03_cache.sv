@@ -113,10 +113,12 @@ module cpu03_cache #(
     debug_o.writebacks = writebacks_q; debug_o.refill_words = refill_words_q;
     debug_o.bus_reads = reads_q; debug_o.bus_writes = writes_q;
   end
+`ifndef SYNTHESIS
   initial begin
     assert (LINES >= 2 && (LINES & (LINES-1)) == 0)
       else $fatal(1,"CPU3 cache LINES must be a power of two >= 2");
   end
+`endif
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
       state_q <= IDLE; valid_q <= '0; dirty_q <= '0;
@@ -220,6 +222,7 @@ module cpu03_cache #(
       endcase
     end
   end
+`ifndef SYNTHESIS
   assert property (@(posedge clk_i) disable iff(!rst_ni)
     bus_req_valid_o && !bus_req_ready_i |=>
       bus_req_valid_o && $stable({bus_req_addr_o,bus_req_write_o,bus_req_wdata_o,bus_req_wstrb_o}));
@@ -228,5 +231,6 @@ module cpu03_cache #(
   assert property (@(posedge clk_i) disable iff(!rst_ni)
     state_q == WRITE_RSP && bus_response && bus_rsp_error_i |=>
       dirty_q[$past(maintenance_q) ? $past(scan_q) : $past(owner_index)]);
+`endif
 endmodule
 /* verilator lint_on SYNCASYNCNET */

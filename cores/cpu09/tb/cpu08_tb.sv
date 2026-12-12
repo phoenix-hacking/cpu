@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-module cpu08_tb #(parameter int STAGE=8);
+module cpu08_tb #(parameter int STAGE=9);
   // Behavioral agents deliberately update their software state in clock order.
   /* verilator lint_off BLKSEQ */
   import cpu05_pkg::*;
@@ -25,24 +25,8 @@ module cpu08_tb #(parameter int STAGE=8);
   int delay_count,seed,max_delay,random_state,tests,events,bus_checks;
   longint unsigned total_cycles,total_ooo,total_recoveries,max_occupancy;
   string error_text;
-  if(STAGE==8)begin: stage_8
-    cpu08_core #(.RESET_PC(64'h80000000)) dut(.clk_i(clk),.rst_ni(rst_n),.irq_i(12'b0),.time_i(time_value),
-      .prediction_enable_i(1'b1),.gshare_i(1'b1),.commit_ready_i(1'b1),
-      .req_valid_o(cvalid),.req_ready_i(cready),.req_o(creq),.rsp_valid_i(crvalid),.rsp_ready_o(crready),.rsp_i(crsp),
-      .reservation_clear_o(clear_res),.retire0_o(retired[0]),.retire1_o(retired[1]),.csr_state_o(csrs),.halted_o(halted),
-      .debug_o(backend_debug),.allocation_o(),.issue_o(),.issue_ready_o(),.result_o(),.result_ready_o(),
-      .predictor_debug_o(),.fetches_o(),.dispatch_pairs_o(),.fetch_discards_o(),.service_requests_o(),.context_flushes_o());
-  end
-  else if(STAGE==9)begin: stage_9
+  if(STAGE==9)begin: stage_9
     cpu09_core #(.RESET_PC(64'h80000000)) dut(.clk_i(clk),.rst_ni(rst_n),.irq_i(12'b0),.time_i(time_value),
-      .prediction_enable_i(1'b1),.gshare_i(1'b1),.commit_ready_i(1'b1),
-      .req_valid_o(cvalid),.req_ready_i(cready),.req_o(creq),.rsp_valid_i(crvalid),.rsp_ready_o(crready),.rsp_i(crsp),
-      .reservation_clear_o(clear_res),.retire0_o(retired[0]),.retire1_o(retired[1]),.csr_state_o(csrs),.halted_o(halted),
-      .debug_o(backend_debug),.allocation_o(),.issue_o(),.issue_ready_o(),.result_o(),.result_ready_o(),
-      .predictor_debug_o(),.fetches_o(),.dispatch_pairs_o(),.fetch_discards_o(),.service_requests_o(),.context_flushes_o());
-  end
-  else if(STAGE==10)begin: stage_10
-    cpu10_core #(.RESET_PC(64'h80000000)) dut(.clk_i(clk),.rst_ni(rst_n),.irq_i(12'b0),.time_i(time_value),
       .prediction_enable_i(1'b1),.gshare_i(1'b1),.commit_ready_i(1'b1),
       .req_valid_o(cvalid),.req_ready_i(cready),.req_o(creq),.rsp_valid_i(crvalid),.rsp_ready_o(crready),.rsp_i(crsp),
       .reservation_clear_o(clear_res),.retire0_o(retired[0]),.retire1_o(retired[1]),.csr_state_o(csrs),.halted_o(halted),

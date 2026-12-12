@@ -37,18 +37,6 @@ module cpu11_fullcore_tb #(parameter int STAGE=11,WIDTH=2,ENTRIES=8);
       .recover_valid_o(),.recover_pc_o(),.recover_token_o(),.recover_inclusive_o(),
       .predictor_debug_o(),.fetches_o(),.dispatch_pairs_o(),.fetch_discards_o(),.service_requests_o(),.context_flushes_o());
   end
-  if(STAGE==12)begin: stage_12
-    cpu12_core #(.RESET_PC(64'h80000000),.ENTRIES(ENTRIES)) dut(
-      .clk_i(clk),.rst_ni(rst_n),.irq_i(12'b0),.time_i(time_value),
-      .prediction_enable_i(1'b1),.gshare_i(1'b1),.commit_ready_i(1'b1),.memory_policy_i(policy),
-      .snoop_valid_i(1'b0),.snoop_addr_i(64'b0),
-      .req_valid_o(cvalid),.req_ready_i(cready),.req_o(creq),.rsp_valid_i(crvalid),.rsp_ready_o(crready),.rsp_i(crsp),
-      .reservation_clear_o(clear_res),.retire_o(retired),.retire_token_o(),.csr_state_o(csrs),.halted_o(halted),
-      .debug_o(backend_debug),.allocation_o(),.issue_o(),.issue_ready_o(),.result_o(),.result_ready_o(),.live_o(),
-      .memory_result_o(),.memory_result_ready_o(),.memory_issue_o(),.memory_token_o(),.memory_event_o(),.memory_completion_o(),.memory_replay_o(),.memory_translation_o(),.memory_debug_o(memory_debug),
-      .recover_valid_o(),.recover_pc_o(),.recover_token_o(),.recover_inclusive_o(),
-      .frontend_debug_o(),.front_event_o(),.service_requests_o(),.predictor_debug_o(),.fetches_o(),.dispatch_pairs_o(),.fetch_discards_o(),.context_flushes_o());
-  end
   cpu05_l2 cache(.clk_i(clk),.rst_ni(rst_n),.req_valid_i(cvalid),.req_ready_o(cready),.req_i(creq),
     .rsp_valid_o(crvalid),.rsp_ready_i(crready),.rsp_o(crsp),.reservation_clear_i(clear_res),
     .flush_i(1'b0),.flush_done_o(flush_done),.flush_error_o(flush_error),

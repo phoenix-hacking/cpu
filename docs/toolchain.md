@@ -21,9 +21,9 @@ make test CPU=1 SEED=1
 make regress-all
 ```
 
-`CPU=1` is the default. `make regress-all` runs the CPU1–CPU13 campaigns serially; it can take substantially longer than one standalone test. CPU11 and CPU12 have [finite qualification targets](cpu11-cpu12-qualification.md), including CPU11 bounded formal checks and CPU12 matched frontend measurements. CPU13 also has executable regression, coverage and qualification targets; its [validation record](../cores/cpu13/validation.md) tracks the current evidence. CPUs14–28 have specifications but no executable targets; inspect one with `make plan CPU=N`. Selecting a planned CPU for a build fails explicitly.
+`CPU=1` is the default. `make regress-all` executes the CPU1–CPU14 campaigns sequentially. See [independent builds](standalone.md) for a smaller entry point and [CPU11 and CPU12 qualification](cpu11-cpu12-qualification.md) for the longer campaigns.
 
-Each CPU keeps its authored RTL, testbench, UVM environment, contract, and evidence in `cores/cpuNN/`. The genuinely shared RV32I decoder and ALU are in `shared/rtl/`. Build dependencies remain explicit: CPU2 reuses CPU1's architectural model, and CPU4 reuses CPU3's cached pipeline and architectural base. Keeping files in a CPU folder does not require duplicating a common mechanism.
+Each CPU owns its compiled SystemVerilog. The root tools schedule tests and evaluate run evidence. Local source lists also work in a detached stage directory.
 
 `tools/bootstrap.sh` installs into `.tools/`, checks platform and Python prerequisites, and verifies downloaded content. The prebuilt wheels require glibc-compatible x86_64 Linux (manylinux), not musl-based distributions. `tools/requirements-linux-x86_64.txt` pins wheel hashes. The UVM archive's SHA256 is:
 

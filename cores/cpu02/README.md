@@ -1,5 +1,9 @@
 # CPU2 — Five-stage pipeline
 
+**Independent build** · `make local-lint` · `make local-hardware` · `make local-fast` · `make local-uvm`
+
+[Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
+
 **Status: RTL, standalone and UVM suites implemented, with recorded passing campaigns; complete verification closure is not claimed.** CPU2 preserves CPU1's RV32I terminal execution environment while overlapping instructions through five stages. The [validation record](validation.md) and [execution evidence](verification/evidence/summary.json) identify measured results and remaining obligations. **Prerequisite:** [CPU1](../cpu01/README.md). **Next:** [CPU3](../cpu03/README.md).
 
 ## Run and inspect the implementation

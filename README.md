@@ -4,11 +4,23 @@ Build a small processor that you can explain cycle by cycle, then evolve it into
 
 The sequence follows the project's **Comprehensive Architecture Map for the 28-CPU RISC-V SystemVerilog Curriculum**, with the accompanying architecture reports used to explain the mechanisms, their historical development, their limits, and the experiments that distinguish a useful design from a larger one.
 
-## What is available
+## Independent builds for CPU1–14
 
-**CPU1 through CPU13 have executable SystemVerilog implementations and independent verification suites, each in its own folder.** CPU1 is the multicycle RV32I baseline. CPU2 adds a five-stage pipeline, forwarding, interlocks and precise recovery. CPU3 adds RV32M/C, blocking instruction/data caches and instruction synchronization. CPU4 adds M/U privilege, 16 PMP entries, precise traps/interrupts and a protected MCU platform with UART, GPIO, timer and DMA. CPU5 introduces RV64IMAFDC, M/S/U, Sv39 and a supervisor platform. CPU6 adds two coherent harts with private MSI caches and shared atomics. CPU7 adds real paired ALU commitment and a tagged BTB, bimodal/gshare prediction and checkpointed return stack. CPU8 introduces dynamic scheduling with one outstanding architectural writer. CPU9 adds tagged versions and data-in-ROB storage. CPU10 moves values into physical register files with explicit lifetime and recovery accounting. CPU11 adds speculative memory scheduling, byte forwarding and replay. CPU12 adds a four-wide decoupled frontend, FTQ ownership, prediction and instruction prefetching. CPU13 adds canonical LUI/ADDI fusion and a context-qualified decoded-operation cache.
+Each [CPU folder](cores/) contains its RTL, testbenches, reference packages, UVM environment and ordered file lists. Copy one directory to build it on its own. CPU14 uses its own six-wide core and locally compiled components. Names such as `cpu11_csr` identify a block's origin in the lessons.
 
-**CPU11 and CPU12 have passed their finite curriculum graduation contracts.** Their original campaigns are preserved and extended with complete declared interaction products, exact checker controls, and fresh evidence bound to the reconstructed source. CPU11 also has bounded proofs of its actual memory and backend RTL; CPU12 has matched full-core frontend measurements. The [qualification method](docs/cpu11-cpu12-qualification.md) defines the scope. The [publication record](docs/cpu11-cpu12-publication.md) preserves the earlier source-loss history and distinguishes it from this newly executed qualification.
+```sh
+make bootstrap
+make flat-check
+make -C cores/cpu14 local-hardware
+make boundary CPU=14
+make isolated-uvm CPU=14
+```
+
+The [build and verification guide](docs/standalone.md) covers detached builds, CPU14's additional whole-core campaign, checked negative tests, coverage and the limits of RTL validation. [CPU15](cores/cpu15/README.md) is under development. The current independent-build contract covers the first fourteen stages.
+
+## Earlier validation records
+
+The table summarizes earlier milestones. It predates the independent source trees and revised interrupt, retirement and cache logic. Re-run qualification against the selected revision before relying on any earlier result.
 
 | Implemented stage | Executable campaign | Additional executable evidence |
 |---|---|---|
@@ -26,16 +38,6 @@ The sequence follows the project's **Comprehensive Architecture Map for the 28-C
 | [CPU12](cores/cpu12/validation.md) | 199 accepted outcomes across 29 build tiers: 181 positives and 18 exact negatives | 102 positive UVM databases; 126/126 ordinary bins; complete declared frontend/predictor/backend products; 384 matched full-core measurements; all 17 graduation rows checked |
 | [CPU13](cores/cpu13/validation.md) | 751 accepted canonical outcomes across 35 build tiers: 694 positives and 57 exact negatives | 408 positive UVM databases; 134/134 ordinary bins; 11 finite matrices covering 5,592 cells; 416 measurements; 14 bounded safety cases and 84 covers; 12 applicable graduation rows checked, with V008 conditionally excluded |
 | [CPU14](cores/cpu14/validation.md) | 2,412 fresh positives and 207 exact negatives; 751 inherited original contracts retained | 2,434 native ordinary bins and 144 per inherited profile; 21 bounded safety cases, 122 covers and 15 checked requirements |
-
-CPU13 also checks fusion activity separately in each of 16 smoke programs and rejects eight deliberate per-program omissions. These eight supplemental negatives are separate from its 751 canonical outcomes. The [design review](cores/cpu13/design-review.md) includes measured regressions and an annotated real formal witness. The [formal revalidation audit](cores/cpu13/verification/evidence/formal-revalidation/README.md) records acceptance of the original GitHub proof products for the current formal sources; those results were produced by the original job.
-
-The UVM covergroup results are **68/68** for CPU1, **69/70** for CPU2, **62/80** for CPU3 and **53/102** for CPU4; CPU5–CPU10 retain their independently measured bins in the linked validation pages. The records retain unhit ordinary bins and distinguish them from the broader standalone/unit checks. Ignored and illegal bins are reported separately. These are defined UVM goals, not processor-correctness percentages or complete functional-cross/formal closure.
-
-**CPU13 has completed its declared finite curriculum qualification.** Its [validation record](cores/cpu13/validation.md) records the full campaign, positive coverage, bounded proofs, supplemental fusion guards and source-bound aggregate gate.
-
-**CPU14 has completed its declared finite curriculum qualification.** The six-wide qualified core integrates deterministic operand promises, banked/clustered delivery, bounded LSQ search, checked DTLB and data-cache ports, composed recovery, drained reset and transport-epoch recycling. Its [validation record](cores/cpu14/validation.md) binds 2,412 fresh positive executions, 207 exact checker negatives, complete native and inherited functional bins, bounded actual-RTL proofs and all fifteen original graduation obligations. The [annotated recovery trace](cores/cpu14/teaching-trace.md) explains actual accepted events. Earlier engineering waves remain reproducible; the qualification scope is finite and explicit.
-
-**CPUs15–28 have individual lessons and verification suite specifications; their RTL and executable suites remain planned.** A plan is never recorded as a passing test. Requesting an unimplemented CPU through `make test CPU=N` fails explicitly. Exercising a named scenario does not establish every coverage bin or formal property in its graduation specification.
 
 CPU5–CPU7 are executable learning milestones with explicit limits. The RV64 engine serializes major execution phases; CPU7 can commit two eligible ALU operations in one cycle but is not a fully overlapped two-IPC pipeline. The bit-vector FPU makes numerical semantics inspectable without a competitive area/timing claim. CPU6 deliberately implements a stronger SC memory order and checks that order independently. The supplied supervisor and two-hart workloads execute; a complete Linux userspace/SMP boot remains a separate graduation milestone. Read each CPU's contract before interpreting performance or completeness.
 
@@ -171,7 +173,7 @@ Use the [assessment rubric](docs/assessment.md). Bigger queues and wider issue a
 | Path | Purpose |
 |---|---|
 | `cores/cpuNN/README.md` | The CPU's lesson and implementation guide |
-| `cores/cpuNN/rtl/` | RTL introduced at that stage; later CPUs reuse earlier modules explicitly |
+| `cores/cpuNN/rtl/` | All RTL required by the stage, including local copies of earlier building blocks |
 | `cores/cpuNN/tb/` | Independent architectural extensions and standalone/unit/SoC tests |
 | `cores/cpuNN/verification/uvm/` | The CPU's UVM classes, interfaces, monitors, assertions, coverage and tests |
 | `cores/cpuNN/verification/` | Implementation contract, executable scenario mapping and recorded evidence |
@@ -179,7 +181,7 @@ Use the [assessment rubric](docs/assessment.md). Bigger queues and wider issue a
 | `cores/cpu04/firmware/`, `cores/cpu05/firmware/` | Executed platform demonstrations and source/image/DTB provenance |
 | `cores/cpu05/verification/vectors/fp/` | Pinned independent FP golden inputs and upstream license notices |
 | `cores/cpuNN/verification/sources.json` | Ordered executable contracts; CPU14 preserves separate wave and supplement manifests plus its complete inherited mapping |
-| `shared/rtl/` | Reused RV32I decoder and ALU |
+| `shared/rtl/` | Original RV32I teaching examples, outside the CPU1–14 build lists |
 | `verification/` | Cross-curriculum verification policy and the 28-stage suite index |
 | `docs/` | Getting started, architecture, history, verification and source interpretation |
 | `curriculum/` | Stage and source provenance manifests |

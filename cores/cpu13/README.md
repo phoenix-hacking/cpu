@@ -1,6 +1,9 @@
 # CPU13 — Fusion + decoded-operation cache
 
-**Status:** executable implementation; declared finite curriculum qualification complete. All canonical outcomes, positive UVM coverage, declared feature products, measurements and bounded formal obligations passed the source-bound aggregate gate. See the [validation record](validation.md) and [measured design review](design-review.md). Prerequisite: [CPU12](../cpu12/README.md). Next: [CPU14](../cpu14/README.md).
+**Independent build** · `make local-lint` · `make local-hardware` · `make local-fast` · `make local-uvm`
+
+[Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
+
 
 ## Reuse decode work and reduce internal traffic
 

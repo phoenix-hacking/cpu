@@ -148,5 +148,7 @@ module cpu14_scalable_core #(
     for(int p=0;p<FU_COUNT-1;p++)unused_observations^=^unit_owner[p];
     for(int i=0;i<32;i++)unused_observations^=^{x_snapshot[i],f_snapshot[i]};
   end
+`ifndef SYNTHESIS
   initial assert(WIDTH==4||WIDTH==6)else $fatal(1,"CPU14_REQUIRES_FOUR_OR_SIX_LANES");
+`endif
 endmodule

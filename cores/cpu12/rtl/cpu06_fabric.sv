@@ -361,6 +361,7 @@ module cpu06_fabric #(
         end
         default: state_q<=IDLE;
       endcase
+`ifndef SYNTHESIS
       if(l2_rsp_valid&&l2_rsp_ready)
         assert(l2_rsp.id==l2_id_q&&!l2_rsp.sc_success)
           else $fatal(1,"CPU06_L2_RESPONSE_ID_OR_TYPE");
@@ -370,8 +371,10 @@ module cpu06_fabric #(
           assert(cache_o[0][a].state==MSI_S&&cache_o[1][b].state==MSI_S&&
                  cache_o[0][a].data==cache_o[1][b].data)
             else $fatal(1,"CPU06_SINGLE_WRITER_OR_SHARED_VALUE");
+`endif
     end
   end
+`ifndef SYNTHESIS
   for(genvar h=0;h<2;h++) begin: held_hart_response
     assert property(@(posedge clk_i) disable iff(!rst_ni)
       rsp_valid_o[h]&&!rsp_ready_i[h] |=> rsp_valid_o[h]&&$stable(rsp_o[h]))
@@ -380,4 +383,5 @@ module cpu06_fabric #(
   assert property(@(posedge clk_i) disable iff(!rst_ni)
     dma_rsp_valid_o&&!dma_rsp_ready_i |=> dma_rsp_valid_o&&$stable(dma_rsp_o))
     else $fatal(1,"CPU06_DMA_HELD_RESPONSE");
+`endif
 endmodule

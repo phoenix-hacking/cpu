@@ -1,6 +1,9 @@
 # CPU12 — Four-wide decoupled frontend
 
-**Status:** the integrated RTL has passed all 17 declared finite [graduation requirements](verification/requirements.json), with 199 canonical outcomes, 126/126 ordinary UVM bins, complete declared frontend/predictor/backend products and 384 full-core measurement rows. Read the [validation record](validation.md), [qualification method](../../docs/cpu11-cpu12-qualification.md), and [publication history](../../docs/cpu11-cpu12-publication.md) for the source-bound results and their limits. Prerequisite: [CPU11](../cpu11/README.md). Next: [CPU13](../cpu13/README.md).
+**Independent build** · `make local-lint` · `make local-hardware` · `make local-fast` · `make local-uvm`
+
+[Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
+
 
 ## Supply the execution engine continuously
 

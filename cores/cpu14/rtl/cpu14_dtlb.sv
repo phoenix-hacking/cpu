@@ -125,13 +125,17 @@ module cpu14_dtlb #(
       response_count_q<=response_count_d;replacement_q<=replacement_d;
       accepted_q<=accepted_d;hits_q<=hits_d;misses_q<=misses_d;fills_q<=fills_d;faults_q<=faults_d;
       port_stalls_q<=port_stalls_d;walk_stalls_q<=walk_stalls_d;under_walk_q<=under_walk_d;flushes_q<=flushes_d;
+`ifndef SYNTHESIS
       assert(response_count_d<=2)else $fatal(1,"CPU14_DTLB_RESPONSE_CAPACITY");
       if(return_accept)assert(lower_rsp_i.token==walk_q.token)else $fatal(1,"CPU14_DTLB_RESPONSE_OWNER");
       assert(!(PORTS==1&&lookup_o&&fill_o))else $fatal(1,"CPU14_DTLB_PORT_QUOTA");
       assert(accepted_d==hits_d+misses_d)else $fatal(1,"CPU14_DTLB_CONSERVATION");
+`endif
     end
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i)disable iff(!rst_ni)lower_valid_o&&!lower_ready_i|=>lower_valid_o&&$stable(lower_req_o));
   assert property(@(posedge clk_i)disable iff(!rst_ni)rsp_valid_o&&!rsp_ready_i|=>rsp_valid_o&&$stable(rsp_o));
   initial assert(ENTRIES>=1&&(PORTS==1||PORTS==2))else $fatal(1,"CPU14_DTLB_CONFIGURATION");
+`endif
 endmodule

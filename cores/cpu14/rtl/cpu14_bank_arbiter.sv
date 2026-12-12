@@ -33,14 +33,20 @@ module cpu14_bank_arbiter #(
     else begin
       for(int bank=0;bank<BANKS;bank++)begin
         turn_q[bank]<=turn_d[bank];
+`ifndef SYNTHESIS
         assert(grants_o[bank]<=32'(READ_PORTS))else $fatal(1,"CPU14_BANK_CAPACITY");
+`endif
       end
       for(int r=0;r<REQUESTS;r++)begin
+`ifndef SYNTHESIS
         assert(!grant_o[r]||request_i[r])else $fatal(1,"CPU14_BANK_SPURIOUS_GRANT");
         assert(!request_i[r]||bank_i[r]<32'(BANKS))else $fatal(1,"CPU14_BANK_RANGE");
+`endif
       end
     end
   end
+`ifndef SYNTHESIS
   initial assert(REQUESTS>0&&BANKS>0&&BANKS<=256&&READ_PORTS>0&&READ_PORTS<=REQUESTS)
     else $fatal(1,"CPU14_BANK_CONFIGURATION");
+`endif
 endmodule

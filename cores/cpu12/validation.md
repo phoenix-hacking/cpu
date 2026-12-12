@@ -1,5 +1,7 @@
 # CPU12 validation: finite graduation completed
 
+> This record describes the earlier implementation. See [independent builds and verification](../../docs/standalone.md) for the current source sets and reruns.
+
 **CPU12 has passed all 17 rows of its declared finite graduation contract.** This record describes newly executed qualification of the reconstructed four-wide core and frontend. The [publication history](../../docs/cpu11-cpu12-publication.md) separates the earlier source loss and failed reporting job from this source-bound result. The [qualification method](../../docs/cpu11-cpu12-qualification.md) explains the finite scope and acceptance rules.
 
 ## Recorded campaign

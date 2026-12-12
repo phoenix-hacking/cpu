@@ -275,6 +275,7 @@ module cpu04_peripherals (
     end
   end
 
+`ifndef SYNTHESIS
   assert property (@(posedge clk_i) disable iff (!rst_ni)
     rsp_o.valid && !rsp_ready_i |=> rsp_o.valid && $stable(rsp_o));
   assert property (@(posedge clk_i) disable iff (!rst_ni)
@@ -283,4 +284,5 @@ module cpu04_peripherals (
     dma_req_o.valid |-> in_shared(dma_req_o.addr));
   assert property (@(posedge clk_i) disable iff (!rst_ni)
     tx_count_q <= 4 && rx_count_q <= 4);
+`endif
 endmodule

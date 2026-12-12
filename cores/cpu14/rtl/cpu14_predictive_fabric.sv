@@ -395,6 +395,7 @@ module cpu14_predictive_fabric #(
     end
   end
 
+`ifndef SYNTHESIS
   initial begin
     assert(ENTRIES>=1&&ENTRIES<=32&&REGS>=1&&REGS<=256&&BANKS>=1&&BANKS<=256)
       else $fatal(1,"CPU14_FABRIC_PARAMETERS");
@@ -444,4 +445,5 @@ module cpu14_predictive_fabric #(
              generation_q[h][0][n][b][row]==generation_q[h][1][n][b][row])
         else $fatal(1,"CPU14_FABRIC_REPLICA_DIVERGENCE");
   end
+`endif
 endmodule

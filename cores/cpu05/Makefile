@@ -1,5 +1,9 @@
 .DEFAULT_GOAL := help
 ifneq ($(wildcard ../../tools/evidence.py),)
+.PHONY: boundary hardware-check isolated-uvm flat-check
+boundary hardware-check isolated-uvm flat-check:
+	$(MAKE) -C ../.. CPU=5 $@
+
 # All implementation, stimulus, UVM classes and evidence for this CPU live here.
 .PHONY: help bootstrap lint test fast-regress unit-test arch-test fp-test l2-test soc-test soc-regress uvm uvm-regress regress coverage report plan curriculum-check
 help bootstrap lint test fast-regress unit-test arch-test fp-test l2-test soc-test soc-regress uvm uvm-regress regress coverage report plan curriculum-check:
@@ -27,7 +31,10 @@ BUILD_FLAGS := --binary --timing --assert +define+CPU_STANDALONE -j $(JOBS) \
 	--output-split-cfuncs 500 --output-groups 32 --output-groups-size 8388608 \
 	-MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0' -Wno-fatal -Wno-TIMESCALEMOD
 
-.PHONY: local-lint local-fast local-uvm
+.PHONY: local-lint local-fast local-uvm local-hardware
+local-hardware:
+	$(VERILATOR) --lint-only -DSYNTHESIS -Wall -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM --top-module $(RTL_TOP) -f rtl.f
+
 local-lint:
 	$(VERILATOR) --lint-only --assert -Wall --top-module $(RTL_TOP) -f rtl.f
 

@@ -1,5 +1,9 @@
 # CPU3 — Cached RV32IMC
 
+**Independent build** · `make local-lint` · `make local-hardware` · `make local-fast` · `make local-uvm`
+
+[Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
+
 **Status: RTL and executable verification implemented; full graduation and verification closure are not claimed.** **Prerequisite:** [CPU2](../cpu02/README.md). **Next:** [CPU4](../cpu04/README.md). Use the [source provenance](../../docs/sources.md) and [common assessment gates](../../docs/assessment.md); the assignments here add to all previous correctness obligations.
 
 

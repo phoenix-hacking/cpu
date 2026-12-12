@@ -89,8 +89,10 @@ module cpu05_l2 #(
   assign mem_req_valid_o=state_q inside {WB_REQ,FILL_REQ,UNC_REQ};
   assign mem_req_o=mem_req_q;
   assign mem_rsp_ready_o=state_q inside {WB_WAIT,FILL_WAIT,UNC_WAIT};
+`ifndef SYNTHESIS
   initial assert(LINES>=2&&(LINES&(LINES-1))==0)
     else $fatal(1,"CPU05 L2 requires power-of-two line count");
+`endif
 
   task automatic issue_read(input logic [63:0] address);
     mem_req_q<='0;
@@ -231,17 +233,21 @@ module cpu05_l2 #(
         end
         default: state_q<=IDLE;
       endcase
+`ifndef SYNTHESIS
       if(mem_rsp_valid_i&&mem_rsp_ready_o)
         assert(mem_rsp_i.id==mem_req_q.id&&!mem_rsp_i.sc_success)
           else $fatal(1,"CPU05_L2_RESPONSE_ID_OR_TYPE");
       if(state_q inside {WB_REQ,WB_WAIT})
         assert(victim_q.valid&&victim_q.dirty) else $fatal(1,"CPU05_L2_WRITEBACK_OWNER");
+`endif
     end
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i) disable iff(!rst_ni)
     mem_req_valid_o&&!mem_req_ready_i |=> mem_req_valid_o&&$stable(mem_req_o))
     else $fatal(1,"CPU05_L2_HELD_REQUEST");
   assert property(@(posedge clk_i) disable iff(!rst_ni)
     rsp_valid_o&&!rsp_ready_i |=> rsp_valid_o&&$stable(rsp_o))
     else $fatal(1,"CPU05_L2_HELD_RESPONSE");
+`endif
 endmodule

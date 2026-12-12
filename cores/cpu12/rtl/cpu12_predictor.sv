@@ -189,8 +189,12 @@ module cpu12_predictor #(
         for(int t=0;t<3;t++)table_q[t][j]<=table_d[t][j];
       end
       for(int k=0;k<BACKING_LATENCY;k++)pipeline_q[k]<=pipeline_d[k];
+`ifndef SYNTHESIS
       assert(speculative_q.ras_count<=8&&committed_q.ras_count<=8)else $fatal(1,"CPU12_RAS_RANGE");
+`endif
     end
   end
+`ifndef SYNTHESIS
   initial assert(BACKING_LATENCY>=1&&BACKING_LATENCY<=8&&WIDTH>=1&&WIDTH<=4)else $fatal(1,"CPU12_PREDICTOR_PARAMETERS");
+`endif
 endmodule

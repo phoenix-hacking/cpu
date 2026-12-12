@@ -5,6 +5,7 @@ SEED ?= 1
 JOBS ?= $(if $(filter 14,$(CPU_NUMBER)),1,2)
 MAX_DELAY ?= 7
 CPU13_WORKERS ?= 2
+UVM_WORKERS ?= 2
 CPU_NUMBER := $(patsubst 0%,%,$(CPU))
 CORE := cpu$(if $(filter 1 2 3 4 5 6 7 8 9,$(CPU_NUMBER)),0)$(CPU_NUMBER)
 BUILD := build$(if $(filter-out cpu01,$(CORE)),/$(CORE))
@@ -35,6 +36,9 @@ help:
 	@echo 'make test CPU=2 SEED=1   Fast SV regression and independent retirement model'
 	@echo 'make uvm CPU=2 TEST=cpu02_hazard_test SEED=42   UVM with assertions/coverage'
 	@echo 'make regress CPU=2      Fast suite, UVM scenarios, seeds and mutations'
+	@echo 'make isolated-uvm CPU=6   Build from a detached folder and run the native UVM suite'
+	@echo 'make isolated-fullcore-uvm CPU=14   Exercise all four whole-core profiles'
+	@echo 'make hardware-check CPU=6   Elaborate the synthesis view and check loop bounds'
 	@echo 'make boundary CPU=6    Check architectural edge cases for one stage'
 	@echo 'make flat-check        Check standalone build inputs for CPU1 through CPU14'
 	@echo 'make regress-all        Run CPU1 through CPU14 regressions sequentially'
@@ -173,14 +177,23 @@ plan:
 	@case '$(CPU)' in ''|*[!0-9]*) echo 'CPU must be 1 through 28' >&2; exit 2;; esac; \
 	  test '$(CPU)' -ge 1 && test '$(CPU)' -le 28 || exit 2; \
 	  num=$$(echo '$(CPU)' | sed 's/^0*//'); core=$$(printf 'cpu%02d' "$$num"); cat "cores/$$core/verification.md"
-.PHONY: flat-check boundary
+.PHONY: isolated-uvm isolated-fullcore-uvm
+isolated-uvm isolated-fullcore-uvm: flat-check
+	python3 tools/standalone-uvm.py --cpu $(CPU_NUMBER) --jobs $(JOBS) --workers $(UVM_WORKERS) \
+		--verilator '$(VERILATOR)' --uvm-home '$(UVM_HOME)' $(if $(filter isolated-fullcore-uvm,$@),--full-core)
+
+.PHONY: flat-check boundary hardware-check
 flat-check:
 	python3 tools/check-flat.py
+	python3 tools/test-portability.py
 
 boundary: guard
 	python3 tools/boundary.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)' --jobs $(JOBS)
 
-regress: boundary
+hardware-check: guard
+	python3 tools/rtl-hardware.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)'
+
+regress: boundary hardware-check
 curriculum-check: flat-check
 	sh tools/check-curriculum.sh
 clean:

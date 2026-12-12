@@ -206,15 +206,19 @@ module cpu13_opcache #(
         victim_q[set_index]<=victim_d[set_index];
         for(int way=0;way<WAYS;way++)entries_q[set_index][way]<=entries_d[set_index][way];
       end
+`ifndef SYNTHESIS
       assert(event_count_used<=OPCACHE_EVENTS)else $fatal(1,"CPU13_OPCACHE_EVENT_OVERFLOW");
       assert((consume_i&~slot_valid_i)==0)else $fatal(1,"CPU13_OPCACHE_CONSUME_MASK");
       assert(consume_i==0||lookup_valid_i&&!flush_i)else $fatal(1,"CPU13_OPCACHE_PHANTOM_CONSUME");
       for(int lane=1;lane<4;lane++)assert(!consume_i[lane]||consume_i[lane-1])else $fatal(1,"CPU13_OPCACHE_CONSUME_PREFIX");
       assert(!hit_o||decoder_active_o==0)else $fatal(1,"CPU13_OPCACHE_DECODER_ON_HIT");
       assert(code_epoch_q!=64'hffff_ffff_ffff_ffff&&next_id_q!=64'hffff_ffff_ffff_ffff)else $fatal(1,"CPU13_OPCACHE_LIFETIME_EXHAUSTED");
+`endif
     end
   end
+`ifndef SYNTHESIS
   initial assert(SETS>=1&&SETS<=16&&WAYS>=1&&WAYS<=4)else $fatal(1,"CPU13_OPCACHE_PARAMETERS");
+`endif
   logic unused_lookup_indices;
   assign unused_lookup_indices=^{lookup_set,lookup_way};
 endmodule

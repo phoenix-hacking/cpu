@@ -1,6 +1,9 @@
 # CPU14 — Six-wide scalable backend
 
-**Status: the declared finite curriculum contract is complete.** All fourteen original scenarios and the graduation obligation are checked against current source-bound execution evidence. Prerequisite: [CPU13](../cpu13/README.md). Next: [CPU15](../cpu15/README.md).
+**Independent build** · `make local-lint` · `make local-hardware` · `make local-fast` · `make local-uvm`
+
+[Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
+
 
 The [validation record](validation.md), [implementation contract](verification/qualification-contract.md), [requirement ledger](verification/requirements.json), and [annotated recovery trace](teaching-trace.md) describe the delivered result and its exact limits. The three engineering waves remain reproducible; their earlier evidence is preserved separately.
 

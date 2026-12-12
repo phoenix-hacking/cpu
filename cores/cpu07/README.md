@@ -1,5 +1,9 @@
 # CPU7 — Dual-issue in-order superscalar
 
+**Independent build** · `make local-lint` · `make local-hardware` · `make local-fast` · `make local-uvm`
+
+[Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
+
 **Status:** executable width/prediction milestone implemented, with a two-hart coherent system and stage-specific standalone, unit and UVM environments. Full curriculum graduation remains open. Prerequisite: [CPU6](../cpu06/README.md). Next: [CPU8](../cpu08/README.md). See the [implementation contract](verification/contract.md), [executed-test mapping](verification/tests.md) and [validation record](validation.md).
 
 ## The executable milestone

@@ -1,5 +1,7 @@
 # CPU11 validation: finite graduation completed
 
+> This record describes the earlier implementation. See [independent builds and verification](../../docs/standalone.md) for the current source sets and reruns.
+
 **CPU11 has passed every applicable row of its declared finite graduation contract.** This record describes newly executed qualification of the reconstructed implementation. It does not adopt passing results from the lost local revision. The [publication history](../../docs/cpu11-cpu12-publication.md) identifies the qualified source and GitHub verification; the [qualification method](../../docs/cpu11-cpu12-qualification.md) defines the evidence rules and scope.
 
 ## Recorded campaign

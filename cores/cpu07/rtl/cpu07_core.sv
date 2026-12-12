@@ -128,6 +128,7 @@ module cpu07_core #(
       end
       if (prediction_cancel) group_live_q <= 0;
       if (retire1_o.valid) begin
+`ifndef SYNTHESIS
         assert (retire0_o.valid && !retire0_o.trap && !retire1_o.trap &&
           retire1_o.order == retire0_o.order + 1 && retire0_o.next_pc == retire1_o.pc)
           else $fatal(1, "CPU07_RETIRE_PREFIX");
@@ -135,6 +136,7 @@ module cpu07_core #(
           else $fatal(1, "CPU07_PAIR_RESOURCE");
         assert (!(retire0_o.rd_write && retire1_o.rd_write && retire0_o.rd == retire1_o.rd))
           else $fatal(1, "CPU07_PAIR_WRITE_PORT");
+`endif
       end
     end
   end

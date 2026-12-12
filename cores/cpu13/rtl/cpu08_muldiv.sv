@@ -84,7 +84,9 @@ module cpu08_muldiv(
       end
     end
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i) disable iff(!rst_ni) result_o.valid&&!result_ready_i |=> result_o.valid&&$stable(result_o));
+`endif
   logic unused_observations;
   assign unused_observations=^{issue_i,remainder_q[64]};
 endmodule

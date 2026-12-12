@@ -1,6 +1,9 @@
 # CPU11 — Memory-speculative OoO
 
-**Status:** the integrated SystemVerilog implementation has passed its declared finite graduation contract: 160 canonical outcomes, 95/95 ordinary UVM bins, 3,420 matrix cells, eight bounded safety cases and 32 reached covers. All 15 applicable [requirement rows](verification/requirements.json) are checked; the optional banking/filter experiment is the sole inapplicable row. Read the [validation record](validation.md), [qualification method](../../docs/cpu11-cpu12-qualification.md), and [publication history](../../docs/cpu11-cpu12-publication.md) for evidence and limits. Prerequisite: [CPU10](../cpu10/README.md). Next: [CPU12](../cpu12/README.md).
+**Independent build** · `make local-lint` · `make local-hardware` · `make local-fast` · `make local-uvm`
+
+[Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
+
 
 ## Remove unnecessary memory waiting
 

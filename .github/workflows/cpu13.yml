@@ -25,6 +25,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: sh tools/bootstrap-cpu14-wave3.sh
+      - name: Check hardware elaboration and retirement boundaries
+        if: matrix.group == 'fast'
+        run: make hardware-check boundary CPU=13 JOBS=1
       - name: Execute exact canonical partition with assertions and positive-only coverage
         run: python3 tools/cpu13-resume.py --group ${{ matrix.group }} --jobs 1 --workers 2 --timeout-seconds 7200
       - name: Preserve complete source-bound partition evidence

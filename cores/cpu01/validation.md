@@ -1,5 +1,7 @@
 # CPU1 validation record
 
+> This record describes the earlier implementation. See [independent builds and verification](../../docs/standalone.md) for the current source sets and reruns.
+
 ## Current verification refresh — 2026-12-10
 
 The complete current canonical regression passes: four standalone timing/seed

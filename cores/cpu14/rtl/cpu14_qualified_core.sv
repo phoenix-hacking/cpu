@@ -224,8 +224,10 @@ module cpu14_qualified_core #(
       end
     end
     if(core_reset_no)begin
+`ifndef SYNTHESIS
       assert(!(data_valid&&data_ready)||free_cache_owner>=0)else $fatal(1,"CPU14_RESET_CACHE_OWNER_FULL");
       assert(!(data_rsp_valid&&data_rsp_ready)||response_owner)else $fatal(1,"CPU14_RESET_CACHE_RESPONSE_OWNER");
+`endif
     end
     accepted_count[3]=int'(lower_valid&&lower_ready);
     returned_count[3]=int'(lower_rsp_valid&&lower_rsp_ready);
@@ -252,14 +254,20 @@ module cpu14_qualified_core #(
       for(int k=0;k<5;k++)obligation_q[k]<=0;
       for(int q=0;q<ENTRIES;q++)cache_obligation_q[q]<='0;
     end else begin
+`ifndef SYNTHESIS
       if(admission_stop_o)for(int lane=0;lane<WIDTH;lane++)
         assert(!allocation_o[lane].valid)else $fatal(1,"CPU14_RESET_FRESH_ADMISSION");
+`endif
       for(int q=0;q<ENTRIES;q++)cache_obligation_q[q]<=cache_obligation_d[q];
       for(int k=0;k<5;k++)begin
+`ifndef SYNTHESIS
         assert(returned_count[k]<=int'(obligation_q[k])+accepted_count[k])
           else $fatal(1,"CPU14_RESET_RESPONSE_WITHOUT_OWNER");
+`endif
         obligation_q[k]<=obligation_q[k]+32'(accepted_count[k])-32'(returned_count[k]);
+`ifndef SYNTHESIS
         assert(obligation_q[k]<=64)else $fatal(1,"CPU14_RESET_OBLIGATION_OVERFLOW");
+`endif
       end
     end
   end
@@ -281,5 +289,7 @@ module cpu14_qualified_core #(
     for(int p=0;p<FU_COUNT-1;p++)unused_observations^=^unit_owner[p];
     for(int i=0;i<32;i++)unused_observations^=^{x_snapshot[i],f_snapshot[i]};
   end
+`ifndef SYNTHESIS
   initial assert(WIDTH==4||WIDTH==6)else $fatal(1,"CPU14_REQUIRES_FOUR_OR_SIX_LANES");
+`endif
 endmodule

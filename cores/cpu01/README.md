@@ -1,5 +1,9 @@
 # CPU1 — Tiny multicycle RV32I
 
+**Independent build** · `make local-lint` · `make local-hardware` · `make local-fast` · `make local-uvm`
+
+[Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
+
 **Status: implementation stage.** The [repository status](../../README.md) records the available RTL, run commands and tested scope. This lesson describes the complete graduation target; passing the starter regression alone does not establish every target below.
 
 **Prerequisites:** binary arithmetic, Boolean logic, registers, synchronous state machines and basic SystemVerilog. **Next:** [CPU2](../cpu02/README.md). Read the [source provenance](../../docs/sources.md) and [common assessment gates](../../docs/assessment.md).

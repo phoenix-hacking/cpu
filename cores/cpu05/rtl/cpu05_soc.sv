@@ -172,5 +172,7 @@ module cpu05_soc #(
       end
     end
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i) disable iff(!rst_ni) tx_valid_o&&!tx_ready_i |=> tx_valid_o&&$stable(tx_data_o));
+`endif
 endmodule

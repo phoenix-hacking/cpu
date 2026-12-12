@@ -1,5 +1,7 @@
 # CPU13 validation record
 
+> This record describes the earlier implementation. See [independent builds and verification](../../docs/standalone.md) for the current source sets and reruns.
+
 **Status: declared finite curriculum qualification complete.** The complete canonical campaign, positive-only UVM coverage, all eleven applicable interaction products, measured experiments, per-program fusion guards and actual-RTL bounded proofs passed the current source-bound aggregate validation. The [requirement ledger](verification/requirements.json) contains **12 checked rows, zero open rows and one conditional exclusion, CPU13-V008**. Those 12 checked rows are the eleven applicable V requirements plus the independent G001 graduation gate.
 
 ## Executed results

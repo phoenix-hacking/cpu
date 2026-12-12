@@ -1,5 +1,7 @@
 # CPU2 validation record
 
+> This record describes the earlier implementation. See [independent builds and verification](../../docs/standalone.md) for the current source sets and reruns.
+
 ## Current standalone verification refresh — 2026-12-10
 
 The current standalone suite passes all four canonical configurations with

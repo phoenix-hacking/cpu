@@ -114,12 +114,16 @@ module cpu14_operand_collector #(
       valid_q<=valid_d;reads_q<=reads_d;conflicts_q<=conflicts_d;bypasses_q<=bypasses_d;stale_q<=stale_d;
       for(int c=0;c<CONSUMERS;c++)begin
         owner_q[c]<=owner_d[c];captured_q[c]<=captured_d[c];value_q[c]<=value_d[c];
+`ifndef SYNTHESIS
         if(allocate_valid_i[c]&&allocate_ready_o[c])assert(allocate_i[c].token!=0)
           else $fatal(1,"CPU14_COLLECTOR_ZERO_OWNER");
+`endif
       end
     end
   end
   logic unused_counts;
   always_comb begin unused_counts=0;for(int b=0;b<BANKS;b++)unused_counts^=^per_bank[b];end
+`ifndef SYNTHESIS
   initial assert(CONSUMERS>0&&BYPASS_PORTS>0)else $fatal(1,"CPU14_COLLECTOR_CONFIGURATION");
+`endif
 endmodule

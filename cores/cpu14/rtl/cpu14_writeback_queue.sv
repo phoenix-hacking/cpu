@@ -80,11 +80,15 @@ module cpu14_writeback_queue #(
       turn_q<=turn_d;enqueued_q<=enqueued_d;written_q<=written_d;discarded_q<=discarded_d;
       for(int p=0;p<WRITE_PORTS;p++)begin
         count_q[p]<=count_d[p];for(int s=0;s<DEPTH;s++)queue_q[p][s]<=queue_d[p][s];
+`ifndef SYNTHESIS
         assert(count_d[p]<=32'(DEPTH))else $fatal(1,"CPU14_WRITEBACK_OVERFLOW");
         assert(busy_clear_o[p]==(write_o[p].valid&&write_ready_i[p]))else $fatal(1,"CPU14_EARLY_BUSY_CLEAR");
+`endif
       end
     end
   end
+`ifndef SYNTHESIS
   initial assert(PRODUCERS>0&&WRITE_PORTS>0&&WRITE_PORTS<=PRODUCERS&&DEPTH>0&&REGISTERS>0&&REGISTERS<=256)
     else $fatal(1,"CPU14_WRITEBACK_CONFIGURATION");
+`endif
 endmodule

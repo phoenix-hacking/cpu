@@ -72,7 +72,9 @@ module cpu14_reset_guard #(
       reset_done_o<=0;
       if(recycle_hold_q&&!recycle_ack_i)recycle_hold_q<=0;
       if(recycle_ack_i&&!recycle_hold_q)begin
+`ifndef SYNTHESIS
         assert(recycle_request_o)else $fatal(1,"CPU14_RESET_RECYCLE_ACK_WITHOUT_BARRIER");
+`endif
         next_tag_q<=0;recycle_hold_q<=1;recycles_o<=recycles_o+1;
       end
       if(!warm_reset_i)warm_seen_q<=0;
@@ -104,8 +106,10 @@ module cpu14_reset_guard #(
           else if(!quiesce_i&&!warm_reset_i)state_q<=RUN;
         end
         RESET_LOCAL:begin
+`ifndef SYNTHESIS
           assert(!active_q&&!(|occupied_i)&&external_coherent_idle_i)
             else $fatal(1,"CPU14_RESET_LIVE_OBLIGATION");
+`endif
           if(reset_count_q==RESET_CYCLES-1)begin
             reset_pending_q<=0;reset_done_o<=1;warm_resets_o<=warm_resets_o+1;
             state_q<=QUIET;reset_count_q<=0;
@@ -113,17 +117,21 @@ module cpu14_reset_guard #(
         end
         default:state_q<=RUN;
       endcase
+`ifndef SYNTHESIS
       assert(completed_o<=accepted_o&&accepted_o-completed_o==64'(active_q))
         else $fatal(1,"CPU14_RESET_TRANSPORT_LEDGER");
       assert(!accepted||!active_q)else $fatal(1,"CPU14_RESET_DUPLICATE_TRANSPORT");
       assert(!returned||matched)else $fatal(1,"CPU14_RESET_RESPONSE_OWNER");
       assert(!tag_exhausted_o||!accepted)else $fatal(1,"CPU14_RESET_TAG_REUSE");
+`endif
     end
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i)disable iff(!cold_rst_ni)req_valid_o&&!req_ready_i|=>req_valid_o&&$stable(req_o));
   assert property(@(posedge clk_i)disable iff(!cold_rst_ni)core_rsp_valid_o&&!core_rsp_ready_i|=>core_rsp_valid_o&&$stable(core_rsp_o));
   initial begin
     assert(OCCUPIED>0&&IDLE_CYCLES>=2&&RESET_CYCLES>=1&&MAX_TAGS>=1&&MAX_TAGS<=65536)
       else $fatal(1,"CPU14_RESET_CONFIGURATION");
   end
+`endif
 endmodule

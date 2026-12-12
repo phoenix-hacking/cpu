@@ -116,6 +116,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: sh tools/bootstrap-cpu14-wave3.sh
+      - name: Check hardware elaboration and retirement boundaries
+        run: make hardware-check boundary CPU=14 JOBS=1
       - name: Optionally restore preceding source-bound artifacts
         if: needs.inherited-plan.outputs.resume_run_id != ''
         continue-on-error: true

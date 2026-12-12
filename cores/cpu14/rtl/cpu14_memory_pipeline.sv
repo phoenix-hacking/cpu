@@ -251,16 +251,20 @@ module cpu14_memory_pipeline #(
       for(int s=0;s<LSQ_ENTRIES;s++)owner_q[s]<=owner_d[s];
       for(int i=0;i<XLATE_DEPTH;i++)fifo_q[i]<=fifo_d[i];
       fifo_count_q<=fifo_count_d;counters_q<=counters_d;
+`ifndef SYNTHESIS
       assert(fifo_count_d<=XLATE_DEPTH)else $fatal(1,"CPU14_MEMORY_TRANSLATION_CAPACITY");
       for(int a=0;a<LSQ_ENTRIES;a++)for(int b=a+1;b<LSQ_ENTRIES;b++)
         assert(!owner_d[a].valid||!owner_d[b].valid||owner_d[a].token!=owner_d[b].token)
           else $fatal(1,"CPU14_MEMORY_OWNER_DUPLICATE");
+`endif
     end
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i)disable iff(!rst_ni)translate_valid_o&&!translate_ready_i|=>translate_valid_o&&$stable(translate_req_o));
   initial begin
     assert(ROB_ENTRIES>=2&&ROB_ENTRIES<=32&&LSQ_ENTRIES>=2&&LSQ_ENTRIES<=ROB_ENTRIES&&
       AGU_PORTS>=1&&AGU_PORTS<=LSQ_ENTRIES&&STORE_DATA_PORTS>=1&&STORE_DATA_PORTS<=LSQ_ENTRIES&&
       XLATE_DEPTH>=1&&XLATE_DEPTH<=LSQ_ENTRIES)else $fatal(1,"CPU14_MEMORY_CONFIGURATION");
   end
+`endif
 endmodule

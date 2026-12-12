@@ -1,5 +1,7 @@
 # CPU4 validation record
 
+> This record describes the earlier implementation. See [independent builds and verification](../../docs/standalone.md) for the current source sets and reruns.
+
 CPU4 adds an M/U protected platform to CPU3's cached RV32IMC engine. This record
 separates protected-core programs, direct device/fabric tests, complete firmware
 execution, current canonical evidence, and remaining graduation work. The

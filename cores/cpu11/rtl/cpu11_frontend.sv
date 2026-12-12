@@ -175,8 +175,10 @@ module cpu11_frontend #(
       if(predictor_debug_o.pending&&predicted_token_q==0&&pop_count!=0)begin
         if(predicted_ahead_q<pop_count)begin
           predicted_token_q<=allocation_i[predicted_ahead_q].token;
+`ifndef SYNTHESIS
           assert(allocation_i[predicted_ahead_q].valid&&allocation_i[predicted_ahead_q].uop.pc==predicted_pc_q)
             else $fatal(1,"CPU11_PREDICTION_OWNER");
+`endif
         end else predicted_ahead_q<=predicted_ahead_q-pop_count;
       end
       for(int p=0;p<2;p++)if(issue_i[p].valid&&issue_ready_i[p]&&issue_i[p].token==predicted_token_q)predicted_owner_q<=issue_i[p];
@@ -186,9 +188,13 @@ module cpu11_frontend #(
       end
       if(predictor_debug_o.pending&&!predictor_flush&&!invalidate_i)begin
         if(predictor_resolve)begin
+`ifndef SYNTHESIS
           assert(retire_i[predicted_distance_q-1].pc==predicted_pc_q)else $fatal(1,"CPU11_PREDICTION_RETIRE");
+`endif
         end else if(retire_count!=0)begin
+`ifndef SYNTHESIS
           assert(predicted_distance_q>retire_count)else $fatal(1,"CPU11_PREDICTION_RESULT");
+`endif
           predicted_distance_q<=predicted_distance_q-retire_count;
         end
       end
@@ -206,15 +212,19 @@ module cpu11_frontend #(
         SEND:if(fetch_ready_i)state_q<=WAIT_RSP;
         WAIT_RSP:if(fetch_rsp_valid_i)begin
           state_q<=IDLE;
+`ifndef SYNTHESIS
           assert(fetch_rsp_i.token==request_q.token&&fetch_rsp_i.epoch==request_q.epoch&&fetch_rsp_i.address==request_q.address)
             else $fatal(1,"CPU11_FETCH_RESPONSE_OWNER");
+`endif
           if(request_q.epoch!=epoch_q||redirect_valid_i||invalidate_i)fetch_discards_o<=fetch_discards_o+1;
           else if(fetch_rsp_i.fault)begin
             fault_q<=1;fault_pc_q<=request_q.pc;fault_cause_q<=fetch_rsp_i.cause;fault_tval_q<=fetch_rsp_i.tval;
           end else begin
             logic[15:0] h;
             h=16'(fetch_rsp_i.word>>(int'(request_q.address[2:0])*8));fetches_o<=fetches_o+1;
+`ifndef SYNTHESIS
             assert(!fetch_rsp_i.dropped)else $fatal(1,"CPU11_DEMAND_DROPPED");
+`endif
             if(fetch_rsp_i.size==3)begin word_valid_q<=1;word_va_q<={request_q.address[63:3],3'b0};word_q<=fetch_rsp_i.word;end
             if(half_pending_q)begin special_valid_q<=1;special_pc_q<=request_q.pc;special_raw_q<={h,half_q};half_pending_q<=0;end
             else if(fetch_rsp_i.size==1)begin
@@ -230,12 +240,16 @@ module cpu11_frontend #(
         word_valid_q<=0;special_valid_q<=0;half_pending_q<=0;fault_q<=0;context_flushes_o<=context_flushes_o+1;
         if(retire_i[0].trap||irq_drain_q)begin irq_drain_q<=0;interrupt_sent_q<=0;end
       end
+`ifndef SYNTHESIS
       assert(count_q<=DEPTH)else $fatal(1,"CPU11_FETCH_QUEUE_RANGE");
       for(int k=1;k<WIDTH;k++)assert(!dispatch_ready_i[k]||dispatch_ready_i[k-1])else $fatal(1,"CPU11_DISPATCH_PREFIX");
       assert(next_token_q!=0&&epoch_q!=64'hffff_ffff_ffff_ffff)else $fatal(1,"CPU11_FETCH_LIFETIME_EXHAUSTED");
+`endif
     end
   end
+`ifndef SYNTHESIS
   assert property(@(posedge clk_i)disable iff(!rst_ni)fetch_valid_o&&!fetch_ready_i |=> fetch_valid_o&&$stable(fetch_req_o));
+`endif
   logic unused_observations;
   assign unused_observations=^{wake_i,irq_cause_i,predictor_ready,predictor_recovery,predicted_owner_q,shifted_word,prediction};
 endmodule

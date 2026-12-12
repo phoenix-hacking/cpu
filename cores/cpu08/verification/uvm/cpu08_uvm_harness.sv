@@ -19,30 +19,6 @@ module cpu08_uvm_harness #(parameter int STAGE=8);
       .result_o(vif.completed),.result_ready_o(vif.result_ready),.predictor_debug_o(),
       .fetches_o(),.dispatch_pairs_o(),.fetch_discards_o(),.service_requests_o(),.context_flushes_o());
   end
-  if(STAGE==9)begin: selected_9
-    cpu09_core #(.RESET_PC(64'h80000000)) dut(
-      .clk_i(clk),.rst_ni(vif.rst_n),.irq_i(12'b0),.time_i(vif.time_value),
-      .prediction_enable_i(vif.prediction_enable),.gshare_i(1'b1),.commit_ready_i(vif.commit_ready),
-      .req_valid_o(vif.cvalid),.req_ready_i(vif.cready),.req_o(vif.creq),
-      .rsp_valid_i(vif.crvalid),.rsp_ready_o(vif.crready),.rsp_i(vif.crsp),
-      .reservation_clear_o(vif.clear_res),.retire0_o(vif.retired[0]),.retire1_o(vif.retired[1]),
-      .csr_state_o(vif.csrs),.halted_o(unused_halted),.debug_o(vif.debug),
-      .allocation_o(vif.allocated),.issue_o(vif.issued),.issue_ready_o(vif.issue_ready),
-      .result_o(vif.completed),.result_ready_o(vif.result_ready),.predictor_debug_o(),
-      .fetches_o(),.dispatch_pairs_o(),.fetch_discards_o(),.service_requests_o(),.context_flushes_o());
-  end
-  if(STAGE==10)begin: selected_10
-    cpu10_core #(.RESET_PC(64'h80000000)) dut(
-      .clk_i(clk),.rst_ni(vif.rst_n),.irq_i(12'b0),.time_i(vif.time_value),
-      .prediction_enable_i(vif.prediction_enable),.gshare_i(1'b1),.commit_ready_i(vif.commit_ready),
-      .req_valid_o(vif.cvalid),.req_ready_i(vif.cready),.req_o(vif.creq),
-      .rsp_valid_i(vif.crvalid),.rsp_ready_o(vif.crready),.rsp_i(vif.crsp),
-      .reservation_clear_o(vif.clear_res),.retire0_o(vif.retired[0]),.retire1_o(vif.retired[1]),
-      .csr_state_o(vif.csrs),.halted_o(unused_halted),.debug_o(vif.debug),
-      .allocation_o(vif.allocated),.issue_o(vif.issued),.issue_ready_o(vif.issue_ready),
-      .result_o(vif.completed),.result_ready_o(vif.result_ready),.predictor_debug_o(),
-      .fetches_o(),.dispatch_pairs_o(),.fetch_discards_o(),.service_requests_o(),.context_flushes_o());
-  end
   cpu05_l2 l2(.clk_i(clk),.rst_ni(vif.rst_n),.req_valid_i(vif.cvalid),.req_ready_o(vif.cready),.req_i(vif.creq),
     .rsp_valid_o(vif.crvalid),.rsp_ready_i(vif.crready),.rsp_o(vif.crsp),.reservation_clear_i(vif.clear_res),
     .flush_i(1'b0),.flush_done_o(unused_flush_done),.flush_error_o(unused_flush_error),

@@ -23,6 +23,12 @@ module cpu07_inherited_tb;
   bit memory_busy,core_busy,expected_sc,case_active,case_done;
   bit[63:0] expected_word;
   int delay_count,seed,max_delay,random_state,tests,events,bus_checks;
+  int unsigned profiles[8],fp_events,compressed_events,atomic_events,trap_events;
+  int unsigned final_register_checks,final_cache_bytes;
+  bit [4:0] rounding_mask;
+  bit [5:0] fault_mask;
+  bit [22:0] case_mask;
+  bit mutate_final_cache,mutation_used;
   string error_text;
   bit dual_cfg=1,predict_cfg=1,gshare_cfg=1;
   cpu07_core #(.RESET_PC(64'h80000000)) dut(.clk_i(clk),.rst_ni(rst_n),.irq_i(12'b0),.time_i(time_value),
@@ -82,10 +88,14 @@ module cpu07_inherited_tb;
         error_text=model.check(retired[lane]);
         if(error_text!="")$fatal(1,"CPU07_INHERITED_DIFF profile=%0d %s",program_data.profile,error_text);
         events++;
+        if(retired[lane].fp_write)fp_events++;
+        if(retired[lane].length==2)compressed_events++;
+        if(retired[lane].insn[6:0]==7'h2f)atomic_events++;
         if(retired[lane].trap)begin
           if(retired[lane].pc!=program_data.finish_pc||retired[lane].cause!=program_data.finish_cause)
             $fatal(1,"Unexpected early trap profile=%0d pc=%h cause=%d",program_data.profile,retired[lane].pc,retired[lane].cause);
           case_done=1;
+          trap_events++;
         end
       end
     end
@@ -100,6 +110,7 @@ module cpu07_inherited_tb;
   end
   task automatic run_case(input int profile,variant);
     int cycles;
+    csr_state_t observed_state,expected_state;
     @(negedge clk);rst_n=0;case_active=0;case_done=0;
     program_data=new(profile,32'(variant));physical=new();
     foreach(program_data.memory.bytes[address])physical.bytes[address]=program_data.memory.bytes[address];
@@ -108,6 +119,37 @@ module cpu07_inherited_tb;
     rst_n=1;case_active=1;cycles=0;
     while(!case_done && cycles<100000)begin @(negedge clk);cycles++;end
     if(!case_done)$fatal(1,"CPU07_INHERITED timeout profile=%0d pc=%h",profile,model.pc);
+    // Retirement comparison alone can miss an unreported write to a register
+    // that is never read again. Compare the actual architectural arrays before
+    // reset, including FP state from the independent golden-vector interpreter.
+    for(int r=0;r<32;r++)begin
+      if(dut.engine.x[r]!=model.x[r]||dut.engine.f[r]!=model.f[r])
+        $fatal(1,"CPU07_INHERITED_FINAL_REGISTER profile=%0d register=%0d",profile,r);
+      final_register_checks+=2;
+    end
+    observed_state=csrs;expected_state=model.state;
+    // mcycle measures implementation time, not architectural work. All other
+    // exposed CSRs, including minstret, must match the independent model.
+    observed_state.mcycle=0;expected_state.mcycle=0;
+    if(observed_state!=expected_state)$fatal(1,"CPU07_INHERITED_FINAL_CSR profile=%0d",profile);
+    // End-of-program dirty bytes may never reach backing RAM before the next
+    // cold reset. Check every resident byte directly against independently
+    // retired memory so a last-store payload corruption cannot disappear.
+    foreach(cache.lines_q[line])if(cache.lines_q[line].valid)
+      for(int b=0;b<16;b++)begin
+        byte unsigned observed_byte;
+        observed_byte=cache.lines_q[line].data[b*8+:8];
+        if(mutate_final_cache&&!mutation_used&&cache.lines_q[line].dirty)begin
+          observed_byte^=8'h01;mutation_used=1;
+        end
+        if(observed_byte!=model.memory.get8(cache.lines_q[line].base+64'(b)))
+          $fatal(1,"CPU07_INHERITED_FINAL_CACHE profile=%0d line=%0d byte=%0d",profile,line,b);
+        final_cache_bytes++;
+      end
+    if(case_mask[tests])$fatal(1,"CPU07_INHERITED_DUPLICATE_CASE");
+    case_mask[tests]=1;profiles[profile]++;
+    if(profile==4)rounding_mask[variant%5]=1;
+    if(profile==7)fault_mask[variant%6]=1;
     case_active=0;tests++;
   endtask
   initial begin
@@ -118,9 +160,15 @@ module cpu07_inherited_tb;
     if($test$plusargs("NO_STALLS"))max_delay=0;
     void'($value$plusargs("DUAL=%d",dual_cfg));void'($value$plusargs("PREDICT=%d",predict_cfg));
     void'($value$plusargs("GSHARE=%d",gshare_cfg));
+    mutate_final_cache=$test$plusargs("MUTATE_FINAL_CACHE");mutation_used=0;
     random_state=seed==0 ? 1 : seed;golden=new();
     for(int profile=0;profile<8;profile++)for(int n=0;n<(profile==7 ? 6 : (profile==4 ? 5 : 2));n++)run_case(profile,seed+n);
-    $display("CPU07_INHERITED_PASS stage=%0d tests=%0d events=%0d bus_checks=%0d seed=%0d max_delay=%0d dual=%0d prediction=%0d gshare=%0d",STAGE,tests,events,bus_checks,seed,max_delay,dual_cfg,predict_cfg,gshare_cfg);
+    foreach(profiles[p])if(profiles[p]!=32'(p==7?6:(p==4?5:2)))$fatal(1,"CPU07_INHERITED_PROFILE_COUNT profile=%0d",p);
+    if(tests!=23||case_mask!=23'h7fffff||rounding_mask!=5'h1f||fault_mask!=6'h3f||trap_events!=23||
+       fp_events<100||compressed_events==0||atomic_events==0||final_register_checks!=1472||final_cache_bytes==0)
+      $fatal(1,"CPU07_INHERITED_NONVACUOUS");
+    if(mutate_final_cache)$fatal(1,"CPU07_INHERITED_MUTATION_MISSED");
+    $display("CPU07_INHERITED_PASS stage=%0d tests=%0d events=%0d bus_checks=%0d seed=%0d max_delay=%0d dual=%0d prediction=%0d gshare=%0d case_mask=%0d rounding_mask=%0d fault_mask=%0d fp_events=%0d compressed_events=%0d atomic_events=%0d trap_events=%0d final_register_checks=%0d final_cache_bytes=%0d",STAGE,tests,events,bus_checks,seed,max_delay,dual_cfg,predict_cfg,gshare_cfg,case_mask,rounding_mask,fault_mask,fp_events,compressed_events,atomic_events,trap_events,final_register_checks,final_cache_bytes);
     $finish;
   end
 endmodule

@@ -34,7 +34,16 @@
       "open": [
         "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Source port \u00d7 distance \u00d7 producer stage \u00d7 ALU class."
       ],
-      "inapplicability_reason": null
+      "inapplicability_reason": null,
+      "partial_interaction_evidence": [
+        {
+          "path": "cores/cpu02/verification/evidence/interactions.json",
+          "matrices": [
+            "dependency"
+          ],
+          "detail": "480 executed ALU/source/distance/destination-alias/older-memory-pressure cells and 20 reset antecedent/restart epochs, each in four canonical configurations. All 31 GPRs are checked zero and distinct dirty in every reset epoch. The observed forwarding source and occupied stage mask are retained; unexecuted forwarding-stage, stall-vector and reset-coincidence products remain open."
+        }
+      ]
     },
     {
       "id": "CPU02-V002",
@@ -408,7 +417,16 @@
       "open": [
         "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Occupied-stage mask \u00d7 request acceptance \u00d7 reset/redirect coincidence."
       ],
-      "inapplicability_reason": null
+      "inapplicability_reason": null,
+      "partial_interaction_evidence": [
+        {
+          "path": "cores/cpu02/verification/evidence/interactions.json",
+          "matrices": [
+            "reset"
+          ],
+          "detail": "480 executed ALU/source/distance/destination-alias/older-memory-pressure cells and 20 reset antecedent/restart epochs, each in four canonical configurations. All 31 GPRs are checked zero and distinct dirty in every reset epoch. The observed forwarding source and occupied stage mask are retained; unexecuted forwarding-stage, stall-vector and reset-coincidence products remain open."
+        }
+      ]
     },
     {
       "id": "CPU02-G001",
@@ -485,56 +503,39 @@
     {
       "id": "CPU02-G003",
       "title": "Required checker-negative experiments",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "run",
           "path": "build/cpu02/results/fast-seed-1.log.run.json",
-          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "result": "pass",
+          "detail": "Current canonical standalone baseline passes independently decoded architectural and side-effect checks; actual isolated mutation binaries, exact checked outcomes and transcripts are hashed and validated in the cell record."
         },
         {
-          "kind": "run",
-          "path": "build/cpu02/results/cpu02_smoke_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu02_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu02/results/cpu02_random_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu02_random_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu02/results/cpu02_hazard_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu02_hazard_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu02/results/cpu02_redirect_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu02_redirect_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu02/results/cpu02_fault_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu02_fault_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu02/results/cpu02_reset_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu02_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu02/results/cpu02_latency_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu02_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "kind": "coverage",
+          "path": "cores/cpu02/verification/evidence/checker-negatives.json",
+          "detail": "Every named mandatory checker negative observed exactly one intended fatal, no positive completion and no negative-run coverage, with a passing unmutated counterpart. CPU2/9 additionally require actual isolated RTL mutations; CPU7 requires exact architectural equivalence under its real wrong-predictor RTL experiment."
         }
       ],
       "required_interactions": [
         "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
       ],
-      "open": [
-        "Confirm every negative experiment specified in this stage plan, not only the tests currently declared in the run manifest."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage.",
+          "required_cells": [
+            "forwarding_priority:actual_rtl_mutation",
+            "kill_versus_stall:actual_rtl_mutation"
+          ],
+          "hit_cells": [
+            "forwarding_priority:actual_rtl_mutation",
+            "kill_versus_stall:actual_rtl_mutation"
+          ],
+          "path": "cores/cpu02/verification/evidence/checker-negatives.json"
+        }
+      ]
     },
     {
       "id": "CPU02-G004",

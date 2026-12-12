@@ -15,6 +15,8 @@ module cpu05_l2_unit_tb;
   bit armed,fail_write,pending_error,pending,reserved;
   int unsigned delay_count,cycles,checks,transactions,external_requests,mmio_writes;
   int unsigned seed=1,max_delay=7,amo_count,sc_successes,sc_failures,error_count;
+  bit amo_cross_seen[9][3][5][5][2];
+  int unsigned amo_cross_cells=0;
   logic [15:0] sequence_id;
   cpu05_l2 #(.LINES(4)) dut(
     .clk_i(clk),.rst_ni(rst_n),.req_valid_i(req_valid),.req_ready_o(req_ready),.req_i(req),
@@ -54,6 +56,19 @@ module cpu05_l2_unit_tb;
     endcase
     return word_operation?{32'b0,c}:z;
   endfunction
+  // Operand categories are chosen independently of the operation decoder.
+  // They distinguish unsigned ordering from signed ordering at both widths.
+  function automatic logic [63:0] boundary_value(input int category,input bit word_operation);
+    case(category)
+      0:return 0;
+      1:return 1;
+      2:return word_operation ? 64'h000000007fffffff : 64'h7fffffffffffffff;
+      3:return word_operation ? 64'h0000000080000000 : 64'h8000000000000000;
+      4:return word_operation ? 64'h00000000ffffffff : 64'hffffffffffffffff;
+      default:$fatal(1,"CPU05_AMO_CATEGORY");
+    endcase
+    return 0;
+  endfunction
   task automatic check(input bit condition,input string why);
     checks++; if(!condition)$fatal(1,"CPU05_L2_CHECK %s",why);
   endtask
@@ -62,7 +77,7 @@ module cpu05_l2_unit_tb;
   always @(posedge clk) begin
     if(!rst_n)begin pending=0;mem_rsp_valid<=0;mem_rsp<='0;cycles=0;end
     else begin
-      cycles++;if(cycles>200000)$fatal(1,"CPU05_L2_TIMEOUT");
+      cycles++;if(cycles>500000)$fatal(1,"CPU05_L2_TIMEOUT");
       if(mem_rsp_valid&&mem_rsp_ready)mem_rsp_valid<=0;
       if(mem_req_valid&&mem_req_ready)begin
         pending_req=mem_req;pending=1;
@@ -91,6 +106,7 @@ module cpu05_l2_unit_tb;
       input int size,input logic [4:0] amo,input bit expect_error=0);
     mem_req_t r;mem_rsp_t actual;
     logic [63:0] old_value,new_value,arithmetic;
+    mem_rsp_t held_response;
     bit succeeds,writes;
     int wait_cycles;
     old_value=address==IO?expected_device:model_read(address);new_value=old_value;
@@ -110,7 +126,11 @@ module cpu05_l2_unit_tb;
     do begin @(posedge clk);wait_cycles++;check(wait_cycles<10000,"request progress");end while(!req_ready);
     @(negedge clk);req_valid=0;
     do begin @(posedge clk);wait_cycles++;check(wait_cycles<10000,"response progress");end while(!rsp_valid);
-    repeat(3)@(posedge clk);
+    held_response=rsp;
+    repeat(3)begin
+      @(posedge clk);
+      check(rsp_valid&&rsp==held_response,"response remains stable under backpressure");
+    end
     @(negedge clk);rsp_ready=1;
     @(posedge clk);actual=rsp;
     @(negedge clk);rsp_ready=0;
@@ -159,6 +179,40 @@ module cpu05_l2_unit_tb;
       transact(MEM_AMO,RAM+16+(size==2?4:0),64'hffffffff80000001,size,ops[k]);
       transact(MEM_READ,RAM+16,0,3,0);
     end
+    // Exact finite atomic cross: nine operations x three lane/width modes
+    // (W low, W high, D) x five old-value classes x five operand classes x
+    // observed hit/miss. Cache residency is established using transactions;
+    // no internal cache state is assigned by the testbench.
+    for(int k=0;k<9;k++)for(int lane=0;lane<3;lane++)
+      for(int old_class=0;old_class<5;old_class++)for(int operand_class=0;operand_class<5;operand_class++)
+        for(int miss_case=0;miss_case<2;miss_case++)begin
+          logic [63:0] initial_word,operand,target,before_hits,before_misses;
+          int access_size;
+          access_size=lane==2?3:2;
+          target=RAM+64'h4000+(lane==1?4:0);
+          initial_word=64'ha5b6c7d8e9fa1021;
+          operand=boundary_value(operand_class,lane!=2);
+          if(lane==0)initial_word[31:0]=32'(boundary_value(old_class,1));
+          else if(lane==1)initial_word[63:32]=32'(boundary_value(old_class,1));
+          else initial_word=boundary_value(old_class,0);
+          transact(MEM_WRITE,RAM+64'h4000,initial_word,3,0);
+          // Four direct-mapped 16-byte lines make +64 a different tag at the
+          // same index. Its read must evict the initialized line for miss cases.
+          if(miss_case!=0)transact(MEM_READ,RAM+64'h4040,0,3,0);
+          before_hits=hits;before_misses=misses;
+          transact(MEM_AMO,target,operand,access_size,ops[k]);
+          check(hits==before_hits+64'(miss_case==0)&&misses==before_misses+64'(miss_case!=0),
+                "AMO residency is the requested observed hit/miss");
+          // The ordinary byte-memory oracle checks old return data and all
+          // selected/unselected bytes; this read observes the complete update.
+          transact(MEM_READ,RAM+64'h4000,0,3,0);
+          check(!amo_cross_seen[k][lane][old_class][operand_class][miss_case],"unique AMO cross cell");
+          amo_cross_seen[k][lane][old_class][operand_class][miss_case]=1;amo_cross_cells++;
+          $display("CPU05_AMO_CELL op=%0d lane=%0d old=%0d operand=%0d miss=%0d",k,lane,old_class,operand_class,miss_case);
+        end
+    foreach(amo_cross_seen[k,l,a,b,m])
+      check(amo_cross_seen[k][l][a][b][m],"every declared AMO operand/residency cell checked");
+    check(amo_cross_cells==1350,"AMO cross cardinality");
     transact(MEM_LR,RAM+32,0,3,0);transact(MEM_SC,RAM+32,91,3,0);
     transact(MEM_LR,RAM+32,0,3,0);transact(MEM_WRITE,RAM+40,92,3,0);transact(MEM_SC,RAM+32,93,3,0);
     transact(MEM_LR,RAM+32,0,2,0);transact(MEM_SC,RAM+36,93,2,0);
@@ -185,9 +239,9 @@ module cpu05_l2_unit_tb;
     transact(MEM_WRITE,IO,1234,3,0);transact(MEM_READ,IO,0,3,0);
     transact(MEM_LR,IO,0,3,0,1);
     check(mmio_writes==1,"held MMIO response never duplicates a write");
-    check(amo_count==18&&sc_successes==2&&sc_failures==3&&error_count==3,"mandatory atomic/fault goals");
+    check(amo_count==1368&&sc_successes==2&&sc_failures==3&&error_count==3,"mandatory atomic/fault goals");
     check(hits>0&&misses>0&&writebacks>0,"cache mechanisms exercised");
-    $display("CPU05_L2_PASS checks=%0d transactions=%0d amo=%0d sc_success=%0d sc_failure=%0d errors=%0d external_requests=%0d hits=%0d misses=%0d writebacks=%0d",checks,transactions,amo_count,sc_successes,sc_failures,error_count,external_requests,hits,misses,writebacks);
+    $display("CPU05_L2_PASS checks=%0d transactions=%0d amo=%0d amo_cross_cells=%0d sc_success=%0d sc_failure=%0d errors=%0d external_requests=%0d hits=%0d misses=%0d writebacks=%0d",checks,transactions,amo_count,amo_cross_cells,sc_successes,sc_failures,error_count,external_requests,hits,misses,writebacks);
     $finish;
   end
 endmodule

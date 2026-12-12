@@ -235,6 +235,11 @@
           "kind": "source",
           "path": "cores/cpu06/verification.md",
           "detail": "Independent checker/formal obligation: Reservation and atomic-serialization oracle verifies failure reasons, old values, and successful updates."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu06/tb/cpu06_unit_tb.sv",
+          "detail": "Exact 60-cell LR/SC matrix: two owners x W-low/W-high/D x ten independent interference classes, followed by 60 required successful fresh LR/SC retries after peer interference stops. Executed with delay limits 0/7/31; bounded progress assumes finite service and no new destructive write during retry. The broader AMO/ownership-state cross remains open."
         }
       ],
       "required_interactions": [

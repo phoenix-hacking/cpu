@@ -55,6 +55,10 @@ refill errors, dirty writeback failure/retry, held responses, bounded snoop
 stalls, ID wrap and dirty quiesce. The unit uses a small four-line L1/eight-line
 L2 configuration to force collisions.
 
+The reservation campaign additionally enumerates **60 distinct checked cells**: both harts × lower LR.W/SC.W, upper LR.W/SC.W, and LR.D/SC.D reservation lanes × ten interference cases. The cases are no interference, peer same-address store, peer store to the other word of the reservation granule, peer store to a different granule, peer AMO, explicit architectural clear, changed SC address, changed SC size, quiescence, and peer read. Each SC outcome must match both the named case's independent expectation and the byte/reservation ledger. Each cell then performs a new LR/SC after interference stops and requires success, giving 60 bounded progress witnesses per timing configuration. The canonical unit runs use delay limits zero, seven and 31, and require exact cell/retry counts in their completion records.
+
+These progress witnesses depend on the fixture's finite request, response and snoop delays, and on the peer ceasing reservation-destroying writes during the retry. They do not assert starvation freedom under unbounded adversarial interference. The wider ownership-transition/atomic cross in CPU06-V006 remains distinct from this explicitly enumerated reservation contract.
+
 The named litmus checker executes store-buffering trials and a message-passing
 case. Its table also defines additional named outcomes for later tests; a
 definition is not an executed test. The present serial implementation admits
@@ -65,7 +69,7 @@ These bounded checks do not enumerate all RVWMO graphs or claim all allowed
 outcomes have occurred.
 
 The direct CPU5 L2 unit is inherited infrastructure. It independently checks
-all 18 AMO operation/width combinations, exact reservations, uncached MMIO,
+all nine AMO operations in a 1,350-cell operand/lane/hit-miss cross, exact reservations, uncached MMIO,
 refill/writeback failures, full flush and flush failure/retry. It is run by
 CPU5's `l2-test`/regression target and documented with that stage.
 

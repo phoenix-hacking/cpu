@@ -91,6 +91,57 @@ active, so a no-background-stalls run still exercises recovery and interlocks.
 reported by their scenarios. Xorshift program and bus generators have separate
 reproducible state derived from `+SEED=N`.
 
+### Measured dependency product and reset register checks
+
+The standalone campaign also enumerates **480 finite dependency cells**:
+four producer/consumer distances, both consumer source positions, all ten
+register ALU operations, three destination aliases (distinct, producer, other
+source), and two older-memory schedules. Each cell identifies the consumer by
+its actual PC, requires exactly one observed execute transfer and exactly one
+independently checked retirement, and records the selected forwarding source.
+The delayed-memory schedule must observe a real MEM stall. The original eight
+hand-calculated SUB distance/source controls remain in the suite.
+The load is older than the selected producer and consumer; it can finish before
+the selected consumer reaches EX. This dimension therefore records a prior
+memory-delay schedule, not a measured consumer-by-stalled-EX cross. The separate
+`wb_operand_survives_unrelated_mem_wait` case requires actual WB capture in a
+stalled EX stage. The full source-stage and stall-vector products remain open.
+
+Every one of the ten reset scenarios now exposes all 31 architectural register
+reset values before overwriting them, then dirties every register with a
+distinct value. Reset cannot be targeted until both complete masks have been
+observed by the retirement checker. The restarted epoch repeats the zero-read
+and dirty-write sequences before its original two-instruction result test.
+This prevents stale registers from escaping detection simply because restart
+software overwrites them before reading them. The raw log records actual
+occupied-stage, redirect and pending-owner values at reset, then the complete
+64-instruction restart result.
+
+`report-interactions.py` validates all 480 dependency cells and all 20 reset
+antecedent/restart epochs in each of the four canonical timing/seed runs. It
+binds the raw logs, run provenance, build and current sources and saves
+[`interactions.json`](evidence/interactions.json). Its `--bind` option records
+these as **partial interaction evidence** for V001 and V012; other producer
+stages, stall vectors and reset coincidences are not inferred from these
+witnesses. `test-interactions.py` rejects missing, duplicated and malformed
+cells, zero execute/retire counts, incomplete GPR masks and absent reset
+antecedents.
+
+The isolated `check-reset-mutation.py` experiment removes only x31's reset
+assignment from a copy of the actual CPU2 RTL. It requires a current passing
+baseline and then an exact architectural mismatch in
+`restart_after_reset_phase_0`. Failed compilation, a timeout, a different
+failure, or success cannot qualify as detection. Production RTL remains
+unchanged; the executable mutant, logs and source hashes are retained in its
+[`reset-mutation.json`](evidence/reset-mutation.json) record.
+
+```sh
+make fast-regress CPU=2 JOBS=1
+python3 cores/cpu02/verification/test-interactions.py
+python3 cores/cpu02/verification/report-interactions.py --bind
+python3 cores/cpu02/verification/check-reset-mutation.py
+```
+
 ## Running and checker-negative validation
 
 The repository's CPU2 make targets select this bench. For a direct build:

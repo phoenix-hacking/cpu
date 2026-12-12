@@ -28,6 +28,8 @@ module cpu06_unit_tb;
   logic [15:0] next_id[3];
   int unsigned cycles,checks,transactions,reads,writes,lr_count,sc_pass,sc_fail;
   int unsigned interventions,invalidations,errors,mem_transactions,litmus_checks;
+  bit lrsc_cross_seen[2][3][10];
+  int unsigned lrsc_cross_cells=0,lrsc_retry_successes=0;
   int unsigned seed=1,max_delay=7;
   logic [8:0] amo32_seen,amo64_seen;
   longint unsigned expected_serial;
@@ -315,6 +317,65 @@ module cpu06_unit_tb;
     access(1,MEM_SC,RAM+36,999,2,0,result); require(!result.sc_success,"different SC address fails");
     access(1,MEM_LR,RAM+36,0,2,0,result);
     access(1,MEM_SC,RAM+36,64'h8000_0001,2,0,result); require(result.sc_success,"upper-word SC succeeds");
+    // Every implemented reservation invalidation path is checked on each hart
+    // and each W-low/W-high/D lane. The peer may disturb the first attempt;
+    // then interference stops and a fresh LR/SC must make progress under this
+    // fixture's finite, fair memory and response delays.
+    for(int owner=0;owner<2;owner++)for(int lane=0;lane<3;lane++)for(int cause=0;cause<10;cause++)begin
+      logic [63:0] address,sc_address;
+      int size,sc_size;
+      bit expect_success;
+      size=lane==2?3:2;sc_size=size;
+      address=RAM+64'h6000+(lane==1?4:0);sc_address=address;
+      expect_success=cause inside {0,3,9};
+      put(owner,RAM+64'h6000,64'h0123456789abcdef);
+      access(owner,MEM_LR,address,0,size,0,result);
+      require(!result.error,"reservation setup succeeds");
+      case(cause)
+        0:begin end // No interference.
+        1:begin
+          access(1-owner,MEM_WRITE,address,64'h81000001,size,0,result);
+          require(!result.error,"peer same-address interference");
+        end
+        2:put(1-owner,RAM+64'h6008,64'h4567); // Same 16-byte granule.
+        3:put(1-owner,RAM+64'h6010,64'h6789); // Independent granule.
+        4:begin
+          access(1-owner,MEM_AMO,address,1,size,0,result);
+          require(!result.error,"peer atomic interference");
+        end
+        5:begin
+          @(negedge clk);reservation_clear[owner]=1;
+          @(negedge clk);reservation_clear[owner]=0;
+        end
+        6:sc_address=address+8; // Same reservation granule, different bytes.
+        7:begin sc_address=RAM+64'h6000;sc_size=lane==2?2:3;end
+        8:begin
+          @(negedge clk);quiesce[owner]=1;
+          wait(quiesce_done[owner]||quiesce_error[owner]);
+          require(quiesce_done[owner]&&!quiesce_error[owner],"reservation quiesce completes");
+          @(negedge clk);quiesce[owner]=0;
+          repeat(3)@(negedge clk);
+        end
+        9:begin
+          access(1-owner,MEM_READ,address,0,size,0,result);
+          require(!result.error,"peer read preserves reservation");
+        end
+        default:$fatal(1,"CPU06_LRSC_CAUSE");
+      endcase
+      access(owner,MEM_SC,sc_address,64'hfedcba9876543210,sc_size,0,result);
+      require(!result.error&&result.sc_success==expect_success,"SC agrees with explicit interference class");
+      read_check(1-owner,RAM+64'h6000,model_word(RAM+64'h6000));
+      access(owner,MEM_LR,address,0,size,0,result);
+      access(owner,MEM_SC,address,64'h76543210fedcba98,size,0,result);
+      require(!result.error&&result.sc_success,"fresh uncontended LR/SC progresses after interference stops");
+      lrsc_retry_successes++;
+      read_check(1-owner,RAM+64'h6000,model_word(RAM+64'h6000));
+      require(!lrsc_cross_seen[owner][lane][cause],"unique LR/SC contract cell");
+      lrsc_cross_seen[owner][lane][cause]=1;lrsc_cross_cells++;
+      $display("CPU06_LRSC_CELL owner=%0d lane=%0d interference=%0d retry=1",owner,lane,cause);
+    end
+    foreach(lrsc_cross_seen[h,l,c])require(lrsc_cross_seen[h][l][c],"every LR/SC hart/lane/interference cell exercised");
+    require(lrsc_cross_cells==60&&lrsc_retry_successes==60,"LR/SC matrix and bounded-progress nonvacuity");
     put(0,RAM+48,0);
     fork worker(0,24,RAM+48); worker(1,24,RAM+48); join
     read_check(0,RAM+48,48);
@@ -383,7 +444,7 @@ module cpu06_unit_tb;
     require(interventions>=10&&invalidations>=10&&l2_writebacks>0,"coherence mechanisms exercised");
     require(sc_pass>=2&&sc_fail>=3&&errors>=4,"atomic and fault goals exercised");
     if((mutate_data||mutate_permission)&&!mutation_used) $fatal(1,"CPU06_MUTATION_NOT_EXERCISED");
-    $display("CPU06_UNIT_PASS checks=%0d transactions=%0d reads=%0d writes=%0d lr=%0d sc_success=%0d sc_failure=%0d interventions=%0d invalidations=%0d errors=%0d memory_transactions=%0d litmus=%0d amo32=%03x amo64=%03x",checks,transactions,reads,writes,lr_count,sc_pass,sc_fail,interventions,invalidations,errors,mem_transactions,litmus_checks,amo32_seen,amo64_seen);
+    $display("CPU06_UNIT_PASS checks=%0d transactions=%0d reads=%0d writes=%0d lr=%0d sc_success=%0d sc_failure=%0d interventions=%0d invalidations=%0d errors=%0d memory_transactions=%0d litmus=%0d amo32=%03x amo64=%03x lrsc_cross_cells=%0d lrsc_retry_successes=%0d",checks,transactions,reads,writes,lr_count,sc_pass,sc_fail,interventions,invalidations,errors,mem_transactions,litmus_checks,amo32_seen,amo64_seen,lrsc_cross_cells,lrsc_retry_successes);
     $finish;
   end
 endmodule

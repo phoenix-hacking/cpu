@@ -154,13 +154,18 @@
           "kind": "source",
           "path": "cores/cpu05/verification.md",
           "detail": "Independent checker/formal obligation: Atomic byte-memory model checks returned old value and one indivisible update; no intervening observer sees partial state."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu05/tb/cpu05_l2_unit_tb.sv",
+          "detail": "Exact 1,350-cell cross: nine AMOs x W-low/W-high/D x five independent old-value categories x five new-operand categories x observed cache hit/miss. Every cell is marked only after independent old/new byte comparison and observed hit/miss counts; the manifest requires exact completion. Delayed external refill/writeback traffic and three-cycle response holds are checked on the implemented serialized interface. Categories are zero, one, signed minimum, signed maximum, and all ones; this is finite category qualification, not exhaustive 2^64-value proof."
         }
       ],
       "required_interactions": [
         "AMO kind \u00d7 width \u00d7 operand class \u00d7 cache hit/miss."
       ],
       "open": [
-        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): AMO kind \u00d7 width \u00d7 operand class \u00d7 cache hit/miss."
+        "Execute and revalidate the exact observed-cell cross with tools/cpu05_07_matrix_report.py; the extractor binds all required interaction cells before checking this row."
       ],
       "inapplicability_reason": null
     },

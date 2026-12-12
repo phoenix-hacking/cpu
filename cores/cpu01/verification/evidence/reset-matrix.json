@@ -1,11 +1,76 @@
 {
+  "applicability": {
+    "additional_boundaries": [
+      "successful nonmemory retirement",
+      "terminal halt"
+    ],
+    "controller_phase_mapping": {
+      "DATA_REQ": [
+        4,
+        5,
+        13,
+        14
+      ],
+      "DATA_RSP": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "EXECUTE": [
+        3
+      ],
+      "FETCH_REQ": [
+        0,
+        12,
+        10,
+        15,
+        16
+      ],
+      "FETCH_RSP": [
+        1,
+        2
+      ],
+      "HALTED": [
+        11
+      ]
+    },
+    "illegal_combinations": [
+      "An unaccepted request cannot own a response.",
+      "A pending owner with a response not yet offered cannot also have response coincidence.",
+      "A completed response no longer owns an outstanding transaction.",
+      "The one-credit controller cannot accept a second request while awaiting the first response.",
+      "An independently reset core receiving retained fabric traffic is outside the explicitly joint-endpoint reset contract."
+    ],
+    "reset_contract": "Core and endpoint reset together; accepted owners cancel exactly once and a pre-reset response is not permitted after reset release.",
+    "transaction_boundaries": [
+      "request held before acceptance",
+      "offered acceptance collides with reset",
+      "accepted owner awaiting response",
+      "offered response collides with reset",
+      "response completed"
+    ],
+    "transaction_kinds": [
+      "instruction fetch",
+      "data read",
+      "data write"
+    ]
+  },
   "cells": {
+    "data_read_completed:reset_cycles=1": 2,
+    "data_read_completed:reset_cycles=4": 2,
+    "data_read_request_acceptance_collision:reset_cycles=1": 2,
+    "data_read_request_acceptance_collision:reset_cycles=4": 2,
     "data_read_request_held:reset_cycles=1": 2,
     "data_read_request_held:reset_cycles=4": 2,
     "data_read_response_collision:reset_cycles=1": 2,
     "data_read_response_collision:reset_cycles=4": 2,
     "data_read_response_pending:reset_cycles=1": 2,
     "data_read_response_pending:reset_cycles=4": 2,
+    "data_write_completed:reset_cycles=1": 2,
+    "data_write_completed:reset_cycles=4": 2,
+    "data_write_request_acceptance_collision:reset_cycles=1": 2,
+    "data_write_request_acceptance_collision:reset_cycles=4": 2,
     "data_write_request_held:reset_cycles=1": 2,
     "data_write_request_held:reset_cycles=4": 2,
     "data_write_response_collision:reset_cycles=1": 2,
@@ -14,6 +79,8 @@
     "data_write_response_pending:reset_cycles=4": 2,
     "execute_after_fetch:reset_cycles=1": 2,
     "execute_after_fetch:reset_cycles=4": 2,
+    "fetch_request_acceptance_collision:reset_cycles=1": 2,
+    "fetch_request_acceptance_collision:reset_cycles=4": 2,
     "fetch_request_held:reset_cycles=1": 2,
     "fetch_request_held:reset_cycles=4": 2,
     "fetch_response_collision:reset_cycles=1": 2,
@@ -26,43 +93,667 @@
     "terminal_halted:reset_cycles=4": 2
   },
   "cpu": 1,
-  "defined": 24,
-  "hit": 24,
+  "defined": 34,
+  "hit": 34,
   "reproduce": "python3 cores/cpu01/verification/report-reset-matrix.py",
   "runs": [
     {
-      "build_fingerprint": "89d82aa6be223737d3a8a44ea6699e8048b411755a8b7fde60a5c6b411cbccac",
-      "completed_programs": 24,
+      "build_fingerprint": "7002eb4ecaaff49d71d8740379e06b8d7e076e8d15e6e632f394c6a14acf23c7",
+      "checked_gpr_mask_each_epoch": "fffffffe",
+      "completed_programs": 34,
+      "dirty_gpr_checks": 2108,
       "log": "build/results/cpu01_reset_test-seed-1.log",
-      "log_sha256": "c801e66db6e5eb6668cd667e33a19d155f7dbe922c39de554b67b098b5d920c1",
-      "observed_cells": 24,
-      "reset_epochs": 48,
+      "log_sha256": "895343eebe649b7492c194fd1e1344fdd05d57b30710e00dd78fe4ec99e2650f",
+      "observed_cells": 34,
+      "phase_observations": [
+        {
+          "boundary": "fetch_request_held",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 0,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "fetch_request_held",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 0,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "fetch_response_pending",
+          "duration": 1,
+          "pending_owner": 1,
+          "phase": 1,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "fetch_response_pending",
+          "duration": 4,
+          "pending_owner": 1,
+          "phase": 1,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "fetch_response_collision",
+          "duration": 1,
+          "pending_owner": 1,
+          "phase": 2,
+          "request_collision": 0,
+          "response_collision": 1,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "fetch_response_collision",
+          "duration": 4,
+          "pending_owner": 1,
+          "phase": 2,
+          "request_collision": 0,
+          "response_collision": 1,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "execute_after_fetch",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 3,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "execute_after_fetch",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 3,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "data_read_request_held",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 4,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_read_request_held",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 4,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_write_request_held",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 5,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "data_write_request_held",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 5,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "data_read_response_pending",
+          "duration": 1,
+          "pending_owner": 1,
+          "phase": 6,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_read_response_pending",
+          "duration": 4,
+          "pending_owner": 1,
+          "phase": 6,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_write_response_pending",
+          "duration": 1,
+          "pending_owner": 1,
+          "phase": 7,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "data_write_response_pending",
+          "duration": 4,
+          "pending_owner": 1,
+          "phase": 7,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "data_read_response_collision",
+          "duration": 1,
+          "pending_owner": 1,
+          "phase": 8,
+          "request_collision": 0,
+          "response_collision": 1,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_read_response_collision",
+          "duration": 4,
+          "pending_owner": 1,
+          "phase": 8,
+          "request_collision": 0,
+          "response_collision": 1,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_write_response_collision",
+          "duration": 1,
+          "pending_owner": 1,
+          "phase": 9,
+          "request_collision": 0,
+          "response_collision": 1,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "data_write_response_collision",
+          "duration": 4,
+          "pending_owner": 1,
+          "phase": 9,
+          "request_collision": 0,
+          "response_collision": 1,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "successful_retirement",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 10,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "successful_retirement",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 10,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "terminal_halted",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 11,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 108
+        },
+        {
+          "boundary": "terminal_halted",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 11,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 108
+        },
+        {
+          "boundary": "fetch_request_acceptance_collision",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 12,
+          "request_collision": 1,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "fetch_request_acceptance_collision",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 12,
+          "request_collision": 1,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "data_read_request_acceptance_collision",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 13,
+          "request_collision": 1,
+          "response_collision": 0,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_read_request_acceptance_collision",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 13,
+          "request_collision": 1,
+          "response_collision": 0,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_write_request_acceptance_collision",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 14,
+          "request_collision": 1,
+          "response_collision": 0,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "data_write_request_acceptance_collision",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 14,
+          "request_collision": 1,
+          "response_collision": 0,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "data_read_completed",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 15,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 87
+        },
+        {
+          "boundary": "data_read_completed",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 15,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 87
+        },
+        {
+          "boundary": "data_write_completed",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 16,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 85
+        },
+        {
+          "boundary": "data_write_completed",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 16,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 85
+        }
+      ],
+      "reset_epochs": 68,
       "run_provenance": "build/results/cpu01_reset_test-seed-1.log.run.json",
-      "run_provenance_sha256": "3d08fa078b3438bff5a466e4a44f2bf5189307eafdefc476b7c2818e49e2c16a",
-      "seed": 1
+      "run_provenance_sha256": "5afbeebce3aea0c31ff0deef03ca04815ec895423b24bef205cf9d86dd54885f",
+      "seed": 1,
+      "zero_gpr_checks": 2108
     },
     {
-      "build_fingerprint": "89d82aa6be223737d3a8a44ea6699e8048b411755a8b7fde60a5c6b411cbccac",
-      "completed_programs": 24,
+      "build_fingerprint": "7002eb4ecaaff49d71d8740379e06b8d7e076e8d15e6e632f394c6a14acf23c7",
+      "checked_gpr_mask_each_epoch": "fffffffe",
+      "completed_programs": 34,
+      "dirty_gpr_checks": 2108,
       "log": "build/results/cpu01_reset_test-seed-42.log",
-      "log_sha256": "19333b309ce2d95251d71e37619e095fe90956322d4553f3784d5556d7773d8d",
-      "observed_cells": 24,
-      "reset_epochs": 48,
+      "log_sha256": "0a09ca6ad27ffb48824e70d3fd7bf7ea911df6000e3389655811b15dde237018",
+      "observed_cells": 34,
+      "phase_observations": [
+        {
+          "boundary": "fetch_request_held",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 0,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "fetch_request_held",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 0,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "fetch_response_pending",
+          "duration": 1,
+          "pending_owner": 1,
+          "phase": 1,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "fetch_response_pending",
+          "duration": 4,
+          "pending_owner": 1,
+          "phase": 1,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "fetch_response_collision",
+          "duration": 1,
+          "pending_owner": 1,
+          "phase": 2,
+          "request_collision": 0,
+          "response_collision": 1,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "fetch_response_collision",
+          "duration": 4,
+          "pending_owner": 1,
+          "phase": 2,
+          "request_collision": 0,
+          "response_collision": 1,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "execute_after_fetch",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 3,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "execute_after_fetch",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 3,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "data_read_request_held",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 4,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_read_request_held",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 4,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_write_request_held",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 5,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "data_write_request_held",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 5,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "data_read_response_pending",
+          "duration": 1,
+          "pending_owner": 1,
+          "phase": 6,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_read_response_pending",
+          "duration": 4,
+          "pending_owner": 1,
+          "phase": 6,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_write_response_pending",
+          "duration": 1,
+          "pending_owner": 1,
+          "phase": 7,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "data_write_response_pending",
+          "duration": 4,
+          "pending_owner": 1,
+          "phase": 7,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "data_read_response_collision",
+          "duration": 1,
+          "pending_owner": 1,
+          "phase": 8,
+          "request_collision": 0,
+          "response_collision": 1,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_read_response_collision",
+          "duration": 4,
+          "pending_owner": 1,
+          "phase": 8,
+          "request_collision": 0,
+          "response_collision": 1,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_write_response_collision",
+          "duration": 1,
+          "pending_owner": 1,
+          "phase": 9,
+          "request_collision": 0,
+          "response_collision": 1,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "data_write_response_collision",
+          "duration": 4,
+          "pending_owner": 1,
+          "phase": 9,
+          "request_collision": 0,
+          "response_collision": 1,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "successful_retirement",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 10,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "successful_retirement",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 10,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "terminal_halted",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 11,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 108
+        },
+        {
+          "boundary": "terminal_halted",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 11,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 108
+        },
+        {
+          "boundary": "fetch_request_acceptance_collision",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 12,
+          "request_collision": 1,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "fetch_request_acceptance_collision",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 12,
+          "request_collision": 1,
+          "response_collision": 0,
+          "retirements_before_reset": 62
+        },
+        {
+          "boundary": "data_read_request_acceptance_collision",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 13,
+          "request_collision": 1,
+          "response_collision": 0,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_read_request_acceptance_collision",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 13,
+          "request_collision": 1,
+          "response_collision": 0,
+          "retirements_before_reset": 86
+        },
+        {
+          "boundary": "data_write_request_acceptance_collision",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 14,
+          "request_collision": 1,
+          "response_collision": 0,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "data_write_request_acceptance_collision",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 14,
+          "request_collision": 1,
+          "response_collision": 0,
+          "retirements_before_reset": 84
+        },
+        {
+          "boundary": "data_read_completed",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 15,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 87
+        },
+        {
+          "boundary": "data_read_completed",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 15,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 87
+        },
+        {
+          "boundary": "data_write_completed",
+          "duration": 1,
+          "pending_owner": 0,
+          "phase": 16,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 85
+        },
+        {
+          "boundary": "data_write_completed",
+          "duration": 4,
+          "pending_owner": 0,
+          "phase": 16,
+          "request_collision": 0,
+          "response_collision": 0,
+          "retirements_before_reset": 85
+        }
+      ],
+      "reset_epochs": 68,
       "run_provenance": "build/results/cpu01_reset_test-seed-42.log.run.json",
-      "run_provenance_sha256": "aeb0928cdf6674dadf1031d4d4c3514d046e9bf76f28648bf63cd4d8756a737a",
-      "seed": 42
+      "run_provenance_sha256": "2270bdd2e242a87bdea451d7f738f3b20ef2e0dcae1d50c2ed09078c315f1645",
+      "seed": 42,
+      "zero_gpr_checks": 2108
     }
   ],
   "schema_version": 1,
-  "scope": "Measured partial CPU01-V012 interaction: 12 public-interface reset boundaries by one/four-cycle duration; full graduation status remains separate.",
+  "scope": "Measured CPU01-V012 phase/duration interaction: 17 legal public-interface reset boundaries by one/four-cycle duration, with zero/dirty GPR prelude checks in all 68 epochs. Full-stage graduation remains separate.",
   "source_hashes": {
     "cores/cpu01/rtl/cpu01_core.sv": "447aeebf5a8c7856a567b19dd465e1a73ee2603c04ff52b082ebb7245a6bc9d4",
     "cores/cpu01/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
     "cores/cpu01/tb/cpu01_ref_pkg.sv": "7854f42a3a61b79174abd99df5553c4a9f58e7ee34b71cf775f2cebb518dcf1c",
-    "cores/cpu01/verification/report-reset-matrix.py": "82b10b4e790fd6fbe2d4a6854159ccc1c43689fd2aaf7e0d40da924dcea036ce",
+    "cores/cpu01/verification/contract.md": "17600ef4263013b9d5656fd12243727a4fa331e0f38eb8ad1c6207c19e00cb08",
+    "cores/cpu01/verification/report-reset-matrix.py": "a059c925e4c800858643fd32319add7ac0b1d3bbc4aa55d1f714087f92c6872d",
+    "cores/cpu01/verification/tests.md": "b52074e595fc53f7dc24b853bbb79af42b8a2bb44029defe9c52e879e849e0f8",
     "cores/cpu01/verification/uvm/cpu01_program_pkg.sv": "a6e6bbf793f62b273b4cd329ebb0062e1ebdedf824b16e5c569645976dd3261c",
     "cores/cpu01/verification/uvm/cpu01_uvm_if.sv": "f17c588a017f081db1db2749627ac909eb7cbea0748cb1464fc34fe9122dbb92",
-    "cores/cpu01/verification/uvm/cpu01_uvm_pkg.sv": "7382edd0ab271b38fb531b02b45c484483320e7d3cfda31d9b0f5d57ede50e61",
+    "cores/cpu01/verification/uvm/cpu01_uvm_pkg.sv": "32c19276f9ddad15f2de97c4f1aab0f7dc0061de17b6f42a92ddcff07b8790e9",
     "cores/cpu01/verification/uvm/cpu01_uvm_top.sv": "36d6e3714078dfb1f75de79414853828a5a2e88d8310284fd4d5991381867306",
     "shared/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
     "shared/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616"

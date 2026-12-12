@@ -49,6 +49,11 @@ module cpu03_unit_tb;
   logic [31:0] error_addr=0;
   int compressed_cases=0,legal_cases=0,m_cases=0,m_aborts=0,cache_cases=0,reset_cases=0;
   int family_hits[26];
+  // Counts are earned only after comparison with the independent ISA model.
+  // MUL's high-half classification uses signed extension of both operands;
+  // its architecturally returned low half is independent of that convention.
+  int mul_cells[4][2][2][2];
+  int div_cells[4][3][2];
   cpu03_reference model;
   assign bready=rst_n && !pending && !svalid && cycles%5!=1;
   function automatic logic [31:0] word_at(input int unsigned a);
@@ -106,6 +111,9 @@ module cpu03_unit_tb;
     cpu01_retire_t expected;
     /* verilator lint_on UNUSEDSIGNAL */
     logic [31:0] saved;
+    logic signed [63:0] signed_a,signed_b;
+    logic [63:0] product;
+    bit [1:0] exception_class;
     model.reset_state();model.regs[1]=a;model.regs[2]=b;
     model.put_word(0,{7'b0000001,5'd2,5'd1,op,5'd3,7'b0110011});
     expected=model.step();
@@ -115,11 +123,53 @@ module cpu03_unit_tb;
     @(negedge clk);m_valid=0;
     wait(m_rsp);#1;
     if(m_result!==expected.rd_wdata) $fatal(1,"UNIT_M op%0d a%h b%h got%h expected%h",op,a,b,m_result,expected.rd_wdata);
+    if(op<4) begin
+      signed_a={{32{a[31]}},a};signed_b={{32{b[31]}},b};
+      case(op)
+        0,1:product=64'(signed_a*signed_b);
+        2:product=64'(signed_a*$signed({32'b0,b}));
+        default:product={32'b0,a}*{32'b0,b};
+      endcase
+      if(op==0 && m_result!==product[31:0]) $fatal(1,"CPU03_MUL_LOW_HALF");
+      mul_cells[int'(op)][int'(a[31])][int'(b[31])][product[63:32]!=0]++;
+    end else begin
+      exception_class=b==0 ? 0 : ((op==4 || op==6) && a==32'h80000000 && b==32'hffffffff ? 1 : 2);
+      div_cells[int'(op)-4][exception_class][int'(expected.rd_wdata[31])]++;
+    end
     saved=m_result;
     repeat(3) begin @(negedge clk);if(!m_rsp || m_result!==saved || m_ready) $fatal(1,"UNIT_M held result");end
     m_rsp_ready=1;@(negedge clk);m_rsp_ready=0;
     if(m_rsp || !m_ready) $fatal(1,"UNIT_M consume");
     m_cases++;
+  endtask
+  task automatic report_arithmetic_cells;
+    bit reachable;
+    int observed;
+    observed=0;
+    for(int op=0;op<4;op++)for(int a=0;a<2;a++)for(int b=0;b<2;b++)for(int high=0;high<2;high++)begin
+      // Negative signed times a high-bit-set unsigned operand, and two
+      // high-bit-set unsigned operands, cannot have an all-zero high half.
+      reachable=!(op>=2 && a==1 && b==1 && high==0);
+      if(reachable && mul_cells[op][a][b][high]==0) $fatal(1,"CPU03_MUL_CROSS_MISSING op=%0d lhs_sign=%0d rhs_sign=%0d high_nonzero=%0d",op,a,b,high);
+      if(!reachable && mul_cells[op][a][b][high]!=0) $fatal(1,"CPU03_MUL_CROSS_ILLEGAL");
+      if(reachable)begin
+        $display("CPU03_ARITH_CELL kind=mul op=%0d lhs_sign=%0d rhs_sign=%0d high_nonzero=%0d hits=%0d",op,a,b,high,mul_cells[op][a][b][high]);
+        observed++;
+      end
+    end
+    for(int op=4;op<8;op++)for(int exceptional=0;exceptional<3;exceptional++)for(int signbit=0;signbit<2;signbit++)begin
+      reachable=exceptional==2 ||
+        (exceptional==0 && (op>=6 || signbit==1)) ||
+        (exceptional==1 && ((op==4 && signbit==1) || (op==6 && signbit==0)));
+      if(reachable && div_cells[op-4][exceptional][signbit]==0) $fatal(1,"CPU03_DIV_CROSS_MISSING op=%0d exception=%0d result_msb=%0d",op,exceptional,signbit);
+      if(!reachable && div_cells[op-4][exceptional][signbit]!=0) $fatal(1,"CPU03_DIV_CROSS_ILLEGAL");
+      if(reachable)begin
+        $display("CPU03_ARITH_CELL kind=div op=%0d exception=%0d result_msb=%0d hits=%0d",op,exceptional,signbit,div_cells[op-4][exceptional][signbit]);
+        observed++;
+      end
+    end
+    if(observed!=46) $fatal(1,"CPU03_ARITH_CELLS expected=46 observed=%0d",observed);
+    $display("CPU03_ARITH_MATRIX PASS cells=%0d",observed);
   endtask
   task automatic demand(input bit wr,input logic [31:0] addr,value,input logic [3:0] mask,
       input bit cached,expect_error,input logic [31:0] expected);
@@ -189,6 +239,7 @@ module cpu03_unit_tb;
       check_m(3'(op),32'd12345,32'd7);reset_cases++;
     end
     $display("CPU03_UNIT_M PASS operations=%0d aborts=%0d resets=%0d",m_cases,m_aborts,reset_cases);
+    report_arithmetic_cells();
     reset_all();
     demand(0,32'h100,0,0,1,0,word_at('h100));
     demand(1,32'h104,32'h55aa77cc,4'b0101,1,0,0);

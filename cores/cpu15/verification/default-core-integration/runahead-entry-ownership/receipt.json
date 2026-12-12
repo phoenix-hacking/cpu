@@ -1,0 +1,18 @@
+{
+  "scope": "Project first ENTRY only, exact candidate operating-cycle physical-owner pairing premise. A later ENTRY or same-edge acknowledge and return into EXPLORE is not excluded.",
+  "tested_candidate": "6468285166334f80b05d4eead917baf05ac46f52",
+  "sources_sha256": {
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_core.sv": "3ea18b4a0054a5fa5cfff5025b89f8dfc3409dc6812dbfe2fa0ece1ebc03a424",
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_adapter.sv": "bcd432e26342c684bd09d8ff1ccf5b03ecd314022f4b0310b6b9d354d0c8df78",
+    "cores/cpu15/rtl/runahead/cpu15_runahead_controller.sv": "43010f83c7c96837272eb6e3ab61ffb2b327abb4aee81d3dfd1aaaa637547daf"
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "results": {
+    "first-entry-requires-original-physical-owner": "unsat",
+    "accepted-entry-cannot-lose-root-on-its-admission-edge": "unsat",
+    "warm-cannot-coadmit-new-entry-from-normal": "unsat",
+    "later-entry-with-original-drained-is-not-excluded": "sat",
+    "first-explore-zero-root-with-same-edge-checkpoint-ack-not-excluded": "sat",
+    "remove-outstanding-test-would-admit-no-owner": "sat"
+  }
+}

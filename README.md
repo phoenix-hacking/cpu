@@ -26,7 +26,8 @@ The [build and verification guide](docs/standalone.md) covers detached builds, C
 Use `make report CPU=15` or `make report CPU=16` for a quick check of the
 source-bound records. See [CPU15 results](cores/cpu15/standalone-validation.md)
 and [CPU16 results](cores/cpu16/validation.md) for exact coverage and exclusions.
-Use `make wave3-check CPU=16` to check the [arithmetic evidence](cores/cpu16/validation.md) without rebuilding.
+Use `make workloads CPU=16` for the scalar and vector loops. Run
+`make wave3-check CPU=16` to validate the [CPU16 program and unit records](cores/cpu16/validation.md) without rebuilding.
 Run `make wave3-check CPU=15` to audit the [CPU15 Wave 3 evidence](cores/cpu15/verification/final/README.md).
 
 [Independent verification results](verification/standalone/README.md) include 2,450 positive UVM outcomes, 150 expected checker rejections and the per-stage coverage and open requirement counts.

@@ -2,8 +2,8 @@
 
 Wave 3 is underway alongside the remaining Wave 2 integration work.
 The record uses `wave` for the last completed milestone and `active_wave`
-for current work. Five of twelve stage scenarios have source-bound
-checks for the [implemented profile](contract.md). Seven scenarios and
+for current work. Six of twelve stage scenarios have source-bound
+checks for the [implemented profile](contract.md). Six scenarios and
 the cumulative graduation gate remain open in the
 [requirements register](verification/requirements.json).
 
@@ -11,9 +11,127 @@ the cumulative graduation gate remain open in the
 |---|---|---|
 | V001 | [Configuration](verification/configuration-results.json) | 128 type groups with 12 AVL checks each |
 | V002 | [Masks and aliasing](verification/masks/results.json) | 48,384 cases at each VLEN |
+| V004 | [Translated restart](verification/programs/restart.json) | 256 traps and retries plus 32 masked-out fault controls |
 | V006 | [Vector FP](verification/fp/results.json) | 11,378 operations per run, four runs |
 | V010 | [Reset](verification/reset/results.json) | 24 standalone cases and eight host warm resets |
 | V012 | [Checker sensitivity](verification/standalone-results.json) | Twelve targeted mutations and trace comparisons |
+
+## Executable workloads
+
+The [program bench](tb/cpu16_workloads_tb.sv) boots each kernel independently.
+Each of the seven programs runs at lengths 1, 8 and 19, with seeds 1 and
+42 on four- and six-wide hosts. All 84 [runs](verification/programs/workloads.json)
+check retirement order, branch iterations, store addresses, byte enables,
+data and the complete 128-word output area including untouched words.
+The input arrays and independent expected outputs are generated in SV.
+The programs execute on the RTL host with VLEN 256 and two lanes.
+At SEW 32 and LMUL 1 the long loop consumes 8, 8 and 3 elements.
+
+| Program | What it exercises | Independent result |
+|---|---|---|
+| SAXPY | Scalar FLW, vector loads, `vfmacc.vf` and vector store | Binary32 encoding of the exact small integer `2*x+y`, with no FP flags |
+| Interleaved pairs | Two-field segment load and store | Sum and difference modulo 2³², interleaved in memory |
+| Gather and scatter | Unordered indexed gather and ordered indexed scatter to four colliding slots | Each transformed word in issue order, including overwritten values |
+| Vector checksum | `vredsum.vs` with the prior result as the next seed | Sum modulo 2³² with initial value 9 |
+| Stream filter | Mask load and `vcompress.vm`, with a supplied count for each input block | Stable packing including an empty middle block, no output for inactive elements |
+| Reverse and bias | Negative and zero byte strides in one loop | Source in reverse order minus 125, modulo 2³² |
+| Scalar checksum | RV64 load, add, branch and word store | Same input, initial value and result as the vector checksum |
+
+### Checksum cost
+
+The experiment asks when the reduction saves enough loop work to repay
+vector setup. These are total simulated cycles from cold release through
+the final WFI, including setup, instruction fetch, memory and seeded
+stalls. For each seed the two host widths produced the same counts.
+Both programs use the [same blocking provider](tb/cpu16_program.svh)
+and conservative memory policy. The scalar code uses the scalar cache
+path, while vector accesses use the serial element path.
+
+| Elements | Scalar records | Vector records | Scalar cycles, seeds 1 / 42 | Vector cycles, seeds 1 / 42 |
+|---:|---:|---:|---:|---:|
+| 1 | 15 | 20 | 227 / 255 | 493 / 499 |
+| 8 | 50 | 20 | 596 / 619 | 581 / 577 |
+| 19 | 105 | 34 | 1,173 / 1,193 | 1,080 / 1,085 |
+
+At length one the scalar program finishes first. At length 19, vector
+execution saves 93 and 108 cycles. The reduction in retired instructions
+is much larger than the time saved. These short programs measure a
+particular implementation and provider. A throughput study would need
+longer streams, a broader sample of stalls and controlled memory traffic.
+
+## Supervisor context switching
+
+The [scheduler test](tb/cpu16_context_tb.sv) alternates two supervisor
+execution streams on one hart. Machine mode sets up PMP, enables the
+timer interrupt and enters each stream with MRET. The streams have
+different data in all 32 registers, different rounding and saturation
+bits, and different active and restart lengths.
+
+| Context | Configuration | vl | vstart | vcsr |
+|---|---|---:|---:|---:|
+| A | e32, m1 | 6 | 3 | 5 |
+| B | e16, m1 | 13 | 5 | 2 |
+
+Every visit checks the restored VS field, explicitly enables vector
+access, reads the vector CSRs and increments v8 starting at the restored
+index. The test checks that the increment clears `vstart`. Software puts
+the nonzero index back before switching. Each visit changes the expected
+register image, so a stale restore disagrees with the next save.
+
+At the switch, the handler records the outgoing status and four vector
+CSRs. It clears `vstart`, uses four e64,m8 stores for the full register
+file and restores the next owner with whole-register loads followed by
+`vsetvl` and CSR writes. A separate model checks every store against
+the correct owner's state. A wrong owner, stale word or incorrect restart
+position fails even if a later visit overwrites the slot.
+
+Each [run](verification/programs/context.json) has nine entries into
+supervisor mode, nine saves and 54 supervisor state checks. The final
+save ends the run. The two hosts start with opposite owners. Together
+they cross both owners with Clean, Dirty and Off at each of three events.
+
+| Event | Expected trap |
+|---|---|
+| Timer after WFI | Machine timer interrupt with the following PC saved |
+| Synchronous exception | Breakpoint when enabled, illegal vector CSR read when VS is Off |
+| Voluntary yield | Supervisor ECALL |
+
+The test explicitly sets VS before each event. The scheduler uses fixed
+resume addresses and saves vector state eagerly. V009 remains open for
+Linux vector discovery, real process isolation, signal handling and
+kernel save and restore decisions.
+
+## Translated fault and restart sweep
+
+Each [program](tb/cpu16_restart_tb.sv) issues an eight-word load or store
+across an Sv39 boundary. MPRV selects user permissions for the data. The
+faulting position ranges from zero to seven. At index zero the vector
+begins on the denied page and crosses halfway through. Otherwise the
+first word on the second page is the target. Masked trials use the
+alternating pattern that keeps the target active.
+
+| Injection | Load / store cause | Observable distinction |
+|---|---|---|
+| Invalid leaf PTE | 13 / 15 | Page walk finds no mapping |
+| Valid leaf with U cleared | 13 / 15 | Translation denies user access |
+| PMP TOR denying the physical page | 5 / 7 | The bad element never reaches the provider |
+| Bus error on the target word | 5 / 7 | The provider sees one rejected transfer with no write effect |
+
+The checker requires the exact retirement PC, cause, fault address and
+active prefix. The machine handler reads `vstart`, `mepc`, `mcause`
+and `mtval`. It saves the partial register to an independent page before
+repairing the leaf and PMP settings, fencing and returning to the same
+instruction. The checker compares the partial register and memory,
+then verifies that each active element succeeds exactly once in order
+and that `vstart` clears before the next vector instruction.
+
+Each [host record](verification/programs/restart.json) includes
+128 faulting trials and 16 controls that invert the mask to suppress
+the potential bus fault. Each width completed 832 successful data
+transfers at the tested addresses. Setup and snapshot traffic is
+excluded from that count. V004 covers these aligned e32 unit-stride
+operations. Segmented replay, coherence and multiple outstanding
+requests are outside this sweep.
 
 ## Integrated program
 
@@ -38,6 +156,30 @@ translation. It exercises the real ROB, MMU, PMP and scalar service. The
 provider is single-hart and blocking. Speculative vector chaining,
 concurrent peer traffic, the complete V instruction set and Linux context
 switching remain unqualified.
+
+## Integer reductions and permutations
+
+The [permutation bench](tb/cpu16_permute_tb.sv) fixes VLMAX at eight
+by varying LMUL. It checks the eight integer reductions, all three
+`vrgather` forms, immediate and scalar forms of both slides, and
+`vcompress.vm`. It compares the entire destination in order, including
+undisturbed elements. For reductions a separate scalar fold starts
+from vs1[0], including when all source elements are masked out.
+
+At each SEW, the test tries disjoint registers and overlapping
+destinations. Legal cases include in-place slide-down and reductions
+aliasing either input. Reserved overlaps for gather, compression and
+slide-up must trap with the original instruction in the trap value and
+leave the destination intact. These are checks of the local profile.
+
+Each of 168 groups covers nine lengths, four mask patterns and four
+data or offset variants. The latter include cross-lane offsets, reads
+above vl but below VLMAX, out-of-range indices and a scalar offset
+with its top bit set. At each geometry 19,584 legal operations and
+4,608 illegal controls passed. The [record](verification/permute/results.json)
+requires every bitmap bit and matching readback digests for one lane
+at VLEN 128 and four lanes at VLEN 256. V007 still needs ordered and
+unordered floating-point reductions and the remaining permutation forms.
 
 ## Masks, tail lengths and overlapping operands
 
@@ -192,8 +334,9 @@ summaries, native covergroup hits, first mutation failures and source
 digests. The [configuration record](verification/configuration-results.json)
 has its own source and interaction checks. The main record contains 24
 runs, comprising 16 lane and bank runs, two synthesis-view simulations,
-two UVM runs and four integrated programs. The separate decoder audit
-and the mask, FP, reset and negative tests fall outside that count.
+two UVM runs and four integrated programs. The separate decoder audit,
+programs, permutations, masks, FP, reset and negative tests fall outside
+that count.
 
 ```sh
 make bootstrap
@@ -204,12 +347,19 @@ make regress CPU=16 JOBS=2
 make report CPU=16
 ```
 
-For just the new tests, `make wave3 CPU=16` refreshes the mask, FP and
-reset records. `make wave3-check CPU=16` validates those records offline.
+Use `make wave3 CPU=16` to refresh the program, permutation, mask, FP
+and reset records. `make wave3-check CPU=16` validates those records offline.
 Run the full regression to include the integrated arithmetic program,
 UVM, the integer sweep and the other ten mutations.
 
-For individual targets, use `make -C cores/cpu16` with `geometry`,
+The focused root targets are `make workloads CPU=16`,
+`make context-sweep CPU=16`, `make restart-sweep CPU=16` and
+`make permute-sweep CPU=16`. The [program runner](verification/programs/run.py)
+checks the elaboration manifest and log timestamps at collection. The
+offline checks compare source hashes and require the full inventory of
+observed cases, including per-run totals.
+
+For individual stage targets, use `make -C cores/cpu16` with `geometry`,
 `ooo-regress`, `matrix`, `hardware-test`, `uvm` or `mutation`. Use
 `SEEDS='1 42'` for the two-seed standalone and UVM targets. After fresh
 runs, refresh records from the root with the commands below. Each command

@@ -1,12 +1,13 @@
 # CPU16 verification plan
 
-**Partial suite.** See the [standalone results](validation.md) and [execution contract](contract.md). The following table defines the full graduation requirements, including inherited suites. Five rows are checked within the [implemented profile](contract.md).
+**Partial suite.** See the [standalone results](validation.md) and [execution contract](contract.md). The following table defines the full graduation requirements, including inherited suites. Six rows are checked within the [implemented profile](contract.md).
 The [decoder census](verification/configuration-results.json) covers V001.
 The [mask sweep](verification/masks/results.json) covers V002 and the
 [FP differential tests](verification/fp/results.json) cover V006.
+The [translated restart sweep](verification/programs/restart.json) covers V004.
 The [reset record](verification/reset/results.json) covers V010.
 The [mutation and trace record](verification/standalone-results.json)
-covers V012. The other seven stage scenarios and graduation remain open.
+covers V012. The other six stage scenarios and graduation remain open.
 Use `make report CPU=16` to verify the evidence and list the remaining count.
 
 ## Environment and observation

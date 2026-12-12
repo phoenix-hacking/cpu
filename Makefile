@@ -61,7 +61,10 @@ help:
 	@echo 'make wave3 CPU=14       Run finite prediction/reset, UVM and formal qualification'
 	@echo 'make coverage CPU=2     Merge successful UVM coverage and annotate source'
 	@echo 'make report CPU=2       Record checked results and source/log hashes'
-	@echo 'make wave3 CPU=16       Check masks, FP, resets and FP checker mutations'
+	@echo 'make wave3 CPU=16       Run CPU16 programs, permutations, masks, FP and resets'
+	@echo 'make workloads CPU=16   Run six vector kernels and the scalar checksum'
+	@echo 'make restart-sweep CPU=16   Run every translated restart and suppression case'
+	@echo 'make context-sweep CPU=16   Run the supervisor context-switch programs'
 	@echo 'make plan CPU=16        Read that CPU verification suite specification'
 	@echo 'make curriculum-check  Check all 28 lessons and verification plans'
 	@echo 'make coverage-audit     Audit every unique CPU requirement and open interaction'
@@ -115,15 +118,25 @@ cpu15-extended-report:
 boundary:
 	$(STAGE_MAKE) store-guard rob-proof local-fallback
 else
-.PHONY: cpu16-configuration-report wave3 wave3-check mask-sweep reset-sweep
+CPU16_PROGRAMS := cores/cpu16/verification/programs
+CPU16_SWEEPS := mask-sweep reset-sweep restart-sweep context-sweep workloads permute-sweep
+.PHONY: cpu16-configuration-report wave3 wave3-check $(CPU16_SWEEPS)
+restart-sweep context-sweep workloads:
+	python3 $(CPU16_PROGRAMS)/run.py run --test $(@:-sweep=) --verilator '$(VERILATOR)' --jobs $(JOBS)
+permute-sweep:
+	python3 cores/cpu16/verification/permute/run.py run --verilator '$(VERILATOR)' --jobs $(JOBS)
 reset-sweep:
 	python3 cores/cpu16/verification/reset/run.py run --verilator '$(VERILATOR)' --jobs $(JOBS)
 mask-sweep:
 	python3 cores/cpu16/verification/masks/run.py run --verilator '$(VERILATOR)' --jobs $(JOBS)
-regress: mask-sweep reset-sweep
-wave3: mask-sweep reset-sweep
+regress: $(CPU16_SWEEPS)
+wave3: $(CPU16_SWEEPS)
 	$(STAGE_MAKE) wave3
 wave3-check:
+	python3 $(CPU16_PROGRAMS)/run.py validate
+	python3 $(CPU16_PROGRAMS)/test_archive.py
+	python3 cores/cpu16/verification/permute/run.py validate
+	python3 cores/cpu16/verification/permute/test_archive.py
 	python3 cores/cpu16/verification/reset/run.py validate
 	python3 cores/cpu16/verification/reset/test_archive.py
 	python3 cores/cpu16/verification/masks/run.py validate

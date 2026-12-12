@@ -1,0 +1,599 @@
+{
+  "schema_version": 1,
+  "tested_commit": "6468285166334f80b05d4eead917baf05ac46f52",
+  "tested_tree": "8ee6077dcc041f1be848e2d757cd744ce0953600",
+  "scope": "Actual DRAIN after accepted ENTRY checkpoint acknowledgement and subsequent trigger-driven exit from EXPLORE; zero-owner warm reset with eligible timer, restore, then precise rearm/IRQ/MRET.",
+  "stage_graduation": "open",
+  "sources_order_and_sha256": [
+    {
+      "path": "cores/cpu05/rtl/cpu05_pkg.sv",
+      "sha256": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2"
+    },
+    {
+      "path": "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+      "sha256": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626"
+    },
+    {
+      "path": "cores/cpu05/rtl/cpu05_fp_execute.sv",
+      "sha256": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f"
+    },
+    {
+      "path": "cores/cpu05/rtl/rv64c_decode.sv",
+      "sha256": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b"
+    },
+    {
+      "path": "cores/cpu05/rtl/rv64_execute.sv",
+      "sha256": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806"
+    },
+    {
+      "path": "cores/cpu05/rtl/cpu05_pmp.sv",
+      "sha256": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772"
+    },
+    {
+      "path": "cores/cpu05/rtl/cpu05_csr.sv",
+      "sha256": "60ce7dbeb73d8d36f8d879978331211581ce3dd136b7fc3b2bb7ec3019278690"
+    },
+    {
+      "path": "cores/cpu05/rtl/cpu05_mmu.sv",
+      "sha256": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b"
+    },
+    {
+      "path": "cores/cpu05/rtl/cpu05_l2.sv",
+      "sha256": "ff8110c9923714ac4444afb87e64ed5561f55722e84f6eb7683ae334318222bd"
+    },
+    {
+      "path": "cores/cpu07/rtl/cpu07_pkg.sv",
+      "sha256": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162"
+    },
+    {
+      "path": "cores/cpu07/rtl/cpu07_predictor.sv",
+      "sha256": "8cfdf40cea414627bcc7025888fc40b2eefb7600964d33874b49c8613baf8178"
+    },
+    {
+      "path": "cores/cpu08/rtl/cpu08_pkg.sv",
+      "sha256": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e"
+    },
+    {
+      "path": "cores/cpu08/rtl/cpu08_decode.sv",
+      "sha256": "1230a21f4e39d1d7a71f0f1d6ff1c3a224be7ef685299a4a51d5e294737da293"
+    },
+    {
+      "path": "cores/cpu08/rtl/cpu08_muldiv.sv",
+      "sha256": "92979f6f955273934c2926b33d0c0065b05059ded39ca80552d1b50a657c7186"
+    },
+    {
+      "path": "cores/cpu08/rtl/cpu08_execute_units.sv",
+      "sha256": "f853df9e27856d5e4b2767c4de3bbdd91a11895c5732df19f6e8b26a3e4e9385"
+    },
+    {
+      "path": "cores/cpu11/rtl/cpu11_pkg.sv",
+      "sha256": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4"
+    },
+    {
+      "path": "cores/cpu13/rtl/cpu13_fusion_pkg.sv",
+      "sha256": "dc55183b912005c93442cd5de57e46464785f67c96f6b8c43a9a6a316079f08e"
+    },
+    {
+      "path": "cores/cpu13/rtl/cpu13_fusion_match.sv",
+      "sha256": "dda0b9ef390425fa01c1bea75dd6996eaa9ab3faa82a89c0a3278fe72ea64d51"
+    },
+    {
+      "path": "cores/cpu13/rtl/cpu13_fused_execute.sv",
+      "sha256": "262f29770cc1d4c6536d6455b6859fbbdbc901822391689d013d70ea17bd299f"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_scalable_pkg.sv",
+      "sha256": "9ac71e3e998abd4884085a3fe1d98b1ed19aa019c51f467f9317b5b4c9008db1"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_completion_pkg.sv",
+      "sha256": "238ae9d3b87f83b3fbdf1df5dc1ec6a6e80352938c737b6d806dc765589281e6"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_qualification_pkg.sv",
+      "sha256": "340eff4d632c3706f5a3da078a82b10b5058d608fe1b8bbc5cd10ad462005d74"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_predictive_fabric.sv",
+      "sha256": "521f93e8c372199750bdd7dbfba6b4b3e68d337caa615f5fff08074a7760549a"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_completion_buffer.sv",
+      "sha256": "9b008ea9c6b6bb33ec6871322f843f6dda75d03e76738a45471839634b54dbbd"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_qualified_backend.sv",
+      "sha256": "913a6e374b919dfb3dc2bbc148458fa6b5c9710153bc436e28b75c9f95d5798b"
+    },
+    {
+      "path": "cores/cpu11/rtl/cpu11_csr.sv",
+      "sha256": "574e14add3d74ec7dcb50ec738e15f6e01aeaef142983e645e4b157ade759d0b"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_memory_pkg.sv",
+      "sha256": "33e5c9ed994b7deca4028889784b87c6d1ad2d306396d804620aa29f341a459b"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_lsq_bounded.sv",
+      "sha256": "65c3f760a58930942a51c7a0e24971ae624621d9e247a575f06e72c1d30f5a0d"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_memory_pipeline_bounded.sv",
+      "sha256": "10b4999f1eed444d0425bf6220701f665116b511e48e279bd65dbbd81b939c2c"
+    },
+    {
+      "path": "cores/cpu11/rtl/cpu11_dcache.sv",
+      "sha256": "c17bd0c43a2f8fa1e04ab00b61db9aebe77ef8a8c597bbaebf2a653c83c66da4"
+    },
+    {
+      "path": "cores/cpu11/rtl/cpu11_service.sv",
+      "sha256": "d7efd3167837100d24a3f29e99c004b51c289c55f136d120391e9ad9e3038107"
+    },
+    {
+      "path": "cores/cpu12/rtl/cpu12_pkg.sv",
+      "sha256": "46b1a45a1b3268bdd251275c67df53359018848348c4f7ab3dec0b6d62abbdfa"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_predictor.sv",
+      "sha256": "84e93b74a15da79ff0b1281a20d3fcce4a798dde4d85590b266cc0ed60908579"
+    },
+    {
+      "path": "cores/cpu12/rtl/cpu12_aligner4.sv",
+      "sha256": "a77989188f008f93fb7cf6d05078b6f16d8a3a25d59ce9f994e3a3eebc47ffc8"
+    },
+    {
+      "path": "cores/cpu13/rtl/cpu13_decode_pkg.sv",
+      "sha256": "f00ee2684394f8c6244a280ceb6d6122790d5ceb365359c91b327d39e4c1fc68"
+    },
+    {
+      "path": "cores/cpu13/rtl/cpu13_opcache.sv",
+      "sha256": "e1671eb20771a01ec4d41f620881f30bd59b51902c1f0ec1c96c6a95bd1db752"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_frontend.sv",
+      "sha256": "c7c92a79ba032b7048980471fdec4fb2b9e7b6a7b84a74bbccd6b3067f5f866b"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_reset_guard.sv",
+      "sha256": "5f84c20b733dd61a236445c36e3badbafb835b387bb1a4a55094fcde4870674d"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_banked_dcache.sv",
+      "sha256": "6729762996715555552c204c862cfed269e52c8bd5ded36c9f35ba645ef3c2ee"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_dtlb.sv",
+      "sha256": "ab3a781ded6cf268d8425c9dfcf27cb2b63084547f2dfcd4c8008494c5b5fdf8"
+    },
+    {
+      "path": "cores/cpu14/rtl/cpu14_qualified_core.sv",
+      "sha256": "7b1e2bca461fa80cc32d7333136239836df08460d52ec3141967e725d4c44f47"
+    },
+    {
+      "path": "cores/cpu15/rtl/integrated/cpu15_integration_pkg.sv",
+      "sha256": "ce8c08978d098e8cedf41dce7f8c10908132984fbb50e9424a365f83f8e5448d"
+    },
+    {
+      "path": "cores/cpu15/rtl/cpu15_value_predictor.sv",
+      "sha256": "602f6e6089ce64c381d245f19575eeeb254020e9fc6b66c6db25c36c2559d8c3"
+    },
+    {
+      "path": "cores/cpu15/rtl/cpu15_value_tracker.sv",
+      "sha256": "3e3b176a627b7851521b978c1603512d4afe51000353a311d27e0541d9bf550e"
+    },
+    {
+      "path": "cores/cpu15/rtl/integrated/cpu15_prediction_control.sv",
+      "sha256": "4bb516758ef4e2d18741efa4f5bd7120a8930b6fb386563ac3ebb245d570bdcf"
+    },
+    {
+      "path": "cores/cpu15/rtl/integrated/cpu15_operand_fabric.sv",
+      "sha256": "407247006724a7b9b4f32fe3cb7688197eb89142ceecf8992d59eedba38a5036"
+    },
+    {
+      "path": "cores/cpu15/rtl/integrated/cpu15_backend.sv",
+      "sha256": "ebf2b2a45701d9331110f69c0d5f2773fad48a9249c6576c6d184b78036d9bbe"
+    },
+    {
+      "path": "cores/cpu15/rtl/integrated/cpu15_lsq.sv",
+      "sha256": "90f682e26105c2c4d94d8f54cf978bb837f681d33014c7e9b68024636def889d"
+    },
+    {
+      "path": "cores/cpu15/rtl/integrated/cpu15_memory_pipeline.sv",
+      "sha256": "a347d8bbe0c916e9495a5687af632240d921647cbb60a02df6271d521ac614d0"
+    },
+    {
+      "path": "cores/cpu15/rtl/integrated/cpu15_core.sv",
+      "sha256": "8ecc6fce03e319ced7c0ec6462d2b77c46b429d61bf715eff0e4ad2b87eabea8"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead/cpu15_runahead_controller.sv",
+      "sha256": "43010f83c7c96837272eb6e3ab61ffb2b327abb4aee81d3dfd1aaaa637547daf"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead/cpu15_runahead_credits.sv",
+      "sha256": "dea119a38c39242927313ba041e51f8b24d3c286efeaf17ba963c54741ffaf1d"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead/cpu15_runahead_temp_store.sv",
+      "sha256": "fda2520da3fc23827247916b68509cf14b4aa3096c415225fc6ae4bc915d8213"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_system_pkg.sv",
+      "sha256": "4b7fe7a8e363c0f85ff266edeb70e9f41d68a0608d4a758257db22b98b9393ae"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_integration_pkg.sv",
+      "sha256": "9a635cf215a8e975d3a7482ef99e41136763b5cfa8381cc9ee3399c3a6b1cef9"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_operand_map.sv",
+      "sha256": "e02b2dbee168ca16b447157501b28e221f8d56e7aa3d4f8022cb4d0510a0e070"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_engine.sv",
+      "sha256": "523fa6ff8836c2586e8fb1516f4560586b83c3f04e754c4c9996218999ee3878"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_adapter.sv",
+      "sha256": "cff6b9c8573948aa4b90867efd52ed554eefab324a653a64569f2f2acade419e"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_guard.sv",
+      "sha256": "71d6f02c6dcba5ca7c67cfb62163ddda9476efdee47940c3bd93a0e4295adc18"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_operand_fabric.sv",
+      "sha256": "c8de1aba55ace6e83893d2d3c8a7ba6c406cb2c16249da4f1147a7a786e99780"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_backend.sv",
+      "sha256": "a0365d3c4ca3c8adde675a1f98747fdea29450ccb7975e56e8580fd97739f2ba"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_dcache.sv",
+      "sha256": "e5cca72025911f0f574378897c616104d4d892b4922c7976686aeb995ddfccc5"
+    },
+    {
+      "path": "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_core.sv",
+      "sha256": "bc0d0b269f7a4f506d24aebe6b480dc58cb2ffcca3a013cf1e4d58027fe12835"
+    },
+    {
+      "path": "cores/cpu06/rtl/cpu06_pkg.sv",
+      "sha256": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6"
+    },
+    {
+      "path": "cores/cpu06/rtl/cpu06_l1.sv",
+      "sha256": "1f5a5b304d636a16126c7fe19b967df4bb0fea5c60d561aea73816459c04ca83"
+    },
+    {
+      "path": "cores/cpu06/rtl/cpu06_fabric.sv",
+      "sha256": "c25a4844546b81745a7e390a8a7393f910ab1e9808ab1ef320fb43cc4f11784f"
+    },
+    {
+      "path": "cores/cpu05/tb/cpu05_ref_pkg.sv",
+      "sha256": "3ceb717d21ba781e2e3a4572c3e6f0792b53c77ebdd89eacd2eedd99c94948bc"
+    },
+    {
+      "path": "cores/cpu11/tb/cpu11_serial_fabric_model.sv",
+      "sha256": "af7121375f147f4cf5177d3a5d593543a0a3daea69f56535fe65c74838123b32"
+    },
+    {
+      "path": "cores/cpu15/verification/wave3/cpu15_wave3_ref_pkg.sv",
+      "sha256": "ee437220d151a5ed0aaa15397f52308a5e765b80307a49a9b3ca4b89dd22337e"
+    },
+    {
+      "path": "cores/cpu15/verification/wave3/cpu15_runahead_memory_model.sv",
+      "sha256": "26a4e3e942fa09413a9e50d81f40fa7f6cd171e667b7eb9a98a352eddaa3670e"
+    },
+    {
+      "path": "cores/cpu15/rtl/policy_integrated/cpu15_policy_pkg.sv",
+      "sha256": "4813c195595a8fcf4f0664588cf00f6bba1c69be671c2fbf6b9990335e77a0c3"
+    },
+    {
+      "path": "cores/cpu15/rtl/policy_integrated/cpu15_policy_csr.sv",
+      "sha256": "282006bffd43556c80cbf249525a9983cb8faffe675e0de539758f225d4ef404"
+    },
+    {
+      "path": "cores/cpu15/rtl/policy_integrated/cpu15_policy_service.sv",
+      "sha256": "2c8d858642d7bb77eeded81797f2b00bfeaa4383b88301d9bb0b3857498cf747"
+    },
+    {
+      "path": "cores/cpu15/rtl/policy_integrated/cpu15_policy_prediction_control.sv",
+      "sha256": "698caddab3fc7ea6ac1cedd26a0555abca62c99da67469b5f50e6c5c8be32835"
+    },
+    {
+      "path": "cores/cpu15/rtl/policy_integrated/cpu15_policy_backend.sv",
+      "sha256": "6d0c3d0b4e45a4951fc9dd5ea6ca481330e08b5dd54711d438ad667e4d0276fa"
+    },
+    {
+      "path": "cores/cpu15/rtl/policy_integrated/cpu15_policy_adapter.sv",
+      "sha256": "bcd432e26342c684bd09d8ff1ccf5b03ecd314022f4b0310b6b9d354d0c8df78"
+    },
+    {
+      "path": "cores/cpu15/rtl/policy_integrated/cpu15_policy_core.sv",
+      "sha256": "3ea18b4a0054a5fa5cfff5025b89f8dfc3409dc6812dbfe2fa0ece1ebc03a424"
+    },
+    {
+      "path": "cores/cpu15/verification/policy-completion/cpu15_policy_ref_pkg.sv",
+      "sha256": "bbf4fd1abe3eb2cd1084743fbd969c4fc28cce19101a5a1573915360bedb2531"
+    },
+    {
+      "path": "cores/cpu15/verification/policy-recovery/cpu15_policy_recovery_cov_pkg.sv",
+      "sha256": "9845943e7883a24f88f06b012f273f0660cbe50336adf640b3358b54d4dfca24"
+    }
+  ],
+  "generated_test_top_sha256": "3cbf927b07c45234159d8e3e4c51224b36729fdfd87c5fbc75f200608bf39897",
+  "parent_fixture_generated_sha256": "c03634374ff8207b71b7d66dc56541f5bf3fe25bd6bc5b763f23cc1ad433d3f1",
+  "parent_fixture_prepare_sha256": "34c3d0870b768201c8ef59fa8220e3553d97b3d0e5877a6cd486e218a5a40616",
+  "tool_versions": {
+    "verilator": "5.054",
+    "gcc": "14.2.0"
+  },
+  "test_driver_sha256": {
+    "prepare.py": "07396cab87ebaa90cec67a5e3af64c12f22539bb8f9be06a5c43bc84dcee4bc6",
+    "reproduce.sh": "c0bffe4c9ea9c724740db10d10aa92d970529bd129b22fb136ff9101587e0c70",
+    "verify.py": "266bf4aef61b4073f6f374c504c2120c61516ff8b781fa4aa5050c9dc801d3a3"
+  },
+  "runs": [
+    {
+      "width": 4,
+      "seed": 1,
+      "exit_code": 0,
+      "observation": {
+        "width": 4,
+        "seed": 1,
+        "scenario": [
+          {
+            "width": 4,
+            "seed": 1,
+            "profile": 1,
+            "drained_trigger": 863,
+            "restore": 866,
+            "local_reset": 895,
+            "records": 67,
+            "stale": 1
+          }
+        ],
+        "held_level": [
+          {
+            "width": 4,
+            "seed": 1,
+            "profile": 1,
+            "rearm": 1086,
+            "irq": 1089,
+            "mret_count": 1
+          }
+        ],
+        "recovery_oracle": {
+          "cases": 1,
+          "cycles": 2068,
+          "checks": 6506,
+          "architectural_records": 67,
+          "before_reset_records": 20,
+          "after_reset_records": 47,
+          "physical_reads": 64,
+          "physical_writes": 4,
+          "coherent_stores": 4,
+          "entries": 1,
+          "captures": 1,
+          "acknowledgements": 1,
+          "restores": 1,
+          "pseudo": 0,
+          "prefetch_admissions": 0,
+          "canceled_prefetches": 0,
+          "held_reset_cycles": 0,
+          "reset_wait_cycles": 31,
+          "warm_resets": 1,
+          "fp_records": 3,
+          "owners": 68,
+          "duplicate_responses": 1,
+          "drain_trigger_returns": 0,
+          "drain_trigger_acknowledgements": 0,
+          "coverage_hit": 19,
+          "coverage_defined": 34
+        }
+      },
+      "exact_log_sha256": "a7d223badb35d2b24fd6274eee0847d0f41d9bb0f9423ddcc35fdb64fdeaa4c6",
+      "published_log_sha256": "b9000fb011d5d11bcfd1dbc0ba0d1da9511fc7584444cb14b4471a298504d38f",
+      "elf_sha256": "920d121690adf31d2f4f0f6fe6f082f7d1d2575f46df7ab8de344354294ca8c3",
+      "native_partial_coverage_sha256": "c4415b9e68928a432a79be15f9da7d6d9ec590c967da17c28bb43a65f8e25eda",
+      "generate_log_sha256": "5fd7ef6656fa55000436c7ed7370c55e5d98369964439af7bc196a10d702fc21",
+      "link_log_sha256": "2885f92ba7b2e4046972f57e98abac94fd7c1770a9b455f07819ba74658179d2"
+    },
+    {
+      "width": 4,
+      "seed": 42,
+      "exit_code": 0,
+      "observation": {
+        "width": 4,
+        "seed": 42,
+        "scenario": [
+          {
+            "width": 4,
+            "seed": 42,
+            "profile": 1,
+            "drained_trigger": 857,
+            "restore": 860,
+            "local_reset": 888,
+            "records": 67,
+            "stale": 1
+          }
+        ],
+        "held_level": [
+          {
+            "width": 4,
+            "seed": 42,
+            "profile": 1,
+            "rearm": 1082,
+            "irq": 1085,
+            "mret_count": 1
+          }
+        ],
+        "recovery_oracle": {
+          "cases": 1,
+          "cycles": 2038,
+          "checks": 6420,
+          "architectural_records": 67,
+          "before_reset_records": 20,
+          "after_reset_records": 47,
+          "physical_reads": 64,
+          "physical_writes": 4,
+          "coherent_stores": 4,
+          "entries": 1,
+          "captures": 1,
+          "acknowledgements": 1,
+          "restores": 1,
+          "pseudo": 0,
+          "prefetch_admissions": 0,
+          "canceled_prefetches": 0,
+          "held_reset_cycles": 0,
+          "reset_wait_cycles": 30,
+          "warm_resets": 1,
+          "fp_records": 3,
+          "owners": 68,
+          "duplicate_responses": 1,
+          "drain_trigger_returns": 0,
+          "drain_trigger_acknowledgements": 0,
+          "coverage_hit": 19,
+          "coverage_defined": 34
+        }
+      },
+      "exact_log_sha256": "f913d772ba2e76f6859d9e76a2ec5f0f00a935007c8494547d282dd3f839512d",
+      "published_log_sha256": "b9ec6e1f1435278def9d08b136e528321d8154ffc599f70778c95ff91b99d7be",
+      "elf_sha256": "920d121690adf31d2f4f0f6fe6f082f7d1d2575f46df7ab8de344354294ca8c3",
+      "native_partial_coverage_sha256": "c4415b9e68928a432a79be15f9da7d6d9ec590c967da17c28bb43a65f8e25eda",
+      "generate_log_sha256": "5fd7ef6656fa55000436c7ed7370c55e5d98369964439af7bc196a10d702fc21",
+      "link_log_sha256": "2885f92ba7b2e4046972f57e98abac94fd7c1770a9b455f07819ba74658179d2"
+    },
+    {
+      "width": 6,
+      "seed": 1,
+      "exit_code": 0,
+      "observation": {
+        "width": 6,
+        "seed": 1,
+        "scenario": [
+          {
+            "width": 6,
+            "seed": 1,
+            "profile": 1,
+            "drained_trigger": 863,
+            "restore": 866,
+            "local_reset": 895,
+            "records": 67,
+            "stale": 1
+          }
+        ],
+        "held_level": [
+          {
+            "width": 6,
+            "seed": 1,
+            "profile": 1,
+            "rearm": 1086,
+            "irq": 1089,
+            "mret_count": 1
+          }
+        ],
+        "recovery_oracle": {
+          "cases": 1,
+          "cycles": 2068,
+          "checks": 6640,
+          "architectural_records": 67,
+          "before_reset_records": 20,
+          "after_reset_records": 47,
+          "physical_reads": 64,
+          "physical_writes": 4,
+          "coherent_stores": 4,
+          "entries": 1,
+          "captures": 1,
+          "acknowledgements": 1,
+          "restores": 1,
+          "pseudo": 0,
+          "prefetch_admissions": 0,
+          "canceled_prefetches": 0,
+          "held_reset_cycles": 0,
+          "reset_wait_cycles": 31,
+          "warm_resets": 1,
+          "fp_records": 3,
+          "owners": 68,
+          "duplicate_responses": 1,
+          "drain_trigger_returns": 0,
+          "drain_trigger_acknowledgements": 0,
+          "coverage_hit": 19,
+          "coverage_defined": 34
+        }
+      },
+      "exact_log_sha256": "9522a30e3c1ad8af03e1d85fc506de3a7583beebe296944fa37e27f072ca7677",
+      "published_log_sha256": "da025b4b914220abf52a75d43e384bd46f9391ccad67e3cc5d9d1792b1a8cf35",
+      "elf_sha256": "c5feab80adb4232cf1751196f0c4b75d89fbf888ce467366ce939fb939b94fed",
+      "native_partial_coverage_sha256": "c4415b9e68928a432a79be15f9da7d6d9ec590c967da17c28bb43a65f8e25eda",
+      "generate_log_sha256": "c44940ae39bf5d61fe0854be449d862aa8a36722253e17743cae9ea6f966131d",
+      "link_log_sha256": "d23aaa50525a2c9d093f53bc03bdb2f7693cfe5f98b2708d848d2459e9a70213"
+    },
+    {
+      "width": 6,
+      "seed": 42,
+      "exit_code": 0,
+      "observation": {
+        "width": 6,
+        "seed": 42,
+        "scenario": [
+          {
+            "width": 6,
+            "seed": 42,
+            "profile": 1,
+            "drained_trigger": 857,
+            "restore": 860,
+            "local_reset": 888,
+            "records": 67,
+            "stale": 1
+          }
+        ],
+        "held_level": [
+          {
+            "width": 6,
+            "seed": 42,
+            "profile": 1,
+            "rearm": 1082,
+            "irq": 1085,
+            "mret_count": 1
+          }
+        ],
+        "recovery_oracle": {
+          "cases": 1,
+          "cycles": 2038,
+          "checks": 6552,
+          "architectural_records": 67,
+          "before_reset_records": 20,
+          "after_reset_records": 47,
+          "physical_reads": 64,
+          "physical_writes": 4,
+          "coherent_stores": 4,
+          "entries": 1,
+          "captures": 1,
+          "acknowledgements": 1,
+          "restores": 1,
+          "pseudo": 0,
+          "prefetch_admissions": 0,
+          "canceled_prefetches": 0,
+          "held_reset_cycles": 0,
+          "reset_wait_cycles": 30,
+          "warm_resets": 1,
+          "fp_records": 3,
+          "owners": 68,
+          "duplicate_responses": 1,
+          "drain_trigger_returns": 0,
+          "drain_trigger_acknowledgements": 0,
+          "coverage_hit": 19,
+          "coverage_defined": 34
+        }
+      },
+      "exact_log_sha256": "02aace26b824909b7a39c882c63cf6c4ca3faa363d4bd7b3b2defa414a19734c",
+      "published_log_sha256": "81129c6dbeca2a6fcd5e8375f2979b4f3740f0cc8ae9a1cc184308123a0a3fb6",
+      "elf_sha256": "c5feab80adb4232cf1751196f0c4b75d89fbf888ce467366ce939fb939b94fed",
+      "native_partial_coverage_sha256": "c4415b9e68928a432a79be15f9da7d6d9ec590c967da17c28bb43a65f8e25eda",
+      "generate_log_sha256": "c44940ae39bf5d61fe0854be449d862aa8a36722253e17743cae9ea6f966131d",
+      "link_log_sha256": "d23aaa50525a2c9d093f53bc03bdb2f7693cfe5f98b2708d848d2459e9a70213"
+    }
+  ]
+}

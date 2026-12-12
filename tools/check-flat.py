@@ -1,0 +1,76 @@
+"""Check the independently buildable SystemVerilog source sets, including supplements."""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def require(test, why):
+    if not test:
+        raise SystemExit(why)
+
+
+def local(base, entry):
+    path = Path(entry)
+    if path.parts[:1] == ('cores',):
+        path = ROOT / path
+    else:
+        path = base / path
+    require(path.is_file() and path.resolve() == path and path.is_relative_to(base),
+            f"{base.name} missing or nonlocal input {entry}")
+    return path
+
+
+def check(n):
+    base = ROOT / 'cores' / f'cpu{n:02}'
+    verify = base / 'verification'
+    tops = dict(re.findall(r'^(\w+)_TOP := (\w+)$', (base / 'tops.mk').read_text(), re.M))
+    lists = {}
+    for path in base.glob('*.f'):
+        sources = [local(base, entry) for entry in path.read_text().splitlines()]
+        require(sources and len(set(sources)) == len(sources), f"Empty or repeated entries in {path}")
+        require(all(s.suffix == '.sv' for s in sources), f"Unexpected input in {path}")
+        lists[path.stem] = [str(s.relative_to(ROOT)) for s in sources]
+        if path.stem == 'rtl':
+            require(all(s.parent == base / 'rtl' for s in sources), f"Non-RTL input in {path}")
+        if path.stem in ('rtl', 'fast', 'uvm'):
+            top = tops[path.stem.upper()]
+            require(sum(bool(re.search(rf'\bmodule\s+{top}\b', s.read_text())) for s in sources) == 1,
+                    f"{path} must define {top} exactly once")
+    require({'rtl', 'fast', 'uvm'} <= lists.keys(), f"Missing file lists for {base.name}")
+    for folder in ['rtl', 'tb', 'verification/uvm', 'verification/inherited/adapters', 'verification/formal']:
+        for src in (base / folder).rglob('*.sv*'):
+            if src.suffix not in ('.sv', '.svh'):
+                continue
+            text = src.read_text()
+            for target in re.findall(r'`include\s+"([^"]+)"', text):
+                if target != 'uvm_macros.svh':
+                    local(base, target)
+            for target in re.findall(r'"((?:cores/cpu\d+|shared)/[^"]*)"', text):
+                require(target.startswith(f'cores/{base.name}/'), f"{src} references {target}")
+            if folder == 'rtl':
+                for owner in re.findall(r'\b(cpu\d+)_(?:core|soc|smp)\b', text):
+                    require(owner == base.name, f"Cross-stage top {owner} in {src}")
+    manifests = [*verify.glob('*sources.json'), verify / 'inherited/sources.json', verify / 'formal/cases.json']
+    for manifest in manifests:
+        if manifest.exists():
+            for path in re.findall(r'"([^"]+\.svh?)"', manifest.read_text()):
+                local(base, path)
+    if n >= 5:
+        data = json.loads((verify / ('wave3-sources.json' if n == 14 else 'sources.json')).read_text())
+        rtl = data['lint'][0] if n == 14 else dict(top=data['lint_top'], sources=data['rtl'])
+        for name, tier in [('rtl', rtl), ('fast', data['tiers']['core' if n == 14 else 'fast']),
+                           ('uvm', data['tiers']['uvm'])]:
+            require(tier['sources'] == lists[name] and tier['top'] == tops[name.upper()],
+                    f"{base.name} {name} differs from the root regression")
+        if n == 14:
+            inherited = json.loads((verify / 'inherited/sources.json').read_text())
+            require(inherited['tiers']['uvm']['sources'] == lists['fullcore-uvm'],
+                    "CPU14 full-core UVM list differs from the inherited contract")
+    print(f"{base.name}  {len(lists['rtl']):2} RTL files  {len(lists['uvm']):2} UVM build inputs")
+
+
+if __name__ == '__main__':
+    for number in range(1, 15):
+        check(number)

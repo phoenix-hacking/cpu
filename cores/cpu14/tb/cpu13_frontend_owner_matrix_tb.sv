@@ -941,11 +941,7 @@ module cpu13_frontend_owner_matrix_tb #(parameter int FTQ=8,BACKING=4);
 `ifdef CPU_STANDALONE
   `include "tb/cpu12_consumed_stale_tasks.svh"
 `else
-`ifdef CPU_STANDALONE
-  `include "tb/cpu12_consumed_stale_tasks.svh"
-`else
   `include "cores/cpu14/tb/cpu12_consumed_stale_tasks.svh"
-`endif
 `endif
 
   task automatic override_matrix;

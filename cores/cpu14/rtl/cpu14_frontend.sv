@@ -600,7 +600,9 @@ module cpu14_frontend #(
         regions_q[k].valid<=0;regions_q[k].delivered<=0;regions_q[k].fault<=0;regions_q[k].cancelled<=0;regions_q[k].id<=0;regions_q[k].epoch<=0;regions_q[k].cursor<=0;
         regions_q[k].references<=0;regions_q[k].prefetch_cursor<=0;regions_q[k].fault_address<=0;regions_q[k].fault_cause<=0;regions_q[k].fault_tval<=0;regions_q[k].prediction<='0;
       end
-      for(int k=0;k<IC_WORDS;k++)cache_q[k]<='0;
+      // Invalid words cannot authorize a fetch. The first fill initializes
+      // the full entry, so reset only the validity bit of each word.
+      for (int k = 0; k < IC_WORDS; k++) cache_q[k].valid <= 1'b0;
       for(int k=0;k<FETCH_SLOTS;k++)flights_q[k]<='0;
       for(int k=0;k<FIFO_DEPTH;k++)fifo_q[k]<='0;
       for(int k=0;k<OWNERS;k++)owners_q[k]<='0;

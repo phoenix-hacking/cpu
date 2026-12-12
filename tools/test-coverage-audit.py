@@ -64,6 +64,10 @@ with tempfile.TemporaryDirectory(prefix="cpu-audit-dispatch-") as directory:
                 manifest.parent.mkdir(parents=True, exist_ok=True)
                 manifest.write_text(json.dumps({'tiers': {'fast': {
                     'sources': [f'cores/cpu{cpu:02d}/rtl/fixture.sv']}}}))
+            else:
+                manifest = fixture / f'cores/cpu{cpu:02d}/fast.f'
+                manifest.parent.mkdir(parents=True, exist_ok=True)
+                manifest.write_text('rtl/fixture.sv\n')
             sources = producer._sources(cpu, 'fast')
             for source in sources:
                 source.parent.mkdir(parents=True, exist_ok=True)

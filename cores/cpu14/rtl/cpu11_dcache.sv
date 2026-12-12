@@ -146,7 +146,8 @@ module cpu11_dcache #(parameter int ENTRIES=8,LINES=8,MSHRS=4)(
   end
   always_ff @(posedge clk_i)begin
     if(!rst_ni)begin
-      for(int i=0;i<LINES;i++)line_q[i]<='0;
+      // A hit requires valid. Refill writes both the tag and data.
+      for (int i = 0; i < LINES; i++) line_q[i].valid <= 1'b0;
       for(int m=0;m<MSHRS;m++)begin miss_q[m]<='0;for(int w=0;w<ENTRIES;w++)waiter_q[m][w]<='0;end
       next_q<=1;version_q<=0;out_q<=0;out_bypass_q<=0;out_mshr_q<=0;lower_q<='0;lower_valid_q<=0;
       bypass_q<='0;bypass_valid_q<=0;bypass_sent_q<=0;response_q<='0;response_valid_q<=0;

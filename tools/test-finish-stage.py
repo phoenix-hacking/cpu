@@ -43,14 +43,14 @@ class RawCoverage(unittest.TestCase):
 
     def test_cpu12_frontend_coverage_cannot_be_filtered_out(self):
         with self.assertRaises(f.EvidenceError):
-            f.required_coverage_sources(12, {'coverage_sources': ['cores/cpu11/verification/uvm/cpu11_uvm_pkg.sv']})
+            f.required_coverage_sources(12, {'coverage_sources': ['cores/cpu12/verification/uvm/cpu11_uvm_pkg.sv']})
 
     def test_cpu12_inherited_coverage_cannot_be_filtered_out(self):
         with self.assertRaises(f.EvidenceError):
             f.required_coverage_sources(12, {'coverage_sources': ['cores/cpu12/verification/uvm/cpu12_uvm_pkg.sv']})
 
     def test_additional_coverage_sources_are_permitted(self):
-        f.required_coverage_sources(12, {'coverage_sources': ['cores/cpu11/verification/uvm/cpu11_uvm_pkg.sv',
+        f.required_coverage_sources(12, {'coverage_sources': ['cores/cpu12/verification/uvm/cpu11_uvm_pkg.sv',
             'cores/cpu12/verification/uvm/cpu12_uvm_pkg.sv', 'additional.sv']})
 
     def test_closed_raw_bins(self):

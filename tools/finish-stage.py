@@ -54,7 +54,7 @@ def exact_bins(observed: dict, expected: dict) -> None:
 def required_coverage_sources(cpu: int, manifest: dict) -> None:
     # These were part of the published starting campaigns. A reduced filter
     # must not turn an unobserved inherited or frontend bin into a closed gate.
-    original = {'cores/cpu11/verification/uvm/cpu11_uvm_pkg.sv'}
+    original = {f'cores/cpu{cpu:02d}/verification/uvm/cpu11_uvm_pkg.sv'}
     if cpu == 12:
         original.add('cores/cpu12/verification/uvm/cpu12_uvm_pkg.sv')
     require(original <= set(manifest['coverage_sources']),

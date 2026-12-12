@@ -35,6 +35,8 @@ help:
 	@echo 'make test CPU=2 SEED=1   Fast SV regression and independent retirement model'
 	@echo 'make uvm CPU=2 TEST=cpu02_hazard_test SEED=42   UVM with assertions/coverage'
 	@echo 'make regress CPU=2      Fast suite, UVM scenarios, seeds and mutations'
+	@echo 'make boundary CPU=6    Check architectural edge cases for one stage'
+	@echo 'make flat-check        Check standalone build inputs for CPU1 through CPU14'
 	@echo 'make regress-all        Run CPU1 through CPU14 regressions sequentially'
 	@echo 'make unit-test CPU=3    Exhaustive C decode, iterative M and cache ownership tests'
 	@echo 'make soc-test CPU=4     Execute protected MCU firmware against the SoC'
@@ -171,7 +173,15 @@ plan:
 	@case '$(CPU)' in ''|*[!0-9]*) echo 'CPU must be 1 through 28' >&2; exit 2;; esac; \
 	  test '$(CPU)' -ge 1 && test '$(CPU)' -le 28 || exit 2; \
 	  num=$$(echo '$(CPU)' | sed 's/^0*//'); core=$$(printf 'cpu%02d' "$$num"); cat "cores/$$core/verification.md"
-curriculum-check:
+.PHONY: flat-check boundary
+flat-check:
+	python3 tools/check-flat.py
+
+boundary: guard
+	python3 tools/boundary.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)' --jobs $(JOBS)
+
+regress: boundary
+curriculum-check: flat-check
 	sh tools/check-curriculum.sh
 clean:
 	rm -rf build

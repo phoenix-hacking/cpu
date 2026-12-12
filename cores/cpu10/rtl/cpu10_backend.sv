@@ -54,7 +54,11 @@ module cpu10_backend #(
     return slot==ENTRIES-1?0:slot+1;
   endfunction
   function automatic int age_slot(input int head,input int distance);
-    return (head+distance)%ENTRIES;
+    // Both the distance and the head are bounded by the queue depth.
+    // At most one wrap is possible, including a full-queue advance.
+    int sum;
+    sum = head + distance;
+    return (sum >= ENTRIES) ? sum - ENTRIES : sum;
   endfunction
   function automatic logic compatible(input op_kind_t kind,input int port_id);
     case(port_id)
@@ -125,7 +129,7 @@ module cpu10_backend #(
         end
         queue_d[idx].valid=0;
       end
-      repeat(retire_number)head_d=next_slot(head_d);
+      head_d = age_slot(head_q, retire_number);
       count_d=count_q-retire_number;order_d=order_q+64'(retire_number);
       counters_d.retired=counters_q.retired+64'(retire_number);
     end

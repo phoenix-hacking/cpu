@@ -19,8 +19,6 @@ rtl/cpu11_csr.sv
 rtl/cpu11_lsq.sv
 rtl/cpu11_dcache.sv
 rtl/cpu11_service.sv
-rtl/cpu11_frontend.sv
-rtl/cpu11_core.sv
 rtl/cpu12_pkg.sv
 rtl/cpu12_predictor.sv
 rtl/cpu12_aligner4.sv

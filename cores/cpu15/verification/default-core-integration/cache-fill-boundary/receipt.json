@@ -1,0 +1,57 @@
+{
+  "tested_candidate": "6468285166334f80b05d4eead917baf05ac46f52",
+  "tested_tree": "8ee6077dcc041f1be848e2d757cd744ce0953600",
+  "scope": "actual cache boundary, not integrated reachability",
+  "stage_graduation": "open",
+  "toolchain": {
+    "verilator": "5.054",
+    "gcc": "14.2.0"
+  },
+  "sources_sha256": {
+    "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+    "cores/cpu11/rtl/cpu11_pkg.sv": "ebc6d9c9bee0e8bf6926e083e7eaf12ce0526accfaf3e0cf41985947b22798e4",
+    "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_dcache.sv": "e5cca72025911f0f574378897c616104d4d892b4922c7976686aeb995ddfccc5"
+  },
+  "fixture_sha256": "1102de715a348095be0462a54e8f1bfbfa60f925d78d0e48d878355ba7c1638e",
+  "runs": [
+    {
+      "profile": "1",
+      "exact_success": true,
+      "expected_checker": null,
+      "raw_log_sha256": "3d6345c81c737846c2ff766dd761bf4dfc1589184a4c361b8a7cb306be25efbf",
+      "recorded_sha256": "52bd1d1f21a0b8d2b8d76023f2b79228bffac86173ae688bdacef290acb7ec99",
+      "binary_sha256": "21a03361e26f2531054a678379f4f155f56e95d1ff2a01076f7a4f50bf3a61a0",
+      "build_log_sha256": "6d03a4d65989009f64cc8c722369a6a5d72c113c0a4202b3cc51625858ecb89e"
+    },
+    {
+      "profile": "2",
+      "exact_success": true,
+      "expected_checker": null,
+      "raw_log_sha256": "5401e43f2f73ce3210bec2f8f1806322e0ccb5cdfb6caa6b7afcc55b15dc1881",
+      "recorded_sha256": "baa612ca7f28544184148f86407265f2e5416d65c3cc2814fd2989d21f22c4a1",
+      "binary_sha256": "a50ad4ef04d09fd081e8e61b2ae14d1073629f25a6b738b984b64c452bda3df2",
+      "build_log_sha256": "a2f5c96fcd5a30cfbbca8d84ac70d922337503bc7d9493aec874b8c9763f08ff"
+    },
+    {
+      "profile": "mut-bank",
+      "exact_success": false,
+      "expected_checker": "CPU15_CACHE_FILL_NORMAL_BANK_PRIORITY",
+      "raw_log_sha256": "55927db469fc6237a6918dd50e2ff04f00eb8be07e6a8f6ae8fe155a0fff1ff6",
+      "recorded_sha256": "ae877eace271a5f44b8efc461df457ef3360bc2423b1864f4f029b4edb6abf7b",
+      "binary_sha256": "0b03437eea8254bd3d5f0eef105e28c20efafb6569cfe3eaa88fb7abfb220e15",
+      "build_log_sha256": "305e7853de16a9c30401f7d13428149066cf178280ba37639e2ac2b5039d8ff7",
+      "mutated_rtl_sha256": "f6f284ae035a887c4a34c841510b6dc965e350d57eaae9fedcbff35cba3b0662"
+    },
+    {
+      "profile": "mut-write",
+      "exact_success": false,
+      "expected_checker": "CPU15_CACHE_FILL_STORE_OVERLAP",
+      "raw_log_sha256": "2140c289160b20b36ded28bbf556ef46527c27e0f1a17f54ec535ac10afc618f",
+      "recorded_sha256": "c5f1a1202e9dfd4bbbe4a2f9a18be1d7d9b68e000b07aac65ef5140dc43c5b63",
+      "binary_sha256": "b2222cf4e8e61f7ce26210f37254470cad11702e16f31f342c7747746a8b0a4f",
+      "build_log_sha256": "0f4ca8a75c8d5b5a4f7967e1b5dd12e77c8ee6a8da0bf2e3262a99cfed1ed7d5",
+      "mutated_rtl_sha256": "7b1ac77509c15df51bf77a8bae2c8f1ff743193cd9b18c8e6bb26c8302ee2a33"
+    }
+  ]
+}

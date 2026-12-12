@@ -1,0 +1,58 @@
+{
+  "scope": "Inductive Boolean projection of active ordinary value prediction versus runahead controller entry-through-restore, not a full sequential RTL equivalence proof.",
+  "limit": "An already held/returning physical transport is not constrained. No proof here of trigger lifetimes after restore, cancellation service, or whole-core ordering.",
+  "sources_sha256": {
+    "core": "3ea18b4a0054a5fa5cfff5025b89f8dfc3409dc6812dbfe2fa0ece1ebc03a424",
+    "backend": "6d0c3d0b4e45a4951fc9dd5ea6ca481330e08b5dd54711d438ad667e4d0276fa",
+    "predictor": "698caddab3fc7ea6ac1cedd26a0555abca62c99da67469b5f50e6c5c8be32835",
+    "controller": "43010f83c7c96837272eb6e3ab61ffb2b327abb4aee81d3dfd1aaaa637547daf"
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "checked": [
+    {
+      "case": "reset-establishes-exclusion",
+      "result": "unsat",
+      "query_sha256": "ee0ba2ef94de243dec198c7a9bbc25158c94d58ce2a8091a3180e7a2d6277a01"
+    },
+    {
+      "case": "step-preserves-exclusion",
+      "result": "unsat",
+      "query_sha256": "367100be5b2cc62649827842345592eb355c041be2dac89d4648380071e42a32"
+    },
+    {
+      "case": "no-entry-with-existing-cohort",
+      "result": "unsat",
+      "query_sha256": "8adaa711ba2c563dc2bb998caed2e0897dccf7cfc29de06a24c3d3bb7441f93e"
+    },
+    {
+      "case": "no-admission-during-entry-or-active",
+      "result": "unsat",
+      "query_sha256": "98ce4f2a9af82b6a5386e405262ab1b8a33a2d2ae2b8094b1eb7e5bf70f5f359"
+    },
+    {
+      "case": "no-fresh-retirement-under-barrier",
+      "result": "unsat",
+      "query_sha256": "3162e6baab2934e70f1500d14c2433051c8ffc12a6a43dc9ef63b8fc29adc72e"
+    },
+    {
+      "case": "removed-entry-busy-control",
+      "result": "sat",
+      "query_sha256": "71d1da89aec6bbcb85ddc90bd77bc783b1ea1ac6f2e049053ab28e52af7e5ee8"
+    },
+    {
+      "case": "removed-same-edge-admission-barrier-control",
+      "result": "sat",
+      "query_sha256": "13fee4bd7ad112433596f9c8990e18a409f2854ac68d6ccce03b32e0ccd58cbf"
+    },
+    {
+      "case": "held-transport-not-excluded",
+      "result": "sat",
+      "query_sha256": "e891a7c5fadaed179c8fb91ff635b772b9b6a61ec329ed489089beff08583a70"
+    },
+    {
+      "case": "can-enter-normally",
+      "result": "sat",
+      "query_sha256": "8a5ca06f975a71bbf51dc9ecfb762b9c73e130aa97e446cd78992ccf30d39633"
+    }
+  ]
+}

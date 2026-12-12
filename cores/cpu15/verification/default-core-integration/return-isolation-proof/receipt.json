@@ -1,0 +1,21 @@
+{
+  "candidate_commit": "6468285166334f80b05d4eead917baf05ac46f52",
+  "scope": "Conditional source-bound return-routing projection for matched owners in the shared live reset epoch. No engine-ready stall, ownership class isolation, and no canceled/error fill. Does not prove provider fairness, ordinary service readiness or global progress.",
+  "source_sha256": {
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_adapter.sv": "bcd432e26342c684bd09d8ff1ccf5b03ecd314022f4b0310b6b9d354d0c8df78",
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_core.sv": "3ea18b4a0054a5fa5cfff5025b89f8dfc3409dc6812dbfe2fa0ece1ebc03a424",
+    "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_engine.sv": "523fa6ff8836c2586e8fb1516f4560586b83c3f04e754c4c9996218999ee3878"
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "results": {
+    "matched-engine-return-never-backpressured-when-up": "unsat",
+    "blocked-ordinary-return-cannot-pass": "unsat",
+    "ordinary-return-does-not-depend-on-exploration-control": "unsat",
+    "one-return-cannot-route-to-both-consumers": "unsat",
+    "killed-or-errored-return-cannot-fill": "unsat",
+    "instruction-or-ordinary-return-cannot-fill": "unsat",
+    "cancel-can-drain-without-fill": "sat",
+    "ordinary-backpressure-is-real": "sat",
+    "activity-gated-ready-mutation-blocks-draining": "sat"
+  }
+}

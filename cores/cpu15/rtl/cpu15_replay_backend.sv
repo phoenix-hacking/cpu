@@ -12,6 +12,7 @@ module cpu15_replay_backend #(
   parameter logic[63:0] HART_ID=0
 )(
   input logic clk_i,rst_ni,
+  output logic token_stop_o,
   input logic runahead_restore_i,
   input logic[63:0] runahead_restore_x_i[32],runahead_restore_f_i[32],
   output cpu15_integration_pkg::prediction_head_t runahead_head_o,
@@ -175,6 +176,11 @@ module cpu15_replay_backend #(
   fusion_debug_t fusion_counters_q,fusion_counters_d;
   int unsigned head_q,head_d,tail_q,tail_d,count_q,count_d;
   logic[63:0] token_q,token_d,order_q,order_d;
+  // Reserve room for a whole prefix, including the next unallocated token.
+  // A redirect can discard work but never refunds an identity. Only the
+  // existing drained reset boundary may restart numbering at one.
+  localparam logic [63:0] LAST_GROUP_START = 64'hffff_ffff_ffff_ffff - 64'(WIDTH);
+  assign token_stop_o = token_q > LAST_GROUP_START;
   backend_debug_t counters_q,counters_d;
   logic placement_configuration_seen_q;
   logic[2:0] placement_configuration_q;
@@ -743,7 +749,7 @@ module cpu15_replay_backend #(
             for(int p=1;p<INTEGER_REGS;p++)if(integer_free_d[p]&&physical<0)physical=p;
           end
         end
-        can_accept=count_d<ENTRIES&&(!destination_needed||physical>=0);
+        can_accept=!token_stop_o&&count_d<ENTRIES&&(!destination_needed||physical>=0);
         dispatch_ready_o[lane]=can_accept;
         if(dispatch_valid_i[lane]&&can_accept)begin
           fresh='0;fresh.valid=1;fresh.token=token_d;fresh.uop=dispatch_i[lane];
@@ -873,6 +879,8 @@ module cpu15_replay_backend #(
       else $fatal(1,"CPU14_PLACEMENT_CONFIGURATION_CHANGED");
     live=0;used_x='0;used_f='0;
     assert(count_q<=ENTRIES&&head_q<ENTRIES&&tail_q<ENTRIES)else $fatal(1,"CPU14_QUEUE_BOUNDS");
+    assert(!token_stop_o||(token_d==token_q&&dispatch_ready_o=='0))
+      else $fatal(1,"CPU15_TOKEN_STOP_ADVANCED");
     assert(token_d>=token_q&&token_d!=0)else $fatal(1,"CPU14_TOKEN_EXHAUSTED");
     assert(integer_map_q[0]==0&&integer_commit_q[0]==0&&integer_data_q[0]==0&&!integer_free_q[0]&&!integer_busy_q[0])else $fatal(1,"CPU14_ZERO_REGISTER");
     for(int a=0;a<32;a++)begin

@@ -1,7 +1,7 @@
 """Inductive ROB prefix and age checks for the standalone CPU15 backend.
 
 The projection reasons about an arbitrary physical slot. Tokens are unsigned
-integers in [1, 2**64-1], with the same no-exhaustion premise as the RTL.
+integers in [1, 2**64-1], with a separate bit-vector proof of the allocation bound.
 The allocator may stall on any lane. No operand readiness is assumed.
 """
 import hashlib
@@ -40,7 +40,7 @@ for anchor in (
     'if(flush_i||retire_flush)begin for(int i=0;i<ENTRIES;i++)queue_d[i].valid=0;count_d=0;tail_d=head_d;',
     'if(!recover&&!selective_fire&&!selective_wait)begin',
     'for(int lane=0;lane<WIDTH;lane++)if(lane==0||allocation_o[lane-1].valid)begin',
-    'can_accept=count_d<ENTRIES&&(!destination_needed||physical>=0);',
+    'can_accept=!token_stop_o&&count_d<ENTRIES&&(!destination_needed||physical>=0);',
     "fresh='0;fresh.valid=1;fresh.token=token_d;",
     'queue_d[tail_d]=fresh;tail_d=next_slot(tail_d);count_d++;',
     'token_d=token_d+1;',

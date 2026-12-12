@@ -102,6 +102,7 @@ module cpu15_core #(
   logic[63:0] ra_redirect_pc,ra_redirect_token;
   uop_t dispatch[WIDTH];logic[WIDTH-1:0] dispatch_valid,dispatch_ready;
   logic[WIDTH-1:0] admitted_dispatch_valid,backend_dispatch_ready;
+  logic token_stop;
   assign admitted_dispatch_valid=(admission_stop_o||ra_barrier)?'0:dispatch_valid;
   assign dispatch_ready=(admission_stop_o||ra_barrier)?'0:backend_dispatch_ready;
   assign dispatch_blocked_o=admission_stop_o&&(|dispatch_valid);
@@ -147,7 +148,7 @@ module cpu15_core #(
   assign recover_inclusive_o=service_redirect||ra_redirect||backend_inclusive;
   cpu15_replay_backend #(.WIDTH(WIDTH),.ENTRIES(ENTRIES),.INTEGER_REGS(INTEGER_REGS),.FP_REGS(FP_REGS),.BANKS(BANKS),.HART_ID(HART_ID),
     .VALUE_PREDICTOR_ENTRIES(VALUE_PREDICTOR_ENTRIES),.VALUE_PREDICTOR_THRESHOLD(VALUE_PREDICTOR_THRESHOLD)) backend(
-    .clk_i,.rst_ni(core_reset_no),.predictive_enable_i,
+    .clk_i,.rst_ni(core_reset_no),.token_stop_o(token_stop),.predictive_enable_i,
     .selective_context_ok_i(!irq_pending&&!ra_barrier&&!admission_stop_o),.prediction_o,.prediction_cancel_o,.prediction_debug_o,.fusion_enable_i,.single_step_i,
     .runahead_restore_i(ra_restore),.runahead_restore_x_i(ra_restore_x),.runahead_restore_f_i(ra_restore_f),
     .runahead_head_o(ra_head),.runahead_head_rd_o(ra_head_rd),.runahead_head_length_o(ra_head_length),.runahead_head_issued_o(ra_head_issued),
@@ -331,7 +332,10 @@ module cpu15_core #(
     end
   end
   cpu15_policy_warm_epoch_guard #(.MAX_TAGS(TRANSPORT_MAX_TAGS),.SLOTS(EXP_SLOTS+2)) guard(
-    .clk_i,.cold_rst_ni(rst_ni),.quiesce_i,.warm_reset_i,.occupied_i(occupied_o),.external_coherent_idle_i,
+    // Exhaustion stops admission and drains. It never requests a destructive
+    // reset. The platform observes admission_stop_o followed by quiescent_o.
+    .clk_i,.cold_rst_ni(rst_ni),.quiesce_i(quiesce_i||token_stop),
+    .warm_reset_i,.occupied_i(occupied_o),.external_coherent_idle_i,
     .admission_stop_o,.local_rst_no(core_reset_no),.quiescent_o,.reset_done_o(warm_reset_done_o),
     .core_req_valid_i(ra_bus_valid),.core_req_ready_o(ra_bus_ready),.core_req_i(ra_bus_request),
     .core_rsp_valid_o(ra_bus_response_valid),.core_rsp_ready_i(ra_bus_response_ready),.core_rsp_o(ra_bus_response),

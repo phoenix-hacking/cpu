@@ -1,0 +1,50 @@
+name: CPU15 standalone inherited execution
+on:
+  workflow_dispatch:
+  push:
+    branches: [cpu15-wave3-qualification]
+    paths:
+      - 'cores/cpu15/rtl/**'
+      - 'cores/cpu15/rtl.f'
+      - 'cores/cpu15/verification/graduation/inherited.py'
+      - '.github/workflows/cpu15-standalone-inherited.yml'
+permissions:
+  contents: read
+jobs:
+  original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        tier: [unit, backend-matrix, fusion-backend, fast, ablation-ftq2-pf0, ablation-ftq2-pf1, ablation-ftq8-pf0, ablation-ftq8-pf1, decode-ablation, context, capacity, smp, soc, uvm-width, uvm-p0, uvm-p1, uvm-p2, uvm-p3]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: sh tools/bootstrap-cpu14-wave3.sh
+      - name: Execute original programs and recheck the compressed outcomes
+        env:
+          TIER: ${{ matrix.tier }}
+        shell: bash
+        run: |
+          export PATH="$PWD/.tools/python/verilator/bin:$PATH"
+          runner=cores/cpu15/verification/graduation/inherited.py
+          args=("$TIER" --out build/standalone15 --jobs 3 --workers 3)
+          if [[ "$TIER" == uvm-p? ]]; then
+            args[0]=uvm
+            args+=(--profile "${TIER#uvm-p}")
+          fi
+          python3 "$runner" "${args[@]}"
+          python3 "$runner" "${args[@]}" --verify
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cpu15-standalone-${{ matrix.tier }}
+          path: |
+            build/standalone15/*/results.json.xz
+            build/standalone15/*/build.log
+          if-no-files-found: error

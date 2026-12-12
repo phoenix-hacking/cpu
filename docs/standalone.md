@@ -36,6 +36,8 @@ Use `+define+CPU_STANDALONE` for verification builds from this directory. It sel
 make flat-check
 make hardware-check CPU=12
 make boundary CPU=12
+make hardware-boundary CPU=14
+make csr-mutation CPU=11
 make isolated-uvm CPU=12 JOBS=2 UVM_WORKERS=2
 make isolated-fullcore-uvm CPU=14 JOBS=2 UVM_WORKERS=2
 make regress CPU=12
@@ -50,7 +52,7 @@ CPU14 has two distinct environments. Its native UVM campaign checks the six-wide
 The regular lint target checks the assertion-enabled sources with strict warnings. The hardware target also elaborates the `SYNTHESIS` view and checks for simulation-only constructs or unexpected loop forms. It allows unused signals and parameters in that view because verification taps can lose their consumers. All RTL instruction, operand and queue widths are finite. Fixed loops still describe replicated hardware. A count of loops cannot establish area, clock frequency or memory inference.
 
 * CPU10–14 advance the retirement queue with a sum and a single conditional subtraction. For a queue of depth D, the head is below D and retirement advances by at most D, so the sum is below 2D.
-* CPU12–14 reset validity on instruction words and clean data-cache lines. A first instruction fill initializes the authorization mask. A clean data fill supplies both address and data. An invalid entry cannot qualify as a hit.
+* CPU12–14 reset validity on instruction words. The single-array clean data cache in CPU12, CPU13 and the earlier CPU14 configurations resets only valid bits. The qualified CPU14 banked data array still clears complete lines. A first instruction fill initializes the authorization mask. A clean data fill supplies both address and data. An invalid entry cannot qualify as a hit.
 * The IRQ path chooses eligible machine-targeted interrupts before delegated supervisor interrupts. Writes through the supervisor pending alias preserve a hidden, nondelegated software pending bit. CSR set and clear operations use the stored external-interrupt bit for modification and include the external signal in the read result.
 
 ## Boundary regression
@@ -65,6 +67,12 @@ The regular lint target checks the assertion-enabled sources with strict warning
 | CPU8–14 | Stalled retirement with delayed memory responses |
 
 The direct CSR tests use an architectural model. The instruction-path tests also check fixed, independently specified expectations. They observe all retirement lanes and require exact instruction and case counts.
+
+## Store ordering and fault injection
+
+An accepted byte store invalidates a cache line before it can issue to lower memory. When an earlier response is stalled, the store keeps the next lower request slot. The regression holds the earlier response for one and eight cycles. For each hold it requires one write, two reads, preserved neighboring bytes, and a later correct hit. The original CPU11–13 cache failed the order check. The correction also applies to the earlier CPU14 configuration. The qualified CPU14 banked cache already had this ordering rule.
+
+The CSR mutation target compiles a temporary copy of the selected unit. It first demands the unchanged positive count. It then injects loss of a hidden supervisor pending bit, external interrupt latching, and reversed interrupt destination priority separately. The expected checker name, failure site and exit code must match. An unrelated simulator failure fails the target.
 
 ## Evidence scope
 

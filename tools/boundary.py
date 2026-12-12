@@ -39,6 +39,10 @@ def suites(n):
              f'INHERITED_CSR_PASS stage={n} cases={19*harts} events={127*harts} '
              f'requests=[1-9][0-9]* checks=[1-9][0-9]* seed={seed} max_delay={delay}$')
             for seed, delay in TIMINGS]
+        if n >= 11:
+            yield 'cpu11_cache_tb', [], [
+                ([f'+SEED={seed}'], f'CPU11_CACHE_PASS seed={seed} checks=[1-9][0-9]* ')
+                for seed in (1, 42, 257)]
         if n == 6:
             yield 'cpu06_quiesce_retry_tb', [], [
                 ([f'+SEED={seed}', f'+MAX_DELAY={delay}'],
@@ -53,6 +57,11 @@ def check(binary, cwd, args, pattern):
     matches = re.findall('^' + pattern + '.*$', run.stdout, re.M)
     if run.returncode or len(matches) != 1 or re.search(r'^%(Error|Fatal)', run.stdout, re.M):
         raise SystemExit(f'{binary} {args} failed to produce exactly one {pattern}\n{run.stdout}')
+    if pattern.startswith('CPU11_CACHE_PASS'):
+        holds = re.findall(r'^CPU11_CACHE_ORDER_CELL hold=(\d+) writes=1 reads=2 hit=1 checks=[1-9]\d*$',
+                           run.stdout, re.M)
+        if holds != ['1', '8']:
+            raise SystemExit(f'Cache ordering witnesses incomplete for {binary} {args}')
     print(matches[0], flush=True)
 
 
@@ -61,9 +70,13 @@ def main():
     parser.add_argument('--cpu', required=True, type=int, choices=range(1, 15))
     parser.add_argument('--verilator', default=os.environ.get('VERILATOR', 'verilator'))
     parser.add_argument('--jobs', type=int, default=2)
+    parser.add_argument('--hardware', action='store_true',
+                        help='Simulate synthesis-defined RTL with randomized initial storage')
     opts = parser.parse_args()
     stage = ROOT / 'cores' / f'cpu{opts.cpu:02}'
     output = ROOT / 'build' / stage.name / 'boundary'
+    if opts.hardware:
+        output = output / 'hardware'
     output.mkdir(parents=True, exist_ok=True)
     for top, extra, cases in suites(opts.cpu):
         with tempfile.TemporaryDirectory(dir=output) as work:
@@ -74,12 +87,18 @@ def main():
                        '-Wno-PINCONNECTEMPTY', '-Wno-DECLFILENAME',
                        '--top-module', top, '-f', 'rtl.f', *extra, f'tb/{top}.sv',
                        '--Mdir', work, '-o', 'sim']
+            if opts.hardware:
+                command += ['-DSYNTHESIS', '--x-initial', 'unique', '--x-assign', 'unique']
+            if opts.cpu >= 12:
+                command += ['--unroll-count', '4' if opts.cpu == 14 else '16']
             log = output / (top + ('-split' if '-GSPLIT=1' in extra else '') + '.log')
             with log.open('w') as stream:
                 build = subprocess.run(command, cwd=stage, stdout=stream, stderr=subprocess.STDOUT)
             if build.returncode:
                 raise SystemExit(f'Build failed. See {log}\n{log.read_text()[-2500:]}')
             for args, pattern in cases:
+                if opts.hardware:
+                    args = ['+verilator+rand+reset+2', '+verilator+seed+257', *args]
                 check(Path(work) / 'sim', stage, args, pattern)
 
 

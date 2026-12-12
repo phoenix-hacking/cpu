@@ -117,7 +117,7 @@ def simulate(n, whole, stage, work, jobs, workers, verilator, uvm):
     results.mkdir()
     command = [verilator, '--binary', '--timing', '--assert', '--coverage-user',
                '--output-split-cfuncs', '500', '--output-groups', '32', '--output-groups-size', '8388608',
-               '-j', str(jobs), '-MAKEFLAGS', 'OPT_FAST=-O0 OPT_SLOW=-O0',
+               '-j', str(jobs), '-MAKEFLAGS', ('OPT_FAST=-O1 OPT_SLOW=-O0' if whole or n == 13 else 'OPT_FAST=-O0 OPT_SLOW=-O0'),
                '-Wno-fatal', '-Wno-lint', '-Wno-style', '-Wno-TIMESCALEMOD',
                '+define+CPU_STANDALONE', '+define+UVM_NO_DPI', '+incdir+' + str(uvm),
                str(uvm / 'uvm_pkg.sv'), '-f', filename, '--top-module', top, '--Mdir', 'obj_dir', '-o', 'sim']

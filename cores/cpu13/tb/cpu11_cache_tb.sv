@@ -23,6 +23,9 @@ module cpu11_cache_tb #(parameter int ENTRIES=4,LINES=2,MSHRS=2);
   bit pending,lower_block,response_block,random_stalls=0;
   int delay,latency=9;data_req_t pending_req;data_rsp_t pending_rsp;
   bit last_accept;int unsigned seed=1,rng=1;
+  int ordering_cases;
+  bit ordering_watch,ordering_store_accepted,ordering_write_seen;
+  logic[63:0] ordering_store_token;
   function automatic int unsigned random_word();rng^=rng<<13;rng^=rng>>17;rng^=rng<<5;return rng;endfunction
   task automatic require(input bit condition,input string id,input string detail);
     checks++;if(!condition)$fatal(1,"%s cycle=%0d %s",id,cycles,detail);
@@ -41,6 +44,7 @@ module cpu11_cache_tb #(parameter int ENTRIES=4,LINES=2,MSHRS=2);
     if(last_accept)begin
       require(expected.exists(req.token)&&!expected[req.token].accepted,"CPU11_CACHE_REQUEST_OWNER","request lifetime");
       expected[req.token].accepted=1;accepted++;
+      if(ordering_watch&&req.token==ordering_store_token)ordering_store_accepted=1;
     end
     if(rsp_valid&&rsp_ready)begin
       require(expected.exists(rsp.token)&&expected[rsp.token].accepted,"CPU11_CACHE_RESPONSE_OWNER","response to unaccepted token");
@@ -57,6 +61,12 @@ module cpu11_cache_tb #(parameter int ENTRIES=4,LINES=2,MSHRS=2);
     if(mem_valid&&mem_ready)begin
       require(!pending,"CPU11_CACHE_LOWER_OWNER","overlapping lower transactions");
       observed=mem_req;
+      if(ordering_watch&&ordering_store_accepted&&!ordering_write_seen)begin
+        require(observed.request.kind==MEM_WRITE&&observed.request.addr==64'h80006001&&
+                observed.request.size==0&&observed.request.wstrb==8'h02&&observed.request.wdata==64'haa00,
+          "CPU11_CACHE_STORE_ORDER","accepted pending byte store must precede its new-generation read");
+        ordering_write_seen=1;
+      end
       require(!transport_seen.exists(observed.token),"CPU11_CACHE_TRANSPORT_REUSE","physical transport lifetime");
       transport_seen[observed.token]=generation;issue_generation[observed.token]=generation;
       pending=1;pending_req=observed;pending_rsp='0;pending_rsp.token=observed.token;pending_rsp.response.id=observed.request.id;
@@ -106,6 +116,44 @@ module cpu11_cache_tb #(parameter int ENTRIES=4,LINES=2,MSHRS=2);
     for(int i=0;i<ENTRIES;i++)live[i]='0;
     expected.delete();transport_seen.delete();issue_generation.delete();generation++;
     repeat(2)@(posedge clk);#1;rst_n=1;reset_cases++;tick();
+  endtask
+  task automatic held_response_store_order(input int hold_edges);
+    logic[63:0] holder,writer,reader,hit_reader,first_check,first_reads,first_writes,first_hits;
+    int attempts;
+    // A real older response occupies the output slot. The byte store is
+    // accepted and invalidates its line, then a new-generation miss arrives.
+    // That miss must not reach the lower provider before the retained store.
+    drain();for(int slot=0;slot<ENTRIES;slot++)live[slot]='0;
+    invalidate=1;tick();invalidate=0;
+    first_check=checks;first_reads=lower_reads;first_writes=lower_writes;first_hits=hits;
+    memory[64'h80006000>>3]=64'h8877665544332211;
+    memory[64'h80006040>>3]=64'h1020304050607080;
+    latency=3;response_block=1;ordering_watch=1;ordering_store_accepted=0;ordering_write_seen=0;ordering_store_token=0;
+    send(0,64'h80006040,64'h1020304050607080,0,0,holder);
+    attempts=0;
+    while(!rsp_valid)begin tick();attempts++;require(attempts<100,"CPU11_CACHE_ORDER_SETUP","older response becomes retained");end
+    require(rsp.token==holder&&!pending&&!expected[holder].done,
+      "CPU11_CACHE_ORDER_HELD","real older response occupies the only output slot");
+    add_request(1,64'h80006001,64'haa00,1,0,writer);
+    req.request.size=0;req.request.wstrb=8'h02;ordering_store_token=writer;
+    attempts=0;
+    do begin tick();attempts++;require(attempts<100,"CPU11_CACHE_ORDER_STORE","retained byte store is admitted");end while(!last_accept);
+    req_valid=0;
+    send(2,64'h80006000,64'h887766554433aa11,0,0,reader);
+    repeat(hold_edges)begin
+      tick();
+      require(ordering_store_accepted&&!ordering_write_seen&&!pending&&rsp_valid&&rsp.token==holder,
+        "CPU11_CACHE_ORDER_HOLD","response pressure retains both the store and the younger read");
+    end
+    response_block=0;await_done(holder);await_done(writer);await_done(reader);drain();
+    require(ordering_write_seen&&memory[64'h80006000>>3]==64'h887766554433aa11,
+      "CPU11_CACHE_ORDER_MEMORY","one accepted byte store preserves all unaffected bytes");
+    send(3,64'h80006000,64'h887766554433aa11,0,0,hit_reader);await_done(hit_reader);drain();
+    require(lower_reads-first_reads==2&&lower_writes-first_writes==1&&hits-first_hits==1,
+      "CPU11_CACHE_ORDER_CONSERVATION","two reads, one byte write and one later correct cache hit");
+    ordering_watch=0;kill(holder);kill(writer);kill(reader);kill(hit_reader);ordering_cases++;
+    $display("CPU11_CACHE_ORDER_CELL hold=%0d writes=%0d reads=%0d hit=%0d checks=%0d",
+      hold_edges,lower_writes-first_writes,lower_reads-first_reads,hits-first_hits,checks-first_check);
   endtask
   initial begin : campaign
     logic[63:0] a,b,c,d,old_misses,old_merges,old_reads,address;
@@ -171,6 +219,9 @@ module cpu11_cache_tb #(parameter int ENTRIES=4,LINES=2,MSHRS=2);
     end
     random_stalls=0;lower_block=1;send(0,64'h80003000,0,0,0,d);idle(3);reset_machine();
     lower_block=0;send(0,64'h80000100,64'h1122334455667788,0,0,a);await_done(a);drain();
+    held_response_store_order(1);
+    held_response_store_order(8);
+    require(ordering_cases==2,"CPU11_CACHE_ORDER_NONVACUOUS","both retained-response intervals executed");
     require(merge_cases>0&&hit_under_miss>0&&partial_kills>0&&generation_cases==8&&write_races==8&&held_cases>0&&pressure_cases>0&&error_cases>0&&reset_cases==2,"CPU11_CACHE_NONVACUOUS","every mandatory case executed");
     $display("CPU11_CACHE_PASS seed=%0d checks=%0d cycles=%0d accepted=%0d responses=%0d lower_reads=%0d lower_writes=%0d merge=%0d hit_under_miss=%0d partial_kill=%0d generations=%0d write_races=%0d held=%0d pressure=%0d errors=%0d resets=%0d",seed,checks,cycles,accepted,responses,lower_reads,lower_writes,merge_cases,hit_under_miss,partial_kills,generation_cases,write_races,held_cases,pressure_cases,error_cases,reset_cases);
     $finish;

@@ -39,6 +39,8 @@ help:
 	@echo 'make isolated-uvm CPU=6   Build from a detached folder and run the native UVM suite'
 	@echo 'make isolated-fullcore-uvm CPU=14   Exercise all four whole-core profiles'
 	@echo 'make hardware-check CPU=6   Elaborate the synthesis view and check loop bounds'
+	@echo 'make hardware-boundary CPU=14   Exercise synthesis-defined RTL with randomized initialization'
+	@echo 'make csr-mutation CPU=5  Reproduce three interrupt defects in a disposable RTL copy'
 	@echo 'make boundary CPU=6    Check architectural edge cases for one stage'
 	@echo 'make flat-check        Check standalone build inputs for CPU1 through CPU14'
 	@echo 'make regress-all        Run CPU1 through CPU14 regressions sequentially'
@@ -182,13 +184,20 @@ isolated-uvm isolated-fullcore-uvm: flat-check
 	python3 tools/standalone-uvm.py --cpu $(CPU_NUMBER) --jobs $(JOBS) --workers $(UVM_WORKERS) \
 		--verilator '$(VERILATOR)' --uvm-home '$(UVM_HOME)' $(if $(filter isolated-fullcore-uvm,$@),--full-core)
 
-.PHONY: flat-check boundary hardware-check
+.PHONY: flat-check boundary hardware-boundary hardware-check csr-mutation
 flat-check:
 	python3 tools/check-flat.py
 	python3 tools/test-portability.py
 
-boundary: guard
-	python3 tools/boundary.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)' --jobs $(JOBS)
+boundary hardware-boundary: guard
+	python3 tools/boundary.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)' --jobs $(JOBS) $(if $(filter hardware-boundary,$@),--hardware)
+
+csr-mutation: guard
+	python3 tools/check-csr-mutations.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)' --jobs $(JOBS)
+
+ifneq ($(filter 5 11,$(CPU_NUMBER)),)
+regress: csr-mutation
+endif
 
 hardware-check: guard
 	python3 tools/rtl-hardware.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)'

@@ -131,8 +131,17 @@ module cpu11_dcache #(parameter int ENTRIES=8,LINES=8,MSHRS=4)(
       end
     end
     if(!out_d&&!lower_valid_d)begin
-      if(bypass_valid_d&&!bypass_sent_d&&!response_valid_d)begin
-        lower_valid_d=1;lower_d=bypass_d;lower_d.token=next_d;next_d++;out_bypass_d=1;
+      if (bypass_valid_d && !bypass_sent_d) begin
+        // A store has already invalidated its line. Reserve the next lower
+        // request even when an older response prevents launching the store.
+        // Otherwise a younger miss can install pre-store data as current.
+        if (!response_valid_d) begin
+          lower_valid_d = 1'b1;
+          lower_d = bypass_d;
+          lower_d.token = next_d;
+          next_d = next_d + 64'd1;
+          out_bypass_d = 1'b1;
+        end
       end else begin
         selected=-1;
         for(int m=0;m<MSHRS;m++)if(miss_d[m].valid&&!miss_d[m].sent&&!miss_d[m].returned)

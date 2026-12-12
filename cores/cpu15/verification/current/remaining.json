@@ -73,9 +73,11 @@
         "policy-recovery",
         "evaluation",
         "default-core-integration/runahead-uvm",
-        "default-core-integration/runahead-uvm-four"
+        "default-core-integration/runahead-uvm-four",
+        "default-core-integration/explorer-poison-induction",
+        "default-core-integration/poison-branch-negative"
       ],
-      "progress": "Actual-engine poison products retain independent operand/depth checks. Policy-core recovery and workload evaluation add independent checkpoints, restored architectural state, real poison-dependent pointer behavior, and coherent visibility checks. The six-wide default-source release candidate additionally passes 12 native architectural UVM runahead/warm-reset cases over two seeds and 660 independent retirement checks. The passive observer sees poison propagate through a real ALU, pointer and load without issuing memory traffic for the poisoned address. The separately elaborated four-wide delta passes the same 12 cases, 660 more independently checked retirements and 48 physical writes.",
+      "progress": "Actual-engine poison products retain independent operand/depth checks. Policy-core recovery and workload evaluation add independent checkpoints, restored architectural state, real poison-dependent pointer behavior, and coherent visibility checks. The six-wide default-source release candidate additionally passes 12 native architectural UVM runahead/warm-reset cases over two seeds and 660 independent retirement checks. The passive observer sees poison propagate through a real ALU, pointer and load without issuing memory traffic for the poisoned address. The separately elaborated four-wide delta passes the same 12 cases, 660 more independently checked retirements and 48 physical writes. An exact engine/map projection proves poison propagates on every accepted link of an otherwise uninterrupted owned dependency chain, blocks its branch decision and prevents an offer using a captured poisoned address. A native six-wide exact-engine mutation that actually takes a poisoned branch triggers the unchanged independent pseudo-control checker in the first runahead case. Two non-runahead controls pass before that fault and the earlier nominal 64-case matrix is reused without rerun.",
       "remaining": "Extend the native architectural UVM treatment to remaining recovery/ownership populations. The finite two-width witness does not cover the full integrated product."
     },
     {
@@ -165,9 +167,10 @@
         "confidence",
         "policy-uvm",
         "policy-recovery",
-        "default-core-integration/policy-control-four"
+        "default-core-integration/policy-control-four",
+        "default-core-integration/predictor-domain-replacement"
       ],
-      "progress": "Machine-only retirement-gated enable/domain CSRs now have independent architectural UVM at both widths, the native confidence/collision matrix and actual recovery/reset qualification. Tests include six CSR forms, delayed retirement, U/S denial, MPRV classification, external caps, nonzero-domain runahead and real premature-write/wrong-domain/reset-state faults. Newly executed exact-candidate four-wide control and runahead policy scenarios pass both seeds: 20 privileged-control executions and six software/external runahead policy executions, 1,142 checked architectural records, all 26 and ten declared ordinary native coverage bins per appropriate run and no illegal hits. This supplies native four-wide evidence beyond the archived six-wide campaign and four-wide lint; it does not establish all policy interactions.",
+      "progress": "Machine-only retirement-gated enable/domain CSRs now have independent architectural UVM at both widths, the native confidence/collision matrix and actual recovery/reset qualification. Tests include six CSR forms, delayed retirement, U/S denial, MPRV classification, external caps, nonzero-domain runahead and real premature-write/wrong-domain/reset-state faults. Newly executed exact-candidate four-wide control and runahead policy scenarios pass both seeds: 20 privileged-control executions and six software/external runahead policy executions, 1,142 checked architectural records, all 26 and ten declared ordinary native coverage bins per appropriate run and no illegal hits. This supplies native four-wide evidence beyond the archived six-wide campaign and four-wide lint; it does not establish all policy interactions. At an arbitrarily colliding selected slot, exact predictor tag and replacement projection proves a different domain or PC cannot return the stored value, and a new-domain installation starts confidence at zero without inheriting old data. Formal controls permit functional eviction but not a cross-domain hit; no timing or occupancy isolation claim.",
       "remaining": "Complete remaining domain/enable/speculative-access collision and lifetime interactions across supported configurations, together with the cumulative inherited software/platform regression. Separate finite program products do not imply their full Cartesian composition."
     },
     {

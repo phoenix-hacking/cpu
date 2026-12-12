@@ -1,0 +1,20 @@
+{
+  "candidate": "6468285166334f80b05d4eead917baf05ac46f52",
+  "scope": "Functional selected-slot projection for full PC/domain tags, data and confidence. Collision may be arbitrary. No claim of timing or eviction isolation, complete OS context lifecycle, or proof of every architectural training caller.",
+  "source_sha256": {
+    "cores/cpu15/rtl/cpu15_value_predictor.sv": "602f6e6089ce64c381d245f19575eeeb254020e9fc6b66c6db25c36c2559d8c3",
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_core.sv": "3ea18b4a0054a5fa5cfff5025b89f8dfc3409dc6812dbfe2fa0ece1ebc03a424",
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_prediction_control.sv": "698caddab3fc7ea6ac1cedd26a0555abca62c99da67469b5f50e6c5c8be32835"
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "results": {
+    "selected-slot-with-different-domain-never-hits-or-discloses-value": "unsat",
+    "selected-slot-with-different-full-pc-never-hits": "unsat",
+    "different-domain-replacement-does-not-inherit-confidence-or-data": "unsat",
+    "disable-or-global-flush-blocks-training-and-hit": "unsat",
+    "squashed-or-unqualified-training-cannot-install": "unsat",
+    "removing-tag-check-would-allow-cross-domain-hit": "sat",
+    "authorized-new-domain-may-eject-another-domain-entry": "sat",
+    "same-tag-saturating-training-observable": "sat"
+  }
+}

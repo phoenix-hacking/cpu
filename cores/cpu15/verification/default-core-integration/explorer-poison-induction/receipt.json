@@ -1,0 +1,21 @@
+{
+  "candidate": "6468285166334f80b05d4eead917baf05ac46f52",
+  "scope": "Exact-source projection of operand poison recurrence, accepted owned destination, actual engine branch gate and captured-address prefetch gate. An arbitrarily long otherwise-uninterrupted dependent chain follows by repeated application. Fresh independent producer and allocation intentionally change history. This is not whole-core formal equivalence or every traffic/recovery combination.",
+  "source_sha256": {
+    "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_operand_map.sv": "e02b2dbee168ca16b447157501b28e221f8d56e7aa3d4f8022cb4d0510a0e070",
+    "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_engine.sv": "523fa6ff8836c2586e8fb1516f4560586b83c3f04e754c4c9996218999ee3878"
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "results": {
+    "every-used-unavailable-operand-poisons": "unsat",
+    "one-step-chain-preserves-poison-on-owned-destination": "unsat",
+    "same-cycle-destination-allocator-cannot-be-overwritten": "unsat",
+    "stale-owner-or-source-collision-cannot-be-read-as-valid": "unsat",
+    "poison-prevents-branch-and-address-side-effects": "unsat",
+    "captured-poisoned-address-cannot-offer-prefetch": "unsat",
+    "unused-invalid-operand-does-not-poison-independent-instruction": "sat",
+    "legitimate-reallocation-may-replace-prior-poison": "sat",
+    "dropped-second-poison-edge-control": "sat",
+    "removed-engine-branch-gate-control": "sat"
+  }
+}

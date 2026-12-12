@@ -13,6 +13,7 @@ make workloads CPU=16
 make restart-sweep CPU=16
 make context-sweep CPU=16
 make permute-sweep CPU=16
+make reduction-sweep CPU=16
 make banks-sweep CPU=16
 make traffic-sweep CPU=16
 make pressure-sweep CPU=16
@@ -34,6 +35,12 @@ that iteration. CPU16 uses it to advance the pointer and decrease the
 remaining element count. A reduction carries the running sum in v9[0].
 Compare the number of retirements and cycles with the scalar loop in
 [the results](validation.md#executable-workloads).
+
+For a program that combines gathers, slides and floating-point reductions,
+run `make reduction-sweep CPU=16`. The [three-point stencil](tb/cpu16_stencil_tb.sv)
+uses neighboring samples across block boundaries. Look at the last
+three samples of each precision. A downward slide must insert the next
+sample at the end of the active vector even when `vl` is short.
 
 Try `make restart-sweep CPU=16` to see what survives a fault. The
 [handler](tb/cpu16_restart_tb.sv) snapshots the destination before
@@ -81,8 +88,10 @@ Compare the [128-bit alignment datapath](rtl/cpu16_fp_lane.sv) with the
 [independent exact reference](tb/cpu16_fp_reference.sv). Follow the five
 exception bits from a live element through the completion token to
 `fflags` at retirement. A masked signaling NaN must leave those bits alone.
-The [coverage record](verification/fp/results.json) tracks both precisions,
-all five rounding modes and every implemented vector FP form.
+The [arithmetic coverage record](verification/fp/results.json) tracks
+both precisions and all five rounding modes. The [reduction results](validation.md#floating-point-reductions-and-permutations)
+show how accumulation order affects both the numeric result and the
+accrued exception flags.
 
 ## Why this machine exists
 

@@ -40,7 +40,9 @@ module cpu08_decode(
               uop_o.source_used=3'b001;
               uop_o.source_fp=3'b001;
             end
-          end else if (insn[14:12]==4) uop_o.source_used=3'b001;
+          end else if (insn[14:12]==4 ||
+                       (insn[14:12]==6 && insn[31:26] inside {6'h0e,6'h0f}))
+            uop_o.source_used=3'b001;
         end
       endcase
       if (csr_i.mstatus[10:9]==0) begin

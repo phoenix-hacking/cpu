@@ -22,10 +22,12 @@
    checker controls include masked exceptions and loss of flags at the
    scalar boundary. The [workload runs](validation.md#executable-workloads)
    compare scalar and vector checksums, exercise memory addressing and
-   check FP and compaction loops. The [supervisor test](tb/cpu16_context_tb.sv)
+   check FP and compaction loops. The [stencil](tb/cpu16_stencil_tb.sv)
+   combines 16-bit gathers, scalar inserts and four FP reductions.
+   The [supervisor test](tb/cpu16_context_tb.sv)
    saves and restores two vector contexts on one hart. The Wave 2 work
    above remains open. Graduation also
-   requires the remaining V profile including FP reductions, broader independent ISA comparisons,
+   requires the remaining V profile, broader independent ISA comparisons,
    inherited suites, Linux context switches, interference and performance
    experiments. The [requirements register](verification/requirements.json)
    tracks each obligation.

@@ -45,7 +45,8 @@ package cpu16_pkg;
 
   typedef enum logic [4:0] {
     INVALID, CONFIGURE, ADD, SUB, AND_OP, OR_OP, XOR_OP, MINU, MAXU,
-    GATHER, SLIDE_UP, SLIDE_DOWN, REDUCE, COMPRESS, LOAD, STORE, VECTOR_CSR, FLOAT_OP
+    GATHER, SLIDE_UP, SLIDE_DOWN, REDUCE, COMPRESS, LOAD, STORE, VECTOR_CSR, FLOAT_OP,
+    FP_REDUCE, GATHER16, SLIDE1_UP, SLIDE1_DOWN
   } op_t;
 
   typedef struct packed {
@@ -75,7 +76,7 @@ package cpu16_pkg;
   typedef struct packed {
     op_t op;
     logic [4:0] vd, vs1, vs2;
-    logic unmasked, scalar_src, immediate_src;
+    logic unmasked, scalar_src, immediate_src, fp_insert;
     logic [2:0] reduction_fn;
     logic [5:0] fp_fn;
     memory_t mem;

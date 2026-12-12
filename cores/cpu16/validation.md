@@ -2,8 +2,8 @@
 
 Wave 3 is underway alongside the remaining Wave 2 integration work.
 The record uses `wave` for the last completed milestone and `active_wave`
-for current work. Eight of twelve stage scenarios have source-bound
-checks for the [implemented profile](contract.md). Four scenarios and
+for current work. Nine of twelve stage scenarios have source-bound
+checks for the [implemented profile](contract.md). Three scenarios and
 the cumulative graduation gate remain open in the
 [requirements register](verification/requirements.json).
 
@@ -14,6 +14,7 @@ the cumulative graduation gate remain open in the
 | V004 | [Translated restart](verification/programs/restart.json) | 256 traps and retries plus 32 masked-out fault controls |
 | V005 | [Memory and peer traffic](verification/memory/traffic.json) | 26,880 standalone cases and 73 programs on each host width |
 | V006 | [Vector FP](verification/fp/results.json) | 11,378 operations per run, four runs |
+| V007 | [Integer](verification/permute/results.json) and [extended permutation and reduction tests](verification/reductions/results.json) | 24,192 + 31,200 trials per VLEN, two UVM runs and eight stencil runs |
 | V010 | [Reset](verification/reset/results.json) | 24 standalone cases and eight host warm resets |
 | V011 | [Shared-port contention](verification/memory/pressure.json) | 12 two-hart runs with all eight arbitration combinations per seed |
 | V012 | [Checker sensitivity](verification/standalone-results.json) | Twelve targeted mutations and trace comparisons |
@@ -60,6 +61,34 @@ execution saves 93 and 108 cycles. The reduction in retired instructions
 is much larger than the time saved. These short programs measure a
 particular implementation and provider. A throughput study would need
 longer streams, a broader sample of stalls and controlled memory traffic.
+
+### Three-point stencil
+
+The [stencil program](tb/cpu16_stencil_tb.sv) stores input in reversed
+blocks. It uses 16-bit gather indices to restore logical order. Upward
+and downward slides bring in the samples just outside each block.
+The program alternates integer and FP scalar registers as sources for
+these boundary values. The central sample and its two neighbors are
+added with zero padding at the ends of the 19-sample stream.
+
+Each block carries the two sums, minimum and maximum into the next
+block in four vector registers. Both precisions end with three active
+elements. Every run checks all 19 output stores and four summary stores
+against integer arithmetic on the original samples, as well as byte
+enables, guard words and retirement order. Three more reductions produce
+an inexact addition, a masked signaling NaN and an active signaling NaN.
+The scalar CSR read must see both NX and NV, giving `fflags = 0x11`.
+
+| Precision | Blocks | Retired instructions | Reductions including flag tests | Seed 1 cycles | Seed 42 cycles |
+|---|---:|---:|---:|---:|---:|
+| Binary32 | 3 | 89 | 15 | 2,920 | 2,964 |
+| Binary64 | 5 | 125 | 23 | 3,755 | 3,792 |
+
+The four- and six-wide hosts produced matching digests and cycle counts
+for each seed. These are eight additional [workload runs](verification/reductions/results.json)
+at VLEN 256 with two lanes. The program emits a fixed number of blocks
+for each precision. The earlier checksum programs exercise runtime
+strip mining.
 
 ## Supervisor context switching
 
@@ -276,8 +305,62 @@ above vl but below VLMAX, out-of-range indices and a scalar offset
 with its top bit set. At each geometry 19,584 legal operations and
 4,608 illegal controls passed. The [record](verification/permute/results.json)
 requires every bitmap bit and matching readback digests for one lane
-at VLEN 128 and four lanes at VLEN 256. V007 still needs ordered and
-unordered floating-point reductions and the remaining permutation forms.
+at VLEN 128 and four lanes at VLEN 256.
+
+## Floating-point reductions and permutations
+
+The [second V007 bench](tb/cpu16_reductions_tb.sv) checks all four
+same-width FP reductions, integer and FP single-element slides in both
+directions and the 16-bit-index gather. The [record](verification/reductions/results.json)
+requires identical full-destination readbacks and flag digests on one
+lane with two banks at VLEN 128 and four lanes with one bank at VLEN 256.
+
+Each geometry checks 312 groups covering capacities of eight and sixteen,
+element width, operation, rounding mode for reductions and register
+overlap. Each group has 100 bits for four masks, five data variants
+and five lengths. The lengths are zero, one, half capacity, one short
+of capacity and full. The masks are unmasked, empty, alternating and
+seeded random. The checker reads the full destination after each trial.
+For the 16-bit gather, index width stays fixed as the data width changes.
+Overlap controls check destination preservation after a trap.
+
+| Observation per VLEN | Count |
+|---|---:|
+| Trials including 2,800 reserved overlaps | 31,200 |
+| Additional encoding, alignment, rounding and restart controls | 32 |
+| Positive-length FP reductions with the empty mask | 4,800 |
+| Trials with nonzero FP flags | 5,819 |
+| Invalid / inexact / overflow occurrences | 3,557 / 2,747 / 709 |
+
+The flag counts overlap. The reference uses the [scalar exact accumulator](rtl/scalar/cpu05_fp_pkg.sv)
+to round each active step. The DUT uses its separate [vector FP lane](rtl/cpu16_fp_lane.sv).
+Both sum encodings select a left fold in this implementation. For example,
+start a binary32 sum at 2²⁶ and add 1 followed by −2²⁶ in RNE.
+The first addition rounds back to 2²⁶ and raises NX. The second gives zero.
+Reversing the additions yields one without NX. A mutation that exchanges
+the first two sources fails the flag check.
+
+The [UVM test](verification/reductions/cpu16_fold_uvm.sv) uses the stage
+sequencer, driver and passive monitor. A separate subscriber calculates
+expected results using small integers with exact FP encodings. It samples
+coverage after checking four destination stores. Each seed requires all
+288 native bins exactly once across nine operations, two precisions,
+four masks and four lengths. Each run issued 2,592 commands and checked
+1,152 stores. Seeds 1 and 42 observed 7,413 and 7,559 stalled cycles
+and 297 and 311 stale replies respectively. Both reported zero UVM
+errors and fatals.
+
+The [mutation runner](verification/reductions/mutate.py) compiles four
+isolated changes to index width, slide endpoint, reduction order and
+signaling-NaN handling. Eight more controls corrupt operands, readback
+or flags in the unit, workload and UVM tests. Each must trigger the
+expected first failure. The [offline tests](verification/reductions/test_archive.py)
+also reject missing bitmap bits, duplicate native bins, stale sources,
+wrong measurements and incorrect failures.
+
+V007 covers the specified gather, slide, compression and reduction
+families at the widths in the [contract](contract.md). Widening
+reductions and the full V extension remain outside this qualification.
 
 ## Masks, tail lengths and overlapping operands
 
@@ -488,15 +571,16 @@ make report CPU=16
 ```
 
 Use `make wave3 CPU=16` to refresh the program, memory, contention, bank,
-permutation, mask, FP and reset records. `make wave3-check CPU=16`
+permutation, reduction, mask, FP and reset records. `make wave3-check CPU=16`
 validates those records offline.
 Run the full regression to include the integrated arithmetic program,
 UVM, the integer sweep and the other ten mutations.
 
 The focused root targets are `make workloads CPU=16`,
 `make context-sweep CPU=16`, `make restart-sweep CPU=16`,
-`make banks-sweep CPU=16`, `make traffic-sweep CPU=16`, `make pressure-sweep CPU=16` and
-`make permute-sweep CPU=16`. The [program runner](verification/programs/run.py)
+`make banks-sweep CPU=16`, `make traffic-sweep CPU=16`, `make pressure-sweep CPU=16`,
+`make permute-sweep CPU=16` and `make reduction-sweep CPU=16`.
+The [program runner](verification/programs/run.py)
 checks the elaboration manifest and log timestamps at collection. The
 offline checks compare source hashes and require the full inventory of
 observed cases, including per-run totals.

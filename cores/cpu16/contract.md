@@ -16,8 +16,9 @@ enables VS and uses the instructions below.
 | Integer lanes | `vadd`, `vand`, `vor`, `vxor` in .vv, .vx and .vi forms. `vsub`, `vminu`, `vmaxu` in .vv and .vx forms. |
 | FP arithmetic | At SEW 32 or 64, `vfadd`, `vfsub`, `vfmul` in .vv and .vf forms, plus `vfrsub.vf`. |
 | Fused FP | `vfmadd`, `vfnmadd`, `vfmsub`, `vfnmsub`, `vfmacc`, `vfnmacc`, `vfmsac`, `vfnmsac` in .vv and .vf forms. |
-| Permutations | `vrgather.vv/vx/vi`, `vslideup.vx/vi`, `vslidedown.vx/vi`, `vcompress.vm`. |
-| Reductions | Same-width integer sum, AND, OR, XOR, unsigned and signed minimum and maximum. The initial value comes from vs1[0]. The destination is written once after the final element. |
+| Permutations | `vrgather.vv/vx/vi`, `vrgatherei16.vv`, `vslideup.vx/vi`, `vslidedown.vx/vi`, `vslide1up.vx`, `vslide1down.vx`, `vfslide1up.vf`, `vfslide1down.vf`, `vcompress.vm`. |
+| Integer reductions | Same-width sum, AND, OR, XOR, unsigned and signed minimum and maximum. |
+| FP reductions | Binary32 and binary64 `vfredosum.vs`, `vfredusum.vs`, `vfredmin.vs` and `vfredmax.vs`. |
 | Data memory | Unit stride, constant stride, ordered and unordered indexed loads and stores, one through eight fields. EEW 8/16/32/64. Unit-stride fault-only-first loads include segmented forms. |
 | State transfer | Packed mask loads and stores, whole-register loads with 8/16/32/64-bit elements and whole-register stores in groups of 1, 2, 4 or 8. |
 
@@ -48,6 +49,28 @@ row targeting an occupied bank defers that lane and all later lanes to
 the next beat. Reads are combinational with unrestricted ports. Reductions
 and compression process one source element per cycle. Masked, tail and
 prestart data stay undisturbed, including when agnostic results are legal.
+
+## Permutations and reductions
+
+The 16-bit gather uses unsigned indices with EMUL equal to
+LMUL × 16 / SEW. The decoder checks both register groups for alignment,
+rejects an index group larger than eight registers and forbids overlap
+between the destination and either source. Indices at or above VLMAX
+read zero. A single-element slide inserts the scalar at element zero
+for an upward slide or at `vl - 1` for a downward slide. Masking and
+`vstart` apply to the inserted element too. Upward slides forbid
+destination overlap with the data source. Downward slides permit it.
+FP slides transfer the scalar bits subject to NaN boxing.
+
+Reductions start with vs1[0], visit active elements in increasing
+index order and write vd[0] once at the end. CPU16 chooses the same
+deterministic order for both FP sum encodings. Each addition rounds at
+the selected precision and contributes exceptions to the instruction.
+The min/max operations choose a numeric operand over a NaN, canonicalize
+two NaNs, flag signaling NaNs and order negative zero below positive
+zero. With positive `vl` and an empty mask the raw seed is copied
+without arithmetic. Zero length leaves the entire destination untouched.
+Nonzero `vstart` traps on a reduction.
 
 ## Floating-point execution
 
@@ -125,7 +148,7 @@ drains accepted vector instructions through retirement, resets local
 state, then tests duplicate replies from the previous boot.
 
 Excluded operations include vector FP divide, square root, conversions,
-comparisons and reductions. Arithmetic widening or narrowing, speculative
+comparisons and widening reductions. Arithmetic widening or narrowing, speculative
 chaining, read-port arbitration, vector request coalescing and Linux
 qualification also remain open. The [verification plan](verification.md)
 tracks the remaining obligations. The bounded contention runs do not

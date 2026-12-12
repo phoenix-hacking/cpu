@@ -77,7 +77,24 @@ module cpu16_fp_lane (
     y = split(rhs,d);
     z = split(old_vd,d);
     case (fn)
-      6'h00,6'h02,6'h27: begin
+      6'h05,6'h07: begin
+        // FMIN/FMAX select a number over a NaN. Flipping the sign
+        // bit for positives and complementing negatives orders -0 below +0.
+        logic [63:0] a_key, b_key;
+        a_key = (x.sign ? ~vs2 : vs2 ^ sign_mask);
+        b_key = (y.sign ? ~rhs : rhs ^ sign_mask);
+        if (!d) begin
+          a_key[63:32] = 0;
+          b_key[63:32] = 0;
+        end
+        r.flags[4] = x.snan || y.snan;
+        if (x.nan && y.nan) r.bits = qnan;
+        else if (x.nan) r.bits = rhs;
+        else if (y.nan) r.bits = vs2;
+        else r.bits = ((a_key < b_key) ^ fn[1]) ? vs2 : rhs;
+        return r;
+      end
+      6'h00,6'h01,6'h02,6'h03,6'h27: begin
         y = split(one,d);
         z = split(rhs,d);
         x.sign ^= fn == 6'h27;

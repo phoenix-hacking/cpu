@@ -36,7 +36,7 @@ module cpu16_core #(
   logic [63:0] csr_old;
   logic [INDEX_BITS-1:0] csr_new, csr_operand;
   logic csr_write;
-  logic memory_op, floating;
+  logic memory_op, floating, fp_reducing;
   logic [2:0] frm_q;
   logic [63:0] fp_data;
   logic [4:0] fp_flags;
@@ -67,7 +67,8 @@ module cpu16_core #(
   assign vstart_o = start_q;
   assign size = type_q[4:3];
   assign floating = op_q.op == FLOAT_OP;
-  assign reducing = op_q.op == REDUCE;
+  assign fp_reducing = op_q.op == FP_REDUCE;
+  assign reducing = op_q.op == REDUCE || fp_reducing;
   assign compressing = op_q.op == COMPRESS;
   assign memory_op = op_q.op == LOAD || op_q.op == STORE;
   assign last = index_q + 16'd1 >= (memory_op ? op_q.mem.length : vl_q);
@@ -125,6 +126,7 @@ module cpu16_core #(
     always_comb begin : select_operands
       logic [15:0] idx;
       logic [63:0] offset, src;
+      logic insert;
       idx = index_q + 16'(p);
       lane_enable[p] = idx < vl_q && (op_q.unmasked || mask_bit(INDEX_BITS'(idx)));
       offset = op_q.immediate_src ? 64'(op_q.vs1) : rs1_q;
@@ -132,7 +134,17 @@ module cpu16_core #(
       if (op_q.scalar_src) right[p] = rs1_q & width_mask(size);
       if (op_q.immediate_src) right[p] = {{59{op_q.vs1[4]}},op_q.vs1} & width_mask(size);
       src = 64'(idx);
+      insert = 0;
       case (op_q.op)
+        GATHER16: src = read_element(op_q.vs1,idx,1);
+        SLIDE1_UP: begin
+          insert = idx == 0;
+          src = 64'(idx) - 1;
+        end
+        SLIDE1_DOWN: begin
+          insert = idx + 1'b1 == vl_q;
+          src = 64'(idx) + 1;
+        end
         GATHER: src = op_q.scalar_src || op_q.immediate_src ? offset : right[p];
         SLIDE_UP: begin
           if (64'(idx) < offset) lane_enable[p] = 0;
@@ -142,6 +154,10 @@ module cpu16_core #(
         default: ;
       endcase
       left[p] = src < 64'(max_q) ? read_element(op_q.vs2,src[15:0],size) : '0;
+      if (insert) begin
+        left[p] = rs1_q & width_mask(size);
+        if (op_q.fp_insert && size == 2 && !(&rs1_q[63:32])) left[p] = 64'h7fc00000;
+      end
     end
     cpu16_lane arithmetic (
       .op_i(op_q.op), .left_i(left[p]), .right_i(right[p]), .result_o(result[p])
@@ -151,7 +167,8 @@ module cpu16_core #(
   // its bank write so both accumulator and multiplicand aliases are legal.
   cpu16_fp_lane fp (
     .fn_i(op_q.fp_fn), .double_i(size[0]), .scalar_i(op_q.scalar_src), .frm_i(frm_q),
-    .vs2_i(left[0]), .vs1_i(op_q.scalar_src ? rs1_q : right[0]),
+    .vs2_i(left[0]),
+    .vs1_i(fp_reducing ? accumulator_q : op_q.scalar_src ? rs1_q : right[0]),
     .vd_i(read_element(op_q.vd,index_q,size)), .data_o(fp_data), .flags_o(fp_flags)
   );
 
@@ -160,7 +177,10 @@ module cpu16_core #(
     // Flipping the SEW sign bit maps signed order to unsigned order.
     bias = op_q.reduction_fn[0] ? (64'd1 << ((8 << size)-1)) : 0;
     sum = accumulator_q;
-    if (lane_enable[0]) begin
+    // Both FP sum encodings use a deterministic left fold. Only active
+    // elements enter the fold. The seed stays bit-exact for an empty mask.
+    if (lane_enable[0] && fp_reducing) sum = fp_data;
+    else if (lane_enable[0]) begin
       case (op_q.reduction_fn)
         0: sum = accumulator_q + left[0];
         1: sum = accumulator_q & left[0];
@@ -300,7 +320,8 @@ module cpu16_core #(
           field_q <= 0;
           done_q <= '{epoch:cmd_i.epoch, tag:cmd_i.tag, pc:cmd_i.pc, default:'0};
           state_q <= FINISH;
-          case (incoming.op == FLOAT_OP && cmd_i.frm > 4 ? INVALID : incoming.op)
+          case (((incoming.op inside {FLOAT_OP,FP_REDUCE}) || incoming.fp_insert)
+                && cmd_i.frm > 4 ? INVALID : incoming.op)
             INVALID: begin
               done_q.trap <= 1;
               done_q.cause <= 2;
@@ -341,6 +362,7 @@ module cpu16_core #(
         end
         COMPUTE: begin
           if (floating && lane_enable[0]) done_q.fflags <= done_q.fflags | fp_flags;
+          if (fp_reducing && lane_enable[0]) done_q.fflags <= done_q.fflags | fp_flags;
           if (reducing) accumulator_q <= sum;
           if (compressing && selected) packed_count_q <= packed_count_q + 1'b1;
           if (index_q + advance >= vl_q) begin

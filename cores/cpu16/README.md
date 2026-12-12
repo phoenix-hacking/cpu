@@ -1,13 +1,15 @@
 # CPU16 — RVV vector processor
 
-**The integer vector unit now runs on a local four- or six-wide out-of-order
-host.** The [integrated file list](ooo.f) includes the complete scalar RTL
+**CPU16 runs integer and floating-point vector instructions on a local
+four- or six-wide out-of-order host.** The [integrated file list](ooo.f) includes the complete scalar RTL
 in this directory. The [unit file list](rtl.f) is a smaller build for
 datapath experiments and UVM. Both implement the same [subset](contract.md).
 See [validation](validation.md) and [remaining work](wave-plan.md).
 
 ```sh
 make bootstrap
+make wave3-check CPU=16
+make wave3 CPU=16 JOBS=2
 make test CPU=16 SEED=42
 make uvm CPU=16 SEED=1
 make -C cores/cpu16 ooo-regress
@@ -33,6 +35,22 @@ Its trap handler reads `vstart`, installs the missing mapping, executes
 rejects a store once. Check the external transfers and the scalar loads
 afterward to see which elements survived both retries. Use
 `make -C cores/cpu16 ooo-test WIDTH=4 SEED=42` for a single run.
+
+## Follow a floating-point result
+
+Try `make -C cores/cpu16 fp-test SEED=42`. The [FP test](tb/cpu16_fp_tb.sv)
+loads vectors, sets the mask and restart index, then reads results through
+vector stores. Look for case 16 of `vfmacc.vv`. For binary32, choose
+`u = 2^-23`. The product of `1 + u` and `1 - u` rounds to one in RNE.
+A separate subtraction of one would therefore give zero. A fused operation
+keeps the full product until after the subtraction and returns `-2^-46`.
+
+Compare the [128-bit alignment datapath](rtl/cpu16_fp_lane.sv) with the
+[independent exact reference](tb/cpu16_fp_reference.sv). Follow the five
+exception bits from a live element through the completion token to
+`fflags` at retirement. A masked signaling NaN must leave those bits alone.
+The [coverage record](verification/fp/results.json) tracks both precisions,
+all five rounding modes and every implemented vector FP form.
 
 ## Why this machine exists
 
@@ -60,7 +78,7 @@ Add `vlsu` with unit-stride accesses first, then strided and indexed memory. Coa
 
 FP operations inherit F/D rounding and accrued-flag semantics. An FMA has one final rounding; a separately rounded multiply plus add is a different operation. Define the permitted order for each reduction, including ordered versus unordered variants. Do not silently enable flush-to-zero to match an x86 benchmark. Agner Fog's SIMD chapters are useful evidence about physical widths and cross-lane costs, not a substitute for RVV semantics.
 
-Linux support now includes vector discovery, full vector context save/restore, `vtype`, `vl`, `vstart`, and required status controls. A user process cannot observe the previous process's vector state. Compiler-generated binaries are workloads; hardware and verification/reference components remain SystemVerilog.
+Linux qualification still requires vector discovery, full vector context save/restore, `vtype`, `vl`, `vstart`, and required status controls. A user process cannot observe the previous process's vector state. Compiler-generated binaries are workloads; hardware and verification/reference components remain SystemVerilog.
 
 ## Measure and demonstrate mastery
 

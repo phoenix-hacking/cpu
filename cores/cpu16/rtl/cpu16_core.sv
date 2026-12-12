@@ -36,7 +36,10 @@ module cpu16_core #(
   logic [63:0] csr_old;
   logic [INDEX_BITS-1:0] csr_new, csr_operand;
   logic csr_write;
-  logic memory_op;
+  logic memory_op, floating;
+  logic [2:0] frm_q;
+  logic [63:0] fp_data;
+  logic [4:0] fp_flags;
   localparam int ROWS = WORDS/WRITE_BANKS;
   localparam int BANK_BITS = WRITE_BANKS > 1 ? $clog2(WRITE_BANKS) : 1;
   localparam int ROW_BITS = $clog2(ROWS);
@@ -63,6 +66,7 @@ module cpu16_core #(
   assign vl_o = vl_q;
   assign vstart_o = start_q;
   assign size = type_q[4:3];
+  assign floating = op_q.op == FLOAT_OP;
   assign reducing = op_q.op == REDUCE;
   assign compressing = op_q.op == COMPRESS;
   assign memory_op = op_q.op == LOAD || op_q.op == STORE;
@@ -143,6 +147,14 @@ module cpu16_core #(
       .op_i(op_q.op), .left_i(left[p]), .right_i(right[p]), .result_o(result[p])
     );
   end
+  // FP is issued one element at a time. Read the old destination before
+  // its bank write so both accumulator and multiplicand aliases are legal.
+  cpu16_fp_lane fp (
+    .fn_i(op_q.fp_fn), .double_i(size[0]), .scalar_i(op_q.scalar_src), .frm_i(frm_q),
+    .vs2_i(left[0]), .vs1_i(op_q.scalar_src ? rs1_q : right[0]),
+    .vd_i(read_element(op_q.vd,index_q,size)), .data_o(fp_data), .flags_o(fp_flags)
+  );
+
   always_comb begin : reduction_step
     logic [63:0] bias;
     // Flipping the SEW sign bit maps signed order to unsigned order.
@@ -190,6 +202,11 @@ module cpu16_core #(
       write_data[p] = result[p];
       write_index[p] = index_q + 16'(p);
     end
+    if (state_q == COMPUTE && floating) begin
+      write_enable = '0;
+      write_enable[0] = lane_enable[0];
+      write_data[0] = fp_data;
+    end
     if (state_q == COMPUTE && compressing && selected) begin
       write_enable[0] = 1;
       write_index[0] = packed_count_q;
@@ -212,7 +229,7 @@ module cpu16_core #(
   always_comb begin : schedule_writes
     logic blocked;
     blocked = 0;
-    advance = reducing || compressing ? 16'd1 : 16'(LANES);
+    advance = reducing || compressing || floating ? 16'd1 : 16'(LANES);
     for (int k=0; k<WRITE_BANKS; k++) begin
       bank_mask[k] = 0;
       bank_row[k] = 0;
@@ -261,6 +278,7 @@ module cpu16_core #(
       vl_q <= 0;
       type_q <= 64'h8000_0000_0000_0000;
       start_q <= 0;
+      frm_q <= 0;
       rs1_q <= 0;
       rs2_q <= 0;
       op_q <= '0;
@@ -272,6 +290,7 @@ module cpu16_core #(
     end else begin
       case (state_q)
         IDLE: if (cmd_valid_i) begin
+          frm_q <= cmd_i.frm;
           rs1_q <= cmd_i.rs1;
           rs2_q <= cmd_i.rs2;
           op_q <= incoming;
@@ -281,7 +300,7 @@ module cpu16_core #(
           field_q <= 0;
           done_q <= '{epoch:cmd_i.epoch, tag:cmd_i.tag, pc:cmd_i.pc, default:'0};
           state_q <= FINISH;
-          case (incoming.op)
+          case (incoming.op == FLOAT_OP && cmd_i.frm > 4 ? INVALID : incoming.op)
             INVALID: begin
               done_q.trap <= 1;
               done_q.cause <= 2;
@@ -321,6 +340,7 @@ module cpu16_core #(
           endcase
         end
         COMPUTE: begin
+          if (floating && lane_enable[0]) done_q.fflags <= done_q.fflags | fp_flags;
           if (reducing) accumulator_q <= sum;
           if (compressing && selected) packed_count_q <= packed_count_q + 1'b1;
           if (index_q + advance >= vl_q) begin

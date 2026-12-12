@@ -1,14 +1,17 @@
 # CPU16 verification plan
 
-**Partial suite.** See the [standalone results](validation.md) and [execution contract](contract.md). The following table defines the full graduation requirements, including inherited suites. CPU16-V001 is checked for the declared ELEN and VLENs. Its
-[deterministic decoder audit](tb/cpu16_geometry_tb.sv) and
-[interaction record](verification/configuration-results.json) cover both
-supported and rejected shapes. The other rows remain open at full scope.
+**Partial suite.** See the [standalone results](validation.md) and [execution contract](contract.md). The following table defines the full graduation requirements, including inherited suites. Five rows are checked within the [implemented profile](contract.md).
+The [decoder census](verification/configuration-results.json) covers V001.
+The [mask sweep](verification/masks/results.json) covers V002 and the
+[FP differential tests](verification/fp/results.json) cover V006.
+The [reset record](verification/reset/results.json) covers V010.
+The [mutation and trace record](verification/standalone-results.json)
+covers V012. The other seven stage scenarios and graduation remain open.
 Use `make report CPU=16` to verify the evidence and list the remaining count.
 
 ## Environment and observation
 
-Add vector instruction, vector-register observation, lane, and vector-memory agents to CPU15. The SV reference operates on architectural elements and prescribed numeric semantics, independently of DUT lane scheduling or banking.
+The integrated target uses the scalar backend in this directory. The standalone benches observe command acceptance, memory transfers and completions. Further integration needs lane and vector-register monitors alongside scalar retirement. The SV reference operates on architectural elements and prescribed numeric semantics, independently of DUT lane scheduling or banking.
 
 A legality model derives register groups, EEW/EMUL, SEW/LMUL and mask/tail rules from the pinned V specification. Maintain per-instruction and per-element identities; compare only defined results and validate agnostic results against the legal outcome set.
 

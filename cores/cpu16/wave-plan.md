@@ -7,12 +7,17 @@
    [out-of-order build](ooo.f) runs a mixed program on the local four- and
    six-wide host. The shared translation, PMP, trap and CSR paths now handle
    vector operations. The [execution contract](contract.md) includes the
-   memory modes, fractional groups and write-bank arbitration. The next
-   integration work is to exercise active scalar replay, warm reset, snoops
-   and competing translation traffic, then add read-port limits and safe
+   memory modes, fractional groups and write-bank arbitration. The
+   [reset tests](tb/cpu16_warm_tb.sv) now cover outstanding loads and stores.
+   Remaining work includes active scalar replay, snoops,
+   competing translations, read-port limits and safe
    producer-to-consumer forwarding.
-3. **Architectural qualification** requires the remaining selected V
-   instructions, FP results and accrued flags, independent ISA differential
-   testing, inherited suites, Linux context switches and performance
-   experiments. The [stage requirements](verification.md) remain the
-   graduation gate. See [measured results](validation.md) for current scope.
+3. **Architectural qualification is in progress.** The arithmetic
+   [tests](validation.md) exercise mask policy, destination aliasing,
+   binary32 and binary64 results, single rounding and sticky flags. The
+   checker controls include masked exceptions and loss of flags at the
+   scalar boundary. The Wave 2 work above remains open. Graduation also
+   requires the remaining V profile, broader independent ISA comparisons,
+   inherited suites, Linux context switches, interference and performance
+   experiments. The [requirements register](verification/requirements.json)
+   tracks each obligation.

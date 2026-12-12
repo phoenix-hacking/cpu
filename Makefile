@@ -61,6 +61,7 @@ help:
 	@echo 'make wave3 CPU=14       Run finite prediction/reset, UVM and formal qualification'
 	@echo 'make coverage CPU=2     Merge successful UVM coverage and annotate source'
 	@echo 'make report CPU=2       Record checked results and source/log hashes'
+	@echo 'make wave3 CPU=16       Check masks, FP, resets and FP checker mutations'
 	@echo 'make plan CPU=16        Read that CPU verification suite specification'
 	@echo 'make curriculum-check  Check all 28 lessons and verification plans'
 	@echo 'make coverage-audit     Audit every unique CPU requirement and open interaction'
@@ -114,8 +115,21 @@ cpu15-extended-report:
 boundary:
 	$(STAGE_MAKE) store-guard rob-proof local-fallback
 else
-.PHONY: cpu16-configuration-report
-report: cpu16-configuration-report
+.PHONY: cpu16-configuration-report wave3 wave3-check mask-sweep reset-sweep
+reset-sweep:
+	python3 cores/cpu16/verification/reset/run.py run --verilator '$(VERILATOR)' --jobs $(JOBS)
+mask-sweep:
+	python3 cores/cpu16/verification/masks/run.py run --verilator '$(VERILATOR)' --jobs $(JOBS)
+regress: mask-sweep reset-sweep
+wave3: mask-sweep reset-sweep
+	$(STAGE_MAKE) wave3
+wave3-check:
+	python3 cores/cpu16/verification/reset/run.py validate
+	python3 cores/cpu16/verification/reset/test_archive.py
+	python3 cores/cpu16/verification/masks/run.py validate
+	python3 cores/cpu16/verification/masks/test_archive.py
+	$(STAGE_MAKE) wave3-check
+report: cpu16-configuration-report wave3-check
 cpu16-configuration-report:
 	python3 cores/cpu16/verification/configuration.py
 	python3 cores/cpu16/verification/test_archive.py

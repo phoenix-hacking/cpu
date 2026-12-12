@@ -19,7 +19,8 @@ NEGATIVES = {'mask': 'CPU16_ELEMENT_INDEX', 'element': 'CPU16_ELEMENT_INDEX',
              'restart': 'CPU16_RESTART_INDEX', 'masked-add': 'CPU16_STORE_DATA',
              'epoch': 'CPU16_STALE_OWNER', 'field': 'CPU16_SEGMENT_FIELD',
              'field-owner': 'CPU16_STALE_OWNER', 'trim': 'CPU16_CONFIGURATION',
-             'pack': 'CPU16_STORE_DATA', 'bank': 'CPU16_STORE_DATA'}
+             'pack': 'CPU16_STORE_DATA', 'bank': 'CPU16_STORE_DATA',
+             'fp-mask': 'CPU16_FP_FLAGS', 'fp-host': 'CPU16_HOST_FP_FLAGS'}
 
 
 # Check each solver answer by name, including satisfiable control cases.
@@ -71,6 +72,8 @@ def inputs(stage):
     else:
         files.update((stage / 'verification').glob('*.py'))
         files.add(stage / 'tb/cpu16_ooo_tb.sv')
+        files.add(stage / 'verification/fp/run.py')
+        files.add(stage / 'verification/fp/results.json')
     return {p.relative_to(ROOT).as_posix(): hash_file(p) for p in sorted(files)}
 
 
@@ -105,7 +108,44 @@ def inventory(cpu):
             yield f'ooo-{width}-256-2', 'ooo'
 
 
-def collect(stage, cpu, verilator):
+def check_build(stage, folder, profile):
+    """Reject RTL changed during a build, even if the executable is newer.
+
+    The pinned Verilator writes the input sizes and modification timestamps
+    at elaboration. This local check complements the archived SHA-256 hashes.
+    It runs only while collecting logs, never on a fresh checkout.
+    """
+    tier = 'fast' if profile == 'hardware' else profile
+    sources = {tier + '.f', *(stage / (tier + '.f')).read_text().splitlines()}
+    if tier == 'ooo':
+        sources.add('tb/cpu16_ooo_tb.sv')
+    manifests = list(folder.glob('*__verFiles.dat'))
+    require(len(manifests) == 1, f'Missing or ambiguous elaboration record {folder}')
+    stamps = {}
+    lines = manifests[0].read_text().splitlines()
+    for line in lines:
+        if line.startswith('S '):
+            fields = line.split(maxsplit=7)
+            name = line.split('"')[-2]
+            stamps[name] = int(fields[1]), int(fields[5])*10**9 + int(fields[6])
+    for name in sources:
+        stat = (stage / name).stat()
+        require(stamps.get(name) == (stat.st_size, stat.st_mtime_ns),
+                f'Rebuild {folder} from current {name}')
+    command = next((line[3:-1].split() for line in lines if line.startswith('C "')), [])
+    require('--assert' in command and ('-DSYNTHESIS' in command) == (profile == 'hardware'),
+            f'Unexpected simulator view {folder}')
+    if tier == 'uvm':
+        require({'-GVLEN=256', '-GLANES=2', '-GWRITE_BANKS=2', '--coverage-user'} <= set(command),
+                f'Incorrect UVM build {folder}')
+    binary = (folder / 'sim').stat().st_mtime_ns
+    for seed in SEEDS:
+        for suffix in (('log', 'dat') if tier == 'uvm' else ('log',)):
+            log = folder / f'seed-{seed}.{suffix}'
+            require(log.stat().st_mtime_ns >= binary, f'Rerun {log} with current simulator')
+
+
+def collect(stage, cpu, verilator, uvm_dir=None):
     obj = stage / 'obj_dir'
     data = dict(cpu=cpu, wave=2 if cpu == 15 else 1, status='pass',
                 stage_graduation='open', verification_closure='not_claimed',
@@ -113,8 +153,11 @@ def collect(stage, cpu, verilator):
                 scope='Standalone file lists only. Selected log lines, counters and source digests.',
                 source_hashes=inputs(stage), runs={})
     for folder, profile in inventory(cpu):
+        build = uvm_dir if profile == 'uvm' and uvm_dir else obj / folder
+        if cpu == 16:
+            check_build(stage, build, profile)
         for seed in SEEDS:
-            prefix = obj / folder / f'seed-{seed}'
+            prefix = build / f'seed-{seed}'
             text = prefix.with_suffix('.log').read_text()
             require('%Fatal' not in text and '%Error' not in text and 'Verilog $finish' in text,
                     f'Failed or incomplete run {prefix}')
@@ -133,14 +176,44 @@ def collect(stage, cpu, verilator):
                                for k in ('rob', 'store-guard')}
     else:
         # The curriculum's wave field denotes the last fully completed wave.
-        data['active_wave'] = 2
-        data['scope'] = 'Standalone vector engine and local out-of-order integration. Wave 2 remains in progress.'
+        data['active_wave'] = 3
+        data['scope'] = 'Vector engine, host and FP retirement. Waves 2 and 3 remain in progress.'
         data['mutations'] = {}
         for key in NEGATIVES:
             lines = (obj / f'mutation-{key}.log').read_text().splitlines()
-            require(not any('CPU16_PASS ' in s for s in lines), f'Negative passed {key}')
+            require(not any(re.match(r'CPU16_(FP_|OOO_)?PASS ', s) for s in lines), f'Negative passed {key}')
             data['mutations'][key] = next(s for s in lines if '%Fatal' in s or '%Error' in s)
+        data['cells'] = mutation_cells(stage, data)
+        data['defined'] = len(data['cells'])
+        data['unhit'] = []
     return data
+
+
+def mutation_cells(stage, data):
+    # Compare checked metrics per seed at fixed VLEN. The FP program uses
+    # only four elements and can also be compared across VLENs.
+    fp = json.loads((stage / 'verification/fp/results.json').read_text())
+    cells = {}
+    for name, checker in NEGATIVES.items():
+        message = data['mutations'][name]
+        require(re.search(rf'\b{checker}\b', message), 'Wrong negative ' + name)
+        if name in ('fp-mask', 'fp-host'):
+            require(fp['mutations'][name] == message, 'FP checker mismatch')
+        cells['negative/' + name] = 1
+    for length in (128, 256):
+        for seed in SEEDS:
+            logs = [row['summary'][0] for name, row in data['runs'].items()
+                    if name.startswith(f'{length}-') and name.endswith(f'/fast/{seed}')]
+            require(len(logs) == (3 if length == 128 else 5) and
+                    len({re.sub(r' cycles=\d+', '', line) for line in logs}) == 1,
+                    'Lane trace disagreement')
+            cells[f'trace/vlen{length}/seed{seed}'] = len(logs)
+    for seed in SEEDS:
+        logs = [row['summary'] for name, row in fp['runs'].items() if name.endswith(f'/{seed}')]
+        require(len(logs) == 2 and len({line.partition(' checks=')[2] for line in logs}) == 1
+                and all('digest=' in line for line in logs), 'FP trace disagreement')
+        cells[f'trace/fp/seed{seed}'] = len(logs)
+    return cells
 
 
 def verify(stage, cpu, data):
@@ -178,8 +251,8 @@ def verify(stage, cpu, data):
             elif profile == 'ooo':
                 width = folder.split('-')[1]
                 require(len(row['summary']) == 1 and re.fullmatch(
-                    rf'CPU16_OOO_PASS width={width} seed={seed} records=50 traps=3 loads=8 '
-                    r'store_attempts=9 requests=\d+ cycles=\d+', log), name)
+                    rf'CPU16_OOO_PASS width={width} seed={seed} records=76 traps=4 loads=8 '
+                    r'store_attempts=9 fp=2 fp_stores=2 requests=\d+ cycles=\d+', log), name)
             else:
                 require(log.count('CPU16_UVM_PASS' if profile == 'uvm' else 'CPU16_PASS ') == 1, name)
                 geometry = folder.removeprefix('hardware-').split('/')[0].split('-')
@@ -202,7 +275,7 @@ def verify(stage, cpu, data):
                 signature = re.sub(r' cycles=\d+', '', record)
                 require(traces.setdefault(token, signature)==signature, name + ' architectural mismatch')
     if cpu == 16:
-        require(data.get('active_wave') == 2, 'Incorrect integration milestone')
+        require(data.get('active_wave') == 3, 'Incorrect integration milestone')
         for seed in SEEDS:
             for length in (128, 256):
                 values = [cycles[length, seed, lanes, 2] for lanes in (1, 2, 4)]
@@ -210,8 +283,9 @@ def verify(stage, cpu, data):
             values = [cycles[256, seed, 4, banks] for banks in (1, 2, 4)]
             require(values[0] > values[1] > values[2], 'Write bank sweep')
         require(set(data['mutations'])==set(NEGATIVES), 'Missing mutation')
-        for k, target in NEGATIVES.items():
-            require(target in data['mutations'][k], 'Wrong negative ' + k)
+        expected = mutation_cells(stage, data)
+        require(data['cells'] == expected and data['defined'] == len(expected)
+                and data['unhit'] == [], 'Mutation and trace coverage')
     else:
         proofs = data['projections']
         rob = proofs['rob']
@@ -230,10 +304,14 @@ if __name__ == '__main__':
     parser.add_argument('cpu', type=int, choices=(15, 16))
     parser.add_argument('--record', action='store_true')
     parser.add_argument('--verilator', default='verilator')
+    parser.add_argument('--uvm-dir', type=Path,
+                        help='CPU16 UVM output directory when using a separate BUILD directory')
     args = parser.parse_args()
+    if args.uvm_dir and (args.cpu != 16 or not args.record):
+        parser.error('--uvm-dir requires 16 --record')
     stage = ROOT / 'cores' / f'cpu{args.cpu}'
     path = stage / 'verification/standalone-results.json'
-    entry = collect(stage, args.cpu, args.verilator) if args.record else json.loads(path.read_text())
+    entry = collect(stage, args.cpu, args.verilator, args.uvm_dir) if args.record else json.loads(path.read_text())
     verify(stage, args.cpu, entry)
     if args.record:
         path.write_text(json.dumps(entry, indent=2, sort_keys=True)+'\n')

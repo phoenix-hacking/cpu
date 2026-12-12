@@ -56,7 +56,7 @@ module cpu16_service #(parameter int VLEN=256, LANES=2, WIDTH=2,parameter logic[
   assign vector_issue = cpu16_pkg::vector_instruction(serial_issue_i.uop.insn);
   assign vcmd = '{epoch:0, tag:serial_issue_i.token, pc:serial_issue_i.uop.pc,
                   insn:serial_issue_i.uop.insn, rs1:serial_issue_i.operand[0],
-                  rs2:serial_issue_i.operand[1]};
+                  rs2:serial_issue_i.operand[1], frm:csr_state_o.fcsr[7:5]};
   // Conservative VS dirtiness includes partial progress on a memory trap.
   assign vector_dirty = vdone_valid && (!vdone.trap || vdone.cause != 2) &&
                         (serial_owner_q.uop.insn[6:0]!=7'h73 ||
@@ -301,6 +301,7 @@ module cpu16_service #(parameter int VLEN=256, LANES=2, WIDTH=2,parameter logic[
           if (vdone_valid) begin
             serial_result_q.valid<=1;
             serial_result_q.value<=vdone.scalar;
+            serial_result_q.flags<=vdone.fflags;
             serial_result_q.fault<=vdone.trap;
             serial_result_q.cause<=64'(vdone.cause);
             serial_result_q.tval<=vdone.tval;

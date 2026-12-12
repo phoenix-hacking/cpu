@@ -38,7 +38,7 @@ package cpu16_test_pkg;
       step_t x;
       x = '0;
       tag++;
-      x.cmd = '{generation,tag,64'h8000_0000 + tag*4,inst,a,b};
+      x.cmd = '{generation,tag,64'h8000_0000 + tag*4,inst,a,b,3'd0};
       x.illegal = illegal;
       items.push_back(x);
     endfunction

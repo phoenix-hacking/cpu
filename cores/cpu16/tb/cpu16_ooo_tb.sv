@@ -7,6 +7,9 @@ module cpu16_ooo_tb #(parameter int WIDTH=4, VLEN=256, LANES=2);
   localparam logic [31:0] VSET={1'b0,11'd8,5'd4,3'd7,5'd5,7'h57};
   localparam logic [31:0] VLOAD={7'b0000001,5'd0,5'd11,3'd5,5'd8,7'h07};
   localparam logic [31:0] VSTORE={7'b0000001,5'd0,5'd12,3'd5,5'd9,7'h27};
+  localparam logic [31:0] FADD={6'h00,1'b1,5'd8,5'd5,3'd5,5'd9,7'h57};
+  localparam logic [31:0] FMACC={6'h2c,1'b1,5'd8,5'd8,3'd1,5'd9,7'h57};
+  int unsigned fp_off_pc, fp_ops, fp_writes;
   /* verilator lint_off BLKSEQ */
   bit clk, rst_n, valid, ready, rv, rr, commit_ok;
   always #5 clk=~clk;
@@ -52,6 +55,9 @@ module cpu16_ooo_tb #(parameter int WIDTH=4, VLEN=256, LANES=2);
     rand_q=seed|32'h8000_0000;
     mem['h300/8]=64'h8000_0000_0008_0001; // satp root at BASE+0x1000
     mem['h308/8]=64'h20200;                // MPRV, MPP=U, VS initial
+    mem['h320/8]=64'h2200; // FS initial, VS initial, MPRV clear
+    mem['h340/8]=64'h7f800001_3f800000; // sNaN and 1
+    mem['h350/8]=64'h33800000; // half an ulp at 1
     mem['h310/8]=BASE+'h3008;
     mem['h318/8]=((BASE+'h6000)>>2)|'hd7;
     mem['h1000/8]=((BASE+'h2000)>>2)|1;
@@ -69,6 +75,7 @@ module cpu16_ooo_tb #(parameter int WIDTH=4, VLEN=256, LANES=2);
     emit(addi(1,10,'h200)); emit(csr('h305,0,1));
     emit(addi(1,0,-1)); emit(csr('h3b0,0,1)); // PMP TOR
     emit(addi(1,0,15)); emit(csr('h3a0,0,1));
+    emit(ld(27,10,'h320));
     emit(ld(2,10,'h300)); emit(ld(3,10,'h308));
     emit(ld(14,10,'h310)); emit(ld(15,10,'h318));
     emit(csr('h180,0,2)); emit(csr('h300,0,3));
@@ -84,6 +91,27 @@ module cpu16_ooo_tb #(parameter int WIDTH=4, VLEN=256, LANES=2);
     emit(csr('hc22,19,0,2)); emit(csr('h008,20,0,2));
     emit(csr('h00f,0,5,5)); emit(csr('h00a,21,0,2)); emit(csr('h009,22,0,2));
     emit(csr('hc21,23,0,2)); emit(csr('hc20,24,0,2));
+    // Keep VS enabled but turn FS off. Use a valid e32 configuration so
+    // the only reason for the first FP trap is mstatus.FS.
+    emit(addi(1,0,512)); emit(csr('h300,0,1));
+    emit(addi(1,10,'h180)); emit(csr('h305,0,1));
+    emit({2'b11,10'd16,5'd2,3'd7,5'd0,7'h57});
+    emit(addi(28,10,'h340));
+    emit({7'd1,5'd0,5'd28,3'd6,5'd8,7'h07}); // vle32.v
+    fp_off_pc=pc; emit(FADD);
+    emit(csr('h300,0,27));
+    emit({12'h350,5'd10,3'd2,5'd5,7'h07}); // flw f5
+    emit(csr(1,0,8,5)); // sticky DZ
+    emit(csr(2,0,3,5)); // RUP
+    emit(csr('h300,0,27)); // reset FS to Initial before vector retirement
+    emit(FADD); // NV from sNaN and NX from the tie
+    emit(csr(3,29,0,2));
+    emit(addi(28,10,'h360));
+    emit({7'd1,5'd0,5'd28,3'd6,5'd9,7'h27});
+    emit(ld(30,28,0));
+    emit(csr(1,0,0,5)); // clear accrued flags
+    emit(FMACC);
+    emit(csr(1,31,0,2));
     end_pc=pc; emit(32'h10500073);
     pc='h180;
     emit(csr('h341,25,0,2)); emit(addi(25,25,4)); emit(csr('h341,0,25)); emit(32'h30200073);
@@ -122,6 +150,10 @@ module cpu16_ooo_tb #(parameter int WIDTH=4, VLEN=256, LANES=2);
             if (req.size!=1 || req.wstrb!=(8'd3<<addr[2:0])) $fatal(1,"CPU16_HOST_STROBE");
             if (bad_store) rejected<=1;
             else store_count[(addr-'h6040)/2]<=store_count[(addr-'h6040)/2]+1;
+          end else if (addr=='h360 || addr=='h364) begin
+            if (req.size!=2 || req.wstrb!=(8'd15<<addr[2:0]) || addr!='h360+4*fp_writes)
+              $fatal(1,"CPU16_HOST_FP_STORE");
+            fp_writes<=fp_writes+1;
           end else if (addr!='h3008) $fatal(1,"CPU16_HOST_UNEXPECTED_WRITE %x",addr);
           for(int b=0;b<8;b++) if(!bad_store && req.wstrb[b])
             mem[addr/8][8*b+:8]<=req.wdata[8*b+:8];
@@ -157,15 +189,30 @@ module cpu16_ooo_tb #(parameter int WIDTH=4, VLEN=256, LANES=2);
                $fatal(1,"CPU16_HOST_PAGE cause=%0d va=%x transfers=%0d",r.cause,r.tval,transfers);
           2: if (expected_pc!=store_pc || r.cause!=7 || r.tval!='h1044 || store_attempts!=3)
                $fatal(1,"CPU16_HOST_ACCESS");
+          3: if (expected_pc!=fp_off_pc || r.cause!=2 || r.tval!=64'(FADD) ||
+                 r.fflags!=0 || csrs.mstatus[14:13]!=0) $fatal(1,"CPU16_HOST_FS_OFF");
           default: $fatal(1,"CPU16_HOST_EXTRA_TRAP cause=%0d tval=%x pc=%x",r.cause,r.tval,r.pc);
         endcase
-        expected_pc=faults==0 ? 'h180 : 'h200;
+        expected_pc=faults==0 || faults==3 ? 'h180 : 'h200;
         faults++;
       end else begin
-        if (r.insn==32'h30200073) expected_pc=faults==1 ? off_pc+4 : faults==2 ? load_pc : store_pc;
+        if (r.insn==32'h30200073) expected_pc=faults==1 ? off_pc+4 : faults==2 ? load_pc : faults==3 ? store_pc : fp_off_pc+4;
         else expected_pc+=4;
         if (r.insn==VSET) check_rd(r,8);
         case (r.insn)
+          // The public retirement trace and the updated CSR are both registered.
+          csr('h300,0,27): if (csrs.mstatus[14:13]!=1) $fatal(1,"CPU16_HOST_FP_INITIAL");
+          FADD,FMACC: begin
+            if (r.rd_write || r.fp_write || r.fflags !== 5'h11 ||
+                csrs.mstatus[14:13]!=3) $fatal(1,"CPU16_HOST_FP_FLAGS flags=%h fs=%h rd=%b fd=%b",r.fflags,csrs.mstatus[14:13],r.rd_write,r.fp_write);
+            fp_ops++;
+          end
+          csr(3,29,0,2): begin
+            check_rd(r,64'h79);
+            if (csrs.mstatus[14:13]!=3) $fatal(1,"CPU16_HOST_FP_DIRTY");
+          end
+          ld(30,28,0): check_rd(r,64'h7fc00000_3f800001);
+          csr(1,31,0,2): check_rd(r,64'h11);
           ld(16,12,0): check_rd(r,'1);
           ld(17,12,0): check_rd(r,64'h000e_000d_000c_000b);
           ld(18,12,8): check_rd(r,64'h0012_0011_0010_000f);
@@ -182,12 +229,12 @@ module cpu16_ooo_tb #(parameter int WIDTH=4, VLEN=256, LANES=2);
       end
     end
     if (finished) begin
-      if (faults!=3 || transfers!=8 || store_attempts!=9 || csrs.mstatus[10:9]!=3 ||
+      if (faults!=4 || fp_ops!=2 || fp_writes!=2 || transfers!=8 || store_attempts!=9 || csrs.mstatus[10:9]!=3 ||
           !csrs.mstatus[63] || !rejected) $fatal(1,"CPU16_HOST_INCOMPLETE");
       for(int i=0;i<8;i++) if(load_count[i]!=1 || store_count[i]!=1)
         $fatal(1,"CPU16_HOST_DUPLICATE element=%0d",i);
-      $display("CPU16_OOO_PASS width=%0d seed=%0d records=%0d traps=%0d loads=%0d store_attempts=%0d requests=%0d cycles=%0d",
-        WIDTH,seed,records,faults,transfers,store_attempts,accepted,cycles);
+      $display("CPU16_OOO_PASS width=%0d seed=%0d records=%0d traps=%0d loads=%0d store_attempts=%0d fp=%0d fp_stores=%0d requests=%0d cycles=%0d",
+        WIDTH,seed,records,faults,transfers,store_attempts,fp_ops,fp_writes,accepted,cycles);
       $finish;
     end
   end

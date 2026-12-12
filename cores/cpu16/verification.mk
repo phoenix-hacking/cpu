@@ -9,6 +9,7 @@ regress: local-hardware geometry
 	$(MAKE) matrix
 	$(MAKE) uvm JOBS=1 SEEDS='1 42'
 	$(MAKE) mutation
+	$(MAKE) wave3
 
 .PHONY: hardware-test validate
 hardware-test:
@@ -44,3 +45,4 @@ ooo-regress:
 	$(MAKE) ooo-lint ooo-test WIDTH=6 SEEDS='1 42'
 
 include geometry.mk
+include fp.mk

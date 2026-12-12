@@ -77,7 +77,8 @@ package cpu05_fp_pkg;
                                            input logic residual);
     result_t r;
     int top,precision,bias,emin,emax,ex,cut,encoded_ex;
-    logic guard_bit,sticky_bit,inexact;
+    logic guard_bit,sticky_bit,inexact,tiny,lower;
+    logic [64:0] unrestricted;
     logic [64:0] q;
     r='0; r.value=zero_bits(sign_bit,is_double);
     precision=is_double?53:24; bias=is_double?1023:127;
@@ -93,6 +94,17 @@ package cpu05_fp_pkg;
     sticky_bit=residual;
     for(int i=0;i<FP_BITS;i++) if(i<cut-1) sticky_bit |= mag[i];
     inexact=guard_bit || sticky_bit;
+    // Test the rounded magnitude at full precision with an unbounded
+    // exponent. One binade below emin is the only possible carry into
+    // normal range. The delivered subnormal uses a separate rounding.
+    tiny=ex<emin;
+    if(ex==emin-1) begin
+      lower=residual;
+      for(int i=0;i<FP_BITS;i++) if(i<cut-2) lower |= mag[i];
+      unrestricted=65'(mag>>(cut-1))+
+          65'(increment(rm,sign_bit,mag[cut-2],lower,guard_bit));
+      tiny=!unrestricted[precision];
+    end
     q=q+65'(increment(rm,sign_bit,guard_bit,sticky_bit,q[0]));
     if(ex<emin) ex=emin;
     if(q[precision]) begin q=q>>1; ex++; end
@@ -108,7 +120,7 @@ package cpu05_fp_pkg;
     if(is_double) r.value={sign_bit,11'(encoded_ex),q[51:0]};
     else r.value={32'hffffffff,sign_bit,8'(encoded_ex),q[22:0]};
     r.flags[0]=inexact;
-    r.flags[1]=inexact && encoded_ex==0; // tininess after rounding
+    r.flags[1]=inexact && tiny;
     return r;
   endfunction
   function automatic big_t add_magnitudes(input big_t a,b,input logic sa,sb,

@@ -36,7 +36,7 @@ for name, old, new, expected in changes:
         continue
     with tempfile.TemporaryDirectory(prefix="cpu16-") as tmp:
         stage = Path(tmp)
-        paths = [*Path("fast.f").read_text().splitlines(), "fast.f", "rtl.f", "Makefile", "verification.mk", "geometry.mk", "tops.mk"]
+        paths = [*Path("fast.f").read_text().splitlines(), "fast.f", "rtl.f", "Makefile", "verification.mk", "geometry.mk", "fp.mk", "tops.mk"]
         for source in paths:
             (stage / source).parent.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(source, stage / source)

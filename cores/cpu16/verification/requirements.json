@@ -293,26 +293,122 @@
     {
       "id": "CPU16-V002",
       "title": "Execute arithmetic with all, none, alternating, and random mask bits under both mask/tail policies.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "source",
-          "path": "cores/cpu16/verification.md",
-          "detail": "Element model checks active results and undisturbed preservation; agnostic elements are checked only against permitted choices."
+          "kind": "coverage",
+          "path": "cores/cpu16/verification/masks/results.json",
+          "detail": "All implemented single-width integer and FP arithmetic forms at both VLENs. The record preserves all 144 mask, policy and length bits per width, form, operation and alias group. Seed 42."
         },
         {
           "kind": "source",
-          "path": "cores/cpu16/validation.md",
-          "detail": "Partial standalone results and exclusions."
+          "path": "cores/cpu16/tb/cpu16_mask_tb.sv",
+          "detail": "Readback checks each active and undisturbed destination and the active FP flag union across the supported operand aliases."
         }
       ],
       "required_interactions": [
         "Mask pattern \u00d7 vl tail length \u00d7 policy \u00d7 destination/source overlap."
       ],
-      "open": [
-        "Expand mask and overlap crosses to all supported integer forms and future widening/narrowing operations."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Mask pattern \u00d7 vl tail length \u00d7 policy \u00d7 destination/source overlap.",
+          "path": "cores/cpu16/verification/masks/results.json",
+          "required_cells": [
+            "e16/form0/alias0",
+            "e16/form0/alias1",
+            "e16/form0/alias2",
+            "e16/form0/alias3",
+            "e16/form3/alias0",
+            "e16/form3/alias1",
+            "e16/form4/alias0",
+            "e16/form4/alias1",
+            "e32/form0/alias0",
+            "e32/form0/alias1",
+            "e32/form0/alias2",
+            "e32/form0/alias3",
+            "e32/form1/alias0",
+            "e32/form1/alias1",
+            "e32/form1/alias2",
+            "e32/form1/alias3",
+            "e32/form3/alias0",
+            "e32/form3/alias1",
+            "e32/form4/alias0",
+            "e32/form4/alias1",
+            "e32/form5/alias0",
+            "e32/form5/alias1",
+            "e64/form0/alias0",
+            "e64/form0/alias1",
+            "e64/form0/alias2",
+            "e64/form0/alias3",
+            "e64/form1/alias0",
+            "e64/form1/alias1",
+            "e64/form1/alias2",
+            "e64/form1/alias3",
+            "e64/form3/alias0",
+            "e64/form3/alias1",
+            "e64/form4/alias0",
+            "e64/form4/alias1",
+            "e64/form5/alias0",
+            "e64/form5/alias1",
+            "e8/form0/alias0",
+            "e8/form0/alias1",
+            "e8/form0/alias2",
+            "e8/form0/alias3",
+            "e8/form3/alias0",
+            "e8/form3/alias1",
+            "e8/form4/alias0",
+            "e8/form4/alias1"
+          ],
+          "hit_cells": [
+            "e16/form0/alias0",
+            "e16/form0/alias1",
+            "e16/form0/alias2",
+            "e16/form0/alias3",
+            "e16/form3/alias0",
+            "e16/form3/alias1",
+            "e16/form4/alias0",
+            "e16/form4/alias1",
+            "e32/form0/alias0",
+            "e32/form0/alias1",
+            "e32/form0/alias2",
+            "e32/form0/alias3",
+            "e32/form1/alias0",
+            "e32/form1/alias1",
+            "e32/form1/alias2",
+            "e32/form1/alias3",
+            "e32/form3/alias0",
+            "e32/form3/alias1",
+            "e32/form4/alias0",
+            "e32/form4/alias1",
+            "e32/form5/alias0",
+            "e32/form5/alias1",
+            "e64/form0/alias0",
+            "e64/form0/alias1",
+            "e64/form0/alias2",
+            "e64/form0/alias3",
+            "e64/form1/alias0",
+            "e64/form1/alias1",
+            "e64/form1/alias2",
+            "e64/form1/alias3",
+            "e64/form3/alias0",
+            "e64/form3/alias1",
+            "e64/form4/alias0",
+            "e64/form4/alias1",
+            "e64/form5/alias0",
+            "e64/form5/alias1",
+            "e8/form0/alias0",
+            "e8/form0/alias1",
+            "e8/form0/alias2",
+            "e8/form0/alias3",
+            "e8/form3/alias0",
+            "e8/form3/alias1",
+            "e8/form4/alias0",
+            "e8/form4/alias1"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU16-V003",
@@ -399,21 +495,141 @@
     {
       "id": "CPU16-V006",
       "title": "Drive FP specials, rounding ties, cancellation, subnormals, infinities, and signaling/quiet NaNs.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
+          "kind": "coverage",
+          "path": "cores/cpu16/verification/fp/results.json",
+          "detail": "All 23 binary32 and binary64 forms, five rounding modes, 20 operand cases and both mask settings. Seeds 1 and 42 at two geometries. Fixed FMA and underflow checks supplement differential testing."
+        },
+        {
           "kind": "source",
-          "path": "cores/cpu16/verification.md",
-          "detail": "Independent bit-accurate SV arithmetic model checks results, canonical NaN policy, accrued flags, and single-rounding FMA."
+          "path": "cores/cpu16/tb/cpu16_fp_reference.sv",
+          "detail": "Maps architectural operations to a separate exact scalar accumulator."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/tb/cpu16_fp_tb.sv",
+          "detail": "Checks flags, stored elements, restart state and completion identity."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/tb/cpu16_ooo_tb.sv",
+          "detail": "The host program checks sticky flags, FS, FP scalar dependencies and rounding at retirement."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu16/verification/standalone-results.json",
+          "detail": "Four integrated runs validate FP flags, scalar readback and precise trap recovery."
         }
       ],
       "required_interactions": [
         "Operand class \u00d7 rounding mode \u00d7 opcode \u00d7 masked/unmasked; explicit cases distinguish FMA from mul+add."
       ],
-      "open": [
-        "Implement vector FP and independently check rounding, flags and special values."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Operand class \u00d7 rounding mode \u00d7 opcode \u00d7 masked/unmasked; explicit cases distinguish FMA from mul+add.",
+          "path": "cores/cpu16/verification/fp/results.json",
+          "required_cells": [
+            "e32/fn0/vf0",
+            "e32/fn0/vf1",
+            "e32/fn2/vf0",
+            "e32/fn2/vf1",
+            "e32/fn36/vf0",
+            "e32/fn36/vf1",
+            "e32/fn39/vf1",
+            "e32/fn40/vf0",
+            "e32/fn40/vf1",
+            "e32/fn41/vf0",
+            "e32/fn41/vf1",
+            "e32/fn42/vf0",
+            "e32/fn42/vf1",
+            "e32/fn43/vf0",
+            "e32/fn43/vf1",
+            "e32/fn44/vf0",
+            "e32/fn44/vf1",
+            "e32/fn45/vf0",
+            "e32/fn45/vf1",
+            "e32/fn46/vf0",
+            "e32/fn46/vf1",
+            "e32/fn47/vf0",
+            "e32/fn47/vf1",
+            "e64/fn0/vf0",
+            "e64/fn0/vf1",
+            "e64/fn2/vf0",
+            "e64/fn2/vf1",
+            "e64/fn36/vf0",
+            "e64/fn36/vf1",
+            "e64/fn39/vf1",
+            "e64/fn40/vf0",
+            "e64/fn40/vf1",
+            "e64/fn41/vf0",
+            "e64/fn41/vf1",
+            "e64/fn42/vf0",
+            "e64/fn42/vf1",
+            "e64/fn43/vf0",
+            "e64/fn43/vf1",
+            "e64/fn44/vf0",
+            "e64/fn44/vf1",
+            "e64/fn45/vf0",
+            "e64/fn45/vf1",
+            "e64/fn46/vf0",
+            "e64/fn46/vf1",
+            "e64/fn47/vf0",
+            "e64/fn47/vf1"
+          ],
+          "hit_cells": [
+            "e32/fn0/vf0",
+            "e32/fn0/vf1",
+            "e32/fn2/vf0",
+            "e32/fn2/vf1",
+            "e32/fn36/vf0",
+            "e32/fn36/vf1",
+            "e32/fn39/vf1",
+            "e32/fn40/vf0",
+            "e32/fn40/vf1",
+            "e32/fn41/vf0",
+            "e32/fn41/vf1",
+            "e32/fn42/vf0",
+            "e32/fn42/vf1",
+            "e32/fn43/vf0",
+            "e32/fn43/vf1",
+            "e32/fn44/vf0",
+            "e32/fn44/vf1",
+            "e32/fn45/vf0",
+            "e32/fn45/vf1",
+            "e32/fn46/vf0",
+            "e32/fn46/vf1",
+            "e32/fn47/vf0",
+            "e32/fn47/vf1",
+            "e64/fn0/vf0",
+            "e64/fn0/vf1",
+            "e64/fn2/vf0",
+            "e64/fn2/vf1",
+            "e64/fn36/vf0",
+            "e64/fn36/vf1",
+            "e64/fn39/vf1",
+            "e64/fn40/vf0",
+            "e64/fn40/vf1",
+            "e64/fn41/vf0",
+            "e64/fn41/vf1",
+            "e64/fn42/vf0",
+            "e64/fn42/vf1",
+            "e64/fn43/vf0",
+            "e64/fn43/vf1",
+            "e64/fn44/vf0",
+            "e64/fn44/vf1",
+            "e64/fn45/vf0",
+            "e64/fn45/vf1",
+            "e64/fn46/vf0",
+            "e64/fn46/vf1",
+            "e64/fn47/vf0",
+            "e64/fn47/vf1"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU16-V007",
@@ -490,31 +706,95 @@
     {
       "id": "CPU16-V010",
       "title": "Backpressure memory and completion ports; reset with partial vector stores and outstanding loads.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "source",
-          "path": "cores/cpu16/verification.md",
-          "detail": "Visibility model follows the declared reset boundary; stale responses cannot write new vector context or complete a new instruction."
+          "kind": "coverage",
+          "path": "cores/cpu16/verification/reset/results.json",
+          "detail": "All five reachable state and owner-count pairs. Requests, responses and completions distinguish loads and stores. Three late-return timings per case plus two integrated warm resets for each width and seed."
         },
         {
           "kind": "source",
-          "path": "cores/cpu16/validation.md",
-          "detail": "Partial standalone results and exclusions."
+          "path": "cores/cpu16/tb/cpu16_reset_tb.sv",
+          "detail": "Reset at request stalls, after partial writes, during active compute and with a blocked completion. Check readback and stale rejection after reissue."
         },
         {
           "kind": "source",
-          "path": "cores/cpu16/tb/cpu16_if.sv",
-          "detail": "Persistent byte memory and wrong-field replies cover outstanding segmented requests across reset."
+          "path": "cores/cpu16/tb/cpu16_warm_tb.sv",
+          "detail": "Drain a vector load and store across two warm resets. Inject old fault replies against new owners and verify memory persistence and retirement counts."
         }
       ],
       "required_interactions": [
         "Reset at every sequencer state \u00d7 outstanding element count \u00d7 response after reset."
       ],
-      "open": [
-        "Check reset during all sequencer states, integrated warm-reset draining, completion stalls and reissue."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Reset at every sequencer state \u00d7 outstanding element count \u00d7 response after reset.",
+          "path": "cores/cpu16/verification/reset/results.json",
+          "required_cells": [
+            "compute/none/outstanding0/completion",
+            "compute/none/outstanding0/idle",
+            "compute/none/outstanding0/replacement",
+            "finish/load/outstanding0/completion",
+            "finish/load/outstanding0/idle",
+            "finish/load/outstanding0/replacement",
+            "finish/store/outstanding0/completion",
+            "finish/store/outstanding0/idle",
+            "finish/store/outstanding0/replacement",
+            "idle/none/outstanding0/completion",
+            "idle/none/outstanding0/idle",
+            "idle/none/outstanding0/replacement",
+            "request/load/outstanding0/completion",
+            "request/load/outstanding0/idle",
+            "request/load/outstanding0/replacement",
+            "request/store/outstanding0/completion",
+            "request/store/outstanding0/idle",
+            "request/store/outstanding0/replacement",
+            "response/load/outstanding1/completion",
+            "response/load/outstanding1/idle",
+            "response/load/outstanding1/replacement",
+            "response/store/outstanding1/completion",
+            "response/store/outstanding1/idle",
+            "response/store/outstanding1/replacement",
+            "warm/width4/seed1",
+            "warm/width4/seed42",
+            "warm/width6/seed1",
+            "warm/width6/seed42"
+          ],
+          "hit_cells": [
+            "compute/none/outstanding0/completion",
+            "compute/none/outstanding0/idle",
+            "compute/none/outstanding0/replacement",
+            "finish/load/outstanding0/completion",
+            "finish/load/outstanding0/idle",
+            "finish/load/outstanding0/replacement",
+            "finish/store/outstanding0/completion",
+            "finish/store/outstanding0/idle",
+            "finish/store/outstanding0/replacement",
+            "idle/none/outstanding0/completion",
+            "idle/none/outstanding0/idle",
+            "idle/none/outstanding0/replacement",
+            "request/load/outstanding0/completion",
+            "request/load/outstanding0/idle",
+            "request/load/outstanding0/replacement",
+            "request/store/outstanding0/completion",
+            "request/store/outstanding0/idle",
+            "request/store/outstanding0/replacement",
+            "response/load/outstanding1/completion",
+            "response/load/outstanding1/idle",
+            "response/load/outstanding1/replacement",
+            "response/store/outstanding1/completion",
+            "response/store/outstanding1/idle",
+            "response/store/outstanding1/replacement",
+            "warm/width4/seed1",
+            "warm/width4/seed42",
+            "warm/width6/seed1",
+            "warm/width6/seed42"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU16-V011",
@@ -543,31 +823,75 @@
     {
       "id": "CPU16-V012",
       "title": "Mutate mask suppression, element index, vstart update, and an FP flag gate.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "source",
-          "path": "cores/cpu16/verification.md",
-          "detail": "Each seeded mutation must fail a named independent element, exception, or flag checker."
-        },
-        {
-          "kind": "source",
-          "path": "cores/cpu16/validation.md",
-          "detail": "Partial standalone results and exclusions."
+          "kind": "coverage",
+          "path": "cores/cpu16/verification/standalone-results.json",
+          "detail": "Each of twelve corrupted builds must stop at its named checker. Compare fast program signatures across lane and bank shapes per VLEN and FP readbacks across VLENs. Seeds 1 and 42."
         },
         {
           "kind": "source",
           "path": "cores/cpu16/verification/mutations.py",
-          "detail": "Ten independent corruptions include field identity, vector-length trimming, write-bank retry and compression."
+          "detail": "Ten original standalone checker challenges include suppression, element identity, restart, memory and bank controls."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification/fp/run.py",
+          "detail": "The additional mutations leak inactive flags and discard flags at the scalar boundary."
         }
       ],
       "required_interactions": [
         "All mutation classes detected; cross-configuration architectural traces agree for shared supported programs."
       ],
-      "open": [
-        "Add FP flag-gate and integrated host mutations and expand differential program coverage."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "All mutation classes detected; cross-configuration architectural traces agree for shared supported programs.",
+          "path": "cores/cpu16/verification/standalone-results.json",
+          "required_cells": [
+            "negative/bank",
+            "negative/element",
+            "negative/epoch",
+            "negative/field",
+            "negative/field-owner",
+            "negative/fp-host",
+            "negative/fp-mask",
+            "negative/mask",
+            "negative/masked-add",
+            "negative/pack",
+            "negative/restart",
+            "negative/trim",
+            "trace/fp/seed1",
+            "trace/fp/seed42",
+            "trace/vlen128/seed1",
+            "trace/vlen128/seed42",
+            "trace/vlen256/seed1",
+            "trace/vlen256/seed42"
+          ],
+          "hit_cells": [
+            "negative/bank",
+            "negative/element",
+            "negative/epoch",
+            "negative/field",
+            "negative/field-owner",
+            "negative/fp-host",
+            "negative/fp-mask",
+            "negative/mask",
+            "negative/masked-add",
+            "negative/pack",
+            "negative/restart",
+            "negative/trim",
+            "trace/fp/seed1",
+            "trace/fp/seed42",
+            "trace/vlen128/seed1",
+            "trace/vlen128/seed42",
+            "trace/vlen256/seed1",
+            "trace/vlen256/seed42"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU16-G001",

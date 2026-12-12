@@ -21,11 +21,12 @@ The [build and verification guide](docs/standalone.md) covers detached builds, C
 | Stage | Current target | Run |
 |---|---|---|
 | [CPU15](cores/cpu15/standalone.md) | Four- and six-wide scalar core with value prediction, selective repair, runahead and warm-reset protection | `make regress CPU=15` |
-| [CPU16](cores/cpu16/README.md) | Four- and six-wide out-of-order host with integer RVV, banked writes and restartable translated vector memory | `make regress CPU=16` |
+| [CPU16](cores/cpu16/README.md) | Four- and six-wide out-of-order host with integer and FP vector arithmetic, banked writes and restartable translated memory | `make regress CPU=16` |
 
 Use `make report CPU=15` or `make report CPU=16` for a quick check of the
 source-bound records. See [CPU15 results](cores/cpu15/standalone-validation.md)
 and [CPU16 results](cores/cpu16/validation.md) for exact coverage and exclusions.
+Use `make wave3-check CPU=16` to check the [arithmetic evidence](cores/cpu16/validation.md) without rebuilding.
 Run `make wave3-check CPU=15` to audit the [CPU15 Wave 3 evidence](cores/cpu15/verification/final/README.md).
 
 [Independent verification results](verification/standalone/README.md) include 2,450 positive UVM outcomes, 150 expected checker rejections and the per-stage coverage and open requirement counts.

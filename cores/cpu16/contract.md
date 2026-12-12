@@ -1,6 +1,6 @@
 # CPU16 execution contract
 
-CPU16 implements a selected integer subset of the
+CPU16 implements a selected integer and floating-point subset of the
 [RISC-V V 1.0 specification](https://docs.riscv.org/reference/isa/unpriv/v-st-ext.html).
 The standalone [execution unit](rtl/cpu16_core.sv) and the
 [out-of-order host](rtl/scalar/cpu16_ooo.sv) use the same datapath.
@@ -14,6 +14,8 @@ enables VS and uses the instructions below.
 | Configuration | `vsetvl`, `vsetvli`, `vsetivli`. VLEN 128 or 256, ELEN 64. LMUL 1, 2, 4 and 8 support SEW 8 through 64. Fractional mf2, mf4 and mf8 support SEW up to 32, 16 and 8 respectively. |
 | Vector CSRs | Register and immediate read/write, set and clear forms for `vstart`, `vxrm`, `vxsat` and their `vcsr` alias, plus read-only `vl`, `vtype`, `vlenb`. The rounding and saturation CSRs are storage only in this subset. |
 | Integer lanes | `vadd`, `vand`, `vor`, `vxor` in .vv, .vx and .vi forms. `vsub`, `vminu`, `vmaxu` in .vv and .vx forms. |
+| FP arithmetic | At SEW 32 or 64, `vfadd`, `vfsub`, `vfmul` in .vv and .vf forms, plus `vfrsub.vf`. |
+| Fused FP | `vfmadd`, `vfnmadd`, `vfmsub`, `vfnmsub`, `vfmacc`, `vfnmacc`, `vfmsac`, `vfnmsac` in .vv and .vf forms. |
 | Permutations | `vrgather.vv/vx/vi`, `vslideup.vx/vi`, `vslidedown.vx/vi`, `vcompress.vm`. |
 | Reductions | Same-width integer sum, AND, OR, XOR, unsigned and signed minimum and maximum. The initial value comes from vs1[0]. The destination is written once after the final element. |
 | Data memory | Unit stride, constant stride, ordered and unordered indexed loads and stores, one through eight fields. EEW 8/16/32/64. Unit-stride fault-only-first loads include segmented forms. |
@@ -21,7 +23,10 @@ enables VS and uses the instructions below.
 
 Configuration selects min(AVL, VLMAX). Unsupported types set `vill` and clear
 `vl`. A reserved keep-vl request traps. Ordinary illegal instructions preserve
-state. Whole-register transfers use their own effective length even with
+state. Masked arithmetic cannot write v0. This integer profile also
+rejects v0 as a masked data source. FP arithmetic can read v0 as data
+while using it as the predicate. Whole-register transfers use their
+own effective length even with
 `vill` set. Packed mask transfers use ceil(vl/8) bytes. Successful vector
 instructions clear `vstart`. CSR accesses preserve it unless explicitly written.
 
@@ -43,6 +48,31 @@ row targeting an occupied bank defers that lane and all later lanes to
 the next beat. Reads are combinational with unrestricted ports. Reductions
 and compression process one source element per cycle. Masked, tail and
 prestart data stay undisturbed, including when agnostic results are legal.
+
+## Floating-point execution
+
+The host requires both VS and FS enabled for vector FP. A standalone owner
+supplies the current `frm` on the command and a 64-bit scalar FP register
+in `rs1` for .vf. A malformed binary32 scalar box becomes a canonical
+quiet NaN. Vector elements are raw IEEE encodings. Values 0 through 4
+select RNE, RTZ, RDN, RUP and RMM. The profile traps on reserved `frm`
+values even for a zero-length body.
+
+One [shared FP unit](rtl/cpu16_fp_lane.sv) processes one element per
+compute cycle, irrespective of integer lane count. It reads the old
+destination before the write, forms a full 106-bit product, aligns it with
+the addend, and rounds once. It preserves subnormals, canonicalizes NaN
+results and checks tininess after precision rounding with an unbounded
+exponent. The delivered format has a separate exponent limit. See
+[the RISC-V F and V chapters](https://docs.riscv.org/reference/isa/_attachments/riscv-unprivileged.pdf)
+and IEEE 754-2008 section 7.5.
+
+Only active elements contribute to `completion_t.fflags`. The owner
+receives the instruction's OR of NV, DZ, OF, UF and NX, held stable
+through completion stalls. None of the current operations generates DZ.
+The integrated host merges the flags into the existing FCSR on successful
+retirement and marks FS dirty conservatively. A disabled context or illegal
+encoding traps without an FP update.
 
 ## Memory, faults and restart
 
@@ -85,10 +115,13 @@ Successful stores survive in the external provider. A standalone owner must
 cancel or drain outstanding writes, advance the epoch and prevent identity
 reuse while older replies are possible. The integrated host uses its retained
 external transport guard and drains for warm reset. The internal command link
-resets together with its sole provider. Only the standalone suite currently
-injects reset into active vector requests.
+resets together with its sole provider. The standalone reset suite
+cancels unacknowledged writes. The integrated warm-reset suite instead
+drains accepted vector instructions through retirement, resets local
+state, then tests duplicate replies from the previous boot.
 
-There is no vector FP, arithmetic widening or narrowing, speculative
-chaining, read-port arbitration, vector request coalescing or Linux
-qualification. The [verification plan](verification.md) tracks remaining
+Excluded operations include vector FP divide, square root, conversions,
+comparisons and reductions. Arithmetic widening or narrowing, speculative
+chaining, read-port arbitration, vector request coalescing and Linux
+qualification also remain open. The [verification plan](verification.md) tracks remaining
 requirements including shared coherence, reset and replay stress.

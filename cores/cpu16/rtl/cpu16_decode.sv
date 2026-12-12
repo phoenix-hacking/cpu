@@ -76,6 +76,11 @@ module cpu16_decode #(parameter int VLEN = 256) (
           6'h0f: if (form != 0) dec_o.op = SLIDE_DOWN;
           default: dec_o.op = INVALID;
         endcase
+      end else if ((form == 1 || form == 5) && vtype_i[4]) begin
+        dec_o.scalar_src = form == 5;
+        dec_o.fp_fn = inst[31:26];
+        if (inst[31:26] inside {6'h00,6'h02,6'h24,[6'h28:6'h2f]} ||
+            (form == 5 && inst[31:26] == 6'h27)) dec_o.op = FLOAT_OP;
       end else if (form == 2 && inst[31:29] == 0) begin
         dec_o.op = REDUCE;
         dec_o.reduction_fn = inst[28:26];
@@ -106,7 +111,7 @@ module cpu16_decode #(parameter int VLEN = 256) (
             (dec_o.vs1 & ~align_mask) == dec_o.vd ||
             (dec_o.vs1 & ~align_mask) == dec_o.vs2) legal = 0;
       end else if (!single && !reduction && (dec_o.vs1 & align_mask) != 0) legal = 0;
-      if (!dec_o.unmasked && (dec_o.vs2 == 0 || (!single && dec_o.vs1 == 0))) legal = 0;
+      if (dec_o.op != FLOAT_OP && !dec_o.unmasked && (dec_o.vs2 == 0 || (!single && dec_o.vs1 == 0))) legal = 0;
       if (dec_o.op == GATHER &&
           (dec_o.vd == dec_o.vs2 || (!single && dec_o.vd == dec_o.vs1))) legal = 0;
       if (dec_o.op == SLIDE_UP && dec_o.vd == dec_o.vs2) legal = 0;

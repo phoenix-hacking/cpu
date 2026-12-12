@@ -34,6 +34,12 @@ module cpu08_decode(
           if (insn[14:12]==7) begin
             uop_o.destination_valid=1;
             if (insn[31:30]!=3) uop_o.source_used=insn[31] ? 3'b011 : 3'b001;
+          end else if (insn[14:12] inside {3'd1,3'd5}) begin
+            uop_o.fp_dirty=1;
+            if (insn[14]) begin
+              uop_o.source_used=3'b001;
+              uop_o.source_fp=3'b001;
+            end
           end else if (insn[14:12]==4) uop_o.source_used=3'b001;
         end
       endcase

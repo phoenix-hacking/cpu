@@ -61,10 +61,11 @@
         "wave3",
         "policy-recovery",
         "evaluation",
-        "default-core-integration/runahead-uvm"
+        "default-core-integration/runahead-uvm",
+        "default-core-integration/runahead-uvm-four"
       ],
-      "progress": "Actual-engine poison products retain independent operand/depth checks. Policy-core recovery and workload evaluation add independent checkpoints, restored architectural state, real poison-dependent pointer behavior, and coherent visibility checks. The six-wide default-source release candidate additionally passes 12 native architectural UVM runahead/warm-reset cases over two seeds and 660 independent retirement checks. The passive observer sees poison propagate through a real ALU, pointer and load without issuing memory traffic for the poisoned address.",
-      "remaining": "Extend the native architectural UVM witness to the four-wide configuration and remaining recovery/ownership populations. The scoped witness does not cover the full integrated product."
+      "progress": "Actual-engine poison products retain independent operand/depth checks. Policy-core recovery and workload evaluation add independent checkpoints, restored architectural state, real poison-dependent pointer behavior, and coherent visibility checks. The six-wide default-source release candidate additionally passes 12 native architectural UVM runahead/warm-reset cases over two seeds and 660 independent retirement checks. The passive observer sees poison propagate through a real ALU, pointer and load without issuing memory traffic for the poisoned address. The separately elaborated four-wide delta passes the same 12 cases, 660 more independently checked retirements and 48 physical writes.",
+      "remaining": "Extend the native architectural UVM treatment to remaining recovery/ownership populations. The finite two-width witness does not cover the full integrated product."
     },
     {
       "id": "CPU15-V006",
@@ -74,10 +75,11 @@
         "wave3",
         "policy-recovery",
         "evaluation",
-        "default-core-integration/runahead-uvm"
+        "default-core-integration/runahead-uvm",
+        "default-core-integration/runahead-uvm-four"
       ],
-      "progress": "Independent byte-history engine tests remain qualified. Policy-core native executions independently authorize physical stores and forbid coherent stores and ordinary retirement during the runahead barrier; warm reset preserves committed memory while speculative owners drain. The six-wide release candidate now also passes a native architectural UVM observer across the same 12 reset cases: exploratory stores remain local, and the checked architectural restart preserves coherent memory.",
-      "remaining": "Compose the full widths/offsets/overlaps/poisoned-byte/eviction product with the policy core under remaining recovery/ownership configurations. The six-wide UVM witness covers one temporary-store shape and not every engine byte-history cross-product."
+      "progress": "Independent byte-history engine tests remain qualified. Policy-core native executions independently authorize physical stores and forbid coherent stores and ordinary retirement during the runahead barrier; warm reset preserves committed memory while speculative owners drain. The six-wide release candidate now also passes a native architectural UVM observer across the same 12 reset cases: exploratory stores remain local, and the checked architectural restart preserves coherent memory. The separately elaborated four-wide delta passes the same 12 cases, 660 more independently checked retirements and 48 physical writes.",
+      "remaining": "Compose the full widths/offsets/overlaps/poisoned-byte/eviction product with the policy core under remaining recovery/ownership configurations. The two-width UVM witness covers one temporary-store shape and not every engine byte-history cross-product."
     },
     {
       "id": "CPU15-V007",

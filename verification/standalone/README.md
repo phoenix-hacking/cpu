@@ -4,7 +4,7 @@ The December 12, 2026 campaign recorded **2,450 positive UVM runs** and **150 in
 
 | CPU | Positive | Expected rejection | Ordinary bins hit / defined | Open requirements in the stage plan |
 |---|---:|---:|---:|---:|
-| [1](../../cores/cpu01/verification/requirements.json) | 10 | 2 | 121 / 121 | 15 |
+| [1](../../cores/cpu01/verification/requirements.json) | 10 | 2 | 121 / 121 | 14 |
 | [2](../../cores/cpu02/verification/requirements.json) | 14 | 2 | 70 / 70 | 18 |
 | [3](../../cores/cpu03/verification/requirements.json) | 18 | 2 | 80 / 80 | 18 |
 | [4](../../cores/cpu04/verification/requirements.json) | 12 | 3 | 102 / 102 | 19 |
@@ -23,15 +23,29 @@ The December 12, 2026 campaign recorded **2,450 positive UVM runs** and **150 in
 
 The native environments hit **3,515 / 3,515** ordinary bins counted across stages. Some stages intentionally reuse definitions. The CPU14 architectural campaign missed compressed retirement in lane six. The separate [width harness](../../cores/cpu14/verification/inherited/width/README.md) exercised this case **16 times in each** of the centralized, banked, clustered and steered profiles. It varies external commit readiness and single stepping. No DUT state is forced. The checker compares bin names and combines hits within each profile only.
 
-**196 requirements remain open** across CPU1–10. The last column is the stage-plan inventory reported by `make coverage-audit`. It includes detailed interactions, formal proofs and platform obligations beyond ordinary UVM covergroups. The zero entries for CPU11–14 reflect previously recorded requirement status. Their full qualification, code coverage and archived formal proofs were not reissued for this RTL revision. The table makes no claim of exhaustive correctness, timing closure or physical signoff.
+**195 requirements remain open** across CPU1–10. The last column is the stage-plan inventory reported by `make coverage-audit`. It includes detailed interactions, formal proofs and platform obligations beyond ordinary UVM covergroups. The zero entries for CPU11–14 reflect previously recorded requirement status. Their full qualification, code coverage and archived formal proofs were not reissued for this RTL revision. The table makes no claim of exhaustive correctness, timing closure or physical signoff.
 
 ## Specific regressions outside those totals
 
 * **CPU1** passed [65 extension cases, 13 load faults and 182 store/reload cases](../../cores/cpu01/verification/evidence/byte-memory.json) on two delay schedules. The independent inventory includes LB, LBU, LH, LHU and LW at every natural lane. Each lane sees zero, one, largest positive, the sign bit alone and all ones. Stores cross seven legal byte masks with all 13 load forms and lanes, using either a distinct data register or the base register itself. The scoreboard checks the full bus payload and retirement record, surrounding bytes and unchanged fault destination. Read corruption and a changed neighboring byte each caused the required rejection.
+* **CPU1 control transfers** passed [32 jump combinations](../../cores/cpu01/verification/evidence/control-matrix.json), taken and untaken tests for all six branch predicates, six exception cases and a misaligned reset PC. JAL has no source register and encodes an even displacement. Its eight cases combine two destination roles, both offset signs and two alignments. JALR covers three destination roles, both signs and all four low-bit patterns before clearing bit zero. The checker compares the original source, link and precise fault record.
 * **CPU1–4** exercised RV32 address wrap, split fetch and second-half fault on CPU3, and 1,928,448 PMP boundary cases plus 48 lock cases on CPU4.
 * **CPU5–14** exercised fetched CSR instructions and interrupt behavior. The two distinct direct CSR implementations each passed 1,205,601 checks. The checker rejected lost hidden pending state, external interrupt latching and reversed destination priority separately on each implementation.
 * **CPU10–14** passed all 11,968 head and advance pairs at depths 1 to 32 in each of seven queue-index functions. This finite calculation checks the arithmetic independently of the controller.
 * **CPU11–14** passed the hardware-view boundary tests with randomized initial storage. The store-order regression failed at cycle 2,872 on the earlier CPU11 cache. The corrected cache passed one-cycle and eight-cycle response holds on seeds 1, 42 and 257. CPU14 uses the earlier cache only in its legacy configuration. Its qualified banked cache already enforced this order.
+
+## CPU1 RTL points
+
+The canonical UVM build also collected RTL code coverage. The [review](../../cores/cpu01/verification/evidence/control-matrix.json) matches design points by relative RTL file, line, column, kind and Verilator point label. The added runs use the control test with reset PCs 0 and 2. No point was waived.
+
+| Point type | Canonical UVM | With control tests |
+|---|---:|---:|
+| Branch | 60 / 62 | 62 / 62 |
+| Line | 85 / 95 | 90 / 95 |
+| Expression | 71 / 78 | 75 / 78 |
+| Toggle | 1,580 / 2,056 | 1,674 / 2,056 |
+
+Five default cases remain unhit in the controller, ALU and decoder. Unreachability has not been proved. These counts apply to CPU1 only.
 
 ## Evidence and reproduction
 
@@ -40,7 +54,7 @@ The native environments hit **3,515 / 3,515** ordinary bins counted across stage
 ```sh
 python3 tools/check-standalone-results.py
 make flat-check
-make byte-memory CPU=1
+make byte-memory control-check CPU=1
 make hardware-boundary CPU=12 JOBS=1
 make isolated-uvm CPU=13 JOBS=2 UVM_WORKERS=2
 make isolated-fullcore-uvm CPU=14 JOBS=2 UVM_WORKERS=2

@@ -1,0 +1,117 @@
+{
+  "status": "pass",
+  "source_hashes": {
+    "cores/cpu01/verification/control-matrix.py": "ffa9606230a5d3658ec76bd9496dd695c31285d70ac6d045ecdddcf56e45dfbb",
+    "cores/cpu01/rtl.f": "81501f1fc22bcfcd6dba5865cbdffe7908f75bd7f706857583aa9247fa72a968",
+    "cores/cpu01/tb/cpu01_control_tb.sv": "17ceef4bbe4ad25a6f4f0959450c0450678c0577970b218d20a7c8634c32524d",
+    "cores/cpu01/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+    "cores/cpu01/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+    "cores/cpu01/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+    "cores/cpu01/rtl/cpu01_core.sv": "447aeebf5a8c7856a567b19dd465e1a73ee2603c04ff52b082ebb7245a6bc9d4"
+  },
+  "defined": 32,
+  "cells": {
+    "jal.negative0.rd0.low0.trap0": 1,
+    "jal.negative0.rd0.low2.trap1": 1,
+    "jal.negative0.rd6.low0.trap0": 1,
+    "jal.negative0.rd6.low2.trap1": 1,
+    "jal.negative1.rd0.low0.trap0": 1,
+    "jal.negative1.rd0.low2.trap1": 1,
+    "jal.negative1.rd6.low0.trap0": 1,
+    "jal.negative1.rd6.low2.trap1": 1,
+    "jalr.negative0.rd0.low0.trap0": 1,
+    "jalr.negative0.rd0.low1.trap0": 1,
+    "jalr.negative0.rd0.low2.trap1": 1,
+    "jalr.negative0.rd0.low3.trap1": 1,
+    "jalr.negative0.rd5.low0.trap0": 1,
+    "jalr.negative0.rd5.low1.trap0": 1,
+    "jalr.negative0.rd5.low2.trap1": 1,
+    "jalr.negative0.rd5.low3.trap1": 1,
+    "jalr.negative0.rd6.low0.trap0": 1,
+    "jalr.negative0.rd6.low1.trap0": 1,
+    "jalr.negative0.rd6.low2.trap1": 1,
+    "jalr.negative0.rd6.low3.trap1": 1,
+    "jalr.negative1.rd0.low0.trap0": 1,
+    "jalr.negative1.rd0.low1.trap0": 1,
+    "jalr.negative1.rd0.low2.trap1": 1,
+    "jalr.negative1.rd0.low3.trap1": 1,
+    "jalr.negative1.rd5.low0.trap0": 1,
+    "jalr.negative1.rd5.low1.trap0": 1,
+    "jalr.negative1.rd5.low2.trap1": 1,
+    "jalr.negative1.rd5.low3.trap1": 1,
+    "jalr.negative1.rd6.low0.trap0": 1,
+    "jalr.negative1.rd6.low1.trap0": 1,
+    "jalr.negative1.rd6.low2.trap1": 1,
+    "jalr.negative1.rd6.low3.trap1": 1
+  },
+  "unhit": [],
+  "runs": [
+    {
+      "reset_pc": 0,
+      "log_sha256": "aea5ce007310de3b3878ff4c9a6f4defe82e50e5f7c62668c50a54da7150721e",
+      "coverage_sha256": "0378963a6d1d15fc09a8c0bf540974bbb84b3dcb888c38ecc4842e7e8983d8e4"
+    },
+    {
+      "reset_pc": 2,
+      "log_sha256": "d85d8194170a55f49d09f027a0bdc730bd596ae04a94d3d8d4f9032fb248c5a7",
+      "coverage_sha256": "d0c2c85e7f5bcdf4781e6964ed29d83cd7a71288ab734e85e6d691fb4e858e13"
+    }
+  ],
+  "rtl_point_review": {
+    "canonical_uvm": {
+      "toggle": {
+        "defined": 2056,
+        "hit": 1580
+      },
+      "line": {
+        "defined": 95,
+        "hit": 85
+      },
+      "expr": {
+        "defined": 78,
+        "hit": 71
+      },
+      "branch": {
+        "defined": 62,
+        "hit": 60
+      }
+    },
+    "with_control": {
+      "toggle": {
+        "defined": 2056,
+        "hit": 1674
+      },
+      "line": {
+        "defined": 95,
+        "hit": 90
+      },
+      "expr": {
+        "defined": 78,
+        "hit": 75
+      },
+      "branch": {
+        "defined": 62,
+        "hit": 62
+      }
+    },
+    "remaining_lines": [
+      "rtl/cpu01_core.sv:237:13:case",
+      "rtl/cpu01_core.sv:249:9:case",
+      "rtl/rv32i_alu.sv:22:7:case",
+      "rtl/rv32i_decode.sv:79:11:case",
+      "rtl/rv32i_decode.sv:92:11:case"
+    ],
+    "uvm_sha256": {
+      "cpu01_fault_test-seed-1.dat": "49a619927f91ee44c01cdf14dad73044f4b8e9e30aec6119b78f14dd9210e945",
+      "cpu01_fault_test-seed-42.dat": "4c8463663ca825eb657368dd11cc441d22eed66e4bc9ee4e78367872d2edce8b",
+      "cpu01_latency_test-seed-1.dat": "b0a61f856d6839caca87132c3ac5b16e831a6d0f386005f253095fc7be4a5c1a",
+      "cpu01_latency_test-seed-42.dat": "925c7c6cacef8da66d3b6062d7363a2dc049842f98a271ef90c1ce2be6233da0",
+      "cpu01_random_test-seed-1.dat": "3a6557f256852fc0198c2bbf55be640cb9c2ed500d8aa029978d2b80096a2d1b",
+      "cpu01_random_test-seed-42.dat": "56e47438d0dab1bcf5f85c745b418c0aeab382bb2e568c3847233746feb16278",
+      "cpu01_reset_test-seed-1.dat": "0e0c55524bfff39a7e67a74c5f86b0d69d4f586539f18343883b24506ac76fc1",
+      "cpu01_reset_test-seed-42.dat": "f240a507378eea1a9728d9eeffda18a12cf01e1854e98fea3d88e1095153dffd",
+      "cpu01_smoke_test-seed-1.dat": "48e4d5645c0de30846dba7fc7f820775ea6987e879206a534db7fa312043d068",
+      "cpu01_smoke_test-seed-42.dat": "b54cd0a33646c73f2ba59942e81933a4eb9ac2c7788fda110247945aba6b7587"
+    }
+  }
+}

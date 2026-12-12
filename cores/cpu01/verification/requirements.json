@@ -109,7 +109,7 @@
     {
       "id": "CPU01-V004",
       "title": "JAL/JALR with `rd=0`, `rd=rs1`, negative offsets, and odd computed targets. Include unsupported target alignment.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "run",
@@ -130,15 +130,92 @@
           "kind": "source",
           "path": "cores/cpu01/verification.md",
           "detail": "Independent checker/formal obligation: Check original source snapshot, link PC, low-bit clearing, and chosen precise misalignment trap contract."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu01/verification/evidence/control-matrix.json",
+          "detail": "Signed offsets and all legal register roles and target low bits."
         }
       ],
       "required_interactions": [
         "Jump kind \u00d7 destination alias \u00d7 target alignment \u00d7 trap."
       ],
-      "open": [
-        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Jump kind \u00d7 destination alias \u00d7 target alignment \u00d7 trap."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Jump kind \u00d7 destination alias \u00d7 target alignment \u00d7 trap.",
+          "path": "cores/cpu01/verification/evidence/control-matrix.json",
+          "required_cells": [
+            "jal.negative0.rd0.low0.trap0",
+            "jal.negative0.rd0.low2.trap1",
+            "jal.negative0.rd6.low0.trap0",
+            "jal.negative0.rd6.low2.trap1",
+            "jal.negative1.rd0.low0.trap0",
+            "jal.negative1.rd0.low2.trap1",
+            "jal.negative1.rd6.low0.trap0",
+            "jal.negative1.rd6.low2.trap1",
+            "jalr.negative0.rd0.low0.trap0",
+            "jalr.negative0.rd0.low1.trap0",
+            "jalr.negative0.rd0.low2.trap1",
+            "jalr.negative0.rd0.low3.trap1",
+            "jalr.negative0.rd5.low0.trap0",
+            "jalr.negative0.rd5.low1.trap0",
+            "jalr.negative0.rd5.low2.trap1",
+            "jalr.negative0.rd5.low3.trap1",
+            "jalr.negative0.rd6.low0.trap0",
+            "jalr.negative0.rd6.low1.trap0",
+            "jalr.negative0.rd6.low2.trap1",
+            "jalr.negative0.rd6.low3.trap1",
+            "jalr.negative1.rd0.low0.trap0",
+            "jalr.negative1.rd0.low1.trap0",
+            "jalr.negative1.rd0.low2.trap1",
+            "jalr.negative1.rd0.low3.trap1",
+            "jalr.negative1.rd5.low0.trap0",
+            "jalr.negative1.rd5.low1.trap0",
+            "jalr.negative1.rd5.low2.trap1",
+            "jalr.negative1.rd5.low3.trap1",
+            "jalr.negative1.rd6.low0.trap0",
+            "jalr.negative1.rd6.low1.trap0",
+            "jalr.negative1.rd6.low2.trap1",
+            "jalr.negative1.rd6.low3.trap1"
+          ],
+          "hit_cells": [
+            "jal.negative0.rd0.low0.trap0",
+            "jal.negative0.rd0.low2.trap1",
+            "jal.negative0.rd6.low0.trap0",
+            "jal.negative0.rd6.low2.trap1",
+            "jal.negative1.rd0.low0.trap0",
+            "jal.negative1.rd0.low2.trap1",
+            "jal.negative1.rd6.low0.trap0",
+            "jal.negative1.rd6.low2.trap1",
+            "jalr.negative0.rd0.low0.trap0",
+            "jalr.negative0.rd0.low1.trap0",
+            "jalr.negative0.rd0.low2.trap1",
+            "jalr.negative0.rd0.low3.trap1",
+            "jalr.negative0.rd5.low0.trap0",
+            "jalr.negative0.rd5.low1.trap0",
+            "jalr.negative0.rd5.low2.trap1",
+            "jalr.negative0.rd5.low3.trap1",
+            "jalr.negative0.rd6.low0.trap0",
+            "jalr.negative0.rd6.low1.trap0",
+            "jalr.negative0.rd6.low2.trap1",
+            "jalr.negative0.rd6.low3.trap1",
+            "jalr.negative1.rd0.low0.trap0",
+            "jalr.negative1.rd0.low1.trap0",
+            "jalr.negative1.rd0.low2.trap1",
+            "jalr.negative1.rd0.low3.trap1",
+            "jalr.negative1.rd5.low0.trap0",
+            "jalr.negative1.rd5.low1.trap0",
+            "jalr.negative1.rd5.low2.trap1",
+            "jalr.negative1.rd5.low3.trap1",
+            "jalr.negative1.rd6.low0.trap0",
+            "jalr.negative1.rd6.low1.trap0",
+            "jalr.negative1.rd6.low2.trap1",
+            "jalr.negative1.rd6.low3.trap1"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU01-V005",

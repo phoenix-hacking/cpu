@@ -38,7 +38,7 @@ make flat-check
 make hardware-check CPU=12
 make queue-check CPU=14
 make boundary CPU=12
-make byte-memory CPU=1
+make byte-memory control-check CPU=1
 make hardware-boundary CPU=14
 make csr-mutation CPU=11
 make isolated-uvm CPU=12 JOBS=2 UVM_WORKERS=2
@@ -73,6 +73,8 @@ The regular lint target checks the assertion-enabled sources with strict warning
 | CPU5–14 | CSR aliasing, external pending and interrupt priority, plus actual fetched instructions and precise retirement |
 | CPU6 | Both harts, both dirty writeback beats, injected errors and retry at three delay settings |
 | CPU8–14 | Stalled retirement with delayed memory responses |
+
+CPU1's `byte-memory` and `control-check` targets run the additional load, store, jump and fault matrices. To regenerate their tracked records, start with `make fast-regress uvm-regress CPU=1`, then run each of `cores/cpu01/verification/byte-memory.py` and `cores/cpu01/verification/control-matrix.py` with Python, `--update` and `--verilator "$PWD/.tools/python/verilator/bin/verilator"`. The control review validates the ten positive canonical UVM coverage databases and combines RTL points with the control cases. Use `python3 tools/coverage-audit.py --cpu 1 --validate-evidence` to check the current source and run records.
 
 The cache scoreboard initializes its counters once at campaign start so they span both DUT resets. The direct CSR tests use an architectural model. The instruction-path tests also check fixed, independently specified expectations. They observe all retirement lanes and require exact instruction and case counts.
 

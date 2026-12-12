@@ -200,7 +200,11 @@ ifeq ($(CPU_NUMBER),1)
 byte-memory: guard
 	python3 cores/cpu01/verification/byte-memory.py --verilator '$(VERILATOR)' --jobs $(JOBS)
 
-regress: byte-memory
+.PHONY: control-check
+control-check: guard
+	python3 cores/cpu01/verification/control-matrix.py --verilator '$(VERILATOR)' --jobs $(JOBS)
+
+regress: byte-memory control-check
 endif
 
 ifneq ($(filter 5 11,$(CPU_NUMBER)),)

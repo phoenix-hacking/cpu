@@ -1,0 +1,37 @@
+{
+  "scope": "Conditional combinational cone: on actual LSQ same-owner negative, retirement is disallowed even after previous positive and equal value; fresh store admission is blocked. Does not prove which memory/provider event generates the LSQ negative or withdraw already held store traffic.",
+  "source_sha256": {
+    "control": "ca297bba8b54916f239a7c10b328ff76e9cb36edc89f226affcc4ac89d947b52",
+    "backend": "5bc25565bcb349115af60f672985f17611b010de0169db56d65022ec4f39f43a",
+    "lsq": "90f682e26105c2c4d94d8f54cf978bb837f681d33014c7e9b68024636def889d",
+    "core": "bcfdefb7c100727b52f1736a441a506f0a23b31b177c6f182decbbe0b8c260ea"
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "queries": [
+    {
+      "name": "same-edge-revocation-blocks-even-equal-value",
+      "outcome": "unsat",
+      "query_sha256": "109d02068d22b447befc6a95db4ebd6d900ee1b51e19a0b97543a1aea3de055d"
+    },
+    {
+      "name": "retiring-as-if-no-current-negative-negative-control",
+      "outcome": "sat",
+      "query_sha256": "d7d6588eb0b917f6ca98071ee73db0253252a997eb5c38c19dbb756750270092"
+    },
+    {
+      "name": "other-owner-is-not-this-revocation",
+      "outcome": "sat",
+      "query_sha256": "b792403501e1e8a12713e20c5f998ef9b018852f053b084f5e25bbf9c416d975"
+    },
+    {
+      "name": "positive-verdict-can-retire",
+      "outcome": "sat",
+      "query_sha256": "da8507f251679ba18e784686fa650d7a66173b49c7c70d7a30df3575f748e65a"
+    },
+    {
+      "name": "active-prevents-fresh-store-eligibility",
+      "outcome": "unsat",
+      "query_sha256": "577f37f7e5ee096006a8964ebb554203ffd0a45e64e1a119b95d68011845f33b"
+    }
+  ]
+}

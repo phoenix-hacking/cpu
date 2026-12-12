@@ -1,0 +1,122 @@
+{
+  "scope": "Inductive lemma for the abstract ROB-ring projection, using the source-checked retirement prefix, recovery suffix, flush and append operations. Not an RTL netlist equivalence proof. No memory ordering or external provider claim.",
+  "source_sha256": "6d0c3d0b4e45a4951fc9dd5ea6ca481330e08b5dd54711d438ad667e4d0276fa",
+  "parameters": {
+    "entries": [
+      16,
+      32
+    ],
+    "dispatch_retire_width": [
+      4,
+      6
+    ]
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "results": [
+    {
+      "case": "prefix-16-4",
+      "result": "unsat",
+      "query_sha256": "c8e6fa3eb3e57d9aebd426c766f3b0572ab02f26532241b10ac09c28917691df"
+    },
+    {
+      "case": "no-overwrite-16-4",
+      "result": "unsat",
+      "query_sha256": "ff72b37f52004af00ad51faef0f15f517090676b2b61737981da07e7f91d0ca3"
+    },
+    {
+      "case": "wrapped-example-16-4",
+      "result": "sat",
+      "query_sha256": "b3207e9a30d0f52f68da32c12326524dcd490e04a4279dec4eaf0775a9cbc02d"
+    },
+    {
+      "case": "pop-head-mutant-16-4",
+      "result": "sat",
+      "query_sha256": "fbdd95808f5fb4de9f3edf5a3dc93cb232117f93de4f333c1af99dac1e9da45a"
+    },
+    {
+      "case": "prefix-16-6",
+      "result": "unsat",
+      "query_sha256": "512813c044ce2845ea0927a655efaa73f23b6cb29af886ea4d271125b8da83da"
+    },
+    {
+      "case": "no-overwrite-16-6",
+      "result": "unsat",
+      "query_sha256": "d4a08e1bfb8683502468f970d9e333ad4c9e12881c563effae30664b44c0b6c4"
+    },
+    {
+      "case": "wrapped-example-16-6",
+      "result": "sat",
+      "query_sha256": "8413ed1cadc94b47d2d0ec3f15196c0cb5405bfcf6c35082a09883a89dba90ca"
+    },
+    {
+      "case": "pop-head-mutant-16-6",
+      "result": "sat",
+      "query_sha256": "19e83b94a6c311f46b8f2d24edcf2d98987a08b69702d3439f2ee75b7b2f5aed"
+    },
+    {
+      "case": "prefix-32-4",
+      "result": "unsat",
+      "query_sha256": "cdd0d5893de66a45daf5b7f4e7c1b285c62ba3973eb5386604fda2466735deb6"
+    },
+    {
+      "case": "no-overwrite-32-4",
+      "result": "unsat",
+      "query_sha256": "332bba43809d7513cd0b1a99dd29f8aaeb8649dfaeaffc5aa3705605e00e9005"
+    },
+    {
+      "case": "wrapped-example-32-4",
+      "result": "sat",
+      "query_sha256": "87e2fb18829263c59ca545f73dccb30ed01279e812a995ce475fc6c727157d70"
+    },
+    {
+      "case": "pop-head-mutant-32-4",
+      "result": "sat",
+      "query_sha256": "fb5b0d0bfa01b3d71c93335b6294fdb19fd226aab867a6ca73b42f1fc145edac"
+    },
+    {
+      "case": "prefix-32-6",
+      "result": "unsat",
+      "query_sha256": "e62951ba0b2866ddab19bb57fc8509f09d46edd02b85775ed4d286e30f6bd20d"
+    },
+    {
+      "case": "no-overwrite-32-6",
+      "result": "unsat",
+      "query_sha256": "682a538ac43d9d42df57f14ae800316df97169e8c45effdc7eb14083d6ce4205"
+    },
+    {
+      "case": "wrapped-example-32-6",
+      "result": "sat",
+      "query_sha256": "3630b632e32945c5a0d1dc95bf5bee8bd3bbe6e84177d6c01f96e81a6014987b"
+    },
+    {
+      "case": "pop-head-mutant-32-6",
+      "result": "sat",
+      "query_sha256": "8ec0a0e7b7b25bcfaad18f660012086472eedb760da7358e0639615faea6f480"
+    },
+    {
+      "case": "no-hole-recovery-suffix",
+      "result": "unsat",
+      "query_sha256": "305348d67dff8288f5ea8ee07b462ab1dba4cd66c370c3872599c0dfabe16ab6"
+    },
+    {
+      "case": "reversed-recovery-predicate-control",
+      "result": "sat",
+      "query_sha256": "c63929ad075a67f4f349c8ebb060a1fc8c1de4870588abdc88cbf84a3ca4686f"
+    },
+    {
+      "case": "ordered-append",
+      "result": "unsat",
+      "query_sha256": "4389254b37517af2d7285d68b659f4a64ce9c03efe82a91b791bb9aa91b6e8eb"
+    },
+    {
+      "case": "allocated-next-bounds",
+      "result": "unsat",
+      "query_sha256": "e119f3d650cec89fb5bfba93f6a7029bfa1abbd0cd41af3fed1be0d92cb7741f"
+    },
+    {
+      "case": "duplicate-dispatch-control",
+      "result": "sat",
+      "query_sha256": "0dc0e5f554b2bbcbd25eb13b7a16f551d64e9fa292d2e72a9da549a14cf504c3"
+    }
+  ]
+}

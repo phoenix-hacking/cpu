@@ -2,6 +2,11 @@
 
 The standalone source lists implement the integrated second milestone and
 exercise part of the third. Use the [build guide](standalone.md) to replay.
+The [Wave 3 record](verification/final/README.md) extends the results below
+with seeded core programs, native counters, directed component tests, solver
+queries and checker controls. The [requirement register](verification/requirements.json)
+records the current disposition for each original interaction.
+
 The [machine-readable record](verification/standalone-results.json) keeps
 source digests, simulation summaries, native covergroup counts and solver
 results. Rechecking that record verifies its inventory and digests. A fresh
@@ -123,16 +128,7 @@ userspace still require separate runs on this core.
 
 ## Open graduation work
 
-The full [requirement ledger](verification/current/remaining.json) applies
-to the earlier named source selections. These new results narrow the ROB
-prefix and held-store obligations. The full product is still open.
-
-- Requalify inherited software, coherence, interrupts and VM against the
-  standalone selection. The earlier two-hart Linux Sv39 checkpoint used a
-  different binary and supplies no standalone userspace result.
-- Extend ordering, prediction ownership and domain-switch coverage across
-  coincident recovery events, reset and exhaustion. Complete the dependent
-  replay and byte-overlap matrices under memory pressure.
-- Compose the bounded service assumptions across translation, fetch,
-  demand and exploration. Extend the default workload comparison
-  to the remaining parameter points and checker controls.
+The [Wave 3 audit](verification/final/README.md) supersedes the earlier
+[progress snapshot](verification/current/remaining.json) for the standalone
+selection. The saved ablation measurements and timer firmware results above
+remain separate from that audit's new executions.

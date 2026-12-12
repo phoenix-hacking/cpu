@@ -1,14 +1,21 @@
 # CPU15 — Value prediction + runahead
 
-**Status: standalone wave-one foundations implemented; the complete CPU15 stage remains open.** The production SystemVerilog now includes a PC/domain-tagged last-value predictor and a separate outstanding-prediction validation, commit and replay tracker. The complete core remains `not_implemented` / `specified_only`; none of the thirteen original stage requirements is closed by these components alone.
+**The standalone core implements Waves 1 and 2. Wave 3 verification is in progress.**
 
-## Implemented first wave
+Start with the [build guide](standalone.md), the [standalone results](standalone-validation.md)
+and the [Wave 3 evidence](verification/final/README.md). The [requirement register](verification/requirements.json)
+tracks the original scenario products. From the repository root, run
+`make report CPU=15` to validate saved results or `make wave3 CPU=15` to run the extended tests.
+The production [source list](rtl.f) selects the integrated core and its local dependencies.
 
-The predictor has saturating confidence, full PC/domain tag checks, committed and validated training gates, domain invalidation, global flush and disable behavior. The tracker retains complete 128-bit owner identities and ordered ages; it requires actual-value and ordering validation before oldest-owner commit, blocks dependent stores until the prediction is retired, emits a stable replay request after failure, and trains only from actual committed data.
+## Earlier milestones
 
-The [wave-one test plan](verification/wave1-testplan.md) describes the real Accellera UVM environment, independent SystemVerilog models, observed functional coverage, deterministic seeds and three actual RTL mutation checks. Accepted execution, coverage, mutation and bounded-formal results are recorded only in the current source-bound `verification/evidence/wave1.json` and its `verification/evidence/wave1-run.zip`. If either is absent or fails `make -C cores/cpu15 validate`, this wave is not qualified. This source description does not claim a passing result. Its transaction count is the sum of accepted allocations, true tracker commits and predictor updates at the component interfaces; it is not a count of executed or retired RISC-V instructions.
-
-The next [implementation wave](wave-plan.md) connects these controls to the actual CPU14 rename, operand delivery, execution, LSQ and architectural retirement paths, then adds checkpoint restoration and runahead. Prediction ancestry, real dependent consumers, coherent store visibility, poison propagation, temporary runahead stores, reserved demand capacity, inherited regressions and the full stage experiments remain required. The original architecture and graduation text below remains normative.
+The first wave introduced a PC and domain tagged last-value predictor,
+a tracker for outstanding predictions and an Accellera UVM component environment.
+The second connected prediction ancestry, validation, recovery and runahead to
+the rename, execution, load/store, coherent memory and retirement paths.
+The [wave plan](wave-plan.md) describes the original acceptance contract.
+Historical component archives apply to the revisions that produced them.
 
 ## Why this machine exists
 

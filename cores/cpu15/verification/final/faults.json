@@ -1,0 +1,136 @@
+{
+  "modules": {
+    "explorer_completion-all": [
+      "rtl/runahead_integrated/cpu15_runahead_integration_pkg.sv",
+      "rtl/standalone/cpu15_runahead_temp_store.sv",
+      "rtl/standalone/cpu15_runahead_operand_map.sv",
+      "rtl/standalone/cpu15_runahead_engine.sv",
+      "verification/wave3/cpu15_wave3_ref_pkg.sv"
+    ],
+    "adapter_pressure-4": [
+      "rtl/cpu05_pkg.sv",
+      "rtl/cpu14_scalable_pkg.sv",
+      "rtl/integrated/cpu15_integration_pkg.sv",
+      "rtl/runahead_integrated/cpu15_runahead_system_pkg.sv",
+      "rtl/standalone/cpu15_runahead_credits.sv",
+      "rtl/standalone/cpu15_policy_adapter.sv"
+    ]
+  },
+  "mutants": {
+    "source0_poison": {
+      "profile": "explorer_completion-all",
+      "file": "rtl/standalone/cpu15_runahead_operand_map.sv",
+      "edits": [
+        [
+          "result_poison_o=force_poison_i || source0_bad || source1_bad;",
+          "result_poison_o=force_poison_i || source1_bad;"
+        ]
+      ],
+      "expected": "CPU15_EC_POISON",
+      "cell": 0
+    },
+    "source1_poison": {
+      "profile": "explorer_completion-all",
+      "file": "rtl/standalone/cpu15_runahead_operand_map.sv",
+      "edits": [
+        [
+          "result_poison_o=force_poison_i || source0_bad || source1_bad;",
+          "result_poison_o=force_poison_i || source0_bad;"
+        ]
+      ],
+      "expected": "CPU15_EC_POISON",
+      "cell": 14
+    },
+    "unknown_temporary_byte": {
+      "profile": "explorer_completion-all",
+      "file": "rtl/standalone/cpu15_runahead_temp_store.sv",
+      "edits": [
+        [
+          "poison_d[index][offset]=store_poison_i[b];",
+          "poison_d[index][offset]=1'b0;"
+        ]
+      ],
+      "expected": "CPU15_EC_POISON",
+      "cell": 12
+    },
+    "evicted_alias_fallback": {
+      "profile": "explorer_completion-all",
+      "file": "rtl/standalone/cpu15_runahead_engine.sv",
+      "edits": [
+        [
+          "temporary_forward!='0||temporary_poison!='0||eviction_seen_q;",
+          "temporary_forward!='0||temporary_poison!='0;"
+        ]
+      ],
+      "expected": "CPU15_EC_PREFETCH",
+      "cell": 85
+    },
+    "signed_byte_extension": {
+      "profile": "explorer_completion-all",
+      "file": "rtl/standalone/cpu15_runahead_engine.sv",
+      "edits": [
+        [
+          "0:return {{56{value[7]}},value[7:0]};",
+          "0:return {56'b0,value[7:0]};"
+        ]
+      ],
+      "expected": "CPU15_EC_RESULT",
+      "cell": 116
+    },
+    "trigger_poison": {
+      "profile": "explorer_completion-all",
+      "file": "rtl/standalone/cpu15_runahead_engine.sv",
+      "edits": [
+        [
+          "map_alloc_poison=init_index_q!=0&&init_index_q==trigger_rd_q;",
+          "map_alloc_poison=1'b0;"
+        ]
+      ],
+      "expected": "CPU15_EC_POISON",
+      "cell": 0
+    },
+    "block_demand": {
+      "profile": "adapter_pressure-4",
+      "file": "rtl/standalone/cpu15_policy_adapter.sv",
+      "edits": [
+        [
+          "else if(slots_q[0].valid&&!slots_q[0].sent)selection=0;",
+          "else if(slots_q[0].valid&&!slots_q[0].sent)selection=-1;"
+        ]
+      ],
+      "expected": "CPU15_AP_DEMAND_PROGRESS",
+      "cell": 0
+    },
+    "wrap_confidence": {
+      "profile": "confidence-6",
+      "file": "rtl/cpu15_value_predictor.sv",
+      "edits": [
+        [
+          "confidence_q[entry] <= (confidence_q[entry] == CONF_MAX) ?\n                            CONF_MAX : confidence_q[entry] + CONF_BITS'(1);",
+          "confidence_q[entry] <= confidence_q[entry] + CONF_BITS'(1);"
+        ]
+      ],
+      "expected": "CPU15_CONF_CONFIDENCE",
+      "cell": null
+    },
+    "update_on_squash": {
+      "profile": "squash_training_four-4",
+      "file": "rtl/cpu15_replay_control.sv",
+      "edits": [
+        [
+          "  assign training_valid=training_i.valid&&\n    (!active_q||training_i.token!=owner_q.token||tracker_train_valid);",
+          "  wire fault_training=tracker_replay_ready&&replay_reason==2'd1&&!actual_fault_q;\n  assign training_valid=fault_training||(training_i.valid&&\n    (!active_q||training_i.token!=owner_q.token||tracker_train_valid));"
+        ],
+        [
+          ".train_valid_i(training_valid),.train_committed_i(training_i.valid),\n    .train_value_valid_i(training_i.valid),.train_order_valid_i(training_i.valid),\n    .train_squashed_i(1'b0),.train_pc_i(training_i.pc),.train_domain_i(domain_i),\n    .train_value_i(training_i.value),",
+          ".train_valid_i(training_valid),.train_committed_i(fault_training||training_i.valid),\n    .train_value_valid_i(fault_training||training_i.valid),.train_order_valid_i(fault_training||training_i.valid),\n    .train_squashed_i(1'b0),.train_pc_i(fault_training?pc_q:training_i.pc),.train_domain_i(domain_i),\n    .train_value_i(fault_training?actual_q:training_i.value),"
+        ],
+        [
+          "debug_o.train_token=training_i.token;debug_o.train_pc=training_i.pc;debug_o.train_value=training_i.value;",
+          "debug_o.train_token=fault_training?owner_q.token:training_i.token;debug_o.train_pc=fault_training?pc_q:training_i.pc;debug_o.train_value=fault_training?actual_q:training_i.value;"
+        ]
+      ],
+      "expected": "CPU15_EXACT_TRAIN_KILLED"
+    }
+  }
+}

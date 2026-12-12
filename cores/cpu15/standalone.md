@@ -20,6 +20,8 @@ would combine incompatible module definitions.
 | `make transport-check CPU=15` | Exercise all 65,536 transport tags, provider reuse, seeded epoch exhaustion and two broken controls |
 | `make ablation CPU=15` | Run all four workloads with prediction and runahead independently enabled and disabled, then inject a validation error |
 | `make regress CPU=15 JOBS=2` | Both widths, both seeds, all five profiles, focused proofs, transport checks, timer interrupts and ablations |
+| `make wave3 CPU=15 JOBS=2` | Run the [extended campaigns](verification/final/README.md) and rebuild their evidence |
+| `make wave3-check CPU=15` | Recompute the scenario products and reject corrupted evidence |
 | `make report CPU=15` | Check the published [results](verification/standalone-results.json) against the source files |
 
 Run `make bootstrap` at the root for the pinned tools. For a detached build,

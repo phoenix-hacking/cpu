@@ -1,0 +1,19 @@
+{
+  "scope": "Exact-source projection of idle-service arbitration and turn update. The bound covers continuously valid, response-buffer-eligible requests across at least three non-serial BUS_IDLE opportunities, not clock cycles or MMU and provider liveness.",
+  "candidate": "6468285166334f80b05d4eead917baf05ac46f52",
+  "source_sha256": {
+    "cores/cpu15/rtl/policy_integrated/cpu15_policy_service.sv": "2c8d858642d7bb77eeded81797f2b00bfeaa4383b88301d9bb0b3857498cf747"
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "results": {
+    "valid-choice-preserves-turn-range": "unsat",
+    "no-skip-of-earlier-eligible-class": "unsat",
+    "loss-strictly-decreases-rotation-distance": "unsat",
+    "persistent-eligible-class-wins-by-third-opportunity": "unsat",
+    "no-grant-when-busy-or-serial-preempts": "unsat",
+    "third-opportunity-can-be-needed": "sat",
+    "frozen-turn-control-can-starve-persistent-demand": "sat",
+    "serial-preemption-control-defers-despite-eligibility": "sat",
+    "occupied-target-buffer-can-defer-a-waiting-offer": "sat"
+  }
+}

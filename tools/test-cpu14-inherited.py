@@ -57,7 +57,7 @@ class InheritedContracts(unittest.TestCase):
         data,_=runner.manifest()
         for name in ('fast','uvm','smp','soc','ablation-ftq2-pf0'):
             sources=data['tiers'][name]['sources']
-            self.assertIn('cores/cpu05/tb/cpu05_ref_pkg.sv',sources)
+            self.assertIn('cores/cpu14/tb/cpu05_ref_pkg.sv',sources)
             self.assertIn('cores/cpu14/rtl/cpu14_qualified_core.sv',sources)
         self.assertTrue(all(not s.startswith('cores/cpu14/verification/inherited/adapters/') for s in data['tiers']['frontend']['sources']))
 

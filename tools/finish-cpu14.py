@@ -70,7 +70,7 @@ GATE_INPUTS = (
     'cores/cpu14/verification/inherited/width/sources.json',
     'cores/cpu14/verification/formal/README.md',
     'cores/cpu14/verification/formal-issue/README.md',
-    'cores/cpu13/verification/sources.json',
+    'cores/cpu14/verification/inherited/original-contract.json',
 )
 
 
@@ -611,7 +611,7 @@ def collect():
     print('VALIDATE CPU14 inherited canonical and width archives', flush=True)
     inherited = module('cpu14_finish_inherited', 'tools/cpu14-inherited.py')
     inherited_contracts(read(BASE / 'inherited/sources.json'),
-                        read(ROOT / 'cores/cpu13/verification/sources.json'),
+                        read(ROOT / 'cores/cpu14/verification/inherited/original-contract.json'),
                         read(BASE / 'inherited/width/sources.json'))
     canonical = inherited.validate_archive()
     width_validator = module('cpu14_finish_width', 'tools/cpu14-inherited-width.py')

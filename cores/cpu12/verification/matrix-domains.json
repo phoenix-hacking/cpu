@@ -63649,7 +63649,7 @@
             "page=5,request=1,translation=1,eventual=1"
           ],
           "description": "Every page condition (allowed, execute denied, unmapped, bus error, PMP denied and partial halfword permission), demand/prefetch request, bare/Sv39 translation policy, and discarded/eventual-demand path. Privilege, PMP and SATP are established through actual issued and retired serial instructions. Independent PTE and physical memory responses check the exact owner, bytes, cause/tval, and absence of direct speculative updates to trap CSRs. Partial permission uses an actual four-byte PMP boundary and a halfword request at offset two; the subsequent next-halfword demand faults.",
-          "witness_source": "cores/cpu11/tb/cpu11_service_matrix_tb.sv"
+          "witness_source": "cores/cpu12/tb/cpu11_service_matrix_tb.sv"
         }
       ]
     },
@@ -63743,7 +63743,7 @@
             "fence=2,representation=walker,phase=2,contextchange=1,latency=2"
           ],
           "description": "Actual retired FENCE.I, SFENCE.VMA and SATP instructions with an old walker response before, on or after invalidation; unchanged or changed code/mapping context; and lower response delays 0, 1 and 2. An independent physical memory model checks restarted translation, correct new bytes, the precise simultaneous-response stall, refusal to grant prefetch authority from the old context, and authority granted after fresh demand. This architectural service product composes with the frontend representation product at the shared invalidation boundary.",
-          "witness_source": "cores/cpu11/tb/cpu11_service_matrix_tb.sv"
+          "witness_source": "cores/cpu12/tb/cpu11_service_matrix_tb.sv"
         },
         {
           "name": "frontend_boundary",
@@ -66805,7 +66805,7 @@
             "lane=3,prefix=4,graph=7,condition=5"
           ],
           "description": "The actual four-wide backend and LSQ with distinguished lane 0..3, accepted prefix 0..4, alias graph none/RAW/WAW/WAR/mixed/FP_RAW/FP_WAW/FP_mixed, and condition none/integer-PRF shortage/FP-PRF shortage/ROB shortage/IQ shortage/fault. Independent youngest-older-producer, allocation, resource and precise-retirement models check every legal cell. ROB-full preparation uses completed entries whose commit is stalled; IQ-full preparation uses resident unissued entries because this implementation shares one queue.",
-          "witness_source": "cores/cpu11/tb/cpu11_backend_matrix_tb.sv",
+          "witness_source": "cores/cpu12/tb/cpu11_backend_matrix_tb.sv",
           "exclusions": [
             {
               "cell": "lane=0,prefix=0,graph=0,condition=2",

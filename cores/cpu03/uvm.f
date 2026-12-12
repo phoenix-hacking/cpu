@@ -1,0 +1,16 @@
+rtl/cpu01_pkg.sv
+rtl/cpu02_pkg.sv
+rtl/cpu03_pkg.sv
+rtl/rv32i_decode.sv
+rtl/rv32i_alu.sv
+rtl/rv32c_decode.sv
+rtl/rv32m_iterative.sv
+rtl/cpu03_cache.sv
+rtl/cpu03_pipeline.sv
+rtl/cpu03_system.sv
+rtl/cpu03_core.sv
+tb/cpu03_ref_pkg.sv
+verification/uvm/cpu03_uvm_if.sv
+verification/uvm/cpu01_program_pkg.sv
+verification/uvm/cpu03_uvm_pkg.sv
+verification/uvm/cpu03_uvm_top.sv

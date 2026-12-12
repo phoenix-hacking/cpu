@@ -550,7 +550,11 @@ module cpu14_closure_core_tb #(
     end
     active=0;
   endtask
+`ifdef CPU_STANDALONE
+  `include "tb/cpu14_closure_reset_campaign.svh"
+`else
   `include "cores/cpu14/tb/cpu14_closure_reset_campaign.svh"
+`endif
   initial begin
     external_coherent_idle=1;closure_snoop=0;recycle_ack=0;provider_phase=0;provider_age=0;provider_hold=0;
     provider_events=0;provider_epoch_expected=0;provider_requests=0;last_response_id=0;provider_seen=0;prior_provider_ack=0;

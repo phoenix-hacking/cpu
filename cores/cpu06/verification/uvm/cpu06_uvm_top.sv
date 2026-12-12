@@ -15,7 +15,7 @@ module cpu06_uvm_top;
     assign bus.response_ready[h]=bus.core_mode?core_rsp_ready[h]:bus.manual_rsp_ready[h];
     assign bus.request[h]=bus.core_mode?core_request[h]:bus.manual_request[h];
     assign bus.reservation_clear[h]=bus.manual_clear[h]|(bus.core_mode&&core_clear[h]);
-    cpu05_core #(.RESET_PC(cpu06_program_pkg::BASE),.HART_ID(64'(h))) cpu(
+    cpu06_hart #(.RESET_PC(cpu06_program_pkg::BASE),.HART_ID(64'(h))) cpu(
       .clk_i(clk),.rst_ni(bus.rst_n&&bus.core_mode),.irq_i(core_interrupts[h]),.time_i(bus.time_value),
       .req_valid_o(core_req_valid[h]),.req_ready_i(bus.request_ready[h]),.req_o(core_request[h]),
       .rsp_valid_i(bus.response_valid[h]),.rsp_ready_o(core_rsp_ready[h]),.rsp_i(bus.response[h]),

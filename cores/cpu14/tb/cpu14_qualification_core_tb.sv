@@ -487,7 +487,11 @@ module cpu14_qualification_core_tb #(
     $display("CPU14_W3_CORE_CASE workload=%0d width=%0d mode=%0d steering=%0d stall=%0d events=%0d cycles=%0d wide_dispatch=%0d wide_retire=%0d fused=%0d hits=%0d reads=%0d remote=%0d cancellations=%0d bank_waits=%0d remote_waits=%0d writes=%0d replica_writes=%0d agu=%0d store_data=%0d translations=%0d cache=%0d seed=%0d",workload,WIDTH,mode,steering_mode,stall_mode,trace_index,cycles,case_wide_dispatch,case_wide_retire,case_fused,opcache.hit_operations,fabric_state.prf_reads,fabric_state.remote_launches,fabric_state.cancellations,fabric_state.bank_waits,fabric_state.remote_waits,fabric_state.durable_writes,fabric_state.replica_writes,capacity.agu_accepted,capacity.store_data_accepted,capacity.translation_accepted,capacity.cache_accepted,seed);
     active=0;
   endtask
+`ifdef CPU_STANDALONE
+  `include "tb/cpu14_qualification_reset_campaign.svh"
+`else
   `include "cores/cpu14/tb/cpu14_qualification_reset_campaign.svh"
+`endif
   initial begin
     irq_blocked_checks=0;reset_cases=0;warm_cases=0;pause_cases=0;stale_checks=0;reset_edges=0;
     req_ready=0;rsp_valid=0;commit_ready=0;active=0;done=0;memory_busy=0;time_value=0;

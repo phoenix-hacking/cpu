@@ -2,6 +2,11 @@
 // Architectural oracle: independent instruction decode and byte memory.
 // It never invokes RTL execution, translation, CSR, cache or FP helpers.
 package cpu05_ref_pkg;
+`ifdef CPU_STANDALONE
+  localparam string FP_VECTOR_DIR = "verification/vectors/fp/";
+`else
+  localparam string FP_VECTOR_DIR = "cores/cpu05/verification/vectors/fp/";
+`endif
   import cpu05_pkg::*;
   function automatic bit [31:0] ref_i(input int imm, r1, f, d);
     return ((32'(imm)&4095)<<20) | (32'(r1)<<15) | (32'(f)<<12) |
@@ -222,10 +227,10 @@ package cpu05_ref_pkg;
       bit expected_integer,expected_illegal;
       golden_fp_t value;
       cases_loaded=0;
-      list_fd=$fopen("cores/cpu05/verification/vectors/fp/index.txt","r");
+      list_fd=$fopen({FP_VECTOR_DIR,"index.txt"},"r");
       if(list_fd==0)$fatal(1,"Missing independent FP golden corpus");
       while($fscanf(list_fd,"%s",name)==1)begin
-        fd=$fopen({"cores/cpu05/verification/vectors/fp/",name},"r");
+        fd=$fopen({FP_VECTOR_DIR,name},"r");
         if(fd==0)$fatal(1,"Missing FP golden file %s",name);
         while($fgets(line,fd)!=0)begin
           n=$sscanf(line,"%h %h %h %h %h %h %h %h %h %h",i,a,b,c,x,rm,expected_value,expected_flags,expected_integer,expected_illegal);
@@ -401,7 +406,12 @@ package cpu05_ref_pkg;
         12'h105:state.stvec=(v&~64'd3)|(v[1:0]==1 ? 64'd1:64'd0);
         12'h106:state.scounteren=v&7;
         12'h140:state.sscratch=v;12'h141:state.sepc=v&~64'd1;12'h142:state.scause=v;12'h143:state.stval=v;
-        12'h144:state.mip=(state.mip&~64'd2)|(v&state.mideleg&64'd2);
+        12'h144:begin
+          // Only delegated, writable supervisor pending bits are aliases.
+          bit[63:0] writable;
+          writable=state.mideleg&64'd2;
+          state.mip=(state.mip&~writable)|(v&writable);
+        end
         12'h180:if(v[63:60]==0 || v[63:60]==8)state.satp=v;
         12'h300:begin state.mstatus=v&status_mask;if(v[12:11]==2)state.mstatus[12:11]=0;end
         12'h302:state.medeleg=v&64'hb3ff;12'h303:state.mideleg=v&64'h222;
@@ -424,15 +434,19 @@ package cpu05_ref_pkg;
       state.mstatus[63]=(state.mstatus[14:13]==3);
     endfunction
     function bit eligible_interrupt(output bit[63:0] cause);
-      int source_id;
+      int source_id,best_rank,rank_value;
       bit enabled,found;
       bit[63:0] pending;
-      pending=pending_bits()&state.mie;cause=0;found=0;
+      pending=pending_bits()&state.mie;cause=0;found=0;best_rank=100;
       for(int rank=0;rank<6;rank++)begin
         case(rank)0:source_id=11;1:source_id=3;2:source_id=7;3:source_id=9;4:source_id=1;default:source_id=5;endcase
         if(state.mideleg[source_id])enabled=(state.privilege==0)||(state.privilege==1&&state.mstatus[1]);
         else enabled=(state.privilege<3)||state.mstatus[3];
-        if(!found && pending[source_id] && enabled)begin found=1;cause=64'(source_id);end
+        // Choose by target privilege first, then by the listed source rank.
+        rank_value=rank+(state.mideleg[source_id]?6:0);
+        if(pending[source_id] && enabled && rank_value<best_rank)begin
+          found=1;cause=64'(source_id);best_rank=rank_value;
+        end
       end
       return found;
     endfunction
@@ -655,6 +669,12 @@ package cpu05_ref_pkg;
               old=observed.rd_data;v=old;
             end
             case(funct3&3)1:new_value=b;2:new_value=old|b;3:new_value=old&~b;default:legal=0;endcase
+            // The externally driven SEIP contributes to the returned value
+            // but not to the software bit changed by CSRRS/CSRRC.
+            if(i[31:20]==12'h344 && (funct3&3)!=1)begin
+              new_value[9]=state.mip[9];
+              if(b[9])new_value[9]=(funct3&3)==2;
+            end
             if(legal&&write_csr)csr_write(i[31:20],new_value);
             // The declared engine serializes every legal CSR and clears its
             // reservation. This is an implementation-permitted SC failure.

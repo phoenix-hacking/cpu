@@ -282,7 +282,7 @@ def make_record(cpu: int) -> dict[str, Any]:
         versions(text)
         runs.append({"tier": tier, "result": "pass", **observation, **run_metadata(path, provenance)})
 
-    coverage_sources = {f"cores/cpu03/verification/uvm/cpu03_uvm_pkg.sv"}
+    coverage_sources = {f"cores/cpu{cpu:02d}/verification/uvm/cpu03_uvm_pkg.sv"}
     if cpu == 4:
         coverage_sources.add("cores/cpu04/verification/uvm/cpu04_uvm_pkg.sv")
     functional_bins: Counter[str] = Counter()

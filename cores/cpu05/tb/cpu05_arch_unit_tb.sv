@@ -22,6 +22,7 @@ module cpu05_arch_unit_tb;
   csr_state_t csr_state;
   cpu05_csr #(.HART_ID(64'd3)) csr(.clk_i(clk),.rst_ni(rst_n),.irq_i(irq),.time_i(64'd12345),
     .addr_i(csr_addr),.read_i(csr_read),.write_i(csr_write),.commit_i(csr_commit),.wdata_i(csr_wdata),
+    .write_op_i(2'b01),.write_source_seip_i(1'b0),
     .rdata_o(csr_rdata),.illegal_o(csr_illegal),.retire_count_i(2'd0),.fp_dirty_i(fp_dirty),.fp_flags_i(fp_flags),
     .trap_i(trap),.trap_interrupt_i(trap_irq),.trap_pc_i(trap_pc),.trap_cause_i(trap_cause),.trap_value_i(trap_value),
     .mret_i(mret),.sret_i(sret),.trap_target_o(trap_target),.return_target_o(return_target),

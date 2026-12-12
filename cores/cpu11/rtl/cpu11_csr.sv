@@ -10,6 +10,11 @@ module cpu11_csr #(
   input logic [11:0] addr_i,
   input logic read_i,write_i,commit_i,
   input logic [63:0] wdata_i,
+  // Precomputed writes remain the default for direct CSR clients. An
+  // instruction client supplies its operation and source so SEIP can use
+  // its software latch, excluding the external pending input, for RMW.
+  input logic [1:0] write_op_i=2'b01,
+  input logic write_source_seip_i=1'b0,
   output logic [63:0] rdata_o,
   output logic illegal_o,
   input logic [2:0] retire_count_i,
@@ -99,16 +104,22 @@ module cpu11_csr #(
     pending=state_o.mip&q.mie;
     wake_o=(pending!=0);
     interrupt_pending_o=0; interrupt_cause_o=0; enabled=0;
-    // Reverse traversal leaves the architecturally highest priority last.
-    for(int p=0;p<6;p++)begin
-      int bit_number;
-      case(p)
-        0:bit_number=5; 1:bit_number=1; 2:bit_number=9;
-        3:bit_number=7; 4:bit_number=3; default:bit_number=11;
-      endcase
-      if(q.mideleg[bit_number])enabled=(q.privilege==PRIV_U)||(q.privilege==PRIV_S && q.mstatus[1]);
-      else enabled=(q.privilege!=PRIV_M)||q.mstatus[3];
-      if(pending[bit_number]&&enabled)begin interrupt_pending_o=1; interrupt_cause_o=64'(bit_number); end
+    // Destination privilege outranks source priority. Process delegated
+    // S-mode interrupts first so any eligible M-mode interrupt replaces them.
+    // Reverse source traversal leaves MEI/MSI/MTI/SEI/SSI/STI priority last.
+    for(int destination=0;destination<2;destination++)begin
+      for(int p=0;p<6;p++)begin
+        int bit_number;
+        case(p)
+          0:bit_number=5; 1:bit_number=1; 2:bit_number=9;
+          3:bit_number=7; 4:bit_number=3; default:bit_number=11;
+        endcase
+        if(q.mideleg[bit_number])enabled=(q.privilege==PRIV_U)||(q.privilege==PRIV_S && q.mstatus[1]);
+        else enabled=(q.privilege!=PRIV_M)||q.mstatus[3];
+        if(pending[bit_number]&&enabled && q.mideleg[bit_number]==(destination==0))begin
+          interrupt_pending_o=1; interrupt_cause_o=64'(bit_number);
+        end
+      end
     end
   end
   always_ff @(posedge clk_i)begin
@@ -131,7 +142,9 @@ module cpu11_csr #(
           12'h141:q.sepc<=wdata_i&~64'd1;
           12'h142:q.scause<=wdata_i;
           12'h143:q.stval<=wdata_i;
-          12'h144:q.mip<=(q.mip&~64'd2)|(wdata_i&q.mideleg&64'd2);
+          // Undelegated SIP bits are read-only zero, not aliases that clear
+          // the corresponding machine pending bit on an otherwise legal write.
+          12'h144:if(q.mideleg[1])q.mip[1]<=wdata_i[1];
           12'h180:if(wdata_i[63:60]==0 || wdata_i[63:60]==8)q.satp<=wdata_i;
           12'h300:begin
             q.mstatus<=wdata_i&MSTATUS_MASK;
@@ -147,7 +160,16 @@ module cpu11_csr #(
           12'h341:q.mepc<=wdata_i&~64'd1;
           12'h342:q.mcause<=wdata_i;
           12'h343:q.mtval<=wdata_i;
-          12'h344:q.mip<=wdata_i&S_IRQ_MASK;
+          12'h344:begin
+            logic [63:0] next_pending;
+            next_pending = wdata_i & S_IRQ_MASK;
+            case (write_op_i)
+              2'b10: next_pending[9] = q.mip[9] | write_source_seip_i;
+              2'b11: next_pending[9] = q.mip[9] & ~write_source_seip_i;
+              default: ; // CSRRW and precomputed writes replace the bit.
+            endcase
+            q.mip <= next_pending;
+          end
           12'h3a0,12'h3a2:begin
             for(int k=0;k<8;k++)begin
               int entry;

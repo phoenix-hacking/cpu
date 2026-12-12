@@ -171,7 +171,8 @@ module cpu05_engine #(
     .result_o(fp_result),.flags_o(fp_flags),.int_result_o(fp_to_int),.illegal_o(fp_illegal));
   cpu05_csr #(.HART_ID(HART_ID)) csr(.clk_i,.rst_ni,.irq_i,.time_i,
     .addr_i(decoded0[31:20]),.read_i(csr_read),.write_i(csr_write),.commit_i(csr_commit),
-    .wdata_i(csr_input),.rdata_o(csr_value),.illegal_o(csr_illegal),.retire_count_i(retire_count),
+    .wdata_i(csr_input),.write_op_i(decoded0[13:12]),.write_source_seip_i(csr_source[9]),
+    .rdata_o(csr_value),.illegal_o(csr_illegal),.retire_count_i(retire_count),
     .fp_dirty_i(state==COMMIT && fp_dirty_q),.fp_flags_i(event0.fflags),
     .trap_i(state==TRAP),.trap_interrupt_i(trap_interrupt_q),.trap_pc_i(pc),
     .trap_cause_i(trap_cause_q),.trap_value_i(trap_value_q),

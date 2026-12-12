@@ -1,5 +1,10 @@
 `timescale 1ns/1ps
 module cpu05_fp_tb;
+`ifdef CPU_STANDALONE
+  localparam string UNIT_VECTOR_DIR = "verification/vectors/fp/";
+`else
+  localparam string UNIT_VECTOR_DIR = "cores/cpu05/verification/vectors/fp/";
+`endif
   logic [31:0] insn;
   logic [63:0] a,b,c,iv,result,expected;
   logic [2:0] frm;
@@ -28,10 +33,10 @@ module cpu05_fp_tb;
   endtask
   initial begin
     insn=0;a=0;b=0;c=0;iv=0;frm=0;checks=0;files=0;directed_checks=0;
-    index_fd=$fopen("cores/cpu05/verification/vectors/fp/index.txt","r");
+    index_fd=$fopen({UNIT_VECTOR_DIR,"index.txt"},"r");
     if(index_fd==0) $fatal(1,"missing independent FP vector index");
     while($fscanf(index_fd,"%s",filename)==1) begin
-      fd=$fopen({"cores/cpu05/verification/vectors/fp/",filename},"r");
+      fd=$fopen({UNIT_VECTOR_DIR,filename},"r");
       if(fd==0) $fatal(1,"missing FP oracle input %s",filename);
       while($fgets(line,fd)!=0) begin
         fields=$sscanf(line,"%h %h %h %h %h %h %h %h %h %h",insn,a,b,c,iv,frm,

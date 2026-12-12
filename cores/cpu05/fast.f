@@ -1,0 +1,14 @@
+rtl/cpu05_pkg.sv
+rtl/cpu05_fp_pkg.sv
+rtl/cpu05_fp_execute.sv
+rtl/rv64c_decode.sv
+rtl/rv64_execute.sv
+rtl/cpu05_pmp.sv
+rtl/cpu05_csr.sv
+rtl/cpu05_mmu.sv
+rtl/cpu05_engine.sv
+rtl/cpu05_core.sv
+rtl/cpu05_l2.sv
+tb/cpu05_ref_pkg.sv
+tb/cpu05_program_pkg.sv
+tb/cpu05_tb.sv

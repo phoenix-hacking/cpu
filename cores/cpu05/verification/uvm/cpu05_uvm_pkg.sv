@@ -60,6 +60,7 @@ package cpu05_uvm_pkg;
     task cold_start(cpu05_program_item item_data);
       @(negedge vif.clk);vif.rst_n=0;vif.active=0;vif.done=0;
       item_data.image_data=new(int'(item_data.profile),item_data.variant);
+      if (item_data.profile == 5) item_data.image_data.pending_alias_suite();
       physical=new();
       foreach(item_data.image_data.memory.bytes[address])physical.bytes[address]=item_data.image_data.memory.bytes[address];
       current=item_data;start_ap.write(item_data);

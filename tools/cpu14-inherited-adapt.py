@@ -63,7 +63,7 @@ endmodule
     backend=header('cpu13_backend')+PROFILE
     backend+=(OUT.parent/'adapter-templates/backend-body.sv.inc').read_text()
     write('cpu13_backend.sv',common+backend)
-    original=json.loads((ROOT/'cores/cpu13/verification/sources.json').read_text())
+    original=json.loads((ROOT/'cores/cpu14/verification/inherited/original-contract.json').read_text())
     changed={t for t,c in original['tiers'].items() if any(Path(s).name in {'cpu13_core.sv','cpu13_backend.sv'} for s in c['sources'])}
     files={s for t in changed for s in original['tiers'][t]['sources'] if s.startswith('cores/cpu13/tb/') or s.startswith('cores/cpu13/verification/uvm/') or s.endswith('cpu13_smp.sv')}
     # The LSQ stays an isolated CPU11 contract. Its return-race scenario needs

@@ -1,0 +1,17 @@
+rtl/cpu01_pkg.sv
+rtl/cpu02_pkg.sv
+rtl/cpu03_pkg.sv
+rtl/cpu04_pkg.sv
+rtl/rv32i_decode.sv
+rtl/rv32i_alu.sv
+rtl/rv32c_decode.sv
+rtl/rv32m_iterative.sv
+rtl/cpu03_cache.sv
+rtl/cpu03_pipeline.sv
+rtl/cpu03_system.sv
+rtl/cpu04_csr.sv
+rtl/cpu04_pmp.sv
+rtl/cpu04_peripherals.sv
+rtl/cpu04_fabric.sv
+rtl/cpu04_soc.sv
+rtl/cpu04_core.sv

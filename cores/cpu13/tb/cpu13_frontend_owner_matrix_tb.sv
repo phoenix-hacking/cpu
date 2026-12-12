@@ -938,7 +938,11 @@ module cpu13_frontend_owner_matrix_tb #(parameter int FTQ=8,BACKING=4);
       BACKING,matrix_cells,positive_checks,owner_return_checks,owner_preserved_checks,cursor_checks);
   endtask
 
-  `include "cores/cpu12/tb/cpu12_consumed_stale_tasks.svh"
+`ifdef CPU_STANDALONE
+  `include "tb/cpu12_consumed_stale_tasks.svh"
+`else
+  `include "cores/cpu13/tb/cpu12_consumed_stale_tasks.svh"
+`endif
 
   task automatic override_matrix;
     int before_checks,before_retired,before_good,before_bad,before_returns,before_preserved,expected_cells;

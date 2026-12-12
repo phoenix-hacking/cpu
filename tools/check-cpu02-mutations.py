@@ -23,11 +23,7 @@ import sys
 from suite_log import validate_suite_log
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = [
-    "cores/cpu01/rtl/cpu01_pkg.sv", "cores/cpu02/rtl/cpu02_pkg.sv", "shared/rtl/rv32i_decode.sv",
-    "shared/rtl/rv32i_alu.sv", "cores/cpu02/rtl/cpu02_core.sv", "cores/cpu01/tb/cpu01_ref_pkg.sv",
-    "cores/cpu02/tb/cpu02_tb.sv",
-]
+SOURCES = ["cores/cpu02/" + path for path in (ROOT / "cores/cpu02/fast.f").read_text().splitlines()]
 MUTATIONS = [
     {
         "id": "forwarding_priority",

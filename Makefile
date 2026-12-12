@@ -14,15 +14,15 @@ VERILATOR_COVERAGE ?= $(if $(findstring /,$(VERILATOR)),$(dir $(VERILATOR))veril
 UVM_HOME ?= $(abspath .tools/uvm)
 VERILATOR_SOLVER ?= $(if $(wildcard .tools/python/bin/z3),$(abspath .tools/python/bin/z3),z3) --in
 export VERILATOR_SOLVER
-COMMON_RTL := cores/cpu01/rtl/cpu01_pkg.sv shared/rtl/rv32i_decode.sv shared/rtl/rv32i_alu.sv
-CACHED_RTL := cores/cpu01/rtl/cpu01_pkg.sv cores/cpu02/rtl/cpu02_pkg.sv cores/cpu03/rtl/cpu03_pkg.sv $(if $(filter cpu04,$(CORE)),cores/cpu04/rtl/cpu04_pkg.sv) shared/rtl/rv32i_decode.sv shared/rtl/rv32i_alu.sv cores/cpu03/rtl/rv32c_decode.sv cores/cpu03/rtl/rv32m_iterative.sv cores/cpu03/rtl/cpu03_cache.sv cores/cpu03/rtl/cpu03_pipeline.sv cores/cpu03/rtl/cpu03_system.sv
-PLATFORM_RTL := cores/cpu04/rtl/cpu04_csr.sv cores/cpu04/rtl/cpu04_pmp.sv cores/cpu04/rtl/cpu04_peripherals.sv cores/cpu04/rtl/cpu04_fabric.sv cores/cpu04/rtl/cpu04_soc.sv
-RTL := $(if $(filter cpu03 cpu04,$(CORE)),$(CACHED_RTL) $(if $(filter cpu04,$(CORE)),$(PLATFORM_RTL)),$(COMMON_RTL) $(if $(filter cpu02,$(CORE)),cores/cpu02/rtl/cpu02_pkg.sv)) cores/$(CORE)/rtl/$(CORE)_core.sv
-REFERENCE := $(if $(filter cpu03 cpu04,$(CORE)),cores/cpu03/tb/cpu03_ref_pkg.sv $(if $(filter cpu04,$(CORE)),cores/cpu04/tb/cpu04_ref_pkg.sv),cores/cpu01/tb/cpu01_ref_pkg.sv)
-FAST := $(RTL) $(REFERENCE) cores/$(CORE)/tb/$(CORE)_tb.sv
-UVM := $(RTL) $(REFERENCE) cores/$(if $(filter cpu04,$(CORE)),cpu03,$(CORE))/verification/uvm/$(if $(filter cpu04,$(CORE)),cpu03,$(CORE))_uvm_if.sv cores/cpu01/verification/uvm/cpu01_program_pkg.sv $(if $(filter cpu04,$(CORE)),cores/cpu03/verification/uvm/cpu03_uvm_pkg.sv cores/cpu04/verification/uvm/cpu04_state_if.sv) cores/$(CORE)/verification/uvm/$(CORE)_uvm_pkg.sv cores/$(CORE)/verification/uvm/$(CORE)_uvm_top.sv
-UNIT := $(if $(filter cpu04,$(CORE)),cores/cpu04/rtl/cpu04_pkg.sv cores/cpu04/rtl/cpu04_csr.sv cores/cpu04/rtl/cpu04_pmp.sv cores/cpu04/rtl/cpu04_peripherals.sv cores/cpu04/rtl/cpu04_fabric.sv,cores/cpu01/rtl/cpu01_pkg.sv cores/cpu02/rtl/cpu02_pkg.sv cores/cpu03/rtl/cpu03_pkg.sv cores/cpu03/tb/cpu03_ref_pkg.sv cores/cpu03/rtl/rv32c_decode.sv cores/cpu03/rtl/rv32m_iterative.sv cores/cpu03/rtl/cpu03_cache.sv) cores/$(CORE)/tb/$(CORE)_unit_tb.sv
-SOC := $(RTL) $(REFERENCE) cores/$(CORE)/tb/$(CORE)_soc_tb.sv
+# One ordered file list per target, also usable from a detached CPU folder.
+ifneq ($(filter 1 2 3 4,$(CPU_NUMBER)),)
+list_sources = $(addprefix cores/$(CORE)/,$(file <cores/$(CORE)/$(1).f))
+RTL := $(call list_sources,rtl)
+FAST := $(call list_sources,fast)
+UVM := $(call list_sources,uvm)
+UNIT := $(call list_sources,unit)
+SOC := $(call list_sources,soc)
+endif
 FAST_BIN := $(BUILD)/fast/$(CORE)_tb
 UVM_BIN := $(BUILD)/uvm/$(CORE)_uvm
 UNIT_BIN := $(BUILD)/unit/$(CORE)_unit_tb
@@ -35,7 +35,7 @@ help:
 	@echo 'make test CPU=2 SEED=1   Fast SV regression and independent retirement model'
 	@echo 'make uvm CPU=2 TEST=cpu02_hazard_test SEED=42   UVM with assertions/coverage'
 	@echo 'make regress CPU=2      Fast suite, UVM scenarios, seeds and mutations'
-	@echo 'make regress-all        Run CPU1 through CPU13 regressions sequentially'
+	@echo 'make regress-all        Run CPU1 through CPU14 regressions sequentially'
 	@echo 'make unit-test CPU=3    Exhaustive C decode, iterative M and cache ownership tests'
 	@echo 'make soc-test CPU=4     Execute protected MCU firmware against the SoC'
 	@echo 'make unit-test CPU=5    RV64, Sv39/PMP/CSR, IEEE FP and L2 unit campaigns'
@@ -60,7 +60,7 @@ help:
 	@echo 'make qualification CPU=13  Execute and bind the complete finite CPU13 contract'
 	@echo 'make qualification CPU=14  Execute and bind every declared CPU14 qualification gate'
 	@echo 'make graduation CPU=14  Revalidate archived CPU14 evidence without installed simulation tools'
-	@echo 'CPU1 through CPU14 have executable suites. CPU15 onward remain planned.'
+	@echo 'CPU1 through CPU14 have executable suites. CPU15 is in progress.'
 bootstrap:
 	sh tools/bootstrap.sh
 ifeq ($(CPU_NUMBER),14)
@@ -79,7 +79,7 @@ guard:
 	@case '$(CPU)' in 1|01|2|02|3|03|4|04) ;; *) echo 'CPU$(CPU) RTL and executable verification are not implemented. Use make plan CPU=$(CPU).' >&2; exit 2;; esac
 lint: guard
 	$(VERILATOR) --lint-only --assert -Wall --top-module $(if $(filter cpu04,$(CORE)),cpu04_soc,$(CORE)_core) $(RTL)
-$(FAST_BIN): $(FAST) | guard
+$(FAST_BIN): cores/$(CORE)/fast.f $(FAST) | guard
 	@mkdir -p $(BUILD)/fast
 	python3 tools/evidence.py begin-build --cpu $(CPU) --tier fast --binary $(FAST_BIN) --verilator '$(VERILATOR)'
 	$(VERILATOR) --binary --timing --assert --trace -Wall -j $(JOBS) --top-module $(CORE)_tb --Mdir $(BUILD)/fast -o $(CORE)_tb $(FAST) > $(BUILD)/fast-build.log 2>&1 || { tail -80 $(BUILD)/fast-build.log; exit 1; }
@@ -88,7 +88,7 @@ test: guard lint $(FAST_BIN)
 	sh tools/run-fast.sh $(CORE) $(FAST_BIN) $(BUILD)/results/fast-seed-$(SEED).log +SEED=$(SEED)
 fast-regress: guard lint $(FAST_BIN)
 	sh tools/run-fast-regress.sh $(FAST_BIN) $(BUILD)/results
-$(UNIT_BIN): $(UNIT) | guard
+$(UNIT_BIN): cores/$(CORE)/unit.f $(UNIT) | guard
 	@mkdir -p $(BUILD)/unit
 	python3 tools/evidence.py begin-build --cpu $(CPU_NUMBER) --tier unit --binary $(UNIT_BIN) --verilator '$(VERILATOR)'
 	$(VERILATOR) --binary --timing --assert --trace -Wall -j $(JOBS) --top-module $(CORE)_unit_tb --Mdir $(BUILD)/unit -o $(CORE)_unit_tb $(UNIT) > $(BUILD)/unit-build.log 2>&1 || { tail -80 $(BUILD)/unit-build.log; exit 1; }
@@ -96,7 +96,7 @@ $(UNIT_BIN): $(UNIT) | guard
 unit-test: guard $(UNIT_BIN)
 	sh tools/run-unit.sh $(CORE) unit $(UNIT_BIN) $(BUILD)/results/unit.log
 SOC_ASSETS := cores/cpu04/firmware/protected_demo.hex cores/cpu04/firmware/protected_demo.S cores/cpu04/firmware/protected_demo.json cores/cpu04/firmware/build_image.py
-$(SOC_BIN): $(SOC) $(SOC_ASSETS) | guard
+$(SOC_BIN): cores/$(CORE)/soc.f $(SOC) $(SOC_ASSETS) | guard
 	@mkdir -p $(BUILD)/soc
 	python3 tools/evidence.py begin-build --cpu $(CPU_NUMBER) --tier soc --binary $(SOC_BIN) --verilator '$(VERILATOR)'
 	$(VERILATOR) --binary --timing --assert --trace -Wall -j $(JOBS) --top-module $(CORE)_soc_tb --Mdir $(BUILD)/soc -o $(CORE)_soc_tb $(SOC) > $(BUILD)/soc-build.log 2>&1 || { tail -80 $(BUILD)/soc-build.log; exit 1; }
@@ -107,7 +107,7 @@ soc-regress: guard $(SOC_BIN)
 	sh tools/run-unit.sh $(CORE) soc $(SOC_BIN) $(BUILD)/results/soc-seed-1-delay-7.log +SEED=1 +MAX_DELAY=7
 	sh tools/run-unit.sh $(CORE) soc $(SOC_BIN) $(BUILD)/results/soc-seed-37-delay-31.log +SEED=37 +MAX_DELAY=31
 	sh tools/run-unit.sh $(CORE) soc $(SOC_BIN) $(BUILD)/results/soc-seed-257-delay-0.log +SEED=257 +MAX_DELAY=0
-$(UVM_BIN): $(UVM) | guard
+$(UVM_BIN): cores/$(CORE)/uvm.f $(UVM) | guard
 	@test -f '$(UVM_HOME)/src/uvm_pkg.sv' || { echo 'Missing UVM 2020.3.2. Run make bootstrap or set UVM_HOME.' >&2; exit 2; }
 	@mkdir -p $(BUILD)/uvm
 	python3 tools/evidence.py begin-build --cpu $(CPU) --tier uvm --binary $(UVM_BIN) --verilator '$(VERILATOR)' --uvm-home '$(UVM_HOME)'
@@ -166,6 +166,7 @@ regress-all:
 	$(MAKE) regress CPU=11
 	$(MAKE) regress CPU=12
 	$(MAKE) regress CPU=13
+	$(MAKE) regress CPU=14
 plan:
 	@case '$(CPU)' in ''|*[!0-9]*) echo 'CPU must be 1 through 28' >&2; exit 2;; esac; \
 	  test '$(CPU)' -ge 1 && test '$(CPU)' -le 28 || exit 2; \

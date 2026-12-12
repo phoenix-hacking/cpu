@@ -1,5 +1,10 @@
 `timescale 1ns/1ps
 package cpu05_program_pkg;
+`ifdef CPU_STANDALONE
+  localparam string PROGRAM_VECTOR_DIR = "verification/vectors/fp/";
+`else
+  localparam string PROGRAM_VECTOR_DIR = "cores/cpu05/verification/vectors/fp/";
+`endif
   import cpu05_ref_pkg::*;
   function automatic bit[31:0] ri(input int immediate,rs1,funct3,rd,opcode=19);
     return ((32'(immediate)&4095)<<20)|(32'(rs1)<<15)|(32'(funct3)<<12)|(32'(rd)<<7)|32'(opcode);
@@ -149,10 +154,10 @@ package cpu05_program_pkg;
       bit[2:0] rm;
       bit[4:0] flags;
       bit int_result,illegal;
-      enable_fp();list_fd=$fopen("cores/cpu05/verification/vectors/fp/index.txt","r");
+      enable_fp();list_fd=$fopen({PROGRAM_VECTOR_DIR,"index.txt"},"r");
       if(list_fd==0)$fatal(1,"Missing FP instruction corpus");
       while($fscanf(list_fd,"%s",name)==1)begin
-        fd=$fopen({"cores/cpu05/verification/vectors/fp/",name},"r");
+        fd=$fopen({PROGRAM_VECTOR_DIR,name},"r");
         if(fd==0)$fatal(1,"Missing FP file");
         if(name=="f32_eq.hex"||name=="f32_le.hex"||name=="f32_lt.hex"||name=="f64_eq.hex"||name=="f64_le.hex"||name=="f64_lt.hex")skip=17+round_index*7;
         else if(name=="f32_mulAdd.hex"||name=="f64_mulAdd.hex")skip=17+round_index*384;
@@ -173,7 +178,7 @@ package cpu05_program_pkg;
         bit [2:0] seen;
         int flag_index;
         seen=0;name=precision==0?"f32_div.hex":"f64_div.hex";
-        fd=$fopen({"cores/cpu05/verification/vectors/fp/",name},"r");
+        fd=$fopen({PROGRAM_VECTOR_DIR,name},"r");
         if(fd==0)$fatal(1,"Missing FP flag corpus");
         while($fgets(line,fd)!=0)begin
           n=$sscanf(line,"%h %h %h %h %h %h %h %h %h %h",instruction,a,b,c,x,rm,expected,flags,int_result,illegal);
@@ -194,6 +199,31 @@ package cpu05_program_pkg;
       emit(rr('h11,2,1,0,3,'h53));emit(rr('h15,2,1,0,4,'h53));
       emit(rr('h71,0,1,1,5,'h53));emit(rr('h71,0,1,0,6,'h53));
       emit(rr('h79,0,6,0,7,'h53));
+    endfunction
+    // Extend the UVM CSR program before its terminal EBREAK. Read MIP after
+    // every change so an incorrect hidden write cannot be masked by the next.
+    function void pending_alias_suite();
+      cursor = finish_pc;
+      for (int delegated = 0; delegated < 2; delegated++) begin
+        emit(csr('h303, delegated * 2, 5, 0)); // CSRRWI mideleg, 0 or SSIP
+        emit(csr('h344, 2, 5, 0));
+        emit(csr('h144, 0, 5, 5));             // SIP clears only if delegated
+        emit(csr('h344, 0, 2, 6));
+        for (int op = 1; op <= 3; op++) begin
+          for (int bit9 = 0; bit9 < 2; bit9++) begin
+            emit(ri(2 + bit9 * 512, 0, 0, 5));
+            emit(csr('h344, 5, op, 5));        // rd aliases rs1
+            emit(csr('h344, 0, 2, 6));
+            emit(csr('h344, 5, op + 4, 7));    // zimm must never contribute bit 9
+            emit(csr('h344, 0, 2, 6));
+          end
+        end
+      end
+      emit(csr('h344, 0, 5, 0));
+      emit(csr('h303, 0, 5, 0));
+      finish_pc = cursor;
+      emit(32'h00100073);
+      if (cursor >= base + 4096) $fatal(1, "CSR program exceeds code region");
     endfunction
     function void csr_suite();
       literal(1,64'h0123456789abcdef);

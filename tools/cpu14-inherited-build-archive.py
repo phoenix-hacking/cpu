@@ -140,7 +140,7 @@ def validate_build(config, receipt, group, build_directory, runner, root, logs, 
     sources = {path.relative_to(root).as_posix(): sha(path.read_bytes())
                for path in runner.source_files(config)}
     require(inputs['source_hashes'] == sources and
-            inputs['origin_sha256'] == sha((root / 'cores/cpu13/verification/sources.json').read_bytes()),
+            inputs['origin_sha256'] == sha((root / 'cores/cpu14/verification/inherited/original-contract.json').read_bytes()),
             'inherited compiler input bytes changed')
     tool = inputs['tool']
     require(set(tool) == {'path', 'sha256', 'version'} and tool['path'] == TOOL_PATH and
@@ -186,7 +186,7 @@ def campaign(name, root, copy=False):
     sources = {path: sha((root / path).read_bytes()) for path in (
         'tools/cpu14-inherited-build-archive.py', 'tools/cpu14-inherited.py',
         'tools/cpu13.py', 'tools/cpu13_evidence.py', 'tools/cpu14-inherited-coverage.py',
-        'cores/cpu13/verification/sources.json', base + '/sources.json')}
+        'cores/cpu14/verification/inherited/original-contract.json', base + '/sources.json')}
     uvm_files = pinned_uvm(root) if 'uvm' in configurations else None
     if uvm_files is not None:
         sources[UVM_ARCHIVE] = UVM_SHA256

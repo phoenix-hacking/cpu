@@ -84,6 +84,7 @@ package cpu13_base_uvm_pkg;
     task cold_start(cpu13_base_program_item item_data);
       @(negedge vif.clk);vif.rst_n=0;vif.active=0;vif.done=0;vif.commit_ready=0;vif.prediction_enable=1;
       item_data.image_data=new(int'(item_data.profile),item_data.variant);
+      if (item_data.profile == 5) item_data.image_data.pending_alias_suite();
       if(item_data.profile==0)begin
         int skip_program;
         fusion_smoke_programs++;skip_program=0;

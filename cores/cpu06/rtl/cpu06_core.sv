@@ -41,7 +41,7 @@ module cpu06_core #(
     interrupts[0][3]|=msip_o[0]; interrupts[1][3]|=msip_o[1];
   end
   for(genvar h=0;h<2;h++) begin: harts
-    cpu05_core #(.RESET_PC(RESET_PC),.HART_ID(64'(h))) cpu(
+    cpu06_hart #(.RESET_PC(RESET_PC),.HART_ID(64'(h))) cpu(
       .clk_i,.rst_ni(rst_ni&&!hart_reset_i[h]),.irq_i(interrupts[h]),.time_i,
       .req_valid_o(req_valid[h]),.req_ready_i(req_ready[h]),.req_o(request[h]),
       .rsp_valid_i(rsp_valid[h]),.rsp_ready_o(rsp_ready[h]),.rsp_i(response[h]),

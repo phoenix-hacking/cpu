@@ -112,7 +112,12 @@ module cpu11_service #(parameter int WIDTH=2,parameter logic[63:0] HART_ID=0)(
     serial_result_o=serial_result_q;
   end
   cpu11_csr #(.HART_ID(HART_ID)) csr(.clk_i,.rst_ni,.irq_i,.time_i,.addr_i(csr_address),
-    .read_i(csr_read),.write_i(csr_write),.commit_i(csr_commit),.wdata_i(csr_input),.rdata_o(csr_value),.illegal_o(csr_illegal),
+    .read_i(csr_read),.write_i(csr_write),.commit_i(csr_commit),.wdata_i(csr_input),
+    // Retirement can be many cycles after issue. Only the retained operand
+    // belongs to the committing CSR. Immediate forms have a five-bit source.
+    .write_op_i(serial_owner_q.uop.insn[13:12]),
+    .write_source_seip_i(!serial_owner_q.uop.insn[14] && serial_owner_q.operand[0][9]),
+    .rdata_o(csr_value),.illegal_o(csr_illegal),
     .retire_count_i(retire_count),.fp_dirty_i(csr_fp_dirty),.fp_flags_i(committed_flags),
     .trap_i(retire_i[0].valid&&retire_i[0].trap),.trap_interrupt_i(retire_i[0].interrupt_taken),
     .trap_pc_i(retire_i[0].pc),.trap_cause_i({1'b0,retire_i[0].cause[62:0]}),.trap_value_i(retire_i[0].tval),

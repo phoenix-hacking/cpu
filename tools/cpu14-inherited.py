@@ -30,7 +30,7 @@ THIS=Path(__file__).resolve()
 BASE=ROOT/'cores/cpu14/verification/inherited'
 BUILD=ROOT/'build/cpu14-inherited'
 MANIFEST=BASE/'sources.json'
-ORIGIN=ROOT/'cores/cpu13/verification/sources.json'
+ORIGIN=ROOT/'cores/cpu14/verification/inherited/original-contract.json'
 PROFILES=['centralized','banked','clustered','steered']
 
 def module(name,file):
@@ -80,10 +80,15 @@ def create_manifest():
             extra=[s for s in config['sources'] if '/rtl/' not in s or s.startswith('cores/cpu06/rtl/') or s.endswith('/cpu13_smp.sv')]
             c['sources']=core_sources+[mapping['cores/cpu13/rtl/cpu13_core.sv']]+[mapping.get(s,s) for s in extra]
         elif has_backend:
-            extras=[s for s in config['sources'] if s not in backend_sources and not s.endswith('/cpu13_backend.sv')]
+            extras=[s for s in config['sources'] if re.sub(r'^cores/cpu[0-9]{2}/', 'cores/cpu14/', s) not in backend_sources and not s.endswith('/cpu13_backend.sv')]
             c['sources']=backend_sources+[mapping['cores/cpu13/rtl/cpu13_backend.sv']]+[mapping.get(s,s) for s in extras]
         else:c['sources']=[mapping.get(s,s) if s.endswith('/cpu11_lsq_tb.sv') else s for s in config['sources']]
-        c['sources']=list(dict.fromkeys(c['sources']))
+        # Translate the frozen contract to local copies before de-duplication.
+        for key in ('sources', 'assets', 'includes'):
+            if key in c:
+                c[key] = list(dict.fromkeys(re.sub(r'^cores/cpu[0-9]{2}/', 'cores/cpu14/', path)
+                                              for path in c[key]))
+
         c['build_group']='fast' if name=='inherited' else name
         if name=='inherited':
             c['sources']=[s.replace('/cpu13_inherited_tb.sv','/cpu13_tb.sv') for s in c['sources']]
@@ -143,7 +148,7 @@ def source_files(config):
         if path.suffix not in {'.sv','.svh'}:continue
         for included in re.findall(r'`include\s+"([^"]+)"',path.read_text()):
             if included=='uvm_macros.svh':continue
-            candidates=[path.parent/included,ROOT/included]
+            candidates=[path.parent/included,ROOT/included,ROOT/'cores/cpu14'/included]
             found=next((p for p in candidates if p.is_file()),None)
             if found is None:raise EvidenceError(f'unresolved testbench include {included}')
             if found not in paths:paths.add(found);pending.append(found)

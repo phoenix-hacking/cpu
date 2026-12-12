@@ -17,7 +17,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[3]
 BUILD=ROOT/'build/cpu11/formal'
 REPORT=HERE/'evidence.json'
-PACKAGES=['cores/cpu05/rtl/cpu05_pkg.sv','cores/cpu08/rtl/cpu08_pkg.sv','cores/cpu11/rtl/cpu11_pkg.sv']
+PACKAGES=['cores/cpu11/rtl/cpu05_pkg.sv','cores/cpu11/rtl/cpu08_pkg.sv','cores/cpu11/rtl/cpu11_pkg.sv']
 EXPECTED_SVA={'cpu11_lsq':3,'cpu11_dcache':2,'cpu11_backend':1}
 
 

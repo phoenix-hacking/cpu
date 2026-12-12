@@ -87,7 +87,7 @@ class PreservedContract(unittest.TestCase):
 class InheritedInventory(unittest.TestCase):
     def setUp(self):
         self.data = json.loads((ROOT / 'cores/cpu14/verification/inherited/sources.json').read_text())
-        self.original = json.loads((ROOT / 'cores/cpu13/verification/sources.json').read_text())
+        self.original = json.loads((ROOT / 'cores/cpu14/verification/inherited/original-contract.json').read_text())
         self.width = json.loads((ROOT / 'cores/cpu14/verification/inherited/width/sources.json').read_text())
 
     def check(self):

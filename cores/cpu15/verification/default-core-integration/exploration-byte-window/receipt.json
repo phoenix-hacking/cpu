@@ -1,0 +1,19 @@
+{
+  "candidate": "6468285166334f80b05d4eead917baf05ac46f52",
+  "scope": "Exact-source bit-vector projection of speculative load/fetch aligned physical word, temporary store enabled byte masks and address window. It does not assert permission for every mapping or replace PMP/translation policy and coherent-provider verification.",
+  "source_sha256": {
+    "cores/cpu15/rtl/runahead_integrated/cpu15_runahead_engine.sv": "523fa6ff8836c2586e8fb1516f4560586b83c3f04e754c4c9996218999ee3878"
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "results": {
+    "mask-selects-exactly-contiguous-length": "unsat",
+    "admitted-any-enabled-local-byte-is-in-window": "unsat",
+    "admitted-address-plus-lane-does-not-wrap": "unsat",
+    "every-byte-of-physical-aligned-data-word-stays-in-window": "unsat",
+    "every-byte-of-physical-aligned-fetch-word-stays-in-window": "unsat",
+    "poisoned-data-address-cannot-offer-physical-read": "unsat",
+    "start-only-permission-would-miss-upper-boundary-crossing": "sat",
+    "valid-physical-request-is-reachable": "sat",
+    "aligned-instruction-at-end-of-window-can-fetch": "sat"
+  }
+}

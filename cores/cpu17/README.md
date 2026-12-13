@@ -1,8 +1,8 @@
 # CPU17 — SMT2 vector OoO
 
-**Wave 1 passes the static two-hart profile.** Both harts execute RV64 programs through a single arithmetic cluster with tagged returns and an arbitrated memory port. Four of twelve stage scenarios have bounded evidence. SMT graduation remains open.
+**Wave 2 passes nine of twelve stage scenarios in the bounded simulation profile.** The two harts now share vector arithmetic and dispatch credits. Both retain private architectural state. The remaining work covers coherent memory communication, pressure testing, paired workload measurements and cumulative graduation.
 
-Read the [implementation contract](contract.md), [results and replay commands](validation.md) and [remaining waves](wave-plan.md). Start with [the core](rtl/cpu17_core.sv), [shared execution](rtl/cpu17_execution.sv), [memory](rtl/cpu17_memory.sv) and [the paired programs](tb/cpu17_program_tb.sv).
+Read the [implementation contract](contract.md), [results and replay commands](validation.md) and [wave plan](wave-plan.md). Start with [the core](rtl/cpu17_core.sv), [credit allocator](rtl/cpu17_pool.sv), [recovery selector](rtl/cpu17_redirect.sv), [shared vector lanes](rtl/cpu17_lanes.sv) and [paired privileged programs](tb/cpu17_control_tb.sv).
 
 ## Why this machine exists
 

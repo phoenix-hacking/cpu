@@ -16,6 +16,13 @@ module cpu17_thread #(
   parameter bit PREFETCH_ENABLE=1
 )(
   input logic clk_i,rst_ni,input logic[11:0] irq_i,input logic[63:0] time_i,
+  output cpu17_pkg::beat_t beat_o,input cpu17_pkg::beat_result_t beat_i,
+  input logic beat_grant_i,output logic vector_busy_o,output logic [15:0] vstart_o,vl_o,
+  input logic [WIDTH-1:0] admit_i,
+  output cpu17_pkg::demand_t demand_o[WIDTH],
+  output cpu17_pkg::event_t release_o[WIDTH],
+  output cpu17_pkg::cut_t cut_o,
+  output logic trap_wait_o,
   input logic [31:0] boot_epoch_i,
   output logic fetch_offer_o,input logic fetch_grant_i,
   input logic [cpu08_pkg::FU_COUNT-2:0] shared_ready_i,
@@ -108,14 +115,17 @@ module cpu17_thread #(
   logic[63:0] ra_redirect_pc,ra_redirect_token;
   uop_t dispatch[WIDTH];logic[WIDTH-1:0] dispatch_valid,dispatch_ready;
   logic[WIDTH-1:0] admitted_dispatch_valid,backend_dispatch_ready;
-  assign admitted_dispatch_valid=(admission_stop_o||ra_barrier)?'0:dispatch_valid;
-  assign dispatch_ready=(admission_stop_o||ra_barrier)?'0:backend_dispatch_ready;
+  assign admitted_dispatch_valid=(admission_stop_o||ra_barrier)?'0:(dispatch_valid & admit_i);
+  assign dispatch_ready=(admission_stop_o||ra_barrier)?'0:(backend_dispatch_ready & admit_i);
   assign dispatch_blocked_o=admission_stop_o&&(|dispatch_valid);
   assign dispatch_offer_o=dispatch_valid;
   retire_t retired[WIDTH];logic[63:0] retired_token[WIDTH];logic[WIDTH-1:0] committed;
   for(genvar c=0;c<WIDTH;c++)begin: commit_observation
     assign committed[c]=retired[c].valid;
+    assign release_o[c]='{retired[c].valid,retired_token[c]};
+    assign demand_o[c]=cpu17_pkg::classify(dispatch[c]);
   end
+  logic from_value;
   logic backend_redirect,backend_inclusive,empty,service_redirect,invalidate,cache_invalidate;
   logic[63:0] backend_pc,backend_token,service_pc,x_snapshot[32],f_snapshot[32];
   logic fetch_valid,fetch_ready,fetch_rsp_valid,fetch_rsp_ready;
@@ -151,9 +161,16 @@ module cpu17_thread #(
   assign recover_pc_o=service_redirect?service_pc:(ra_redirect?ra_redirect_pc:backend_pc);
   assign recover_token_o=service_redirect?64'b0:(ra_redirect?ra_redirect_token:backend_token);
   assign recover_inclusive_o=service_redirect||ra_redirect||backend_inclusive;
+  always_comb begin
+    cut_o.valid=recover_valid_o;
+    cut_o.token=recover_token_o;
+    if (!recover_inclusive_o) cut_o.kind=cpu17_pkg::BRANCH;
+    else if (recover_token_o==0) cut_o.kind=cpu17_pkg::FLUSH;
+    else cut_o.kind=from_value ? cpu17_pkg::VALUE_REPLAY : cpu17_pkg::LOAD_REPLAY;
+  end
   cpu15_replay_backend #(.WIDTH(WIDTH),.ENTRIES(ENTRIES),.INTEGER_REGS(INTEGER_REGS),.FP_REGS(FP_REGS),.BANKS(BANKS),.HART_ID(HART_ID),
     .VALUE_PREDICTOR_ENTRIES(VALUE_PREDICTOR_ENTRIES),.VALUE_PREDICTOR_THRESHOLD(VALUE_PREDICTOR_THRESHOLD)) backend(
-    .clk_i,.rst_ni(core_reset_no),.predictive_enable_i,
+    .clk_i,.rst_ni(core_reset_no),.trap_wait_o,.from_value_o(from_value),.predictive_enable_i,
     .selective_context_ok_i(!irq_pending&&!ra_barrier&&!admission_stop_o),.prediction_o,.prediction_cancel_o,.prediction_debug_o,.fusion_enable_i,.single_step_i,
     .runahead_restore_i(ra_restore),.runahead_restore_x_i(ra_restore_x),.runahead_restore_f_i(ra_restore_f),
     .runahead_head_o(ra_head),.runahead_head_rd_o(ra_head_rd),.runahead_head_length_o(ra_head_length),.runahead_head_issued_o(ra_head_issued),
@@ -227,7 +244,7 @@ module cpu17_thread #(
     .accepted_o(dtlb_accepted),.hits_o(dtlb_hits),.misses_o(dtlb_misses),.fills_o(dtlb_fills),.faults_o(dtlb_faults),
     .port_stalls_o(dtlb_port_stalls),.walk_stalls_o(dtlb_walk_stalls),.hits_under_walk_o(dtlb_under_walk),.context_flushes_o(dtlb_flushes));
   cpu17_service #(.VLEN(VLEN),.LANES(LANES),.WIDTH(WIDTH),.HART_ID(HART_ID)) service(
-    .clk_i,.rst_ni(core_reset_no),.irq_i,.time_i,.boot_epoch_i,.fetch_offer_o,.fetch_grant_i,.fetch_valid_i(fetch_valid),.fetch_ready_o(fetch_ready),.fetch_req_i(fetch_req),
+    .clk_i,.rst_ni(core_reset_no),.irq_i,.time_i,.beat_i,.beat_o,.beat_grant_i,.vector_busy_o,.vstart_o,.vl_o,.boot_epoch_i,.fetch_offer_o,.fetch_grant_i,.fetch_valid_i(fetch_valid),.fetch_ready_o(fetch_ready),.fetch_req_i(fetch_req),
     .fetch_rsp_valid_o(fetch_rsp_valid),.fetch_rsp_ready_i(fetch_rsp_ready),.fetch_rsp_o(fetch_rsp),
     .translate_valid_i(service_translate_valid),.translate_ready_o(service_translate_ready),.translate_req_i(service_translate_req),
     .translate_rsp_valid_o(service_translate_rsp_valid),.translate_rsp_ready_i(service_translate_rsp_ready),.translate_rsp_o(service_translate_rsp),

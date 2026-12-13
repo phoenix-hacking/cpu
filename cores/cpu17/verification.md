@@ -1,6 +1,6 @@
 # CPU17 verification plan
 
-**Wave 1 covers V001, V005, V009 and V012 for the [static configuration](contract.md).** The [source-bound results](validation.md) separate integrated programs, component tests and checker mutations. The verification environment below describes the complete graduation target. Inheritance and full two-hart closure remain open.
+**Wave 2 adds V002, V003, V004, V006 and V008 to the rechecked V001, V005, V009 and V012.** See the [supported configuration](contract.md) and [source-bound results](validation.md) for the distinct full-program and component checks. The following environment describes the complete graduation target. V007, V010, V011 and cumulative qualification remain open.
 
 ## Environment and observation
 

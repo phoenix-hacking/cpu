@@ -69,6 +69,7 @@ module cpu15_replay_backend #(
   output cpu11_pkg::live_t live_o[ENTRIES],
   output cpu05_pkg::retire_t retire_o[WIDTH],
   output logic[63:0] retire_token_o[WIDTH],
+  output logic trap_wait_o,from_value_o,
   output logic redirect_valid_o,
   output logic[63:0] redirect_pc_o,redirect_token_o,output logic redirect_inclusive_o,
   output logic empty_o,
@@ -102,17 +103,7 @@ module cpu15_replay_backend #(
   prediction_head_t prediction_head;
   training_observation_t training_observation;
   speculative_value_t value_offer;
-  assign value_scope_enable=value_prediction_enable_i&&mode_i==MODE_CENTRAL&&HART_ID==0;
-  // A violation of the predicted head first reaches the tracker as a genuine
-  // negative LSQ verdict. Its registered replay then owns inclusive restart.
-  always_comb begin
-    effective_replay_valid=replay_valid_i&&
-      !(value_prediction_query_valid_o&&replay_token_i==value_prediction_query_token_o);
-    effective_replay_token=replay_token_i;effective_replay_pc=replay_pc_i;
-    if(value_replay_valid&&(!effective_replay_valid||value_replay_token<effective_replay_token))begin
-      effective_replay_valid=1;effective_replay_token=value_replay_token;effective_replay_pc=value_replay_pc;
-    end
-  end
+  assign value_scope_enable=value_prediction_enable_i&&mode_i==MODE_CENTRAL;
   always_comb begin
     value_use_count=0;
     for(int e=0;e<ENTRIES;e++)for(int o=0;o<3;o++)
@@ -310,6 +301,7 @@ module cpu15_replay_backend #(
     .busy_o(value_prediction_busy_o),.replay_valid_o(value_replay_valid),
     .replay_token_o(value_replay_token),.replay_pc_o(value_replay_pc),.debug_o(value_prediction_debug_o));
 
+  assign trap_wait_o=count_q!=0 && queue_q[head_q].done && queue_q[head_q].metadata.fault;
   int retire_plan;
   always_comb begin : retirement_outputs
     int slot;
@@ -429,36 +421,17 @@ module cpu15_replay_backend #(
     return count_q!=0&&prediction_head.eligible&&queue_q[head_q].token==value_replay_token&&
       (|repair_retain)&&(|(repair_mask&~repair_head));
   endfunction
-  always_comb begin : recovery_outputs
-    int entry_index;
-    logic replay_live;
-    redirect_valid_o=0;redirect_pc_o=0;redirect_token_o=0;redirect_inclusive_o=0;
-    replay_live=0;entry_index=-1;
-    for(int i=0;i<ENTRIES;i++)if(queue_q[i].valid&&queue_q[i].token==effective_replay_token&&effective_replay_valid)replay_live=1;
-    if(!flush_i)begin
-      if(retiring_flush)begin
-        redirect_valid_o=1;redirect_pc_o=queue_q[head_q].metadata.next_pc;redirect_inclusive_o=1;
-      end else begin
-        if(replay_live&&!selective_fire&&!selective_wait)begin redirect_valid_o=1;redirect_pc_o=effective_replay_pc;redirect_token_o=effective_replay_token;redirect_inclusive_o=1;end
-        for(int p=0;p<WRITE_PORTS;p++)if(provisional_accept[p])begin
-          entry_index=-1;
-          for(int i=0;i<ENTRIES;i++)if(queue_q[i].valid&&queue_q[i].token==completion_offer[p].token)entry_index=i;
-          if(entry_index>=0&&queue_q[entry_index].uop.kind==OP_CONTROL&&!completion_offer[p].fault&&
-            completion_offer[p].next_pc!=queue_q[entry_index].uop.predicted_pc&&
-            (!redirect_valid_o||queue_q[entry_index].token<redirect_token_o))begin
-            redirect_valid_o=1;redirect_pc_o=completion_offer[p].next_pc;
-            redirect_token_o=queue_q[entry_index].token;redirect_inclusive_o=0;
-          end
-        end
-      end
-    end
-    for(int p=0;p<WRITE_PORTS;p++)begin
-      durable_result_o[p]=completion_offer[p];
-      durable_accept_o[p]=provisional_accept[p]&&(!redirect_valid_o||
-        completion_offer[p].token<redirect_token_o||
-        (!redirect_inclusive_o&&completion_offer[p].token==redirect_token_o));
-    end
-  end
+  cpu17_redirect #(.ENTRIES(ENTRIES),.PORTS(WRITE_PORTS)) recovery(
+    .flush_i,.retire_flush_i(retiring_flush),.retire_pc_i(queue_q[head_q].metadata.next_pc),
+    .load_i(replay_valid_i),.load_token_i(replay_token_i),.load_pc_i(replay_pc_i),
+    .value_i(value_replay_valid),.value_token_i(value_replay_token),.value_pc_i(value_replay_pc),
+    .query_i(value_prediction_query_valid_o),.query_token_i(value_prediction_query_token_o),
+    .repair_i(selective_fire||selective_wait),.live_i(live_o),.offer_i(completion_offer),
+    .provisional_i(provisional_accept),.replay_o(effective_replay_valid),.from_value_o,
+    .replay_token_o(effective_replay_token),.replay_pc_o(effective_replay_pc),
+    .redirect_o(redirect_valid_o),.inclusive_o(redirect_inclusive_o),.token_o(redirect_token_o),
+    .pc_o(redirect_pc_o),.durable_o(durable_accept_o));
+  assign durable_result_o=completion_offer;
   cpu14_completion_buffer #(.INPUTS(RESULT_COUNT),.OUTPUTS(WRITE_PORTS),.ENTRIES(ENTRIES)) completions(
     .clk_i,.rst_ni,.result_i(result_ports),.ready_o(result_accept),.live_i(live_o),
     .flush_i,.recover_i(redirect_valid_o),.recover_inclusive_i(redirect_inclusive_o),.recover_token_i(redirect_token_o),

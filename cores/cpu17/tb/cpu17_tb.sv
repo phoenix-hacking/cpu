@@ -26,7 +26,7 @@ module cpu17_tb #(parameter bit USE_UVM=0);
     assign vfire[h]=ready && op[h][FU_SERIAL].valid && !reserved[h][FU_SERIAL];
     assign fire[h]={vfire[h],grant[h]};
     cpu17_vector vector(.clk_i(clk),.rst_ni(rst_n),.cmd_valid_i(vfire[h]),.cmd_ready_o(ready),
-      .cmd_i(cmd),.done_valid_o(valid),.done_ready_i(vready[h]),.done_o(done),
+      .cmd_i(cmd),.beat_i('0),.beat_grant_i(1'b1),.done_valid_o(valid),.done_ready_i(vready[h]),.done_o(done),
       .req_ready_i(1'b0),.rsp_valid_i(1'b0),.rsp_i('0));
     assign serial[h]='{valid:valid,token:done.tag,value:done.scalar,next_pc:done.pc+4,
                        fault:done.trap,flags:done.fflags,default:'0};

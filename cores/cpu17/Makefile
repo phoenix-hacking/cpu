@@ -13,7 +13,8 @@ test: $(PROGRAM)
 	$(PROGRAM) +SEED=$(SEED) +BLOCK=0
 	$(PROGRAM) +SEED=$(SEED) +BLOCK=1
 	$(PROGRAM) +SEED=$(SEED) +BLOCK=0 +SOLO
-	$(PROGRAM) +SEED=5 +HOT +REQUIRE_COISSUE
+	$(PROGRAM) +SEED=5 +HOT
+	$(PROGRAM) +SEED=17 +HOT +REQUIRE_COISSUE
 
 lint:
 	$(VERILATOR) --lint-only $(FLAGS) --assert -f rtl.f --top-module cpu17_core
@@ -60,3 +61,26 @@ rtl-mutation: $(SERVICE)
 	python3 verification/run.py mutate --verilator "$(VERILATOR)" --jobs $(JOBS)
 check:
 	python3 verification/run.py validate
+
+CONTROL := obj_dir/control/sim
+POOL := obj_dir/pool/sim
+VECTOR := obj_dir/vector/sim
+.PHONY: control pool vector wave2
+binaries: $(CONTROL) $(POOL) $(VECTOR)
+wave2: regress
+control: $(CONTROL)
+	$(CONTROL) +SEED=$(SEED)
+	$(CONTROL) +SEED=$(SEED) +SWITCH
+pool: $(POOL)
+	$(POOL) +SEED=$(SEED)
+vector: $(VECTOR)
+	$(VECTOR) +SEED=$(SEED)
+$(CONTROL): $(RTL) tb/cpu17_control_tb.sv tb/cpu17_switch.svh Makefile
+	mkdir -p $(@D)
+	$(VERILATOR) $(BUILD) $(FLAGS) -f rtl.f tb/cpu17_control_tb.sv --top-module cpu17_control_tb --Mdir $(@D) -o sim
+$(POOL): $(RTL) tb/cpu17_pool_tb.sv Makefile
+	mkdir -p $(@D)
+	$(VERILATOR) $(BUILD) $(FLAGS) -f rtl.f tb/cpu17_pool_tb.sv --top-module cpu17_pool_tb --Mdir $(@D) -o sim
+$(VECTOR): $(RTL) tb/cpu17_vector_tb.sv Makefile
+	mkdir -p $(@D)
+	$(VERILATOR) $(BUILD) $(FLAGS) -f rtl.f tb/cpu17_vector_tb.sv --top-module cpu17_vector_tb --Mdir $(@D) -o sim

@@ -3,7 +3,6 @@ rtl/cpu16_memory_decode.sv
 rtl/cpu16_decode.sv
 rtl/cpu16_lane.sv
 rtl/cpu16_fp_lane.sv
-rtl/cpu17_vector.sv
 rtl/scalar/cpu05_pkg.sv
 rtl/scalar/cpu05_fp_pkg.sv
 rtl/scalar/cpu05_fp_execute.sv
@@ -18,6 +17,8 @@ rtl/scalar/cpu08_decode.sv
 rtl/scalar/cpu08_muldiv.sv
 rtl/scalar/cpu08_execute_units.sv
 rtl/scalar/cpu11_pkg.sv
+rtl/cpu17_pkg.sv
+rtl/cpu17_vector.sv
 rtl/scalar/cpu13_fusion_pkg.sv
 rtl/scalar/cpu13_fusion_match.sv
 rtl/scalar/cpu13_fused_execute.sv
@@ -51,13 +52,16 @@ rtl/scalar/cpu15_policy_pkg.sv
 rtl/scalar/cpu15_policy_csr.sv
 rtl/scalar/cpu17_service.sv
 rtl/scalar/cpu15_replay_control.sv
+rtl/cpu17_redirect.sv
 rtl/scalar/cpu15_replay_backend.sv
 rtl/scalar/cpu15_policy_adapter.sv
 rtl/scalar/cpu17_thread.sv
-rtl/cpu17_pkg.sv
 rtl/cpu17_rr.sv
 rtl/cpu17_execution.sv
 rtl/cpu17_memory.sv
+rtl/cpu17_lanes.sv
+rtl/cpu17_pool.sv
+rtl/cpu17_fetch.sv
 rtl/cpu17_core.sv
 tb/cpu17_tb.sv
 verification/uvm/cpu17_uvm_top.sv

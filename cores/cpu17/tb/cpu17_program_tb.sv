@@ -17,7 +17,7 @@ module cpu17_program_tb;
   stats_t stats[2];
   int unsigned seed,cycle,rng,epoch,block_h;
   cpu17_core #(.WIDTH(WIDTH),.TRANSPORT_MAX_TAGS(16)) dut(
-    .clk_i(clk),.rst_ni(rst_n),.smt_enable_i(smt),.epoch_i(epoch),.irq_i(irq),
+    .clk_i(clk),.rst_ni(rst_n),.switch_i('0),.smt_enable_i(smt),.epoch_i(epoch),.irq_i(irq),
     .time_i(64'(cycle)),.commit_ready_i(commit_ok),.req_valid_o(valid),.req_ready_i(ready),
     .req_o(req),.rsp_valid_i(rv),.rsp_ready_o(rr),.rsp_i(rsp),.stale_o(stale),
     .exhausted_o(exhausted),.retire_o(trace),.csr_o(csr),.enabled_o(enabled),

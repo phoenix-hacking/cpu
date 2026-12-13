@@ -1,25 +1,40 @@
-# CPU17 Wave 1 implementation contract
+# CPU17 Wave 2 implementation contract
 
-The supported configuration is one physical core, two statically partitioned contexts, four-wide dispatch and retirement per hart, eight ROB entries per hart, VLEN 256 and two private vector lanes per hart. Hart IDs are 0 and 1. Each hart starts at 0x80000000 in M mode. The program provider can select a different instruction image by hart. This is a functional simulation profile. No timing, area or two-hart speedup target has been established.
+The measured profile has one physical core and two hardware threads. Each hart has four-wide dispatch and retirement, an eight-entry private ROB, independent register maps, privilege state and a 256-bit architectural vector register file. Hart IDs are 0 and 1. Both start at 0x80000000 in M mode. Instruction images are selected by hart and each hart owns its writable memory. This profile has no general coherent writable sharing or Linux SMP support.
 
-## Ownership and arbitration
+## Dispatch and recovery
 
-| Resource | Ownership | Release and service |
-|---|---|---|
-| PC, FTQ, predictor, op cache and instruction words | Private | One globally admitted fetch service per cycle. Only locally eligible requests contend. |
-| Rename, PRFs, ROB, issue queues, LSQ, DTLB, MSHRs, vector context and retirement | Private | Independent commit readiness, interrupts and recovery. No sibling can borrow the partition. |
-| Two ALUs, one MDU and one FP unit | Shared | Four independent round-robin schedulers. The default first ALU choice differs by hart. Either hart may use either ALU. |
-| Completion storage | One slot per hart and port | Issue reserves the slot until its backend takes the result. A blocked slot prevents new requests to that port by its owner only. |
-| Physical memory | Shared request and return interfaces | One credit per hart covers the held offer, external transaction and buffered response. The credit returns on local response acceptance. |
+[The shared pool](rtl/cpu17_pool.sv) admits an in-order prefix per hart. A reservation belongs to an epoch, hart, 64-bit lifetime token and resource mask. The allocator computes the surviving set before proposing new slots, first for the preferred hart, then for its sibling. Only actual backend allocations consume slots. Each budget covers outstanding instructions from dispatch through retirement or squash. This conservative rule may keep credits longer than physical occupancy. Unused headroom above both minima can move between harts. Physical storage remains private.
 
-The shared arithmetic cluster retains a routing bit per busy unit. The reserved destination records the hart, boot epoch, local 64-bit lifetime token, PC, destination register and file. Only one operation can be in flight in a physical unit. The unit returns its token and cannot be reassigned before its result reaches the reserved bank. A local squash leaves that reservation intact. The private backend consumes late results and discards dead tokens. Local lifetime tokens must remain unique until all older references are gone. The vector service is private and serializes at the ROB head. There is no shared vector lane scheduler in this wave.
+| Admission class | Total credits | Reserved per enabled hart | Charged operations |
+|---|---:|---:|---|
+| ROB | 8 | 2 | All dispatched instructions |
+| Issue queue | 6 | 2 | Nonfaulting, nonserial instructions |
+| Physical destination | 6 | 2 | Renamed integer or FP destinations |
+| Load/store queue | 6 | 2 | Ordinary scalar loads and stores |
+| Miss handling | 4 | 1 | Ordinary scalar loads, conservatively including hits |
+| Vector queue | 4 | 1 | Nonfaulting vector instructions |
 
-The round-robin state changes only at acceptance. If both requesters remain eligible, winning assigns the next preference to the other hart. A continuous eligible requester loses at most one available opportunity, including across gaps in availability. An assertion remembers a missed turn until a grant or withdrawal. This bound assumes finite unit execution, eventual credit release, returning memory and finite downstream holds. It places no finite clock bound on a permanently blocked consumer. Private commit paths have no common arbiter.
+The ceiling for one hart is the budget minus the greater of the enabled sibling's reservation and actual usage. An inactive but enabled sibling still has a reservation. A disabled sibling has none. Slot reuse on a release edge uses the old identity for the release and the newly issued token for the next owner. A private queue can deny a proposed prefix. Those unused proposals become available on the following cycle. The weights do not imply six independent physical pools.
 
-## Memory and reset protocol
+[Redirect selection](rtl/cpu17_redirect.sv) is per hart. A mispredicted branch retains its own result and cancels younger tokens. Load and value replay cancel the root too unless the private backend selects local repair. The earlier redirect wins. Trap and serial retirement flush remaining reservations for that context. Late arithmetic results still drain their reserved completion slots. Only a live, issued owner in that hart may receive a durable write. Tokens may not wrap across outstanding references.
 
-The outer request carries the original CPU05 payload plus a hart, 32-bit boot epoch, global 64-bit ticket and inner 16-bit ID. The provider echoes the complete owner and the payload ID. Tickets advance at admission, remain stable across external stalls and cannot wrap. At exhaustion new offers stop and the tile must restart with a fresh epoch. The inner transport can recycle independently after draining. A response may arrive on request transfer or later, in either hart order. A response without a matching launched owner is consumed with `stale_o` and cannot release a credit. A response already buffered for a hart rejects duplicates.
+## Service and progress
 
-Whole-tile synchronous reset cancels internal ownership. Supply a fresh epoch before the last reset edge and never reuse one while previous responses can arrive. Reset does not undo external stores. The caller must drain or separately fence prior external side effects when changing domains. The tile samples SMT enable during reset. Disabling SMT holds hart 1 in reset. Live domain changes, partial reset and warm reset are outside the interface. Interrupt levels are independent and must be driven by the platform.
+[Fetch admission](rtl/cpu17_fetch.sv) chooses the lower ROB occupancy on initial contention and uses round-robin for a tie. A continuously eligible loser takes the next turn. The private frontend, predictor, op cache, translation and retirement state never migrate between harts. Each hart has independent commit readiness.
 
-Code images are separate and writable data regions disjoint. This configuration does not support general coherent shared writable lines, cross-hart atomics or Linux SMP. Value prediction, runahead, fusion, predictive scheduling and branch prediction are disabled for the static profile. The CPU16-derived components are local sources in this directory. Their earlier verification does not count as CPU17 regression evidence.
+The shared scalar cluster contains two ALUs, one MDU and one FP unit. The first preferred ALU differs by hart. Each port reserves a private return slot before accepting an instruction. Its record holds hart, epoch, token, PC and destination. Failed or squashed instructions keep the reservation until the backend consumes the return. A stalled consumer cannot retain the physical unit after deposit.
+
+[The vector cluster](rtl/cpu17_lanes.sv) contains two integer lanes and one FP lane shared at beat granularity. Decode, mask, accumulator, old destination, VL, vtype, vstart and VRF contents remain local. Compute reserves both write banks conservatively. Loads to different banks may deposit together. Same-bank writes and compute contention use a round-robin grant. A losing context preserves the response, index, accumulator, flags and register bytes until accepted. Each local vector command still executes at the irrevocable head.
+
+Service bounds require finite execution, response latency, downstream holds and release of credits. The shared issue and fetch schedulers limit a continuously eligible requester to one missed available opportunity. Admission of an entire multi-resource bundle also depends on all its budgets and private capacity. The tests do not establish unconditional progress for arbitrary programs.
+
+## Memory, reset and domain policy
+
+A single external port admits one outstanding transaction per hart. A credit covers the held request, external transaction and pending response until local consumption. The owner contains a hart, 32-bit epoch, global 64-bit ticket and inner 16-bit ID. The provider must echo the entire owner and payload ID. It may reply on the transfer edge or later, in either hart order. Incorrect or duplicate identities drain as stale. Tickets never wrap. At exhaustion switch to a fresh epoch. The inner transport may recycle independently after draining.
+
+Cold reset is synchronous and samples SMT enable and the initial epoch. Both domain IDs start at zero. Reset cancels internal ownership, and a new epoch must remain distinct from generations with late external responses. An independent hart reset is unsupported.
+
+A management request is sampled on valid and ready. It must advance the epoch and, if SMT is requested, install identical domain IDs. A rejected request pulses reject and leaves the current contexts running. On acceptance the controller blocks new dispatch, drains old transactions under their original domains, waits for both private quiescence reports and empty shared credits, and resets the tile for one edge. The completion pulse marks installation of the new epoch, domains and mode. **Both architectural contexts restart from reset.** The caller must save any state it wants to retain. Disabling SMT holds hart 1 in reset. Domains are a scheduling policy and the external provider associates requests with the active epoch. Neither reset nor switching reverses external side effects. The provider must honor completion and ordering before reassigning memory.
+
+Default programs use conservative memory ordering. The optional SPECULATE parameter enables the private value prediction controls and speculative load policy for the control bench. Runahead stays disabled. Predictors train privately and their contents are scrubbed on a successful switch. This is a functional isolation check. No timing-channel guarantee, physical implementation result or ISA certification is implied.

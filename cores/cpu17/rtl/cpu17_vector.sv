@@ -7,6 +7,8 @@ module cpu17_vector #(
   parameter int WRITE_BANKS = 2
 ) (
   input logic clk_i, rst_ni,
+  output cpu17_pkg::beat_t beat_o,input cpu17_pkg::beat_result_t beat_i,
+  input logic beat_grant_i,
   input logic cmd_valid_i, output logic cmd_ready_o,
   input cpu16_pkg::command_t cmd_i,
   output logic done_valid_o, input logic done_ready_i,
@@ -159,19 +161,30 @@ module cpu17_vector #(
         if (op_q.fp_insert && size == 2 && !(&rs1_q[63:32])) left[p] = 64'h7fc00000;
       end
     end
-    cpu16_lane arithmetic (
-      .op_i(op_q.op), .left_i(left[p]), .right_i(right[p]), .result_o(result[p])
-    );
+    assign result[p]=beat_i.value[p];
   end
-  // FP is issued one element at a time. Read the old destination before
-  // its bank write so both accumulator and multiplicand aliases are legal.
-  cpu16_fp_lane fp (
-    .fn_i(op_q.fp_fn), .double_i(size[0]), .scalar_i(op_q.scalar_src), .frm_i(frm_q),
-    .vs2_i(left[0]),
-    .vs1_i(fp_reducing ? accumulator_q : op_q.scalar_src ? rs1_q : right[0]),
-    .vd_i(read_element(op_q.vd,index_q,size)), .data_o(fp_data), .flags_o(fp_flags)
-  );
 
+  // All operands are read from this context, including the old accumulator.
+  // An unsuccessful arbitration must not advance index, flags or the VRF.
+  always_comb begin
+    beat_o='0;
+    beat_o.math=state_q==COMPUTE;
+    if (matching && rsp_valid_i && !rsp_i.fault && op_q.op==LOAD)
+      beat_o.load_banks[1'((int'(field_reg)*(VLEN/8)+(int'(index_q)<<write_size))>>3)]=1;
+    beat_o.op=op_q.op;
+    for (int p=0;p<LANES;p++) begin
+      beat_o.lhs[p]=left[p];
+      beat_o.rhs[p]=right[p];
+    end
+    beat_o.fp_fn=op_q.fp_fn;
+    beat_o.dbl=size[0];
+    beat_o.scalar=op_q.scalar_src;
+    beat_o.frm=frm_q;
+    beat_o.fs1=fp_reducing ? accumulator_q : op_q.scalar_src ? rs1_q : right[0];
+    beat_o.old_vd=read_element(op_q.vd,index_q,size);
+  end
+  assign fp_data=beat_i.fp_value;
+  assign fp_flags=beat_i.flags;
   always_comb begin : reduction_step
     logic [63:0] bias;
     // Flipping the SEW sign bit maps signed order to unsigned order.
@@ -212,7 +225,7 @@ module cpu17_vector #(
     else offset = (64'(index_q) * (64'(op_q.mem.nf)+1)) << op_q.mem.data_size;
     req_o.addr = rs1_q + offset + (64'(field_q) << op_q.mem.data_size);
   end
-  assign rsp_ready_o = rst_ni;
+  assign rsp_ready_o = rst_ni && (!(|beat_o.load_banks) || beat_grant_i);
   assign matching = state_q == RESPONSE && rsp_i.id == req_o.id;
   assign stale_o = rst_ni && rsp_valid_i && !matching;
 
@@ -284,7 +297,7 @@ module cpu17_vector #(
         for (int r=0; r<ROWS; r++) vrf[k][r] <= '0;
       end else begin
         for (int b=0; b<8; b++) begin
-          if (bank_mask[k][b]) vrf[k][bank_row[k]][b*8+:8] <= bank_data[k][b*8+:8];
+          if (bank_mask[k][b] && beat_grant_i) vrf[k][bank_row[k]][b*8+:8] <= bank_data[k][b*8+:8];
         end
       end
     end
@@ -360,7 +373,7 @@ module cpu17_vector #(
             end
           endcase
         end
-        COMPUTE: begin
+        COMPUTE: if (beat_grant_i) begin
           if (floating && lane_enable[0]) done_q.fflags <= done_q.fflags | fp_flags;
           if (fp_reducing && lane_enable[0]) done_q.fflags <= done_q.fflags | fp_flags;
           if (reducing) accumulator_q <= sum;
@@ -378,7 +391,7 @@ module cpu17_vector #(
             end else index_q <= index_q + 1'b1;
           end else if (req_ready_i) state_q <= RESPONSE;
         end
-        RESPONSE: if (rsp_valid_i && matching) begin
+        RESPONSE: if (rsp_valid_i && matching && rsp_ready_o) begin
           if (rsp_i.fault) begin
             // A synchronous fault after segment zero trims vl for FF loads.
             // Earlier successful fields may be visible. Retry starts at field 0.
@@ -413,7 +426,7 @@ module cpu17_vector #(
 `ifndef SYNTHESIS
   initial begin
     assert (VLEN == 128 || VLEN == 256) else $fatal(1,"CPU16_VLEN");
-    assert (WRITE_BANKS inside {1,2,4}) else $fatal(1,"CPU16_WRITE_BANKS");
+    assert (WRITE_BANKS == 2) else $fatal(1,"CPU16_WRITE_BANKS");
     assert (LANES == 1 || LANES == 2 || LANES == 4) else $fatal(1,"CPU16_LANES");
   end
   assert property (@(posedge clk_i) disable iff (!rst_ni)

@@ -10,7 +10,7 @@ MUTANTS = {
              "CPU17_RESULT_IDENTITY", "completion"),
     "release": ("cpu17_execution.sv", "if (drain) begin\n            reserved_o[h][p]<=0;",
                 "if (drain) begin\n            reserved_o[h][p]<=1;", "CPU17_CONSERVATION", "completion"),
-    "fetch": ("cpu17_rr.sv", "turn_q<=grant_o[0];", "turn_q<=FIRST;",
+    "fetch": ("cpu17_fetch.sv", "if (|owed_q) grant_o=owed_q;", "if (|owed_q) grant_o=2'b01;",
               "CPU17_BOUNDED_SERVICE", "frontend"),
 }
 

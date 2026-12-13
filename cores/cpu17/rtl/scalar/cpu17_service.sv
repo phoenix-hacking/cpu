@@ -4,6 +4,8 @@
 // Privilege, translation and the exactly-owned physical service boundary.
 module cpu17_service #(parameter int VLEN=256, LANES=2, WIDTH=2,parameter logic[63:0] HART_ID=0)(
   input logic clk_i,rst_ni,input logic[11:0] irq_i,input logic[63:0] time_i,
+  output cpu17_pkg::beat_t beat_o,input cpu17_pkg::beat_result_t beat_i,
+  input logic beat_grant_i,output logic vector_busy_o,output logic [15:0] vstart_o,vl_o,
   input logic [31:0] boot_epoch_i,output logic fetch_offer_o,input logic fetch_grant_i,
   input logic fetch_valid_i,output logic fetch_ready_o,input cpu11_pkg::fetch_req_t fetch_req_i,
   output logic fetch_rsp_valid_o,input logic fetch_rsp_ready_i,output cpu11_pkg::fetch_rsp_t fetch_rsp_o,
@@ -55,7 +57,8 @@ module cpu17_service #(parameter int VLEN=256, LANES=2, WIDTH=2,parameter logic[
   cpu16_pkg::response_t vrsp_q;
   cpu16_pkg::completion_t vdone;
   logic vector_issue, vcmd_ready, vdone_valid, vreq_valid, vrsp_valid_q;
-  logic vector_dirty;
+  logic vector_dirty,vrsp_ready;
+  assign vector_busy_o=serial_active_q && cpu16_pkg::vector_instruction(serial_owner_q.uop.insn);
   assign vector_issue = cpu16_pkg::vector_instruction(serial_issue_i.uop.insn);
   assign vcmd = '{epoch:boot_epoch_i, tag:serial_issue_i.token, pc:serial_issue_i.uop.pc,
                   insn:serial_issue_i.uop.insn, rs1:serial_issue_i.operand[0],
@@ -69,8 +72,8 @@ module cpu17_service #(parameter int VLEN=256, LANES=2, WIDTH=2,parameter logic[
     .cmd_ready_o(vcmd_ready),.cmd_i(vcmd),
     .done_valid_o(vdone_valid),.done_ready_i(bus_state_q==BUS_VECTOR),.done_o(vdone),
     .req_valid_o(vreq_valid),.req_ready_i(bus_state_q==BUS_VECTOR),.req_o(vreq),
-    .rsp_valid_i(vrsp_valid_q),.rsp_ready_o(),.rsp_i(vrsp_q),
-    .stale_o(),.vtype_o(),.vl_o(),.vstart_o()
+    .rsp_valid_i(vrsp_valid_q),.rsp_ready_o(vrsp_ready),.rsp_i(vrsp_q),
+    .stale_o(),.vtype_o(),.vl_o,.vstart_o,.beat_o,.beat_i,.beat_grant_i
   );
 
   retire_t accepted[WIDTH];uop_t retired_decode[WIDTH];
@@ -196,7 +199,7 @@ module cpu17_service #(parameter int VLEN=256, LANES=2, WIDTH=2,parameter logic[
       data_request_q<='0;request_q<='0;next_id_q<=0;active_id_q<=0;outstanding_q<=0;sleep_o<=0;service_requests_o<=0;prefetch_drops_o<=0;cache_invalidate_o<=0;
       for(int l=0;l<WIDTH;l++)begin retire_o[l]<='0;retire_token_o[l]<=0;end
     end else begin
-      vrsp_valid_q<=0;
+      if (vrsp_ready) vrsp_valid_q<=0;
       cache_invalidate_o<=mmu_flush||(serial_retirement&&serial_owner_q.uop.insn[6:0]==7'h2f);
       for(int l=0;l<WIDTH;l++)begin retire_o[l]<=accepted[l];retire_token_o[l]<=retire_token_i[l];end
       if(req_valid_o&&req_ready_i)begin active_id_q<=next_id_q;next_id_q<=next_id_q+1'b1;outstanding_q<=1;end

@@ -18,6 +18,18 @@ class Archive(unittest.TestCase):
         with self.assertRaises(ValueError):
             summarize(record)
 
+    def test_privilege_group(self):
+        self.reject(lambda x: x["traps"].pop(4))
+
+    def test_misassigned_credit(self):
+        self.reject(lambda x: x["pool"].pop(2))
+
+    def test_missing_vector_fault(self):
+        self.reject(lambda x: x["vector"].pop(88))
+
+    def test_domain_direction(self):
+        self.reject(lambda x: x["switch"].pop(3))
+
     def test_source(self):
         self.reject(lambda x: x["source_hashes"].pop("cores/cpu17/rtl/cpu17_core.sv"))
 

@@ -1,5 +1,6 @@
-"""Run CPU17 Wave 1 or revalidate a compact source-bound transcript. No CPU model."""
+"""Run CPU17 Wave 2 or revalidate a compact source-bound transcript. No CPU model."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from itertools import product
 import json
@@ -34,9 +35,18 @@ def hashes():
 def expected_cells():
     cells = {f"V001.class{k}.samepc{p}.sametag{t}.together{b}"
              for k, p, t, b in product(range(3), range(2), range(2), range(2))}
-    cells |= {f"V005.port{p}.continuous.finite.hart{h}" for p, h in product(range(6), range(2))}
+    cells |= {f"V005.port{p}.continuous.finite.hart{h}" for p, h in product(range(8), range(2))}
     cells |= {f"V009.tile.depth{d}.old{late}.irq{q}"
               for d, late, q in product(range(3), range(2), range(4))}
+    cells |= {f"V002.events{i}.priv{a}{b}.vector{v}"
+              for i, a, b, v in product(range(4), (0, 1, 3), (0, 1, 3), range(4))}
+    cells |= {f"V003.h{h}.cut{k}.alloc_free_wb" for h, k in product(range(2), range(3))}
+    cells |= {f"V004.h{h}.resource{r}.level{q}.active{a}"
+              for h, r, q, a in product(range(2), range(6), range(3), range(2))}
+    cells |= {f"V006.h{h}.same{s}.lane{l}.bank{b}.fault{f}.dirty11"
+              for h, s, l, b, f in product(range(2), range(2), range(2), range(2), range(1, 8))}
+    cells |= {f"V008.from{a}.to{b}.busy{q}.same{s}.allow{x}"
+              for a, b, q, s, x in product(range(2), repeat=5)}
     return cells | {"V012." + name for name in MUTANTS}
 
 
@@ -77,19 +87,31 @@ def collect(verilator, jobs):
     coverage = Path("obj_dir/uvm/identity.dat")
     coverage.unlink(missing_ok=True)
     uvm = simulate("uvm", "+SEED=17", f"+verilator+coverage+file+{coverage}")
-    reset = simulate("program", "+SEED=17", "+RESET")
-    programs = []
-    for seed, smt, block, hot in PROGRAMS:
-        options = [f"+SEED={seed}", f"+BLOCK={block}"]
-        if not smt:
-            options.append("+SOLO")
-        if hot:
-            options.append("+HOT")
-        programs.extend(simulate("program", *options))
+    pool = simulate("pool", "+SEED=17")
+    vector = simulate("vector", "+SEED=17")
+    # Each group has a fixed interrupt mask and enumerates all privilege
+    # pairs and vector masks. Preserve program order in the saved record.
+    with ThreadPoolExecutor(max_workers=min(6, max(1, jobs))) as workers:
+        groups = [workers.submit(simulate, "control", "+SEED=17", f"+GROUP={g}") for g in range(4)]
+        switch_task = workers.submit(simulate, "control", "+SEED=17", "+SWITCH")
+        reset_task = workers.submit(simulate, "program", "+SEED=17", "+RESET")
+        runs = []
+        for seed, smt, block, hot in PROGRAMS:
+            options = [f"+SEED={seed}", f"+BLOCK={block}"]
+            if not smt:
+                options.append("+SOLO")
+            if hot:
+                options.append("+HOT")
+            runs.append(workers.submit(simulate, "program", *options))
+        traps = [line for group in groups for line in group.result()]
+        switch = switch_task.result()
+        reset = reset_task.result()
+        programs = [line for task in runs for line in task.result()]
     negatives = run_mutations(verilator, jobs)
     require(hashes() == snapshot, "sources changed during campaign")
     return {"verilator": version, "source_hashes": snapshot, "pairs": pairs, "uvm": uvm,
             "native_cross": native_cross(coverage), "service": service, "programs": programs,
+            "traps": traps, "switch": switch, "vector": vector, "pool": pool,
             "reset": reset, "negative_seed": SEED, "failures": negatives}
 
 
@@ -101,23 +123,38 @@ def summarize(raw):
     require(raw["reset"][-1] == "CPU17_RESET_PASS seed=17 trials=24", "reset sweep missing")
     require(re.fullmatch(r"CPU17_SERVICE_PASS seed=17 contended=1600 dual=[1-9]\d*", raw["service"][-1]),
             "no simultaneous issue under pressure")
+    require(raw["pool"][-1] == "CPU17_POOL_PASS seed=17 recovery=6 quotas=72", "credit sweep missing")
+    require(raw["switch"][-1] == "CPU17_SWITCH_PASS seed=17 trials=16", "switch sweep missing")
+    require(re.fullmatch(r"CPU17_VECTOR_PASS seed=17 trials=112 math=1568,1568 holds=[1-9]\d*,[1-9]\d*",
+                         raw["vector"][-1]), "vector grants or backpressure missing")
+    for g in range(4):
+        block = raw["traps"][37*g:37*g+37]
+        require(len(block) == 37 and block[-1] == f"CPU17_TRAPS_PASS seed=17 group={g} pairs=36"
+                and all(row.startswith(f"CPU17_CELL V002.events{g}.") for row in block[:-1]),
+                "incomplete trap or interrupt group")
+    require(len(raw["traps"]) == 148, "unexpected trap records")
     cells = {}
     gaps = {}
-    for key, prefix in [("service", "V005."), ("reset", "V009."), ("uvm", "V001.")]:
+    for key, prefix in [("service", "V005."), ("reset", "V009."), ("uvm", "V001."),
+                        ("traps", "V002."), ("pool", ("V003.", "V004.", "V005.port7.")),
+                        ("vector", "V006."), ("switch", "V008.")]:
         for line in raw[key]:
             if line.startswith("CPU17_CELL "):
                 _, cell, hits = line.split()
                 require(cell.startswith(prefix) and cell not in cells, "misplaced or duplicate cell")
                 cells[cell] = int(hits)
-                require(int(hits) >= 10 if key == "service" else int(hits) == 1, "empty cell")
+                if cell.startswith("V005."):
+                    require(int(hits) >= 10, "insufficient continuous grants")
+                else:
+                    require(int(hits) == 1, "unexpected count")
             if line.startswith("CPU17_GAP "):
                 m = re.fullmatch(r"CPU17_GAP port=(\d) hart=(\d) longest=(\d+) bound=(\d+)", line)
-                require(m and key == "service", "invalid gap")
+                require(m and key in ("service", "pool"), "invalid gap")
                 p, h, gap, bound = map(int, m.groups())
-                require(0 < gap <= bound == [11, 11, 141, 11, 34, 2][p], "unbounded grant gap")
+                require(0 < gap <= bound == [11, 11, 141, 11, 34, 2, 2, 2][p], "unbounded grant gap")
                 require((p, h) not in gaps, "duplicate grant gap")
                 gaps[p, h] = gap
-    require(set(gaps) == set(product(range(6), range(2))), "incomplete service checks")
+    require(set(gaps) == set(product(range(8), range(2))), "incomplete service checks")
     require(raw["native_cross"] == {k: v for k, v in cells.items() if k.startswith("V001.")},
             "native cross disagrees with monitor")
     require(len(raw["programs"]) == len(PROGRAMS), "missing program transcript")
@@ -141,8 +178,8 @@ def summarize(raw):
         text = raw["failures"][name]
         require("%Fatal:" in text and location in text and text.endswith(": " + marker), "wrong mutation checker")
         cells["V012." + name] = 1
-    require(set(cells) == expected_cells(), "incomplete Wave 1 cross")
-    return dict(raw, cpu=17, wave=1, status="pass", verification_closure="not_claimed",
+    require(set(cells) == expected_cells(), "incomplete Wave 2 cross")
+    return dict(raw, cpu=17, wave=2, status="pass", verification_closure="not_claimed",
                 stage_graduation="open", defined=len(cells), cells=cells, unhit=[])
 
 
@@ -166,7 +203,7 @@ def main():
             return
         record = summarize(collect(tool, args.jobs))
         Path("obj_dir/results.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
-    print(f"CPU17_WAVE1_PASS programs={len(PROGRAMS)} cells={record['defined']} graduation=open")
+    print(f"CPU17_WAVE2_PASS programs={len(PROGRAMS)} cells={record['defined']} graduation=open")
 
 
 if __name__ == "__main__":

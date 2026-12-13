@@ -16,8 +16,13 @@ module cpu17_service_tb;
   request_t req;
   response_t rsp;
   int unsigned seed,epoch;
-  int tick,grants[6][2],age[6][2],longest[6][2],returns[5][2],dual;
-  cpu17_rr frontend(.clk_i(clk),.rst_ni(rst_n),.available_i(1'b1),
+  int tick,grants[7][2],age[7][2],longest[7][2],returns[5][2],dual;
+  beat_t vector_req[2];
+  logic [1:0] vgrant;
+  logic lane_conflict,bank_conflict;
+  cpu17_lanes lanes(.clk_i(clk),.rst_ni(rst_n),.beat_i(vector_req),.grant_o(vgrant),
+    .lane_conflict_o(lane_conflict),.bank_conflict_o(bank_conflict));
+  cpu17_fetch frontend(.clk_i(clk),.rst_ni(rst_n),.occupancy_i('{4'd2,4'd6}),
     .eligible_i({2{drive}}),.grant_o(fetched));
   cpu17_execution cluster(.clk_i(clk),.rst_ni(rst_n),.epoch_i(epoch),.issue_i(issue),
     .grant_o(grant),.serial_fire_i('0),.serial_i(serial),.serial_ready_o(),
@@ -60,7 +65,7 @@ module cpu17_service_tb;
     case(p)
       FU_MDU:return 2*68+5;
       4:return 2*(4+9+4);
-      5:return 2;
+      5,6:return 2;
       default:return 2*3+5;
     endcase
   endfunction
@@ -87,6 +92,9 @@ module cpu17_service_tb;
       bus_ready=tick%4==3;
       rv=0;
       for(int h=0;h<2;h++) begin
+        vector_req[h]='0;
+        vector_req[h].math=drive && tick<800;
+        vector_req[h].load_banks=drive && tick>=800 ? 1 : 0;
         take[h]=(tick+h)%4==0;
         local_req[h]='{kind:cpu05_pkg::MEM_READ,id:16'(grants[4][h]),addr:64'h80000000+64'(h*8),default:'0};
         if(!rv && pending[h] && due[h]<=tick) begin
@@ -116,6 +124,9 @@ module cpu17_service_tb;
       end
       if ((|grant[0]) && (|grant[1])) dual++;
       for(int h=0;h<2;h++) begin
+        if(drive && (lane_conflict!=(tick<800) || bank_conflict!=(tick>=800) ||
+           !$onehot(vgrant))) $fatal(1,"CPU17_VECTOR_SERVICE");
+        service(6,h,vgrant[h]);
         service(5,h,fetched[h]);
         service(4,h,admit[h]);
         if (returned[h] && take[h]) begin
@@ -138,7 +149,7 @@ module cpu17_service_tb;
     end
     if ((|occupied) || (|reserved[0]) || (|reserved[1]) || dual==0)
       $fatal(1,"CPU17_SERVICE_DRAIN");
-    for(int p=0;p<6;p++) for(int h=0;h<2;h++) begin
+    for(int p=0;p<7;p++) for(int h=0;h<2;h++) begin
       if(grants[p][h]<10 || (p<5 && returns[p][h]!=grants[p][h]))
         $fatal(1,"CPU17_SERVICE_BALANCE");
       $display("CPU17_CELL V005.port%0d.continuous.finite.hart%0d %0d",p,h,grants[p][h]);

@@ -1,0 +1,214 @@
+{
+  "binary_sha256": "aa0e0e69683c980e55b725da08051bff12bd2b7fada998061cae2087b30b1674",
+  "cells": {
+    "negative/CPU06_DIRTY_VALUE": 1,
+    "negative/CPU06_PERMISSION": 1,
+    "negative/CPU06_PROTOCOL": 1
+  },
+  "command": "python3 tools/cpu06-backlog-uvm.py run",
+  "compile_log_sha256": "d5b5949414d091c02c172605eac9b20f3ced963e23b016eb7bc266b0c730993b",
+  "cpu": 6,
+  "defined": 3,
+  "evidence_type": "checked_checker_rejections",
+  "plan": [
+    {
+      "minimum": {
+        "architectural_programs": 1,
+        "compared_events": 100
+      },
+      "name": "cpu06_smoke_test-seed-1",
+      "seed": 1,
+      "test": "cpu06_smoke_test",
+      "tier": "uvm"
+    },
+    {
+      "minimum": {
+        "architectural_programs": 1,
+        "compared_events": 100
+      },
+      "name": "cpu06_smoke_test-seed-42",
+      "seed": 42,
+      "test": "cpu06_smoke_test",
+      "tier": "uvm"
+    },
+    {
+      "name": "cpu06_coherence_test-seed-1",
+      "seed": 1,
+      "test": "cpu06_coherence_test",
+      "tier": "uvm"
+    },
+    {
+      "name": "cpu06_coherence_test-seed-42",
+      "seed": 42,
+      "test": "cpu06_coherence_test",
+      "tier": "uvm"
+    },
+    {
+      "name": "cpu06_atomic_test-seed-1",
+      "seed": 1,
+      "test": "cpu06_atomic_test",
+      "tier": "uvm"
+    },
+    {
+      "name": "cpu06_atomic_test-seed-42",
+      "seed": 42,
+      "test": "cpu06_atomic_test",
+      "tier": "uvm"
+    },
+    {
+      "name": "cpu06_latency_test-seed-1",
+      "seed": 1,
+      "test": "cpu06_latency_test",
+      "tier": "uvm"
+    },
+    {
+      "name": "cpu06_latency_test-seed-42",
+      "seed": 42,
+      "test": "cpu06_latency_test",
+      "tier": "uvm"
+    },
+    {
+      "minimum": {
+        "reset_aborts": 1
+      },
+      "name": "cpu06_reset_test-seed-1",
+      "seed": 1,
+      "test": "cpu06_reset_test",
+      "tier": "uvm"
+    },
+    {
+      "minimum": {
+        "reset_aborts": 1
+      },
+      "name": "cpu06_reset_test-seed-42",
+      "seed": 42,
+      "test": "cpu06_reset_test",
+      "tier": "uvm"
+    },
+    {
+      "fatal_id": "CPU06_DIRTY_VALUE",
+      "name": "cpu06_dirty_data_mutation_test-seed-1",
+      "seed": 1,
+      "test": "cpu06_dirty_data_mutation_test",
+      "tier": "uvm"
+    },
+    {
+      "fatal_id": "CPU06_PERMISSION",
+      "name": "cpu06_permission_mutation_test-seed-1",
+      "seed": 1,
+      "test": "cpu06_permission_mutation_test",
+      "tier": "uvm"
+    },
+    {
+      "fatal_id": "CPU06_PROTOCOL",
+      "name": "cpu06_duplicate_response_mutation_test-seed-1",
+      "seed": 1,
+      "test": "cpu06_duplicate_response_mutation_test",
+      "tier": "uvm"
+    }
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "cores/cpu06/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+    "cores/cpu06/rtl/cpu05_engine.sv": "a5b95379d6cb5166f6bf73193f4caf7f92b6db5dda00baed3f073ba90f18c008",
+    "cores/cpu06/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+    "cores/cpu06/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+    "cores/cpu06/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+    "cores/cpu06/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+    "cores/cpu06/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu06/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+    "cores/cpu06/rtl/cpu06_core.sv": "132d9675abf7a930520ac1d42f5c78e7f5153aba91aaf7625659992627102c9a",
+    "cores/cpu06/rtl/cpu06_fabric.sv": "2155c0f2bef82f0e7b5fd92a548b4ab2e301f471009a32648d2ca87df3b60feb",
+    "cores/cpu06/rtl/cpu06_hart.sv": "a2f56ea64d79f20f857b2a25ea2b270f6d26559e74aaba34e888bdb11f0db439",
+    "cores/cpu06/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+    "cores/cpu06/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+    "cores/cpu06/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+    "cores/cpu06/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+    "cores/cpu06/tb/cpu05_ref_pkg.sv": "1f807d02b1e96a5af56ea8328c29ea1040d35df1a981d4a4187350336f718c32",
+    "cores/cpu06/tb/cpu06_program_pkg.sv": "ebf4e0e4eb8519103bcfa0e35ffcbc077f737688377df3cba68372ef4fd5c875",
+    "cores/cpu06/tb/cpu06_ref_pkg.sv": "71962944476c8aaa597b9d2f89d6b78014c9205e561ba5582441d293c272a1fe",
+    "cores/cpu06/tops.mk": "fc421fa3a0653834cab8aab25bfc0a6e8a7d3cbdcaffa89fe7417f9ae56568a9",
+    "cores/cpu06/uvm.f": "fadeb7653e8989ec4ee6bbf04aba97ea94525ad31043967788fb72ff81539963",
+    "cores/cpu06/verification/sources.json": "5d84544653f29c502802f65a43c0b61c0471eb6b86a8011e19f54b9bdbd74be1",
+    "cores/cpu06/verification/uvm/cpu06_uvm_if.sv": "d55f046a2f653979562d4b91fb8212c9b9bc62058ce4a2f6f1be99a42c76b333",
+    "cores/cpu06/verification/uvm/cpu06_uvm_pkg.sv": "61e6265ba8a679557ba25e11f4cacb0e3d23d0a40d25a5fd9bb36d08f47a6b50",
+    "cores/cpu06/verification/uvm/cpu06_uvm_top.sv": "bcf22435e1c745908d2fa4a9595488be240182a89d7e4c8aecb510e700f907ef",
+    "cores/cpu06/verification/vectors/fp/SOFTFLOAT-LICENSE.txt": "145ea96b4a4a04a1a7738d2a2bf9e830f861971e69606187b018d9e8fc0b95c7",
+    "cores/cpu06/verification/vectors/fp/TESTFLOAT-LICENSE.txt": "862c7f1238c07addea5e7af00ae4a9b6e59150029091c4261c896bcdce02a059",
+    "cores/cpu06/verification/vectors/fp/f32_add.hex": "63dab1e461a1b2f51120c68a8b6e62f0203525248d2cddac7ef15e4df282979d",
+    "cores/cpu06/verification/vectors/fp/f32_div.hex": "0c8a1f0ee86d121fd06351912c370775925944959fb0d55d1fcefa4ea86a84ec",
+    "cores/cpu06/verification/vectors/fp/f32_eq.hex": "f2d96161191515da3a4ec02c162854d4ef93894cb9e3e72aabe6d87faa79bd67",
+    "cores/cpu06/verification/vectors/fp/f32_le.hex": "8d6f47380fc0eb5531924a9d6d4396738b389a996975dd4062c86b150763cf63",
+    "cores/cpu06/verification/vectors/fp/f32_lt.hex": "e18afe4e32f2e3e0c3e6851f7955f99ecdf6be9c28856681c6454e907d7ff80a",
+    "cores/cpu06/verification/vectors/fp/f32_mul.hex": "1e5e254e9220a58a41746630857481dec33b3157dbc5e45624f33c0e114255bb",
+    "cores/cpu06/verification/vectors/fp/f32_mulAdd.hex": "2042da8490d310991bef901700096da2c0132bd7de3fb1e4c18c448cc325e661",
+    "cores/cpu06/verification/vectors/fp/f32_sqrt.hex": "0c458001f5f4b65053817483f5799e7de04e34429823a0ce4c5f4fba13b29098",
+    "cores/cpu06/verification/vectors/fp/f32_sub.hex": "8871b2bb859df522a2b8e170a36092d7fc112102a383f4000847824c822f2933",
+    "cores/cpu06/verification/vectors/fp/f32_to_f64.hex": "f924100e2e9fed14d1eb47d8fe2503ae20b5669d6fc8e8943912b7e3c076542d",
+    "cores/cpu06/verification/vectors/fp/f32_to_i32.hex": "d4d79e10b967f16e4cc34a6128fde01ded6fa1af4c602509097ac2285a7c8633",
+    "cores/cpu06/verification/vectors/fp/f32_to_i64.hex": "58cea4ec3b5bfb4b25722340a94bd11e0a19c4c3ed8cdcfcd373ceae84027e8f",
+    "cores/cpu06/verification/vectors/fp/f32_to_ui32.hex": "e4d0e00379756cb23b8f39a98ff47158514a287a50bb8d786f596d2a19e42d95",
+    "cores/cpu06/verification/vectors/fp/f32_to_ui64.hex": "04705f4c2aebd28e863851fd54ff5ee450fe0a6b979aae25ca43e4623db0d3e3",
+    "cores/cpu06/verification/vectors/fp/f64_add.hex": "f081627d164ce0a60602f2410f8d7896ea69561d5a0f52e7240187159042ff06",
+    "cores/cpu06/verification/vectors/fp/f64_div.hex": "aa6f6b71e4ed08d4f107b40d5316091248cbfe2fd9ee9d5010c2496683f5e689",
+    "cores/cpu06/verification/vectors/fp/f64_eq.hex": "acc475f21df278e9bcda99b212b61bbb8a2ae59df923db1a87efb4ade5021e6b",
+    "cores/cpu06/verification/vectors/fp/f64_le.hex": "8e2c3d8c8a029c375d975d4592b4d45367e3e790fb3c5daf0d4fc990275376bd",
+    "cores/cpu06/verification/vectors/fp/f64_lt.hex": "2de630e96274f43481faea928b36f3b646a71e019621d4719b45f3b25b13697c",
+    "cores/cpu06/verification/vectors/fp/f64_mul.hex": "6e011f494166a618e9c295b3e04f2338c27333476187d56216db9cb0042e44fb",
+    "cores/cpu06/verification/vectors/fp/f64_mulAdd.hex": "128987d293d24d1ef4538a6cf6be280bfca6c885388f3f5787df60a3b006d574",
+    "cores/cpu06/verification/vectors/fp/f64_sqrt.hex": "a2e0158b4744791c47aade42425e63eb031b0b11c0a415a3849c3b823712e0ae",
+    "cores/cpu06/verification/vectors/fp/f64_sub.hex": "859b4132cc6b73466ff7a2bd737efac7a444172db2c8e5b9db53e8d23c8fb1e7",
+    "cores/cpu06/verification/vectors/fp/f64_to_f32.hex": "338b43dd2537ca938a38dff507d087315e46f7f26a5ec52d7fab922b7578dadb",
+    "cores/cpu06/verification/vectors/fp/f64_to_i32.hex": "6212a329aba98693a7ee6ea6d79cc72831aada1d451ee36befc8a24dbfaa0a82",
+    "cores/cpu06/verification/vectors/fp/f64_to_i64.hex": "a0493f6472088ce9da16ad7d52c3ef9ea2af03c03228fb673bee2f01adb26db2",
+    "cores/cpu06/verification/vectors/fp/f64_to_ui32.hex": "bf72b04ed3ffa4f99f75c61d4de242eb83ad5182abd88fa1b4960d2211e33584",
+    "cores/cpu06/verification/vectors/fp/f64_to_ui64.hex": "b07d7be0a3d74390e22fa3db66e1803723b6267b874067cbc5beb34e64d0a76d",
+    "cores/cpu06/verification/vectors/fp/i32_to_f32.hex": "4c7034a21efd64320b38bb7dbd2806046c26b89120bb2493690f9e09ca9437b6",
+    "cores/cpu06/verification/vectors/fp/i32_to_f64.hex": "ac44c278a34014eb12640096558df93014a5aee2be92e594906fec581b3c1982",
+    "cores/cpu06/verification/vectors/fp/i64_to_f32.hex": "c93b12accf6b491fe34d4afbe9bcb72e0df035f518e4245d53f365400e930772",
+    "cores/cpu06/verification/vectors/fp/i64_to_f64.hex": "ada946e61295b2ce8ac0ec1187ef3e0adfd9e1d2dd7f104efc233320e97cb665",
+    "cores/cpu06/verification/vectors/fp/index.txt": "04cffb335f087ec1b92300e5555ddd2cf5b98ee496b823ef20e999e63209c899",
+    "cores/cpu06/verification/vectors/fp/manifest.json": "69a8ee8befbbfb59c9d27f562dceaae5b92371f08ec95230563e4757addbaefe",
+    "cores/cpu06/verification/vectors/fp/ui32_to_f32.hex": "bcffbcf422684d03fdcc7824327c29965f62ea7f83ac359e73650cfade4a2883",
+    "cores/cpu06/verification/vectors/fp/ui32_to_f64.hex": "eae76e30cf4df90cd0e18d470a44a054a052c5eb4f1b698ccea328891bf4e06e",
+    "cores/cpu06/verification/vectors/fp/ui64_to_f32.hex": "806a7e10c393b864ed62a3e42557875d1067561b368960f1021e8ba16dc34c93",
+    "cores/cpu06/verification/vectors/fp/ui64_to_f64.hex": "cc3798db8b98afa4a43bcee0bea5965366eb59736a7b89fcda5f213534a8c0d7",
+    "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+    "tools/cpu04-07-test-integration.py": "becfdaedd149f9118db1bb7472540cfc73ff56b602d0113a6d9253f2e2c64011",
+    "tools/cpu06-backlog-uvm.py": "79be14930cfb5200b4fb7ef3cc85fe638bf105c36d2ac1e073820b3910b75f36",
+    "tools/cpu13.py": "3e1545b419ff9ad8f8f5f7d7532027e17454eb2f1163cc188bb0539a2bc4e515",
+    "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff",
+    "tools/standalone-uvm.py": "e811c27f73bd385b71f910fd55171a8161215661fd506646a2a50e57979b7321"
+  },
+  "status": "pass",
+  "summary_sha256": "a12f03de57d84ca335619df066a18a01d2f7c8ec50ce620730ef49fbc1d0bfaa",
+  "tool_version": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)",
+  "unhit": [],
+  "validation_history": [
+    {
+      "before_control_result": {
+        "accepted_original_archives": 3,
+        "missing_rejections_reproduced": 17
+      },
+      "compiled_source_count": 62,
+      "previous_report_sha256": "04ebd67f1d3b588618a82b68bea11e983ba2163c41c250dfdc734730e5345d00",
+      "previous_validator_sha256": "3394d725a67df82effd6b705f29299dbdaad5602bbf343a62ba66ff44602efa0",
+      "reason": "Archive validator repair only: reject timestamped unit failures and mismatched executable, CPU, top, or mode metadata; bind the unchanged top selector and damaged-evidence regression controls. No simulation rebuild or replay; original copied sources and retained executable were verified against the unchanged native manifest.",
+      "retained_simulator_sha256": "aa0e0e69683c980e55b725da08051bff12bd2b7fada998061cae2087b30b1674",
+      "retained_summary_sha256": "a12f03de57d84ca335619df066a18a01d2f7c8ec50ce620730ef49fbc1d0bfaa",
+      "selected_top": "cpu06_uvm_top",
+      "selector_sha256": "fc421fa3a0653834cab8aab25bfc0a6e8a7d3cbdcaffa89fe7417f9ae56568a9",
+      "selector_unchanged_from_commit": "6ff737c3bf7b84a6ea20de83e1b656c65f798bfd",
+      "source_bindings_added": [
+        "cores/cpu06/tops.mk",
+        "tools/cpu04-07-test-integration.py"
+      ],
+      "source_bindings_replaced": {
+        "tools/cpu06-backlog-uvm.py": "3394d725a67df82effd6b705f29299dbdaad5602bbf343a62ba66ff44602efa0"
+      },
+      "validation_command": "python3 -B tools/cpu04-07-test-integration.py",
+      "validator": "tools/cpu06-backlog-uvm.py"
+    }
+  ],
+  "verification_closure": "not_claimed"
+}

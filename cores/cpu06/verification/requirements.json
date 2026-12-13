@@ -240,12 +240,18 @@
           "kind": "source",
           "path": "cores/cpu06/tb/cpu06_unit_tb.sv",
           "detail": "Exact 60-cell LR/SC matrix: two owners x W-low/W-high/D x ten independent interference classes, followed by 60 required successful fresh LR/SC retries after peer interference stops. Executed with delay limits 0/7/31; bounded progress assumes finite service and no new destructive write during retry. The broader AMO/ownership-state cross remains open."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu06/verification/backlog/results.json",
+          "detail": "Partial current evidence: 60 independently checked owner/lane/interference LRSC cells at three timing configurations (180 observations), with fresh retry success and dirty-data negative rejection. The full AMO/granule/ownership-transition cross is still open."
         }
       ],
       "required_interactions": [
         "Atomic kind \u00d7 granule overlap \u00d7 ownership transition \u00d7 SC outcome."
       ],
       "open": [
+        "Current durable campaign: 60 LR/SC owner/lane/interference cells passed at three timing settings, including fresh retry after interference ends. The complete AMO kind \u00d7 granule overlap \u00d7 ownership transition \u00d7 SC outcome cross remains open.",
         "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Atomic kind \u00d7 granule overlap \u00d7 ownership transition \u00d7 SC outcome."
       ],
       "inapplicability_reason": null
@@ -557,56 +563,35 @@
     {
       "id": "CPU06-G003",
       "title": "Required checker-negative experiments",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/cpu06/results/fast-seed-1.log.run.json",
-          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/unit-seed-1-delay-7.log.run.json",
-          "detail": "Canonical unit run: unit-seed-1-delay-7. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_smoke_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_smoke_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_coherence_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_coherence_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_atomic_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_atomic_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_latency_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_latency_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_reset_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_reset_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_duplicate_response_mutation_test-seed-1.log.run.json",
-          "detail": "Required CPU06_PROTOCOL rejection of a second publication of one genuine response without a new accepted owner."
+          "kind": "assertion",
+          "path": "cores/cpu06/verification/backlog/uvm/results.json",
+          "detail": "Current standalone native UVM suite: 10 successful controls and exact CPU06_DIRTY_VALUE, CPU06_PERMISSION and CPU06_PROTOCOL rejections. Every log and all positive coverage files are retained; negative runs contribute no coverage. Revalidate with python3 tools/cpu06-backlog-uvm.py check."
         }
       ],
       "required_interactions": [
         "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
       ],
-      "open": [
-        "Confirm every negative experiment specified in this stage plan, not only the tests currently declared in the run manifest."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage.",
+          "path": "cores/cpu06/verification/backlog/uvm/results.json",
+          "required_cells": [
+            "negative/CPU06_DIRTY_VALUE",
+            "negative/CPU06_PERMISSION",
+            "negative/CPU06_PROTOCOL"
+          ],
+          "hit_cells": [
+            "negative/CPU06_DIRTY_VALUE",
+            "negative/CPU06_PERMISSION",
+            "negative/CPU06_PROTOCOL"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU06-G004",

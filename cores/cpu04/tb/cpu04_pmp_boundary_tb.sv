@@ -95,6 +95,8 @@ module cpu04_pmp_boundary_tb;
     for(int lock_bit=0;lock_bit<2;lock_bit++)begin
       longint unsigned lo,hi,span;
       bit [1:0] mode;
+      bit [647:0] observed_cells;
+      observed_cells='0;
       cfg=0;encoded=0;lo=64'h1000;span=16;hi=lo+span;mode=0;
       for(int n=0;n<16;n++)begin active[n]=0;locked[n]=0;permission[n]=0;first[n]=0;limit[n]=0;end
       case(geometry)
@@ -130,7 +132,10 @@ module cpu04_pmp_boundary_tb;
         checks++;boundary_cases++;
         if(allow!=expected)$fatal(1,"CPU04_PMP_BOUNDARY target=%0d fallback=%0d geometry=%0d cfg=%h mode=%0d access=%0d address=%h bytes=%0d got=%0d expected=%0d",
           target,fallback,geometry,cfg[target],privilege,access_kind,address,bytes,allow,expected);
+        observed_cells[privilege_index*324+access_kind*108+width_index*18+probe]=1;
       end
+      $display("CPU04_PMP_CELLS target=%0d fallback=%0d geometry=%0d permission=%0d lock=%0d checked=%0162h",
+        target,fallback,geometry,perm_index,lock_bit,observed_cells);
     end
     // Locked TOR additionally protects its OFF predecessor's address. Each
     // row is programmed through actual CSR writes, never a DUT backdoor.
@@ -153,6 +158,7 @@ module cpu04_pmp_boundary_tb;
           "CPU04_PMP_TOR_PREDECESSOR","only locked TOR protects preceding OFF address");
       end
       lock_cases++;
+      $display("CPU04_PMP_LOCK_CELL target=%0d mode=%0d checked=1",target,mode);
     end
     reset_registers();
     verify(boundary_cases==1928448&&lock_cases==48,"CPU04_PMP_MATRIX_VACUITY","all declared products executed");

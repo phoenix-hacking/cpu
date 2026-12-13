@@ -57,7 +57,17 @@ Use `make workloads CPU=16` for the scalar and vector loops. Run
 `make wave3-check CPU=16` to validate the [CPU16 program and unit records](cores/cpu16/validation.md) without rebuilding.
 Run `make wave3-check CPU=15` to audit the [CPU15 Wave 3 evidence](cores/cpu15/verification/final/README.md).
 
-[Independent verification results](verification/standalone/README.md) include 2,450 positive UVM outcomes, 150 expected checker rejections and the per-stage coverage and open requirement counts.
+[Independent verification results](verification/standalone/README.md) retain the December 12 campaign's 2,450 positive UVM outcomes, 150 expected checker rejections and per-stage coverage.
+
+### CPU1–10 verification backlog
+
+The [December 13 backlog batch](verification/backlog/README.md) closes **17 additional requirement rows**, reducing the CPU1–10 open inventory from **195 to 178**. It adds measured interaction coverage, current integration controls, a reduced CPU2 forwarding proof, and stricter evidence validators. Each CPU retains its remaining obligations; full verification closure is not claimed. Production RTL was unchanged in this batch.
+
+```sh
+make backlog-check
+```
+
+This command checks the committed raw evidence, current source fingerprints, newly closed requirement rows and damaged-evidence rejection tests. It needs neither a simulator nor old build products. The linked batch report gives commands for fresh execution and distinguishes unit, whole-core, UVM and formal evidence.
 
 ## Earlier validation records
 

@@ -2,7 +2,7 @@
 
 The December 12, 2026 campaign recorded **2,450 positive UVM runs** and **150 intentional checker rejections**. Every expected outcome matched. Only positive tests contribute coverage. The three CPU14 rows exercise different scopes.
 
-| CPU | Positive | Expected rejection | Ordinary bins hit / defined | Open requirements in the stage plan |
+| CPU | Positive | Expected rejection | Ordinary bins hit / defined | Open requirements at this campaign snapshot |
 |---|---:|---:|---:|---:|
 | [1](../../cores/cpu01/verification/requirements.json) | 10 | 2 | 121 / 121 | 14 |
 | [2](../../cores/cpu02/verification/requirements.json) | 14 | 2 | 70 / 70 | 18 |
@@ -23,7 +23,7 @@ The December 12, 2026 campaign recorded **2,450 positive UVM runs** and **150 in
 
 The native environments hit **3,515 / 3,515** ordinary bins counted across stages. Some stages intentionally reuse definitions. The CPU14 architectural campaign missed compressed retirement in lane six. The separate [width harness](../../cores/cpu14/verification/inherited/width/README.md) exercised this case **16 times in each** of the centralized, banked, clustered and steered profiles. It varies external commit readiness and single stepping. No DUT state is forced. The checker compares bin names and combines hits within each profile only.
 
-**195 requirements remain open** across CPU1–10. The last column is the stage-plan inventory reported by `make coverage-audit`. It includes detailed interactions, formal proofs and platform obligations beyond ordinary UVM covergroups. The zero entries for CPU11–14 reflect previously recorded requirement status. Their full qualification, code coverage and archived formal proofs were not reissued for this RTL revision. The table makes no claim of exhaustive correctness, timing closure or physical signoff.
+**195 requirements were open** across CPU1–10 at this campaign snapshot. The [December 13 backlog batch](../backlog/README.md) subsequently closes 17 of those rows, leaving **178 open**. The last column above preserves the original stage-plan inventory; `make coverage-audit` reports the current ledgers. That inventory includes detailed interactions, formal proofs and platform obligations beyond ordinary UVM covergroups. The zero entries for CPU11–14 reflect previously recorded requirement status. Their full qualification, code coverage and archived formal proofs were not reissued for this RTL revision. The table makes no claim of exhaustive correctness, timing closure or physical signoff.
 
 ## Specific regressions outside those totals
 

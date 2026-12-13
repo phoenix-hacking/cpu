@@ -1,0 +1,88 @@
+COMMAND ["python3", "cores/cpu01/verification/backlog/run.py", "check"]
+PASS CPU1 backlog: 2331 exact cells, two schedules, three intended checker rejections
+
+COMMAND ["python3", "cores/cpu02/verification/backlog/run.py", "check"]
+PASS CPU02 backlog: 32/32 live forwarding cells; 384 retirements; 2 RTL mutations; arbitrary-value cone proof; 16 non-vacuity witnesses; 3 proof counterexamples
+
+COMMAND ["python3", "cores/cpu03/verification/backlog/run.py", "check"]
+PASS CPU3 backlog: 46 arithmetic +1280 lifetime cells; seven canonical runs; two intended RTL mutant rejections
+
+COMMAND ["python3", "tools/cpu04-07-backlog.py", "check", "--cpu", "4"]
+PASS CPU04 backlog: 3024 cell groups, 1928496 checked subcells; expected negative rejected
+
+COMMAND ["python3", "tools/cpu04-07-backlog.py", "check", "--cpu", "5"]
+PASS CPU05 backlog: 1350 cell groups, 1350 checked subcells; expected negative rejected
+
+COMMAND ["python3", "tools/cpu04-07-backlog.py", "check", "--cpu", "6"]
+PASS CPU06 backlog: 180 cell groups, 180 checked subcells; expected negative rejected
+
+COMMAND ["python3", "tools/cpu04-07-backlog.py", "check", "--cpu", "7"]
+PASS CPU07 backlog: 2752 cell groups, 263872 checked subcells; expected negative rejected
+
+COMMAND ["python3", "tools/cpu04-backlog-integration.py", "check"]
+PASS CPU04 integration: 12 UVM positives, 3 checker rejections, 102/102 bins; 8112 PMP unit cells
+
+COMMAND ["python3", "tools/cpu06-backlog-uvm.py", "check"]
+PASS CPU06 UVM backlog: 10 positives, 3 exact checker rejections, 57/57 positive-only bins
+
+COMMAND ["python3", "tools/cpu07-backlog-uvm.py", "check"]
+PASS CPU07 UVM backlog: 12 positives, 2 exact checker rejections, 95/95 positive-only bins
+
+COMMAND ["python3", "tools/cpu08-10-backlog.py", "check"]
+PASS CPU8 archived backlog evidence: 6 outcomes, 3833 cells
+PASS CPU9 archived backlog evidence: 13 outcomes, 384 cells
+PASS CPU10 archived backlog evidence: 8 outcomes, 2 cells
+
+COMMAND ["python3", "cores/cpu01/verification/backlog/test_archive.py"]
+PASS CPU1 archive parser: 14 adversarial evidence variants rejected
+
+COMMAND ["python3", "cores/cpu03/verification/backlog/test_archive.py"]
+PASS CPU3 archive parser: 14 adversarial evidence variants rejected
+
+COMMAND ["python3", "cores/cpu02/verification/backlog/test_evidence.py"]
+PASS CPU02 evidence controls: 14 malformed, incomplete, stale, or unrelated-failure records rejected
+
+COMMAND ["python3", "tools/cpu04-07-backlog.py", "self-test"]
+PASS backlog parser rejection checks=38
+
+COMMAND ["python3", "tools/cpu04-07-test-integration.py"]
+test_cpu04_accepts_unmodified_archive (__main__.ArchiveControls.test_cpu04_accepts_unmodified_archive) ... ok
+test_cpu04_rejects_changed_summary_cpu (__main__.ArchiveControls.test_cpu04_rejects_changed_summary_cpu) ... ok
+test_cpu04_rejects_changed_summary_full_core (__main__.ArchiveControls.test_cpu04_rejects_changed_summary_full_core) ... ok
+test_cpu04_rejects_changed_summary_top (__main__.ArchiveControls.test_cpu04_rejects_changed_summary_top) ... ok
+test_cpu04_rejects_changed_top_selection (__main__.ArchiveControls.test_cpu04_rejects_changed_top_selection) ... ok
+test_cpu04_rejects_conflicting_binary_identity (__main__.ArchiveControls.test_cpu04_rejects_conflicting_binary_identity) ... ok
+test_cpu04_rejects_timestamped_unit_error (__main__.ArchiveControls.test_cpu04_rejects_timestamped_unit_error) ... ok
+test_cpu04_rejects_timestamped_unit_fatal (__main__.ArchiveControls.test_cpu04_rejects_timestamped_unit_fatal) ... ok
+test_cpu06_accepts_unmodified_archive (__main__.ArchiveControls.test_cpu06_accepts_unmodified_archive) ... ok
+test_cpu06_rejects_changed_summary_cpu (__main__.ArchiveControls.test_cpu06_rejects_changed_summary_cpu) ... ok
+test_cpu06_rejects_changed_summary_full_core (__main__.ArchiveControls.test_cpu06_rejects_changed_summary_full_core) ... ok
+test_cpu06_rejects_changed_summary_top (__main__.ArchiveControls.test_cpu06_rejects_changed_summary_top) ... ok
+test_cpu06_rejects_changed_top_selection (__main__.ArchiveControls.test_cpu06_rejects_changed_top_selection) ... ok
+test_cpu06_rejects_conflicting_binary_identity (__main__.ArchiveControls.test_cpu06_rejects_conflicting_binary_identity) ... ok
+test_cpu07_accepts_unmodified_archive (__main__.ArchiveControls.test_cpu07_accepts_unmodified_archive) ... ok
+test_cpu07_rejects_changed_summary_cpu (__main__.ArchiveControls.test_cpu07_rejects_changed_summary_cpu) ... ok
+test_cpu07_rejects_changed_summary_full_core (__main__.ArchiveControls.test_cpu07_rejects_changed_summary_full_core) ... ok
+test_cpu07_rejects_changed_summary_top (__main__.ArchiveControls.test_cpu07_rejects_changed_summary_top) ... ok
+test_cpu07_rejects_changed_top_selection (__main__.ArchiveControls.test_cpu07_rejects_changed_top_selection) ... ok
+test_cpu07_rejects_conflicting_binary_identity (__main__.ArchiveControls.test_cpu07_rejects_conflicting_binary_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.271s
+
+OK
+
+COMMAND ["python3", "tools/cpu08-10-test-backlog.py"]
+test_different_run_binary_rejected (__main__.EvidenceRejections.test_different_run_binary_rejected) ... ok
+test_missing_artifact_hash_rejected (__main__.EvidenceRejections.test_missing_artifact_hash_rejected) ... ok
+test_missing_receipt_field_rejected (__main__.EvidenceRejections.test_missing_receipt_field_rejected) ... ok
+test_negative_cannot_carry_positive_banner (__main__.EvidenceRejections.test_negative_cannot_carry_positive_banner) ... ok
+test_rehashed_wrong_build_sources_rejected (__main__.EvidenceRejections.test_rehashed_wrong_build_sources_rejected) ... ok
+test_unmodified_archives (__main__.EvidenceRejections.test_unmodified_archives) ... ok
+test_unrelated_failure_does_not_count (__main__.EvidenceRejections.test_unrelated_failure_does_not_count) ... ok
+test_wrong_matrix_transformation_rejected (__main__.EvidenceRejections.test_wrong_matrix_transformation_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.090s
+
+OK

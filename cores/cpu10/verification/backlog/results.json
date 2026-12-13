@@ -1,0 +1,228 @@
+{
+  "artifact_hashes": {
+    "cores/cpu10/verification/backlog/logs/lifetime-unit-checker-negative.log": "35c0e1e61d57d6c5825269c5b53efc6edcb94bbc824aa92ab213a3d31d977a1c",
+    "cores/cpu10/verification/backlog/logs/recovery-leak-unit-checker-negative.log": "8084b554424a13e53b95c6fb23a864d7afa7b013b0576cb06b3275f2a5f8695d",
+    "cores/cpu10/verification/backlog/logs/unit-build.log": "b4e0d5166704eabaae73c6392e21d1db20e01439e3ac321f064512b7d33646c3",
+    "cores/cpu10/verification/backlog/logs/unit-seed-1.log": "a8bb497611ce2947493879854133e8f84edf33478dac28cf468c471055991b66",
+    "cores/cpu10/verification/backlog/logs/unit-seed-257.log": "43e97ab9107cac65d516e3292551eb758323342e9899c316776d6d20eea386c7",
+    "cores/cpu10/verification/backlog/logs/unit-seed-42.log": "014123fb3f2b95eeb4e5dcca95ab0d386a7b7c47adec65527d649831be75ae66",
+    "cores/cpu10/verification/backlog/logs/unit-small-build.log": "62bce3cdf66b692c2d842d6227fa49a58c58f44a45bcc1040f1bc9b5df15db41",
+    "cores/cpu10/verification/backlog/logs/unit-small-seed-1.log": "adfdb7e3db996fe8ee94f75fff455fa1ee90408e370cc22cb1344da2feab9711",
+    "cores/cpu10/verification/backlog/logs/unit-small-seed-257.log": "2e1656e70c029b91b038bd0cc9f58a7ead5ad0abc14e6fa4602f0bc14a12ef3a",
+    "cores/cpu10/verification/backlog/logs/unit-small-seed-42.log": "b2f207034471b84eca99e6eac9ff44389fec8e00d4ae5b7649ca9002faf1538c",
+    "cores/cpu10/verification/backlog/receipts/lifetime-unit-checker-negative.run.json": "d1b2bcc2a560227a0a8eddfa31354780546c6eb7e859114dbc15c3d2918ea998",
+    "cores/cpu10/verification/backlog/receipts/recovery-leak-unit-checker-negative.run.json": "aaac51cd411fd9025cb290790e46dd9169c8286e0899df4e56ef44a07a144ddb",
+    "cores/cpu10/verification/backlog/receipts/unit-seed-1.run.json": "428049f6e428d6220e17731f7354869f4d19bddcf9fd3cf5fef2261cd0de6ab1",
+    "cores/cpu10/verification/backlog/receipts/unit-seed-257.run.json": "a61a2eeae440284c7b74c14ddf1efe39c1d592186140e88008900e06d2ada386",
+    "cores/cpu10/verification/backlog/receipts/unit-seed-42.run.json": "41efc966049abab0ddb0cd658a4599ed65f668621da80ce552d13b3d592b5c7c",
+    "cores/cpu10/verification/backlog/receipts/unit-small-seed-1.run.json": "5a0932b44f9a0a2aef53ae61c77fe6331b914bee2b4867bfa48d8775edf6fdfe",
+    "cores/cpu10/verification/backlog/receipts/unit-small-seed-257.run.json": "63665e92c21a68990a03ef5e58c112c409a7df30566c44619bfef4354660996e",
+    "cores/cpu10/verification/backlog/receipts/unit-small-seed-42.run.json": "f6b9d09b9e0d939fcea0403e031da6ba5a640199b40c30f04f344f218b63c55a",
+    "cores/cpu10/verification/backlog/receipts/unit-small.build.json": "2a8f21b971febc989481c9b15738015f39171da01e2069df4961af78cb707825",
+    "cores/cpu10/verification/backlog/receipts/unit.build.json": "6b749076cbdb50b0059e1b956589c2202bd20475d45d55c015a7872de43f6501"
+  },
+  "cells": {
+    "lifetime-unit-checker-negative:CPU10_LIFETIME": 1,
+    "recovery-leak-unit-checker-negative:CPU10_RECOVERY_LEAK": 1
+  },
+  "cpu": 10,
+  "defined": 2,
+  "environment": {
+    "CXXFLAGS": "-std=c++20",
+    "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)"
+  },
+  "hit": 2,
+  "rows": [
+    {
+      "build_log": "cores/cpu10/verification/backlog/logs/unit-build.log",
+      "build_receipt": "cores/cpu10/verification/backlog/receipts/unit.build.json",
+      "command": [
+        "build/cpu10/unit/cpu10_unit",
+        "+SEED=1"
+      ],
+      "contract": {
+        "args": [
+          "+SEED=1"
+        ],
+        "name": "unit-seed-1",
+        "tier": "unit"
+      },
+      "exit_code": 0,
+      "expected_fatal": null,
+      "kind": "canonical",
+      "log": "cores/cpu10/verification/backlog/logs/unit-seed-1.log",
+      "name": "unit-seed-1",
+      "provenance": "cores/cpu10/verification/backlog/receipts/unit-seed-1.run.json"
+    },
+    {
+      "build_log": "cores/cpu10/verification/backlog/logs/unit-build.log",
+      "build_receipt": "cores/cpu10/verification/backlog/receipts/unit.build.json",
+      "command": [
+        "build/cpu10/unit/cpu10_unit",
+        "+SEED=42"
+      ],
+      "contract": {
+        "args": [
+          "+SEED=42"
+        ],
+        "name": "unit-seed-42",
+        "tier": "unit"
+      },
+      "exit_code": 0,
+      "expected_fatal": null,
+      "kind": "canonical",
+      "log": "cores/cpu10/verification/backlog/logs/unit-seed-42.log",
+      "name": "unit-seed-42",
+      "provenance": "cores/cpu10/verification/backlog/receipts/unit-seed-42.run.json"
+    },
+    {
+      "build_log": "cores/cpu10/verification/backlog/logs/unit-build.log",
+      "build_receipt": "cores/cpu10/verification/backlog/receipts/unit.build.json",
+      "command": [
+        "build/cpu10/unit/cpu10_unit",
+        "+SEED=257"
+      ],
+      "contract": {
+        "args": [
+          "+SEED=257"
+        ],
+        "name": "unit-seed-257",
+        "tier": "unit"
+      },
+      "exit_code": 0,
+      "expected_fatal": null,
+      "kind": "canonical",
+      "log": "cores/cpu10/verification/backlog/logs/unit-seed-257.log",
+      "name": "unit-seed-257",
+      "provenance": "cores/cpu10/verification/backlog/receipts/unit-seed-257.run.json"
+    },
+    {
+      "build_log": "cores/cpu10/verification/backlog/logs/unit-build.log",
+      "build_receipt": "cores/cpu10/verification/backlog/receipts/unit.build.json",
+      "command": [
+        "build/cpu10/unit/cpu10_unit",
+        "+SEED=1",
+        "+MUTATE_LIFETIME"
+      ],
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MUTATE_LIFETIME"
+        ],
+        "name": "lifetime-unit-checker-negative",
+        "standalone_fatal": "CPU10_LIFETIME",
+        "tier": "unit"
+      },
+      "exit_code": 1,
+      "expected_fatal": "CPU10_LIFETIME",
+      "kind": "canonical",
+      "log": "cores/cpu10/verification/backlog/logs/lifetime-unit-checker-negative.log",
+      "name": "lifetime-unit-checker-negative",
+      "provenance": "cores/cpu10/verification/backlog/receipts/lifetime-unit-checker-negative.run.json"
+    },
+    {
+      "build_log": "cores/cpu10/verification/backlog/logs/unit-build.log",
+      "build_receipt": "cores/cpu10/verification/backlog/receipts/unit.build.json",
+      "command": [
+        "build/cpu10/unit/cpu10_unit",
+        "+SEED=1",
+        "+MUTATE_RECOVERY"
+      ],
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MUTATE_RECOVERY"
+        ],
+        "name": "recovery-leak-unit-checker-negative",
+        "standalone_fatal": "CPU10_RECOVERY_LEAK",
+        "tier": "unit"
+      },
+      "exit_code": 1,
+      "expected_fatal": "CPU10_RECOVERY_LEAK",
+      "kind": "canonical",
+      "log": "cores/cpu10/verification/backlog/logs/recovery-leak-unit-checker-negative.log",
+      "name": "recovery-leak-unit-checker-negative",
+      "provenance": "cores/cpu10/verification/backlog/receipts/recovery-leak-unit-checker-negative.run.json"
+    },
+    {
+      "build_log": "cores/cpu10/verification/backlog/logs/unit-small-build.log",
+      "build_receipt": "cores/cpu10/verification/backlog/receipts/unit-small.build.json",
+      "command": [
+        "build/cpu10/unit-small/cpu10_unit-small",
+        "+SEED=1"
+      ],
+      "contract": {
+        "args": [
+          "+SEED=1"
+        ],
+        "name": "unit-small-seed-1",
+        "tier": "unit-small"
+      },
+      "exit_code": 0,
+      "expected_fatal": null,
+      "kind": "canonical",
+      "log": "cores/cpu10/verification/backlog/logs/unit-small-seed-1.log",
+      "name": "unit-small-seed-1",
+      "provenance": "cores/cpu10/verification/backlog/receipts/unit-small-seed-1.run.json"
+    },
+    {
+      "build_log": "cores/cpu10/verification/backlog/logs/unit-small-build.log",
+      "build_receipt": "cores/cpu10/verification/backlog/receipts/unit-small.build.json",
+      "command": [
+        "build/cpu10/unit-small/cpu10_unit-small",
+        "+SEED=42"
+      ],
+      "contract": {
+        "args": [
+          "+SEED=42"
+        ],
+        "name": "unit-small-seed-42",
+        "tier": "unit-small"
+      },
+      "exit_code": 0,
+      "expected_fatal": null,
+      "kind": "canonical",
+      "log": "cores/cpu10/verification/backlog/logs/unit-small-seed-42.log",
+      "name": "unit-small-seed-42",
+      "provenance": "cores/cpu10/verification/backlog/receipts/unit-small-seed-42.run.json"
+    },
+    {
+      "build_log": "cores/cpu10/verification/backlog/logs/unit-small-build.log",
+      "build_receipt": "cores/cpu10/verification/backlog/receipts/unit-small.build.json",
+      "command": [
+        "build/cpu10/unit-small/cpu10_unit-small",
+        "+SEED=257"
+      ],
+      "contract": {
+        "args": [
+          "+SEED=257"
+        ],
+        "name": "unit-small-seed-257",
+        "tier": "unit-small"
+      },
+      "exit_code": 0,
+      "expected_fatal": null,
+      "kind": "canonical",
+      "log": "cores/cpu10/verification/backlog/logs/unit-small-seed-257.log",
+      "name": "unit-small-seed-257",
+      "provenance": "cores/cpu10/verification/backlog/receipts/unit-small-seed-257.run.json"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Finite named backend interaction/checker obligations only; no formal, full ISA, OS or stage-graduation claim.",
+  "source_hashes": {
+    "cores/cpu10/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu10/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+    "cores/cpu10/rtl/cpu10_backend.sv": "4343be5825287d5beb578cea99e45a737bbd80e7c96c2ed60fffa8fc9a2aa83a",
+    "cores/cpu10/tb/cpu10_backend_small_tb.sv": "bf2f5c75a439af6d05173c466f49fffe18dc184570ca4d73cfba0c8c14869f2c",
+    "cores/cpu10/tb/cpu10_backend_tb.sv": "6b86d640fe0ca7a544ede64b3739a75ae0ebc8fd6539669bb1c7e1d95dcbeb60",
+    "cores/cpu10/verification.md": "0d692a552d3fc3fd6c0d13c8581673159fb89036ec4a4490d585c25aafb212c2",
+    "cores/cpu10/verification/sources.json": "2eb77966e8a7058f8a627865c9617a42dba7e7a89759fcd1d51e37100242daa7",
+    "tools/advanced.mk": "fc2a1bf3313920d3d4cf85fe7020356a57d5d135e8f98aca216f6176720d2e29",
+    "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+    "tools/cpu08-10-backlog.py": "79f74e16c48f45de859851662dc196efc288887fdecb77a0f22139656b544532",
+    "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+  },
+  "status": "pass",
+  "unhit": []
+}

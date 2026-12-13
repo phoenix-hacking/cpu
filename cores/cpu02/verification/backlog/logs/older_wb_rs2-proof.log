@@ -1,0 +1,387 @@
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "cores/cpu02/verification/backlog/run.py", "_sat", "read_verilog -sv cores/cpu02/verification/backlog/older_wb_rs2-proof.sv; prep -top cpu02_forwarding_proof -flatten; opt; sat -falsify -prove bad 0 -show-ports; "]
+Pyosys 0.71.post40
+
+-- Running command `read_verilog -sv cores/cpu02/verification/backlog/older_wb_rs2-proof.sv; prep -top cpu02_forwarding_proof -flatten; opt; sat -falsify -prove bad 0 -show-ports; ' --
+
+1. Executing Verilog-2005 frontend: cores/cpu02/verification/backlog/older_wb_rs2-proof.sv
+Parsing SystemVerilog input from `cores/cpu02/verification/backlog/older_wb_rs2-proof.sv' to AST representation.
+Generating RTLIL representation for module `\cpu02_forwarding_proof'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \cpu02_forwarding_proof
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \cpu02_forwarding_proof
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 10 switch rules as full_case in process $cores/cpu02/verification/backlog/older_wb_rs2-proof.sv:37$proc$11 in module cpu02_forwarding_proof.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 8 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~10 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/older_wb_rs2-proof.sv:37$proc$11'.
+     1/26: $4\forward_rs2[1:0]
+     2/26: $4\ex_rs2[31:0]
+     3/26: $3\rs2_blocked[0:0]
+     4/26: $3\forward_rs2[1:0]
+     5/26: $3\ex_rs2[31:0]
+     6/26: $2\rs2_blocked[0:0]
+     7/26: $2\forward_rs2[1:0]
+     8/26: $2\ex_rs2[31:0]
+     9/26: $1\forward_rs2[1:0]
+    10/26: $1\ex_rs2[31:0]
+    11/26: $1\rs2_blocked[0:0]
+    12/26: $4\forward_rs1[1:0]
+    13/26: $4\ex_rs1[31:0]
+    14/26: $3\rs1_blocked[0:0]
+    15/26: $3\forward_rs1[1:0]
+    16/26: $3\ex_rs1[31:0]
+    17/26: $2\rs1_blocked[0:0]
+    18/26: $2\forward_rs1[1:0]
+    19/26: $2\ex_rs1[31:0]
+    20/26: $1\forward_rs1[1:0]
+    21/26: $1\ex_rs1[31:0]
+    22/26: $1\rs1_blocked[0:0]
+    23/26: $2\ex_uses_rs2[0:0]
+    24/26: $2\ex_uses_rs1[0:0]
+    25/26: $1\ex_uses_rs2[0:0]
+    26/26: $1\ex_uses_rs1[0:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\cpu02_forwarding_proof.\ex_uses_rs1' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/older_wb_rs2-proof.sv:37$proc$11'.
+No latch inferred for signal `\cpu02_forwarding_proof.\ex_uses_rs2' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/older_wb_rs2-proof.sv:37$proc$11'.
+No latch inferred for signal `\cpu02_forwarding_proof.\rs1_blocked' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/older_wb_rs2-proof.sv:37$proc$11'.
+No latch inferred for signal `\cpu02_forwarding_proof.\rs2_blocked' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/older_wb_rs2-proof.sv:37$proc$11'.
+No latch inferred for signal `\cpu02_forwarding_proof.\ex_rs1' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/older_wb_rs2-proof.sv:37$proc$11'.
+No latch inferred for signal `\cpu02_forwarding_proof.\ex_rs2' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/older_wb_rs2-proof.sv:37$proc$11'.
+No latch inferred for signal `\cpu02_forwarding_proof.\forward_rs1' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/older_wb_rs2-proof.sv:37$proc$11'.
+No latch inferred for signal `\cpu02_forwarding_proof.\forward_rs2' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/older_wb_rs2-proof.sv:37$proc$11'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 10 empty switches in `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/older_wb_rs2-proof.sv:37$proc$11'.
+Removing empty process `cpu02_forwarding_proof.$cores/cpu02/verification/backlog/older_wb_rs2-proof.sv:37$proc$11'.
+Cleaned up 10 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+<suppressed ~20 debug messages>
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module cpu02_forwarding_proof...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+
+2.5. Executing FUTURE pass.
+
+2.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module cpu02_forwarding_proof...
+Found and reported 0 problems.
+
+2.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_forwarding_proof..
+Removed 0 unused cells and 123 unused wires.
+<suppressed ~1 debug messages>
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_forwarding_proof'.
+Computing hashes of 306 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+Computing hashes of 250 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+Computing hashes of 245 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+<suppressed ~183 debug messages>
+Removed a total of 61 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu02_forwarding_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$384.
+    dead port 2/2 on $mux $procmux$261.
+    dead port 2/2 on $mux $procmux$392.
+    dead port 2/2 on $mux $procmux$368.
+    dead port 2/2 on $mux $procmux$362.
+    dead port 2/2 on $mux $procmux$254.
+    dead port 2/2 on $mux $procmux$356.
+    dead port 2/2 on $mux $procmux$350.
+    dead port 2/2 on $mux $procmux$344.
+    dead port 2/2 on $mux $procmux$338.
+    dead port 2/2 on $mux $procmux$336.
+    dead port 2/2 on $mux $procmux$329.
+    dead port 2/2 on $mux $procmux$327.
+    dead port 2/2 on $mux $procmux$320.
+    dead port 2/2 on $mux $procmux$318.
+    dead port 2/2 on $mux $procmux$302.
+    dead port 2/2 on $mux $procmux$296.
+    dead port 2/2 on $mux $procmux$252.
+    dead port 2/2 on $mux $procmux$290.
+    dead port 2/2 on $mux $procmux$284.
+    dead port 2/2 on $mux $procmux$278.
+    dead port 2/2 on $mux $procmux$272.
+    dead port 2/2 on $mux $procmux$270.
+    dead port 2/2 on $mux $procmux$263.
+Removed 24 multiplexer ports.
+<suppressed ~66 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu02_forwarding_proof.
+    New ctrl vector for $pmux cell $procmux$388: $auto$opt_reduce.cc:137:opt_pmux$401
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$400: { $procmux$391_CMP $procmux$390_CMP $procmux$389_CMP }
+  Optimizing cells in module \cpu02_forwarding_proof.
+Performed a total of 2 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_forwarding_proof'.
+Computing hashes of 222 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+Computing hashes of 220 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+2.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_forwarding_proof..
+Removed 1 unused cells and 85 unused wires.
+<suppressed ~2 debug messages>
+
+2.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+
+2.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu02_forwarding_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+2.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu02_forwarding_proof.
+Performed a total of 0 changes.
+
+2.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_forwarding_proof'.
+Computing hashes of 219 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+Removed a total of 0 cells.
+
+2.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_forwarding_proof..
+
+2.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+
+2.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell cpu02_forwarding_proof.$cores/cpu02/verification/backlog/older_wb_rs2-proof.sv:101$eq$102 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu02_forwarding_proof.$cores/cpu02/verification/backlog/older_wb_rs2-proof.sv:106$eq$124 ($eq).
+Removed top 1 bits (of 2) from mux cell cpu02_forwarding_proof.$procmux$294 ($mux).
+Removed top 1 bits (of 2) from mux cell cpu02_forwarding_proof.$procmux$360 ($mux).
+Removed top 1 bits (of 4) from port B of cell cpu02_forwarding_proof.$procmux$389_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu02_forwarding_proof.$procmux$389_CMP1 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu02_forwarding_proof.$procmux$390_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu02_forwarding_proof.$procmux$390_CMP1 ($eq).
+Removed top 1 bits (of 2) from wire cpu02_forwarding_proof.$2\forward_rs2[1:0].
+Removed top 1 bits (of 2) from wire cpu02_forwarding_proof.$2\forward_rs1[1:0].
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_forwarding_proof..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+2.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_forwarding_proof'.
+Computing hashes of 219 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_forwarding_proof..
+
+2.13.4. Finished fast OPT passes.
+
+2.14. Executing SORT pass.
+
+2.15. Printing statistics.
+
+=== cpu02_forwarding_proof ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      226 wires
+      637 wire bits
+       48 public wires
+      270 public wire bits
+       24 ports
+      182 port bits
+      219 cells
+       18   $eq
+      117   $logic_and
+       27   $logic_not
+       15   $logic_or
+       29   $mux
+        8   $ne
+        1   $pmux
+        2   $reduce_bool
+        2   $reduce_or
+
+2.16. Executing CHECK pass (checking for obvious problems).
+Checking module cpu02_forwarding_proof...
+Found and reported 0 problems.
+
+3. Executing OPT pass (performing simple optimizations).
+
+3.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+
+3.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_forwarding_proof'.
+Computing hashes of 219 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+Removed a total of 0 cells.
+
+3.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu02_forwarding_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+3.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu02_forwarding_proof.
+Performed a total of 0 changes.
+
+3.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_forwarding_proof'.
+Computing hashes of 219 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+Removed a total of 0 cells.
+
+3.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_forwarding_proof..
+
+3.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+
+3.9. Finished fast OPT passes. (There is nothing left to do.)
+
+4. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 219 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4178 variables and 11460 clauses..
+SAT proof finished - model found: FAIL!
+
+   ______                   ___       ___       _ _            _ _ 
+  (_____ \                 / __)     / __)     (_) |          | | |
+   _____) )___ ___   ___ _| |__    _| |__ _____ _| | _____  __| | |
+  |  ____/ ___) _ \ / _ (_   __)  (_   __|____ | | || ___ |/ _  |_|
+  | |   | |  | |_| | |_| || |       | |  / ___ | | || ____( (_| |_ 
+  |_|   |_|   \___/ \___/ |_|       |_|  \_____|_|\_)_____)\____|_|
+
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         1         1                                   1
+  \ex_illegal                  0         0                                   0
+  \ex_immediate                0         0                                   0
+  \ex_kind                     0         0                                0000
+  \ex_source1                  2         2                               00010
+  \ex_source2                  2         2                               00010
+  \ex_trap                     0         0                                   0
+  \ex_valid                    1         1                                   1
+  \mem_done                    0         0                                   0
+  \mem_load                    0         0                                   0
+  \mem_rd                      2         2                               00010
+  \mem_store                   0         0                                   0
+  \mem_trap                    1         1                                   1
+  \mem_valid                   1         1                                   1
+  \mem_value          1841213248  6dbeaf40    01101101101111101010111101000000
+  \mem_we                      1         1                                   1
+  \retained1          1841213248  6dbeaf40    01101101101111101010111101000000
+  \retained2         -1824436041  934150b7    10010011010000010101000010110111
+  \wb_rd                       2         2                               00010
+  \wb_trap                     0         0                                   0
+  \wb_valid                    1         1                                   1
+  \wb_value          -1824436041  934150b7    10010011010000010101000010110111
+  \wb_we                       1         1                                   1
+  \witnesses                   0         0                    0000000000000000

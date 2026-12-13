@@ -1,0 +1,1354 @@
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "cores/cpu02/verification/backlog/run.py", "_sat", "read_verilog -sv cores/cpu02/verification/backlog/baseline-proof.sv; prep -top cpu02_forwarding_proof -flatten; opt; sat -verify -prove bad 0 -show-ports; sat -set witnesses[0] 1 -show-ports; sat -set witnesses[1] 1 -show-ports; sat -set witnesses[2] 1 -show-ports; sat -set witnesses[3] 1 -show-ports; sat -set witnesses[4] 1 -show-ports; sat -set witnesses[5] 1 -show-ports; sat -set witnesses[6] 1 -show-ports; sat -set witnesses[7] 1 -show-ports; sat -set witnesses[8] 1 -show-ports; sat -set witnesses[9] 1 -show-ports; sat -set witnesses[10] 1 -show-ports; sat -set witnesses[11] 1 -show-ports; sat -set witnesses[12] 1 -show-ports; sat -set witnesses[13] 1 -show-ports; sat -set witnesses[14] 1 -show-ports; sat -set witnesses[15] 1 -show-ports; "]
+Pyosys 0.71.post40
+
+-- Running command `read_verilog -sv cores/cpu02/verification/backlog/baseline-proof.sv; prep -top cpu02_forwarding_proof -flatten; opt; sat -verify -prove bad 0 -show-ports; sat -set witnesses[0] 1 -show-ports; sat -set witnesses[1] 1 -show-ports; sat -set witnesses[2] 1 -show-ports; sat -set witnesses[3] 1 -show-ports; sat -set witnesses[4] 1 -show-ports; sat -set witnesses[5] 1 -show-ports; sat -set witnesses[6] 1 -show-ports; sat -set witnesses[7] 1 -show-ports; sat -set witnesses[8] 1 -show-ports; sat -set witnesses[9] 1 -show-ports; sat -set witnesses[10] 1 -show-ports; sat -set witnesses[11] 1 -show-ports; sat -set witnesses[12] 1 -show-ports; sat -set witnesses[13] 1 -show-ports; sat -set witnesses[14] 1 -show-ports; sat -set witnesses[15] 1 -show-ports; ' --
+
+1. Executing Verilog-2005 frontend: cores/cpu02/verification/backlog/baseline-proof.sv
+Parsing SystemVerilog input from `cores/cpu02/verification/backlog/baseline-proof.sv' to AST representation.
+Generating RTLIL representation for module `\cpu02_forwarding_proof'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \cpu02_forwarding_proof
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \cpu02_forwarding_proof
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 10 switch rules as full_case in process $cores/cpu02/verification/backlog/baseline-proof.sv:37$proc$11 in module cpu02_forwarding_proof.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 8 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~10 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/baseline-proof.sv:37$proc$11'.
+     1/26: $4\forward_rs2[1:0]
+     2/26: $4\ex_rs2[31:0]
+     3/26: $3\rs2_blocked[0:0]
+     4/26: $3\forward_rs2[1:0]
+     5/26: $3\ex_rs2[31:0]
+     6/26: $2\rs2_blocked[0:0]
+     7/26: $2\forward_rs2[1:0]
+     8/26: $2\ex_rs2[31:0]
+     9/26: $1\forward_rs2[1:0]
+    10/26: $1\ex_rs2[31:0]
+    11/26: $1\rs2_blocked[0:0]
+    12/26: $4\forward_rs1[1:0]
+    13/26: $4\ex_rs1[31:0]
+    14/26: $3\rs1_blocked[0:0]
+    15/26: $3\forward_rs1[1:0]
+    16/26: $3\ex_rs1[31:0]
+    17/26: $2\rs1_blocked[0:0]
+    18/26: $2\forward_rs1[1:0]
+    19/26: $2\ex_rs1[31:0]
+    20/26: $1\forward_rs1[1:0]
+    21/26: $1\ex_rs1[31:0]
+    22/26: $1\rs1_blocked[0:0]
+    23/26: $2\ex_uses_rs2[0:0]
+    24/26: $2\ex_uses_rs1[0:0]
+    25/26: $1\ex_uses_rs2[0:0]
+    26/26: $1\ex_uses_rs1[0:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\cpu02_forwarding_proof.\ex_uses_rs1' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/baseline-proof.sv:37$proc$11'.
+No latch inferred for signal `\cpu02_forwarding_proof.\ex_uses_rs2' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/baseline-proof.sv:37$proc$11'.
+No latch inferred for signal `\cpu02_forwarding_proof.\rs1_blocked' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/baseline-proof.sv:37$proc$11'.
+No latch inferred for signal `\cpu02_forwarding_proof.\rs2_blocked' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/baseline-proof.sv:37$proc$11'.
+No latch inferred for signal `\cpu02_forwarding_proof.\ex_rs1' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/baseline-proof.sv:37$proc$11'.
+No latch inferred for signal `\cpu02_forwarding_proof.\ex_rs2' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/baseline-proof.sv:37$proc$11'.
+No latch inferred for signal `\cpu02_forwarding_proof.\forward_rs1' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/baseline-proof.sv:37$proc$11'.
+No latch inferred for signal `\cpu02_forwarding_proof.\forward_rs2' from process `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/baseline-proof.sv:37$proc$11'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 10 empty switches in `\cpu02_forwarding_proof.$cores/cpu02/verification/backlog/baseline-proof.sv:37$proc$11'.
+Removing empty process `cpu02_forwarding_proof.$cores/cpu02/verification/backlog/baseline-proof.sv:37$proc$11'.
+Cleaned up 10 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+<suppressed ~20 debug messages>
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module cpu02_forwarding_proof...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+
+2.5. Executing FUTURE pass.
+
+2.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module cpu02_forwarding_proof...
+Found and reported 0 problems.
+
+2.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_forwarding_proof..
+Removed 0 unused cells and 123 unused wires.
+<suppressed ~1 debug messages>
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_forwarding_proof'.
+Computing hashes of 302 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+Computing hashes of 247 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+Computing hashes of 243 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+<suppressed ~177 debug messages>
+Removed a total of 59 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu02_forwarding_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$248.
+    dead port 2/2 on $mux $procmux$380.
+    dead port 2/2 on $mux $procmux$259.
+    dead port 2/2 on $mux $procmux$388.
+    dead port 2/2 on $mux $procmux$257.
+    dead port 2/2 on $mux $procmux$364.
+    dead port 2/2 on $mux $procmux$358.
+    dead port 2/2 on $mux $procmux$352.
+    dead port 2/2 on $mux $procmux$346.
+    dead port 2/2 on $mux $procmux$340.
+    dead port 2/2 on $mux $procmux$334.
+    dead port 2/2 on $mux $procmux$332.
+    dead port 2/2 on $mux $procmux$325.
+    dead port 2/2 on $mux $procmux$323.
+    dead port 2/2 on $mux $procmux$316.
+    dead port 2/2 on $mux $procmux$314.
+    dead port 2/2 on $mux $procmux$298.
+    dead port 2/2 on $mux $procmux$292.
+    dead port 2/2 on $mux $procmux$286.
+    dead port 2/2 on $mux $procmux$280.
+    dead port 2/2 on $mux $procmux$274.
+    dead port 2/2 on $mux $procmux$250.
+    dead port 2/2 on $mux $procmux$268.
+    dead port 2/2 on $mux $procmux$266.
+Removed 24 multiplexer ports.
+<suppressed ~66 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu02_forwarding_proof.
+    New ctrl vector for $pmux cell $procmux$384: $auto$opt_reduce.cc:137:opt_pmux$397
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$396: { $procmux$387_CMP $procmux$386_CMP $procmux$385_CMP }
+  Optimizing cells in module \cpu02_forwarding_proof.
+Performed a total of 2 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_forwarding_proof'.
+Computing hashes of 220 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+Computing hashes of 218 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+2.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_forwarding_proof..
+Removed 1 unused cells and 83 unused wires.
+<suppressed ~2 debug messages>
+
+2.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+
+2.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu02_forwarding_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+2.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu02_forwarding_proof.
+Performed a total of 0 changes.
+
+2.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_forwarding_proof'.
+Computing hashes of 217 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+Removed a total of 0 cells.
+
+2.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_forwarding_proof..
+
+2.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+
+2.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell cpu02_forwarding_proof.$cores/cpu02/verification/backlog/baseline-proof.sv:101$eq$98 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu02_forwarding_proof.$cores/cpu02/verification/backlog/baseline-proof.sv:106$eq$120 ($eq).
+Removed top 1 bits (of 2) from mux cell cpu02_forwarding_proof.$procmux$290 ($mux).
+Removed top 1 bits (of 2) from mux cell cpu02_forwarding_proof.$procmux$356 ($mux).
+Removed top 1 bits (of 4) from port B of cell cpu02_forwarding_proof.$procmux$385_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu02_forwarding_proof.$procmux$385_CMP1 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu02_forwarding_proof.$procmux$386_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu02_forwarding_proof.$procmux$386_CMP1 ($eq).
+Removed top 1 bits (of 2) from wire cpu02_forwarding_proof.$2\forward_rs2[1:0].
+Removed top 1 bits (of 2) from wire cpu02_forwarding_proof.$2\forward_rs1[1:0].
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_forwarding_proof..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+2.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_forwarding_proof'.
+Computing hashes of 217 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_forwarding_proof..
+
+2.13.4. Finished fast OPT passes.
+
+2.14. Executing SORT pass.
+
+2.15. Printing statistics.
+
+=== cpu02_forwarding_proof ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      224 wires
+      635 wire bits
+       48 public wires
+      270 public wire bits
+       24 ports
+      182 port bits
+      217 cells
+       18   $eq
+      116   $logic_and
+       26   $logic_not
+       15   $logic_or
+       29   $mux
+        8   $ne
+        1   $pmux
+        2   $reduce_bool
+        2   $reduce_or
+
+2.16. Executing CHECK pass (checking for obvious problems).
+Checking module cpu02_forwarding_proof...
+Found and reported 0 problems.
+
+3. Executing OPT pass (performing simple optimizations).
+
+3.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+
+3.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_forwarding_proof'.
+Computing hashes of 217 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+Removed a total of 0 cells.
+
+3.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu02_forwarding_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+3.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu02_forwarding_proof.
+Performed a total of 0 changes.
+
+3.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_forwarding_proof'.
+Computing hashes of 217 cells of `\cpu02_forwarding_proof'.
+Finding duplicate cells in `\cpu02_forwarding_proof'.
+Removed a total of 0 cells.
+
+3.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_forwarding_proof..
+
+3.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_forwarding_proof.
+
+3.9. Finished fast OPT passes. (There is nothing left to do.)
+
+4. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 217 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11437 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+5. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [0] = 1'1
+Final constraint equation: \witnesses [0] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  0         0                                   0
+  \ex_immediate                1         1                                   1
+  \ex_kind                     7         7                                0111
+  \ex_source1                 31        1f                               11111
+  \ex_source2                  0         0                               00000
+  \ex_trap                     0         0                                   0
+  \ex_valid                    1         1                                   1
+  \mem_done                    1         1                                   1
+  \mem_load                    1         1                                   1
+  \mem_rd                     31        1f                               11111
+  \mem_store                   1         1                                   1
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value                   0         0    00000000000000000000000000000000
+  \mem_we                      1         1                                   1
+  \retained1                  -1  ffffffff    11111111111111111111111111111111
+  \retained2                   0         0    00000000000000000000000000000000
+  \wb_rd                      31        1f                               11111
+  \wb_trap                     0         0                                   0
+  \wb_valid                    1         1                                   1
+  \wb_value                    1         1    00000000000000000000000000000001
+  \wb_we                       1         1                                   1
+  \witnesses                   1         1                    0000000000000001
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [1] = 1'1
+Final constraint equation: \witnesses [1] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  0         0                                   0
+  \ex_immediate                1         1                                   1
+  \ex_kind                     5         5                                0101
+  \ex_source1                  0         0                               00000
+  \ex_source2                 27        1b                               11011
+  \ex_trap                     0         0                                   0
+  \ex_valid                    1         1                                   1
+  \mem_done                    1         1                                   1
+  \mem_load                    1         1                                   1
+  \mem_rd                     27        1b                               11011
+  \mem_store                   1         1                                   1
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value                   0         0    00000000000000000000000000000000
+  \mem_we                      1         1                                   1
+  \retained1                   0         0    00000000000000000000000000000000
+  \retained2                  -1  ffffffff    11111111111111111111111111111111
+  \wb_rd                      27        1b                               11011
+  \wb_trap                     0         0                                   0
+  \wb_valid                    1         1                                   1
+  \wb_value                    1         1    00000000000000000000000000000001
+  \wb_we                       1         1                                   1
+  \witnesses                   2         2                    0000000000000010
+
+7. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [2] = 1'1
+Final constraint equation: \witnesses [2] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  0         0                                   0
+  \ex_immediate                1         1                                   1
+  \ex_kind                     5         5                                0101
+  \ex_source1                 27        1b                               11011
+  \ex_source2                  0         0                               00000
+  \ex_trap                     0         0                                   0
+  \ex_valid                    1         1                                   1
+  \mem_done                    0         0                                   0
+  \mem_load                    1         1                                   1
+  \mem_rd                     27        1b                               11011
+  \mem_store                   1         1                                   1
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value                  -1  ffffffff    11111111111111111111111111111111
+  \mem_we                      1         1                                   1
+  \retained1                   0         0    00000000000000000000000000000000
+  \retained2                   0         0    00000000000000000000000000000000
+  \wb_rd                      27        1b                               11011
+  \wb_trap                     0         0                                   0
+  \wb_valid                    1         1                                   1
+  \wb_value                    0         0    00000000000000000000000000000000
+  \wb_we                       1         1                                   1
+  \witnesses                   4         4                    0000000000000100
+
+8. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [3] = 1'1
+Final constraint equation: \witnesses [3] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  0         0                                   0
+  \ex_immediate                1         1                                   1
+  \ex_kind                     7         7                                0111
+  \ex_source1                  0         0                               00000
+  \ex_source2                 31        1f                               11111
+  \ex_trap                     0         0                                   0
+  \ex_valid                    1         1                                   1
+  \mem_done                    0         0                                   0
+  \mem_load                    1         1                                   1
+  \mem_rd                     31        1f                               11111
+  \mem_store                   1         1                                   1
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value                  -1  ffffffff    11111111111111111111111111111111
+  \mem_we                      1         1                                   1
+  \retained1                   0         0    00000000000000000000000000000000
+  \retained2                   0         0    00000000000000000000000000000000
+  \wb_rd                      31        1f                               11111
+  \wb_trap                     0         0                                   0
+  \wb_valid                    1         1                                   1
+  \wb_value                    0         0    00000000000000000000000000000000
+  \wb_we                       1         1                                   1
+  \witnesses                   8         8                    0000000000001000
+
+9. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [4] = 1'1
+Final constraint equation: \witnesses [4] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  0         0                                   0
+  \ex_immediate                0         0                                   0
+  \ex_kind                     7         7                                0111
+  \ex_source1                 15         f                               01111
+  \ex_source2                  0         0                               00000
+  \ex_trap                     0         0                                   0
+  \ex_valid                    1         1                                   1
+  \mem_done                    0         0                                   0
+  \mem_load                    0         0                                   0
+  \mem_rd                     31        1f                               11111
+  \mem_store                   0         0                                   0
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value                   0         0    00000000000000000000000000000000
+  \mem_we                      1         1                                   1
+  \retained1           536870912  20000000    00100000000000000000000000000000
+  \retained2                   0         0    00000000000000000000000000000000
+  \wb_rd                      15         f                               01111
+  \wb_trap                     0         0                                   0
+  \wb_valid                    1         1                                   1
+  \wb_value                    0         0    00000000000000000000000000000000
+  \wb_we                       1         1                                   1
+  \witnesses                  16        10                    0000000000010000
+
+10. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [5] = 1'1
+Final constraint equation: \witnesses [5] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  0         0                                   0
+  \ex_immediate                1         1                                   1
+  \ex_kind                     7         7                                0111
+  \ex_source1                  0         0                               00000
+  \ex_source2                 21        15                               10101
+  \ex_trap                     0         0                                   0
+  \ex_valid                    1         1                                   1
+  \mem_done                    0         0                                   0
+  \mem_load                    0         0                                   0
+  \mem_rd                     10         a                               01010
+  \mem_store                   0         0                                   0
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value                   0         0    00000000000000000000000000000000
+  \mem_we                      1         1                                   1
+  \retained1                   0         0    00000000000000000000000000000000
+  \retained2                  -1  ffffffff    11111111111111111111111111111111
+  \wb_rd                      21        15                               10101
+  \wb_trap                     0         0                                   0
+  \wb_valid                    1         1                                   1
+  \wb_value                    0         0    00000000000000000000000000000000
+  \wb_we                       1         1                                   1
+  \witnesses                  32        20                    0000000000100000
+
+11. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [6] = 1'1
+Final constraint equation: \witnesses [6] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  0         0                                   0
+  \ex_immediate                1         1                                   1
+  \ex_kind                     6         6                                0110
+  \ex_source1                 30        1e                               11110
+  \ex_source2                  0         0                               00000
+  \ex_trap                     0         0                                   0
+  \ex_valid                    1         1                                   1
+  \mem_done                    0         0                                   0
+  \mem_load                    0         0                                   0
+  \mem_rd                     30        1e                               11110
+  \mem_store                   0         0                                   0
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value          1073741824  40000000    01000000000000000000000000000000
+  \mem_we                      1         1                                   1
+  \retained1                   0         0    00000000000000000000000000000000
+  \retained2                   0         0    00000000000000000000000000000000
+  \wb_rd                      31        1f                               11111
+  \wb_trap                     0         0                                   0
+  \wb_valid                    1         1                                   1
+  \wb_value           2147481585  7ffff7f1    01111111111111111111011111110001
+  \wb_we                       1         1                                   1
+  \witnesses                  64        40                    0000000001000000
+
+12. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [7] = 1'1
+Final constraint equation: \witnesses [7] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  0         0                                   0
+  \ex_immediate                1         1                                   1
+  \ex_kind                     7         7                                0111
+  \ex_source1                  0         0                               00000
+  \ex_source2                 31        1f                               11111
+  \ex_trap                     0         0                                   0
+  \ex_valid                    1         1                                   1
+  \mem_done                    0         0                                   0
+  \mem_load                    0         0                                   0
+  \mem_rd                     31        1f                               11111
+  \mem_store                   0         0                                   0
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value          1073741824  40000000    01000000000000000000000000000000
+  \mem_we                      1         1                                   1
+  \retained1          1073741824  40000000    01000000000000000000000000000000
+  \retained2                   0         0    00000000000000000000000000000000
+  \wb_rd                      15         f                               01111
+  \wb_trap                     0         0                                   0
+  \wb_valid                    1         1                                   1
+  \wb_value           1073741824  40000000    01000000000000000000000000000000
+  \wb_we                       1         1                                   1
+  \witnesses                 128        80                    0000000010000000
+
+13. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [8] = 1'1
+Final constraint equation: \witnesses [8] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  0         0                                   0
+  \ex_immediate                1         1                                   1
+  \ex_kind                     7         7                                0111
+  \ex_source1                  1         1                               00001
+  \ex_source2                  0         0                               00000
+  \ex_trap                     0         0                                   0
+  \ex_valid                    1         1                                   1
+  \mem_done                    0         0                                   0
+  \mem_load                    0         0                                   0
+  \mem_rd                     28        1c                               11100
+  \mem_store                   0         0                                   0
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value                   0         0    00000000000000000000000000000000
+  \mem_we                      1         1                                   1
+  \retained1                   0         0    00000000000000000000000000000000
+  \retained2                   0         0    00000000000000000000000000000000
+  \wb_rd                      15         f                               01111
+  \wb_trap                     0         0                                   0
+  \wb_valid                    0         0                                   0
+  \wb_value                   -1  ffffffff    11111111111111111111111111111111
+  \wb_we                       0         0                                   0
+  \witnesses                 256       100                    0000000100000000
+
+14. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [9] = 1'1
+Final constraint equation: \witnesses [9] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  0         0                                   0
+  \ex_immediate                1         1                                   1
+  \ex_kind                     7         7                                0111
+  \ex_source1                  0         0                               00000
+  \ex_source2                  2         2                               00010
+  \ex_trap                     0         0                                   0
+  \ex_valid                    1         1                                   1
+  \mem_done                    0         0                                   0
+  \mem_load                    0         0                                   0
+  \mem_rd                     27        1b                               11011
+  \mem_store                   0         0                                   0
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value                   0         0    00000000000000000000000000000000
+  \mem_we                      1         1                                   1
+  \retained1                   0         0    00000000000000000000000000000000
+  \retained2                   0         0    00000000000000000000000000000000
+  \wb_rd                      25        19                               11001
+  \wb_trap                     0         0                                   0
+  \wb_valid                    0         0                                   0
+  \wb_value                   -1  ffffffff    11111111111111111111111111111111
+  \wb_we                       0         0                                   0
+  \witnesses                 512       200                    0000001000000000
+
+15. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [10] = 1'1
+Final constraint equation: \witnesses [10] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  0         0                                   0
+  \ex_immediate                1         1                                   1
+  \ex_kind                     7         7                                0111
+  \ex_source1                  0         0                               00000
+  \ex_source2                 16        10                               10000
+  \ex_trap                     0         0                                   0
+  \ex_valid                    1         1                                   1
+  \mem_done                    0         0                                   0
+  \mem_load                    0         0                                   0
+  \mem_rd                      0         0                               00000
+  \mem_store                   0         0                                   0
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value                   0         0    00000000000000000000000000000000
+  \mem_we                      1         1                                   1
+  \retained1                   0         0    00000000000000000000000000000000
+  \retained2                   0         0    00000000000000000000000000000000
+  \wb_rd                       0         0                               00000
+  \wb_trap                     1         1                                   1
+  \wb_valid                    1         1                                   1
+  \wb_value                   -1  ffffffff    11111111111111111111111111111111
+  \wb_we                       1         1                                   1
+  \witnesses                1536       600                    0000011000000000
+
+16. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [11] = 1'1
+Final constraint equation: \witnesses [11] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  0         0                                   0
+  \ex_immediate                1         1                                   1
+  \ex_kind                     7         7                                0111
+  \ex_source1                 16        10                               10000
+  \ex_source2                  0         0                               00000
+  \ex_trap                     0         0                                   0
+  \ex_valid                    1         1                                   1
+  \mem_done                    0         0                                   0
+  \mem_load                    0         0                                   0
+  \mem_rd                      0         0                               00000
+  \mem_store                   0         0                                   0
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value                   0         0    00000000000000000000000000000000
+  \mem_we                      1         1                                   1
+  \retained1                   0         0    00000000000000000000000000000000
+  \retained2                   0         0    00000000000000000000000000000000
+  \wb_rd                       0         0                               00000
+  \wb_trap                     1         1                                   1
+  \wb_valid                    1         1                                   1
+  \wb_value                   -1  ffffffff    11111111111111111111111111111111
+  \wb_we                       1         1                                   1
+  \witnesses                2304       900                    0000100100000000
+
+17. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [12] = 1'1
+Final constraint equation: \witnesses [12] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  1         1                                   1
+  \ex_immediate                1         1                                   1
+  \ex_kind                     9         9                                1001
+  \ex_source1                  0         0                               00000
+  \ex_source2                  4         4                               00100
+  \ex_trap                     1         1                                   1
+  \ex_valid                    1         1                                   1
+  \mem_done                    0         0                                   0
+  \mem_load                    0         0                                   0
+  \mem_rd                      0         0                               00000
+  \mem_store                   0         0                                   0
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value                   0         0    00000000000000000000000000000000
+  \mem_we                      1         1                                   1
+  \retained1                   0         0    00000000000000000000000000000000
+  \retained2                   0         0    00000000000000000000000000000000
+  \wb_rd                      23        17                               10111
+  \wb_trap                     0         0                                   0
+  \wb_valid                    0         0                                   0
+  \wb_value                   -1  ffffffff    11111111111111111111111111111111
+  \wb_we                       0         0                                   0
+  \witnesses                4096      1000                    0001000000000000
+
+18. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [13] = 1'1
+Final constraint equation: \witnesses [13] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  1         1                                   1
+  \ex_immediate                1         1                                   1
+  \ex_kind                    10         a                                1010
+  \ex_source1                  0         0                               00000
+  \ex_source2                  7         7                               00111
+  \ex_trap                     1         1                                   1
+  \ex_valid                    1         1                                   1
+  \mem_done                    0         0                                   0
+  \mem_load                    0         0                                   0
+  \mem_rd                     28        1c                               11100
+  \mem_store                   0         0                                   0
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value                   0         0    00000000000000000000000000000000
+  \mem_we                      1         1                                   1
+  \retained1                   0         0    00000000000000000000000000000000
+  \retained2                   0         0    00000000000000000000000000000000
+  \wb_rd                       7         7                               00111
+  \wb_trap                     1         1                                   1
+  \wb_valid                    1         1                                   1
+  \wb_value                    0         0    00000000000000000000000000000000
+  \wb_we                       1         1                                   1
+  \witnesses                8192      2000                    0010000000000000
+
+19. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [14] = 1'1
+Final constraint equation: \witnesses [14] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  0         0                                   0
+  \ex_immediate                1         1                                   1
+  \ex_kind                     0         0                                0000
+  \ex_source1                 31        1f                               11111
+  \ex_source2                 29        1d                               11101
+  \ex_trap                     0         0                                   0
+  \ex_valid                    1         1                                   1
+  \mem_done                    0         0                                   0
+  \mem_load                    1         1                                   1
+  \mem_rd                     29        1d                               11101
+  \mem_store                   1         1                                   1
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value                  -1  ffffffff    11111111111111111111111111111111
+  \mem_we                      1         1                                   1
+  \retained1           268435456  10000000    00010000000000000000000000000000
+  \retained2              524288     80000    00000000000010000000000000000000
+  \wb_rd                      31        1f                               11111
+  \wb_trap                     0         0                                   0
+  \wb_valid                    1         1                                   1
+  \wb_value                    0         0    00000000000000000000000000000000
+  \wb_we                       1         1                                   1
+  \witnesses               16400      4010                    0100000000010000
+
+20. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \witnesses [15] = 1'1
+Final constraint equation: \witnesses [15] = 1'1
+Imported 217 cells to SAT database.
+Import show expression: \ex_illegal
+Import show expression: \ex_immediate
+Import show expression: \ex_kind
+Import show expression: \ex_source1
+Import show expression: \ex_source2
+Import show expression: \ex_trap
+Import show expression: \ex_valid
+Import show expression: \mem_done
+Import show expression: \mem_load
+Import show expression: \mem_rd
+Import show expression: \mem_store
+Import show expression: \mem_trap
+Import show expression: \mem_valid
+Import show expression: \mem_value
+Import show expression: \mem_we
+Import show expression: \retained1
+Import show expression: \retained2
+Import show expression: \wb_rd
+Import show expression: \wb_trap
+Import show expression: \wb_valid
+Import show expression: \wb_value
+Import show expression: \wb_we
+Import show expression: \bad
+Import show expression: \witnesses
+
+Solving problem with 4169 variables and 11436 clauses..
+SAT solving finished - model found:
+
+  Signal Name                Dec       Hex                                 Bin
+  ------------------ ----------- --------- -----------------------------------
+  \bad                         0         0                                   0
+  \ex_illegal                  1         1                                   1
+  \ex_immediate                1         1                                   1
+  \ex_kind                     9         9                                1001
+  \ex_source1                  0         0                               00000
+  \ex_source2                  0         0                               00000
+  \ex_trap                     1         1                                   1
+  \ex_valid                    0         0                                   0
+  \mem_done                    0         0                                   0
+  \mem_load                    0         0                                   0
+  \mem_rd                     30        1e                               11110
+  \mem_store                   0         0                                   0
+  \mem_trap                    0         0                                   0
+  \mem_valid                   1         1                                   1
+  \mem_value                   0         0    00000000000000000000000000000000
+  \mem_we                      1         1                                   1
+  \retained1                   0         0    00000000000000000000000000000000
+  \retained2                   0         0    00000000000000000000000000000000
+  \wb_rd                      27        1b                               11011
+  \wb_trap                     0         0                                   0
+  \wb_valid                    1         1                                   1
+  \wb_value                   -1  ffffffff    11111111111111111111111111111111
+  \wb_we                       1         1                                   1
+  \witnesses               32768      8000                    1000000000000000

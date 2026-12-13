@@ -74,6 +74,7 @@ help:
 	@echo 'make plan CPU=16        Read that CPU verification suite specification'
 	@echo 'make curriculum-check  Check all 28 lessons and verification plans'
 	@echo 'make coverage-audit     Audit every unique CPU requirement and open interaction'
+	@echo 'make backlog-check      Recheck archived CPU1-10 closure evidence and checker controls'
 	@echo 'make graduation CPU=11  Require complete current evidence for every stage obligation'
 	@echo 'make qualification CPU=13  Execute and bind the complete finite CPU13 contract'
 	@echo 'make qualification CPU=14  Execute and bind every declared CPU14 qualification gate'
@@ -208,6 +209,7 @@ cpu16-configuration-report:
 boundary:
 	$(STAGE_MAKE) matrix
 endif
+
 else ifeq ($(CPU_NUMBER),20)
 .PHONY: wave1 wave2 wave1-check wave2-check system wave3 wave3-check kernel-sweep walk-mutation g001 mesh-kernel tag-mutation claim-test full-uvm retrain-proof
 guard:
@@ -700,3 +702,7 @@ qualification:
 	python3 tools/finish-stage.py --cpu $(CPU_NUMBER) --write --bind
 	$(MAKE) graduation CPU=$(CPU_NUMBER)
 endif
+
+.PHONY: backlog-check
+backlog-check:
+	python3 tools/early-backlog.py check

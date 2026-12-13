@@ -43,6 +43,7 @@ module cpu07_unit_tb;
   int unsigned pairing_cross_reason [8];
   int unsigned total_lookups = 0, total_resolutions = 0, total_stale = 0;
   int unsigned cancellations = 0, resets = 0;
+  int unsigned bimodal_cross_cells = 0, history_cross_cells = 0;
   logic [7:0] reasons_seen = 0;
 
   // The oracle uses integer tables and queues, independently of the packed
@@ -306,6 +307,101 @@ module cpu07_unit_tb;
     finish_prediction(token, kind, action, taken, target, taken ? target : sequential_pc);
   endtask
 
+  task automatic reset_predictor;
+    @(negedge clk);
+    rst_n = 0; lookup_accept = 0; lookup_valid = 0; resolve_valid = 0;
+    flush = 0; invalidate = 0; gshare = 0;
+    repeat (2) @(negedge clk);
+    rst_n = 1; resets++;
+    @(negedge clk);
+  endtask
+
+  // Exercise every table index through the public lookup/resolve interface.
+  // These are observed cells, marked only after the independent oracle has
+  // checked both the prediction and the complete next predictor state.
+  task automatic predictor_crosses;
+    logic [63:0] target_pc, training_pc, history_pc;
+    logic [31:0] token, replacement;
+    int wait_cycles;
+    for (int index = 0; index < 16; index++)
+    for (int value = 0; value < 4; value++)
+    for (int outcome = 0; outcome < 2; outcome++)
+    for (int alias_kind = 0; alias_kind < 3; alias_kind++)
+    for (int wait_kind = 0; wait_kind < 3; wait_kind++) begin
+      reset_predictor();
+      target_pc = 64'h8000 + 64'(index*2);
+      training_pc = target_pc + (alias_kind == 2 ? 64'd32 : 64'd0);
+      // Saturate down, then walk to each exact counter state. Matching BTB,
+      // invalid BTB and a different full-PC tag with the same index are all
+      // reached naturally; no predictor storage is written by the test.
+      repeat (4) transaction(training_pc, training_pc+4, 64'hc000,
+                             CF_BRANCH, RAS_NONE, 0);
+      repeat (value) transaction(training_pc, training_pc+4, 64'hc000,
+                                CF_BRANCH, RAS_NONE, 1);
+      if (alias_kind == 1) begin
+        invalidate = 1;
+        @(negedge clk); invalidate = 0; cancellations++;
+      end
+      assert (debug_state.counters[index] == 2'(value))
+        else $fatal(1, "CPU07_BIMODAL_SETUP");
+      wait_cycles = wait_kind == 0 ? 0 : wait_kind == 1 ? 1 : 7;
+      transaction(target_pc, target_pc+4, 64'hc000, CF_BRANCH, RAS_NONE,
+                  1'(outcome), wait_cycles);
+      bimodal_cross_cells++;
+      $display("CPU07_BIMODAL_CELL index=%0d counter=%0d outcome=%0d alias=%0d delay=%0d predicted=%0d",
+        index,value,outcome,alias_kind,wait_kind,int'(saved_taken));
+    end
+    for (int prior_history = 0; prior_history < 16; prior_history++)
+    for (int predicted = 0; predicted < 2; predicted++)
+    for (int outcome = 0; outcome < 2; outcome++)
+    for (int wait_kind = 0; wait_kind < 3; wait_kind++)
+    for (int cancel_kind = 0; cancel_kind < 3; cancel_kind++) begin
+      reset_predictor();
+      // The chosen lookup has gshare index zero for this saved history.
+      target_pc = 64'ha000 + 64'(prior_history*2);
+      transaction(target_pc,target_pc+4,64'hc000,CF_BRANCH,RAS_NONE,0);
+      training_pc = prior_history == 0 ? target_pc : 64'h9000;
+      repeat (4) transaction(training_pc,training_pc+4,64'hc000,CF_BRANCH,RAS_NONE,0);
+      repeat (predicted == 0 ? 1 : 2)
+        transaction(training_pc,training_pc+4,64'hc000,CF_BRANCH,RAS_NONE,1);
+      // Loading history at index 15 leaves direction counter zero intact.
+      history_pc = prior_history == 15 ? target_pc : 64'hb01e;
+      for (int bit_number = 3; bit_number >= 0; bit_number--)
+        transaction(history_pc,history_pc+4,64'hc000,CF_BRANCH,RAS_NONE,
+                    1'(prior_history >> bit_number));
+      assert (debug_state.history == 4'(prior_history) &&
+              debug_state.counters[0] == (predicted == 0 ? 2'd1 : 2'd2))
+        else $fatal(1, "CPU07_HISTORY_SETUP");
+      gshare = 1;
+      begin_prediction(target_pc,target_pc+4,token);
+      assert (saved_index == 0 && saved_history == prior_history && saved_taken == 1'(predicted))
+        else $fatal(1, "CPU07_HISTORY_LOOKUP");
+      wait_cycles = wait_kind == 0 ? 0 : wait_kind == 1 ? 1 : 7;
+      lookup_valid = 1;
+      repeat (wait_cycles) @(negedge clk);
+      lookup_valid = 0;
+      if (cancel_kind != 0) begin
+        flush = cancel_kind == 1; invalidate = cancel_kind == 2;
+        @(negedge clk); flush = 0; invalidate = 0; cancellations++;
+        // Reuse the context before returning the canceled token. The old
+        // completion must neither consume nor train the new prediction.
+        begin_prediction(target_pc,target_pc+4,replacement);
+        finish_prediction(token,CF_BRANCH,RAS_NONE,1'(outcome),64'hc000,
+                          outcome != 0 ? 64'hc000 : target_pc+4);
+        assert (debug_state.pending && debug_state.pending_token == replacement)
+          else $fatal(1, "CPU07_HISTORY_STALE_OWNER");
+        token = replacement;
+      end
+      finish_prediction(token,CF_BRANCH,RAS_NONE,1'(outcome),64'hc000,
+                        outcome != 0 ? 64'hc000 : target_pc+4);
+      history_cross_cells++;
+      $display("CPU07_HISTORY_CELL history=%0d predicted=%0d outcome=%0d delay=%0d cancel=%0d checked=1",
+        prior_history,predicted,outcome,wait_kind,cancel_kind);
+    end
+    assert (bimodal_cross_cells == 1152 && history_cross_cells == 576)
+      else $fatal(1, "CPU07_PREDICTOR_CROSS_COUNT");
+  endtask
+
   initial begin : campaign
     pair_reason_t expected;
     logic [31:0] token, old_token, instruction;
@@ -501,10 +597,11 @@ module cpu07_unit_tb;
       taken = kind == CF_JUMP || (kind == CF_BRANCH && ((k ^ (k >> 3)) % 2 == 0));
       transaction(pc, pc + (k % 2 == 0 ? 2 : 4), pc + 128, kind, action, taken, k % 5);
     end
+    predictor_crosses();
     assert (reasons_seen == 8'hff && total_lookups > 450 && total_resolutions > 450 && total_stale >= 4)
       else $fatal(1, "CPU07_UNIT_STRENGTH");
-    $display("CPU07_UNIT_PASS pairing_checks=%0d pairing_cross_cells=%0d predictor_checks=%0d hint_checks=%0d lookups=%0d resolutions=%0d stale=%0d cancellations=%0d resets=%0d",
-      pairing_checks, pairing_cross_cells, predictor_checks, hint_checks, total_lookups, total_resolutions, total_stale, cancellations, resets);
+    $display("CPU07_UNIT_PASS pairing_checks=%0d pairing_cross_cells=%0d predictor_checks=%0d hint_checks=%0d lookups=%0d resolutions=%0d stale=%0d cancellations=%0d resets=%0d bimodal_cross_cells=%0d history_cross_cells=%0d",
+      pairing_checks, pairing_cross_cells, predictor_checks, hint_checks, total_lookups, total_resolutions, total_stale, cancellations, resets,bimodal_cross_cells,history_cross_cells);
     $finish;
   end
   initial begin

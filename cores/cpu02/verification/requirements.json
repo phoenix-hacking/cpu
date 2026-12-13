@@ -48,36 +48,98 @@
     {
       "id": "CPU02-V002",
       "title": "Two successive writers to one register followed by a consumer while both results are forwardable.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/cpu02/results/fast-seed-1.log.run.json",
-          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "kind": "coverage",
+          "path": "cores/cpu02/verification/backlog/results.json",
+          "detail": "32 complete-core instruction-driven cells: encoded MEM/WB match mask, zero destination, EX stall, and source port; 384 independently checked retirements plus final byte-memory/ownership checks. Both wrong-priority RTL mutants are rejected. Revalidate with python3 cores/cpu02/verification/backlog/run.py check."
         },
         {
-          "kind": "run",
-          "path": "build/cpu02/results/cpu02_hazard_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu02_hazard_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "source",
-          "path": "cores/cpu02/tb/cpu02_tb.sv",
-          "detail": "cores/cpu02/verification/tests.md: `youngest_of_two_writers_both_sources`: repeated different values to one register, followed by a two-source consumer. Debug coverage requires simultaneous matching MEM/WB producers on each source; architectural checking verifies youngest value selection."
-        },
-        {
-          "kind": "source",
-          "path": "cores/cpu02/verification.md",
-          "detail": "Independent checker/formal obligation: Check consumer receives newest older value; reduced proof of forwarding priority using arbitrary distinct producer values."
+          "kind": "formal",
+          "path": "cores/cpu02/verification/backlog/results.json",
+          "detail": "Exhaustive two-state combinational proof over arbitrary full-width producer and retained values in the mechanically extracted production forwarding cone, 16 non-vacuity witnesses and three intended counterexamples. This is a local priority/interlock proof; sequential pipeline and liveness obligations remain open."
         }
       ],
       "required_interactions": [
         "Both match / one match / neither \u00d7 destination zero \u00d7 stall."
       ],
-      "open": [
-        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Both match / one match / neither \u00d7 destination zero \u00d7 stall."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Both match / one match / neither \u00d7 destination zero \u00d7 stall.",
+          "path": "cores/cpu02/verification/backlog/results.json",
+          "required_cells": [
+            "source=0,matches=0,zero=0,stalled=0",
+            "source=0,matches=0,zero=0,stalled=1",
+            "source=0,matches=0,zero=1,stalled=0",
+            "source=0,matches=0,zero=1,stalled=1",
+            "source=0,matches=1,zero=0,stalled=0",
+            "source=0,matches=1,zero=0,stalled=1",
+            "source=0,matches=1,zero=1,stalled=0",
+            "source=0,matches=1,zero=1,stalled=1",
+            "source=0,matches=2,zero=0,stalled=0",
+            "source=0,matches=2,zero=0,stalled=1",
+            "source=0,matches=2,zero=1,stalled=0",
+            "source=0,matches=2,zero=1,stalled=1",
+            "source=0,matches=3,zero=0,stalled=0",
+            "source=0,matches=3,zero=0,stalled=1",
+            "source=0,matches=3,zero=1,stalled=0",
+            "source=0,matches=3,zero=1,stalled=1",
+            "source=1,matches=0,zero=0,stalled=0",
+            "source=1,matches=0,zero=0,stalled=1",
+            "source=1,matches=0,zero=1,stalled=0",
+            "source=1,matches=0,zero=1,stalled=1",
+            "source=1,matches=1,zero=0,stalled=0",
+            "source=1,matches=1,zero=0,stalled=1",
+            "source=1,matches=1,zero=1,stalled=0",
+            "source=1,matches=1,zero=1,stalled=1",
+            "source=1,matches=2,zero=0,stalled=0",
+            "source=1,matches=2,zero=0,stalled=1",
+            "source=1,matches=2,zero=1,stalled=0",
+            "source=1,matches=2,zero=1,stalled=1",
+            "source=1,matches=3,zero=0,stalled=0",
+            "source=1,matches=3,zero=0,stalled=1",
+            "source=1,matches=3,zero=1,stalled=0",
+            "source=1,matches=3,zero=1,stalled=1"
+          ],
+          "hit_cells": [
+            "source=0,matches=0,zero=0,stalled=0",
+            "source=0,matches=0,zero=0,stalled=1",
+            "source=0,matches=0,zero=1,stalled=0",
+            "source=0,matches=0,zero=1,stalled=1",
+            "source=0,matches=1,zero=0,stalled=0",
+            "source=0,matches=1,zero=0,stalled=1",
+            "source=0,matches=1,zero=1,stalled=0",
+            "source=0,matches=1,zero=1,stalled=1",
+            "source=0,matches=2,zero=0,stalled=0",
+            "source=0,matches=2,zero=0,stalled=1",
+            "source=0,matches=2,zero=1,stalled=0",
+            "source=0,matches=2,zero=1,stalled=1",
+            "source=0,matches=3,zero=0,stalled=0",
+            "source=0,matches=3,zero=0,stalled=1",
+            "source=0,matches=3,zero=1,stalled=0",
+            "source=0,matches=3,zero=1,stalled=1",
+            "source=1,matches=0,zero=0,stalled=0",
+            "source=1,matches=0,zero=0,stalled=1",
+            "source=1,matches=0,zero=1,stalled=0",
+            "source=1,matches=0,zero=1,stalled=1",
+            "source=1,matches=1,zero=0,stalled=0",
+            "source=1,matches=1,zero=0,stalled=1",
+            "source=1,matches=1,zero=1,stalled=0",
+            "source=1,matches=1,zero=1,stalled=1",
+            "source=1,matches=2,zero=0,stalled=0",
+            "source=1,matches=2,zero=0,stalled=1",
+            "source=1,matches=2,zero=1,stalled=0",
+            "source=1,matches=2,zero=1,stalled=1",
+            "source=1,matches=3,zero=0,stalled=0",
+            "source=1,matches=3,zero=0,stalled=1",
+            "source=1,matches=3,zero=1,stalled=0",
+            "source=1,matches=3,zero=1,stalled=1"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU02-V003",

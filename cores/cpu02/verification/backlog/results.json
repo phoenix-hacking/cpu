@@ -1,0 +1,221 @@
+{
+  "archive_sha256": {
+    "logs/baseline-build.log": "0a13d7958cf18a303d87ebaee2de07c2da8546aab49f49217a3c88b175281ab3",
+    "logs/baseline-proof.log": "dcf5e724d178a3582db1542915995d7df2aafb61244339f09655800713a7e4cd",
+    "logs/baseline.log": "dbe25fcb7d3a7820e33a74574d5c7c90efcdf10aa43a16ce0232b306ad231369",
+    "logs/ignore_mem_wait-proof.log": "f8df9414ce193e39ce5a5a12d62057951da20e5c2e36e76f1e2ad7cbce625fb1",
+    "logs/older_wb_rs1-build.log": "611c082238270fb3a74c0dcc91d32484c43b68cef18d190377093de28b6b691d",
+    "logs/older_wb_rs1-proof.log": "f54e8cd0334d392c639952b95c808339f7f7d3d9804661a06f7e60230ebde6da",
+    "logs/older_wb_rs1.log": "782079b18ac18e2d41e03d6f2b66ab7cdb34fd85cfd2bd739dd29109df26edcf",
+    "logs/older_wb_rs2-build.log": "3ff670b5926af30e46e36aca6ff1efd582be547a7d8ccd3ec110ffa4c65b6976",
+    "logs/older_wb_rs2-proof.log": "4038e9358196426fee9918c77b406ec9ba2f5917b6ce8cfd267292a9d08bdd78",
+    "logs/older_wb_rs2.log": "86194ffd8d60640145ab4a96daf58164871af6ce62bff561ce98021d03c6c1e9"
+  },
+  "cells": {
+    "source=0,matches=0,zero=0,stalled=0": 1,
+    "source=0,matches=0,zero=0,stalled=1": 1,
+    "source=0,matches=0,zero=1,stalled=0": 1,
+    "source=0,matches=0,zero=1,stalled=1": 1,
+    "source=0,matches=1,zero=0,stalled=0": 1,
+    "source=0,matches=1,zero=0,stalled=1": 1,
+    "source=0,matches=1,zero=1,stalled=0": 1,
+    "source=0,matches=1,zero=1,stalled=1": 1,
+    "source=0,matches=2,zero=0,stalled=0": 1,
+    "source=0,matches=2,zero=0,stalled=1": 1,
+    "source=0,matches=2,zero=1,stalled=0": 1,
+    "source=0,matches=2,zero=1,stalled=1": 1,
+    "source=0,matches=3,zero=0,stalled=0": 1,
+    "source=0,matches=3,zero=0,stalled=1": 1,
+    "source=0,matches=3,zero=1,stalled=0": 1,
+    "source=0,matches=3,zero=1,stalled=1": 1,
+    "source=1,matches=0,zero=0,stalled=0": 1,
+    "source=1,matches=0,zero=0,stalled=1": 1,
+    "source=1,matches=0,zero=1,stalled=0": 1,
+    "source=1,matches=0,zero=1,stalled=1": 1,
+    "source=1,matches=1,zero=0,stalled=0": 1,
+    "source=1,matches=1,zero=0,stalled=1": 1,
+    "source=1,matches=1,zero=1,stalled=0": 1,
+    "source=1,matches=1,zero=1,stalled=1": 1,
+    "source=1,matches=2,zero=0,stalled=0": 1,
+    "source=1,matches=2,zero=0,stalled=1": 1,
+    "source=1,matches=2,zero=1,stalled=0": 1,
+    "source=1,matches=2,zero=1,stalled=1": 1,
+    "source=1,matches=3,zero=0,stalled=0": 1,
+    "source=1,matches=3,zero=0,stalled=1": 1,
+    "source=1,matches=3,zero=1,stalled=0": 1,
+    "source=1,matches=3,zero=1,stalled=1": 1
+  },
+  "cpu": 2,
+  "defined": 32,
+  "hit": 32,
+  "proofs": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "cores/cpu02/verification/backlog/run.py",
+        "_sat",
+        "read_verilog -sv cores/cpu02/verification/backlog/baseline-proof.sv; prep -top cpu02_forwarding_proof -flatten; opt; sat -verify -prove bad 0 -show-ports; sat -set witnesses[0] 1 -show-ports; sat -set witnesses[1] 1 -show-ports; sat -set witnesses[2] 1 -show-ports; sat -set witnesses[3] 1 -show-ports; sat -set witnesses[4] 1 -show-ports; sat -set witnesses[5] 1 -show-ports; sat -set witnesses[6] 1 -show-ports; sat -set witnesses[7] 1 -show-ports; sat -set witnesses[8] 1 -show-ports; sat -set witnesses[9] 1 -show-ports; sat -set witnesses[10] 1 -show-ports; sat -set witnesses[11] 1 -show-ports; sat -set witnesses[12] 1 -show-ports; sat -set witnesses[13] 1 -show-ports; sat -set witnesses[14] 1 -show-ports; sat -set witnesses[15] 1 -show-ports; "
+      ],
+      "exit_code": 0,
+      "name": "baseline",
+      "script": "read_verilog -sv cores/cpu02/verification/backlog/baseline-proof.sv; prep -top cpu02_forwarding_proof -flatten; opt; sat -verify -prove bad 0 -show-ports; sat -set witnesses[0] 1 -show-ports; sat -set witnesses[1] 1 -show-ports; sat -set witnesses[2] 1 -show-ports; sat -set witnesses[3] 1 -show-ports; sat -set witnesses[4] 1 -show-ports; sat -set witnesses[5] 1 -show-ports; sat -set witnesses[6] 1 -show-ports; sat -set witnesses[7] 1 -show-ports; sat -set witnesses[8] 1 -show-ports; sat -set witnesses[9] 1 -show-ports; sat -set witnesses[10] 1 -show-ports; sat -set witnesses[11] 1 -show-ports; sat -set witnesses[12] 1 -show-ports; sat -set witnesses[13] 1 -show-ports; sat -set witnesses[14] 1 -show-ports; sat -set witnesses[15] 1 -show-ports; "
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "cores/cpu02/verification/backlog/run.py",
+        "_sat",
+        "read_verilog -sv cores/cpu02/verification/backlog/older_wb_rs1-proof.sv; prep -top cpu02_forwarding_proof -flatten; opt; sat -falsify -prove bad 0 -show-ports; "
+      ],
+      "exit_code": 0,
+      "name": "older_wb_rs1",
+      "script": "read_verilog -sv cores/cpu02/verification/backlog/older_wb_rs1-proof.sv; prep -top cpu02_forwarding_proof -flatten; opt; sat -falsify -prove bad 0 -show-ports; "
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "cores/cpu02/verification/backlog/run.py",
+        "_sat",
+        "read_verilog -sv cores/cpu02/verification/backlog/older_wb_rs2-proof.sv; prep -top cpu02_forwarding_proof -flatten; opt; sat -falsify -prove bad 0 -show-ports; "
+      ],
+      "exit_code": 0,
+      "name": "older_wb_rs2",
+      "script": "read_verilog -sv cores/cpu02/verification/backlog/older_wb_rs2-proof.sv; prep -top cpu02_forwarding_proof -flatten; opt; sat -falsify -prove bad 0 -show-ports; "
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "cores/cpu02/verification/backlog/run.py",
+        "_sat",
+        "read_verilog -sv cores/cpu02/verification/backlog/ignore_mem_wait-proof.sv; prep -top cpu02_forwarding_proof -flatten; opt; sat -falsify -prove bad 0 -show-ports; "
+      ],
+      "exit_code": 0,
+      "name": "ignore_mem_wait",
+      "script": "read_verilog -sv cores/cpu02/verification/backlog/ignore_mem_wait-proof.sv; prep -top cpu02_forwarding_proof -flatten; opt; sat -falsify -prove bad 0 -show-ports; "
+    }
+  ],
+  "reproduce": "python3 cores/cpu02/verification/backlog/run.py run --verilator /path/to/verilator --formal-pythonpath /path/to/pyosys --jobs 2",
+  "schema_version": 1,
+  "scope": "CPU02-V002: live full-core match-mask \u00d7 zero destination \u00d7 EX stall \u00d7 source-port product; arbitrary 32-bit producer/retained values in the extracted combinational cone. No whole-pipeline sequential proof, liveness, or full-stage closure is claimed.",
+  "simulation": [
+    {
+      "binary_sha256": "f15b9151aa524e5829f68705cfbec818430c9f0b2105b5cd47390693edc23e69",
+      "build_command": [
+        "/workspace/scratch/3dfd0a6a6108/cpu/.tools/python/verilator/bin/verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wall",
+        "-j",
+        "2",
+        "-CFLAGS",
+        "-std=c++20",
+        "--top-module",
+        "cpu02_forwarding_matrix_tb",
+        "--Mdir",
+        "/workspace/scratch/3dfd0a6a6108/cpu/build/cpu02/forwarding-backlog/baseline",
+        "-o",
+        "sim",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/rtl/cpu01_pkg.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/rtl/rv32i_decode.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/rtl/rv32i_alu.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/rtl/cpu02_pkg.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/rtl/cpu02_core.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/tb/cpu01_ref_pkg.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/tb/cpu02_forwarding_matrix_tb.sv"
+      ],
+      "build_exit_code": 0,
+      "name": "baseline",
+      "run_command": [
+        "/workspace/scratch/3dfd0a6a6108/cpu/build/cpu02/forwarding-backlog/baseline/sim"
+      ],
+      "run_exit_code": 0
+    },
+    {
+      "binary_sha256": "1c8e48ea50ccb5552a16a2c8afe6d9bee6b39a8addecdb5dc69a34b05ebd6739",
+      "build_command": [
+        "/workspace/scratch/3dfd0a6a6108/cpu/.tools/python/verilator/bin/verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wall",
+        "-j",
+        "2",
+        "-CFLAGS",
+        "-std=c++20",
+        "--top-module",
+        "cpu02_forwarding_matrix_tb",
+        "--Mdir",
+        "/workspace/scratch/3dfd0a6a6108/cpu/build/cpu02/forwarding-backlog/older_wb_rs1",
+        "-o",
+        "sim",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/rtl/cpu01_pkg.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/rtl/rv32i_decode.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/rtl/rv32i_alu.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/rtl/cpu02_pkg.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/verification/backlog/mutants/older_wb_rs1/cpu02_core.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/tb/cpu01_ref_pkg.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/tb/cpu02_forwarding_matrix_tb.sv"
+      ],
+      "build_exit_code": 0,
+      "name": "older_wb_rs1",
+      "run_command": [
+        "/workspace/scratch/3dfd0a6a6108/cpu/build/cpu02/forwarding-backlog/older_wb_rs1/sim"
+      ],
+      "run_exit_code": 1
+    },
+    {
+      "binary_sha256": "01474d71a98b3e10f10b9484c7d7421412cbd70e9728f28b512474582ff7a2ae",
+      "build_command": [
+        "/workspace/scratch/3dfd0a6a6108/cpu/.tools/python/verilator/bin/verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wall",
+        "-j",
+        "2",
+        "-CFLAGS",
+        "-std=c++20",
+        "--top-module",
+        "cpu02_forwarding_matrix_tb",
+        "--Mdir",
+        "/workspace/scratch/3dfd0a6a6108/cpu/build/cpu02/forwarding-backlog/older_wb_rs2",
+        "-o",
+        "sim",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/rtl/cpu01_pkg.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/rtl/rv32i_decode.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/rtl/rv32i_alu.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/rtl/cpu02_pkg.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/verification/backlog/mutants/older_wb_rs2/cpu02_core.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/tb/cpu01_ref_pkg.sv",
+        "/workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/tb/cpu02_forwarding_matrix_tb.sv"
+      ],
+      "build_exit_code": 0,
+      "name": "older_wb_rs2",
+      "run_command": [
+        "/workspace/scratch/3dfd0a6a6108/cpu/build/cpu02/forwarding-backlog/older_wb_rs2/sim"
+      ],
+      "run_exit_code": 1
+    }
+  ],
+  "source_hashes": {
+    "cores/cpu02/rtl.f": "b72c7a7d1dd5bd1c13b794fb86f056bd0b7dd928accdfeb52dfdcdcdef058562",
+    "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+    "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+    "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+    "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+    "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+    "cores/cpu02/tb/cpu01_ref_pkg.sv": "7854f42a3a61b79174abd99df5553c4a9f58e7ee34b71cf775f2cebb518dcf1c",
+    "cores/cpu02/tb/cpu02_forwarding_matrix_tb.sv": "54ef1ee057df951cfc936cbf3f8a01d0266be683c701508703850fc4601a2ee3",
+    "cores/cpu02/verification.md": "d7bd9b6dd3088c02346ce4861868a6accc06096f9217290a92ff1df388911e4d",
+    "cores/cpu02/verification/backlog/forwarding_proof.sv.in": "bd94a83c57467abf55d83a7a5abd0dfbd9a4d55895402980eb12e4b0c54d7b94",
+    "cores/cpu02/verification/backlog/run.py": "3390e9634fc6afd107474eb0f0dd76226b9d8cc42b7393b5711df418191d3645",
+    "cores/cpu02/verification/contract.md": "63632480153e91dc121933fce1a68947293a32c42dd4ad1b8bd8e581aeb4e16a"
+  },
+  "status": "pass",
+  "tools": {
+    "cxxflags": "-std=c++20",
+    "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)"
+  },
+  "unhit": []
+}

@@ -48,8 +48,12 @@ module cpu23_system_tb #(parameter int T=4);
       else if(!(&arrivals)) commit=~arrivals;
     end
   end
-  cpu22_system #(.T(T),.HASH(T!=4)) dut(.clk,.rst_n,.time_i(64'(cycle)),.commit_i(commit),
-    .irq_i(irq),.index_o(index),.rom_i(bus),.cmd_o(cmd),.rd_i(rd),.halted_o(halted),
+  `include "tb/driver.svh"
+  cpu23_system #(.T(T),.HASH(T!=4)) dut(.clk,.rst_n,.time_i(64'(cycle)),.commit_i(commit),
+    .cfg_write,.offset,.wdata,.cfg_ready,.dma_valid,.dma_ready,.dma,.dma_done,.dma_take,.response,
+    .commands,.fences,.walk_reads,.pins(0),.aw(0),.addr(0),.av(0),.file_id(0),.sel(0),.wr(0),
+    .claim(0),.value(0),.rebind(0),.owner(0),.msi(0),.dest(0),.did(0),.version(0),.identity(0),
+    .guest_file('{default:0}),.irq_i(irq),.index_o(index),.rom_i(bus),.cmd_o(cmd),.rd_i(rd),.halted_o(halted),
     .trace_o(trace),.satp_o(satp),.scratch_o(scratch),.manage_i(request_move),.restart_i(1'b0),
     .remove_i(1'b0),.readonly_i(1'b0),.page_i('0),.dest_i(2'd3),.manage_ready_o(ready),
     .done_o(finished),.reject_o(rejected),.generation_o(generation),.moves_o(moves),
@@ -92,10 +96,16 @@ module cpu23_system_tb #(parameter int T=4);
       if(!guest && records[h]<16) begin
         if(r.privilege!=PRIV_M || r.pc!=64'h80000000+4*64'(records[h])) $fatal(1,"STUB");
       end else if(r.privilege!=PRIV_S || (records[h]==16 && r.pc!=64'h80200000)) $fatal(1,"PRIV");
+      if(driver && h==leader && call_seen && !r.trap && r.pc==64'hffffffff801c0024)
+        exit_cost=cycle-request_at;
       if(r.trap) begin
+        if(driver && h==leader && !call_seen && r.cause==10 && r.pc==64'hffffffff801c0020) begin
+          request_at=cycle;call_seen=1;
+        end else begin
         if(r.cause!=12 || faults[h]!=0 || r.pc[63] || satp[h/2][h%2][63:60]!=8)
           $fatal(1,"TRAP hart=%0d pc=%h cause=%h tval=%h",h,r.pc,r.cause,r.tval);
         faults[h]++;
+        end
       end
       if(r.pc==start_pc || r.pc==callin) begin
         if((r.pc==start_pc)!=(h==leader) || entered[h] || faults[h]!=1) $fatal(1,"ENTRY");
@@ -134,6 +144,14 @@ module cpu23_system_tb #(parameter int T=4);
       if(p.req.payload.kind==MEM_READ && p.req.payload.amo==31) begin
         walks++;
         if(p.req.payload.addr==64'h80004010) groots++;
+      end
+      if(driver && ev[d].write && p.req.payload.addr==64'h80014000) begin
+        if(doorbell || !call_seen || ev[d].after_data[63:0]!='h23) $fatal(1,"SBI doorbell");
+        submit_at=cycle;doorbell=1;
+      end
+      if(driver && ev[d].write && p.req.payload.addr==64'h803d0020) begin
+        if(confirmed || !doorbell || fences!=1 || ev[d].after_data[63:0]!='h23) $fatal(1,"guest confirm");
+        confirmed=1;
       end
       if(p.home!=2'(d) || p.src!=2'(int'(p.tile)/(T/4))) $fatal(1,"ROUTE");
       if(move_test) begin
@@ -179,6 +197,11 @@ module cpu23_system_tb #(parameter int T=4);
         $display("MOVE_PASS tiles=%0d pre=%0d post=%0d generation=%0d moves=%0d",T,before_move,after_move,generation,moves);
       end
       if(guest && (groots==0 || !(&sbi) || !(&g_fault))) $fatal(1,"VS evidence");
+      if(driver) begin
+        if(!confirmed || !call_seen || commands!=2 || fences!=1 || walk_reads!=6 ||
+           exit_cost<=0 || complete_at<=submit_at) $fatal(1,"missing Linux device path");
+        $display("DRIVER_PASS sbi_cycles=%0d transfer_cycles=%0d pte=%0d commands=%0d",exit_cost,complete_at-submit_at,walk_reads,commands);
+      end
       $display("CPU23_BOOT guest=%d g_root_reads=%0d guest_faults=%0d sbi=%0d",guest,groots,$countones(g_fault),$countones(sbi));
       $display("SYSTEM_PASS tiles=%0d leader=%0d cycles=%0d records=%0d grants=%0d local=%0d remote=%0d forwards=%0d columns=%0d refresh=%0d walks=%0d placements=%0d",
                T,leader,cycle,total,grants,nearby,remote,fwd,columns,refresh,walks,$countones(loads));
@@ -200,6 +223,19 @@ module cpu23_system_tb #(parameter int T=4);
         $readmemh("kernel/entry.hex",rom);
         // GPA 0x80000000 -> SPA 0x80000000. A/D/U/X/W/R/V.
         rom['h802]=64'h200000df;
+      end
+      driver=$test$plusargs("DRIVER");
+      if(driver) begin
+        if(!guest || primary!=64'hffffffff800e0588 || rom['h5c0b1][31:0]!=32'he8da7175)
+          $fatal(1,"driver ABI");
+        $readmemh("kernel/driver.hex",overlay);
+        rom['h5c0b1][31:0]=overlay[0];
+        for(int i=0;i<16;i++) rom['h78000+i]={overlay[2*i+2],overlay[2*i+1]};
+        rom['h1000+35*4]=1;rom['h1001+35*4]=64'h800020000008000c;
+        rom['h1800]='h20004001;rom['h2000]='h20004401;
+        rom['h2200]='h200f40df; // single 4 KiB buffer, 803d0000
+        rom['h2400]='h81;rom['h2402]=64'h0000234500003402;
+        rom['h2403]=64'h200f4004;
       end
       for(int i=0;i<2097152;i++) ram[i>>19][i]=rom[i];
     end else begin

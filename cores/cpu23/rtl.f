@@ -86,3 +86,12 @@ rtl/cpu22_controllers.sv
 rtl/cpu22_migrate.sv
 rtl/cpu22_numa.sv
 rtl/cpu22_system.sv
+rtl/cpu23_context_cache.sv
+rtl/cpu23_invq.sv
+rtl/cpu23_iommu.sv
+rtl/cpu23_imsic.sv
+rtl/cpu23_aplic.sv
+rtl/cpu23_aia.sv
+rtl/cpu23_io_tile.sv
+rtl/cpu23_core.sv
+rtl/cpu23_system.sv

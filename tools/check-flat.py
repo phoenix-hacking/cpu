@@ -33,7 +33,7 @@ def check(n):
         require(all(s.suffix == '.sv' for s in sources), f"Unexpected input in {path}")
         lists[path.stem] = [str(s.relative_to(ROOT)) for s in sources]
         if path.stem == 'rtl':
-            require(all((s.parent == base / 'rtl' or (n in (15, 17, 18, 19, 22) and s.is_relative_to(base / 'rtl'))) for s in sources), f"Non-RTL input in {path}")
+            require(all((s.parent == base / 'rtl' or (n in (15, 17, 18, 19, 22, 23) and s.is_relative_to(base / 'rtl'))) for s in sources), f"Non-RTL input in {path}")
         if path.stem in ('rtl', 'fast', 'uvm'):
             top = tops[path.stem.upper()]
             require(sum(bool(re.search(rf'\bmodule\s+{top}\b', s.read_text())) for s in sources) == 1,
@@ -47,11 +47,17 @@ def check(n):
                     f"Invalid Wave 3 inputs in {path}")
             lists[tier] = [str(p.relative_to(ROOT)) for p in paths]
     require({'rtl', 'fast', 'uvm'} <= lists.keys(), f"Missing file lists for {base.name}")
-    if n in (15, 16, 17, 18, 19, 20, 21, 22):
+    if n in (15, 16, 17, 18, 19, 20, 21, 22, 23):
         # These builds use the file lists directly. Do not interpret the
         # preserved historical CPU15 reproduction archives as build inputs.
         for tier, paths in lists.items():
-            if n == 22:
+            if n == 23:
+                rtl = [p for p in paths if p.startswith("cores/cpu23/rtl/")]
+                require(rtl and [p for p in lists["rtl"] if p in rtl] == rtl,
+                        f"Unexpected or unordered CPU23 RTL subset {tier}")
+                if tier in ("uvm", "fast"):
+                    require(paths[:len(lists["io"])] == lists["io"], f"{tier} missing IOMMU RTL")
+            elif n == 22:
                 if tier in ('fast', 'uvm'):
                     require(paths[:len(lists['unit'])] == lists['unit'], f"{tier} missing exact NUMA fabric")
                 else:
@@ -70,6 +76,8 @@ def check(n):
                 for owner, role in re.findall(r'\b(cpu\d+)_(core|soc|smp)\b', text):
                     controller = (n == 22 and owner == 'cpu21' and role == 'core'
                                   and 'cores/cpu22/rtl/cpu21_core.sv' in paths)
+                    if n == 23 and role == 'core' and owner in ('cpu21', 'cpu22'):
+                        controller = f'cores/cpu23/rtl/{owner}_core.sv' in paths
                     require(owner == base.name or controller, f"Cross-stage top {owner} in {path}")
         print(f"{base.name}  {len(lists['rtl']):2} RTL files  {len(lists['uvm']):2} UVM build inputs")
         return
@@ -119,5 +127,5 @@ def check(n):
 
 
 if __name__ == '__main__':
-    for number in range(1, 23):
+    for number in range(1, 24):
         check(number)

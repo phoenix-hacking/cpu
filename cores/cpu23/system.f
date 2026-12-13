@@ -93,4 +93,5 @@ rtl/cpu23_imsic.sv
 rtl/cpu23_aplic.sv
 rtl/cpu23_aia.sv
 rtl/cpu23_io_tile.sv
+rtl/cpu23_core.sv
 rtl/cpu23_system.sv

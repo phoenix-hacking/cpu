@@ -12,12 +12,13 @@ module cpu23_io_tb;
   bit [63:0] mem[0:16383];
   int cycle,seed,issued,retired,stores,reads,disallowed,delay_cycles,latency,burst,first;
   bit [31:0] lfsr;
-  bit reused;
+  bit reused,fixed_latency;
+  int revoked,single_cycles,batched_cycles,old_latency[2];
   dma_t owner;
   cpu23_iommu dut(.*);
   always #5 clk=!clk;
   assign data=mem[address[16:3]];
-  assign ack=mem_valid && !hold_bus && (lfsr[2] || cycle%7==0);
+  assign ack=mem_valid && !hold_bus && (fixed_latency || lfsr[2] || cycle%7==0);
   always @(posedge clk) if(rst_n) begin
     cycle++;
     if(cycle>200000) $fatal(1,"no forward progress");
@@ -33,6 +34,7 @@ module cpu23_io_tb;
     end
     if(ack && !failed) begin
       if(address[63:17]!=0 || |address[2:0]) $fatal(1,"address %h",address);
+      if(address=='ha000 && reused) $fatal(1,"stale access after reuse");
       if(address=='ha000 && |mask) begin
         if(reused) $fatal(1,"stale DMA after fence");
         stores++;
@@ -70,6 +72,51 @@ module cpu23_io_tb;
   task automatic setup_queues();
     wr(16,'h402);wr(24,'h802);wr(40,'hc02);wr(72,3);wr(76,3);
     expect_reg(72,'h10003);expect_reg(76,'h10003);
+  endtask
+  // Carry a second, unaccepted request across each invalidation. The old
+  // owner is stalled either at its transfer or with a held response.
+  task automatic revoke(bit writing_old,hot,at_response);
+    int before_hits,begin_at,old_stores;
+    rst_n=0;tick();rst_n=1;tick();
+    reused=0;mem[4608+4]='h28df;mem[7168]=0;mem[5120]='h55;
+    setup_queues();dma='0;dma.did=1;dma.write=writing_old;dma.data='h55;
+    if(hot) send(0);
+    old_stores=stores;before_hits=io_hits;begin_at=cycle;
+    dma.data='h77;submit();
+    while(!(mem_valid && address=='ha000)) tick();
+    if(io_hits!=before_hits+int'(hot)) $fatal(1,"cache path");
+    old_latency[hot]+=cycle-begin_at;
+    if(at_response) begin while(!done) tick();end
+    else hold_bus=1;
+    mem[4608+4]=0;
+    command(0,'h81,0);command(1,64'hfeedbabe00003402,'h3800);
+    wr(36,2);dma.tag++;dma.data='h99;valid=1;
+    repeat(9) begin
+      tick();if(ready || (!at_response && (fences!=0 || mem[7168]!=0))) $fatal(1,"revoke order");
+    end
+    hold_bus=0;wait_head(2);
+    if(!done || response.cause!=0 || (!writing_old && response.data!='h55) ||
+       fences!=1 || mem[7168]!=64'hfeedbabe || stores!=old_stores+int'(writing_old) ||
+       mem[5120]!=(writing_old ? 'h77 : 'h55)) $fatal(1,"retired owner");
+    mem[5120]='hbeef;reused=1;collect(0);
+    while(!ready) tick();tick();valid=0;collect(writing_old ? 23 : 21);
+    if(mem[5120]!='hbeef || issued!=retired) $fatal(1,"new owner");
+    revoked++;
+  endtask
+  // Compare identical invalidation work with one or three IOFENCEs and
+  // fixed one-cycle memory service (same ring and no DMA producer).
+  task automatic batching(bit one_batch);
+    int start,tail;
+    rst_n=0;tick();rst_n=1;tick();setup_queues();tail=0;
+    start=cycle;
+    for(int i=0;i<3;i++) begin
+      command(tail++,1,0);
+      if(!one_batch || i==2) begin
+        command(tail++,'h3002,0);wr(36,64'(tail));wait_head(tail);
+      end
+    end
+    if(commands!=tail || fences!=(one_batch ? 1 : 3)) $fatal(1,"batch compare");
+    if(one_batch) batched_cycles=cycle-start;else single_cycles=cycle-start;
   endtask
   initial begin
     int old_count,old_writes,start;
@@ -143,6 +190,9 @@ module cpu23_io_tb;
     retired++;expect_reg(16,0);expect_reg(52,0);send(256);
     setup_queues();dma.pid=1;dma.did=2;send(0);
     if(response.data!='h1122 || issued!=retired || mem[5120]!='hbeef) $fatal(1,"restart");
+    for(int i=0;i<8;i++) revoke(i[0],i[1],i[2]);
+    fixed_latency=1;batching(0);batching(1);
+    $display("REVOCATION_PASS cases=%0d cold_cycles=%0d hot_cycles=%0d single=%0d batch=%0d",revoked,old_latency[0],old_latency[1],single_cycles,batched_cycles);
     $display("IO_PASS seed=%d issued=%0d retired_or_cancelled=%0d denied=%0d old_writes=%0d reads=%0d revoke_cycles=%0d batch_cycles=%0d dma_cycles=%0d",seed,issued,retired,disallowed,stores,reads,delay_cycles,burst,latency);
     $finish;
   end

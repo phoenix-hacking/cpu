@@ -43,6 +43,9 @@ if __name__ == '__main__':
     parser.add_argument('leader', type=int, choices=(0, 7))
     parser.add_argument('--vs',action='store_true')
     parser.add_argument('--trace',action='store_true')
+    parser.add_argument('--driver',action='store_true')
     args = parser.parse_args()
-    subprocess.run([OUT/'s4/sim', *flags(args.directory.resolve(), args.leader), *(['+VS'] if args.vs else []), *(['+TRACE'] if args.trace else [])], check=True, timeout=5400)
+    if args.driver and not args.vs:
+        parser.error('--driver requires --vs')
+    subprocess.run([OUT/'v4/sim', *flags(args.directory.resolve(), args.leader), *(['+VS'] if args.vs else []), *(['+DRIVER'] if args.driver else []), *(['+TRACE'] if args.trace else [])], check=True, timeout=5400)
     metadata(args.directory.resolve())

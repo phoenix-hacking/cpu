@@ -56,6 +56,11 @@ exit_vs:
   beq t1,t2,resume
   li t2,10
   bne t1,t2,fail
+  li t2,0x09000023
+  beq a7,t2,submit
+  li t2,0x10
+  bne a7,t2,fail
+  bnez a6,fail
   # SBI BASE get_spec_version. Leave a0/a1 ready for Linux on return.
   li a0,0
   li a1,2
@@ -64,6 +69,18 @@ resume:
   addi t0,t0,4
   csrw sepc,t0
   j enter
+submit:
+  # Experimental SBI call. The sole device queue has one fixed shared
+  # buffer. The device samples the physical doorbell on a coherent write.
+  bnez a6,fail
+  fence rw,rw
+  li t0,0x80014000
+  li t1,0x23
+  sd t1,0(t0)
+  fence rw,rw
+  li a0,0
+  li a1,0
+  j resume
 fail:
   wfi
   j fail

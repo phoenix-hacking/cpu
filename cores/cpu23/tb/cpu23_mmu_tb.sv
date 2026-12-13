@@ -10,6 +10,7 @@ module cpu23_mmu_tb #(parameter int N=8);
   logic [31:0] reads,hits,retries;
   cpu23_gstage_mmu #(.ENTRIES(N)) dut(.*);
   int seed,random_state,tests,ticks,successes,vs_faults,g_faults,implicit_faults,races;
+  int matrix,identity_cases,broken_vs,level_checks;
   int vs_depth,g_depth,break_vs,break_g,stall_at,at,walks;
   bit [7:0] vf,gf;
   bit [63:0] spa;
@@ -31,6 +32,7 @@ module cpu23_mmu_tb #(parameter int N=8);
       table_mem[(g_depth==0 ? 64'd0 : 64'h10000)+4096*l]=l==vs_depth ?
             ((leaf>>2)|64'(vf)) : branch_to(4096*(64'(l)+1));
     end
+    if(broken_vs!=0) table_mem[64'h10000+4096*broken_vs]=0;
     table_mem['h4008]=g_depth==1 ? (spa>>2)|64'(gf) : branch_to('h8000);
     table_mem['h8000]=g_depth==2 ? (spa>>2)|64'(gf) : branch_to('h9000);
     table_mem['h9000]=(spa>>2)|64'(gf);
@@ -86,7 +88,7 @@ module cpu23_mmu_tb #(parameter int N=8);
     bit vs_bad,g_bad;
     bit [63:0] expected;
     kind=request.execute ? 0 : request.store ? 2 : 1;
-    vs_bad=vs_depth!=0 && !permits(vf,0);
+    vs_bad=broken_vs!=0 || (vs_depth!=0 && !permits(vf,0));
     g_bad=g_depth!=0 && (!permits(gf,1) || break_g!=0);
     cause=break_vs!=0 ? 20 : vs_bad ? 12 : g_bad ? 20 : 0;
     if(cause!=0) cause+=kind==2 ? 3 : kind;
@@ -121,32 +123,43 @@ module cpu23_mmu_tb #(parameter int N=8);
       end
     for(int v=0;v<=3;v++) for(int g=0;g<=3;g++) for(int k=0;k<3;k++) for(int u=0;u<2;u++)
       for(int b=0;b<=(v!=0 ? 1 : 0);b++) for(int c=0;c<=(g!=0 ? 1 : 0);c++)
-        if(bins_hit[v][g][k][u][b][c]==0) $fatal(1,"missing matrix cross");
+        begin
+          if(bins_hit[v][g][k][u][b][c]==0) $fatal(1,"missing matrix cross");
+          matrix++;
+        end
     request='0;vf=8'hff;gf=8'hdf;vs_depth=3;g_depth=3;
-    for(int k=0;k<3;k++) for(int l=1;l<=3;l++) for(int stage=0;stage<2;stage++) begin
+    for(int k=0;k<3;k++) for(int l=1;l<=3;l++) for(int stage=0;stage<3;stage++) begin
       invalidate();request.store=k==2;request.execute=k==0;
-      break_vs=stage==0 ? l : 0;break_g=stage==1 ? l : 0;
+      break_vs=stage==0 ? l : 0;break_g=stage==1 ? l : 0;broken_vs=stage==2 ? l : 0;
       configure_walk();run();check_access();
-      if(stage==1 && int'(result.level)!=3-l) $fatal(1,"G level");
+      if(int'(result.level)!=(stage==0 ? 0 : 3-l)) $fatal(1,"fault level");
+      level_checks++;
     end
-    break_vs=0;break_g=0;request.store=0;request.execute=0;
+    break_vs=0;break_g=0;broken_vs=0;request.store=0;request.execute=0;
     for(stall_at=0;stall_at<3;stall_at++) for(int j=1;j<=15;j++) begin
       spa=64'h80000000;invalidate();configure_walk();run(j);check_access();
       run();check_access();if(!result.hit) $fatal(1,"lost fill");
     end
-    for(int which=0;which<2;which++) begin
-      spa=64'h80000000;invalidate();configure_walk();run();check_access();
-      if(which==0) request.hgatp[44]=1;else request.vsatp[45]=1;
+    for(int which=0;which<2;which++) for(int glob=0;glob<2;glob++)
+    for(int wrap=0;wrap<2;wrap++) begin
+      vf=glob==1 ? 8'hff : 8'hdf;
+      spa=64'h80000000;invalidate();configure_walk();request.va=0;
+      request.hgatp[57:44]=wrap!=0 ? '1 : '0;request.vsatp[59:44]=wrap!=0 ? '1 : '0;
+      run();check_access();run();check_access();if(!result.hit) $fatal(1,"cold identity");
+      if(which==0) request.hgatp[57:44]++;
+      else request.vsatp[59:44]++;
       spa=64'hc0000000;tables();run();check_access();if(result.hit) $fatal(1,"identity");
-      invalidate();request.hgatp[44]=0;request.vsatp[45]=0;
+      invalidate();request.hgatp[57:44]=wrap!=0 ? '1 : '0;request.vsatp[59:44]=wrap!=0 ? '1 : '0;
       run();check_access();if(result.hit) $fatal(1,"reuse");
+      identity_cases++;
     end
+    vf=8'hff;
     invalidate();valid=1;tick();valid=0;while(!issue)tick();
     accepted=1;tick();accepted=0;rst_n=0;tick();rst_n=1;tick();
     if(!ready || done || issue || receive_pte) $fatal(1,"reset owner");
     invalidate();configure_walk();walks=ticks;
     for(int n=0;n<64;n++) begin request.va[14:12]=3'(n);table_mem[64'h13000+8*(64'(n)%8)]=64'h100000ff;run();end
-    $display("MMU_PASS entries=%0d tests=%0d matrix=294 ok=%0d vs=%0d g=%0d implicit=%0d fence_cases=%0d sweep_cycles=%0d hits=%0d reads=%0d",N,tests,successes,vs_faults,g_faults,implicit_faults,races,ticks-walks,hits,reads);
+    $display("MMU_PASS entries=%0d tests=%0d matrix=%0d levels=%0d identities=%0d ok=%0d vs=%0d g=%0d implicit=%0d fence_cases=%0d sweep_cycles=%0d hits=%0d reads=%0d",N,tests,matrix,level_checks,identity_cases,successes,vs_faults,g_faults,implicit_faults,races,ticks-walks,hits,reads);
     $finish;
   end
 endmodule

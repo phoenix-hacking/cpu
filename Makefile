@@ -102,6 +102,10 @@ help:
 	@echo 'make wave3 CPU=21      Run the coherent mesh, live traffic, proofs and early Linux gate (set GUEST)'
 	@echo 'make wave3-check CPU=21  Check archived CPU21 evidence without rebuilding'
 	@echo 'make report CPU=21     Verify archived CPU21 graduation'
+	@echo 'make test CPU=23       Nested MMU, trap, AIA, queue and DMA pressure checks'
+	@echo 'make wave2 CPU=23      Add native UVM, mutants and bounded SAT'
+	@echo 'make wave3 CPU=23      Run SMP, migration, Linux host, VS guest and coherent DMA'
+	@echo 'make report CPU=23     Validate CPU23 evidence and show open gates'
 	@echo 'make wave1 CPU=22      Four-domain NUMA, hashed homes and broadcast control'
 	@echo 'make wave2 CPU=22      Add reference topology, UVM, inherited tests, mutations and SAT'
 	@echo 'make wave3 CPU=22      Run 128 harts, live page relocation and two Linux leaders'
@@ -236,6 +240,22 @@ uvm-regress: uvm
 kernel-sweep: guard
 	$(CPU19_MAKE) kernel-sweep LINUX_TAR='$(if $(LINUX_TAR),$(abspath $(LINUX_TAR)))'
 wave1-check wave2-check wave3-check report: graduation
+else ifeq ($(CPU_NUMBER),23)
+.PHONY: mmu io aia trap pressure device images litmus formal inherit wave1 wave2 wave3 kernel scale migrate
+guard:
+	@test -s cores/cpu23/rtl.f
+CPU23_MAKE = $(MAKE) -C cores/cpu23 VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' JOBS=$(JOBS)
+test lint mmu io aia trap pressure device images litmus uvm rtl-mutation formal inherit wave1 wave2 scale migrate: guard
+	$(CPU23_MAKE) $@
+wave3 kernel regress: guard
+	$(CPU23_MAKE) $@ LINUX_TAR='$(if $(LINUX_TAR),$(abspath $(LINUX_TAR)))' GUEST_DIR='$(if $(GUEST_DIR),$(abspath $(GUEST_DIR)))'
+unit-test boundary: test
+system: device scale migrate
+fast-regress: wave1
+uvm-regress: uvm
+report: guard
+	$(CPU23_MAKE) report
+	python3 tools/coverage-audit.py --cpu 23 --validate-evidence
 else ifeq ($(CPU_NUMBER),22)
 .PHONY: wave1 wave2 wave3 wave1-check wave2-check wave3-check system kernel scale migrate formal g001 replay images litmus inherit
 guard:
@@ -421,10 +441,10 @@ plan:
 	  test '$(CPU)' -ge 1 && test '$(CPU)' -le 28 || exit 2; \
 	  num=$$(echo '$(CPU)' | sed 's/^0*//'); core=$$(printf 'cpu%02d' "$$num"); cat "cores/$$core/verification.md"
 .PHONY: isolated-uvm isolated-fullcore-uvm
-ifeq ($(CPU_NUMBER),22)
+ifneq ($(filter 22 23,$(CPU_NUMBER)),)
 isolated-uvm: flat-check
 	@set -eu; d=$$(mktemp -d); trap 'rm -rf "$$d"' EXIT; \
-	  (cd cores/cpu22 && tar cf - --exclude=obj_dir .) | tar xf - -C "$$d"; \
+	  (cd cores/$(CORE) && tar cf - --exclude=obj_dir .) | tar xf - -C "$$d"; \
 	  $(MAKE) -C "$$d" uvm VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' JOBS=$(JOBS)
 else ifeq ($(CPU_NUMBER),21)
 isolated-uvm: flat-check
@@ -448,7 +468,7 @@ flat-check:
 	python3 tools/check-flat.py
 	python3 tools/test-portability.py
 
-ifeq ($(filter 15 16 17 18 19 20 21 22,$(CPU_NUMBER)),)
+ifeq ($(filter 15 16 17 18 19 20 21 22 23,$(CPU_NUMBER)),)
 boundary hardware-boundary: guard
 	python3 tools/boundary.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)' --jobs $(JOBS) $(if $(filter hardware-boundary,$@),--hardware)
 
@@ -484,7 +504,7 @@ endif
 hardware-check: guard
 	python3 tools/rtl-hardware.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)'
 
-ifneq ($(filter 15 16 17 18 19 20 21 22,$(CPU_NUMBER)),)
+ifneq ($(filter 15 16 17 18 19 20 21 22 23,$(CPU_NUMBER)),)
 regress: hardware-check
 else
 regress: boundary hardware-check
@@ -541,6 +561,11 @@ qualification:
 	python3 tools/test-cpu14-inherited-publish.py
 	python3 tools/finish-cpu14.py --write --bind
 	$(MAKE) graduation CPU=14
+else ifeq ($(CPU_NUMBER),23)
+graduation: report
+	python3 tools/coverage-audit.py --cpu 23 --require-closed
+qualification: regress
+	$(MAKE) graduation CPU=23
 else ifeq ($(CPU_NUMBER),22)
 graduation: guard
 	python3 tools/coverage-audit.py --cpu 22 --require-closed

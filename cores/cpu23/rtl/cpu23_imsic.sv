@@ -22,6 +22,8 @@ module cpu23_imsic(
       'hc0:value_o=enabled;
       default:value_o=0;
     endcase
+  end
+  always_comb begin
     next_pending=(write_i && select_i=='h80) ? value_i : pending;
     if(claim_i) next_pending[top_id]=0;
     next_pending=(next_pending | posts) & ~64'd1;

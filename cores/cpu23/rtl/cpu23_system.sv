@@ -35,16 +35,13 @@ module cpu23_system #(parameter int T=64,parameter bit HASH=0)(
   cpu23_aia aia(.clk,.rst_n,.pins,.aw,.addr,.av,.ar,.file_id,.sel,.wr,.claim,
       .value,.readback,.topei,.rebind,.owner,.epoch,.msi,.dest,.did,.version,.identity,.rejected,.irq);
   for(genvar i=0;i<T;i++) begin: interrupts
-    always_comb begin
-      routed[i]=irq_i[i];
-      if(i<2) begin
-        for(int j=0;j<2;j++) begin
-          routed[i][12*j+9]|=irq[8*i+4*j];
-          if(guest_file[2*i+j]!=0)
-            routed[i][12*j+10]|=irq[8*i+4*j+int'(guest_file[2*i+j])];
-        end
+    if(i<2) begin: aia_harts
+      for(genvar j=0;j<2;j++) begin: hart
+        cpu23_core route(.sources(irq_i[i][12*j+:12]),.files(irq[8*i+4*j+:4]),
+          .guest(guest_file[2*i+j]),.iommu(i==0 && j==0 && io_irq),.routed(routed[i][12*j+:12]));
       end
-      if(i==0) routed[i][9]|=io_irq;
+    end else begin: external_only
+      assign routed[i]=irq_i[i];
     end
   end
   // Keep normal requests enabled while previously dispatched operations

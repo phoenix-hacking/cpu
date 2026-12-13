@@ -194,7 +194,7 @@ boundary:
 	$(STAGE_MAKE) matrix
 endif
 else ifeq ($(CPU_NUMBER),20)
-.PHONY: wave1 wave2 wave1-check wave2-check system wave3 wave3-check kernel-sweep walk-mutation
+.PHONY: wave1 wave2 wave1-check wave2-check system wave3 wave3-check kernel-sweep walk-mutation g001 mesh-kernel tag-mutation claim-test full-uvm retrain-proof
 guard:
 	@test -s cores/cpu20/rtl.f
 CPU20_MAKE = $(MAKE) -C cores/cpu20 VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' JOBS=$(JOBS)
@@ -206,13 +206,15 @@ wave3 walk-mutation: guard
 	$(CPU20_MAKE) -f verification/wave3/tests.mk $@
 kernel-sweep: guard
 	$(CPU20_MAKE) -f verification/wave3/tests.mk $@ LINUX_TAR='$(if $(LINUX_TAR),$(abspath $(LINUX_TAR)))' GUEST_DIR='$(if $(GUEST_DIR),$(abspath $(GUEST_DIR)))'
+g001 tag-mutation claim-test full-uvm retrain-proof: guard
+	$(CPU20_MAKE) -f graduation/tests.mk $@
+mesh-kernel: guard
+	$(CPU20_MAKE) -f graduation/tests.mk $@ LINUX_TAR='$(if $(LINUX_TAR),$(abspath $(LINUX_TAR)))' GUEST_DIR='$(if $(GUEST_DIR),$(abspath $(GUEST_DIR)))'
 regress: guard
 	$(CPU20_MAKE) wave2
 	$(CPU20_MAKE) -f verification/wave3/tests.mk wave3
-wave1-check wave2-check wave3-check report: guard
-	$(CPU20_MAKE) check
-	$(CPU20_MAKE) -f verification/wave3/tests.mk wave3-check
-	python3 tools/coverage-audit.py --cpu 20 --validate-evidence
+	$(CPU20_MAKE) -f graduation/tests.mk g001
+wave1-check wave2-check wave3-check report: graduation
 else ifeq ($(CPU_NUMBER),19)
 .PHONY: wave1 wave2 wave3 wave1-check wave2-check wave3-check system kernel-sweep retrain-proof
 guard:
@@ -482,6 +484,17 @@ qualification:
 	python3 tools/test-cpu14-inherited-publish.py
 	python3 tools/finish-cpu14.py --write --bind
 	$(MAKE) graduation CPU=14
+else ifeq ($(CPU_NUMBER),20)
+graduation: guard
+	python3 tools/coverage-audit.py --cpu 20 --require-closed
+
+qualification: guard
+	@test -f '$(LINUX_TAR)' || { echo 'Supply LINUX_TAR=/path/linux-6.12.60.tar.xz' >&2; exit 2; }
+	$(MAKE) regress CPU=20 JOBS=$(JOBS)
+	$(MAKE) kernel-sweep CPU=20 JOBS=$(JOBS) GUEST_DIR=
+	$(MAKE) mesh-kernel CPU=20 JOBS=$(JOBS) GUEST_DIR=
+	cd cores/cpu20 && python3 graduation/verify.py prior
+	$(MAKE) graduation CPU=20
 else ifeq ($(CPU_NUMBER),19)
 graduation: guard
 	python3 tools/coverage-audit.py --cpu 19 --require-closed

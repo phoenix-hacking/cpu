@@ -2,9 +2,22 @@
 
 Built on CPU19 commit `18e5cdc`, the first two waves cover the four-way bank and the 32-hart physical-memory profile. The [local contract](contract.md) defines the timing model, counters and excluded platform features. [Recorded results](verification/results.json) contain the simulator summaries, coverage counts, first mutation failures and hashes of the sources and replay scripts.
 
+## G001 on the CPU19 mesh
+
+**13 of 13 requirements checked.** The [graduation record](graduation/results.json) adds 2,636 cells to the prior 212 and 417. The [measurement guide](graduation/README.md) defines each workload and shows the fixed-capacity comparison, PMU accounting, remapping trace, retraining assumptions and commands. CPU20 matched the pinned CPU19 pressure tests, retraining results, controller proof and all 13 fixed-work traffic runs.
+
+| Leader | Primary entry | Last secondary entry | Drain cycle | Retirement records | Grants | PTE reads | Packets |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 82,844 | 172,393 | 702,694 | 176,992 | 91,493 | 41,158 | 290,527 |
+| 31 | 71,568 | 100,936 | 232,821 | 100,769 | 41,574 | 9,912 | 136,874 |
+
+Each run reached `start_kernel` on the leader and `smp_callin` on 31 secondaries. All 32 harts took their expected relocation faults, executed the vector probe and parked. The leader checked 128 output values per run. The guest stops before scheduling or user space. These were live simulations of CPU20 using the same pinned, instrumented Linux 6.12.60 image as CPU19.
+
+[Full-bank UVM](graduation/tb/cpu20_full_uvm.sv) checked 5,120 accesses under each policy, including 256 stores with subsequent readback per policy. The 80 native policy and coverage combinations had 32 samples each. [Eight focused tests](graduation/tb/cpu20_claim_tb.sv) verify that a blocked home cannot consume a speculative slot on an unaccepted address. Two temporary RTL edits triggered the designated full-tag and premature-claim assertions. The checker also rejected 25 damaged graduation records.
+
 ## Wave 3 results
 
-The [Wave 3 record](verification/wave3/results.json) covers 417 named cells in addition to the 212 earlier cells. All 12 stage scenarios have checks for the [defined profiles](contract.md). **G001 remains open.** Linux executes on one SMT2 tile with unified RAM. Machine-mode software executes across the full 4×4 mesh. Neither test demonstrates a 32-hart Linux boot.
+The [Wave 3 record](verification/wave3/results.json) covers 417 named cells in addition to the 212 earlier cells. All 12 stage scenarios have checks for the [defined profiles](contract.md). This earlier record covers a single SMT2 tile running Linux and the compact 4×4 mesh running machine-mode code. The later graduation record above supersedes the historical open status.
 
 | Test | Observed result |
 |---|---|
@@ -82,12 +95,12 @@ The [negative suite](verification/mutations.py) builds separate copies with one 
 
 ## Hardware checks
 
-The integrated design passed Verilator lint with `SYNTHESIS` defined. From the root, `make hardware-check CPU=20` checks the bank, home and processor, then elaborates the whole system hierarchically. The 87 RTL files contained 515 statically bounded loops. This check does not measure timing or physical area.
+The integrated design passed Verilator lint with `SYNTHESIS` defined. From the root, `make hardware-check CPU=20` checks the bank, home and processor, then elaborates the whole system hierarchically. The compact profile contains 87 files and 515 statically bounded loops. The full platform passes the additional hardware check with 89 files and 523 bounded loops. This check does not measure timing or physical area.
 
 ## Reproduction
 
 Use Verilator 5.054 and Accellera UVM 2020.3.2 from the repository bootstrap. The UVM compile uses one job to limit peak memory. Run `make wave1 CPU=20` or `make wave2 CPU=20` from the root. Fresh results go to the stage's ignored build directory. `make report CPU=20` checks the preserved record against current source hashes, reconstructs coverage, exercises archive rejection tests and audits the original requirements.
 
-Run `make wave3 CPU=20 JOBS=2` for fresh directed workloads, live remapping, warm restarts and the generation mutation. It checks the preserved kernel evidence. To regenerate that part, use `make kernel-sweep CPU=20 LINUX_TAR=/absolute/path/linux-6.12.60.tar.xz` or point `GUEST_DIR` at a matching packed guest build. The [build script](verification/wave3/kernel/build.sh) checks the tarball hash and creates a disposable source tree. The reference build used riscv64-linux-gnu GCC 14.2.0, GNU ld 2.44 and DTC 1.7.2. The checker pins the image, configuration, DTB, packed memory and symbols. `make regress CPU=20` combines hardware checks, Wave 2 and Wave 3.
+Run `make wave3 CPU=20 JOBS=2` for fresh directed workloads, live remapping, warm restarts and the generation mutation. It checks the preserved kernel evidence. To regenerate that part, use `make kernel-sweep CPU=20 LINUX_TAR=/absolute/path/linux-6.12.60.tar.xz` or point `GUEST_DIR` at a matching packed guest build. The [build script](verification/wave3/kernel/build.sh) checks the tarball hash and creates a disposable source tree. The reference build used riscv64-linux-gnu GCC 14.2.0, GNU ld 2.44 and DTC 1.7.2. The checker pins the image, configuration, DTB, packed memory and symbols. `make regress CPU=20` combines hardware checks, Wave 2, Wave 3 and the G001 tests with archived kernel evidence.
 
-Remaining G001 work includes the inherited CPU19 saturation, link recovery and synthetic traffic obligations, integrated mesh translation under mixed-address-space workloads, and the broader performance and verification gates. The full-platform, formal, physical timing and ISA-certification claims remain open.
+For live 32-hart kernel tests and full qualification see [the reproduction guide](graduation/README.md). The finite results do not certify arbitrary Linux images, unbounded protocol progress, physical timing, CDC/RDC or complete ISA behavior.

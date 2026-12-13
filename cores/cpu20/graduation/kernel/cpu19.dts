@@ -1,0 +1,533 @@
+/dts-v1/;
+/ {
+	#address-cells = <2>;
+	#size-cells = <2>;
+	model = "CPU19 early kernel test";
+	compatible = "lab,cpu19";
+	chosen { bootargs = "no4lvl no5lvl"; };
+	memory@80000000 {
+		device_type = "memory";
+		reg = <0 0x80000000 0 0x01000000>;
+	};
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		timebase-frequency = <10000000>;
+		h0: cpu@0 {
+			device_type = "cpu";
+			reg = <0>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h1: cpu@1 {
+			device_type = "cpu";
+			reg = <1>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h2: cpu@2 {
+			device_type = "cpu";
+			reg = <2>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h3: cpu@3 {
+			device_type = "cpu";
+			reg = <3>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h4: cpu@4 {
+			device_type = "cpu";
+			reg = <4>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h5: cpu@5 {
+			device_type = "cpu";
+			reg = <5>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h6: cpu@6 {
+			device_type = "cpu";
+			reg = <6>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h7: cpu@7 {
+			device_type = "cpu";
+			reg = <7>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h8: cpu@8 {
+			device_type = "cpu";
+			reg = <8>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h9: cpu@9 {
+			device_type = "cpu";
+			reg = <9>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h10: cpu@a {
+			device_type = "cpu";
+			reg = <10>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h11: cpu@b {
+			device_type = "cpu";
+			reg = <11>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h12: cpu@c {
+			device_type = "cpu";
+			reg = <12>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h13: cpu@d {
+			device_type = "cpu";
+			reg = <13>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h14: cpu@e {
+			device_type = "cpu";
+			reg = <14>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h15: cpu@f {
+			device_type = "cpu";
+			reg = <15>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h16: cpu@10 {
+			device_type = "cpu";
+			reg = <16>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h17: cpu@11 {
+			device_type = "cpu";
+			reg = <17>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h18: cpu@12 {
+			device_type = "cpu";
+			reg = <18>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h19: cpu@13 {
+			device_type = "cpu";
+			reg = <19>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h20: cpu@14 {
+			device_type = "cpu";
+			reg = <20>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h21: cpu@15 {
+			device_type = "cpu";
+			reg = <21>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h22: cpu@16 {
+			device_type = "cpu";
+			reg = <22>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h23: cpu@17 {
+			device_type = "cpu";
+			reg = <23>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h24: cpu@18 {
+			device_type = "cpu";
+			reg = <24>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h25: cpu@19 {
+			device_type = "cpu";
+			reg = <25>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h26: cpu@1a {
+			device_type = "cpu";
+			reg = <26>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h27: cpu@1b {
+			device_type = "cpu";
+			reg = <27>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h28: cpu@1c {
+			device_type = "cpu";
+			reg = <28>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h29: cpu@1d {
+			device_type = "cpu";
+			reg = <29>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h30: cpu@1e {
+			device_type = "cpu";
+			reg = <30>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		h31: cpu@1f {
+			device_type = "cpu";
+			reg = <31>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		cpu-map {
+			cluster0 {
+				core0 {
+					thread0 { cpu = <&h0>; };
+					thread1 { cpu = <&h1>; };
+				};
+				core1 {
+					thread0 { cpu = <&h2>; };
+					thread1 { cpu = <&h3>; };
+				};
+				core2 {
+					thread0 { cpu = <&h4>; };
+					thread1 { cpu = <&h5>; };
+				};
+				core3 {
+					thread0 { cpu = <&h6>; };
+					thread1 { cpu = <&h7>; };
+				};
+				core4 {
+					thread0 { cpu = <&h8>; };
+					thread1 { cpu = <&h9>; };
+				};
+				core5 {
+					thread0 { cpu = <&h10>; };
+					thread1 { cpu = <&h11>; };
+				};
+				core6 {
+					thread0 { cpu = <&h12>; };
+					thread1 { cpu = <&h13>; };
+				};
+				core7 {
+					thread0 { cpu = <&h14>; };
+					thread1 { cpu = <&h15>; };
+				};
+				core8 {
+					thread0 { cpu = <&h16>; };
+					thread1 { cpu = <&h17>; };
+				};
+				core9 {
+					thread0 { cpu = <&h18>; };
+					thread1 { cpu = <&h19>; };
+				};
+				core10 {
+					thread0 { cpu = <&h20>; };
+					thread1 { cpu = <&h21>; };
+				};
+				core11 {
+					thread0 { cpu = <&h22>; };
+					thread1 { cpu = <&h23>; };
+				};
+				core12 {
+					thread0 { cpu = <&h24>; };
+					thread1 { cpu = <&h25>; };
+				};
+				core13 {
+					thread0 { cpu = <&h26>; };
+					thread1 { cpu = <&h27>; };
+				};
+				core14 {
+					thread0 { cpu = <&h28>; };
+					thread1 { cpu = <&h29>; };
+				};
+				core15 {
+					thread0 { cpu = <&h30>; };
+					thread1 { cpu = <&h31>; };
+				};
+			};
+		};
+	};
+};

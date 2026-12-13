@@ -211,6 +211,7 @@ module cpu17_service #(parameter int VLEN=256, LANES=2, WIDTH=2,parameter logic[
   always_comb begin
     mmu_request='0;mmu_request.kind=MEM_READ;
     mmu_request.addr=vm_i.address;mmu_request.size=3;
+    mmu_request.amo=31; // PTE marker on a non-atomic read for the routed home.
   end
   cpu05_pmp protection(.cfg_i(csr_state_o.pmpcfg),.addr_i(csr_state_o.pmpaddr),.privilege_i(effective_privilege),
     .address_i(translated_pa),.bytes_i(access_bytes),.write_i(store_q),.execute_i(access_execute),.allow_o(pmp_allow));

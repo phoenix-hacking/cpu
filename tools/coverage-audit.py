@@ -150,6 +150,10 @@ def audit(cpu: int, strict_evidence: bool) -> dict:
 
 
 def check_bin_closure(cpu: int) -> None:
+    if cpu == 25:
+        subprocess.run(["make", "--no-print-directory", "report", "CPU=22"], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "verification/report.py"], cwd=ROOT/"cores/cpu25", check=True)
+        return
     if cpu == 22:
         subprocess.run(["make", "--no-print-directory", "report", "CPU=21"], cwd=ROOT, check=True)
         subprocess.run([sys.executable, "verification/report.py"], cwd=ROOT/"cores/cpu22", check=True)

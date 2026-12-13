@@ -1,6 +1,8 @@
 # CPU25 verification plan
 
-**Status: planned requirements and scenarios. No CPU25 DUT, executable stage suite, coverage result, or proof is claimed by this document.** Inherit every applicable CPU01–CPU24 suite; a changed implementation must re-establish the same contract. Unsupported configuration features are excluded explicitly in the manifest, never silently counted as passes.
+The [executed profile](validation.md) covers the 12 stage scenarios and G001 for the parallel CPU22 baseline. The [contract](contract.md) defines the retained reset state, finite replay bounds and limited device mapping. The original cumulative requirements below remain applicable when CPU23 and CPU24 join the branch. Their guest and accelerator suites are outside this independent run.
+
+The [measured record](verification/results.json) separates the current scenarios from inherited CPU22 checks. The [auditor](verification/report.py) rebuilds the measurement map and exercises omission controls. See [build instructions](wave-plan.md) for seeds and a live replay.
 
 ## Environment and observation
 

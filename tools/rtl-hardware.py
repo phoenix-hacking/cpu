@@ -86,27 +86,38 @@ def mesh_system(stage, verilator, large=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--cpu', required=True, type=int, choices=range(1, 23))
+    parser.add_argument('--cpu', required=True, type=int, choices=(*range(1, 23), 25))
     parser.add_argument('--verilator', default='verilator')
     opts = parser.parse_args()
     stage = ROOT / 'cores' / f'cpu{opts.cpu:02}'
     top = re.search(r'^RTL_TOP := (\w+)', (stage / 'tops.mk').read_text(), re.M)[1]
     command = [opts.verilator, '-DSYNTHESIS', '-f', 'rtl.f']
-    if opts.cpu in (15, 17, 18, 19, 22):
+    if opts.cpu in (15, 17, 18, 19, 22, 25):
         command += ['--unroll-count', '4']
     text = subprocess.check_output([*command, '-E', '-P'], cwd=stage, text=True)
-    loops = check(text)
-    if opts.cpu == 22:
+    if opts.cpu == 25:
+        # Specialize the single CRC function at its two constant sizes
+        # for loop checking only. Elaborate the original HDL below.
+        calls = re.findall(r'\bcrc16\s*\((.*)', text)
+        sizes = [c.rsplit(',', 1)[-1].split(')')[0].strip() for c in calls[1:]]
+        if (len(calls) != 5 or sorted(sizes) != ['40', '40', 'BITS-16', 'BITS-16']
+                or text.count('for(int i=size-1;') != 1):
+            raise ValueError('Review CPU25 CRC bounds and call sites')
+        for start in ['39', 'BITS-17']:
+            loops = check(text.replace('for(int i=size-1;', 'for(int i='+start+';'))
+    else:
+        loops = check(text)
+    if opts.cpu in (22, 25):
         flags = ['-Wall', '-Wno-UNUSEDSIGNAL', '-Wno-UNUSEDPARAM']
         subprocess.run([opts.verilator, '-DSYNTHESIS', '--lint-only', *flags,
-                        '-f', 'unit.f', '--top-module', 'cpu22_numa'], cwd=stage, check=True)
+                        '-f', 'unit.f', '--top-module', f'cpu{opts.cpu}_numa'], cwd=stage, check=True)
         (stage / 'obj_dir').mkdir(exist_ok=True)
         env = os.environ.copy()
         env['MAKEFILES'] = (env.get('MAKEFILES', '') + ' ' + str(stage/'verification/hierarchy.mk')).strip()
         with tempfile.TemporaryDirectory(dir=stage / 'obj_dir') as tmp:
             subprocess.run([*command, *flags, '--cc', '--hierarchical', '--top-module', top,
                             '--Mdir', str(Path(tmp).relative_to(stage))], cwd=stage, env=env, check=True)
-        print(f'PASS CPU22 integrated 64-tile hardware view, {loops} bounded loops, top {top}')
+        print(f'PASS CPU{opts.cpu} integrated 64-tile hardware view, {loops} bounded loops, top {top}')
         return
     # Checker-only taps become unused when assertions are compiled out.
     subprocess.run([*command, '--lint-only', '-Wall', '-Wno-UNUSEDSIGNAL', '-Wno-UNUSEDPARAM',

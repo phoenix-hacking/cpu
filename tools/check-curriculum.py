@@ -27,8 +27,20 @@ for r in records:
         if not Path(r[field]).is_relative_to(owner):
             errors.append(f"{r['id']}: {field} must stay inside its own CPU folder")
     if r["rtl_status"] == "implemented":
-        for relative in (f"rtl/{r['id']}_core.sv", f"tb/{r['id']}_tb.sv",
-                         "Makefile"):
+        if "rtl_top_source" in r:
+            # A system stage can retain the prior local processor unchanged.
+            # Validate the named system top and its membership in rtl.f.
+            rtl_source = Path(r["rtl_top_source"])
+            rtl_top = r["rtl_top"]
+            if (not rtl_source.is_relative_to(owner / "rtl") or ".." in rtl_source.parts or
+                    not (root / rtl_source).is_file() or
+                    str(rtl_source.relative_to(owner)) not in (root / owner / "rtl.f").read_text().splitlines() or
+                    not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", rtl_top) or
+                    not re.search(r"\bmodule\s+" + re.escape(rtl_top) + r"\b", (root / rtl_source).read_text())):
+                errors.append(f"{r['id']}: invalid local RTL system top")
+        elif not (root / owner / f"rtl/{r['id']}_core.sv").is_file():
+            errors.append(f"{r['id']}: missing local core implementation")
+        for relative in (f"tb/{r['id']}_tb.sv", "Makefile"):
             if not (root / owner / relative).is_file():
                 errors.append(f"{r['id']}: missing CPU-local implementation file {relative}")
         # A stage may retain an earlier top while qualifying a named later

@@ -33,7 +33,7 @@ def check(n):
         require(all(s.suffix == '.sv' for s in sources), f"Unexpected input in {path}")
         lists[path.stem] = [str(s.relative_to(ROOT)) for s in sources]
         if path.stem == 'rtl':
-            require(all((s.parent == base / 'rtl' or (n in (15, 17, 18, 19, 22) and s.is_relative_to(base / 'rtl'))) for s in sources), f"Non-RTL input in {path}")
+            require(all((s.parent == base / 'rtl' or (n in (15, 17, 18, 19, 22, 25) and s.is_relative_to(base / 'rtl'))) for s in sources), f"Non-RTL input in {path}")
         if path.stem in ('rtl', 'fast', 'uvm'):
             top = tops[path.stem.upper()]
             require(sum(bool(re.search(rf'\bmodule\s+{top}\b', s.read_text())) for s in sources) == 1,
@@ -47,17 +47,17 @@ def check(n):
                     f"Invalid Wave 3 inputs in {path}")
             lists[tier] = [str(p.relative_to(ROOT)) for p in paths]
     require({'rtl', 'fast', 'uvm'} <= lists.keys(), f"Missing file lists for {base.name}")
-    if n in (15, 16, 17, 18, 19, 20, 21, 22):
+    if n in (15, 16, 17, 18, 19, 20, 21, 22, 25):
         # These builds use the file lists directly. Do not interpret the
         # preserved historical CPU15 reproduction archives as build inputs.
         for tier, paths in lists.items():
-            if n == 22:
+            if n in (22, 25):
                 if tier in ('fast', 'uvm'):
                     require(paths[:len(lists['unit'])] == lists['unit'], f"{tier} missing exact NUMA fabric")
                 else:
                     require(tier in ('cpu', 'dram', 'unit', 'rtl') and
                             [p for p in lists['rtl'] if p in paths] == paths,
-                            f"Unexpected or unordered CPU22 RTL subset {tier}")
+                            f"Unexpected or unordered {base.name} RTL subset {tier}")
             elif n == 21 and tier == "policy":
                 require(paths[:3] == [lists['rtl'][i] for i in (0, 2, 3)], "wrong CPU21 scheduler inputs")
             elif paths[:len(lists['rtl'])] != lists['rtl']:
@@ -68,9 +68,11 @@ def check(n):
                     if target != 'uvm_macros.svh':
                         local(base, target)
                 for owner, role in re.findall(r'\b(cpu\d+)_(core|soc|smp)\b', text):
-                    controller = (n == 22 and owner == 'cpu21' and role == 'core'
-                                  and 'cores/cpu22/rtl/cpu21_core.sv' in paths)
-                    require(owner == base.name or controller, f"Cross-stage top {owner} in {path}")
+                    controller = (n in (22, 25) and owner == 'cpu21' and role == 'core'
+                                  and f'cores/{base.name}/rtl/cpu21_core.sv' in paths)
+                    scalar = (n == 25 and owner == 'cpu22' and role == 'core'
+                              and 'cores/cpu25/rtl/cpu22_core.sv' in paths)
+                    require(owner == base.name or controller or scalar, f"Cross-stage top {owner} in {path}")
         print(f"{base.name}  {len(lists['rtl']):2} RTL files  {len(lists['uvm']):2} UVM build inputs")
         return
     compatibility = ('verification/inherited/adapters', 'verification/inherited/width')
@@ -119,5 +121,5 @@ def check(n):
 
 
 if __name__ == '__main__':
-    for number in range(1, 23):
+    for number in (*range(1, 23), 25):
         check(number)

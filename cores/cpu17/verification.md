@@ -1,10 +1,10 @@
 # CPU17 verification plan
 
-**Wave 3 adds V007, V010 and V011 and rechecks the previous nine scenarios.** The [supported profile](contract.md) and [measured evidence](validation.md) distinguish full-core programs, component tests and negative controls. The environment below describes the full graduation target. G001 remains open.
+**Wave 3 adds V007, V010 and V011 and rechecks the previous nine scenarios.** The [supported profile](contract.md) and [measured evidence](validation.md) distinguish full-core programs, component tests and negative controls. G001 covers the declared finite profile through early Linux entry on both harts. The [graduation record](verification/graduation.json) combines the scenario campaign with the kernel, architectural and inherited checks.
 
 ## Environment and observation
 
-Instantiate two architectural SV reference models, one per hart, plus shared cache/memory agents. Drive independent instruction streams through a virtual sequencer and monitor each hart retirement channel independently.
+The [SV trace consumer](verification/kernel/cpu17_reference.sv) keeps two independent [architectural states](verification/kernel/differential.svh) and one memory scoreboard. The two register models decode the generated RV64 test streams. For Linux, the checker compares linked code, privilege, translation, messages, vector results and the terminal state. This scope excludes a general Linux instruction-set simulator. The [workload bench](verification/kernel/cpu17_inherited_tb.sv) runs two independently checked CPU16 program streams. The existing UVM cross covers ownership collisions. The kernel and workload monitors are standalone SystemVerilog.
 
 Track queue ownership using a separate multiset of full identities and per-hart resource counts. Shared-memory checks retain coherence/RVWMO legality rather than incorrectly imposing one total instruction order across the harts.
 

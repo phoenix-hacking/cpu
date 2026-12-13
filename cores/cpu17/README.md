@@ -1,6 +1,6 @@
 # CPU17 — SMT2 vector OoO
 
-**All twelve named CPU17 scenarios pass in the bounded simulation profile.** Wave 3 connects both harts to a coherent 1 KiB data window and exercises simultaneous runahead. The [solo and paired results](verification/workloads.csv) include a workload where shared instruction delivery slows both harts. Cumulative graduation remains open.
+**All twelve named CPU17 scenarios pass in the bounded simulation profile.** Wave 3 connects both harts to a coherent 1 KiB data window and exercises simultaneous runahead. The [solo and paired results](verification/workloads.csv) include a workload where shared instruction delivery slows both harts. The [G001 regression](verification/graduation.json) boots both harts into Linux 6.12.60 using a unified 16 MiB RAM option. Each hart runs a supervisor vector probe and stops before scheduling or user space.
 
 Read the [implementation contract](contract.md), [results and replay commands](validation.md) and [wave plan](wave-plan.md). Follow [a request](rtl/cpu17_memory.sv) from [the core](rtl/cpu17_core.sv) to [the shared bank](rtl/cpu17_home.sv), then compare [the program checker](tb/cpu17_system_tb.sv) with [the saturation test](tb/cpu17_pressure_tb.sv).
 

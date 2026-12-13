@@ -150,6 +150,12 @@ def audit(cpu: int, strict_evidence: bool) -> dict:
 
 
 def check_bin_closure(cpu: int) -> None:
+    if cpu == 17:
+        # Reconstruct both sets of finite obligations and recheck the
+        # source-bound inherited, workload, mutation and kernel reports.
+        subprocess.run([sys.executable, "cores/cpu17/verification/kernel/validate.py", "check"],
+                       cwd=ROOT, check=True)
+        return
     if cpu == 14:
         # CPU14's complete native and inherited databases are archived with
         # their receipts. A clean checkout must not require old build paths.

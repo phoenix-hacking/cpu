@@ -7,7 +7,7 @@
 module cpu17_core #(
   parameter int WIDTH=4,ENTRIES=8,VLEN=256,LANES=2,
   parameter logic [63:0] RESET_PC=64'h8000_0000,
-  parameter bit SPECULATE=0, SHARED=1,
+  parameter bit SPECULATE=0, SHARED=1, SYSTEM_RAM=0,
   parameter int RUNAHEAD_THRESHOLD=24,
   parameter int TRANSPORT_MAX_TAGS=65536
 )(
@@ -16,7 +16,7 @@ module cpu17_core #(
   // Cold-sampled options [2] runahead, [1] fixed partitions, [0] RR fetch.
   input logic [2:0] tuning_i,
   input logic peer_valid_i,output logic peer_ready_o,
-  input logic [6:0] peer_word_i,input logic [63:0] peer_data_i,input logic [7:0] peer_mask_i,
+  input logic [(SYSTEM_RAM ? 20 : 6):0] peer_word_i,input logic [63:0] peer_data_i,input logic [7:0] peer_mask_i,
   input logic [11:0] home_delay_i,
   output logic probe_o,output logic [63:0] probe_addr_o,
   output logic [3:0] home_occupancy_o,depth_o[2],
@@ -124,14 +124,17 @@ module cpu17_core #(
     .rsp_ready_o(in_ready),.rsp_i(inbound),.stale_o,.occupied_o(occupied),.exhausted_o,.depth_o);
   assign req_o=outbound;
   if(SHARED) begin: shared_data
-    wire local_access=!outbound.payload.instruction &&
+    // System RAM unifies instruction fetch, translation walks, demand,
+    // runahead and vector accesses. Out-of-range requests go to the bus.
+    wire local_access=SYSTEM_RAM ? outbound.payload.addr[63:24]==40'h80 :
+                      !outbound.payload.instruction &&
                       outbound.payload.addr[63:10]==SHARED_BASE[63:10];
     logic home_ready,home_valid;
     logic [1:0] accept;
     response_t home_reply;
     assign req_valid_o=out_valid && !local_access;
     assign out_ready=local_access ? home_ready : req_ready_i;
-    cpu17_home home(.clk_i,.rst_ni(tile_reset_n),.clear_i(reservation_clear),
+    cpu17_home #(.SYSTEM_RAM(SYSTEM_RAM)) home(.clk_i,.rst_ni(tile_reset_n),.clear_i(reservation_clear),
       .valid_i(out_valid && local_access),.ready_o(home_ready),.req_i(outbound),
       .delay_i(home_delay_i),.valid_o(home_valid),.ready_i(accept[1]),.rsp_o(home_reply),
       .peer_valid_i,.peer_ready_o,.peer_word_i,.peer_data_i,.peer_mask_i,

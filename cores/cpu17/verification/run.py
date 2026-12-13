@@ -184,10 +184,9 @@ def summarize(raw):
     additions, table = wave3.validate(raw["experiments"])
     require(len(additions) == 268 and not set(cells).intersection(additions), "incomplete Wave 3 cross")
     cells.update(additions)
-    # The curriculum reserves completion of the last wave for graduation.
-    # Report the active campaign separately from the last completed milestone.
-    return dict(raw, cpu=17, wave=2, active_wave=3, workload_sha256=sha256(table.encode()).hexdigest(), status="pass", verification_closure="not_claimed",
-                stage_graduation="open", defined=len(cells), cells=cells, unhit=[])
+    # G001 independently checks this campaign together with the SMP evidence.
+    return dict(raw, cpu=17, wave=3, active_wave=3, workload_sha256=sha256(table.encode()).hexdigest(), status="pass", verification_closure="not_claimed",
+                stage_graduation="separate", defined=len(cells), cells=cells, unhit=[])
 
 
 def main():
@@ -213,7 +212,7 @@ def main():
         record = summarize(collect(tool, args.jobs))
         Path("obj_dir/workloads.csv").write_text(wave3.validate(record["experiments"])[1])
         Path("obj_dir/results.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
-    print(f"CPU17_WAVE3_PASS prior_programs={len(PROGRAMS)} workload_runs={len(wave3.MATRIX)} cells={record['defined']} graduation=open")
+    print(f"CPU17_WAVE3_PASS prior_programs={len(PROGRAMS)} workload_runs={len(wave3.MATRIX)} cells={record['defined']} graduation=separate")
 
 
 if __name__ == "__main__":

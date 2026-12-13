@@ -79,9 +79,11 @@ help:
 	@echo 'make qualification CPU=14  Execute and bind every declared CPU14 qualification gate'
 	@echo 'make graduation CPU=14  Revalidate archived CPU14 evidence without installed simulation tools'
 	@echo 'make wave3 CPU=17      Rebuild shared-memory, pressure and workload experiments with all prior checks'
+	@echo 'make graduation CPU=17   Revalidate the finite SMP and kernel-only campaign'
+	@echo 'make kernel-sweep CPU=17 LINUX_TAR=/path/linux-6.12.60.tar.xz  Run both boot orders and G001 tests'
 	@echo 'make wave3-check CPU=17  Verify the archived CPU17 campaigns and workload metrics'
 	@echo 'make wave2 CPU=17      Run two-hart recovery, shared resources, vector faults and prior checks'
-	@echo 'CPU15 through CPU17 have partial standalone suites. Use make regress CPU=N.'
+	@echo 'CPU15 and CPU16 have partial standalone suites. Use make regress CPU=N.'
 bootstrap:
 	sh tools/bootstrap.sh
 ifneq ($(filter 15 16,$(CPU_NUMBER)),)
@@ -190,7 +192,16 @@ home-mutation: guard
 wave3: home-mutation
 fast-regress: test unit-test service
 uvm-regress: uvm
-report wave1-check wave2-check wave3-check: guard
+report: graduation
+.PHONY: kernel-sweep
+kernel-sweep: guard
+	@test -f '$(LINUX_TAR)' || { echo 'Provide LINUX_TAR=/path/linux-6.12.60.tar.xz' >&2; exit 2; }
+	$(CPU17_MAKE) -f verification/kernel/tests.mk build inherited reference
+	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
+	  JOBS=$(JOBS) bash cores/cpu17/verification/kernel/build.sh '$(abspath $(LINUX_TAR))' "$$work"; \
+	  python3 cores/cpu17/verification/kernel/run.py "$$work/build" --verilator '$(VERILATOR)' --jobs $(JOBS); \
+	  python3 cores/cpu17/verification/kernel/validate.py fresh
+wave1-check wave2-check wave3-check: guard
 	$(CPU17_MAKE) check
 	python3 cores/cpu17/verification/check_home.py check
 	python3 cores/cpu17/verification/test_archive.py
@@ -414,6 +425,18 @@ qualification:
 	python3 tools/test-cpu14-inherited-publish.py
 	python3 tools/finish-cpu14.py --write --bind
 	$(MAKE) graduation CPU=14
+else ifeq ($(CPU_NUMBER),17)
+graduation:
+	python3 tools/coverage-audit.py --cpu 17 --require-closed
+
+qualification:
+	$(MAKE) hardware-check CPU=17
+	cd cores/cpu17 && '$(VERILATOR)' --lint-only -DSYNTHESIS --unroll-count 4 -f rtl.f --top-module cpu17_core "-GSYSTEM_RAM=1'b1"
+	$(MAKE) wave3 CPU=17 JOBS=$(JOBS)
+	$(MAKE) kernel-sweep CPU=17 JOBS=$(JOBS)
+	@for file in results.json workloads.csv home-negatives.json kernel/results.json; do \
+	  cmp cores/cpu17/obj_dir/$$file cores/cpu17/verification/$$file || exit 1; done
+	$(MAKE) graduation CPU=17
 else
 graduation:
 	python3 tools/coverage-audit.py --cpu $(CPU_NUMBER) --require-closed

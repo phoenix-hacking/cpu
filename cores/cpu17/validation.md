@@ -1,8 +1,40 @@
 # CPU17 Wave 3 validation
 
-**All 12 named scenarios passed in the [bounded simulation profile](contract.md).** The [result record](verification/results.json) covers 701 defined combinations, including the 433 rechecked from Wave 2. The additional 268 cover communication, pressure and workloads. These counts describe the interactions below. They are not an estimate of ISA or code coverage. Cumulative graduation G001 is open. The record uses `active_wave=3` for this campaign and `wave=2` for the last completed curriculum milestone.
+**All 12 named scenarios passed in the [bounded simulation profile](contract.md).** The [result record](verification/results.json) covers 701 defined combinations, including the 433 rechecked from Wave 2. The additional 268 cover communication, pressure and workloads. These counts describe the interactions below. They are not an estimate of ISA or code coverage. The [separate G001 record](verification/graduation.json) adds 111 obligations covering two kernel boots, differential testing, inherited program cases and expected checker rejections.
 
-## Replay
+## G001 · early Linux on two hardware threads
+
+Both harts boot the same Linux 6.12.60 Image with `CONFIG_SMP=y`, two CPUs, spinwait startup, Sv39 and vector support. Two cold runs reverse the winning hart by delaying the sibling's commit port. In each run Linux elects the primary using AMOADD.W. Its boot code clears BSS and builds the early mapping. Each hart takes one expected instruction page fault when relocating to high virtual addresses. The [kernel hooks](verification/kernel/install.py) run after the stack-end marker in `start_kernel` and at entry to `smp_callin`. The [probe](verification/kernel/cpu17_probe.c) installs the early kernel mapping in the secondary root and publishes a separate stack and task pointer. Linux's own secondary assembly performs the translation switch. This deliberately advances secondary release before normal scheduler startup.
+
+| Event per cold boot | Primary | Secondary |
+|---|---:|---:|
+| Entry into linked Linux C function, cycle | 793,914 | 795,437 |
+| Probe entry, cycle | 794,221 | 795,523 |
+| Machine-mode trace records | 16 | 16 |
+| Supervisor trace records including relocation | 53,851 | 48,577 |
+| User-mode trace records | 0 | 0 |
+
+Each hart retires `vsetivli`, `vle32.v`, `vadd.vi` and `vse32.v` in S mode. Hart 0 writes 4, 6, 8, 10 and hart 1 writes 32, 34, 36, 38. The reference checks the lane addresses, byte masks, values and final words. Three release/acquire messages order the work. Both harts finish in WFI and all 136,409 accepted transactions per boot drain by cycle 797,071. Any user-mode event fails the run. There is no initramfs. Scheduler startup, normal late secondary bring-up and application execution are outside this endpoint.
+
+### What the checkers cover
+
+* The [passive monitor](tb/cpu17_kernel_tb.sv) records both retirement streams, accepted requests and replies. The [independent SV checker](verification/kernel/cpu17_reference.sv) loads its own image, checks code bytes, per-hart next PC and ordering, and compares replies to acceptance-time snapshots by full identity. The observed bank order constrains memory effects. There is no cross-hart instruction retirement order.
+* The [RV64 reference](verification/kernel/differential.svh) computes register values, next PCs and store effects for the generated subset. Four seeds cross zero and seven clocks of extra home delay, with 8- and 64-byte flag spacing. It checks publication, acquisition, a forbidden double-zero fenced result, AMOADD.D, and LR.D/SC.D. The earlier V007 cases cover failed exclusives. These are finite ordering tests.
+* The [adapted CPU16 bench](verification/kernel/cpu17_inherited_tb.sv) retains the seven programs, lengths 1, 8 and 19, and seeds 1 and 42. The two harts run different workloads for 84 checked hart cases at CPU17's four-wide configuration. Their private address spaces, response timing and completion checks are separate. This complements the unified-memory tests. The cumulative audit also rechecks the current CPU1–14 standalone UVM ledger and CPU15 and CPU16 reports in their own configurations. Earlier-stage graduation status is unchanged.
+* Seven intentional trace or checker corruptions target owner, read snapshot, register result, acquired payload, vector data, user mode and the forbidden fenced outcome. Each requires its designated first failing diagnostic. The [compact record](verification/kernel/results.json) retains source, image and trace digests, per-hart results and workload rows. Full traces are generated locally when running the tests.
+
+### Reproduction
+
+From the repository root, `make graduation CPU=17` checks the published evidence without rebuilding Linux. A fresh run uses Verilator 5.054, the GNU RISC-V cross compiler (tested with GCC 14.2 and binutils 2.44), dtc 1.7.2, the kernel build dependencies and a Linux 6.12.60 tarball. The [build recipe](verification/kernel/build.sh) verifies its SHA-256 and edits only a disposable extracted source tree. Set `TMPDIR` to a filesystem with room for the kernel tree.
+
+```sh
+make kernel-sweep CPU=17 LINUX_TAR=/path/to/linux-6.12.60.tar.xz JOBS=4
+make qualification CPU=17 LINUX_TAR=/path/to/linux-6.12.60.tar.xz JOBS=4
+```
+
+The second command includes the first, the full Wave 3 suite and byte comparisons with the archived results. The exact comparison assumes the recorded versions. Inspect local traces and summaries in `cores/cpu17/obj_dir/kernel`.
+
+## Wave 3 replay
 
 Run `make wave3-check CPU=17` from the repository root to recheck source hashes, regenerate the metrics in memory, compare them to the archived CSV, run 19 negative archive tests and audit the requirement links. To build and run the simulations locally, use the following commands.
 
@@ -111,4 +143,4 @@ A separate 20-iteration loop retired 179 instructions per hart on each of seven 
 
 The [saturation bench](tb/cpu17_service_tb.sv) allows return acceptance every fourth clock. Its conservative arithmetic limits include two unit turns of at most three clocks for a simple unit or 68 for the iterative multiplier, plus five for deposit and consumer readiness. The memory bound budgets two turns of four clocks to send, nine to receive a reply including a possible collision, and four to drain. Both fetch requests are always eligible. The core-level opportunity bound and credit lifetime are specified in the [contract](contract.md).
 
-The vector requests contend for compute for 800 clocks and for same-bank load deposits for another 800. A separate pool test makes one ROB credit available on each of 24 consecutive clocks. Each hart wins 12 times. These observations depend on finite release and downstream service. They do not prove deadlock freedom for arbitrary resource bundles. General coherent SMP, full architectural differential verification, cumulative inherited regression, Linux and physical signoff remain outside these results.
+The vector requests contend for compute for 800 clocks and for same-bank load deposits for another 800. A separate pool test makes one ROB credit available on each of 24 consecutive clocks. Each hart wins 12 times. These observations depend on finite release and downstream service. They do not prove deadlock freedom for arbitrary resource bundles. General RVWMO verification, a full ISA differential test of Linux and physical signoff remain outside these results.

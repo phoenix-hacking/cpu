@@ -1,14 +1,12 @@
 # CPU22 verification plan
 
-**Status: planned requirements and scenarios. No CPU22 DUT, executable stage suite, coverage result, or proof is claimed by this document.** Inherit every applicable CPU01–CPU21 suite; a changed implementation must re-establish the same contract. Unsupported configuration features are excluded explicitly in the manifest, never silently counted as passes.
+The [finite campaign](validation.md) covers the twelve original scenarios below and the inherited G001 gate. The [implementation contract](contract.md) identifies which combinations exist in this implementation. The [measured transcripts](verification/results.json) include native UVM bins, workload counters, failed mutations, formal outcomes and kernel observations. Run `make report CPU=22` from the repository root to verify the records.
 
 ## Environment and observation
 
-Compose local-directory, global-directory, remote-home, memory-controller, and topology agents. UVM virtual sequences coordinate requests across at least three domains, software placement operations, and adversarial interdomain backpressure.
+The UVM sequence coordinates all eight request ports, a monitor publishes handshakes over an analysis port, and a subscriber checks identity and atomic serialization. The directed SystemVerilog driver independently controls probe service, aggregate returns, completion readiness, permissions and placement. The CPU runs observe instruction retirement and memory events. Separate tests cover migration and kernel allocation policies.
 
-Use a hierarchy-independent permission/data oracle plus separate local/global acknowledgement ledgers. Observe the physical requester/home/owner tuple and compare firmware topology with implemented routing and memory ranges.
-
-Use [UVM](../../docs/uvm.md) virtual sequences to coordinate independent agents. Passive monitors publish accepted requests, responses, cancellations, architectural events, and errors through analysis ports. Scoreboards identify operations by the full domain/hart/epoch/transaction tuple applicable to this stage, not response arrival order. Reset changes the epoch and resolves outstanding work under the specified reset contract. Protocol monitors check stability under backpressure and exactly one terminal outcome per accepted transaction.
+The line and byte model tracks the requester, home, owner, hart, epoch and transaction across all outstanding work. Separate ledgers track private probes and aggregate acknowledgements. The controller monitor reconstructs DRAM timing and contents from commands. The topology tests check the ROM and the device tree against the same four-node contract.
 
 ## Stage scenarios
 

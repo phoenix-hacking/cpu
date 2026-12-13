@@ -86,16 +86,28 @@ def mesh_system(stage, verilator, large=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--cpu', required=True, type=int, choices=range(1, 22))
+    parser.add_argument('--cpu', required=True, type=int, choices=range(1, 23))
     parser.add_argument('--verilator', default='verilator')
     opts = parser.parse_args()
     stage = ROOT / 'cores' / f'cpu{opts.cpu:02}'
     top = re.search(r'^RTL_TOP := (\w+)', (stage / 'tops.mk').read_text(), re.M)[1]
     command = [opts.verilator, '-DSYNTHESIS', '-f', 'rtl.f']
-    if opts.cpu in (15, 17, 18, 19):
+    if opts.cpu in (15, 17, 18, 19, 22):
         command += ['--unroll-count', '4']
     text = subprocess.check_output([*command, '-E', '-P'], cwd=stage, text=True)
     loops = check(text)
+    if opts.cpu == 22:
+        flags = ['-Wall', '-Wno-UNUSEDSIGNAL', '-Wno-UNUSEDPARAM']
+        subprocess.run([opts.verilator, '-DSYNTHESIS', '--lint-only', *flags,
+                        '-f', 'unit.f', '--top-module', 'cpu22_numa'], cwd=stage, check=True)
+        (stage / 'obj_dir').mkdir(exist_ok=True)
+        env = os.environ.copy()
+        env['MAKEFILES'] = (env.get('MAKEFILES', '') + ' ' + str(stage/'verification/hierarchy.mk')).strip()
+        with tempfile.TemporaryDirectory(dir=stage / 'obj_dir') as tmp:
+            subprocess.run([*command, *flags, '--cc', '--hierarchical', '--top-module', top,
+                            '--Mdir', str(Path(tmp).relative_to(stage))], cwd=stage, env=env, check=True)
+        print(f'PASS CPU22 integrated 64-tile hardware view, {loops} bounded loops, top {top}')
+        return
     # Checker-only taps become unused when assertions are compiled out.
     subprocess.run([*command, '--lint-only', '-Wall', '-Wno-UNUSEDSIGNAL', '-Wno-UNUSEDPARAM',
                     '--top-module', top], cwd=stage, check=True)

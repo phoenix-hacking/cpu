@@ -1,6 +1,8 @@
 # CPU22 — Hierarchical coherent NUMA
 
-**Status: curriculum defined; RTL and stage verification are planned, not implemented or passed.** Build on CPU21 and retain its architectural and platform contracts. The DUT, verification components, and independent behavioral models are written in SystemVerilog.
+CPU22 implements a four-domain system with 64 SMT2 tiles and 128 harts. The [validation report](validation.md) covers all three waves, including a live page move at that size and two eight-hart boots to an instrumented Linux kernel. See the [hardware contract](contract.md) for resource limits, assumptions and the precise scope of the results.
+
+Run `make report CPU=22` at the repository root to audit the archived results. Use the [wave plan](wave-plan.md) to build and exercise the RTL. The local top is `cpu22_system`. The processor, directory and DRAM sources are all inside this folder.
 
 ## Why locality becomes visible to software
 

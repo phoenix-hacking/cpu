@@ -55,17 +55,21 @@ module cpu26_directory_tb;
     step();
   endtask
   task automatic parity;
+    bit [1055:0] hits;
     int bins_seen;
     rst_n=0;step();rst_n=1;we=1;step();we=0;bins_seen=0;
     for(int a=0;a<2;a++) for(int i=0;i<32;i++) for(int j=i;j<32;j++) begin
       active=a[0];flips=(32'b1<<i)|(32'b1<<j);#1;
       if(bad!=(active && i==j) || guarded!=((!active || i==j) ? 0 : (32'h12345678^flips)))
         $fatal(1,"PARITY_LIMIT");
+      hits[a*528+i*(65-i)/2+j-i]=1;
       bins_seen++;
     end
+    $display("CROSS parity %h",hits);
     $display("V002_PASS cases=%0d odd_active=32 even_active=496 inactive=528",bins_seen);
   endtask
   task automatic coherence;
+    bit [287:0] hits;
     int cases_seen,stops;
     cases_seen=0;stops=0;
     for(int owner=0;owner<4;owner++) for(int reader=0;reader<4;reader++)
@@ -90,11 +94,14 @@ module cpu26_directory_tb;
             if(kind==2 && ev.after_data[63:0]!=(dirty_line!=0 ? NEWEST : 64'h25)+NEWEST) $fatal(1,"AMO");
             step();
           end
+          hits[(((owner*4+reader)*2+dirty_line)*3+kind)*3+weight]=1;
           cases_seen++;
         end
+    $display("CROSS authority %h",hits);
     $display("V003_PASS cells=%0d contained=%0d dirty_and_clean=1",cases_seen,stops);
   endtask
   task automatic metadata;
+    bit [191:0] hits;
     int cells_seen;
     cells_seen=0;
     for(int site=0;site<3;site++) for(int phase=0;phase<4;phase++)
@@ -115,10 +122,13 @@ module cpu26_directory_tb;
           if(!stop || grants!=1 || dirty!=(4'b1<<owner) || copies!=(4'b1<<owner)) $fatal(1,"METADATA_ESCAPE");
           step();
         end
+        hits[((site*4+phase)*4+owner)*4+reader]=1;
         cells_seen++;
       end
+    $display("CROSS metadata %h",hits);
     $display("V006_PASS cells=%0d sites=3 phases=4 pairs=16",cells_seen);
   endtask
-  initial begin parity();coherence();metadata();$finish;end
+  `include "tb/cpu26_directory_faults.svh"
+  initial begin parity();coherence();metadata();actual_storage();$finish;end
   initial #1000000 $fatal(1,"WATCHDOG");
 endmodule

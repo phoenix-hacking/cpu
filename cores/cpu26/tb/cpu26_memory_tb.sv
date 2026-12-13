@@ -57,6 +57,7 @@ module cpu26_memory_tb;
   endtask
   localparam logic [63:0] BASE=64'h9af7_d0ae_03c5_9e1b;
   task automatic systematic;
+    bit [7883:0] hits;
     result_t checked;
     logic [63:0] value,next_value;
     logic [7:0] be;
@@ -82,13 +83,16 @@ module cpu26_memory_tb;
           // remove the poison already recorded for this location.
           flip(0,bits);op(LOAD,0,0,0,POISON,0);
         end
+        hits[path*2628+a*(145-a)/2+b-a]=1;
         count[path]++;
       end
       if(count[path]!=2628) $fatal(1,"MATRIX");
     end
+    $display("CROSS ecc %h",hits);
     $display("V001_PASS cases=7884 corrected=216 contained=7668 paths=3");
   endtask
   task automatic races;
+    bit [15:0] hits;
     int cells_seen;
     cells_seen=0;
     for(int phase=0;phase<2;phase++) for(int kind=0;kind<4;kind++) for(int diff=0;diff<2;diff++) begin
@@ -112,12 +116,14 @@ module cpu26_memory_tb;
       if(phase!=0 && ((diff==0 && drops!=1) || (diff!=0 && repairs!=1))) $fatal(1,"ARBITRATION");
       op(LOAD,0,0,0,OK,latest);
       op(LOAD,1,0,0,OK,kind==0 && diff!=0 ? BASE^64'hffff : BASE);
+      hits[8*phase+2*kind+diff]=1;
       cells_seen++;
     end
     rst_n=0;tick();rst_n=1;
     flip(0,1);period=1;tick();flip(0,2);tick();period=0;
     if(drops!=1 || repairs!=0) $fatal(1,"SECOND_UPSET");
     op(LOAD,0,0,0,POISON,0);
+    $display("CROSS scrub %h",hits);
     $display("V004_PASS races=%0d second_upset=1",cells_seen);
   endtask
   task automatic sweep;

@@ -8,6 +8,7 @@ import json
 import tempfile
 from pyosys import libyosys as ys
 src=Path('rtl/cpu26_ecc_pkg.sv').read_text().split('package cpu26_ecc_pkg;')[1].split('endpackage')[0]
+src+=Path('verification/formal/balanced.svh').read_text()
 model=Path('verification/formal/ecc.sv').read_text().replace('/* CODE */',src)
 with tempfile.TemporaryDirectory() as d:
     path=Path(d)/'proof.sv'
@@ -69,7 +70,7 @@ def evaluate(bit):
     values[bit]=y
     return y
 outputs=ports['proved']['bits']
-assert len(outputs)==5
-for name,bit in zip(('clean','single','double','parity','linear'),outputs):
+assert len(outputs)==6
+for name,bit in zip(('clean','single','double','parity','linear','balanced'),outputs):
     if evaluate(bit)!=1:raise ValueError('nonconstant or false proof: '+name)
     print('ECC_PROVED',name,'nodes',len(nodes),flush=True)

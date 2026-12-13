@@ -5,13 +5,15 @@
 task automatic storage_campaign;
   int count;
   count=0;
-  for(int phase=0;phase<4;phase++) for(int field=0;field<8;field++) begin
+  for(int phase=0;phase<6;phase++) for(int field=0;field<8;field++) begin
     bit reached;
     int idx;
     reached=0;rst_n=0;
     @(negedge clk);
     hart[0].endpoint.prepare(6,2,26);
     hart[1].endpoint.prepare(1,1,26);
+    // Intercept a real exception before the endpoint observes a trap.
+    if(phase==5) hart[0].endpoint.mem[0][31:0]=32'h0000_0073; // ECALL
     repeat(5) @(negedge clk);
     rst_n=1;
     while(!reached) begin
@@ -21,6 +23,9 @@ task automatic storage_campaign;
         1: reached=| `BACKEND.durable_accept_o;
         2: reached=`BACKEND.retire_plan!=0;
         3: reached=`BACKEND.redirect_valid_o;
+        4: reached=`BACKEND.redirect_valid_o &&
+             `BACKEND.redirect_pc_o==64'h8000_0000+64'(hart[0].endpoint.loop_pc);
+        5: reached=`BACKEND.trap_wait_o;
       endcase
       if(cycles>20000) $fatal(1,"UNREACHED_PHASE %d",phase);
     end

@@ -241,11 +241,11 @@ kernel-sweep: guard
 	$(CPU19_MAKE) kernel-sweep LINUX_TAR='$(if $(LINUX_TAR),$(abspath $(LINUX_TAR)))'
 wave1-check wave2-check wave3-check report: graduation
 else ifeq ($(CPU_NUMBER),26)
-.PHONY: wave1 wave2 wave3 scale migrate stop software kernel formal images litmus inherit pipeline numa service directory memory
+.PHONY: wave1 wave2 wave3 scale migrate stop software kernel formal images litmus inherit pipeline numa service directory memory firmware cost records
 guard:
 	@test -s cores/cpu26/platform.f
 CPU26_MAKE = $(MAKE) -C cores/cpu26 VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' JOBS=$(JOBS)
-lint test uvm rtl-mutation wave1 wave2 report scale migrate stop software formal litmus inherit pipeline images numa service directory memory hardware-check: guard
+lint test uvm rtl-mutation wave1 wave2 report scale migrate stop software formal litmus inherit pipeline images numa service directory memory firmware cost records hardware-check: guard
 	$(CPU26_MAKE) $@
 kernel wave3 regress: guard
 	$(CPU26_MAKE) $@ LINUX_TAR='$(if $(LINUX_TAR),$(abspath $(LINUX_TAR)))' GUEST_DIR='$(if $(GUEST_DIR),$(abspath $(GUEST_DIR)))'

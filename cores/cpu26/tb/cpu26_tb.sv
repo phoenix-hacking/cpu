@@ -82,6 +82,7 @@ module cpu26_tb;
     take=1;step();take=0;
   endtask
   task automatic debug_and_bist;
+    bit [47:0] hits;
     int negatives;
     negatives=0;
     for(int state=0;state<6;state++) for(int op=0;op<8;op++) begin
@@ -96,6 +97,7 @@ module cpu26_tb;
       debug_port.data=SECRET;
       command(debug_t'(op),0);
       if(halted || busy || dut.registers[0]!=0 || dut.storage.ram[0]!=0) $fatal(1,"DEBUG_EFFECT");
+      hits[8*state+op]=1;
       negatives++;
     end
     cold();debug_port.auth=1;debug_port.test_enable=1;
@@ -116,9 +118,11 @@ module cpu26_tb;
     cold();inject(9,1,1);command(MBIST,1);repeat(64) step();
     if(!done || !fail) $fatal(1,"MBIST_STUCK");
     debug_port.verified=1;step();if(boot) $fatal(1,"BAD_BOOT");
+    $display("CROSS authorization %h",hits);
     $display("V009_PASS negatives=%0d clean_bist=64 stuck_detected=1",negatives);
   endtask
   task automatic dma;
+    bit [479:0] hits;
     int n,recovered,contained,failed_link;
     n=0;recovered=0;contained=0;failed_link=0;
     for(int d=0;d<4;d++) for(int fault=0;fault<3;fault++)
@@ -141,12 +145,14 @@ module cpu26_tb;
           if(expected==LINK) failed_link++;
           else if(expected==POISON) contained++;
           else if(errors>0) recovered++;
+          hits[(((d*3+fault)*4+limit)*5+errors)*2+stall]=1;
           n++;
         end
     cold();release_boot();
     send_req(DMA_WRITE,0,SECRET,2);damage=1;repeat(2) step();damage=0;complete(OK,0,2,2);
     send_req(DMA_READ,0,0,2);complete(OK,SECRET,0,0);
     device=1;req='0;req.id.device=2;req.op=DMA_READ;valid=1;step();valid=0;complete(REJECT,0,0,0);
+    $display("CROSS delivery %h",hits);
     $display("V007_PASS cells=%0d retry_success=%0d poison=%0d link_fail=%0d dma_write=1 context_reject=1",
              n,recovered,contained,failed_link);
   endtask
@@ -173,6 +179,7 @@ module cpu26_tb;
     $display("V008_PASS reports=258 saturation=255 overflow=256 simultaneous=1");
   endtask
   task automatic domains;
+    bit [47:0] hits;
     logic [64:0] observations[2];
     int cells_seen;
     cells_seen=0;
@@ -188,36 +195,107 @@ module cpu26_tb;
           observations[run]={irq[reader],log_word};
         end
         if(observations[0]!=observations[1] || observations[1]!=0) $fatal(1,"DOMAIN");
+        hits[(writer*3+observer-(observer>writer ? 1 : 0))*4+addr]=1;
         cells_seen++;
       end
+    $display("CROSS observers %h",hits);
     $display("V010_PASS paired_cells=%0d",cells_seen);
   endtask
+  // A domain ID can be reassigned to a different principal only after
+  // zeroization. Exercise both an unconsumed response and an active retry.
+  task automatic reuse;
+    bit [31:0] hits;
+    int count;
+    count=0;
+    for(int d=0;d<4;d++) for(int word=0;word<4;word++) for(int held=0;held<2;held++) begin
+      for(int run=0;run<2;run++) begin
+        cold();release_boot();domain_id=2'(d);reader=domain_id;
+        send_req(STORE,domain_id,run!=0 ? SECRET : ~SECRET,2'(word));complete(OK,0,0,0);
+        inject({domain_id,2'(word)},1,0);
+        send_req(DMA_READ,domain_id,0,2'(word));
+        if(held!=0) begin
+          repeat(3) step();
+          if(!rv || !irq[d] || rsp.data!=(run!=0 ? SECRET : ~SECRET)) $fatal(1,"REUSE_SETUP");
+        end else begin
+          damage=1;step();
+          if(rv || irq[d]) $fatal(1,"REUSE_RETRY");
+        end
+        cold();release_boot();domain_id=2'(d);reader=domain_id;device=8'hfb;
+        if(rv || |irq || |log_word || |rsp) $fatal(1,"REUSE_LEAK");
+        send_req(DMA_READ,domain_id,0,2'(word));complete(OK,0,0,1);
+      end
+      hits[(d*4+word)*2+held]=1;
+      count++;
+    end
+    $display("CROSS reuse %h",hits);
+    $display("REUSE_PASS pairs=%0d",count);
+  endtask
+
+  task automatic full_log_reset;
+    bit [13:0] hits;
+    int count;
+    count=0;
+    for(int w=0;w<2;w++) for(int phase=0;phase<7;phase++) begin
+      logic [63:0] snapshot;
+      cold();release_boot();inject(3,3,0);
+      repeat(256) begin send_req(LOAD,0,0,3);complete(POISON,0,0,0);end
+      snapshot=log_word;
+      if(snapshot[3:0]!=15 || snapshot[15:8]!=255) $fatal(1,"RESET_OVERFLOW_SETUP");
+      if(phase<4) begin
+        warm=1;step();warm=0;command(MBIST,1);repeat(16*phase+2) step();
+        if(!busy) $fatal(1,"RESET_MARCH");
+      end else if(phase==4) begin
+        inject(0,1,0);period=1;step();
+        if(!pending) $fatal(1,"RESET_FULL_SCRUB");
+      end else if(phase==5) begin
+        send_req(LOAD,0,0,3);repeat(2) step();
+        if(!rv || rsp.status!=POISON) $fatal(1,"RESET_FULL_RSP");
+      end else begin
+        command(HALT,1);debug_port.lock=1;
+      end
+      warm=w[0];rst_n=w[0];step();rst_n=1;warm=0;period=0;debug_port.lock=0;
+      if(rv || boot || busy || halted || pending || log_word!==(w!=0 ? snapshot : 0)
+          || irq[0]!=w[0] || locked!=(phase==6 && w!=0)) $fatal(1,"RESET_FULL");
+      release_boot();clear=1;step();clear=0;
+      if(irq!=0 || log_word!=0) $fatal(1,"RESET_FULL_CLEAR");
+      hits[7*w+phase]=1;
+      count++;
+    end
+    $display("CROSS saturated %h",hits);
+    $display("FULL_RESET_PASS cells=%0d",count);
+  endtask
   task automatic resets;
+    bit [19:0] hits;
     for(int w=0;w<2;w++) begin
       for(int phase=0;phase<4;phase++) begin
         cold();debug_port.auth=1;debug_port.test_enable=1;command(MBIST,1);
         repeat(16*phase+2) step();
         warm=w[0];rst_n=w[0];step();rst_n=1;warm=0;
         if(busy || done || boot || halted || rv) $fatal(1,"RESET_BIST");
+        hits[10*w+phase]=1;
       end
       for(int delay=0;delay<4;delay++) begin
         cold();release_boot();inject(0,3,0);send_req(LOAD,0,0,0);repeat(delay) step();
         warm=w[0];rst_n=w[0];step();rst_n=1;warm=0;
         if(rv || boot || irq[0]!=(w!=0 && delay>=2)) $fatal(1,"RESET_REPORT");
+        hits[10*w+4+delay]=1;
         release_boot();send_req(LOAD,0,0,0);complete(w==0 ? OK : POISON,0,0,0);
       end
       cold();release_boot();inject(0,1,0);period=1;step();
       if(!pending) $fatal(1,"RESET_SCRUB_SETUP");
       warm=w[0];rst_n=w[0];step();rst_n=1;warm=0;period=0;
       if(pending) $fatal(1,"RESET_SCRUB");
+      hits[10*w+8]=1;
       release_boot();send_req(LOAD,0,0,0);complete(w==0 ? OK : CORRECTED,0,0,0);
       debug_port.lock=1;step();debug_port.lock=0;warm=w[0];rst_n=w[0];step();
       if(locked!=w[0]) $fatal(1,"RESET_LOCK");
+      hits[10*w+9]=1;
     end
-    $display("V011_PASS reset_cells=20");
+    $display("CROSS reset %h",hits);
+    $display("V011_PASS reset_cells=%0d",$countones(hits));
   endtask
   initial begin
-    debug_and_bist();dma();reports();domains();resets();
+    debug_and_bist();dma();reports();domains();reuse();resets();full_log_reset();
     if(admitted!=completed+cancelled || live) $fatal(1,"CONSERVATION");
     $display("SERVICE_PASS admitted=%0d completed=%0d cancelled=%0d",admitted,completed,cancelled);
     $finish;

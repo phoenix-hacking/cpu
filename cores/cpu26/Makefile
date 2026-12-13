@@ -72,9 +72,9 @@ migrate: obj_dir/s64/sim
 stop: obj_dir/s64/sim
 	@set -e; for site in 1 2 3 4; do for cycle in 10 24 50; do $< +CHECK=$$site +AT=$$cycle; done; done
 UNIT := $(strip $(file <unit.f))
-obj_dir/directory/run: $(UNIT) rtl/cpu26_parity_wrap.sv tb/cpu26_directory_tb.sv
+obj_dir/directory/run: $(UNIT) rtl/cpu26_parity_wrap.sv tb/cpu26_directory_tb.sv tb/cpu26_directory_faults.svh
 	mkdir -p $(@D)
-	$(FAST) $^ --top cpu26_directory_tb --Mdir $(@D) -o run
+	$(FAST) -Wno-BLKANDNBLK -Wno-MULTIDRIVEN $(filter %.sv,$^) --top cpu26_directory_tb --Mdir $(@D) -o run
 directory: obj_dir/directory/run
 	$<
 obj_dir/n%/sim: $(UNIT) tb/cpu21_history.sv tb/cpu22_tb.sv tb/dram.svh tb/scenarios.svh
@@ -105,6 +105,7 @@ lint:
 	$(VERILATOR) --lint-only -DSYNTHESIS -Wall -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -f unit.f --top-module cpu22_numa
 	$(VERILATOR) --lint-only -DSYNTHESIS -Wall -Wno-UNUSEDSIGNAL -f ras.f --top-module cpu26_ras_ctrl
 hardware-check: lint
+	rm -rf obj_dir/hardware
 	mkdir -p obj_dir/hardware
 	$(VERILATOR) --cc --hierarchical --unroll-count 4 -DSYNTHESIS -f platform.f --top-module cpu26_core --Mdir obj_dir/hardware
 test: memory directory service
@@ -116,3 +117,24 @@ report:
 	python3 verification/report.py
 guest:
 	bash kernel/build.sh "$(LINUX_TAR)" obj_dir/guest
+.PHONY: records
+records: obj_dir/records/run
+	$<
+test: records
+.PHONY: cost
+cost:
+	python3 verification/cost.py
+wave1: cost
+.PHONY: firmware
+obj_dir/firmware.hex: firmware/entry.S firmware/poll.c firmware/ras.c firmware/ras.h firmware/firmware.ld
+	mkdir -p obj_dir
+	$(CROSS_COMPILE)gcc -march=rv64im_zicsr -mabi=lp64 -mcmodel=medany -Os -ffreestanding -nostdlib -static -fno-pic -fno-stack-protector -Wl,--no-relax,--build-id=none,-T,firmware/firmware.ld $(filter %.S %.c,$^) -o obj_dir/firmware.elf
+	$(CROSS_COMPILE)objcopy -O binary obj_dir/firmware.elf obj_dir/firmware.bin
+	od -An -v -tx8 --endian=little -w8 obj_dir/firmware.bin > $@
+obj_dir/fw/sim: $(CPU) $(RAS) tb/cpu26_firmware_tb.sv
+	mkdir -p $(@D)
+	$(BUILD) $^ --top-module cpu26_firmware_tb --Mdir $(@D) -o sim
+firmware: obj_dir/fw/sim obj_dir/firmware.hex
+	$<
+	$< +POISON
+wave2: firmware

@@ -86,21 +86,25 @@ def mesh_system(stage, verilator, large=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--cpu', required=True, type=int, choices=range(1, 27))
+    parser.add_argument('--cpu', required=True, type=int, choices=range(1, 28))
     parser.add_argument('--verilator', default='verilator')
     opts = parser.parse_args()
     stage = ROOT / 'cores' / f'cpu{opts.cpu:02}'
-    if 24 <= opts.cpu <= 26:
+    if 24 <= opts.cpu <= 27:
         top = f'cpu{opts.cpu}_sync'
         args = [opts.verilator, '-DSYNTHESIS', '-f', 'sync/rtl.f',
                 '--replication-limit', '16384', '--unroll-count', '4']
+        if opts.cpu == 27:
+            top = 'cpu27_system'
+            args[3] = 'rtl.f'
+            args += ['-f', 'extension.f']
         text = subprocess.check_output([*args, '-E', '-P'], cwd=stage, text=True)
-        if opts.cpu == 26:
+        if opts.cpu in (26, 27):
             # The CRC8 argument is a packed type. Its width is an elaboration constant.
             if text.count('for(int i=$bits(request_t)-1;') != 1:
                 raise ValueError('Review CPU26 request CRC width')
             text = text.replace('for(int i=$bits(request_t)-1;', 'for(int i=REQUEST_BITS-1;')
-        if opts.cpu >= 25:
+        if opts.cpu in (25, 26):
             # Specialize the single CRC function at its two constant sizes
             # for loop checking only. Elaborate the original HDL below.
             calls = re.findall(r'\bcrc16\s*\((.*)', text)

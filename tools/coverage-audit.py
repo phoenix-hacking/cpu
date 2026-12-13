@@ -156,14 +156,15 @@ def audit(cpu: int, strict_evidence: bool) -> dict:
 
 
 def check_bin_closure(cpu: int) -> None:
-    if 24 <= cpu <= 26:
+    if 24 <= cpu <= 27:
         # A later platform requires the complete preceding evidence chain.
         if not audit(cpu - 1, True)["graduated"]:
             raise EvidenceError(f"CPU{cpu}: prerequisite has open requirements")
         check_bin_closure(cpu - 1)
         stage = ROOT / f"cores/cpu{cpu}"
         subprocess.run([sys.executable, "verification/report.py"], cwd=stage, check=True)
-        subprocess.run([sys.executable, "sync/report.py", "--parent"], cwd=stage, check=True)
+        if cpu != 27:
+            subprocess.run([sys.executable, "sync/report.py", "--parent"], cwd=stage, check=True)
         return
     if cpu == 23:
         subprocess.run(["make", "--no-print-directory", "report", "CPU=22"], cwd=ROOT, check=True)

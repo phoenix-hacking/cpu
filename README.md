@@ -4,7 +4,7 @@ Build a small processor that you can explain cycle by cycle, then evolve it into
 
 The sequence follows the project's **Comprehensive Architecture Map for the 28-CPU RISC-V SystemVerilog Curriculum**, with the accompanying architecture reports used to explain the mechanisms, their historical development, their limits, and the experiments that distinguish a useful design from a larger one.
 
-## Independent builds for CPU1–26
+## Independent builds for CPU1–27
 
 Each [CPU folder](cores/) contains its RTL, testbenches, reference packages, UVM environment and ordered file lists. Copy one directory to build it on its own. CPU14 uses its own six-wide core and locally compiled components. Names such as `cpu11_csr` identify a block's origin in the lessons.
 
@@ -32,6 +32,11 @@ The [build and verification guide](docs/standalone.md) covers detached builds, C
 | [CPU24](cores/cpu24/README.md) | Mixed SMT profiles, [guest matrix DMA and coherent completion](cores/cpu24/sync/README.md) | `make report CPU=24` |
 | [CPU25](cores/cpu25/README.md) | [Replay and retraining](cores/cpu25/sync/README.md) across the guest DMA and NUMA paths | `make report CPU=25` |
 | [CPU26](cores/cpu26/README.md) | [Protected directories, scratchpad and service island](cores/cpu26/sync/README.md) with recovery checks | `make report CPU=26` |
+| [CPU27](cores/cpu27/README.md) | [Single-die platform, eight-wide research core and 384/512-entry scheduling experiments](cores/cpu27/validation.md) | `make test CPU=27` |
+
+### Reproducing CPU27
+
+Run `make combined CPU=27` for the integrated RV64 instruction and translated-load test. Use `make graduation CPU=27` to verify the archived evidence and prerequisite chain. The [stage guide](cores/cpu27/README.md) lists kernel, UVM, manycore, SAT and ablation targets.
 
 ### Reproducing CPU24 through CPU26
 

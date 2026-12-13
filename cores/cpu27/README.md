@@ -1,10 +1,31 @@
 # CPU27 — Frontier large-window processor
 
-**Status: curriculum defined; RTL and stage verification are planned, not implemented or passed.** Build on CPU26 and retain its architectural and platform contracts. The DUT, verification components, and independent behavioral models are written in SystemVerilog.
+**Implemented and checked for the declared finite curriculum scope.** CPU27 starts from the cumulative CPU26 system and uses a single-clock, single-die coherent fabric. Its two-thread research core reaches 512 live ROB positions and eight-wide issue and retirement. See the [implementation contract](contract.md), [measured results](validation.md) and [scenario bindings](verification/requirements.json).
+
+## Build and verify
+
+Run from the repository root with the [pinned tools](../../docs/uvm.md). The SAT target also uses Pyosys 0.71.post40.
+
+```sh
+make test CPU=27 JOBS=3
+make uvm CPU=27
+make combined CPU=27 JOBS=3
+make scale CPU=27 JOBS=3
+make formal CPU=27
+make hardware-check CPU=27
+make graduation CPU=27
+make qualification CPU=27 JOBS=3 LINUX_TAR=/path/to/linux-6.12.60.tar.xz
+```
+
+For a prebuilt, pinned kernel, supply `GUEST_DIR=/absolute/path/to/guest/build` in place of `LINUX_TAR`. From a detached CPU27 folder use `make test`, `make combined`, `make regress` or `make report`. Point `UVM_HOME` at the Accellera tree. [rtl.f](rtl.f) defines the inherited kernel platform. Append [extension.f](extension.f) for the integrated [cpu27_system](rtl/cpu27_system.sv). The [window list](window.f) isolates the decoded backend.
+
+## Design questions
+
+The original design exercise below explains the hypotheses tested by this implementation.
 
 ## Why logical capacity and fast selection diverge
 
-CPU27 investigates an eight-wide large-core target with roughly 384–512 ROB entries. These are research configuration goals, not implemented capacity or measured superiority. Earlier stages teach that increasing the ROB alone does not create useful parallelism when the issue queue, physical registers, load/store resources, front end, or memory system saturate first. A larger associative scheduler also increases comparison, selection, wiring and operand-delivery costs.
+CPU27 investigates an eight-wide large-core target with roughly 384–512 ROB entries. The integrated test measures logical capacity. Throughput at a given physical budget remains a research question. Earlier stages teach that increasing the ROB alone does not create useful parallelism when the issue queue, physical registers, load/store resources, front end, or memory system saturate first. A larger associative scheduler also increases comparison, selection, wiring and operand-delivery costs.
 
 The project reports and [Agner Fog's measured microarchitecture study](https://www.agner.org/optimize/microarchitecture.pdf), particularly the generation-specific scheduler/transport discussions, motivate measuring the whole path. The [ISCA 2026 program](https://www.iscaconf.org/isca2026/program/) identifies hierarchical issue-queue wakeup as an active research topic. A listed paper is evidence of research activity, not evidence that this repository implements its design or matches an undisclosed commercial core.
 

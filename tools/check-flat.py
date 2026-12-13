@@ -154,3 +154,18 @@ if __name__ == '__main__':
 
     for number in range(24, 27):
         cumulative(ROOT / "cores" / f"cpu{number}")
+
+    stage = ROOT / "cores/cpu27"
+    sources = [local(stage, f) for name in ('rtl', 'extension')
+               for f in (stage / (name + '.f')).read_text().splitlines()]
+    require(set(sources) == set((stage/'rtl').rglob('*.sv')) and
+            len(set(sources)) == len(sources), "CPU27 local source mismatch")
+    require(not any('cpu25_' in f.name for f in sources), "CPU27 monolithic profile")
+    for filename in ('window.f',):
+        for entry in (stage / filename).read_text().splitlines():
+            require(local(stage, entry) in sources, "CPU27 window overlay")
+    for src in sources + list((stage/'tb').glob('*sv*')):
+        for inc in re.findall(r'`include\s+"([^"]+)"', src.read_text()):
+            if inc != 'uvm_macros.svh':
+                local(stage, inc)
+    print(f'cpu27 {len(sources)} local RTL inputs, monolithic system and wide backend')

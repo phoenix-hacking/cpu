@@ -1,6 +1,6 @@
 # CPU27 verification plan
 
-**Status: planned requirements and scenarios. No CPU27 DUT, executable stage suite, coverage result, or proof is claimed by this document.** Inherit every applicable CPU01–CPU26 suite; a changed implementation must re-establish the same contract. Unsupported configuration features are excluded explicitly in the manifest, never silently counted as passes.
+**Executed for the finite stage contract.** The [validation report](validation.md) defines configurations, measured groups and limits. The [scenario ledger](verification/requirements.json) links executable checks to [source-bound results](verification/results.json). The CPU25 die transport is intentionally absent from this monolithic configuration. Its historical results remain in the inherited evidence chain.
 
 ## Environment and observation
 

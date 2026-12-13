@@ -5,247 +5,782 @@
     {
       "id": "CPU27-V001",
       "title": "Complete a producer before, during and after its consumer moves from backing to active storage.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu27/verification.md",
           "detail": "No-lost-wakeup property requires the live consumer to observe true readiness; same-cycle promotion/completion is merged correctly."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu27/tb/cpu27_uvm_top.sv",
+          "detail": "576 observed completion and promotion races with independent UVM timing, identity and operand checks."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu27/verification/results.json",
+          "detail": "576 observed completion and promotion races with independent UVM timing, identity and operand checks."
         }
       ],
       "required_interactions": [
         "Completion/promotion ordering \u00d7 operand index \u00d7 producer latency \u00d7 queue slot."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Completion/promotion ordering \u00d7 operand index \u00d7 producer latency \u00d7 queue slot.",
+          "required_cells": [
+            "V001/order3_source3_latency2_slot16_path2"
+          ],
+          "hit_cells": [
+            "V001/order3_source3_latency2_slot16_path2"
+          ],
+          "path": "cores/cpu27/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU27-V002",
       "title": "Coincide promotion, completion, branch squash, replay and interrupt selection.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu27/verification.md",
           "detail": "Age/epoch oracle resolves priority and prevents a squashed entry or stale result from reappearing."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu27/tb/window_cases.sv",
+          "detail": "All pair and triple masks, two root orders and two IQ pressures. The oldest surviving prefix decides cancellation."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu27/verification/results.json",
+          "detail": "All pair and triple masks, two root orders and two IQ pressures. The oldest surviving prefix decides cancellation."
         }
       ],
       "required_interactions": [
         "Every event pair and reachable triple \u00d7 older/younger relation \u00d7 active/backing location."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Every event pair and reachable triple \u00d7 older/younger relation \u00d7 active/backing location.",
+          "required_cells": [
+            "V002/h0_d16_races",
+            "V002/h0_d192_races",
+            "V002/h0_d256_races",
+            "V002/h1_d16_races",
+            "V002/h1_d192_races",
+            "V002/h1_d256_races"
+          ],
+          "hit_cells": [
+            "V002/h0_d16_races",
+            "V002/h0_d192_races",
+            "V002/h0_d256_races",
+            "V002/h1_d16_races",
+            "V002/h1_d192_races",
+            "V002/h1_d256_races"
+          ],
+          "path": "cores/cpu27/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU27-V003",
       "title": "Retire up to eight instructions with an exception or unvalidated operation at each prefix position.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu27/verification.md",
           "detail": "Commit oracle accepts only a contiguous eligible age prefix; precise trap state matches the sequential model."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu27/tb/window_cases.sv",
+          "detail": "Every prefix length at a linear or wrapped head with both exception and pending validation blockers."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu27/verification/results.json",
+          "detail": "Every prefix length at a linear or wrapped head with both exception and pending validation blockers."
         }
       ],
       "required_interactions": [
         "Commit count 0\u20138 \u00d7 blocking position \u00d7 SMT hart \u00d7 wrap boundary."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Commit count 0\u20138 \u00d7 blocking position \u00d7 SMT hart \u00d7 wrap boundary.",
+          "required_cells": [
+            "V003/h0_d16_prefixes",
+            "V003/h0_d192_prefixes",
+            "V003/h0_d256_prefixes",
+            "V003/h1_d16_prefixes",
+            "V003/h1_d192_prefixes",
+            "V003/h1_d256_prefixes"
+          ],
+          "hit_cells": [
+            "V003/h0_d16_prefixes",
+            "V003/h0_d192_prefixes",
+            "V003/h0_d256_prefixes",
+            "V003/h1_d16_prefixes",
+            "V003/h1_d192_prefixes",
+            "V003/h1_d256_prefixes"
+          ],
+          "path": "cores/cpu27/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU27-V004",
       "title": "Fill the backing window with long chains and continual ready younger work.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu27/verification.md",
           "detail": "Bounded promotion/service checker prevents starvation under declared readiness and resource assumptions."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu27/tb/window_cases.sv",
+          "detail": "Fill to quota and hold a producer while independent work competes under both policies and two active limits."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu27/verification/results.json",
+          "detail": "Fill to quota and hold a producer while independent work competes under both policies and two active limits."
         }
       ],
       "required_interactions": [
         "Age bucket \u00d7 ready/not ready \u00d7 active-space pressure \u00d7 promotion policy."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Age bucket \u00d7 ready/not ready \u00d7 active-space pressure \u00d7 promotion policy.",
+          "required_cells": [
+            "V004/h0_d16_service",
+            "V004/h0_d192_service",
+            "V004/h0_d256_service",
+            "V004/h1_d16_service",
+            "V004/h1_d192_service",
+            "V004/h1_d256_service"
+          ],
+          "hit_cells": [
+            "V004/h0_d16_service",
+            "V004/h0_d192_service",
+            "V004/h0_d256_service",
+            "V004/h1_d16_service",
+            "V004/h1_d192_service",
+            "V004/h1_d256_service"
+          ],
+          "path": "cores/cpu27/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU27-V005",
       "title": "Release physical registers while checkpoints, unissued consumers or replay references remain.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu27/verification.md",
           "detail": "Independent ownership ledger forbids freeing any live reference; reference-count conservation includes simultaneous events."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu27/tb/window_cases.sv",
+          "detail": "Check producer, checkpoint, replay, consumer and vector ownership under overwrite, multiplicity and recovery."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu27/verification/results.json",
+          "detail": "Check producer, checkpoint, replay, consumer and vector ownership under overwrite, multiplicity and recovery."
         }
       ],
       "required_interactions": [
         "Reference type \u00d7 count boundary \u00d7 overwrite \u00d7 last-consumer/recovery coincidence."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Reference type \u00d7 count boundary \u00d7 overwrite \u00d7 last-consumer/recovery coincidence.",
+          "required_cells": [
+            "V005/h0_d16_ownership",
+            "V005/h0_d192_ownership",
+            "V005/h0_d256_ownership",
+            "V005/h1_d16_ownership",
+            "V005/h1_d192_ownership",
+            "V005/h1_d256_ownership"
+          ],
+          "hit_cells": [
+            "V005/h0_d16_ownership",
+            "V005/h0_d192_ownership",
+            "V005/h0_d256_ownership",
+            "V005/h1_d16_ownership",
+            "V005/h1_d192_ownership",
+            "V005/h1_d256_ownership"
+          ],
+          "path": "cores/cpu27/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU27-V006",
       "title": "Recover branches and memory-order violations spanning both scheduler levels and vector work.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu27/verification.md",
           "detail": "Architectural/recovery model restores maps and removes precisely younger work without losing surviving dependencies."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu27/tb/window_cases.sv",
+          "detail": "Check branch and load cuts through partially completed vector work at three checkpoint depths."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu27/verification/results.json",
+          "detail": "Check branch and load cuts through partially completed vector work at three checkpoint depths."
         }
       ],
       "required_interactions": [
         "Recovery source \u00d7 checkpoint depth \u00d7 queue location \u00d7 partial vector progress."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Recovery source \u00d7 checkpoint depth \u00d7 queue location \u00d7 partial vector progress.",
+          "required_cells": [
+            "V006/h0_d16_vector",
+            "V006/h0_d192_vector",
+            "V006/h0_d256_vector",
+            "V006/h1_d16_vector",
+            "V006/h1_d192_vector",
+            "V006/h1_d256_vector"
+          ],
+          "hit_cells": [
+            "V006/h0_d16_vector",
+            "V006/h0_d192_vector",
+            "V006/h0_d256_vector",
+            "V006/h1_d16_vector",
+            "V006/h1_d192_vector",
+            "V006/h1_d256_vector"
+          ],
+          "path": "cores/cpu27/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU27-V007",
       "title": "Wrap ROB, dependency-index, physical-tag and generation fields at maximum configured capacity.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu27/verification.md",
           "detail": "Identity oracle forbids live alias and stale completion acceptance; circular-age comparisons remain consistent."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu27/tb/window_cases.sv",
+          "detail": "Exercise generation rollover, wrapped head selection, delayed completions and fills on both banks."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu27/verification/results.json",
+          "detail": "Exercise generation rollover, wrapped head selection, delayed completions and fills on both banks."
         }
       ],
       "required_interactions": [
         "Each wrap boundary \u00d7 outstanding old event \u00d7 capacity 384/512 or declared reduced variants."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Each wrap boundary \u00d7 outstanding old event \u00d7 capacity 384/512 or declared reduced variants.",
+          "required_cells": [
+            "V007/h0_d16_generation_reuse",
+            "V007/h0_d192_generation_reuse",
+            "V007/h0_d256_generation_reuse",
+            "V007/h1_d16_generation_reuse",
+            "V007/h1_d192_generation_reuse",
+            "V007/h1_d256_generation_reuse",
+            "V007/wrap384_work0",
+            "V007/wrap384_work1",
+            "V007/wrap384_work2",
+            "V007/wrap384_work3",
+            "V007/wrap384_work4",
+            "V007/wrap384_work5",
+            "V007/wrap512_work0",
+            "V007/wrap512_work1",
+            "V007/wrap512_work2",
+            "V007/wrap512_work3",
+            "V007/wrap512_work4",
+            "V007/wrap512_work5"
+          ],
+          "hit_cells": [
+            "V007/h0_d16_generation_reuse",
+            "V007/h0_d192_generation_reuse",
+            "V007/h0_d256_generation_reuse",
+            "V007/h1_d16_generation_reuse",
+            "V007/h1_d192_generation_reuse",
+            "V007/h1_d256_generation_reuse",
+            "V007/wrap384_work0",
+            "V007/wrap384_work1",
+            "V007/wrap384_work2",
+            "V007/wrap384_work3",
+            "V007/wrap384_work4",
+            "V007/wrap384_work5",
+            "V007/wrap512_work0",
+            "V007/wrap512_work1",
+            "V007/wrap512_work2",
+            "V007/wrap512_work3",
+            "V007/wrap512_work4",
+            "V007/wrap512_work5"
+          ],
+          "path": "cores/cpu27/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU27-V008",
       "title": "Stress operand banks, wakeup fanout and bypass collisions across all issue ports.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu27/verification.md",
           "detail": "Operand provenance checker verifies correct value/producer and legal resource arbitration; no silent missed writeback."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu27/tb/window_cases.sv",
+          "detail": "Compare all eight launch ports and replay three same-bank results. Check 1\u20133 sources and low/high fanout."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu27/verification/results.json",
+          "detail": "Compare all eight launch ports and replay three same-bank results. Check 1\u20133 sources and low/high fanout."
         }
       ],
       "required_interactions": [
         "Bank/port conflict \u00d7 source count \u00d7 fanout boundary \u00d7 mixed operation latency."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Bank/port conflict \u00d7 source count \u00d7 fanout boundary \u00d7 mixed operation latency.",
+          "required_cells": [
+            "V008/h0_d192_banks",
+            "V008/h0_d256_banks",
+            "V008/h1_d192_banks",
+            "V008/h1_d256_banks"
+          ],
+          "hit_cells": [
+            "V008/h0_d192_banks",
+            "V008/h0_d256_banks",
+            "V008/h1_d192_banks",
+            "V008/h1_d256_banks"
+          ],
+          "path": "cores/cpu27/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU27-V009",
       "title": "Run two-hart competing workloads with quotas and checkpoint pressure.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu27/verification.md",
           "detail": "Per-hart identity and resource-conservation models preserve isolation and documented fairness across both windows."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu27/tb/engine_sweep.sv",
+          "detail": "Score both harts through competing branch, long-memory and vector streams with measured full quotas."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu27/verification/results.json",
+          "detail": "Score both harts through competing branch, long-memory and vector streams with measured full quotas."
         }
       ],
       "required_interactions": [
         "Hart pair \u00d7 quota edge \u00d7 long miss \u00d7 branch/vector mix."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Hart pair \u00d7 quota edge \u00d7 long miss \u00d7 branch/vector mix.",
+          "required_cells": [
+            "V009/quota384_work0",
+            "V009/quota384_work1",
+            "V009/quota384_work2",
+            "V009/quota384_work3",
+            "V009/quota384_work4",
+            "V009/quota384_work5",
+            "V009/quota512_work0",
+            "V009/quota512_work1",
+            "V009/quota512_work2",
+            "V009/quota512_work3",
+            "V009/quota512_work4",
+            "V009/quota512_work5"
+          ],
+          "hit_cells": [
+            "V009/quota384_work0",
+            "V009/quota384_work1",
+            "V009/quota384_work2",
+            "V009/quota384_work3",
+            "V009/quota384_work4",
+            "V009/quota384_work5",
+            "V009/quota512_work0",
+            "V009/quota512_work1",
+            "V009/quota512_work2",
+            "V009/quota512_work3",
+            "V009/quota512_work4",
+            "V009/quota512_work5"
+          ],
+          "path": "cores/cpu27/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU27-V010",
       "title": "Reset or disable research mechanisms with entries in every structure.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu27/verification.md",
           "detail": "Reset/configuration contract cancels or drains accepted work and prevents stale promotion or register release afterward."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu27/tb/window_cases.sv",
+          "detail": "Change config at two occupancy levels, then reset and present the old response under a new epoch."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu27/verification/results.json",
+          "detail": "Change config at two occupancy levels, then reset and present the old response under a new epoch."
         }
       ],
       "required_interactions": [
         "Structure occupancy \u00d7 reset phase \u00d7 late completion \u00d7 mechanism-enable transition."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Structure occupancy \u00d7 reset phase \u00d7 late completion \u00d7 mechanism-enable transition.",
+          "required_cells": [
+            "V010/h0_d16_resets",
+            "V010/h0_d192_resets",
+            "V010/h0_d256_resets",
+            "V010/h1_d16_resets",
+            "V010/h1_d192_resets",
+            "V010/h1_d256_resets"
+          ],
+          "hit_cells": [
+            "V010/h0_d16_resets",
+            "V010/h0_d192_resets",
+            "V010/h0_d256_resets",
+            "V010/h1_d16_resets",
+            "V010/h1_d192_resets",
+            "V010/h1_d256_resets"
+          ],
+          "path": "cores/cpu27/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU27-V011",
       "title": "Compare independent capacity and mechanism ablations under fixed workloads and constraints.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu27/verification.md",
           "detail": "Retirement outputs match; independent metrics reconcile instruction counts, promotion and occupancy; timing/area evidence is separate."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu27/tb/engine_sweep.sv",
+          "detail": "Check every operand and retirement against an independent sequential model for ten configurations and six streams."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu27/verification/results.json",
+          "detail": "Check every operand and retirement against an independent sequential model for ten configurations and six streams."
         }
       ],
       "required_interactions": [
         "ROB/IQ/PRF sweep \u00d7 each mechanism off/on \u00d7 compute/branch/memory/vector/SMT workload."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "ROB/IQ/PRF sweep \u00d7 each mechanism off/on \u00d7 compute/branch/memory/vector/SMT workload.",
+          "required_cells": [
+            "V011/mode0_work0",
+            "V011/mode0_work1",
+            "V011/mode0_work2",
+            "V011/mode0_work3",
+            "V011/mode0_work4",
+            "V011/mode0_work5",
+            "V011/mode1_work0",
+            "V011/mode1_work1",
+            "V011/mode1_work2",
+            "V011/mode1_work3",
+            "V011/mode1_work4",
+            "V011/mode1_work5",
+            "V011/mode2_work0",
+            "V011/mode2_work1",
+            "V011/mode2_work2",
+            "V011/mode2_work3",
+            "V011/mode2_work4",
+            "V011/mode2_work5",
+            "V011/mode3_work0",
+            "V011/mode3_work1",
+            "V011/mode3_work2",
+            "V011/mode3_work3",
+            "V011/mode3_work4",
+            "V011/mode3_work5",
+            "V011/mode4_work0",
+            "V011/mode4_work1",
+            "V011/mode4_work2",
+            "V011/mode4_work3",
+            "V011/mode4_work4",
+            "V011/mode4_work5",
+            "V011/mode5_work0",
+            "V011/mode5_work1",
+            "V011/mode5_work2",
+            "V011/mode5_work3",
+            "V011/mode5_work4",
+            "V011/mode5_work5",
+            "V011/mode6_work0",
+            "V011/mode6_work1",
+            "V011/mode6_work2",
+            "V011/mode6_work3",
+            "V011/mode6_work4",
+            "V011/mode6_work5",
+            "V011/mode7_work0",
+            "V011/mode7_work1",
+            "V011/mode7_work2",
+            "V011/mode7_work3",
+            "V011/mode7_work4",
+            "V011/mode7_work5",
+            "V011/mode8_work0",
+            "V011/mode8_work1",
+            "V011/mode8_work2",
+            "V011/mode8_work3",
+            "V011/mode8_work4",
+            "V011/mode8_work5",
+            "V011/mode9_work0",
+            "V011/mode9_work1",
+            "V011/mode9_work2",
+            "V011/mode9_work3",
+            "V011/mode9_work4",
+            "V011/mode9_work5"
+          ],
+          "hit_cells": [
+            "V011/mode0_work0",
+            "V011/mode0_work1",
+            "V011/mode0_work2",
+            "V011/mode0_work3",
+            "V011/mode0_work4",
+            "V011/mode0_work5",
+            "V011/mode1_work0",
+            "V011/mode1_work1",
+            "V011/mode1_work2",
+            "V011/mode1_work3",
+            "V011/mode1_work4",
+            "V011/mode1_work5",
+            "V011/mode2_work0",
+            "V011/mode2_work1",
+            "V011/mode2_work2",
+            "V011/mode2_work3",
+            "V011/mode2_work4",
+            "V011/mode2_work5",
+            "V011/mode3_work0",
+            "V011/mode3_work1",
+            "V011/mode3_work2",
+            "V011/mode3_work3",
+            "V011/mode3_work4",
+            "V011/mode3_work5",
+            "V011/mode4_work0",
+            "V011/mode4_work1",
+            "V011/mode4_work2",
+            "V011/mode4_work3",
+            "V011/mode4_work4",
+            "V011/mode4_work5",
+            "V011/mode5_work0",
+            "V011/mode5_work1",
+            "V011/mode5_work2",
+            "V011/mode5_work3",
+            "V011/mode5_work4",
+            "V011/mode5_work5",
+            "V011/mode6_work0",
+            "V011/mode6_work1",
+            "V011/mode6_work2",
+            "V011/mode6_work3",
+            "V011/mode6_work4",
+            "V011/mode6_work5",
+            "V011/mode7_work0",
+            "V011/mode7_work1",
+            "V011/mode7_work2",
+            "V011/mode7_work3",
+            "V011/mode7_work4",
+            "V011/mode7_work5",
+            "V011/mode8_work0",
+            "V011/mode8_work1",
+            "V011/mode8_work2",
+            "V011/mode8_work3",
+            "V011/mode8_work4",
+            "V011/mode8_work5",
+            "V011/mode9_work0",
+            "V011/mode9_work1",
+            "V011/mode9_work2",
+            "V011/mode9_work3",
+            "V011/mode9_work4",
+            "V011/mode9_work5"
+          ],
+          "path": "cores/cpu27/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU27-V012",
       "title": "Mutate promotion wakeup merge, checkpoint reference tracking, age comparison and generation match.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu27/verification.md",
           "detail": "Readiness, lifetime, precise-commit and identity checkers each detect the assigned mutation."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu27/verification/directed.py",
+          "detail": "Require each negative to terminate at its assigned checker on both harts under all three depth limits."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu27/verification/results.json",
+          "detail": "Require each negative to terminate at its assigned checker on both harts under all three depth limits."
         }
       ],
       "required_interactions": [
         "Every mutant detected at reduced wrap-friendly and large target configurations."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Every mutant detected at reduced wrap-friendly and large target configurations.",
+          "required_cells": [
+            "V012/h0_d16_AGE",
+            "V012/h0_d16_GENERATION",
+            "V012/h0_d16_LIFETIME",
+            "V012/h0_d16_WAKE",
+            "V012/h0_d192_AGE",
+            "V012/h0_d192_GENERATION",
+            "V012/h0_d192_LIFETIME",
+            "V012/h0_d192_WAKE",
+            "V012/h0_d256_AGE",
+            "V012/h0_d256_GENERATION",
+            "V012/h0_d256_LIFETIME",
+            "V012/h0_d256_WAKE",
+            "V012/h1_d16_AGE",
+            "V012/h1_d16_GENERATION",
+            "V012/h1_d16_LIFETIME",
+            "V012/h1_d16_WAKE",
+            "V012/h1_d192_AGE",
+            "V012/h1_d192_GENERATION",
+            "V012/h1_d192_LIFETIME",
+            "V012/h1_d192_WAKE",
+            "V012/h1_d256_AGE",
+            "V012/h1_d256_GENERATION",
+            "V012/h1_d256_LIFETIME",
+            "V012/h1_d256_WAKE"
+          ],
+          "hit_cells": [
+            "V012/h0_d16_AGE",
+            "V012/h0_d16_GENERATION",
+            "V012/h0_d16_LIFETIME",
+            "V012/h0_d16_WAKE",
+            "V012/h0_d192_AGE",
+            "V012/h0_d192_GENERATION",
+            "V012/h0_d192_LIFETIME",
+            "V012/h0_d192_WAKE",
+            "V012/h0_d256_AGE",
+            "V012/h0_d256_GENERATION",
+            "V012/h0_d256_LIFETIME",
+            "V012/h0_d256_WAKE",
+            "V012/h1_d16_AGE",
+            "V012/h1_d16_GENERATION",
+            "V012/h1_d16_LIFETIME",
+            "V012/h1_d16_WAKE",
+            "V012/h1_d192_AGE",
+            "V012/h1_d192_GENERATION",
+            "V012/h1_d192_LIFETIME",
+            "V012/h1_d192_WAKE",
+            "V012/h1_d256_AGE",
+            "V012/h1_d256_GENERATION",
+            "V012/h1_d256_LIFETIME",
+            "V012/h1_d256_WAKE"
+          ],
+          "path": "cores/cpu27/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU27-G001",
       "title": "Complete inherited suites and all stage graduation obligations",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu27/verification.md",
           "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu27/tb/combined.sv",
+          "detail": "Full-capacity translated RV64, 128-hart migration, kernel probes, driver, matrix, recovery, VM, promotion proof and CPU26 audit."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu27/verification/results.json",
+          "detail": "Full-capacity translated RV64, 128-hart migration, kernel probes, driver, matrix, recovery, VM, promotion proof and CPU26 audit."
         }
       ],
       "required_interactions": [],
-      "open": [
-        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": []
     }
   ]
 }

@@ -80,7 +80,7 @@ help:
 	@echo 'make graduation CPU=14  Revalidate archived CPU14 evidence without installed simulation tools'
 	@echo 'make wave1 CPU=20      Check RRIP, signature training, quotas, dirty data and bank UVM'
 	@echo 'make wave2 CPU=20      Add prefetch checks, paired 32-hart runs and five RTL mutations'
-	@echo 'make report CPU=20     Verify CPU20 measurements and open translation requirements'
+	@echo 'make report CPU=20     Check CPU20 cache, translation and early kernel evidence'
 	@echo 'make wave1 CPU=19      Check mesh routing, framing, endpoint errors and UVM'
 	@echo 'make wave2 CPU=19      Add credit stress, arbitration, mutations and 32-hart traffic'
 	@echo 'make report CPU=19     Reconstruct the archived mesh coverage and check outstanding gates'
@@ -192,16 +192,24 @@ boundary:
 	$(STAGE_MAKE) matrix
 endif
 else ifeq ($(CPU_NUMBER),20)
-.PHONY: wave1 wave2 wave1-check wave2-check system
+.PHONY: wave1 wave2 wave1-check wave2-check system wave3 wave3-check kernel-sweep walk-mutation
 guard:
 	@test -s cores/cpu20/rtl.f
 CPU20_MAKE = $(MAKE) -C cores/cpu20 VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' JOBS=$(JOBS)
-lint test system uvm unit-test rtl-mutation wave1 wave2 regress: guard
+lint test system uvm unit-test rtl-mutation wave1 wave2: guard
 	$(CPU20_MAKE) $@ SEED=$(if $(filter file,$(origin SEED)),20,$(SEED))
 fast-regress: test
 uvm-regress: uvm
-wave1-check wave2-check report: guard
+wave3 walk-mutation: guard
+	$(CPU20_MAKE) -f verification/wave3/tests.mk $@
+kernel-sweep: guard
+	$(CPU20_MAKE) -f verification/wave3/tests.mk $@ LINUX_TAR='$(if $(LINUX_TAR),$(abspath $(LINUX_TAR)))' GUEST_DIR='$(if $(GUEST_DIR),$(abspath $(GUEST_DIR)))'
+regress: guard
+	$(CPU20_MAKE) wave2
+	$(CPU20_MAKE) -f verification/wave3/tests.mk wave3
+wave1-check wave2-check wave3-check report: guard
 	$(CPU20_MAKE) check
+	$(CPU20_MAKE) -f verification/wave3/tests.mk wave3-check
 	python3 tools/coverage-audit.py --cpu 20 --validate-evidence
 else ifeq ($(CPU_NUMBER),19)
 .PHONY: wave1 wave2 wave1-check wave2-check system

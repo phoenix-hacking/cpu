@@ -1,6 +1,6 @@
 # CPU20 verification plan
 
-**Waves 1 and 2 have executable evidence.** See the [measurements and exclusions](validation.md), [scenario ledger](verification/requirements.json) and [replay checker](verification/run.py). The original requirements below remain the graduation criteria. Inherited reruns, system-level translation, live restart and full closure remain open.
+**Waves 1–3 have executable evidence.** See the [measurements and exclusions](validation.md), [scenario ledger](verification/requirements.json) and [replay checker](verification/run.py). The original requirements below remain the graduation criteria. The [Wave 3 replay](verification/wave3/run3.py) adds directed translation and pointer cases, supervisor code, warm restart, paired inherited workloads and kernel traces. The full mesh platform, wider inherited qualification and general closure remain open.
 
 ## Environment and observation
 

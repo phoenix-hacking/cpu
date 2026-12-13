@@ -25,7 +25,9 @@ rtl/scalar/cpu05_fp_execute.sv
 rtl/scalar/rv64c_decode.sv
 rtl/scalar/rv64_execute.sv
 rtl/scalar/cpu05_pmp.sv
-rtl/scalar/cpu05_mmu.sv
+rtl/vm/cpu20_vm_pkg.sv
+rtl/vm/cpu20_l2_tlb.sv
+rtl/vm/cpu20_ptw_cluster.sv
 rtl/scalar/cpu05_l2.sv
 rtl/scalar/cpu07_pkg.sv
 rtl/scalar/cpu08_pkg.sv
@@ -80,6 +82,7 @@ rtl/cpu17_pool.sv
 rtl/cpu17_fetch.sv
 rtl/cpu20_tile.sv
 rtl/cpu20_processor.sv
+rtl/vm/cpu20_pointer.sv
 rtl/cpu20_home.sv
 rtl/cpu20_system.sv
 tb/cpu20_system_tb.sv

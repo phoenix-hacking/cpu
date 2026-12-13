@@ -16,7 +16,7 @@ make boundary CPU=14
 make isolated-uvm CPU=14
 ```
 
-The [build and verification guide](docs/standalone.md) covers detached builds, CPU14's additional whole-core campaign, checked negative tests, coverage and the limits of RTL validation. CPU15 and CPU16 have open graduation requirements. CPU17 passed its finite two-hart contract through early Linux entry. CPU18 passed all three finite waves, including early Linux kernel entry and vector execution on 16 harts. CPU19 has completed two network waves and runs a 32-hart coherent machine-mode program. CPU20 runs that program with adaptive cache policies enabled and disabled.
+The [build and verification guide](docs/standalone.md) covers detached builds, CPU14's additional whole-core campaign, checked negative tests, coverage and the limits of RTL validation. CPU15 and CPU16 have open graduation requirements. CPU17 passed its finite two-hart contract through early Linux entry. CPU18 passed all three finite waves, including early Linux kernel entry and vector execution on 16 harts. CPU19 has completed two network waves and runs a 32-hart coherent machine-mode program. CPU20 adds adaptive cache policies and coordinated restart on 32 harts. A separate two-hart profile runs through early Linux entry with shared Sv39 translation.
 
 | Stage | Current target | Run |
 |---|---|---|
@@ -25,7 +25,7 @@ The [build and verification guide](docs/standalone.md) covers detached builds, C
 | [CPU17](cores/cpu17/README.md) | Two hardware threads with shared scalar and vector lanes, coherent on-chip RAM, per-hart runahead, [paired measurements](cores/cpu17/verification/workloads.csv) and [kernel-only SMP boots](cores/cpu17/validation.md) | `make graduation CPU=17` |
 | [CPU18](cores/cpu18/README.md) | Eight SMT2 tiles with private L2 banks, distributed directories and [16-hart atomic, restart and kernel tests](cores/cpu18/validation.md) | `make report CPU=18` |
 | [CPU19](cores/cpu19/README.md) | Sixteen SMT2 tiles on a 4×4 mesh with four virtual channels, credit flow control and a [coherent handoff and atomic counter](cores/cpu19/validation.md) | `make wave2 CPU=19` |
-| [CPU20](cores/cpu20/README.md) | Four-way write-back banks, per-domain replacement, guarded prefetch and [32-hart comparisons](cores/cpu20/validation.md). Shared translation is open. | `make report CPU=20` |
+| [CPU20](cores/cpu20/README.md) | Four-way banks, bounded prefetch, dual page walkers, [32-hart restart and two-hart kernel results](cores/cpu20/validation.md) | `make report CPU=20` |
 
 Use `make report CPU=15`, `make report CPU=16`, `make report CPU=17`, `make report CPU=18`, `make report CPU=19` or `make report CPU=20` for a quick check of the
 source-bound records. See [CPU15 results](cores/cpu15/standalone-validation.md),

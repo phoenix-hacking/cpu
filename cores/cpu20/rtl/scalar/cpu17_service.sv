@@ -4,6 +4,7 @@
 // Privilege, translation and the exactly-owned physical service boundary.
 module cpu17_service #(parameter int VLEN=256, LANES=2, WIDTH=2,parameter logic[63:0] HART_ID=0)(
   input logic [3:0] tile_id_i,
+  output cpu20_vm_pkg::port_in_t vm_o,input cpu20_vm_pkg::port_out_t vm_i,
   input logic clk_i,rst_ni,input logic[11:0] irq_i,input logic[63:0] time_i,
   output cpu17_pkg::beat_t beat_o,input cpu17_pkg::beat_result_t beat_i,
   input logic beat_grant_i,output logic vector_busy_o,output logic [15:0] vstart_o,vl_o,
@@ -180,11 +181,37 @@ module cpu17_service #(parameter int VLEN=256, LANES=2, WIDTH=2,parameter logic[
     mmu_memory_ready=req_ready_i&&mmu_memory_valid;rsp_ready_o=(mmu_response_ready&&!mmu_flush)||bus_state_q==BUS_WAIT;
     translations_o=tlb_hits+walks;
   end
-  cpu05_mmu mmu(.clk_i,.rst_ni,.valid_i(mmu_valid),.ready_o(mmu_ready),.va_i(va_q),
-    .store_i(store_q),.execute_i(access_execute),.privilege_i(effective_privilege),.csr_i(csr_state_o),.sfence_i(mmu_flush),
-    .valid_o(mmu_result),.ready_i(mmu_result_ready),.pa_o(mmu_pa),.fault_o(mmu_fault),.cause_o(mmu_cause),
-    .mem_valid_o(mmu_memory_valid),.mem_ready_i(mmu_memory_ready),.mem_req_o(mmu_request),
-    .mem_valid_i(rsp_valid_i&&!mmu_flush),.mem_ready_o(mmu_response_ready),.mem_rsp_i(rsp_i),.hits_o(tlb_hits),.walks_o(walks),.restarts_o(restarts));
+  // Shared translation owns only lookup and PTE traversal. The
+  // existing physical request owner, final PMP check and fault path stay
+  // local to this thread. No PTE access may leave the RAM aperture.
+  logic pt_allowed;
+  cpu05_pmp walk_protection(.cfg_i(csr_state_o.pmpcfg),.addr_i(csr_state_o.pmpaddr),
+    .privilege_i(PRIV_S),.address_i(vm_i.address),.bytes_i(5'd8),
+    .write_i(1'b0),.execute_i(1'b0),.allow_o(pt_allowed));
+  assign vm_o.q='{va_q,csr_state_o.satp,17'd0,next_id_q,effective_privilege,
+                  store_q,access_execute,csr_state_o.mstatus[18],csr_state_o.mstatus[19],1'b0};
+  assign vm_o.valid=mmu_valid;
+  assign vm_o.take=mmu_result_ready;
+  assign vm_o.fence=mmu_flush;
+  assign vm_o.accepted=mmu_memory_ready;
+  assign vm_o.returned=rsp_valid_i && !mmu_flush;
+  assign vm_o.error=rsp_i.error;
+  assign vm_o.denied=!pt_allowed || vm_i.address[63:24]!=40'h80;
+  assign vm_o.pte=rsp_i.rdata;
+  assign mmu_ready=vm_i.ready;
+  assign mmu_result=vm_i.valid;
+  assign mmu_pa=vm_i.result.pa;
+  assign mmu_fault=vm_i.result.fault;
+  assign mmu_cause=64'(vm_i.result.cause);
+  assign mmu_memory_valid=vm_i.issue && !vm_o.denied;
+  assign mmu_response_ready=vm_i.receive;
+  assign tlb_hits=64'(vm_i.counts.hits);
+  assign walks=64'(vm_i.counts.starts)+64'(vm_i.counts.merged);
+  assign restarts=64'(vm_i.counts.restarts);
+  always_comb begin
+    mmu_request='0;mmu_request.kind=MEM_READ;
+    mmu_request.addr=vm_i.address;mmu_request.size=3;
+  end
   cpu05_pmp protection(.cfg_i(csr_state_o.pmpcfg),.addr_i(csr_state_o.pmpaddr),.privilege_i(effective_privilege),
     .address_i(translated_pa),.bytes_i(access_bytes),.write_i(store_q),.execute_i(access_execute),.allow_o(pmp_allow));
   cpu05_pmp word_protection(.cfg_i(csr_state_o.pmpcfg),.addr_i(csr_state_o.pmpaddr),.privilege_i(effective_privilege),

@@ -1,17 +1,21 @@
 # CPU20 — Adaptive cache/prefetch/translation hierarchy
 
-**Waves 1 and 2 are implemented.** Each of the 16 mesh homes now has its own four-way write-back bank. Start with the [bank RTL](rtl/cpu20_core.sv), follow a coherent request through the [home](rtl/cpu20_home.sv), then compare the [controlled experiments](validation.md) with the [32-hart program](tb/cpu20_system_tb.sv).
+**All three engineering waves have executable tests.** Each of the 16 SMT2 tiles shares a [translation cluster](rtl/vm/cpu20_ptw_cluster.sv) across its two contexts. Each mesh home has a four-way write-back bank and a [bounded pointer helper](rtl/vm/cpu20_pointer.sv). Start with the [bank RTL](rtl/cpu20_core.sv), follow a coherent request through the [home](rtl/cpu20_home.sv), then compare the [controlled experiments](validation.md) with the [32-hart program](tb/cpu20_system_tb.sv).
 
-The [contract](contract.md) specifies what can be inferred from these tests. The [wave plan](wave-plan.md) keeps translation and the remaining qualification work visible. All SystemVerilog inputs are local to this folder except Accellera UVM. From the repository root run the following commands.
+The [contract](contract.md) specifies what can be inferred from these tests. The [wave plan](wave-plan.md) separates the 32-hart machine-mode mesh from the two-hart supervisor and kernel tests. Stage graduation is open. All SystemVerilog inputs are local to this folder except Accellera UVM. From the repository root run the following commands.
 
 ```sh
 make report CPU=20
 make bootstrap
 make wave1 CPU=20
 make wave2 CPU=20
+make wave3 CPU=20
+make kernel-sweep CPU=20 LINUX_TAR=/path/to/linux-6.12.60.tar.xz
 ```
 
-Wave 2 includes Wave 1. A detached copy supports `make check` or `make wave2 VERILATOR=/path/to/verilator UVM_HOME=/path/to/uvm`. Use `make test SEED=71` for a bank-only run. The lesson below describes the full target, including the shared translation structures still to come.
+Wave 2 includes Wave 1. A detached copy supports `make check` or `make wave2 VERILATOR=/path/to/verilator UVM_HOME=/path/to/uvm`. Use `make test SEED=71` for a bank-only run. Run the detached third wave with `make -f verification/wave3/tests.mk wave3 VERILATOR=/path/to/verilator`. This uses the recorded Linux evidence and runs the remapping programs on live RTL. The separate kernel sweep rebuilds and reruns the guest. A matching packed guest directory can be supplied as `GUEST_DIR`.
+
+For a short exercise, follow the two requests in [the remap program](verification/wave3/cpu20_remap.sv). Both harts read the same virtual address under ASID 15. Each uses a different root. Each changes a 2 MiB leaf into a pointer to a page of 4 KiB leaves, fences and reads again. Predict the four physical addresses, then find the checks that reject a stale value or a request to the sibling’s page table.
 
 ## Why capacity alone is insufficient
 

@@ -37,8 +37,10 @@ module cpu21_smp_inherited_tb;
       if (stale || cycles>100000) $fatal(1,"G17_INHERITED_TRANSPORT");
     end
   end
+  `include "tb/cpu26_pipeline.svh"
   initial begin
     if (!$value$plusargs("SEED=%d",seed)) seed=42;
+    if ($test$plusargs("STORAGE")) begin storage_campaign();paired_execution();$finish;end
     for (int k=0;k<7;k++) for (int size=0;size<3;size++) begin
       @(negedge clk);
       hart[0].endpoint.prepare(k,size,seed);

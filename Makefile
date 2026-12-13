@@ -105,6 +105,10 @@ help:
 	@echo 'make wave1 CPU=22      Four-domain NUMA, hashed homes and broadcast control'
 	@echo 'make wave2 CPU=22      Add reference topology, UVM, inherited tests, mutations and SAT'
 	@echo 'make wave3 CPU=22      Run 128 harts, live page relocation and two Linux leaders'
+	@echo 'make wave1 CPU=26      ECC proof, RAS controls, firmware and checker negatives'
+	@echo 'make wave2 CPU=26      Storage injections, SMT, NUMA, litmus and UVM'
+	@echo 'make wave3 CPU=26      128 harts, page relocation and Linux kernel probes'
+	@echo 'make report CPU=26     Audit the CPU22-based parallel-stage evidence'
 	@echo 'make report CPU=22     Validate CPU22 and its inherited evidence'
 bootstrap:
 	sh tools/bootstrap.sh
@@ -236,6 +240,19 @@ uvm-regress: uvm
 kernel-sweep: guard
 	$(CPU19_MAKE) kernel-sweep LINUX_TAR='$(if $(LINUX_TAR),$(abspath $(LINUX_TAR)))'
 wave1-check wave2-check wave3-check report: graduation
+else ifeq ($(CPU_NUMBER),26)
+.PHONY: wave1 wave2 wave3 scale migrate stop software kernel formal images litmus inherit pipeline numa service directory memory
+guard:
+	@test -s cores/cpu26/platform.f
+CPU26_MAKE = $(MAKE) -C cores/cpu26 VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' JOBS=$(JOBS)
+lint test uvm rtl-mutation wave1 wave2 report scale migrate stop software formal litmus inherit pipeline images numa service directory memory hardware-check: guard
+	$(CPU26_MAKE) $@
+kernel wave3 regress: guard
+	$(CPU26_MAKE) $@ LINUX_TAR='$(if $(LINUX_TAR),$(abspath $(LINUX_TAR)))' GUEST_DIR='$(if $(GUEST_DIR),$(abspath $(GUEST_DIR)))'
+fast-regress: test
+uvm-regress: uvm
+unit-test: memory directory
+boundary hardware-boundary: hardware-check
 else ifeq ($(CPU_NUMBER),22)
 .PHONY: wave1 wave2 wave3 wave1-check wave2-check wave3-check system kernel scale migrate formal g001 replay images litmus inherit
 guard:
@@ -421,10 +438,10 @@ plan:
 	  test '$(CPU)' -ge 1 && test '$(CPU)' -le 28 || exit 2; \
 	  num=$$(echo '$(CPU)' | sed 's/^0*//'); core=$$(printf 'cpu%02d' "$$num"); cat "cores/$$core/verification.md"
 .PHONY: isolated-uvm isolated-fullcore-uvm
-ifeq ($(CPU_NUMBER),22)
+ifneq ($(filter 22 26,$(CPU_NUMBER)),)
 isolated-uvm: flat-check
 	@set -eu; d=$$(mktemp -d); trap 'rm -rf "$$d"' EXIT; \
-	  (cd cores/cpu22 && tar cf - --exclude=obj_dir .) | tar xf - -C "$$d"; \
+	  (cd cores/$(CORE) && tar cf - --exclude=obj_dir .) | tar xf - -C "$$d"; \
 	  $(MAKE) -C "$$d" uvm VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' JOBS=$(JOBS)
 else ifeq ($(CPU_NUMBER),21)
 isolated-uvm: flat-check
@@ -448,7 +465,7 @@ flat-check:
 	python3 tools/check-flat.py
 	python3 tools/test-portability.py
 
-ifeq ($(filter 15 16 17 18 19 20 21 22,$(CPU_NUMBER)),)
+ifeq ($(filter 15 16 17 18 19 20 21 22 26,$(CPU_NUMBER)),)
 boundary hardware-boundary: guard
 	python3 tools/boundary.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)' --jobs $(JOBS) $(if $(filter hardware-boundary,$@),--hardware)
 
@@ -481,6 +498,7 @@ queue-check: guard
 hardware-check: queue-check
 endif
 
+ifneq ($(CPU_NUMBER),26)
 hardware-check: guard
 	python3 tools/rtl-hardware.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)'
 
@@ -488,6 +506,7 @@ ifneq ($(filter 15 16 17 18 19 20 21 22,$(CPU_NUMBER)),)
 regress: hardware-check
 else
 regress: boundary hardware-check
+endif
 endif
 curriculum-check: flat-check
 	sh tools/check-curriculum.sh

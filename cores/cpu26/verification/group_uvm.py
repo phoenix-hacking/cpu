@@ -16,7 +16,7 @@ def pack(match):
     size = 0
     for name in names:
         length = (folder / (name + ".cpp")).stat().st_size
-        if size and size + length > 750000:
+        if size and size + length > 420000:
             chunks.append(current)
             current = []
             size = 0

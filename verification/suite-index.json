@@ -1,5 +1,5 @@
 {
-  "policy": "CPU1 through CPU13 have executable standalone and Accellera UVM suites. CPU3 through CPU13 add unit campaigns; CPU4 and CPU5 execute supplied platform firmware, and CPU6 onward preserve actual coherent-hart software. CPU11, CPU12 and CPU13 have executed source-bound evidence for complete finite curriculum graduation, including preserved canonical campaigns, complete declared interaction products, exact checker controls and their stage-specific formal or measurement gates. CPU13 additionally validates per-program fusion activity with eight supplemental omission negatives, separate from its 751 canonical outcomes. The separate graduation_status records that finite result; general verification_closure remains not_claimed for broader correctness, certification, OS boot or physical claims. A scenario specification or partial subset report is not complete executed qualification. CPU14 has completed centralized and integrated banking/cluster/memory engineering waves and is executing finite third-wave prediction/reset, UVM, memory/coherence and reduced formal qualification. Its original complete-stage requirements and graduation remain open. CPU15 and CPU16 retain partial standalone suites and open graduation gates. CPU17 has finite two-hart graduation evidence through instrumented early Linux kernel entry, without user space. CPU18 has three source-bound waves covering distributed coherence, atomics, coordinated restart and 16-hart early Linux entry under two home mappings. CPU19 has three standalone waves including full mesh load, drained retraining and two 32-hart early kernel entries with vector probes. CPU20 passed the finite adaptive-bank and shared-translation campaigns, CPU19 mesh comparison, 32-hart remapping and both 32-hart early Linux boot orders. CPU21 passed its three waves with timed DRAM, a 64-hart coherence test and two 32-hart early Linux entries on the full-memory platform. CPU22 passed its finite four-domain NUMA campaign with 128-hart execution, a live page move and eight-hart kernel placement probes in two boot orders. CPUs23\u201328 remain specified only. Each implemented CPU owns its contract, tests and evidence under cores/cpuNN/.",
+  "policy": "CPU1 through CPU13 have executable standalone and Accellera UVM suites. CPU3 through CPU13 add unit campaigns; CPU4 and CPU5 execute supplied platform firmware, and CPU6 onward preserve actual coherent-hart software. CPU11, CPU12 and CPU13 have executed source-bound evidence for complete finite curriculum graduation, including preserved canonical campaigns, complete declared interaction products, exact checker controls and their stage-specific formal or measurement gates. CPU13 additionally validates per-program fusion activity with eight supplemental omission negatives, separate from its 751 canonical outcomes. The separate graduation_status records that finite result; general verification_closure remains not_claimed for broader correctness, certification, OS boot or physical claims. A scenario specification or partial subset report is not complete executed qualification. CPU14 has completed centralized and integrated banking/cluster/memory engineering waves and is executing finite third-wave prediction/reset, UVM, memory/coherence and reduced formal qualification. Its original complete-stage requirements and graduation remain open. CPU15 and CPU16 retain partial standalone suites and open graduation gates. CPU17 has finite two-hart graduation evidence through instrumented early Linux kernel entry, without user space. CPU18 has three source-bound waves covering distributed coherence, atomics, coordinated restart and 16-hart early Linux entry under two home mappings. CPU19 has three standalone waves including full mesh load, drained retraining and two 32-hart early kernel entries with vector probes. CPU20 passed the finite adaptive-bank and shared-translation campaigns, CPU19 mesh comparison, 32-hart remapping and both 32-hart early Linux boot orders. CPU21 passed its three waves with timed DRAM, a 64-hart coherence test and two 32-hart early Linux entries on the full-memory platform. CPU22 passed its finite four-domain NUMA campaign with 128-hart execution, a live page move and eight-hart kernel placement probes in two boot orders. CPU23 supplies virtualized execution, guest interrupts and coherent I/O. CPU24 through CPU26 retain the original parallel campaigns and add cumulative evidence for the heterogeneous processor, chiplet links and RAS platform. Only CPU27 and CPU28 remain specified without implementations. Each implemented CPU owns its contract, tests and evidence under cores/cpuNN/.",
   "schema_version": 1,
   "suites": [
     {
@@ -637,9 +637,20 @@
       "wave3_evidence": "cores/cpu23/verification/results.json"
     },
     {
+      "completed_waves": [
+        1,
+        2,
+        3
+      ],
       "cpu": "cpu24",
-      "evidence": null,
-      "execution_status": "not_implemented",
+      "cumulative_sync": "cpu23",
+      "evidence": "cores/cpu24/sync/results.json",
+      "execution_status": "recorded_passing_campaign",
+      "graduation_scope": "declared_finite_stage_contract",
+      "graduation_status": "checked",
+      "implementation_contract": "cores/cpu24/contract.md",
+      "parallel_evidence": "cores/cpu24/verification/results.json",
+      "requirements": "cores/cpu24/sync/requirements.json",
       "scenario_ids": [
         "CPU24-V001",
         "CPU24-V002",
@@ -655,12 +666,26 @@
         "CPU24-V012"
       ],
       "specification": "cores/cpu24/verification.md",
-      "verification_closure": "not_claimed"
+      "uvm_execution_status": "recorded_passing_campaign",
+      "validation_report": "cores/cpu24/sync/README.md",
+      "verification_closure": "not_claimed",
+      "wave3_evidence": "cores/cpu24/sync/results.json"
     },
     {
+      "completed_waves": [
+        1,
+        2,
+        3
+      ],
       "cpu": "cpu25",
-      "evidence": null,
-      "execution_status": "not_implemented",
+      "cumulative_sync": "cpu24",
+      "evidence": "cores/cpu25/sync/results.json",
+      "execution_status": "recorded_passing_campaign",
+      "graduation_scope": "declared_finite_stage_contract",
+      "graduation_status": "checked",
+      "implementation_contract": "cores/cpu25/contract.md",
+      "parallel_evidence": "cores/cpu25/verification/results.json",
+      "requirements": "cores/cpu25/sync/requirements.json",
       "scenario_ids": [
         "CPU25-V001",
         "CPU25-V002",
@@ -676,12 +701,26 @@
         "CPU25-V012"
       ],
       "specification": "cores/cpu25/verification.md",
-      "verification_closure": "not_claimed"
+      "uvm_execution_status": "recorded_passing_campaign",
+      "validation_report": "cores/cpu25/sync/README.md",
+      "verification_closure": "not_claimed",
+      "wave3_evidence": "cores/cpu25/sync/results.json"
     },
     {
+      "completed_waves": [
+        1,
+        2,
+        3
+      ],
       "cpu": "cpu26",
-      "evidence": null,
-      "execution_status": "not_implemented",
+      "cumulative_sync": "cpu25",
+      "evidence": "cores/cpu26/sync/results.json",
+      "execution_status": "recorded_passing_campaign",
+      "graduation_scope": "declared_finite_stage_contract",
+      "graduation_status": "checked",
+      "implementation_contract": "cores/cpu26/contract.md",
+      "parallel_evidence": "cores/cpu26/verification/results.json",
+      "requirements": "cores/cpu26/sync/requirements.json",
       "scenario_ids": [
         "CPU26-V001",
         "CPU26-V002",
@@ -697,7 +736,10 @@
         "CPU26-V012"
       ],
       "specification": "cores/cpu26/verification.md",
-      "verification_closure": "not_claimed"
+      "uvm_execution_status": "recorded_passing_campaign",
+      "validation_report": "cores/cpu26/sync/README.md",
+      "verification_closure": "not_claimed",
+      "wave3_evidence": "cores/cpu26/sync/results.json"
     },
     {
       "cpu": "cpu27",

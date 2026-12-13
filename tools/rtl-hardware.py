@@ -37,7 +37,7 @@ def check(text):
         if not re.fullmatch(start, index[2]) or not bound:
             raise ValueError(f"review loop bounds in {loop.group()}")
         step_op = '++' if bound[1] == '<' else '--'
-        if step not in (name + step_op, step_op + name):
+        if step not in (name + step_op, step_op + name, name + '=' + name + step_op[0] + '1'):
             raise ValueError(f"loop does not advance toward its bound in {loop.group()}")
         block = re.compile(r'\s*begin\b').match(clean, loop.end())
         if block:
@@ -86,10 +86,40 @@ def mesh_system(stage, verilator, large=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--cpu', required=True, type=int, choices=range(1, 24))
+    parser.add_argument('--cpu', required=True, type=int, choices=range(1, 27))
     parser.add_argument('--verilator', default='verilator')
     opts = parser.parse_args()
     stage = ROOT / 'cores' / f'cpu{opts.cpu:02}'
+    if 24 <= opts.cpu <= 26:
+        top = f'cpu{opts.cpu}_sync'
+        args = [opts.verilator, '-DSYNTHESIS', '-f', 'sync/rtl.f',
+                '--replication-limit', '16384', '--unroll-count', '4']
+        text = subprocess.check_output([*args, '-E', '-P'], cwd=stage, text=True)
+        if opts.cpu == 26:
+            # The CRC8 argument is a packed type. Its width is an elaboration constant.
+            if text.count('for(int i=$bits(request_t)-1;') != 1:
+                raise ValueError('Review CPU26 request CRC width')
+            text = text.replace('for(int i=$bits(request_t)-1;', 'for(int i=REQUEST_BITS-1;')
+        if opts.cpu >= 25:
+            # Specialize the single CRC function at its two constant sizes
+            # for loop checking only. Elaborate the original HDL below.
+            calls = re.findall(r'\bcrc16\s*\((.*)', text)
+            sizes = [c.rsplit(',', 1)[-1].split(')')[0].strip() for c in calls[1:]]
+            if (len(calls) != 5 or sorted(sizes) != ['40', '40', 'BITS-16', 'BITS-16']
+                    or text.count('for(int i=size-1;') != 1):
+                raise ValueError('Review CPU25 CRC bounds and call sites')
+            for start in ['39', 'BITS-17']:
+                loops = check(text.replace('for(int i=size-1;', 'for(int i='+start+';'))
+        else:
+            loops = check(text)
+        (stage / 'obj_dir').mkdir(exist_ok=True)
+        env = os.environ.copy()
+        env['MAKEFILES'] = (env.get('MAKEFILES', '') + ' ' + str(stage/'verification/hierarchy.mk')).strip()
+        with tempfile.TemporaryDirectory(dir=stage/'obj_dir') as tmp:
+            subprocess.run([*args, '--cc', '--hierarchical', '--top-module', top,
+                            '--Mdir', str(Path(tmp).relative_to(stage))], cwd=stage, env=env, check=True)
+        print(f'PASS CPU{opts.cpu} cumulative 64-tile hardware view, {loops} bounded loops, top {top}')
+        return
     top = re.search(r'^RTL_TOP := (\w+)', (stage / 'tops.mk').read_text(), re.M)[1]
     command = [opts.verilator, '-DSYNTHESIS', '-f', 'rtl.f']
     if opts.cpu in (15, 17, 18, 19, 22, 23):

@@ -27,8 +27,19 @@ for r in records:
         if not Path(r[field]).is_relative_to(owner):
             errors.append(f"{r['id']}: {field} must stay inside its own CPU folder")
     if r["rtl_status"] == "implemented":
-        for relative in (f"rtl/{r['id']}_core.sv", f"tb/{r['id']}_tb.sv",
-                         "Makefile"):
+        if r['id'] in ('cpu24', 'cpu25', 'cpu26'):
+            rtl = f"sync/rtl/{r['id']}_sync.sv"
+            bench = f"sync/tb/{r['id']}_sync_tb.sv"
+            required = (rtl, bench, "Makefile", "sync/Makefile", "sync/handoff.mk",
+                        "sync/rtl.f", "sync/requirements.json")
+            if (r.get("prerequisites") != [f"cpu{int(r['id'][3:])-1}"] or
+                r.get("rtl_top_source") != str(owner / rtl) or
+                r.get("simulation_top_source") != str(owner / bench) or
+                r.get("rtl_top") != Path(rtl).stem or r.get("simulation_top") != Path(bench).stem):
+                errors.append(f"{r['id']}: invalid cumulative system metadata")
+        else:
+            required = (f"rtl/{r['id']}_core.sv", f"tb/{r['id']}_tb.sv", "Makefile")
+        for relative in required:
             if not (root / owner / relative).is_file():
                 errors.append(f"{r['id']}: missing CPU-local implementation file {relative}")
         # A stage may retain an earlier top while qualifying a named later

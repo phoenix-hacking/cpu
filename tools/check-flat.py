@@ -22,6 +22,28 @@ def local(base, entry):
     return path
 
 
+def cumulative(base):
+    name = base.name
+    listed = (base / 'sync/rtl.f').read_text().splitlines()
+    rtl = [local(base, line) for line in listed]
+    require(rtl and len({x.name for x in rtl}) == len(rtl), f"{name} duplicate RTL")
+    require(all(x.suffix == '.sv' and (x.is_relative_to(base/'rtl') or
+                x.is_relative_to(base/'sync/rtl')) for x in rtl), f"{name} non-RTL input")
+    require(set((base / 'sync/rtl').rglob('*.sv')) <= set(rtl), f"{name} unlisted overlay")
+    tb = local(base, f"sync/tb/{name}_sync_tb.sv")
+    for design in (rtl[-1], tb, local(base, 'sync/tb/handoff.sv')):
+        require(re.search(rf'\bmodule\s+{design.stem}\b', design.read_text()),
+                f"{name} invalid module in {design}")
+    require(rtl[-1].name == name + '_sync.sv', f"{name} incorrect top")
+    for path in rtl + list((base/'sync/tb').glob('*sv*')):
+        for include in re.findall(r'`include\s+"([^"]+)"', path.read_text()):
+            local(base, include)
+    for path in base.glob('*.f'):
+        for line in path.read_text().splitlines():
+            local(base, line)
+    print(f'{name} {len(rtl)} cumulative RTL inputs, local kernel and handoff benches')
+
+
 def check(n):
     base = ROOT / 'cores' / f'cpu{n:02}'
     verify = base / 'verification'
@@ -129,3 +151,6 @@ def check(n):
 if __name__ == '__main__':
     for number in range(1, 24):
         check(number)
+
+    for number in range(24, 27):
+        cumulative(ROOT / "cores" / f"cpu{number}")

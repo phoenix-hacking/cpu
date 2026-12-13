@@ -4,7 +4,7 @@ Build a small processor that you can explain cycle by cycle, then evolve it into
 
 The sequence follows the project's **Comprehensive Architecture Map for the 28-CPU RISC-V SystemVerilog Curriculum**, with the accompanying architecture reports used to explain the mechanisms, their historical development, their limits, and the experiments that distinguish a useful design from a larger one.
 
-## Independent builds for CPU1–23
+## Independent builds for CPU1–26
 
 Each [CPU folder](cores/) contains its RTL, testbenches, reference packages, UVM environment and ordered file lists. Copy one directory to build it on its own. CPU14 uses its own six-wide core and locally compiled components. Names such as `cpu11_csr` identify a block's origin in the lessons.
 
@@ -29,6 +29,21 @@ The [build and verification guide](docs/standalone.md) covers detached builds, C
 | [CPU21](cores/cpu21/README.md) | Multichannel DRAM with [64-hart coherence](cores/cpu21/validation.md) and [32-hart Sv39 remapping, live retraining and early Linux](cores/cpu21/graduation/README.md) | `make report CPU=21` |
 | [CPU22](cores/cpu22/README.md) | Four-domain NUMA with [128-hart coherent execution, live migration and eight-hart Linux placement probes](cores/cpu22/validation.md) | `make report CPU=22` |
 | [CPU23](cores/cpu23/README.md) | Nested translation, virtual interrupts, [Linux host and guest, coherent DMA and page reuse](cores/cpu23/validation.md) | `make report CPU=23` |
+| [CPU24](cores/cpu24/README.md) | Mixed SMT profiles, [guest matrix DMA and coherent completion](cores/cpu24/sync/README.md) | `make report CPU=24` |
+| [CPU25](cores/cpu25/README.md) | [Replay and retraining](cores/cpu25/sync/README.md) across the guest DMA and NUMA paths | `make report CPU=25` |
+| [CPU26](cores/cpu26/README.md) | [Protected directories, scratchpad and service island](cores/cpu26/sync/README.md) with recovery checks | `make report CPU=26` |
+
+### Reproducing CPU24 through CPU26
+
+The cumulative designs follow CPU22 → CPU23 → CPU24 → CPU25 → CPU26. Each stage owns its complete input set. For the last three stages, select `sync/rtl.f` from the CPU directory. The original parallel builds and measurements remain available alongside them. The current requirement ledgers are under `sync/`.
+
+```sh
+make graduation CPU=26
+make hardware-check CPU=26
+make sync-test CPU=26 LINUX_TAR=/path/to/linux-6.12.60.tar.xz JOBS=3
+```
+
+`graduation` checks archived results and prerequisite hashes. `sync-test` executes the cumulative processor, VM, handoff and early Linux cases. Use `GUEST_DIR=/path/to/guest/build` to reuse a pinned image. Each kernel run checks eight harts and stops after the kernel probes. The 64-tile check elaborates the hardware configuration.
 
 Use `make report CPU=15`, `make report CPU=16`, `make report CPU=17`, `make report CPU=18`, `make report CPU=19`, `make report CPU=20`, `make report CPU=21`, `make report CPU=22` or `make report CPU=23` for a quick check of the
 source-bound records. See [CPU15 results](cores/cpu15/standalone-validation.md),

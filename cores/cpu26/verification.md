@@ -1,6 +1,6 @@
 # CPU26 verification plan
 
-**Status: planned requirements and scenarios. No CPU26 DUT, executable stage suite, coverage result, or proof is claimed by this document.** Inherit every applicable CPU01–CPU25 suite; a changed implementation must re-establish the same contract. Unsupported configuration features are excluded explicitly in the manifest, never silently counted as passes.
+**The CPU22-based branch has executed all 12 scenarios under the [finite contract](contract.md).** See the [measured cases](validation.md), [replay targets](wave-plan.md) and [requirement ledger](verification/requirements.json). G001 stays open for the cumulative CPU23–25 platform and inherited suites. The original scenario rows below remain normative for that integration.
 
 ## Environment and observation
 

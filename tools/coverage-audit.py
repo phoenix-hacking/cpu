@@ -110,7 +110,13 @@ def audit(cpu: int, strict_evidence: bool) -> dict:
             if len(cells) != 4:
                 raise EvidenceError(f"CPU{cpu}: cannot parse mandatory interaction row")
             original_interactions[cells[0]] = cells[3]
-    data = json.loads((root / "verification/requirements.json").read_text())
+    ledger = root / ("sync/requirements.json" if 24 <= cpu <= 26 else "verification/requirements.json")
+    data = json.loads(ledger.read_text())
+    if 24 <= cpu <= 26:
+        historical = json.loads((root / "verification/requirements.json").read_text())
+        if (data["requirements"][:-1] != historical["requirements"][:-1] or
+                data["requirements"][-1]["id"] != f"CPU{cpu}-G001"):
+            raise EvidenceError(f"CPU{cpu}: parallel scenario history changed")
     if data.get("schema_version") != 1 or data.get("cpu") != cpu:
         raise EvidenceError(f"CPU{cpu}: unsupported requirements schema")
     rows = data.get("requirements", [])
@@ -145,11 +151,20 @@ def audit(cpu: int, strict_evidence: bool) -> dict:
     return {"cpu": cpu, "mandatory_scenarios": len(expected), "requirements": len(rows),
             "checked": counts["checked"], "open": counts["open"], "not_applicable": counts["not_applicable"],
             "graduated": counts["open"] == 0,
-            "requirements_sha256": hashlib.sha256((root / "verification/requirements.json").read_bytes()).hexdigest(),
+            "requirements_sha256": hashlib.sha256(ledger.read_bytes()).hexdigest(),
             "plan_sha256": hashlib.sha256((root / "verification.md").read_bytes()).hexdigest(), "open_ids": [r["id"] for r in rows if r["status"] == "open"]}
 
 
 def check_bin_closure(cpu: int) -> None:
+    if 24 <= cpu <= 26:
+        # A later platform requires the complete preceding evidence chain.
+        if not audit(cpu - 1, True)["graduated"]:
+            raise EvidenceError(f"CPU{cpu}: prerequisite has open requirements")
+        check_bin_closure(cpu - 1)
+        stage = ROOT / f"cores/cpu{cpu}"
+        subprocess.run([sys.executable, "verification/report.py"], cwd=stage, check=True)
+        subprocess.run([sys.executable, "sync/report.py", "--parent"], cwd=stage, check=True)
+        return
     if cpu == 23:
         subprocess.run(["make", "--no-print-directory", "report", "CPU=22"], cwd=ROOT, check=True)
         subprocess.run([sys.executable, "verification/report.py"], cwd=ROOT/"cores/cpu23", check=True)

@@ -1,0 +1,862 @@
+{
+  "cpu": 24,
+  "requirements": [
+    {
+      "evidence": [
+        {
+          "detail": "Architectural snapshot/retirement model checks full state continuity and numerical equivalence.",
+          "kind": "source",
+          "path": "cores/cpu24/verification.md"
+        },
+        {
+          "detail": "Finite CPU22-based configuration and measured interactions documented in validation.md.",
+          "kind": "coverage",
+          "path": "cores/cpu24/verification/results.json"
+        }
+      ],
+      "id": "CPU24-V001",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V001.directions_live_state_restart_irq",
+            "V001.register_words",
+            "V001.resume_0",
+            "V001.resume_1",
+            "V001.resume_2",
+            "V001.resume_3"
+          ],
+          "interaction": "Both directions \u00d7 scalar/FP/vector active \u00d7 nonzero vstart where supported \u00d7 interrupt coincidence.",
+          "path": "cores/cpu24/verification/results.json",
+          "required_cells": [
+            "V001.directions_live_state_restart_irq",
+            "V001.register_words",
+            "V001.resume_0",
+            "V001.resume_1",
+            "V001.resume_2",
+            "V001.resume_3"
+          ]
+        }
+      ],
+      "open": [],
+      "required_interactions": [
+        "Both directions \u00d7 scalar/FP/vector active \u00d7 nonzero vstart where supported \u00d7 interrupt coincidence."
+      ],
+      "status": "checked",
+      "title": "Migrate workloads with dirty scalar, FP, vector and control state between compatible core types."
+    },
+    {
+      "evidence": [
+        {
+          "detail": "Capability/policy oracle rejects or pins the task before execution; no truncated state transfer.",
+          "kind": "source",
+          "path": "cores/cpu24/verification.md"
+        },
+        {
+          "detail": "Finite CPU22-based configuration and measured interactions documented in validation.md.",
+          "kind": "coverage",
+          "path": "cores/cpu24/verification/results.json"
+        }
+      ],
+      "id": "CPU24-V002",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V002.affinity_profile_rejections",
+            "V002.hart_rom"
+          ],
+          "interaction": "Each incompatibility independently \u00d7 live vector state \u00d7 affinity change \u00d7 capability enumeration.",
+          "path": "cores/cpu24/verification/results.json",
+          "required_cells": [
+            "V002.affinity_profile_rejections",
+            "V002.hart_rom"
+          ]
+        }
+      ],
+      "open": [],
+      "required_interactions": [
+        "Each incompatibility independently \u00d7 live vector state \u00d7 affinity change \u00d7 capability enumeration."
+      ],
+      "status": "checked",
+      "title": "Request migration to cores with incompatible ISA, VLEN, ELEN or required privilege features."
+    },
+    {
+      "evidence": [
+        {
+          "detail": "Inherited coherence/RVWMO oracle checks one coherent order and legal atomic outcomes independent of core speed.",
+          "kind": "source",
+          "path": "cores/cpu24/verification.md"
+        },
+        {
+          "detail": "Finite CPU22-based configuration and measured interactions documented in validation.md.",
+          "kind": "coverage",
+          "path": "cores/cpu24/verification/results.json"
+        }
+      ],
+      "id": "CPU24-V003",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V003.atomic_schedule_0",
+            "V003.atomic_schedule_1",
+            "V003.atomic_schedule_2",
+            "V003.atomic_schedule_3",
+            "V003.atomic_schedule_4",
+            "V003.atomic_schedule_5",
+            "V003.coherent_recovery_4",
+            "V003.linux_leader_0",
+            "V003.linux_leader_7",
+            "V003.live_128",
+            "V003.shared_vector_0",
+            "V003.shared_vector_1",
+            "V003.shared_vector_2",
+            "V003.shared_vector_3",
+            "V003.smt_compact0_seed1",
+            "V003.smt_compact0_seed42",
+            "V003.smt_compact1_seed1",
+            "V003.smt_compact1_seed42",
+            "V003.translation_seed2026",
+            "V003.translation_seed22",
+            "V003.translation_seed71"
+          ],
+          "interaction": "Core type pair \u00d7 SMT sibling \u00d7 shared/false-shared line \u00d7 VM context.",
+          "path": "cores/cpu24/verification/results.json",
+          "required_cells": [
+            "V003.atomic_schedule_0",
+            "V003.atomic_schedule_1",
+            "V003.atomic_schedule_2",
+            "V003.atomic_schedule_3",
+            "V003.atomic_schedule_4",
+            "V003.atomic_schedule_5",
+            "V003.coherent_recovery_4",
+            "V003.linux_leader_0",
+            "V003.linux_leader_7",
+            "V003.live_128",
+            "V003.shared_vector_0",
+            "V003.shared_vector_1",
+            "V003.shared_vector_2",
+            "V003.shared_vector_3",
+            "V003.smt_compact0_seed1",
+            "V003.smt_compact0_seed42",
+            "V003.smt_compact1_seed1",
+            "V003.smt_compact1_seed42",
+            "V003.translation_seed2026",
+            "V003.translation_seed22",
+            "V003.translation_seed71"
+          ]
+        }
+      ],
+      "open": [],
+      "required_interactions": [
+        "Core type pair \u00d7 SMT sibling \u00d7 shared/false-shared line \u00d7 VM context."
+      ],
+      "status": "checked",
+      "title": "Run mixed-core atomics, locks and vector/scalar memory traffic."
+    },
+    {
+      "evidence": [
+        {
+          "detail": "Quiescence property requires resolved/retained work before isolation and acknowledgement; no live transaction is abandoned.",
+          "kind": "source",
+          "path": "cores/cpu24/verification.md"
+        },
+        {
+          "detail": "Finite CPU22-based configuration and measured interactions documented in validation.md.",
+          "kind": "coverage",
+          "path": "cores/cpu24/verification/results.json"
+        }
+      ],
+      "id": "CPU24-V004",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V004.busy_wake_cross",
+            "V004.coherence_and_dma"
+          ],
+          "interaction": "Every power-state transition \u00d7 resource busy mask \u00d7 interrupt arrival \u00d7 wakeup.",
+          "path": "cores/cpu24/verification/results.json",
+          "required_cells": [
+            "V004.busy_wake_cross",
+            "V004.coherence_and_dma"
+          ]
+        }
+      ],
+      "open": [],
+      "required_interactions": [
+        "Every power-state transition \u00d7 resource busy mask \u00d7 interrupt arrival \u00d7 wakeup."
+      ],
+      "status": "checked",
+      "title": "Request power-down with dirty caches, outstanding probes, DMA and pending interrupts."
+    },
+    {
+      "evidence": [
+        {
+          "detail": "Handshake-stability assertions and separate CDC/RDC obligations check crossings; simulation results do not stand in for static crossing proof.",
+          "kind": "source",
+          "path": "cores/cpu24/verification.md"
+        },
+        {
+          "detail": "Finite CPU22-based configuration and measured interactions documented in validation.md.",
+          "kind": "coverage",
+          "path": "cores/cpu24/verification/results.json"
+        }
+      ],
+      "id": "CPU24-V005",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V005.bounded_caught",
+            "V005.bounded_proved",
+            "V005.clock_pins_4",
+            "V005.clock_pins_64",
+            "V005.stopped_reset_occupancy"
+          ],
+          "interaction": "Source/destination stopped/running \u00d7 reset order \u00d7 boundary FIFO near full.",
+          "path": "cores/cpu24/verification/results.json",
+          "required_cells": [
+            "V005.bounded_caught",
+            "V005.bounded_proved",
+            "V005.clock_pins_4",
+            "V005.clock_pins_64",
+            "V005.stopped_reset_occupancy"
+          ]
+        }
+      ],
+      "open": [],
+      "required_interactions": [
+        "Source/destination stopped/running \u00d7 reset order \u00d7 boundary FIFO near full."
+      ],
+      "status": "checked",
+      "title": "Vary modeled clock enables and reset ordering across island interfaces."
+    },
+    {
+      "evidence": [
+        {
+          "detail": "Independent arithmetic model checks exact integer overflow or specified FP rounding/NaN/subnormal/accumulation semantics.",
+          "kind": "source",
+          "path": "cores/cpu24/verification.md"
+        },
+        {
+          "detail": "Finite CPU22-based configuration and measured interactions documented in validation.md.",
+          "kind": "coverage",
+          "path": "cores/cpu24/verification/results.json"
+        }
+      ],
+      "id": "CPU24-V006",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V006.tile1_seed24_outputs",
+            "V006.tile1_seed24_p0_16_16_16",
+            "V006.tile1_seed24_p0_1_1_1",
+            "V006.tile1_seed24_p0_3_5_7",
+            "V006.tile1_seed24_p1_16_16_16",
+            "V006.tile1_seed24_p1_1_1_1",
+            "V006.tile1_seed24_p1_3_5_7",
+            "V006.tile1_seed24_p2_16_16_16",
+            "V006.tile1_seed24_p2_1_1_1",
+            "V006.tile1_seed24_p2_3_5_7",
+            "V006.tile1_seed24_p3_16_16_16",
+            "V006.tile1_seed24_p3_1_1_1",
+            "V006.tile1_seed24_p3_3_5_7",
+            "V006.tile1_seed702_outputs",
+            "V006.tile1_seed702_p0_16_16_16",
+            "V006.tile1_seed702_p0_1_1_1",
+            "V006.tile1_seed702_p0_3_5_7",
+            "V006.tile1_seed702_p1_16_16_16",
+            "V006.tile1_seed702_p1_1_1_1",
+            "V006.tile1_seed702_p1_3_5_7",
+            "V006.tile1_seed702_p2_16_16_16",
+            "V006.tile1_seed702_p2_1_1_1",
+            "V006.tile1_seed702_p2_3_5_7",
+            "V006.tile1_seed702_p3_16_16_16",
+            "V006.tile1_seed702_p3_1_1_1",
+            "V006.tile1_seed702_p3_3_5_7",
+            "V006.tile2_seed24_outputs",
+            "V006.tile2_seed24_p0_16_16_16",
+            "V006.tile2_seed24_p0_1_1_1",
+            "V006.tile2_seed24_p0_3_5_7",
+            "V006.tile2_seed24_p1_16_16_16",
+            "V006.tile2_seed24_p1_1_1_1",
+            "V006.tile2_seed24_p1_3_5_7",
+            "V006.tile2_seed24_p2_16_16_16",
+            "V006.tile2_seed24_p2_1_1_1",
+            "V006.tile2_seed24_p2_3_5_7",
+            "V006.tile2_seed24_p3_16_16_16",
+            "V006.tile2_seed24_p3_1_1_1",
+            "V006.tile2_seed24_p3_3_5_7",
+            "V006.tile2_seed702_outputs",
+            "V006.tile2_seed702_p0_16_16_16",
+            "V006.tile2_seed702_p0_1_1_1",
+            "V006.tile2_seed702_p0_3_5_7",
+            "V006.tile2_seed702_p1_16_16_16",
+            "V006.tile2_seed702_p1_1_1_1",
+            "V006.tile2_seed702_p1_3_5_7",
+            "V006.tile2_seed702_p2_16_16_16",
+            "V006.tile2_seed702_p2_1_1_1",
+            "V006.tile2_seed702_p2_3_5_7",
+            "V006.tile2_seed702_p3_16_16_16",
+            "V006.tile2_seed702_p3_1_1_1",
+            "V006.tile2_seed702_p3_3_5_7"
+          ],
+          "interaction": "Format \u00d7 sign/extreme/zero \u00d7 overflow/underflow \u00d7 accumulation length.",
+          "path": "cores/cpu24/verification/results.json",
+          "required_cells": [
+            "V006.tile1_seed24_outputs",
+            "V006.tile1_seed24_p0_16_16_16",
+            "V006.tile1_seed24_p0_1_1_1",
+            "V006.tile1_seed24_p0_3_5_7",
+            "V006.tile1_seed24_p1_16_16_16",
+            "V006.tile1_seed24_p1_1_1_1",
+            "V006.tile1_seed24_p1_3_5_7",
+            "V006.tile1_seed24_p2_16_16_16",
+            "V006.tile1_seed24_p2_1_1_1",
+            "V006.tile1_seed24_p2_3_5_7",
+            "V006.tile1_seed24_p3_16_16_16",
+            "V006.tile1_seed24_p3_1_1_1",
+            "V006.tile1_seed24_p3_3_5_7",
+            "V006.tile1_seed702_outputs",
+            "V006.tile1_seed702_p0_16_16_16",
+            "V006.tile1_seed702_p0_1_1_1",
+            "V006.tile1_seed702_p0_3_5_7",
+            "V006.tile1_seed702_p1_16_16_16",
+            "V006.tile1_seed702_p1_1_1_1",
+            "V006.tile1_seed702_p1_3_5_7",
+            "V006.tile1_seed702_p2_16_16_16",
+            "V006.tile1_seed702_p2_1_1_1",
+            "V006.tile1_seed702_p2_3_5_7",
+            "V006.tile1_seed702_p3_16_16_16",
+            "V006.tile1_seed702_p3_1_1_1",
+            "V006.tile1_seed702_p3_3_5_7",
+            "V006.tile2_seed24_outputs",
+            "V006.tile2_seed24_p0_16_16_16",
+            "V006.tile2_seed24_p0_1_1_1",
+            "V006.tile2_seed24_p0_3_5_7",
+            "V006.tile2_seed24_p1_16_16_16",
+            "V006.tile2_seed24_p1_1_1_1",
+            "V006.tile2_seed24_p1_3_5_7",
+            "V006.tile2_seed24_p2_16_16_16",
+            "V006.tile2_seed24_p2_1_1_1",
+            "V006.tile2_seed24_p2_3_5_7",
+            "V006.tile2_seed24_p3_16_16_16",
+            "V006.tile2_seed24_p3_1_1_1",
+            "V006.tile2_seed24_p3_3_5_7",
+            "V006.tile2_seed702_outputs",
+            "V006.tile2_seed702_p0_16_16_16",
+            "V006.tile2_seed702_p0_1_1_1",
+            "V006.tile2_seed702_p0_3_5_7",
+            "V006.tile2_seed702_p1_16_16_16",
+            "V006.tile2_seed702_p1_1_1_1",
+            "V006.tile2_seed702_p1_3_5_7",
+            "V006.tile2_seed702_p2_16_16_16",
+            "V006.tile2_seed702_p2_1_1_1",
+            "V006.tile2_seed702_p2_3_5_7",
+            "V006.tile2_seed702_p3_16_16_16",
+            "V006.tile2_seed702_p3_1_1_1",
+            "V006.tile2_seed702_p3_3_5_7"
+          ]
+        }
+      ],
+      "open": [],
+      "required_interactions": [
+        "Format \u00d7 sign/extreme/zero \u00d7 overflow/underflow \u00d7 accumulation length."
+      ],
+      "status": "checked",
+      "title": "Run all supported matrix numeric formats on corner values and random tiles."
+    },
+    {
+      "evidence": [
+        {
+          "detail": "Descriptor/reference model verifies dimension bounds, address overflow, edge masking and exact output extent.",
+          "kind": "source",
+          "path": "cores/cpu24/verification.md"
+        },
+        {
+          "detail": "Finite CPU22-based configuration and measured interactions documented in validation.md.",
+          "kind": "coverage",
+          "path": "cores/cpu24/verification/results.json"
+        }
+      ],
+      "id": "CPU24-V007",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V007.tile1_seed24_invalid",
+            "V007.tile1_seed24_shapes",
+            "V007.tile1_seed702_invalid",
+            "V007.tile1_seed702_shapes",
+            "V007.tile2_seed24_invalid",
+            "V007.tile2_seed24_shapes",
+            "V007.tile2_seed702_invalid",
+            "V007.tile2_seed702_shapes"
+          ],
+          "interaction": "Dimension boundary \u00d7 tile remainder \u00d7 stride/alignment \u00d7 address wrap negative case.",
+          "path": "cores/cpu24/verification/results.json",
+          "required_cells": [
+            "V007.tile1_seed24_invalid",
+            "V007.tile1_seed24_shapes",
+            "V007.tile1_seed702_invalid",
+            "V007.tile1_seed702_shapes",
+            "V007.tile2_seed24_invalid",
+            "V007.tile2_seed24_shapes",
+            "V007.tile2_seed702_invalid",
+            "V007.tile2_seed702_shapes"
+          ]
+        }
+      ],
+      "open": [],
+      "required_interactions": [
+        "Dimension boundary \u00d7 tile remainder \u00d7 stride/alignment \u00d7 address wrap negative case."
+      ],
+      "status": "checked",
+      "title": "Issue zero, tiny, odd and maximum shapes with nonunit strides and partial tiles."
+    },
+    {
+      "evidence": [
+        {
+          "detail": "Declared aliasing policy is enforced; per-context scratchpad/accumulator model prevents cross-command contamination.",
+          "kind": "source",
+          "path": "cores/cpu24/verification.md"
+        },
+        {
+          "detail": "Finite CPU22-based configuration and measured interactions documented in validation.md.",
+          "kind": "coverage",
+          "path": "cores/cpu24/verification/results.json"
+        }
+      ],
+      "id": "CPU24-V008",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V008.ctx0_m1_n1_k1",
+            "V008.ctx0_m1_n1_k2",
+            "V008.ctx0_m1_n1_k3",
+            "V008.ctx0_m1_n1_k4",
+            "V008.ctx0_m1_n2_k1",
+            "V008.ctx0_m1_n2_k2",
+            "V008.ctx0_m1_n2_k3",
+            "V008.ctx0_m1_n2_k4",
+            "V008.ctx0_m2_n1_k1",
+            "V008.ctx0_m2_n1_k2",
+            "V008.ctx0_m2_n1_k3",
+            "V008.ctx0_m2_n1_k4",
+            "V008.ctx0_m2_n2_k1",
+            "V008.ctx0_m2_n2_k2",
+            "V008.ctx0_m2_n2_k3",
+            "V008.ctx0_m2_n2_k4",
+            "V008.ctx1_m1_n1_k1",
+            "V008.ctx1_m1_n1_k2",
+            "V008.ctx1_m1_n1_k3",
+            "V008.ctx1_m1_n1_k4",
+            "V008.ctx1_m1_n2_k1",
+            "V008.ctx1_m1_n2_k2",
+            "V008.ctx1_m1_n2_k3",
+            "V008.ctx1_m1_n2_k4",
+            "V008.ctx1_m2_n1_k1",
+            "V008.ctx1_m2_n1_k2",
+            "V008.ctx1_m2_n1_k3",
+            "V008.ctx1_m2_n1_k4",
+            "V008.ctx1_m2_n2_k1",
+            "V008.ctx1_m2_n2_k2",
+            "V008.ctx1_m2_n2_k3",
+            "V008.ctx1_m2_n2_k4",
+            "V008.ctx2_m1_n1_k1",
+            "V008.ctx2_m1_n1_k2",
+            "V008.ctx2_m1_n1_k3",
+            "V008.ctx2_m1_n1_k4",
+            "V008.ctx2_m1_n2_k1",
+            "V008.ctx2_m1_n2_k2",
+            "V008.ctx2_m1_n2_k3",
+            "V008.ctx2_m1_n2_k4",
+            "V008.ctx2_m2_n1_k1",
+            "V008.ctx2_m2_n1_k2",
+            "V008.ctx2_m2_n1_k3",
+            "V008.ctx2_m2_n1_k4",
+            "V008.ctx2_m2_n2_k1",
+            "V008.ctx2_m2_n2_k2",
+            "V008.ctx2_m2_n2_k3",
+            "V008.ctx2_m2_n2_k4",
+            "V008.ctx3_m1_n1_k1",
+            "V008.ctx3_m1_n1_k2",
+            "V008.ctx3_m1_n1_k3",
+            "V008.ctx3_m1_n1_k4",
+            "V008.ctx3_m1_n2_k1",
+            "V008.ctx3_m1_n2_k2",
+            "V008.ctx3_m1_n2_k3",
+            "V008.ctx3_m1_n2_k4",
+            "V008.ctx3_m2_n1_k1",
+            "V008.ctx3_m2_n1_k2",
+            "V008.ctx3_m2_n1_k3",
+            "V008.ctx3_m2_n1_k4",
+            "V008.ctx3_m2_n2_k1",
+            "V008.ctx3_m2_n2_k2",
+            "V008.ctx3_m2_n2_k3",
+            "V008.ctx3_m2_n2_k4",
+            "V008.tile1_seed24_fifo",
+            "V008.tile1_seed702_fifo",
+            "V008.tile2_seed24_fifo",
+            "V008.tile2_seed702_fifo"
+          ],
+          "interaction": "Overlap class \u00d7 bank collision \u00d7 context reuse \u00d7 queued/preempted command.",
+          "path": "cores/cpu24/verification/results.json",
+          "required_cells": [
+            "V008.ctx0_m1_n1_k1",
+            "V008.ctx0_m1_n1_k2",
+            "V008.ctx0_m1_n1_k3",
+            "V008.ctx0_m1_n1_k4",
+            "V008.ctx0_m1_n2_k1",
+            "V008.ctx0_m1_n2_k2",
+            "V008.ctx0_m1_n2_k3",
+            "V008.ctx0_m1_n2_k4",
+            "V008.ctx0_m2_n1_k1",
+            "V008.ctx0_m2_n1_k2",
+            "V008.ctx0_m2_n1_k3",
+            "V008.ctx0_m2_n1_k4",
+            "V008.ctx0_m2_n2_k1",
+            "V008.ctx0_m2_n2_k2",
+            "V008.ctx0_m2_n2_k3",
+            "V008.ctx0_m2_n2_k4",
+            "V008.ctx1_m1_n1_k1",
+            "V008.ctx1_m1_n1_k2",
+            "V008.ctx1_m1_n1_k3",
+            "V008.ctx1_m1_n1_k4",
+            "V008.ctx1_m1_n2_k1",
+            "V008.ctx1_m1_n2_k2",
+            "V008.ctx1_m1_n2_k3",
+            "V008.ctx1_m1_n2_k4",
+            "V008.ctx1_m2_n1_k1",
+            "V008.ctx1_m2_n1_k2",
+            "V008.ctx1_m2_n1_k3",
+            "V008.ctx1_m2_n1_k4",
+            "V008.ctx1_m2_n2_k1",
+            "V008.ctx1_m2_n2_k2",
+            "V008.ctx1_m2_n2_k3",
+            "V008.ctx1_m2_n2_k4",
+            "V008.ctx2_m1_n1_k1",
+            "V008.ctx2_m1_n1_k2",
+            "V008.ctx2_m1_n1_k3",
+            "V008.ctx2_m1_n1_k4",
+            "V008.ctx2_m1_n2_k1",
+            "V008.ctx2_m1_n2_k2",
+            "V008.ctx2_m1_n2_k3",
+            "V008.ctx2_m1_n2_k4",
+            "V008.ctx2_m2_n1_k1",
+            "V008.ctx2_m2_n1_k2",
+            "V008.ctx2_m2_n1_k3",
+            "V008.ctx2_m2_n1_k4",
+            "V008.ctx2_m2_n2_k1",
+            "V008.ctx2_m2_n2_k2",
+            "V008.ctx2_m2_n2_k3",
+            "V008.ctx2_m2_n2_k4",
+            "V008.ctx3_m1_n1_k1",
+            "V008.ctx3_m1_n1_k2",
+            "V008.ctx3_m1_n1_k3",
+            "V008.ctx3_m1_n1_k4",
+            "V008.ctx3_m1_n2_k1",
+            "V008.ctx3_m1_n2_k2",
+            "V008.ctx3_m1_n2_k3",
+            "V008.ctx3_m1_n2_k4",
+            "V008.ctx3_m2_n1_k1",
+            "V008.ctx3_m2_n1_k2",
+            "V008.ctx3_m2_n1_k3",
+            "V008.ctx3_m2_n1_k4",
+            "V008.ctx3_m2_n2_k1",
+            "V008.ctx3_m2_n2_k2",
+            "V008.ctx3_m2_n2_k3",
+            "V008.ctx3_m2_n2_k4",
+            "V008.tile1_seed24_fifo",
+            "V008.tile1_seed702_fifo",
+            "V008.tile2_seed24_fifo",
+            "V008.tile2_seed702_fifo"
+          ]
+        }
+      ],
+      "open": [],
+      "required_interactions": [
+        "Overlap class \u00d7 bank collision \u00d7 context reuse \u00d7 queued/preempted command."
+      ],
+      "status": "checked",
+      "title": "Use overlapping buffers, scratchpad bank conflicts and concurrent context queues."
+    },
+    {
+      "evidence": [
+        {
+          "detail": "DMA ownership oracle checks allowed completion/abort behavior and no write to a newly assigned domain.",
+          "kind": "source",
+          "path": "cores/cpu24/verification.md"
+        },
+        {
+          "detail": "Finite CPU22-based configuration and measured interactions documented in validation.md.",
+          "kind": "coverage",
+          "path": "cores/cpu24/verification/results.json"
+        }
+      ],
+      "id": "CPU24-V009",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V009.coherent_recovery_0",
+            "V009.coherent_recovery_1",
+            "V009.coherent_recovery_5",
+            "V009.dma_allowed",
+            "V009.dma_ceiling",
+            "V009.dma_denied",
+            "V009.dma_reassign",
+            "V009.tile1_seed24_page_faults",
+            "V009.tile1_seed24_revoke",
+            "V009.tile1_seed702_page_faults",
+            "V009.tile1_seed702_revoke",
+            "V009.tile2_seed24_page_faults",
+            "V009.tile2_seed24_revoke",
+            "V009.tile2_seed702_page_faults",
+            "V009.tile2_seed702_revoke"
+          ],
+          "interaction": "Read/write phase \u00d7 page boundary \u00d7 revocation timing \u00d7 context identity.",
+          "path": "cores/cpu24/verification/results.json",
+          "required_cells": [
+            "V009.coherent_recovery_0",
+            "V009.coherent_recovery_1",
+            "V009.coherent_recovery_5",
+            "V009.dma_allowed",
+            "V009.dma_ceiling",
+            "V009.dma_denied",
+            "V009.dma_reassign",
+            "V009.tile1_seed24_page_faults",
+            "V009.tile1_seed24_revoke",
+            "V009.tile1_seed702_page_faults",
+            "V009.tile1_seed702_revoke",
+            "V009.tile2_seed24_page_faults",
+            "V009.tile2_seed24_revoke",
+            "V009.tile2_seed702_page_faults",
+            "V009.tile2_seed702_revoke"
+          ]
+        }
+      ],
+      "open": [],
+      "required_interactions": [
+        "Read/write phase \u00d7 page boundary \u00d7 revocation timing \u00d7 context identity."
+      ],
+      "status": "checked",
+      "title": "Revoke IOMMU permissions while a matrix DMA is in flight."
+    },
+    {
+      "evidence": [
+        {
+          "detail": "Progress model checks saved state or defined partial result, exactly one terminal outcome, and safe resume/abort.",
+          "kind": "source",
+          "path": "cores/cpu24/verification.md"
+        },
+        {
+          "detail": "Finite CPU22-based configuration and measured interactions documented in validation.md.",
+          "kind": "coverage",
+          "path": "cores/cpu24/verification/results.json"
+        }
+      ],
+      "id": "CPU24-V010",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V010.coherent_recovery_2",
+            "V010.coherent_recovery_3",
+            "V010.tile1_seed24_abort",
+            "V010.tile1_seed24_fault",
+            "V010.tile1_seed24_pause",
+            "V010.tile1_seed24_reset",
+            "V010.tile1_seed702_abort",
+            "V010.tile1_seed702_fault",
+            "V010.tile1_seed702_pause",
+            "V010.tile1_seed702_reset",
+            "V010.tile2_seed24_abort",
+            "V010.tile2_seed24_fault",
+            "V010.tile2_seed24_pause",
+            "V010.tile2_seed24_reset",
+            "V010.tile2_seed702_abort",
+            "V010.tile2_seed702_fault",
+            "V010.tile2_seed702_pause",
+            "V010.tile2_seed702_reset"
+          ],
+          "interaction": "Preemption mode \u00d7 accumulator phase \u00d7 DMA outstanding \u00d7 scratchpad retention.",
+          "path": "cores/cpu24/verification/results.json",
+          "required_cells": [
+            "V010.coherent_recovery_2",
+            "V010.coherent_recovery_3",
+            "V010.tile1_seed24_abort",
+            "V010.tile1_seed24_fault",
+            "V010.tile1_seed24_pause",
+            "V010.tile1_seed24_reset",
+            "V010.tile1_seed702_abort",
+            "V010.tile1_seed702_fault",
+            "V010.tile1_seed702_pause",
+            "V010.tile1_seed702_reset",
+            "V010.tile2_seed24_abort",
+            "V010.tile2_seed24_fault",
+            "V010.tile2_seed24_pause",
+            "V010.tile2_seed24_reset",
+            "V010.tile2_seed702_abort",
+            "V010.tile2_seed702_fault",
+            "V010.tile2_seed702_pause",
+            "V010.tile2_seed702_reset"
+          ]
+        }
+      ],
+      "open": [],
+      "required_interactions": [
+        "Preemption mode \u00d7 accumulator phase \u00d7 DMA outstanding \u00d7 scratchpad retention."
+      ],
+      "status": "checked",
+      "title": "Preempt, fault and reset at every matrix tile/progress boundary."
+    },
+    {
+      "evidence": [
+        {
+          "detail": "Ordering checker forbids completion before the defined visible-write point; CPU polling and interrupts observe the same completed descriptor.",
+          "kind": "source",
+          "path": "cores/cpu24/verification.md"
+        },
+        {
+          "detail": "Finite CPU22-based configuration and measured interactions documented in validation.md.",
+          "kind": "coverage",
+          "path": "cores/cpu24/verification/results.json"
+        }
+      ],
+      "id": "CPU24-V011",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V011.coherent_visible_0",
+            "V011.coherent_visible_1",
+            "V011.coherent_visible_2",
+            "V011.coherent_visible_3",
+            "V011.cpu_poll_after_recovery_0",
+            "V011.cpu_poll_after_recovery_1",
+            "V011.cpu_poll_after_recovery_2",
+            "V011.cpu_poll_after_recovery_3",
+            "V011.cpu_poll_after_recovery_4",
+            "V011.cpu_poll_after_recovery_5",
+            "V011.tile1_seed24_backpressure",
+            "V011.tile1_seed24_poll_irq",
+            "V011.tile1_seed702_backpressure",
+            "V011.tile1_seed702_poll_irq",
+            "V011.tile2_seed24_backpressure",
+            "V011.tile2_seed24_poll_irq",
+            "V011.tile2_seed702_backpressure",
+            "V011.tile2_seed702_poll_irq"
+          ],
+          "interaction": "Last write delay \u00d7 interrupt/poll path \u00d7 cache state \u00d7 reordered channel response.",
+          "path": "cores/cpu24/verification/results.json",
+          "required_cells": [
+            "V011.coherent_visible_0",
+            "V011.coherent_visible_1",
+            "V011.coherent_visible_2",
+            "V011.coherent_visible_3",
+            "V011.cpu_poll_after_recovery_0",
+            "V011.cpu_poll_after_recovery_1",
+            "V011.cpu_poll_after_recovery_2",
+            "V011.cpu_poll_after_recovery_3",
+            "V011.cpu_poll_after_recovery_4",
+            "V011.cpu_poll_after_recovery_5",
+            "V011.tile1_seed24_backpressure",
+            "V011.tile1_seed24_poll_irq",
+            "V011.tile1_seed702_backpressure",
+            "V011.tile1_seed702_poll_irq",
+            "V011.tile2_seed24_backpressure",
+            "V011.tile2_seed24_poll_irq",
+            "V011.tile2_seed702_backpressure",
+            "V011.tile2_seed702_poll_irq"
+          ]
+        }
+      ],
+      "open": [],
+      "required_interactions": [
+        "Last write delay \u00d7 interrupt/poll path \u00d7 cache state \u00d7 reordered channel response."
+      ],
+      "status": "checked",
+      "title": "Delay result writes and completion interrupts independently."
+    },
+    {
+      "evidence": [
+        {
+          "detail": "Migration, power, arithmetic and visibility checkers each catch their target mutant.",
+          "kind": "source",
+          "path": "cores/cpu24/verification.md"
+        },
+        {
+          "detail": "Finite CPU22-based configuration and measured interactions documented in validation.md.",
+          "kind": "coverage",
+          "path": "cores/cpu24/verification/results.json"
+        }
+      ],
+      "id": "CPU24-V012",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V012.CAPABILITY",
+            "V012.NUMERIC",
+            "V012.QUIESCENCE",
+            "V012.TERMINAL",
+            "V012.VISIBILITY",
+            "V012.homogeneous_4",
+            "V012.homogeneous_5",
+            "V012.tile1_seed24_packing_and_dma",
+            "V012.tile1_seed702_packing_and_dma",
+            "V012.tile2_seed24_packing_and_dma",
+            "V012.tile2_seed702_packing_and_dma"
+          ],
+          "interaction": "All mutations detected; small/large workload ablations include packing and DMA overhead.",
+          "path": "cores/cpu24/verification/results.json",
+          "required_cells": [
+            "V012.CAPABILITY",
+            "V012.NUMERIC",
+            "V012.QUIESCENCE",
+            "V012.TERMINAL",
+            "V012.VISIBILITY",
+            "V012.homogeneous_4",
+            "V012.homogeneous_5",
+            "V012.tile1_seed24_packing_and_dma",
+            "V012.tile1_seed702_packing_and_dma",
+            "V012.tile2_seed24_packing_and_dma",
+            "V012.tile2_seed702_packing_and_dma"
+          ]
+        }
+      ],
+      "open": [],
+      "required_interactions": [
+        "All mutations detected; small/large workload ablations include packing and DMA overhead."
+      ],
+      "status": "checked",
+      "title": "Mutate capability matching, quiescence, numeric rounding and completion ordering."
+    },
+    {
+      "evidence": [
+        {
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative.",
+          "kind": "source",
+          "path": "cores/cpu24/verification.md"
+        },
+        {
+          "detail": "Cumulative kernel, translation, DMA and handoff observations in sync/README.md",
+          "kind": "coverage",
+          "path": "cores/cpu24/sync/results.json"
+        }
+      ],
+      "id": "CPU24-G001",
+      "inapplicability_reason": null,
+      "open": [],
+      "required_interactions": [],
+      "status": "checked",
+      "title": "Complete inherited suites and all stage graduation obligations"
+    }
+  ],
+  "schema_version": 1
+}

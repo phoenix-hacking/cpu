@@ -1,14 +1,14 @@
 # CPU24 verification plan
 
-**Status: planned requirements and scenarios. No CPU24 DUT, executable stage suite, coverage result, or proof is claimed by this document.** Inherit every applicable CPU01–CPU23 suite; a changed implementation must re-establish the same contract. Unsupported configuration features are excluded explicitly in the manifest, never silently counted as passes.
+The baseline for this independent branch is CPU22. The verification manifest tracks executed evidence separately from source delivery. CPU23 guest and IOMMU integration awaits synchronization.
 
 ## Environment and observation
 
-Compose big/small core agents, scheduler/context-switch control, capability enumeration, power-state control, matrix command/DMA agents and protected memory. Use virtual sequences for migration concurrent with vector work, offload and power transitions.
+The [test map](verification/tests.md) names each implementation and checker. The original twelve rows below are preserved as the curriculum target. [Validation](validation.md) records the reachable configuration, results and limits for this branch.
 
-Independent architectural context snapshots compare migration state. A datatype-specific matrix model checks results and partial progress; descriptor and DMA scoreboards retain guest/device/context identity. UVM RAL covers capability, queue, power and completion registers.
+A native UVM sequence coordinates mapping, submission, pause, polling and interrupt enables on the matrix engine. A passive monitor publishes command and DMA handshakes through an analysis port. The subscriber matches the ordered queue, context, generation, tag, mapped page, result words and outstanding replies. A second check reads the native Verilator coverage database. Typed sideband ports are driven directly. A RAL model would require a memory-mapped register interface.
 
-Use [UVM](../../docs/uvm.md) virtual sequences to coordinate independent agents. Passive monitors publish accepted requests, responses, cancellations, architectural events, and errors through analysis ports. Scoreboards identify operations by the full domain/hart/epoch/transaction tuple applicable to this stage, not response arrival order. Reset changes the epoch and resolves outstanding work under the specified reset contract. Protocol monitors check stability under backpressure and exactly one terminal outcome per accepted transaction.
+SystemVerilog benches check the whole cluster, firmware, processor retirement, coherent outputs, power control, context images, reset and fault boundaries. The DMA model delays admission and response independently. A separate numerical model reconstructs row-by-column dot products for each successful prefix. Static elaboration and bounded SAT checks cover distinct clock, reset and queue obligations. The [hardware contract](contract.md) defines the scheduling and visibility assumptions.
 
 ## Stage scenarios
 
@@ -29,8 +29,6 @@ Use [UVM](../../docs/uvm.md) virtual sequences to coordinate independent agents.
 
 ## Closure and evidence
 
-Close migration compatibility and full-state crosses, matrix arithmetic/shape boundaries, DMA revocation, partial progress and completion visibility. Attach CDC/RDC evidence separately. Report each power/numeric contract explicitly; no physical-power or standard-extension compliance follows from a behavioral model.
+The [requirement manifest](verification/requirements.json) links the exercised cells to the [archived results](verification/results.json). Each checked row is scoped to this implementation. The goal of V009 on this branch is generation-safe revocation at the actual accelerator mapping port. The CPU23 guest IOMMU path remains part of CPU24-G001. Reopen the corresponding rows when the device identity, translation and notification interfaces change.
 
-Every row needs a linked executable sequence/property, deterministic replay seed, observed checker result, and achieved functional bins before promotion. Crosses must include reachable corner combinations rather than only individual coverpoints. Unreachable bins need a reviewed configuration or formal justification. Code coverage supplements these requirements and cannot replace them. Inject the listed checker mutations and demonstrate that the expected monitor or scoreboard fails; an always-green test is insufficient.
-
-Run the supported SystemVerilog/UVM subset on the pinned Verilator toolchain in [the common verification guide](../../docs/verification.md). Formal obligations and CDC/RDC analysis require separate evidence when Verilator cannot establish them; label such results pending. Finish with the [assessment gates](../../docs/assessment.md), cumulative Linux/VM workloads appropriate to this stage, and [source/version records](../../docs/sources.md).
+The [assessment gates](../../docs/assessment.md) still require the inherited campaign on the synchronized machine. Preserve the paired large and compact boot orders, fault and revocation tests, and coherent CPU-to-accelerator check when integrating CPU23.

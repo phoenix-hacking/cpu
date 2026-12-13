@@ -1,6 +1,6 @@
 # CPU24 verification plan
 
-**Status: planned requirements and scenarios. No CPU24 DUT, executable stage suite, coverage result, or proof is claimed by this document.** Inherit every applicable CPU01–CPU23 suite; a changed implementation must re-establish the same contract. Unsupported configuration features are excluded explicitly in the manifest, never silently counted as passes.
+The baseline for this independent branch is CPU22. The verification manifest tracks executed evidence separately from source delivery. CPU23 guest and IOMMU integration awaits synchronization.
 
 ## Environment and observation
 

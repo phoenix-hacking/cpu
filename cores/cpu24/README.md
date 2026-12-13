@@ -1,6 +1,6 @@
 # CPU24 — Heterogeneous CPU + matrix system
 
-**Status: curriculum defined; RTL and stage verification are planned, not implemented or passed.** Build on CPU23 and retain its architectural and platform contracts. The DUT, verification components, and independent behavioral models are written in SystemVerilog.
+CPU24 runs in parallel from CPU22 commit `6f9f5e0`. The cluster has SMT2 tiles, two physical vector lanes on large tiles and one on compact tiles, with 8 versus 2 decoded-operation cache entries. Both retain VLEN=256. The first half of tiles use the large profile. See [verification](verification.md) for remaining checks. CPU23 integration is deferred to the cross-branch sync.
 
 ## Why different work deserves different resources
 

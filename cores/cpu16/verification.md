@@ -1,6 +1,6 @@
 # CPU16 verification plan
 
-**Partial suite.** See the [measured results](validation.md) and [execution contract](contract.md). The following table defines the full graduation requirements, including inherited suites. Eleven rows are checked within the [implemented profile](contract.md).
+**Partial suite.** See the [measured results](validation.md) and [execution contract](contract.md). The following table defines the full graduation requirements, including inherited suites. All twelve stage scenarios are checked within the [implemented profile](contract.md).
 The [decoder census](verification/configuration-results.json) covers V001.
 The [mask sweep](verification/masks/results.json) covers V002 and the
 [FP differential tests](verification/fp/results.json) cover V006.
@@ -16,7 +16,9 @@ The [reset record](verification/reset/results.json) covers V010.
 The [two-hart runs](verification/memory/pressure.json) cover the bounded
 progress witnesses for V011 under the [shared-port assumptions](validation.md#two-hart-contention).
 The [mutation and trace record](verification/standalone-results.json)
-covers V012. V009 and graduation remain open.
+covers V012. [Kernel-only Linux results](verification/kernel/results.json)
+cover V009 at the [early supervisor boundary](validation.md#early-linux-vector-switches).
+The cumulative graduation gate remains open.
 Use `make report CPU=16` to verify the evidence and list the remaining count.
 
 ## Environment and observation

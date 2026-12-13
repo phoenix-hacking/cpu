@@ -12,6 +12,7 @@ make wave3-check CPU=16
 make workloads CPU=16
 make restart-sweep CPU=16
 make context-sweep CPU=16
+make kernel-replay CPU=16
 make permute-sweep CPU=16
 make reduction-sweep CPU=16
 make banks-sweep CPU=16
@@ -47,6 +48,11 @@ Try `make restart-sweep CPU=16` to see what survives a fault. The
 [handler](tb/cpu16_restart_tb.sv) snapshots the destination before
 repairing the mapping or access rights. The [context program](tb/cpu16_context_tb.sv)
 also preserves nonzero `vstart`, this time across two supervisor contexts.
+
+Use `make kernel-replay CPU=16` for the archived [early Linux test](validation.md#early-linux-vector-switches).
+For fresh cold boots, supply the pinned kernel archive as described in
+the [reproduction guide](verification/kernel/README.md). Both hosts execute
+Linux's vector helpers in supervisor mode and stop before userspace.
 
 Use `make banks-sweep CPU=16` to compare the same randomized instructions
 on [nine register-file layouts](validation.md#register-bank-pressure).
@@ -104,7 +110,7 @@ accrued exception flags.
 
 ## Why this machine exists
 
-A wide scalar backend repeatedly fetches, renames, and schedules the same loop body for adjacent elements. CPU16 amortizes that control work across a vector. The local scalar host retains CPU15 mechanisms, while vector retirement serializes at the ROB head. The [open requirements](verification.md) include widening, speculative chaining and Linux qualification. The architectural contract covers a subset of the ratified RISC-V V extension. The physical lane count is an implementation parameter. The [V specification](https://docs.riscv.org/reference/isa/unpriv/v-st-ext.html) is normative, while [Ara](https://github.com/pulp-platform/ara) is an inspectable SystemVerilog implementation reference.
+A wide scalar backend repeatedly fetches, renames, and schedules the same loop body for adjacent elements. CPU16 amortizes that control work across a vector. The local scalar host retains CPU15 mechanisms, while vector retirement serializes at the ROB head. The [verification plan](verification.md) distinguishes optional window execution, the early Linux kernel test and the remaining graduation work. The architectural contract covers a subset of the ratified RISC-V V extension. The physical lane count is an implementation parameter. The [V specification](https://docs.riscv.org/reference/isa/unpriv/v-st-ext.html) is normative, while [Ara](https://github.com/pulp-platform/ara) is an inspectable SystemVerilog implementation reference.
 
 The project report **Floating Point, SIMD, Vector, and Matrix Execution** explains why numerical semantics precede throughput. Study its vector register grouping, masking, restart, and local-data-reuse sections. Historical register-vector machines introduced pipelined vector operations and chaining; fixed-width SIMD later made packed arithmetic common. RVV lets software discover a suitable active length without hard-coding the implementation's datapath width.
 
@@ -128,7 +134,7 @@ Add `vlsu` with unit-stride accesses first, then strided and indexed memory. Coa
 
 FP operations inherit F/D rounding and accrued-flag semantics. An FMA has one final rounding; a separately rounded multiply plus add is a different operation. Define the permitted order for each reduction, including ordered versus unordered variants. Do not silently enable flush-to-zero to match an x86 benchmark. Agner Fog's SIMD chapters are useful evidence about physical widths and cross-lane costs, not a substitute for RVV semantics.
 
-Linux qualification still requires vector discovery, full vector context save/restore, `vtype`, `vl`, `vstart`, and required status controls. A user process cannot observe the previous process's vector state. Compiler-generated binaries are workloads; hardware and verification/reference components remain SystemVerilog.
+The early Linux test checks save and restore of all vector registers and control fields. General OS qualification still requires automatic vector discovery, normal scheduler operation, process isolation and signal handling. Compiler-generated binaries are workloads. Hardware and verification models remain SystemVerilog.
 
 ## Measure and demonstrate mastery
 

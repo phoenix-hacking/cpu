@@ -3501,13 +3501,8 @@
     {
       "id": "CPU16-V009",
       "title": "Context-switch two Linux-style vector contexts with different vl, vtype, vstart and register patterns.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
-        {
-          "kind": "source",
-          "path": "cores/cpu16/verification.md",
-          "detail": "Saved-state reference and privilege model check complete restoration and absence of previous-context observations."
-        },
         {
           "kind": "source",
           "path": "cores/cpu16/tb/cpu16_ooo_tb.sv",
@@ -3517,15 +3512,115 @@
           "kind": "coverage",
           "path": "cores/cpu16/verification/programs/context.json",
           "detail": "Two supervisor streams with distinct register images and nonzero restart indices exercise nine events per host. The save checker compares all 128 words and the control fields at each event."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/verification/kernel/cpu16_probe.c",
+          "detail": "Early Linux 6.12.60 workload with two kernel test task structures. Uses upstream vector sizing, conditional save, deferred restore and a local supervisor trap handler. No U-mode or process scheduler claim."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/tb/cpu16_kernel_tb.sv",
+          "detail": "Cold handoff into Linux, Sv39 translation, start_kernel retirement, vector transfers and full snapshots, trap privilege, SRET and resume checks."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu16/tb/cpu16_kernel_check.sv",
+          "detail": "Independent architectural reference checks each owner at nonzero vstart, all 128 words on entry and exit, transfer order and data, the absence of Clean and Off saves and each event outcome."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu16/verification/kernel/results.json",
+          "detail": "Kernel-only scope. Each host width hits 18 native cases crossing both profiles, three VS states and three events. Deterministic cold boots with no random stimulus. Two guest mutations must fail at the predicted first word or byte."
         }
       ],
       "required_interactions": [
         "Clean/dirty/off state \u00d7 interrupt/trap/yield \u00d7 nonzero vstart \u00d7 different configuration."
       ],
-      "open": [
-        "Run Linux workloads with two vector processes. Verify kernel context ownership and isolation across interrupts, faults, yields and signal handling. The supervisor test uses a fixed machine-mode scheduler."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Clean/dirty/off state \u00d7 interrupt/trap/yield \u00d7 nonzero vstart \u00d7 different configuration.",
+          "path": "cores/cpu16/verification/kernel/results.json",
+          "required_cells": [
+            "w4/task0/e32-vl6/start3/clean/fault",
+            "w4/task0/e32-vl6/start3/clean/timer",
+            "w4/task0/e32-vl6/start3/clean/yield",
+            "w4/task0/e32-vl6/start3/dirty/fault",
+            "w4/task0/e32-vl6/start3/dirty/timer",
+            "w4/task0/e32-vl6/start3/dirty/yield",
+            "w4/task0/e32-vl6/start3/off/fault",
+            "w4/task0/e32-vl6/start3/off/timer",
+            "w4/task0/e32-vl6/start3/off/yield",
+            "w4/task1/e16-vl13/start5/clean/fault",
+            "w4/task1/e16-vl13/start5/clean/timer",
+            "w4/task1/e16-vl13/start5/clean/yield",
+            "w4/task1/e16-vl13/start5/dirty/fault",
+            "w4/task1/e16-vl13/start5/dirty/timer",
+            "w4/task1/e16-vl13/start5/dirty/yield",
+            "w4/task1/e16-vl13/start5/off/fault",
+            "w4/task1/e16-vl13/start5/off/timer",
+            "w4/task1/e16-vl13/start5/off/yield",
+            "w6/task0/e32-vl6/start3/clean/fault",
+            "w6/task0/e32-vl6/start3/clean/timer",
+            "w6/task0/e32-vl6/start3/clean/yield",
+            "w6/task0/e32-vl6/start3/dirty/fault",
+            "w6/task0/e32-vl6/start3/dirty/timer",
+            "w6/task0/e32-vl6/start3/dirty/yield",
+            "w6/task0/e32-vl6/start3/off/fault",
+            "w6/task0/e32-vl6/start3/off/timer",
+            "w6/task0/e32-vl6/start3/off/yield",
+            "w6/task1/e16-vl13/start5/clean/fault",
+            "w6/task1/e16-vl13/start5/clean/timer",
+            "w6/task1/e16-vl13/start5/clean/yield",
+            "w6/task1/e16-vl13/start5/dirty/fault",
+            "w6/task1/e16-vl13/start5/dirty/timer",
+            "w6/task1/e16-vl13/start5/dirty/yield",
+            "w6/task1/e16-vl13/start5/off/fault",
+            "w6/task1/e16-vl13/start5/off/timer",
+            "w6/task1/e16-vl13/start5/off/yield"
+          ],
+          "hit_cells": [
+            "w4/task0/e32-vl6/start3/clean/fault",
+            "w4/task0/e32-vl6/start3/clean/timer",
+            "w4/task0/e32-vl6/start3/clean/yield",
+            "w4/task0/e32-vl6/start3/dirty/fault",
+            "w4/task0/e32-vl6/start3/dirty/timer",
+            "w4/task0/e32-vl6/start3/dirty/yield",
+            "w4/task0/e32-vl6/start3/off/fault",
+            "w4/task0/e32-vl6/start3/off/timer",
+            "w4/task0/e32-vl6/start3/off/yield",
+            "w4/task1/e16-vl13/start5/clean/fault",
+            "w4/task1/e16-vl13/start5/clean/timer",
+            "w4/task1/e16-vl13/start5/clean/yield",
+            "w4/task1/e16-vl13/start5/dirty/fault",
+            "w4/task1/e16-vl13/start5/dirty/timer",
+            "w4/task1/e16-vl13/start5/dirty/yield",
+            "w4/task1/e16-vl13/start5/off/fault",
+            "w4/task1/e16-vl13/start5/off/timer",
+            "w4/task1/e16-vl13/start5/off/yield",
+            "w6/task0/e32-vl6/start3/clean/fault",
+            "w6/task0/e32-vl6/start3/clean/timer",
+            "w6/task0/e32-vl6/start3/clean/yield",
+            "w6/task0/e32-vl6/start3/dirty/fault",
+            "w6/task0/e32-vl6/start3/dirty/timer",
+            "w6/task0/e32-vl6/start3/dirty/yield",
+            "w6/task0/e32-vl6/start3/off/fault",
+            "w6/task0/e32-vl6/start3/off/timer",
+            "w6/task0/e32-vl6/start3/off/yield",
+            "w6/task1/e16-vl13/start5/clean/fault",
+            "w6/task1/e16-vl13/start5/clean/timer",
+            "w6/task1/e16-vl13/start5/clean/yield",
+            "w6/task1/e16-vl13/start5/dirty/fault",
+            "w6/task1/e16-vl13/start5/dirty/timer",
+            "w6/task1/e16-vl13/start5/dirty/yield",
+            "w6/task1/e16-vl13/start5/off/fault",
+            "w6/task1/e16-vl13/start5/off/timer",
+            "w6/task1/e16-vl13/start5/off/yield"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU16-V010",
@@ -3894,7 +3989,8 @@
       ],
       "required_interactions": [],
       "open": [
-        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions.",
+        "General Linux qualification still needs vector discovery, normal process scheduling, userspace isolation and signal handling. The V009 kernel-only test ends inside start_kernel."
       ],
       "inapplicability_reason": null
     }

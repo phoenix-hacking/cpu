@@ -2,9 +2,9 @@
 
 Wave 3 is underway alongside the remaining Wave 2 integration work.
 The record uses `wave` for the last completed milestone and `active_wave`
-for current work. Eleven of twelve stage scenarios have source-bound
-checks for the [implemented profile](contract.md). V009 and
-the cumulative graduation gate remain open in the
+for current work. All twelve stage scenarios have source-bound
+checks for the [implemented profile](contract.md). The cumulative
+graduation gate remains open in the
 [requirements register](verification/requirements.json).
 
 | Requirement | Checked evidence | Scope |
@@ -17,6 +17,7 @@ the cumulative graduation gate remain open in the
 | V006 | [Vector FP](verification/fp/results.json) | 11,378 operations per run, four runs |
 | V007 | [Integer](verification/permute/results.json) and [extended permutation and reduction tests](verification/reductions/results.json) | 24,192 + 31,200 trials per VLEN, two UVM runs and eight stencil runs |
 | V008 | [Speculative chains](verification/window/results.json) | 324 scheduled squashes and 360 approved chains with ordered completion |
+| V009 | [Kernel-only Linux](verification/kernel/results.json) | 36 switch cases on two cold boots, 9,216 register words and 49,152 vector byte transfers |
 | V010 | [Reset](verification/reset/results.json) | 24 standalone cases and eight host warm resets |
 | V011 | [Shared-port contention](verification/memory/pressure.json) | 12 two-hart runs with all eight arbitration combinations per seed |
 | V012 | [Checker sensitivity](verification/standalone-results.json) | Twelve targeted mutations and trace comparisons |
@@ -130,9 +131,56 @@ they cross both owners with Clean, Dirty and Off at each of three events.
 | Voluntary yield | Supervisor ECALL |
 
 The test explicitly sets VS before each event. The scheduler uses fixed
-resume addresses and saves vector state eagerly. V009 remains open for
-Linux vector discovery, real process isolation, signal handling and
-kernel save and restore decisions.
+resume addresses and saves vector state eagerly. The separate Linux
+test below checks conditional saves and deferred restore.
+
+## Early Linux vector switches
+
+Both [CPU16 hosts](tb/cpu16_kernel_tb.sv) cold-booted the same Linux
+6.12.60 Image, cleared BSS, built page tables, enabled Sv39 and retired
+`start_kernel` at its linked address. The [built-in workload](verification/kernel/cpu16_probe.c)
+runs immediately after the initial stack guard is set. Linux's
+`riscv_v_setup_vsize` measured a 1,024-byte register file. The result
+is limited to this kernel-only profile.
+
+| Host width | Cycle at start_kernel | Cycle at stop | S-mode retirements | U-mode retirements |
+|---|---:|---:|---:|---:|
+| 4 | 499,351 | 749,212 | 50,998 | 0 |
+| 6 | 499,377 | 749,238 | 50,998 | 0 |
+
+The two test tasks use the distinct vector profiles in the supervisor
+test above. The guest alternates the owners across Dirty, Clean and Off
+states. For each state, both owners take a supervisor timer interrupt
+after WFI, a synchronous exception and a voluntary ECALL. The exception
+is a breakpoint when enabled and a denied `vstart` read when Off.
+Each event must reach the linked handler, preserve its trap frame and
+return to the exact resume PC. The guest then passes the captured
+status to Linux's unmodified `__switch_to_vector`. On reentry it checks
+the deferred flag, exercises the Off no-op where applicable, and
+explicitly reactivates the owner before `riscv_v_vstate_restore`.
+
+For each host, six Dirty visits increment v8 with `vadd.vi` starting
+at the restored nonzero index. Each update must clear `vstart` before
+the guest reinstates it. Linux executes 72 `vle8.v` and 24 `vse8.v`
+instructions across eighteen restores and six Dirty saves. Twelve
+Clean or Off switches must produce no vector stores.
+
+The independent [SV checker](tb/cpu16_kernel_check.sv) checks both
+the restored and outgoing register file, every vector transfer address
+and saved byte, all control fields and trap order. It samples the native
+cross only after a complete visit. Each host hits all 18 combinations
+of task profile, VS state and event. The hosts produce identical event
+traces. Two additional boots independently alter the immediate in the
+add and the register group saved by the first store. The guest still
+reaches the stop point in each case. The checker rejects word 33 of
+the first outgoing image and byte zero of the first save, respectively.
+
+The [archive](verification/kernel/results.json) includes one losslessly
+compressed copy of the matching traces, kernel and tool identities,
+both sets of native bins and the two first failures. The
+[reproduction guide](verification/kernel/README.md) separates trace
+replay from rebuilding the guest. General Linux scheduling, automatic
+vector discovery, userspace and signals remain outside this test.
 
 ## Translated fault and restart sweep
 
@@ -284,7 +332,7 @@ This is one directed machine-mode program using MPRV for user-address
 translation. It exercises the real ROB, MMU, PMP and scalar service. The
 provider is single-hart and blocking. Separate [peer tests](#vector-memory-and-snoop-replay)
 exercise concurrent traffic. Speculative issue from the full scalar host, the complete V
-instruction set and Linux context switching remain unqualified.
+instruction set and normal Linux process scheduling remain unqualified.
 
 ## Integer reductions and permutations
 
@@ -632,7 +680,8 @@ make regress CPU=16 JOBS=2
 make report CPU=16
 ```
 
-Use `make wave3 CPU=16` to refresh the program, memory, contention, bank,
+Use `make kernel-sweep CPU=16 LINUX_TAR=/path/linux-6.12.60.tar.xz` for new cold boots.
+Use `make wave3 CPU=16` to replay the kernel trace and refresh the program, memory, contention, bank,
 window, permutation, reduction, mask, FP and reset records. `make wave3-check CPU=16`
 validates those records offline.
 Run the full regression to include the integrated arithmetic program,

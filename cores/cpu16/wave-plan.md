@@ -27,9 +27,11 @@
    check FP and compaction loops. The [stencil](tb/cpu16_stencil_tb.sv)
    combines 16-bit gathers, scalar inserts and four FP reductions.
    The [supervisor test](tb/cpu16_context_tb.sv)
-   saves and restores two vector contexts on one hart. The Wave 2 work
-   above remains open. Graduation also
-   requires the remaining V profile, broader independent ISA comparisons,
-   inherited suites, Linux context switches, interference and performance
+   saves and restores two vector contexts on one hart. Both host widths
+   now also [boot to an early Linux vector test](validation.md#early-linux-vector-switches)
+   with the upstream vector switch and restore helpers. V001 through V012
+   are checked in their stated profiles. Graduation still requires the
+   remaining V profile, broader independent ISA comparisons, inherited
+   suites, full OS integration, interference and performance
    experiments. The [requirements register](verification/requirements.json)
    tracks each obligation.

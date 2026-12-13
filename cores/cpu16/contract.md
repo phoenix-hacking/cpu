@@ -50,6 +50,23 @@ the next beat. Reads are combinational with unrestricted ports. Reductions
 and compression process one source element per cycle. Masked, tail and
 prestart data stay undisturbed, including when agnostic results are legal.
 
+## Early Linux verification profile
+
+The [kernel test](verification/kernel/README.md) runs a single hart,
+VLEN 256, two vector lanes and either four or six scalar issue lanes
+with eight ROB entries. It uses the normal serializing host service.
+Machine firmware hands off to a Linux Image at physical 0x80200000.
+The kernel enables Sv39 and calls an early test from `start_kernel`.
+
+The guest explicitly invokes Linux's vector sizing and context helpers
+on two test task structures. A local supervisor trap vector handles
+STIP, breakpoint, VS-Off illegal access and a delegated yield ECALL.
+Each event returns through SRET before the test invokes the vector
+switch helper. The test consumes deferred restore in supervisor mode.
+The device tree and `misa` leave V unadvertised because the CPU16
+arithmetic profile is incomplete. The test stops before general hardware
+discovery, normal task scheduling, process execution or signal delivery.
+
 ## Optional issue window
 
 [CPU16 window](rtl/cpu16_window.sv) wraps the same CPU16 core. It accepts
@@ -197,6 +214,6 @@ state, then tests duplicate replies from the previous boot.
 Excluded operations include vector FP divide, square root, conversions,
 comparisons, narrowing and widening reductions. The optional window
 limits read ports on its private versions. General host-side speculative
-issue, vector request coalescing and Linux qualification remain open. The [verification plan](verification.md)
+issue, vector request coalescing and general Linux qualification remain open. The [verification plan](verification.md)
 tracks the remaining obligations. The bounded contention runs do not
 establish deadlock freedom for an arbitrary coherent system.

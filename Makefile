@@ -68,6 +68,8 @@ help:
 	@echo 'make pressure-sweep CPU=16  Run the shared-port two-hart workload'
 	@echo 'make workloads CPU=16   Run six vector kernels and the scalar checksum'
 	@echo 'make restart-sweep CPU=16   Run every translated restart and suppression case'
+	@echo 'make kernel-replay CPU=16  Recheck both archived Linux kernel traces with Verilator'
+	@echo 'make kernel-sweep CPU=16 LINUX_TAR=/path/linux-6.12.60.tar.xz  Boot and check V009'
 	@echo 'make context-sweep CPU=16   Run the supervisor context-switch programs'
 	@echo 'make plan CPU=16        Read that CPU verification suite specification'
 	@echo 'make curriculum-check  Check all 28 lessons and verification plans'
@@ -123,8 +125,13 @@ boundary:
 	$(STAGE_MAKE) store-guard rob-proof local-fallback
 else
 CPU16_PROGRAMS := cores/cpu16/verification/programs
-CPU16_SWEEPS := mask-sweep reset-sweep restart-sweep context-sweep workloads permute-sweep traffic-sweep pressure-sweep banks-sweep reduction-sweep window-sweep
-.PHONY: cpu16-configuration-report wave3 wave3-check $(CPU16_SWEEPS)
+CPU16_SWEEPS := mask-sweep reset-sweep restart-sweep context-sweep workloads permute-sweep traffic-sweep pressure-sweep banks-sweep reduction-sweep window-sweep kernel-replay
+.PHONY: cpu16-configuration-report wave3 wave3-check kernel-sweep $(CPU16_SWEEPS)
+kernel-sweep:
+	cd cores/cpu16 && JOBS=$(JOBS) VERILATOR='$(VERILATOR)' bash verification/kernel/sweep.sh '$(if $(LINUX_TAR),$(abspath $(LINUX_TAR)))'
+kernel-replay:
+	$(MAKE) -C cores/cpu16 -f verification/kernel/tests.mk checker VERILATOR='$(VERILATOR)' JOBS=$(JOBS)
+	python3 cores/cpu16/verification/kernel/run.py replay
 window-sweep:
 	python3 cores/cpu16/verification/window/run.py run --verilator '$(VERILATOR)' --uvm-home '$(UVM_HOME)' --jobs $(JOBS)
 reduction-sweep:
@@ -143,6 +150,8 @@ regress: $(CPU16_SWEEPS)
 wave3: $(CPU16_SWEEPS)
 	$(STAGE_MAKE) wave3
 wave3-check:
+	python3 cores/cpu16/verification/kernel/run.py validate
+	python3 cores/cpu16/verification/kernel/test_archive.py
 	python3 cores/cpu16/verification/window/run.py validate
 	python3 cores/cpu16/verification/window/test_archive.py
 	python3 cores/cpu16/verification/reductions/run.py validate

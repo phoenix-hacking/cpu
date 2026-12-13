@@ -55,26 +55,27 @@ def check(text):
 
 def mesh_system(stage, verilator):
     """Check the additional processor and home hierarchy without flattening 16 SMT tiles."""
+    name = stage.name
     sources = (stage / 'system.f').read_text().splitlines()
-    if sources[-1] != 'tb/cpu19_system_tb.sv' or any(not p.startswith('rtl/') for p in sources[:-1]):
-        raise ValueError('unexpected CPU19 system file list')
+    if sources[-1] != f'tb/{name}_system_tb.sv' or any(not p.startswith('rtl/') for p in sources[:-1]):
+        raise ValueError(f'unexpected {name} system file list')
     command = [verilator, '-DSYNTHESIS', '--unroll-count', '4', *sources[:-1]]
     loops = check(subprocess.check_output([*command, '-E', '-P'], cwd=stage, text=True))
     flags = ['-Wall', '-Wno-UNUSEDSIGNAL', '-Wno-UNUSEDPARAM']
-    for part in ('cpu19_home', 'cpu19_processor'):
+    for part in (name + '_home', name + '_processor'):
         subprocess.run([*command, *flags, '--lint-only', '--top-module', part], cwd=stage, check=True)
     (stage / 'obj_dir').mkdir(exist_ok=True)
     env = os.environ.copy()
     env['MAKEFILES'] = (env.get('MAKEFILES', '') + ' ' + str(stage/'verification/hierarchy.mk')).strip()
     with tempfile.TemporaryDirectory(dir=stage / 'obj_dir') as tmp:
-        subprocess.run([*command, *flags, '--cc', '--hierarchical', '--top-module', 'cpu19_system',
+        subprocess.run([*command, *flags, '--cc', '--hierarchical', '--top-module', name + '_system',
                         '--Mdir', str(Path(tmp).relative_to(stage))], cwd=stage, env=env, check=True)
-    print(f'PASS CPU19 integrated synthesis view, {len(sources)-1} files, {loops} bounded loops')
+    print(f'PASS {name.upper()} integrated synthesis view, {len(sources)-1} files, {loops} bounded loops')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--cpu', required=True, type=int, choices=range(1, 20))
+    parser.add_argument('--cpu', required=True, type=int, choices=range(1, 21))
     parser.add_argument('--verilator', default='verilator')
     opts = parser.parse_args()
     stage = ROOT / 'cores' / f'cpu{opts.cpu:02}'
@@ -87,7 +88,7 @@ def main():
     # Checker-only taps become unused when assertions are compiled out.
     subprocess.run([*command, '--lint-only', '-Wall', '-Wno-UNUSEDSIGNAL', '-Wno-UNUSEDPARAM',
                     '--top-module', top], cwd=stage, check=True)
-    if opts.cpu == 19:
+    if opts.cpu in (19, 20):
         mesh_system(stage, opts.verilator)
     print(f'PASS {stage.name} hardware view, {loops} bounded loops, top {top}')
 

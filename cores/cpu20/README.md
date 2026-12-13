@@ -1,6 +1,17 @@
 # CPU20 — Adaptive cache/prefetch/translation hierarchy
 
-**Status: curriculum defined; RTL and stage verification are planned, not implemented or passed.** Build on CPU19 and retain its architectural and platform contracts. The DUT, verification components, and independent behavioral models are written in SystemVerilog.
+**Waves 1 and 2 are implemented.** Each of the 16 mesh homes now has its own four-way write-back bank. Start with the [bank RTL](rtl/cpu20_core.sv), follow a coherent request through the [home](rtl/cpu20_home.sv), then compare the [controlled experiments](validation.md) with the [32-hart program](tb/cpu20_system_tb.sv).
+
+The [contract](contract.md) specifies what can be inferred from these tests. The [wave plan](wave-plan.md) keeps translation and the remaining qualification work visible. All SystemVerilog inputs are local to this folder except Accellera UVM. From the repository root run the following commands.
+
+```sh
+make report CPU=20
+make bootstrap
+make wave1 CPU=20
+make wave2 CPU=20
+```
+
+Wave 2 includes Wave 1. A detached copy supports `make check` or `make wave2 VERILATOR=/path/to/verilator UVM_HOME=/path/to/uvm`. Use `make test SEED=71` for a bank-only run. The lesson below describes the full target, including the shared translation structures still to come.
 
 ## Why capacity alone is insufficient
 

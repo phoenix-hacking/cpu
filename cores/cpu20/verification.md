@@ -1,6 +1,6 @@
 # CPU20 verification plan
 
-**Status: planned requirements and scenarios. No CPU20 DUT, executable stage suite, coverage result, or proof is claimed by this document.** Inherit every applicable CPU01–CPU19 suite; a changed implementation must re-establish the same contract. Unsupported configuration features are excluded explicitly in the manifest, never silently counted as passes.
+**Waves 1 and 2 have executable evidence.** See the [measurements and exclusions](validation.md), [scenario ledger](verification/requirements.json) and [replay checker](verification/run.py). The original requirements below remain the graduation criteria. Inherited reruns, system-level translation, live restart and full closure remain open.
 
 ## Environment and observation
 

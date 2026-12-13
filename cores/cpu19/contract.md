@@ -8,12 +8,14 @@ A [flit](rtl/cpu19_pkg.sv) carries a 64-bit data word plus the complete header, 
 
 | VC | Network types | Current system use |
 |---:|---|---|
-| 0 | Read, write, walk | Coherent reads, writes and AMOADD.D |
+| 0 | Read, write, walk | Reads, writes, page-table fetches, LR/SC and AMOs |
 | 1 | Probe | Downgrade or invalidate a tracked copy |
 | 2 | Ack, dirty | Clean acknowledgements, dirty data returns and grant receipts |
-| 3 | Grant, IRQ | Full-line grant with old data |
+| 3 | Grant, IRQ | Line grant with old data or interrupt mask |
 
-Walk and interrupt packets are tested in mesh traffic. Device delivery and page-table traversal are outside this system profile. The mesh validates source, endpoint range, type, VC, length and zero padding above the last used word. Invalid offers handshake into a held error header with independent error backpressure. The trusted links do not corrupt flits. A malformed internal fragment raises a sticky fault, discards the partial message and drops through its tail. Recovery from a missing tail requires cold reset.
+The page-table walker marks its non-atomic reads in the otherwise unused AMO field. VC0 routes these WALK packets to ordinary coherent homes. An interrupt writer sends a 24-bit level mask on VC3 to one tile, 12 bits per hart. The destination consumes this mask without requiring an outstanding memory request. The test checks delivery to the interrupt input. A board interrupt controller and device timing lie outside this profile.
+
+The mesh validates source, endpoint range, type, VC, length and zero padding above the last used word. Invalid offers handshake into a held error header with independent error backpressure. The trusted links do not corrupt flits. A malformed internal fragment raises a sticky fault, discards the partial message and drops through its tail. Recovery from a missing tail requires cold reset.
 
 ## Following a flit
 
@@ -26,7 +28,7 @@ For a transfer from 3 to 12, the route visits 3, 2, 1, 0, 4, 8 and 12. A four-wo
 - Occupied entries of the downstream input VC
 - Released slots awaiting credit return
 
-Launch consumes one credit. Movement into the receiver converts a pipeline charge to a FIFO entry. Dequeue moves the charge into the return counter. Refund makes the credit available on the following cycle. A simultaneous launch and refund leave the sender balance unchanged. Return gating can delay a credit independently of forward movement. Reinitialize both ends together before traffic. Cold reset clears all live state. The present implementation has no live retrain protocol.
+Launch consumes one credit. Movement into the receiver converts a pipeline charge to a FIFO entry. Dequeue moves the charge into the return counter. Refund makes the credit available on the following cycle. A simultaneous launch and refund leave the sender balance unchanged. Return gating can delay a credit independently of forward movement. Reinitialize both ends together before traffic. Cold reset clears all live state. Use the warm protocol below for live changes.
 
 ## Progress assumptions
 
@@ -34,10 +36,22 @@ The [switch](rtl/cpu19_switch.sv) rotates across eligible VCs per flit, then acr
 
 [The graph check](verification/dependency.py) constructs 1,024 ordered XY paths with distinct injection and ejection resources per VC. A link resource denotes its downstream FIFO including any slot reserved in flight. The resulting graph has 320 vertices and 720 unique dependencies. A topological sort must succeed. Horizontal channels never depend on a prior vertical traversal and neither axis reverses. The check applies to network resource ordering only. It excludes controller dependencies, reset, and arbitration liveness.
 
-## Coherent program profile
+## Coherent platform
 
-[The system](rtl/cpu19_system.sv) instantiates 16 processors with two architectural contexts each, four retirement lanes per hart and a five-bit physical hart identity. Each tile uses a local 4 KiB instruction ROM starting at `0x80000000`. Data accesses target the 4 KiB page at `0x80001000`. The low four bits of the 16-byte line number select the home, and the next four select one of 16 records at that home. There is space for every page line, so no victim protocol is exercised.
+[The system](rtl/cpu19_system.sv) has 16 processors, two architectural contexts per processor, four retirement lanes per hart and a five-bit physical hart identity. The small profile uses an immutable 4 KiB instruction page at `0x80000000` and a 4 KiB data page at `0x80001000`. With `LARGE=1` the loader initializes a 16 MiB RAM aperture at `0x80000000` and a separate immutable instruction view. Each bank contains 65,536 lines of 16 bytes. Software that modifies executable code is outside the profile.
 
-[The home](rtl/cpu19_home.sv) serializes one transaction at a time, tracks 16 possible sharers per line and maintains a dirty-owner invariant. Each tile retains private data by line number. A read of a modified line obtains the latest bytes from the owner. A write probes every recorded copy including local siblings, merges the selected strobes and leaves a single dirty owner. AMOADD.D returns the previous doubleword. A probe for dirty data carries its acknowledgement in the data return. The home waits for a receipt after processor acceptance before serving the next request. Request, probe, return, grant and receipt messages traverse the mesh, including self traffic.
+Address bits 7–4 select the home, 11–8 select a directory record and 23–12 form its tag. Each [home](rtl/cpu19_home.sv) handles one transaction at a time. One stable record has a 16-bit sharer set and at most one modified owner. Private shadows use the same tag and index. A collision first invalidates the old copies. A dirty victim updates the old bank address while a register preserves the incoming line. The home waits for all replies before publishing new metadata. A read of a modified line obtains the current data from the owner. Writes invalidate all cached copies, including local siblings, and merge byte strobes. The home waits for a receipt after processor acceptance.
 
-The bridge retains one outstanding CPU identity per tile. Transport generations and per-home serials must stay below exhaustion in this epoch. Other atomics, LR/SC, external interrupt delivery, eviction, larger RAM, virtual memory workloads and live restart remain to be qualified. CPU18's stand-alone results are preserved separately.
+The requester holds one full CPU identity and one return slot per tile. Each hart has one LR address and size. The serialized home tracks reservation bits per record. SC requires agreement at both ends. A competing write or eviction revokes the home reservation. An SC attempt consumes the requester reservation even on failure. The tile also clears it on a trap or privilege return. Failed SC skips probes, installation and stores. Supported atomic read-modify-write functions are add, swap, xor, or, and, signed min/max and unsigned min/max, in both word lanes and at doubleword width.
+
+## Drained retraining
+
+A [warm request](rtl/cpu19_retrain.sv) stops new processor work and interrupt admission. Existing work can still issue its remaining probes, data, grants and receipts. All tiles must quiesce and every home, adapter, link, release path, packet lock and queue must empty. One edge resets the network, clears reservations and transport serials, and increments the wire epoch. Register context, stable copies, dirty data, backing RAM and inner processor identities survive. A training mask holds admission closed until all 16 nodes are ready. Training may block indefinitely if a node never acknowledges. The wire epoch starts at 19 and cannot wrap. Limit each epoch to fewer than 262,143 transactions per home and 1,048,575 requests per bridge. Drain before exhausting those counters.
+
+The guarded network compares the epoch before accepting a saved transfer at a physical edge. The restart bench injects previously observed fragments and release pulses at that boundary. The synchronous system ties the replay inputs inactive. Live pop pulses cannot cross the drain barrier. This contract covers delayed old-epoch traffic, with no current-epoch duplication, arbitrary corruption, unilateral hot reset or asynchronous clock crossings.
+
+## Controller dependencies
+
+The [combined graph](verification/wave3/audit.py) adds three resources per tile to the XY graph. An ejected request waits for a home. A home can wait for probe or grant injection, or for an acknowledgement at the return endpoint. A probe waits for the reply slot. A grant has a reserved processor return, whose receipt can wait for the same reply slot. The slot waits for VC2 injection. VC2 ejection consumes returns independently of request capacity. IRQ delivery terminates locally. These dependencies produce 368 vertices and 848 edges. The checker reconstructs the graph and requires an acyclic ordering.
+
+Liveness also requires eventual link advance, credit refunds, consumer service, finite interrupt offers and fair arbitration. Every in-flight flit has reserved downstream space. The shared link register can wait for link advance independently of downstream allocation. The graph checks the declared resource order. It cannot establish the absence of every possible implementation bug.

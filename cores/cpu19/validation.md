@@ -1,6 +1,6 @@
-# CPU19 validation for Waves 1 and 2
+# CPU19 validation
 
-The [ledger](verification/requirements.json) maps nine checked scenarios to 2,845 distinct cells in the [cumulative record](verification/results.json). V007, V009, V011 and G001 remain open. A cell is a particular checked interaction in this finite configuration. Repeating a cell at another seed increases its hit count.
+The [ledger](verification/requirements.json) maps all 12 mandatory scenarios and G001 to two independent sets of measured cells. [Waves 1 and 2](verification/results.json) contribute 2,845 cells. [Wave 3](verification/graduation.json) adds 2,566. This total of 5,411 describes the declared interactions for this configuration. It does not estimate the probability of a hardware defect.
 
 ## Wave 1
 
@@ -56,7 +56,7 @@ The table shows seed 19 with a one-cycle gap. The busiest link column counts lau
 | Transpose | 966 | 31.80 | 720 | 29 | 120 | 195 | 238 |
 | Next column with row wrap | 344 | 89.30 | 240 | 20 | 38 | 51 | 56 |
 
-At the hotspot, reducing the gap from 16 cycles to one reduced elapsed time from 4,509 to 4,232 cycles, while peak accepted work rose from 138 to 165 messages. This is a useful saturation symptom. The reserved classes still share the final physical ejection port. Full application saturation and budget-controlled design comparisons remain part of V011.
+At the hotspot, reducing the gap from 16 cycles to one reduced elapsed time from 4,509 to 4,232 cycles, while peak accepted work rose from 138 to 165 messages. This is a useful saturation symptom. The reserved classes still share the final physical ejection port. The Wave 3 comparison below holds both the hardware and instruction count fixed.
 
 ### Executable system
 
@@ -67,7 +67,7 @@ The [machine-mode program](tb/cpu19_system_tb.sv) reads each five-bit hart ID, w
 | 19 | 32 | 864 | 96 | 96 | 32 | 990 | 2,467 |
 | 73 | 32 | 864 | 96 | 96 | 32 | 990 | 2,469 |
 
-Both runs observed 224 grants, 159 probes, 127 dirty data returns and 256 acknowledgements including receipts. No live messages remained when all harts stopped. This is a real 16-tile execution on the [small platform](contract.md). It excludes Linux execution and live retraining.
+Both runs observed 224 grants, 159 probes, 127 dirty data returns and 256 acknowledgements including receipts. No live messages remained when all harts stopped. This run uses the [small platform](contract.md). The application retrain and the larger Linux profile have separate results below.
 
 ### Negative controls
 
@@ -80,8 +80,69 @@ The [fault runner](verification/faults.py) compiles each change in a temporary d
 | Send westbound traffic east | `N19_ROUTE` |
 | Place a grant in the blocked request class | `N19_PROGRESS` |
 
+## Wave 3
+
+### V007 • Coherence under pressure
+
+A [16-home test](verification/wave3/cpu19_pressure_tb.sv) gives every source 48 operations. Twelve target home 0, four target home 15 and alternating physical tags cause collisions. An independent model orders each operation at home acceptance, computes the preceding value and checks the eventual CPU response and identity. The driver also sends interrupt masks and exercises the PTE class. The kernel test below uses real page-table walks.
+
+The coverage counter increments only on an admitted packet while a four-entry request FIFO is full, a home has a pending transaction and a real grant is stalled at ejection. The three conditions may be at different nodes. The two seeds filled all eight class bins.
+
+| Seed | Joint cycles | Read | Write | Probe | Ack | Dirty | Grant | IRQ | Walk |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 19 | 20,388 | 35 | 85 | 161 | 242 | 93 | 170 | 710 | 35 |
+| 73 | 20,339 | 36 | 84 | 161 | 240 | 93 | 169 | 692 | 34 |
+
+Each run observed 453 victim probes, 458 dirty returns and 405 clean probe acknowledgements. The worst CPU response took 2,452 cycles under the specified periodic gating. The test fails at 8,192 cycles. Its [dependency analysis](contract.md) includes home admission, reserved responses and the shared reply register. A separate serial sequence checks all nine AMO functions across the doubleword and both word lanes, plus two successful and six failed SCs. Cases include a remote write, mismatched address and width, a repeated SC and explicit reservation loss.
+
+### V009 • Retrain with traffic in flight
+
+The [edge test](verification/wave3/cpu19_restart_tb.sv) performs 48 directed edges × four VCs × six phases × two readiness orders. The six phases capture the head, both body positions, tail, held completed message and queued credit returns. Holding refunds makes the first four phases owe one through four credits respectively. The last two owe four. This is a full-mesh drain with sender-last or receiver-last readiness.
+
+For each of 2,304 rotations, the old packet completed once. The checker then offered its four saved fragments and four old release pulses during training and again with a new packet using the same low ID. Exactly 4,608 packets arrived. All 18,432 delayed fragments and 18,432 delayed releases were rejected. Every case ended with empty queues, no locks and restored credits. The test took 65,281 cycles.
+
+Yosys SAT checked ten [controller assertions](verification/wave3/retrain_formal.sv) through step 12 and found the delayed-training witness at step 7. The proof allows arbitrary stalls. Two temporary RTL changes bypass the drain guard and the all-ready guard separately. Both must produce a counterexample while retaining a reachable witness. This bounded proof covers control sequencing. The simulations check payloads, quiescence and credit conservation. The design uses one synchronous clock.
+
+### V011 • Fixed-work comparison
+
+The [32-hart program](tb/cpu19_system_tb.sv) retires 384 instructions per run, including 128 AMOADD.D.AQRL operations. Only destination immediates and retirement opportunities change. A smaller gap allows the cores to offer more traffic. Each source completes eight increments. Every ticket must appear exactly once at the correct address. The checker compares accepted packets minus deliveries to the live ledger every cycle. It also calculates expected flit-hops from packet lengths and Manhattan distances and compares them with the sum of the 48 passive link counters.
+
+| Destination | Gap | Cycles | AMOs per 1,000 cycles | Active links | Busiest link | Peak requests | Mean outstanding | P50 | P95 | P99 | Max |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Distributed | 256 | 2,841 | 45.1 | 48 | 3.4% | 8 | 1.96 | 43 | 60 | 71 | 71 |
+| Distributed | 64 | 911 | 140.5 | 48 | 10.6% | 16 | 6.41 | 44 | 65 | 74 | 82 |
+| Distributed | 1 | 581 | 220.3 | 48 | 16.7% | 16 | 10.39 | 45 | 67 | 79 | 85 |
+| Home 0 | 1,536 | 16,885 | 7.6 | 30 | 3.4% | 14 | 3.52 | 349 | 1,115 | 1,131 | 1,182 |
+| Home 0 | 512 | 9,241 | 13.9 | 30 | 6.2% | 15 | 6.83 | 346 | 1,380 | 1,698 | 1,782 |
+| Home 0 | 1 | 6,898 | 18.6 | 30 | 8.3% | 16 | 10.45 | 414 | 1,676 | 2,047 | 2,474 |
+| Transpose | 256 | 2,841 | 45.1 | 24 | 8.9% | 9 | 1.98 | 42 | 82 | 84 | 84 |
+| Transpose | 64 | 1,039 | 123.2 | 24 | 24.3% | 15 | 5.57 | 44 | 83 | 95 | 95 |
+| Transpose | 1 | 778 | 164.5 | 24 | 32.4% | 16 | 7.28 | 42 | 80 | 83 | 89 |
+| Adjacent | 256 | 2,841 | 45.1 | 16 | 3.0% | 5 | 1.33 | 31 | 33 | 33 | 33 |
+| Adjacent | 64 | 793 | 161.4 | 16 | 10.6% | 13 | 4.88 | 31 | 34 | 36 | 38 |
+| Adjacent | 1 | 401 | 319.2 | 16 | 20.9% | 16 | 9.41 | 31 | 33 | 33 | 33 |
+
+Latency is measured in cycles from request injection through grant acceptance. Busiest link utilization is launches divided by elapsed cycles including drain. The raw record includes the four direction counts, completed operations and maximum latency for every source. Uniform synthetic traffic and the distributed program each exercise all 48 directed links. The other placements use smaller XY route sets.
+
+At gap 1, moving the same 128 operations from distributed homes to one home increased elapsed cycles by 11.9×. The hotspot recorded 23,522 full request FIFO observations across inputs and cycles, even though its busiest physical link was active for only 8.3% of the run. A single home serializes dirty handoffs and waits for a receipt before accepting the next job. More physical bandwidth alone would leave that bottleneck in place.
+
+Seed 73 adds a live application retrain at cycle 120. The 32 harts completed all 128 increments in 611 cycles across two epochs. The monitor saw no live packet at rotation and exactly one restart. A detached CPU19 build reproduced every measured counter in the edge test and this 32-hart application retrain.
+
+### G001 • Workloads and early Linux
+
+The [local SMT workload test](verification/wave3/cpu19_inherited_tb.sv) pairs seven scalar and vector kernels across lengths 1, 8 and 19, with different programs on sibling harts. Seeds 19 and 73 produce 84 checked hart workloads. This test isolates the processor and provider interface. The coherent program and kernel campaigns use the complete network.
+
+The [Linux builder](verification/kernel/build.sh) verifies the source digest for Linux 6.12.60, sets 32 CPUs and spinwait SMP, builds the linked Image and generates a 16-core device tree. A [simulation loader](verification/kernel/image.py) zeroes RAM including BSS before release. The [test patch](verification/kernel/install.py) skips Linux's redundant flat-image BSS loop and calls an [early supervisor probe](verification/kernel/cpu19_probe.c) inside `start_kernel` and `smp_callin`. The probe publishes secondary stacks and tasks. Each hart enables vector state, loads four 32-bit elements, adds its hart ID, stores results and increments the arrival counter. The leader checks all 128 elements before releasing the group to WFI.
+
+| Leader | Primary entry cycle | Last secondary entry | Drain cycle | Retirements | Grants | Dirty returns | Walks | Packets |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 83,053 | 156,253 | 266,502 | 133,781 | 54,411 | 871 | 11,986 | 169,985 |
+| 31 | 71,845 | 101,256 | 221,660 | 102,558 | 42,325 | 871 | 9,982 | 133,123 |
+
+The [retirement checker](verification/kernel/cpu19_kernel_tb.sv) requires the 16-instruction machine stub, supervisor handoff, exactly one expected Sv39 relocation fault per hart, linked entry PCs, unique lottery and barrier tickets, vector retirement, success markers and complete drain. Each run stops before scheduling and user space. This is an instrumented early Linux test. It does not qualify a stock kernel, traps during vector context switching, a root file system or device drivers.
+
 ## Verification boundaries
 
-Run `make report CPU=19` to rebuild the cell mapping from event rows, recheck source hashes and the [XY graph](verification/dependency.py), and exercise the [archive damage tests](verification/test_archive.py). For fresh runs use Verilator 5.054 and Accellera UVM 2020.3.2. The two cumulative commands write `obj_dir/wave1.json` and `obj_dir/results.json` under CPU19. Fresh output never replaces the committed record automatically.
+Run `make report CPU=19` to rebuild both sets of interactions, recheck the graph and source hashes, and reject 23 damaged prior records plus 18 damaged Wave 3 records. The [local Makefile](Makefile) supports the same evidence checks with `make check`. The [lesson](README.md) describes fresh runs. Fresh outputs stay in `obj_dir` until explicitly bound.
 
-Run `make hardware-check CPU=19` to reproduce the hardware checks. The mesh passes synthesis-view lint and the bounded-loop check. The processor and home each pass separate synthesis-view lint. Hierarchical elaboration of the full system with SYNTHESIS defined also passes. Its 75 RTL inputs contain 498 statically bounded loops. These are digital RTL checks. Timing, power, physical signoff, general protocol deadlock freedom and full ISA/platform graduation are outside the first two waves.
+`make hardware-check CPU=19` passed synthesis-view mesh lint, separate home and processor lint, bounded-loop checks and hierarchical system elaboration. The system lists 76 RTL files and 502 statically bounded loops. No physical timing, area, power, general deadlock freedom or exhaustive ISA verification claim follows from these checks.

@@ -150,6 +150,28 @@ def audit(cpu: int, strict_evidence: bool) -> dict:
 
 
 def check_bin_closure(cpu: int) -> None:
+    if cpu == 21:
+        subprocess.run(["make", "--no-print-directory", "report", "CPU=20"], cwd=ROOT, check=True)
+        stage = ROOT / "cores/cpu21"
+        subprocess.run(["make", "--no-print-directory", "-f", "graduation/tests.mk", "check"],
+                       cwd=stage, check=True)
+        subprocess.run([sys.executable, "graduation/verify.py", "upstream",
+                        ROOT / "cores/cpu20"], cwd=stage, check=True)
+        return
+    if cpu == 20:
+        # Keep both stages independently buildable. At repository level,
+        # require the original mesh evidence and compare the common profiles.
+        subprocess.run(["make", "--no-print-directory", "report", "CPU=19"], cwd=ROOT, check=True)
+        stage = ROOT / "cores/cpu20"
+        subprocess.run(["make", "--no-print-directory", "-f", "graduation/tests.mk", "check"],
+                       cwd=stage, check=True)
+        subprocess.run([sys.executable, "graduation/verify.py", "upstream",
+                        ROOT / "cores/cpu19/verification/graduation.json"], cwd=stage, check=True)
+        return
+    if cpu == 19:
+        subprocess.run(["make", "--no-print-directory", "-C", "cores/cpu19", "check"],
+                       cwd=ROOT, check=True)
+        return
     if cpu == 18:
         # The local archive is standalone. Graduation also requires the
         # preserved inherited platform and workload evidence to validate.

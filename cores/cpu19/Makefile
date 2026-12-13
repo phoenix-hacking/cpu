@@ -38,10 +38,27 @@ wave1: lint obj_dir/fast/sim obj_dir/unit/sim obj_dir/uvm/sim
 	python3 verification/run.py wave1 --verilator "$(VERILATOR)" --jobs $(JOBS)
 wave2: lint obj_dir/fast/sim obj_dir/unit/sim obj_dir/uvm/sim obj_dir/system/sim
 	python3 verification/run.py wave2 --verilator "$(VERILATOR)" --jobs $(JOBS)
-regress: wave2
+regress: wave3
 check:
 	python3 verification/run.py check
 	python3 verification/test_archive.py
+	python3 verification/wave3/run3.py check
+	python3 verification/wave3/test_record.py
 .PHONY: rtl-mutation
 rtl-mutation: obj_dir/unit/sim
 	python3 verification/run.py mutate --verilator "$(VERILATOR)" --jobs $(JOBS)
+
+.PHONY: wave3 wave3-binaries kernel-sweep retrain-proof
+wave3-binaries:
+	$(MAKE) -f verification/wave3.mk obj_dir/pressure/sim obj_dir/restart/sim obj_dir/inherited/sim
+wave3: wave2 wave3-binaries
+	python3 verification/wave3/run3.py run --verilator "$(VERILATOR)"
+retrain-proof:
+	mkdir -p obj_dir
+	python3 verification/wave3/prove.py
+kernel-sweep:
+	@test -f "$(LINUX_TAR)" || { echo 'Supply LINUX_TAR=/path/linux-6.12.60.tar.xz' >&2; exit 2; }
+	$(MAKE) -f verification/wave3.mk obj_dir/kernel/sim
+	@set -eu; work=$$(mktemp -d obj_dir/linux.XXXXXXXX); trap 'rm -rf "$$work"' EXIT; \
+	  JOBS=$(JOBS) bash verification/kernel/build.sh "$(LINUX_TAR)" "$$work"; \
+	  python3 verification/wave3/run3.py kernel --verilator "$(VERILATOR)" --guest "$$work/build"

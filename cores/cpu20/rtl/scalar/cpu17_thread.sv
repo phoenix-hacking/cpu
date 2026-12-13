@@ -16,6 +16,7 @@ module cpu17_thread #(
   parameter bit PREFETCH_ENABLE=1
 )(
   input logic [3:0] tile_id_i,
+  output cpu20_vm_pkg::port_in_t vm_o,input cpu20_vm_pkg::port_out_t vm_i,
   input logic clk_i,rst_ni,input logic[11:0] irq_i,input logic[63:0] time_i,
   output cpu17_pkg::beat_t beat_o,input cpu17_pkg::beat_result_t beat_i,
   input logic beat_grant_i,output logic vector_busy_o,output logic [15:0] vstart_o,vl_o,
@@ -244,7 +245,7 @@ module cpu17_thread #(
     .lookup_o(dtlb_lookup),.fill_o(dtlb_fill),.port_denied_o(dtlb_denied),.walk_busy_o(dtlb_walk),.response_occupancy_o(dtlb_responses),
     .accepted_o(dtlb_accepted),.hits_o(dtlb_hits),.misses_o(dtlb_misses),.fills_o(dtlb_fills),.faults_o(dtlb_faults),
     .port_stalls_o(dtlb_port_stalls),.walk_stalls_o(dtlb_walk_stalls),.hits_under_walk_o(dtlb_under_walk),.context_flushes_o(dtlb_flushes));
-  cpu17_service #(.VLEN(VLEN),.LANES(LANES),.WIDTH(WIDTH),.HART_ID(HART_ID)) service(.tile_id_i,
+  cpu17_service #(.VLEN(VLEN),.LANES(LANES),.WIDTH(WIDTH),.HART_ID(HART_ID)) service(.tile_id_i,.vm_o,.vm_i,
     .clk_i,.rst_ni(core_reset_no),.irq_i,.time_i,.beat_i,.beat_o,.beat_grant_i,.vector_busy_o,.vstart_o,.vl_o,.boot_epoch_i,.fetch_offer_o,.fetch_grant_i,.fetch_valid_i(fetch_valid),.fetch_ready_o(fetch_ready),.fetch_req_i(fetch_req),
     .fetch_rsp_valid_o(fetch_rsp_valid),.fetch_rsp_ready_i(fetch_rsp_ready),.fetch_rsp_o(fetch_rsp),
     .translate_valid_i(service_translate_valid),.translate_ready_o(service_translate_ready),.translate_req_i(service_translate_req),

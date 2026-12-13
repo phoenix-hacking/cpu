@@ -847,7 +847,7 @@
     {
       "id": "CPU21-G001",
       "title": "Complete inherited suites and all stage graduation obligations",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
@@ -863,14 +863,15 @@
           "kind": "coverage",
           "path": "cores/cpu21/verification/wave3/results.json",
           "detail": "Four 64-hart coherent runs through local CPU19/20 derivatives, symbolic guard transitions, bounded recovery checks and two single-hart instrumented Linux supervisor entries."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/graduation/results.json",
+          "detail": "CPU20 shared Sv39 walkers, four-way homes and 32-hart early Linux through timed DRAM. Source-bound inherited programs, network saturation, dirty persistence, UVM crosses, controlled comparisons, symbolic bank checks, retraining and mutations."
         }
       ],
       "required_interactions": [],
-      "open": [
-        "Requalify applicable inherited suites on the integrated machine, including recovery, translation, cache and network behavior beyond the tested page.",
-        "Extend the coherent address space and kernel path for multi-hart privileged workloads. The early guest currently uses a separate one-hart bridge.",
-        "Complete the remaining assessment gates and broader platform proof obligations. The transition and finite recovery results do not establish unbounded system progress."
-      ],
+      "open": [],
       "inapplicability_reason": null
     }
   ]

@@ -53,24 +53,35 @@ def check(text):
     return count
 
 
-def mesh_system(stage, verilator):
+def mesh_system(stage, verilator, large=False):
     """Check the additional processor and home hierarchy without flattening 16 SMT tiles."""
     name = stage.name
-    sources = (stage / 'system.f').read_text().splitlines()
-    if sources[-1] != f'tb/{name}_system_tb.sv' or any(not p.startswith('rtl/') for p in sources[:-1]):
-        raise ValueError(f'unexpected {name} system file list')
-    command = [verilator, '-DSYNTHESIS', '--unroll-count', '4', *sources[:-1]]
+    if large:
+        sources = (stage / 'graduation/rtl.f').read_text().splitlines()
+        prefix = name + '_smp' if name == 'cpu21' else name
+        top, home = prefix + '_platform', prefix + '_full_home'
+        if any(not p.startswith(('rtl/', 'graduation/rtl/')) or not p.endswith('.sv') or
+               not (stage/p).resolve().is_relative_to(stage) for p in sources):
+            raise ValueError('unexpected platform source')
+    else:
+        sources = (stage / 'system.f').read_text().splitlines()
+        if sources.pop() != f'tb/{name}_system_tb.sv' or any(not p.startswith('rtl/') for p in sources):
+            raise ValueError(f'unexpected {name} system file list')
+        top, home = name + '_system', name + '_home'
+    command = [verilator, '-DSYNTHESIS', '--unroll-count', '4', *sources]
     loops = check(subprocess.check_output([*command, '-E', '-P'], cwd=stage, text=True))
     flags = ['-Wall', '-Wno-UNUSEDSIGNAL', '-Wno-UNUSEDPARAM']
-    for part in (name + '_home', name + '_processor'):
-        subprocess.run([*command, *flags, '--lint-only', '--top-module', part], cwd=stage, check=True)
+    mode = ["-GLARGE=1'b1"] if large else []
+    subprocess.run([*command, *flags, '--lint-only', '--top-module', home, *mode], cwd=stage, check=True)
+    if not large:
+        subprocess.run([*command, *flags, '--lint-only', '--top-module', name + '_processor'], cwd=stage, check=True)
     (stage / 'obj_dir').mkdir(exist_ok=True)
     env = os.environ.copy()
     env['MAKEFILES'] = (env.get('MAKEFILES', '') + ' ' + str(stage/'verification/hierarchy.mk')).strip()
     with tempfile.TemporaryDirectory(dir=stage / 'obj_dir') as tmp:
-        subprocess.run([*command, *flags, '--cc', '--hierarchical', '--top-module', name + '_system',
+        subprocess.run([*command, *flags, '--cc', '--hierarchical', '--top-module', top, *mode,
                         '--Mdir', str(Path(tmp).relative_to(stage))], cwd=stage, env=env, check=True)
-    print(f'PASS {name.upper()} integrated synthesis view, {len(sources)-1} files, {loops} bounded loops')
+    print(f'PASS {(top if large else name).upper()} integrated synthesis view, {len(sources)} files, {loops} bounded loops')
 
 
 def main():
@@ -90,6 +101,8 @@ def main():
                     '--top-module', top], cwd=stage, check=True)
     if opts.cpu in (19, 20):
         mesh_system(stage, opts.verilator)
+    if opts.cpu in (20, 21):
+        mesh_system(stage, opts.verilator, large=True)
     print(f'PASS {stage.name} hardware view, {loops} bounded loops, top {top}')
 
 

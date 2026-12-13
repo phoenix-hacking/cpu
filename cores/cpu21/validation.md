@@ -1,6 +1,6 @@
 # CPU21 validation record
 
-The [controller and 32-tile profile](contract.md) pass the first two [waves](wave-plan.md) on Verilator 5.054. The [Wave 3 archive](verification/wave3/results.json) adds 76 measured cells, a coherent 64-hart program and separate early kernel entry. The [ledger](verification/requirements.json) has 12 stage-specific rows checked and one open graduation gate. The tested scope excludes full ISA certification, coherent SMP Linux and physical signoff.
+The [ledger](verification/requirements.json) has 13 checked rows and zero open rows for the [declared contract](contract.md). The controller archive records 227 cells, the [original Wave 3 integration](verification/wave3/results.json) adds 76, and [G001](graduation/results.json) records 3,095 finite obligations. The 64-hart scale program and the 32-hart coherent kernel runs are distinct profiles. The results exclude full ISA certification, unbounded liveness and physical signoff.
 
 ## Waves 1 and 2
 
@@ -85,11 +85,11 @@ Pacing permits a new acceptance every 96 ticks. At full offer, an available requ
 
 [The kernel test](verification/wave3/cpu21_kernel_tb.sv) executed the pinned Linux 6.12.60 image twice on one hart. Both runs retired the 16-record M-mode stub followed by 2,083 S-mode records, took the expected Sv39 relocation fault, and entered `start_kernel` at `0xffffffff800d4650`. Entry occurred at tick 29,129 with direct mapping and 29,052 with XOR. Each run checked two atomic adds, 236 read commands, 734 write commands and vector output **3, 5, 7, 9** in DRAM. No user instruction executed.
 
-The [guest preparation](verification/wave3/kernel/install.py) adds an early probe and uses loader-zeroed BSS. The unchanged CPU18 guest symbols and device tree preserve image identity. Only the primary runs and the simulation stops at its first arrival, before the 16-hart barrier. This test uses a separate single-master bridge. Expanding coherent memory beyond the data page, testing secondary startup, requalifying the applicable inherited suites and completing the platform assessment remain open under G001.
+The [guest preparation](verification/wave3/kernel/install.py) adds an early probe and uses loader-zeroed BSS. The unchanged CPU18 guest symbols and device tree preserve image identity. Only the primary runs and the simulation stops at its first arrival, before the 16-hart barrier. This test uses a separate single-master bridge. The later [G001 campaign](graduation/README.md) exercises the 32-hart coherent boot path on a separate 16 MiB configuration.
 
 ### Replay Wave 3
 
-Run `make report CPU=21` from the repository root for both source-bound archives, ten additional archive rejection tests and the requirement audit. The Wave 3 tests are SystemVerilog harnesses with independent monitors. UVM coverage comes from the archived Wave 2 controller campaign.
+Run `make wave3-check CPU=21` from the repository root for these first two archives. Use `make report CPU=21` to include G001 and the inherited CPU20 comparison. The Wave 3 tests are SystemVerilog harnesses with independent monitors. The Wave 2 controller and G001 full-memory bank each have their own UVM campaign.
 
 A fresh run requires Verilator 5.054, `pyosys==0.71.post40` with Slang and ABC, and the pinned guest. Reuse its build directory containing `cpu18.hex` and `symbols.json`, or build it once from the upstream Linux 6.12.60 tarball using Debian RISC-V GCC 14.2.0, GNU ld 2.44, DTC 1.7.2, Make, host C tools, flex, bison and bc. The build script verifies the source digest. The [guest runner](verification/wave3/guest.py) verifies both input digests. The first command needs an empty destination.
 
@@ -99,3 +99,16 @@ make wave3 CPU=21 GUEST=/tmp/cpu21-guest/build JOBS=4
 ```
 
 The runner writes logs and a fresh JSON report under `cores/cpu21/obj_dir/wave3`. The committed archive remains unchanged.
+
+## G001 on the graduated CPU20 platform
+
+The [local implementation and experiments](graduation/README.md) exercise 16 SMT2 tiles, shared page walkers, full-tag homes and two timed channels. The repository check pins CPU20 revision `46077ea` and the same Linux 6.12.60 artifacts. The [early hooks](graduation/kernel/install.py) run before scheduling. The testbench gates retirement for the initial spin-table publication and the arrival barrier. Execution stops after every hart reaches WFI and the system drains.
+
+| Primary | Map | Primary entry | Last secondary entry | Drain tick | Retirements | Grants | Page walks | Demand / speculative / writeback | Refresh commands |
+|---|---|---:|---:|---:|---:|---:|---:|---|---:|
+| 0 | Direct | 64,750 | 95,640 | 613,141 | 62,153 | 44,023 | 33,301 | 618 / 79 / 491 | 25,240 |
+| 31 | XOR | 65,184 | 97,517 | 215,329 | 17,099 | 10,420 | 7,201 | 619 / 75 / 486 | 8,834 |
+
+Each run reached `start_kernel` on the primary and `smp_callin` on all 31 secondaries. The monitor required the expected relocation fault, distinct lottery and arrival tickets, vector configuration and arithmetic, supervisor markers and zero user records. The leader verified 128 vector values. Leadership and mapping varied together, so the boot times cannot isolate a mapping effect.
+
+The hardware check elaborated the 94-file platform under `SYNTHESIS` and checked 539 bounded loops. Five disposable RTL modifications failed at their designated monitors. The local archive checker also rejected 36 damaged records. Run `make report CPU=21` for the archive and upstream checks. The [design review](graduation/README.md) includes the per-hart trace, controlled workload results, formal assumptions and simulation commands.

@@ -13,7 +13,11 @@ module cpu20_system_tb;
   logic [15:0] fault;
   logic idle;
   cpu20_pkg::pmu_t pmu[16];
-  bit adaptive;
+  bit adaptive,restarted,restart;
+  logic can_restart;
+  int reread[32],pointers;
+  logic [15:0] suggestions;
+  bit [31:0] reread_done;
   int seed,cycles,done,reads,stores,steps,quiet;
   int pos[32],count[32],polls[32],accepted,received,totals[16];
   logic [63:0] loaded[32];
@@ -22,17 +26,33 @@ module cpu20_system_tb;
   msg_t [3:0] requests[16],receipts[16];
   msg_t live[header_t];
   for(genvar t=0;t<16;t++) begin: tile
+    assign suggestions[t]=dut.nodes[t].home.pointer_hint.valid;
     assign bus[t]={rom[{word_index[t],1'b1}],rom[{word_index[t],1'b0}]};
     assign flow[t]='{{4{(cycles+t+seed)%7!=1}},{16{(cycles+seed+t)%5!=0}}};
     assign commit_ok[t*2+:2]={(cycles+t+seed)%11!=0,(cycles+t)%7!=2};
   end
-  cpu20_system dut(.adaptive_i(adaptive),.pmu_o(pmu),.clk_i(clk),.rst_ni(rst_n),.time_i(64'(cycles)),
+  cpu20_system dut(.restart_i(restart),.restart_ready_o(can_restart),.adaptive_i(adaptive),.pmu_o(pmu),.clk_i(clk),.rst_ni(rst_n),.time_i(64'(cycles)),
     .commit_ready_i(commit_ok),.rom_word_o(word_index),.rom_data_i(bus),.enable_i(flow),
     .halted_o(halted),.trace_o(trace),.idle_o(idle),.fault_o(fault),
     .sent_o(sent),.messages_o(requests),.delivered_o(delivered),.receipts_o(receipts));
   task automatic observe(int h,retire_t r);
     int p,next_p;
     logic [63:0] need,peer;
+    if(restarted) begin
+      p=reread[h];
+      if(r.trap || r.order!=64'(p) || r.pc!=BASE+64'(p*4) || p>10 || r.insn!=rom[p])
+        $fatal(1,"A20_RESTART_PC hart=%0d pc=%h",h,r.pc);
+      if(p==4 && (!r.mem_valid || r.mem_write || r.mem_addr!=DATA+64'(h*8) ||
+                    r.mem_rdata!=64'(201+h) || r.rd_data!=64'(201+h))) $fatal(1,"A20_RESTART_DATA");
+      need=DATA+64'(h/2)*16+1792;
+      if(p==7 && (!r.mem_valid || !r.mem_write || r.mem_addr!=DATA+64'(h*8)+1024 ||
+                   r.mem_wdata!=need || r.mem_mask!='1)) $fatal(1,"A20_POINTER_STORE");
+      if(p==9 && (!r.mem_valid || r.mem_write || r.mem_addr!=DATA+64'(h*8)+1024 ||
+                  r.mem_rdata!=need || r.rd_data!=need)) $fatal(1,"A20_POINTER_LOAD");
+      if(p==10) reread_done[h]=1;
+      reread[h]++;
+      return;
+    end
     peer=64'(h)^64'd30;
     p=pos[h]; next_p=p+1; need=0;
     if(r.trap || r.privilege!=PRIV_M || r.order!=64'(count[h]) || p>=27 ||
@@ -97,7 +117,15 @@ module cpu20_system_tb;
     end
     if(|fault || cycles>30000) $fatal(1,"A20_SYSTEM fault=%h cycles=%d done=%d live=%d reads=%d stores=%d",fault,cycles,done,live.num(),reads,stores);
     if(idle && &halted) quiet++; else quiet=0;
-    if(quiet==8) begin
+    if(restarted) pointers+=$countones(suggestions);
+    if(restarted && quiet==8) begin
+      if(!(&reread_done) || live.num()!=0 || accepted!=received || dut.epoch!=21)
+        $fatal(1,"A20_RESTART_DRAIN");
+      if((adaptive && pointers!=32) || (!adaptive && pointers!=0)) $fatal(1,"A20_POINTER_COUNT %0d",pointers);
+      $display("A20_RESTART seed=%0d adaptive=%0d harts=32 retained=32 epoch=21 pointers=%0d",seed,adaptive,pointers);
+      $finish;
+    end
+    if(!restarted && quiet==8) begin
       int demand,hits,issued,installed,used,writes;
       for(int i=0;i<16;i++) begin
         demand+=pmu[i].accesses;
@@ -117,10 +145,26 @@ module cpu20_system_tb;
         $fatal(1,"A20_TOPOLOGY reads=%d dirty=%d",totals[READ],totals[DIRTY]);
       $display("A20_SYSTEM seed=%0d tiles=16 harts=32 retired=%0d stores=%0d reads=%0d atomic=32 cycles=%0d sent=%0d delivered=%0d requests=%0d probes=%0d dirty=%0d acks=%0d grants=%0d",
         seed,steps,stores,reads,cycles,accepted,received,totals[READ],totals[PROBE],totals[DIRTY],totals[ACK],totals[GRANT]);
-      $finish;
+      if(!$test$plusargs("WARM")) $finish;
     end
   end
-  always @(negedge clk) if(rst_n) cycles++;
+  always @(negedge clk) if(rst_n) begin
+    cycles++;
+    if(restart) begin
+      restart=0;
+      restarted=1;
+      rom[4]=32'h0001b403; // LD x8,0(x3)
+      rom[5]=32'hff01f293; // ANDI x5,x3,-16
+      rom[6]=32'h70028293; // ADDI x5,x5,1792
+      rom[7]=32'h4051b023; // SD x5,1024(x3)
+      rom[8]=32'h0330000f; // FENCE RW,RW
+      rom[9]=32'h4001b403; // LD x8,1024(x3)
+      rom[10]=32'h10500073;
+    end else if(quiet==8 && !restarted && $test$plusargs("WARM")) begin
+      if(!can_restart) $fatal(1,"A20_RESTART_READY");
+      restart=1;
+    end
+  end
   initial begin
     adaptive=!$test$plusargs("BASELINE");
     if(!$value$plusargs("SEED=%d",seed)) seed=20;

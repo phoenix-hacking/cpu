@@ -26,15 +26,17 @@ def require(ok, message):
 def hashes():
     files = [Path("Makefile"),Path("tops.mk"),*Path(".").glob("*.f")]
     for folder in ("rtl","tb","verification"):
-        files.extend(p for p in Path(folder).rglob("*") if p.suffix in {".sv",".mk",".py"})
+        files.extend(p for p in Path(folder).rglob("*") if p.suffix in {".sv",".mk",".py"}
+                     and not p.is_relative_to("verification/wave3")
+                     and not p.is_relative_to("verification/kernel") and p.name!="wave3.mk")
     return {ROOT+str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)}
 
 
-def built(tier):
-    top = TOPS[tier]
+def built(tier,top=None,sources=None):
+    top = top or TOPS[tier]
     folder = OBJ/tier
     rows = (folder/f"V{top}__verFiles.dat").read_text().splitlines()
-    expected = set(Path(tier+".f").read_text().splitlines())
+    expected = set(sources or Path(tier+".f").read_text().splitlines())
     seen = set()
     require(any(s.startswith("C ") and "--timing" in s and "--assert" in s and top in s
                 and (tier!="uvm" or "--coverage-user" in s) for s in rows),"build options")
@@ -246,7 +248,9 @@ def validate(record,ledger):
                         required_cells=group, hit_cells=group,path=path)] and
                     any(e["kind"]=="coverage" and e["path"]==path for e in row["evidence"]),"ledger "+key)
         else:
-            require(row["status"]=="open" and row["open"],"premature closure")
+            require(key in ("V007","V009","V011","G001") and row["status"]=="checked" and
+                    not row["open"] and any(e["kind"]=="coverage" and e["path"]==ROOT+"verification/graduation.json"
+                    for e in row["evidence"]), "wave3 mapping "+key)
 
 
 def main():
@@ -271,7 +275,7 @@ def main():
         record=report(collect(wave,args),wave,tool)
         require(record["source_hashes"]==initial,"sources changed")
         target.write_text(json.dumps(record,sort_keys=True,indent=2)+"\n")
-    print(f"CPU19 Wave {record['wave']} PASS, {record['defined']} measured cells, graduation open")
+    print(f"CPU19 Wave {record['wave']} PASS, {record['defined']} measured cells, prior campaign")
 
 
 if __name__=="__main__":

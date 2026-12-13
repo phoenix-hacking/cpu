@@ -1,6 +1,6 @@
 # CPU21 — Multichannel DRAM processor
 
-**CPU21 runs a coherent 64-hart RISC-V program through two modeled DRAM channels.** The Wave 3 integration connects a 4 × 8 mesh and 16 write-back homes to the controller. A separate one-hart test reaches Linux 6.12.60 kernel entry and checks supervisor vector stores in DRAM. All 12 stage scenarios have finite checks. Inherited qualification and graduation remain open.
+**CPU21 has passed all three waves and G001 for its declared contract.** Its two-channel controller serves two coherent profiles. A 64-hart program tests scale on a 4 × 8 mesh. The [full-memory platform](graduation/README.md) connects the graduated CPU20 design to 16 MiB of timed DRAM. It runs 32 harts through Sv39 remapping, live link retraining and two instrumented Linux 6.12.60 early boot orders with kernel vector checks.
 
 Start with the [operating contract](contract.md), [wave plan](wave-plan.md), [measured results](validation.md) and [policy comparison](verification/measurements.csv). The original lesson follows.
 
@@ -9,10 +9,12 @@ make bootstrap
 make wave1 CPU=21
 make wave2 CPU=21
 make report CPU=21
+make g001 CPU=21 JOBS=2
+make mesh-kernel CPU=21 GUEST_DIR=/path/to/guest32/build
 make wave3 CPU=21 GUEST=/absolute/path/to/guest/build
 ```
 
-The commands above run at the repository root. The final command needs the [pinned kernel inputs and proof tools](validation.md). To work from a detached copy of this folder, provide Verilator 5.054 on PATH and set UVM_HOME to the Accellera UVM 2020.3.2 installation. Run `make test`, `make unit`, `make system`, `make uvm` or `make wave2`. Use `make check` for the first two archives and `make -f verification/wave3/Makefile wave3-check` for the integration archive with Python alone.
+The commands above run at the repository root. The two kernel commands use different images. See the [32-hart build instructions](graduation/README.md) and the [original Wave 3 guest](validation.md). To work from a detached copy of this folder, provide Verilator 5.054 on PATH and set UVM_HOME to the Accellera UVM 2020.3.2 installation. Run `make test`, `make unit`, `make system`, `make uvm` or `make wave2`. Use `make check` for the first two archives and `make -f verification/wave3/Makefile wave3-check` for the original integration archive. Run `make -f graduation/tests.mk check` for all three local archives with Python alone.
 
 ## Why a memory request becomes several commands
 

@@ -27,7 +27,7 @@ def require(value, message):
 def hashes():
     files = [Path("Makefile"), Path("tops.mk"), *Path(".").glob("*.f")]
     for folder in ("rtl", "tb", "verification"):
-        files.extend(p for p in Path(folder).rglob("*") if p.suffix in {".sv", ".mk", ".py"})
+        files.extend(p for p in Path(folder).rglob("*") if "wave3" not in p.parts and p.suffix in {".sv", ".mk", ".py"})
     return {"cores/cpu20/" + str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)}
 
 

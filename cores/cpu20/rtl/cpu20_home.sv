@@ -9,7 +9,7 @@ module cpu20_home(
   output logic valid_o,input logic ready_rsp_i,output cpu17_pkg::response_t response_o,
   output logic [8:0] word_o,input logic [63:0] rom_i,
   output logic snoop_o,output logic [63:0] snoop_addr_o,output logic fault_o,idle_o,
-  input logic adaptive_i,output cpu20_pkg::pmu_t pmu_o
+  input logic adaptive_i,restart_i,output cpu20_pkg::pmu_t pmu_o
 );
   import cpu20_net_pkg::*;
   typedef logic [127:0] line_t;
@@ -49,7 +49,7 @@ module cpu20_home(
     policy='0;
     policy.readable='1;
     policy.normal='1;
-    policy.engines=adaptive_i ? 4'b0111 : 0;
+    policy.engines=adaptive_i ? 4'b1111 : 0;
     policy.partitioned=adaptive_i;
     policy.quota0=2;
     policy.ship=adaptive_i;
@@ -65,9 +65,15 @@ module cpu20_home(
     end
   end
   /* verilator lint_off PINCONNECTEMPTY */
+  cpu20_pkg::hint_t pointer_hint;
+  cpu20_pointer pointer(.clk_i,.rst_ni,.flush_i(restart_i),.enabled_i(adaptive_i),
+    .read_i(state==ISSUE && ready_i[3] && job.hdr.kind==READ),.domain_i(job.hdr.hart),
+    .home_i(node_i),.source_i(slot),.value_i(latest[64*job.data[0][3]+:64]),
+    .version_i(policy.version),.allowed_i(policy.normal[job.hdr.hart] & policy.readable[job.hdr.hart]),
+    .hint_o(pointer_hint),.continuation_o(),.cycle_o(),.exhausted_o());
   cpu20_core bank(.clk_i,.rst_ni,.home_i(node_i),.cfg_i(policy),
-    .flush_i(1'b0),.service_i(1'b1),.valid_i({2'b0,accept}),.grant_o(grant),
-    .req_i(bank_req),.hint_i('0),.event_o(lookup),.pmu_o,.ages_o(),.meta_o(),
+    .flush_i(restart_i),.service_i(1'b1),.valid_i({2'b0,accept}),.grant_o(grant),
+    .req_i(bank_req),.hint_i(pointer_hint),.event_o(lookup),.pmu_o,.ages_o(),.meta_o(),
     .table_o(),.pending_o(hints));
   /* verilator lint_on PINCONNECTEMPTY */
   assign word_o=request_i.payload.addr[11:3];

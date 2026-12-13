@@ -129,7 +129,22 @@ module cpu20_tile #(
   assign inbound=rsp_i;
   assign rsp_ready_o=in_ready;
 
+  // PMP writes are serializing. Separate the contexts whenever the
+  // protection maps differ, even when root and ASID happen to agree.
+  cpu20_vm_pkg::port_in_t [1:0] vm_local,vm_request;
+  cpu20_vm_pkg::port_out_t [1:0] vm_reply;
+  wire separate=csr_o[0].pmpcfg!=csr_o[1].pmpcfg || csr_o[0].pmpaddr!=csr_o[1].pmpaddr;
+  cpu20_ptw_cluster translation(.clk_i,.rst_ni(tile_reset_n),.warm_i(1'b0),.cancel_i('0),
+    .in_i(vm_request),.out_o(vm_reply),.idle_o(),.canceled_o());
   for (genvar h=0;h<2;h++) begin: hart_state
+    always_comb begin
+      vm_request[h]=vm_local[h];
+      // Use disjoint namespaces for shared, private-0 and private-1.
+      // A sibling can change its PMP while a restarted walk still holds
+      // the old shared key. A domain switch always scrubs the whole tile.
+      vm_request[h].q.domain=separate ? {1'b1,15'b0,1'(h)} : {1'b0,domain_o[h]};
+      vm_request[h].valid=vm_local[h].valid && enabled_o[h];
+    end
     assign occupancy[h]=counts_o[h][ROB];
     for(genvar l=0;l<WIDTH;l++) begin: events
       assign allocated[h][l]='{allocation[h][l].valid,allocation[h][l].token};
@@ -138,6 +153,7 @@ module cpu20_tile #(
     // recovery have no cross-hart age comparison or global commit stall.
     cpu17_thread #(.WIDTH(WIDTH),.ENTRIES(ENTRIES),.VLEN(VLEN),.LANES(LANES),
       .HART_ID(64'(h)),.RUNAHEAD_THRESHOLD(RUNAHEAD_THRESHOLD),.RESET_PC(RESET_PC),.TRANSPORT_MAX_TAGS(TRANSPORT_MAX_TAGS)) thread_state(
+      .vm_o(vm_local[h]),.vm_i(vm_reply[h]),
       .tile_id_i,.clk_i,.rst_ni(enabled_o[h]),.time_i,.irq_i(irq_i[h]),.boot_epoch_i(epoch_q),
       .beat_o(beat[h]),.beat_i(beat_result),.beat_grant_i(beat_grant[h]),
       .vstart_o(vstart_o[h]),.vl_o(vl_o[h]),.vector_busy_o(vector_busy_o[h]),

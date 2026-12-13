@@ -1,6 +1,6 @@
 # CPU21 verification plan
 
-The [validation record](validation.md) includes the original UVM campaign and Wave 3 tests on a coherent 64-hart mesh, a live mix of vector loads and dirty evictions, and a separate early Linux guest. The [Wave 3 runner](verification/wave3/run3.py) checks the source hashes, measured cells and independent accounting identities. [The requirement ledger](verification/requirements.json) distinguishes the checked rows from remaining interactions. The table below keeps the complete graduation requirements, including future work. Requalifying the applicable CPU01–CPU20 suites on this integration remains part of G001.
+The [requirement ledger](verification/requirements.json) records all 12 scenarios and G001 as checked within the [operating contract](contract.md). The [controller and 64-hart experiments](validation.md) and the [32-hart full-memory campaign](graduation/README.md) have separate source-bound evidence. Run `make report CPU=21` to reconstruct the finite obligations and compare inherited observations with CPU20. Historical archives keep the status at their original recording date.
 
 ## Environment and observation
 

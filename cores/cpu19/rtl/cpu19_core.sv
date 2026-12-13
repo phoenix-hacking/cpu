@@ -1,7 +1,12 @@
 `timescale 1ns/1ps
 // Four physical compass ports plus local ejection. Each directed edge
 // terminates on the opposite compass input at the adjacent coordinate.
-module cpu19_core(
+module cpu19_core #(parameter bit GUARDED=0)(
+  // A delayed transfer can be presented again at the receiving edge.
+  // Its direction names the original forward link for both resources.
+  input logic [15:0] epoch_i,late_epoch_i,input logic [3:0] late_src_i,
+  input logic [1:0] late_dir_i,input cpu19_pkg::lane_t late_i,
+  input cpu19_pkg::mask_t late_release_i,output logic [1:0] discarded_o,
   input logic clk_i,rst_ni,input cpu19_pkg::enable_t enable_i[16],
   input cpu19_pkg::mask_t valid_i[16],output cpu19_pkg::mask_t ready_o[16],
   input cpu19_pkg::msg_t [3:0] message_i[16],
@@ -16,16 +21,32 @@ module cpu19_core(
   lane_t [3:0] outgoing[N];
   mask_t [3:0] freed[N];
   logic [15:0] quiet;
+  logic [15:0][3:0] dropped;
   assign idle_o=&quiet;
+  assign discarded_o={GUARDED && (|late_release_i) && late_epoch_i!=epoch_i,|dropped};
   for(genvar t=0;t<N;t++) begin: nodes
     lane_t [3:0] incoming;
     mask_t [3:0] returned;
     for(genvar d=0;d<4;d++) begin: directions
       localparam int J=t+(d==WEST ? -1 : d==EAST ? 1 : d==NORTH ? -4 : 4);
       if((d==WEST && t%4==0)||(d==EAST && t%4==3)||J<0||J>=N) begin: boundary
+        assign dropped[t][d]=0;
         assign incoming[d]='0;
         assign returned[d]='0;
+      end else if(GUARDED) begin: guarded
+        // Live pop pulses are synchronous and cannot survive drain.
+        // Stored refunds carry their saved epoch across the boundary.
+        wire on_rx=late_src_i==4'(J) && late_dir_i==2'(d^1);
+        wire on_tx=late_src_i==4'(t) && late_dir_i==2'(d);
+        wire old=late_i.item.hdr.epoch!=epoch_i;
+        wire stale=outgoing[J][d^1].valid && outgoing[J][d^1].item.hdr.epoch!=epoch_i;
+        assign dropped[t][d]=stale || (on_rx && late_i.valid && old);
+        assign incoming[d]=on_rx && late_i.valid && !old ? late_i :
+                           (stale ? '0 : outgoing[J][d^1]);
+        assign returned[d]=freed[J][d^1] |
+          ((on_tx && late_epoch_i==epoch_i) ? late_release_i : 4'b0);
       end else begin: connected
+        assign dropped[t][d]=0;
         assign incoming[d]=outgoing[J][d^1];
         assign returned[d]=freed[J][d^1];
       end

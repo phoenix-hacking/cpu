@@ -1,0 +1,45 @@
+/dts-v1/;
+/ {
+	#address-cells = <2>;
+	#size-cells = <2>;
+	model = "CPU17 early kernel test";
+	compatible = "lab,cpu17";
+	chosen { bootargs = "no4lvl no5lvl"; };
+	memory@80000000 {
+		device_type = "memory";
+		reg = <0 0x80000000 0 0x01000000>;
+	};
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		timebase-frequency = <10000000>;
+		cpu@0 {
+			device_type = "cpu";
+			reg = <0>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+		cpu@1 {
+			device_type = "cpu";
+			reg = <1>;
+			compatible = "riscv";
+			riscv,isa = "rv64imafdcv";
+			mmu-type = "riscv,sv39";
+			status = "okay";
+			interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				#address-cells = <0>;
+				interrupt-controller;
+			};
+		};
+	};
+};

@@ -80,7 +80,7 @@ module cpu05_mmu(
   always_comb begin
     ready_o=(state==IDLE); valid_o=(state==DONE); pa_o=pa_q; fault_o=fault_q; cause_o=cause_q;
     mem_valid_o=(state==SEND)&&pmp_allow;
-    mem_req_o='0; mem_req_o.addr=walk_address; mem_req_o.size=3; mem_req_o.kind=MEM_READ;
+    mem_req_o='0; mem_req_o.addr=walk_address; mem_req_o.size=3; mem_req_o.kind=MEM_READ; mem_req_o.amo=31; // PTE read marker on non-atomic loads
     mem_ready_o=(state==WAIT_RSP);
     hit=0; hit_entry='0;
     for(int n=0;n<8;n++)begin

@@ -16,7 +16,7 @@ make boundary CPU=14
 make isolated-uvm CPU=14
 ```
 
-The [build and verification guide](docs/standalone.md) covers detached builds, CPU14's additional whole-core campaign, checked negative tests, coverage and the limits of RTL validation. CPU15 and CPU16 have open graduation requirements. CPU17 passed its finite two-hart contract through early Linux entry. CPU18 passed all three finite waves, including early Linux kernel entry and vector execution on 16 harts. CPU19 has completed two network waves and runs a 32-hart coherent machine-mode program. CPU20 runs that program with adaptive cache policies enabled and disabled.
+The [build and verification guide](docs/standalone.md) covers detached builds, CPU14's additional whole-core campaign, checked negative tests, coverage and the limits of RTL validation. CPU15 and CPU16 have open graduation requirements. CPU17 passed its finite two-hart contract through early Linux entry. CPU18 passed all three finite waves, including early Linux kernel entry and vector execution on 16 harts. CPU19 passed its standalone mesh, live retraining and coherent load tests plus two instrumented 32-hart Linux kernel entries. CPU20 passed its finite graduation checks with adaptive cache policies, live remapping under contention and two 32-hart early Linux boot orders on the CPU19 mesh.
 
 | Stage | Current target | Run |
 |---|---|---|
@@ -24,13 +24,13 @@ The [build and verification guide](docs/standalone.md) covers detached builds, C
 | [CPU16](cores/cpu16/README.md) | Four- and six-wide out-of-order host with integer and FP vector arithmetic, banked writes and restartable translated memory | `make regress CPU=16` |
 | [CPU17](cores/cpu17/README.md) | Two hardware threads with shared scalar and vector lanes, coherent on-chip RAM, per-hart runahead, [paired measurements](cores/cpu17/verification/workloads.csv) and [kernel-only SMP boots](cores/cpu17/validation.md) | `make graduation CPU=17` |
 | [CPU18](cores/cpu18/README.md) | Eight SMT2 tiles with private L2 banks, distributed directories and [16-hart atomic, restart and kernel tests](cores/cpu18/validation.md) | `make report CPU=18` |
-| [CPU19](cores/cpu19/README.md) | Sixteen SMT2 tiles on a 4×4 mesh with four virtual channels, credit flow control and a [coherent handoff and atomic counter](cores/cpu19/validation.md) | `make wave2 CPU=19` |
-| [CPU20](cores/cpu20/README.md) | Four-way write-back banks, per-domain replacement, guarded prefetch and [32-hart comparisons](cores/cpu20/validation.md). Shared translation is open. | `make report CPU=20` |
-| [CPU21](cores/cpu21/README.md) | Multichannel DRAM, a [64-hart coherent mesh](cores/cpu21/validation.md) and separate one-hart early Linux entry. Graduation remains open. | `make report CPU=21` |
+| [CPU19](cores/cpu19/README.md) | Sixteen SMT2 tiles on a 4×4 mesh, [coherent saturation, live retraining and 32-hart early Linux](cores/cpu19/validation.md) | `make report CPU=19` |
+| [CPU20](cores/cpu20/README.md) | Four-way banks, bounded prefetch, dual page walkers, [32-hart remapping and early Linux results](cores/cpu20/validation.md) | `make report CPU=20` |
+| [CPU21](cores/cpu21/README.md) | Multichannel DRAM with [64-hart coherence](cores/cpu21/validation.md) and [32-hart Sv39 remapping, live retraining and early Linux](cores/cpu21/graduation/README.md) | `make report CPU=21` |
 
 Use `make report CPU=15`, `make report CPU=16`, `make report CPU=17`, `make report CPU=18`, `make report CPU=19`, `make report CPU=20` or `make report CPU=21` for a quick check of the
 source-bound records. See [CPU15 results](cores/cpu15/standalone-validation.md),
-[CPU16 results](cores/cpu16/validation.md), [CPU17 results](cores/cpu17/validation.md), [CPU18 results](cores/cpu18/validation.md), [CPU19 results](cores/cpu19/validation.md) and [CPU20 results](cores/cpu20/validation.md) for exact coverage and exclusions.
+[CPU16 results](cores/cpu16/validation.md), [CPU17 results](cores/cpu17/validation.md), [CPU18 results](cores/cpu18/validation.md), [CPU19 results](cores/cpu19/validation.md), [CPU20 results](cores/cpu20/validation.md) and [CPU21 results](cores/cpu21/validation.md) for exact coverage and exclusions.
 Use `make workloads CPU=16` for the scalar and vector loops. Run
 `make wave3-check CPU=16` to validate the [CPU16 program and unit records](cores/cpu16/validation.md) without rebuilding.
 Run `make wave3-check CPU=15` to audit the [CPU15 Wave 3 evidence](cores/cpu15/verification/final/README.md).

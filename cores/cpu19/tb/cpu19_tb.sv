@@ -30,7 +30,8 @@ module cpu19_environment #(parameter bit UVM_RUN=0)(
     assign sent[t]=inject[t]&can_send[t];
     assign delivered[t]=arrived[t]&sink[t];
   end
-  cpu19_core dut(.clk_i(clk),.rst_ni(rst_n),.enable_i(flow),
+  cpu19_core dut(.epoch_i('0),.late_epoch_i('0),.late_src_i('0),.late_dir_i('0),
+    .late_i('0),.late_release_i('0),.discarded_o(),.clk_i(clk),.rst_ni(rst_n),.enable_i(flow),
     .valid_i(inject),.ready_o(can_send),.message_i(offered),
     .reject_o(rejects),.reject_ready_i(collect),.rejected_o(bad),
     .valid_o(arrived),.ready_i(sink),.message_o(returned),

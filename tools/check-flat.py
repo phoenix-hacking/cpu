@@ -39,8 +39,9 @@ def check(n):
             require(sum(bool(re.search(rf'\bmodule\s+{top}\b', s.read_text())) for s in sources) == 1,
                     f"{path} must define {top} exactly once")
     if n == 21:
-        for tier in ("kernel", "mesh", "policy", "stress", "mix"):
-            path = verify / "wave3" / (tier + ".f")
+        for tier in ("kernel", "mesh", "policy", "stress", "mix", "platform"):
+            path = (base / "graduation/rtl.f" if tier == "platform"
+                    else verify / "wave3" / (tier + ".f"))
             paths = [local(base, line) for line in path.read_text().splitlines()]
             require(paths and len(set(paths)) == len(paths) and all(p.suffix == ".sv" for p in paths),
                     f"Invalid Wave 3 inputs in {path}")

@@ -1,0 +1,9 @@
+rtl/cpu26_pkg.sv
+rtl/cpu26_ecc_pkg.sv
+rtl/cpu26_scrubber.sv
+rtl/cpu26_poison_tracker.sv
+rtl/cpu26_ecc_sram_wrap.sv
+rtl/cpu26_telemetry.sv
+rtl/cpu26_fault_inject.sv
+rtl/cpu26_secure_debug.sv
+rtl/cpu26_ras_ctrl.sv

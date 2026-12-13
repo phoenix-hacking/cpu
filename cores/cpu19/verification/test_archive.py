@@ -36,7 +36,7 @@ def cases(record,ledger):
     yield "source mismatch", lambda: record["source_hashes"].pop("cores/cpu19/rtl/cpu19_router.sv")
     yield "source mismatch", lambda: record["xy_graph"].update(acyclic=False)
     yield "ledger", lambda: ledger["requirements"][0]["interaction_evidence"][0]["hit_cells"].pop()
-    yield "premature closure", lambda: ledger["requirements"][6].update(status="checked")
+    yield "wave3 mapping", lambda: ledger["requirements"][6].update(status="open")
 
 
 def main():

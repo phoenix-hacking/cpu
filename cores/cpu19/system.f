@@ -71,6 +71,7 @@ rtl/cpu17_pool.sv
 rtl/cpu17_fetch.sv
 rtl/cpu19_tile.sv
 rtl/cpu19_processor.sv
+rtl/cpu19_retrain.sv
 rtl/cpu19_home.sv
 rtl/cpu19_system.sv
 tb/cpu19_system_tb.sv

@@ -83,7 +83,9 @@ help:
 	@echo 'make report CPU=20     Check CPU20 cache, translation and early kernel evidence'
 	@echo 'make wave1 CPU=19      Check mesh routing, framing, endpoint errors and UVM'
 	@echo 'make wave2 CPU=19      Add credit stress, arbitration, mutations and 32-hart traffic'
-	@echo 'make report CPU=19     Reconstruct the archived mesh coverage and check outstanding gates'
+	@echo 'make wave3 CPU=19      Run pressure, retraining, coherent sweeps and the controller proof'
+	@echo 'make qualification CPU=19 LINUX_TAR=/path/linux-6.12.60.tar.xz  Reproduce the 32-hart kernel campaign'
+	@echo 'make report CPU=19     Validate the standalone three-wave evidence'
 	@echo 'make wave1 CPU=18      Check eight SMT tiles, permissions, data paths and address mapping'
 	@echo 'make wave2 CPU=18      Add races, pressure, stale responses, ID exhaustion and RTL mutations'
 	@echo 'make wave3 CPU=18      Run ordered RMW, LR/SC, replay, reset, workload and proof checks'
@@ -212,17 +214,17 @@ wave1-check wave2-check wave3-check report: guard
 	$(CPU20_MAKE) -f verification/wave3/tests.mk wave3-check
 	python3 tools/coverage-audit.py --cpu 20 --validate-evidence
 else ifeq ($(CPU_NUMBER),19)
-.PHONY: wave1 wave2 wave1-check wave2-check system
+.PHONY: wave1 wave2 wave3 wave1-check wave2-check wave3-check system kernel-sweep retrain-proof
 guard:
 	@test -s cores/cpu19/rtl.f
 CPU19_MAKE = $(MAKE) -C cores/cpu19 VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' JOBS=$(JOBS)
-lint test system uvm unit-test rtl-mutation wave1 wave2 regress: guard
+lint test system uvm unit-test rtl-mutation wave1 wave2 wave3 retrain-proof regress: guard
 	$(CPU19_MAKE) $@
 fast-regress: test
 uvm-regress: uvm
-wave1-check wave2-check report: guard
-	$(CPU19_MAKE) check
-	python3 tools/coverage-audit.py --cpu 19 --validate-evidence
+kernel-sweep: guard
+	$(CPU19_MAKE) kernel-sweep LINUX_TAR='$(if $(LINUX_TAR),$(abspath $(LINUX_TAR)))'
+wave1-check wave2-check wave3-check report: graduation
 else ifeq ($(CPU_NUMBER),18)
 .PHONY: wave1 wave1-check wave2 wave2-check wave3 wave3-check system kernel-sweep endpoint-proof
 guard:
@@ -480,6 +482,17 @@ qualification:
 	python3 tools/test-cpu14-inherited-publish.py
 	python3 tools/finish-cpu14.py --write --bind
 	$(MAKE) graduation CPU=14
+else ifeq ($(CPU_NUMBER),19)
+graduation: guard
+	python3 tools/coverage-audit.py --cpu 19 --require-closed
+
+qualification: guard
+	@test -f '$(LINUX_TAR)' || { echo 'Supply LINUX_TAR=/path/linux-6.12.60.tar.xz' >&2; exit 2; }
+	$(MAKE) hardware-check CPU=19
+	$(MAKE) wave3 CPU=19 JOBS=$(JOBS)
+	$(MAKE) kernel-sweep CPU=19 JOBS=$(JOBS)
+	cd cores/cpu19 && python3 verification/wave3/run3.py compare
+	$(MAKE) graduation CPU=19
 else ifeq ($(CPU_NUMBER),18)
 graduation: guard
 	python3 tools/coverage-audit.py --cpu 18 --require-closed

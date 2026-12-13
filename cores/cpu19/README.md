@@ -1,17 +1,24 @@
 # CPU19 — Sixteen-core mesh manycore
 
-**Waves 1 and 2 are implemented.** The [mesh](rtl/cpu19_core.sv) connects 16 endpoints with 48 directed links. The [system](rtl/cpu19_system.sv) adds 16 local SMT2 processors and 16 directory homes. Its 32 harts execute a machine-mode handoff and a shared atomic increment. The [contract](contract.md) distinguishes that limited platform from the full curriculum target below.
+**CPU19 completed three finite waves.** The [4×4 mesh](rtl/cpu19_core.sv) connects 16 SMT2 processors to 16 directory homes over 48 directed links. Two Linux 6.12.60 boot orders exercise all 32 harts, Sv39 relocation and vector arithmetic in supervisor mode. Test hooks park the harts before scheduling or user space.
 
-Read the [results](validation.md), [wave plan](wave-plan.md) and [original scenarios](verification.md). From the repository root, use `make report CPU=19` for the checked-in records. For fresh runs, install the repository toolchain with `make bootstrap` and use the following commands.
+[Review the measurements](validation.md) or [follow the hardware contract](contract.md). Every processor block, home, testbench and evidence checker used by CPU19 lives here. The CPU numbers in some module names identify their design ancestry. The build needs no sibling CPU folder.
+
+## Reproduction
+
+From the repository root, use the following targets.
 
 ```sh
-make wave1 CPU=19 JOBS=4
-make wave2 CPU=19 JOBS=4
-make system CPU=19 SEED=73
-make rtl-mutation CPU=19
+make report CPU=19
+make hardware-check CPU=19
+make wave3 CPU=19 JOBS=4
+make kernel-sweep CPU=19 LINUX_TAR=/path/linux-6.12.60.tar.xz
+make qualification CPU=19 LINUX_TAR=/path/linux-6.12.60.tar.xz
 ```
 
-Wave 2 includes Wave 1. The [ordered sources](system.f) stay inside this folder, including the inherited scalar and vector blocks. A detached copy accepts `make check` and `make wave2 VERILATOR=/path/to/verilator UVM_HOME=/path/to/uvm`. The platform, retrain and full coherence graduation gates remain open.
+A detached copy accepts `make check` with Python alone. For fresh runs set `VERILATOR` to Verilator 5.054 and `UVM_HOME` to Accellera 2020.3.2. Use `make wave3` for the cumulative simulations, four deliberate RTL faults and the controller proof with Pyosys 0.71.post40. Run `make kernel-sweep LINUX_TAR=/path/linux-6.12.60.tar.xz` with a RISC-V Linux cross compiler, dtc and kernel build prerequisites. The kernel builder checks the source checksum and works in a disposable directory. Use `python3 verification/wave3/run3.py compare` to compare fresh results with the archive. Repository qualification also performs the hardware view check and curriculum audit.
+
+The [wave map](wave-plan.md) identifies the checkers, replay commands and scope. The following design exercises include possible extensions to the measured configuration.
 
 ## Why wires become a network
 

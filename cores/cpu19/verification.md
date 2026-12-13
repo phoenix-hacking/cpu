@@ -1,6 +1,6 @@
 # CPU19 verification plan
 
-**Two executable waves cover nine of the twelve scenarios.** See [measurements](validation.md), [requirements](verification/requirements.json), [the declared profile](contract.md) and [remaining work](wave-plan.md). The full stage obligations below continue to apply at graduation. The inherited Linux platform and its software suite have not yet been requalified on CPU19.
+**All 12 stage scenarios and G001 have finite evidence.** See the [measurements](validation.md), [requirements](verification/requirements.json), [declared profile](contract.md) and [wave map](wave-plan.md). The [graduation checker](verification/wave3/audit.py) reconstructs measured cells from the original event rows. The proof is bounded and the Linux endpoint is an instrumented early supervisor probe.
 
 ## Environment and observation
 

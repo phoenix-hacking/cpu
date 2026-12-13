@@ -1,37 +1,50 @@
-# CPU24 — Heterogeneous CPU + matrix system
+# CPU24 — Heterogeneous CPU and matrix system
 
-CPU24 runs in parallel from CPU22 commit `6f9f5e0`. The cluster has SMT2 tiles, two physical vector lanes on large tiles and one on compact tiles, with 8 versus 2 decoded-operation cache entries. Both retain VLEN=256. The first half of tiles use the large profile. See [verification](verification.md) for remaining checks. CPU23 integration is deferred to the cross-branch sync.
+CPU24 adds two compatible out-of-order SMT2 profiles, task handoff, retained sleep and a coherent signed INT8 matrix engine to the four-domain CPU22 machine. The 64-tile configuration has 128 harts. Both profiles expose 256-bit vector registers. The large profile has two physical vector lanes and eight decoded-operation cache entries. The compact profile has one lane and two entries.
 
-## Why different work deserves different resources
+All RTL and benches are local. This parallel branch starts from CPU22 at `6f9f5e03cb1907c19af8ea090d0b160dfca55e7e`. The [validation record](validation.md) separates the measured CPU24 scenarios from the pending CPU23 host, guest and IOMMU integration gate. Shared curriculum indexes and the root dispatcher stay at the common baseline until synchronization.
+
+## Run the design
+
+Use the stage Makefile from the repository root. The archive check needs Python 3.10 or later and no simulator.
+
+```sh
+make -C cores/cpu24 report
+python3 tools/coverage-audit.py --cpu 24 --validate-evidence
+make -C cores/cpu24 wave1
+make -C cores/cpu24 wave2
+make -C cores/cpu24 guest LINUX_TAR=/absolute/path/linux-6.12.60.tar.xz
+make -C cores/cpu24 wave3
+```
+
+| Target | What it runs |
+|---|---|
+| `test` | Eight-hart programs, capability and power checks, two tile sizes, retained FIFO and DMA permission tests |
+| `wave1` | Matrix lint, control, DMA, queue and matrix simulations |
+| `wave2` | Wave 1 plus both inherited SMT profiles, translation, static hierarchy checks, bounded proofs, UVM and targeted mutations |
+| `wave3` | Firmware image comparison, mixed and homogeneous pools, coherent DMA recovery, 128-hart scale and relocation, dual kernel entry |
+| `regress` | All three waves |
+| `replay` | Execute the archived campaigns and compare ordered observations with the checked-in record |
+| `report` | Validate local inputs, source hashes, measured counts, omissions and scenario bindings |
+
+Use GNU make, GNU C++, Verilator 5.054 with timing and assertions, Accellera UVM 2020.3.2, pyslang 12.2.0 and pyosys 0.71.post40. Set `VERILATOR` to the executable and `UVM_HOME` to the directory containing `src/uvm_pkg.sv` if needed. The repository bootstrap supplies Verilator and UVM. When using its local Python installation, put `.tools/python` on `PYTHONPATH` and `.tools/python/verilator/bin` on `PATH`. Use `JOBS=1` for a low-memory build. Build products live under `obj_dir`.
+
+The image check uses GNU RISC-V binutils with prefix `riscv64-linux-gnu-`. The kernel build also needs a RISC-V Linux compiler, standard Linux build prerequisites and dtc. Use an empty guest build directory for the first build. To reuse an existing pinned image, pass `GUEST_DIR=/absolute/path/to/build` to `kernel`, `wave3`, `regress` or `replay` and skip `guest`. The [image manifest](kernel/pinned.json) pins the binary, configuration, device tree, memory image and symbols.
+
+## Read the design
 
 CPU24 combines the existing large cores with compact out-of-order cores and a matrix accelerator. The [single-ISA heterogeneous multicore study by Kumar et al.](https://research.google/pubs/single-isa-heterogeneous-multi-core-architectures-the-potential-for-processor-power-reduction/) motivates matching work to execution resources. The [TPU study](https://arxiv.org/abs/1704.04760) illustrates the separate value of local storage and specialized matrix dataflow. Neither paper supplies a promised performance or power figure for this RISC-V design.
 
-The machine retains coherence, Linux, virtualization, IOMMU protection, and the vector architecture. Heterogeneity must not silently change an application's numerical or architectural meaning. A compact core can have fewer issue ports, smaller queues, or narrower physical vector lanes while exposing the same required architectural state.
+Start at [cpu24_system](rtl/cpu24_system.sv) and its [ordered sources](rtl.f). Follow the [contract](contract.md) through the profile selector, migration mailbox, coherent ingress and matrix queue. The [test map](verification/tests.md) links each [scenario](verification.md) to its executable witness.
 
-## Work a migration and a matrix tile
+### Trace a handoff and a tile
 
-Before migrating a task, compare its required ISA, privilege facilities, floating-point modes, vector extensions, VLEN, ELEN, and other exposed state against the destination. “Both are RV64” is not a sufficient compatibility check. In particular, live vector state cannot generally migrate transparently between harts with incompatible VLEN/ELEN. Choose a compatible migration pool or enforce explicit affinity. Save and restore full scalar, FP, vector, control and relevant privileged context; drain or recover speculative state under the normal scheduler transition.
+1. Run `obj_dir/litmus/sim +MIGRATE +POWER +TRACE` after building `litmus`. Harts 0 and 4 leave the packed input words `0x04030201` and `0x08070605` in shared memory. The trusted runtime submits a 2 × 2 product when both writes have reached the directory.
+2. Each task releases its saved frame, acquires its partner's frame and jumps to the saved continuation. With `vstart=1`, the resumed vector add preserves element zero and increments elements one through three. The assembly branches to an error trap on any mismatch.
+3. The first outer product multiplies the column (1, 3) by the row (5, 6). Its four accumulators hold 5, 6, 15 and 18. The second multiplies (2, 4) by (7, 8), giving final values **19, 22, 43 and 50**.
+4. Sleep is requested with DMA active. The machine drains, isolates and acknowledges sleep. In the recorded run the wake marker appears at cycle 733. The scheduler port transfers a separate retained frame while both endpoint tiles are off. After resume, hart 0 polls the last output, fences, checks all four values and reaches WFI. The bench checks one interrupt-bearing completion with four visible words.
+5. For a negative experiment, run `make -C cores/cpu24 mutations`. Reverting the same-cycle abort fix lets a command escape cancellation on dequeue. The checker demands the expected terminal failure, then discards the temporary mutant.
 
-For the accelerator, begin with a 2×2 output tile. For each k, read a two-element column from A and a two-element row from B, then perform their outer product into four local accumulators. Across K steps each A/B value is reused within the tile, and the four results leave local storage only when complete. This explains arithmetic intensity: local reuse can reduce bytes moved per useful multiply-accumulate.
+### When does the larger tile help?
 
-Choose a concrete numerical contract before optimizing. A first engine may multiply signed INT8 values into signed INT32 accumulators with explicitly specified overflow behavior. A later BF16/FP32 mode needs its own rounding, NaN, subnormal, exception, and accumulation-order rules. It is not automatically equivalent to scalar FMA or an RVV reduction. The SystemVerilog reference model computes the declared arithmetic independently and includes adversarial boundary values.
-
-## Incremental SystemVerilog construction
-
-Implement `big_core_tile`, `little_core_tile`, and `core_cap_rom`. Describe physical cores, SMT harts, capabilities, and shared caches accurately to software. Implement `pwr_domain_if` as a protocol: stop new work, drain or checkpoint accepted transactions, preserve required state, isolate outputs, then acknowledge power-down. Resume in the reverse safe order. RTL models power states and clock-enable intent; they do not demonstrate analog DVFS operation or replace CDC/RDC analysis.
-
-Build `matrix_accel`, `tensor_sram`, `matrix_dma`, and `accel_queue`. Command descriptors carry source/destination addresses, dimensions, strides, datatype, and context ID. Validate bounds and arithmetic overflow in address calculation before DMA. CPU23's IOMMU enforces device/process permissions. Define alignment, overlapping-buffer behavior, partial tiles, faults, completion ordering, and cancellation. A completion notification means the specified output writes are visible under the driver's synchronization contract, not merely that arithmetic finished.
-
-Choose an explicit matrix preemption contract: either finish an accepted tile before yielding, or save all accumulator, scratchpad, and progress state needed to resume exactly. Reset and fault paths must identify which outputs may have changed. Per-context scratchpad ownership and cleanup prevent one guest from reading another's leftovers. A queue cannot acknowledge a descriptor and then lose it during power gating.
-
-## Measure end-to-end placement and offload
-
-The accelerator wins only when computation and reuse repay descriptor setup, input packing, DMA, synchronization, and result handling. Include tiny matrices, odd dimensions, low-reuse shapes, and page-crossing buffers alongside large regular tiles. Measure complete operation latency, p95/p99, utilization, bytes per operation, queue wait, and numerical agreement. Report energy estimates with their model; simulated toggles are not measured joules from fabricated silicon.
-
-Compare homogeneous and heterogeneous core pools at stated resource budgets. Sweep migration thresholds and phase changes; show when frequent migration and cache warming erase savings. Ablate matrix local storage size, tile size, DMA concurrency, and power policy independently. Keep workload binaries and numerical tolerances fixed unless the experiment explicitly studies a changed contract.
-
-The exit gate combines architectural migration equivalence, protected DMA and completion ordering, arithmetic closure, quiescence assertions, and explicit CDC/RDC evidence. Demonstrate an incompatible-vector migration rejected by policy, a matrix page fault with correct partial-progress reporting, and a power-down request during outstanding coherence traffic. Then run the inherited host/guest and SMP workloads across both core types.
-
-## Evidence and assessment
-
-Use the [source inventory](../../docs/sources.md) to distinguish normative specifications, research proposals, vendor disclosures, and measured inference. Complete the [stage verification plan](verification.md), [cumulative verification contract](../../docs/verification.md), [UVM workflow](../../docs/uvm.md), and [assessment gates](../../docs/assessment.md). Historical comparisons are mechanisms to study; this remains a RISC-V implementation.
+A 2 × 2 tile can reuse each input twice. For the 16 × 16 × 16 experiment, the logical DMA payload fell from 9,216 to 5,120 bytes. With a single output, the second lane has no useful work. The measured seed-24 latency rose from 31 to 41 cycles. Use [the raw observations](verification/observations.txt) to compare the same shape and pattern across both seeds before choosing a tile size.

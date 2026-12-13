@@ -115,7 +115,9 @@ VM := $(filter %_vm_pkg.sv %_l2_tlb.sv %_ptw_cluster.sv,$(CPU))
 .PHONY: inherit
 obj_dir/old%/sim: $(CPU) tb/cpu24_inherited_tb.sv
 	mkdir -p $(@D)
-	$(BUILD) -Wno-PINMISSING $^ "-GCOMPACT=1'b$*" --top-module cpu24_inherited_tb --Mdir $(@D) -o sim
+	$(VERILATOR) --cc --main --exe --timing --assert --unroll-count 4 --output-groups 48 --output-groups-size 4194304 --output-split-cfuncs 500 \
+	  -Wno-PINMISSING $^ "-GCOMPACT=1'b$*" --top-module cpu24_inherited_tb --Mdir $(@D) -o sim
+	$(MAKE) -C $(@D) -f Vcpu24_inherited_tb.mk -j$(JOBS) OPT_FAST=-O0 OPT_SLOW=-O0
 obj_dir/vm/sim: $(VM) tb/cpu21_smp_vm_tb.sv
 	mkdir -p $(@D)
 	$(BUILD) $^ --top-module cpu21_smp_vm_tb --Mdir $(@D) -o sim
@@ -123,3 +125,11 @@ inherit: obj_dir/vm/sim obj_dir/old0/sim obj_dir/old1/sim
 	@set -e; for s in 22 71 2026; do obj_dir/vm/sim +SEED=$$s; done
 	@set -e; for i in 0 1; do for s in 1 42; do obj_dir/old$$i/sim +SEED=$$s; done; done
 wave2: inherit
+
+.PHONY: recovery
+obj_dir/recovery/sim: $(strip $(file <rtl.f)) tb/cpu21_history.sv tb/cpu24_recovery_tb.sv tb/dram.svh
+	mkdir -p $(@D)
+	$(BUILD) --hierarchical --replication-limit 16384 $(filter %.sv,$^) --top-module cpu24_recovery_tb --Mdir $(@D) -o sim
+recovery: obj_dir/recovery/sim
+	@set -e; for i in 0 1 2 3 4 5; do $< +MODE=$$i; done
+wave3: recovery

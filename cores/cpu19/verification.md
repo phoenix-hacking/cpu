@@ -1,6 +1,6 @@
 # CPU19 verification plan
 
-**Status: planned requirements and scenarios. No CPU19 DUT, executable stage suite, coverage result, or proof is claimed by this document.** Inherit every applicable CPU01–CPU18 suite; a changed implementation must re-establish the same contract. Unsupported configuration features are excluded explicitly in the manifest, never silently counted as passes.
+**Two executable waves cover nine of the twelve scenarios.** See [measurements](validation.md), [requirements](verification/requirements.json), [the declared profile](contract.md) and [remaining work](wave-plan.md). The full stage obligations below continue to apply at graduation. The inherited Linux platform and its software suite have not yet been requalified on CPU19.
 
 ## Environment and observation
 

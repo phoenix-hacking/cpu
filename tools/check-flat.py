@@ -33,13 +33,13 @@ def check(n):
         require(all(s.suffix == '.sv' for s in sources), f"Unexpected input in {path}")
         lists[path.stem] = [str(s.relative_to(ROOT)) for s in sources]
         if path.stem == 'rtl':
-            require(all((s.parent == base / 'rtl' or (n in (15, 17, 18) and s.is_relative_to(base / 'rtl'))) for s in sources), f"Non-RTL input in {path}")
+            require(all((s.parent == base / 'rtl' or (n in (15, 17, 18, 19) and s.is_relative_to(base / 'rtl'))) for s in sources), f"Non-RTL input in {path}")
         if path.stem in ('rtl', 'fast', 'uvm'):
             top = tops[path.stem.upper()]
             require(sum(bool(re.search(rf'\bmodule\s+{top}\b', s.read_text())) for s in sources) == 1,
                     f"{path} must define {top} exactly once")
     require({'rtl', 'fast', 'uvm'} <= lists.keys(), f"Missing file lists for {base.name}")
-    if n in (15, 16, 17, 18):
+    if n in (15, 16, 17, 18, 19):
         # These builds use the file lists directly. Do not interpret the
         # preserved historical CPU15 reproduction archives as build inputs.
         for tier, paths in lists.items():
@@ -100,5 +100,5 @@ def check(n):
 
 
 if __name__ == '__main__':
-    for number in range(1, 19):
+    for number in range(1, 20):
         check(number)

@@ -42,7 +42,7 @@ help:
 	@echo 'make hardware-boundary CPU=14   Exercise synthesis-defined RTL with randomized initialization'
 	@echo 'make csr-mutation CPU=5  Reproduce three interrupt defects in a disposable RTL copy'
 	@echo 'make boundary CPU=6    Check architectural edge cases for one stage'
-	@echo 'make flat-check        Check standalone build inputs for CPU1 through CPU18'
+	@echo 'make flat-check        Check standalone build inputs for CPU1 through CPU19'
 	@echo 'make regress-all        Run CPU1 through CPU14 regressions sequentially'
 	@echo 'make unit-test CPU=3    Exhaustive C decode, iterative M and cache ownership tests'
 	@echo 'make soc-test CPU=4     Execute protected MCU firmware against the SoC'
@@ -78,6 +78,9 @@ help:
 	@echo 'make qualification CPU=13  Execute and bind the complete finite CPU13 contract'
 	@echo 'make qualification CPU=14  Execute and bind every declared CPU14 qualification gate'
 	@echo 'make graduation CPU=14  Revalidate archived CPU14 evidence without installed simulation tools'
+	@echo 'make wave1 CPU=19      Check mesh routing, framing, endpoint errors and UVM'
+	@echo 'make wave2 CPU=19      Add credit stress, arbitration, mutations and 32-hart traffic'
+	@echo 'make report CPU=19     Reconstruct the archived mesh coverage and check outstanding gates'
 	@echo 'make wave1 CPU=18      Check eight SMT tiles, permissions, data paths and address mapping'
 	@echo 'make wave2 CPU=18      Add races, pressure, stale responses, ID exhaustion and RTL mutations'
 	@echo 'make wave3 CPU=18      Run ordered RMW, LR/SC, replay, reset, workload and proof checks'
@@ -185,6 +188,18 @@ cpu16-configuration-report:
 boundary:
 	$(STAGE_MAKE) matrix
 endif
+else ifeq ($(CPU_NUMBER),19)
+.PHONY: wave1 wave2 wave1-check wave2-check system
+guard:
+	@test -s cores/cpu19/rtl.f
+CPU19_MAKE = $(MAKE) -C cores/cpu19 VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' JOBS=$(JOBS)
+lint test system uvm unit-test rtl-mutation wave1 wave2 regress: guard
+	$(CPU19_MAKE) $@
+fast-regress: test
+uvm-regress: uvm
+wave1-check wave2-check report: guard
+	$(CPU19_MAKE) check
+	python3 tools/coverage-audit.py --cpu 19 --validate-evidence
 else ifeq ($(CPU_NUMBER),18)
 .PHONY: wave1 wave1-check wave2 wave2-check wave3 wave3-check system kernel-sweep endpoint-proof
 guard:
@@ -349,7 +364,7 @@ flat-check:
 	python3 tools/check-flat.py
 	python3 tools/test-portability.py
 
-ifeq ($(filter 15 16 17 18,$(CPU_NUMBER)),)
+ifeq ($(filter 15 16 17 18 19,$(CPU_NUMBER)),)
 boundary hardware-boundary: guard
 	python3 tools/boundary.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)' --jobs $(JOBS) $(if $(filter hardware-boundary,$@),--hardware)
 
@@ -385,7 +400,7 @@ endif
 hardware-check: guard
 	python3 tools/rtl-hardware.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)'
 
-ifneq ($(filter 15 16 17 18,$(CPU_NUMBER)),)
+ifneq ($(filter 15 16 17 18 19,$(CPU_NUMBER)),)
 regress: hardware-check
 else
 regress: boundary hardware-check

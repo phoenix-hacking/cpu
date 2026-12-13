@@ -1,6 +1,17 @@
 # CPU19 — Sixteen-core mesh manycore
 
-**Status: curriculum defined; RTL and stage verification are planned, not implemented or passed.** Build on CPU18 and retain its architectural and platform contracts. The DUT, verification components, and independent behavioral models are written in SystemVerilog.
+**Waves 1 and 2 are implemented.** The [mesh](rtl/cpu19_core.sv) connects 16 endpoints with 48 directed links. The [system](rtl/cpu19_system.sv) adds 16 local SMT2 processors and 16 directory homes. Its 32 harts execute a machine-mode handoff and a shared atomic increment. The [contract](contract.md) distinguishes that limited platform from the full curriculum target below.
+
+Read the [results](validation.md), [wave plan](wave-plan.md) and [original scenarios](verification.md). From the repository root, use `make report CPU=19` for the checked-in records. For fresh runs, install the repository toolchain with `make bootstrap` and use the following commands.
+
+```sh
+make wave1 CPU=19 JOBS=4
+make wave2 CPU=19 JOBS=4
+make system CPU=19 SEED=73
+make rtl-mutation CPU=19
+```
+
+Wave 2 includes Wave 1. The [ordered sources](system.f) stay inside this folder, including the inherited scalar and vector blocks. A detached copy accepts `make check` and `make wave2 VERILATOR=/path/to/verilator UVM_HOME=/path/to/uvm`. The platform, retrain and full coherence graduation gates remain open.
 
 ## Why wires become a network
 

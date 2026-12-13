@@ -74,7 +74,7 @@ def mesh_system(stage, verilator):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--cpu', required=True, type=int, choices=range(1, 20))
+    parser.add_argument('--cpu', required=True, type=int, choices=(*range(1, 20), 21))
     parser.add_argument('--verilator', default='verilator')
     opts = parser.parse_args()
     stage = ROOT / 'cores' / f'cpu{opts.cpu:02}'

@@ -5,59 +5,352 @@
     {
       "id": "CPU21-V001",
       "title": "Sweep addresses across every channel/rank/bank/row/column boundary and burst split.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu21/verification.md",
           "detail": "Independent map/decode model proves unique byte mapping and correct inverse reconstruction."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/results.json",
+          "detail": "All byte positions round-trip in each map. Each field cell counts 256 completed alignment and length combinations."
         }
       ],
       "required_interactions": [
         "Each field boundary \u00d7 interleave selection \u00d7 alignment \u00d7 line crossing."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Each field boundary \u00d7 interleave selection \u00d7 alignment \u00d7 line crossing.",
+          "required_cells": [
+            "V001.map0.bit10",
+            "V001.map0.bit11",
+            "V001.map0.bit12",
+            "V001.map0.bit13",
+            "V001.map0.bit14",
+            "V001.map0.bit15",
+            "V001.map0.bit16",
+            "V001.map0.bit17",
+            "V001.map0.bit18",
+            "V001.map0.bit19",
+            "V001.map0.bit20",
+            "V001.map0.bit21",
+            "V001.map0.bit22",
+            "V001.map0.bit23",
+            "V001.map0.bit3",
+            "V001.map0.bit4",
+            "V001.map0.bit5",
+            "V001.map0.bit6",
+            "V001.map0.bit7",
+            "V001.map0.bit8",
+            "V001.map0.bit9",
+            "V001.map1.bit10",
+            "V001.map1.bit11",
+            "V001.map1.bit12",
+            "V001.map1.bit13",
+            "V001.map1.bit14",
+            "V001.map1.bit15",
+            "V001.map1.bit16",
+            "V001.map1.bit17",
+            "V001.map1.bit18",
+            "V001.map1.bit19",
+            "V001.map1.bit20",
+            "V001.map1.bit21",
+            "V001.map1.bit22",
+            "V001.map1.bit23",
+            "V001.map1.bit3",
+            "V001.map1.bit4",
+            "V001.map1.bit5",
+            "V001.map1.bit6",
+            "V001.map1.bit7",
+            "V001.map1.bit8",
+            "V001.map1.bit9",
+            "V001.map2.bit10",
+            "V001.map2.bit11",
+            "V001.map2.bit12",
+            "V001.map2.bit13",
+            "V001.map2.bit14",
+            "V001.map2.bit15",
+            "V001.map2.bit16",
+            "V001.map2.bit17",
+            "V001.map2.bit18",
+            "V001.map2.bit19",
+            "V001.map2.bit20",
+            "V001.map2.bit21",
+            "V001.map2.bit22",
+            "V001.map2.bit23",
+            "V001.map2.bit3",
+            "V001.map2.bit4",
+            "V001.map2.bit5",
+            "V001.map2.bit6",
+            "V001.map2.bit7",
+            "V001.map2.bit8",
+            "V001.map2.bit9"
+          ],
+          "hit_cells": [
+            "V001.map0.bit10",
+            "V001.map0.bit11",
+            "V001.map0.bit12",
+            "V001.map0.bit13",
+            "V001.map0.bit14",
+            "V001.map0.bit15",
+            "V001.map0.bit16",
+            "V001.map0.bit17",
+            "V001.map0.bit18",
+            "V001.map0.bit19",
+            "V001.map0.bit20",
+            "V001.map0.bit21",
+            "V001.map0.bit22",
+            "V001.map0.bit23",
+            "V001.map0.bit3",
+            "V001.map0.bit4",
+            "V001.map0.bit5",
+            "V001.map0.bit6",
+            "V001.map0.bit7",
+            "V001.map0.bit8",
+            "V001.map0.bit9",
+            "V001.map1.bit10",
+            "V001.map1.bit11",
+            "V001.map1.bit12",
+            "V001.map1.bit13",
+            "V001.map1.bit14",
+            "V001.map1.bit15",
+            "V001.map1.bit16",
+            "V001.map1.bit17",
+            "V001.map1.bit18",
+            "V001.map1.bit19",
+            "V001.map1.bit20",
+            "V001.map1.bit21",
+            "V001.map1.bit22",
+            "V001.map1.bit23",
+            "V001.map1.bit3",
+            "V001.map1.bit4",
+            "V001.map1.bit5",
+            "V001.map1.bit6",
+            "V001.map1.bit7",
+            "V001.map1.bit8",
+            "V001.map1.bit9",
+            "V001.map2.bit10",
+            "V001.map2.bit11",
+            "V001.map2.bit12",
+            "V001.map2.bit13",
+            "V001.map2.bit14",
+            "V001.map2.bit15",
+            "V001.map2.bit16",
+            "V001.map2.bit17",
+            "V001.map2.bit18",
+            "V001.map2.bit19",
+            "V001.map2.bit20",
+            "V001.map2.bit21",
+            "V001.map2.bit22",
+            "V001.map2.bit23",
+            "V001.map2.bit3",
+            "V001.map2.bit4",
+            "V001.map2.bit5",
+            "V001.map2.bit6",
+            "V001.map2.bit7",
+            "V001.map2.bit8",
+            "V001.map2.bit9"
+          ],
+          "path": "cores/cpu21/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU21-V002",
       "title": "Alternate row hits/conflicts and inject one-cycle-early ACT/PRE/RD/WR commands in negative tests.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu21/verification.md",
           "detail": "Command-history checker validates row state, tRCD/tRP/tRAS and declared recovery intervals."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/results.json",
+          "detail": "Every rank and bank sees early, exact and late guard probes and illegal open and closed state attempts."
         }
       ],
       "required_interactions": [
         "Exactly legal/one early/one late \u00d7 command pair \u00d7 all banks \u00d7 row state."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Exactly legal/one early/one late \u00d7 command pair \u00d7 all banks \u00d7 row state.",
+          "required_cells": [
+            "V002.bank0.checks",
+            "V002.bank0.early",
+            "V002.bank0.illegal",
+            "V002.bank1.checks",
+            "V002.bank1.early",
+            "V002.bank1.illegal",
+            "V002.bank10.checks",
+            "V002.bank10.early",
+            "V002.bank10.illegal",
+            "V002.bank11.checks",
+            "V002.bank11.early",
+            "V002.bank11.illegal",
+            "V002.bank12.checks",
+            "V002.bank12.early",
+            "V002.bank12.illegal",
+            "V002.bank13.checks",
+            "V002.bank13.early",
+            "V002.bank13.illegal",
+            "V002.bank14.checks",
+            "V002.bank14.early",
+            "V002.bank14.illegal",
+            "V002.bank15.checks",
+            "V002.bank15.early",
+            "V002.bank15.illegal",
+            "V002.bank2.checks",
+            "V002.bank2.early",
+            "V002.bank2.illegal",
+            "V002.bank3.checks",
+            "V002.bank3.early",
+            "V002.bank3.illegal",
+            "V002.bank4.checks",
+            "V002.bank4.early",
+            "V002.bank4.illegal",
+            "V002.bank5.checks",
+            "V002.bank5.early",
+            "V002.bank5.illegal",
+            "V002.bank6.checks",
+            "V002.bank6.early",
+            "V002.bank6.illegal",
+            "V002.bank7.checks",
+            "V002.bank7.early",
+            "V002.bank7.illegal",
+            "V002.bank8.checks",
+            "V002.bank8.early",
+            "V002.bank8.illegal",
+            "V002.bank9.checks",
+            "V002.bank9.early",
+            "V002.bank9.illegal"
+          ],
+          "hit_cells": [
+            "V002.bank0.checks",
+            "V002.bank0.early",
+            "V002.bank0.illegal",
+            "V002.bank1.checks",
+            "V002.bank1.early",
+            "V002.bank1.illegal",
+            "V002.bank10.checks",
+            "V002.bank10.early",
+            "V002.bank10.illegal",
+            "V002.bank11.checks",
+            "V002.bank11.early",
+            "V002.bank11.illegal",
+            "V002.bank12.checks",
+            "V002.bank12.early",
+            "V002.bank12.illegal",
+            "V002.bank13.checks",
+            "V002.bank13.early",
+            "V002.bank13.illegal",
+            "V002.bank14.checks",
+            "V002.bank14.early",
+            "V002.bank14.illegal",
+            "V002.bank15.checks",
+            "V002.bank15.early",
+            "V002.bank15.illegal",
+            "V002.bank2.checks",
+            "V002.bank2.early",
+            "V002.bank2.illegal",
+            "V002.bank3.checks",
+            "V002.bank3.early",
+            "V002.bank3.illegal",
+            "V002.bank4.checks",
+            "V002.bank4.early",
+            "V002.bank4.illegal",
+            "V002.bank5.checks",
+            "V002.bank5.early",
+            "V002.bank5.illegal",
+            "V002.bank6.checks",
+            "V002.bank6.early",
+            "V002.bank6.illegal",
+            "V002.bank7.checks",
+            "V002.bank7.early",
+            "V002.bank7.illegal",
+            "V002.bank8.checks",
+            "V002.bank8.early",
+            "V002.bank8.illegal",
+            "V002.bank9.checks",
+            "V002.bank9.early",
+            "V002.bank9.illegal"
+          ],
+          "path": "cores/cpu21/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU21-V003",
       "title": "Activate multiple banks near rank and bank-group timing limits.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu21/verification.md",
           "detail": "Independent sliding-window checker enforces tRRD/tFAW and selected inter-bank/group command constraints."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/results.json",
+          "detail": "Each bank has 12 window probes spanning both group relations, both rank relations and all three timing offsets."
         }
       ],
       "required_interactions": [
         "Four-activate window boundaries \u00d7 bank-group relation \u00d7 same/different rank."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Four-activate window boundaries \u00d7 bank-group relation \u00d7 same/different rank.",
+          "required_cells": [
+            "V003.bank0.windows",
+            "V003.bank1.windows",
+            "V003.bank10.windows",
+            "V003.bank11.windows",
+            "V003.bank12.windows",
+            "V003.bank13.windows",
+            "V003.bank14.windows",
+            "V003.bank15.windows",
+            "V003.bank2.windows",
+            "V003.bank3.windows",
+            "V003.bank4.windows",
+            "V003.bank5.windows",
+            "V003.bank6.windows",
+            "V003.bank7.windows",
+            "V003.bank8.windows",
+            "V003.bank9.windows"
+          ],
+          "hit_cells": [
+            "V003.bank0.windows",
+            "V003.bank1.windows",
+            "V003.bank10.windows",
+            "V003.bank11.windows",
+            "V003.bank12.windows",
+            "V003.bank13.windows",
+            "V003.bank14.windows",
+            "V003.bank15.windows",
+            "V003.bank2.windows",
+            "V003.bank3.windows",
+            "V003.bank4.windows",
+            "V003.bank5.windows",
+            "V003.bank6.windows",
+            "V003.bank7.windows",
+            "V003.bank8.windows",
+            "V003.bank9.windows"
+          ],
+          "path": "cores/cpu21/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU21-V004",
@@ -68,13 +361,18 @@
           "kind": "source",
           "path": "cores/cpu21/verification.md",
           "detail": "Refresh-debt/deadline oracle requires eligible REF commands and verifies no reads/writes violate refresh exclusion."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/results.json",
+          "detail": "Continuous, paced and idle phases run with independent refresh deadline checks. Suppressing refresh triggers DEADLINE."
         }
       ],
       "required_interactions": [
         "Idle/busy \u00d7 deferral minimum/maximum \u00d7 rank/bank mode \u00d7 refresh overlap."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Qualify refresh service at the extreme eligible edges with multiple active banks. This profile supports rank refresh without debt only."
       ],
       "inapplicability_reason": null
     },
@@ -87,13 +385,18 @@
           "kind": "source",
           "path": "cores/cpu21/verification.md",
           "detail": "Turnaround checker validates selected bus timing; bounded-age policy checker prevents unbounded read delay."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/results.json",
+          "detail": "Command history checks direction changes, recovery and rank spacing. The sweep records drain ticks and turn counts."
         }
       ],
       "required_interactions": [
         "Read-to-write/write-to-read \u00d7 batch boundary \u00d7 rank change \u00d7 oldest waiting request."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Cover batch transition and oldest-read combinations across both directions and rank changes, including the wait bound under each combination."
       ],
       "inapplicability_reason": null
     },
@@ -106,13 +409,18 @@
           "kind": "source",
           "path": "cores/cpu21/verification.md",
           "detail": "Identity ledger enforces accepted = completed + live + declared errors; no drop/duplicate or response-ID confusion."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/results.json",
+          "detail": "Every edge reconciles accepted, completed and live counts. The traffic suite checks pressure, duplicate refusal and parallel transfers."
         }
       ],
       "required_interactions": [
         "Queue full/empty \u00d7 same-address dependency \u00d7 channels completing simultaneously."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Cross saturation, same-address ordering and paired channel completions. The controller currently shares a single response port."
       ],
       "inapplicability_reason": null
     },
@@ -125,13 +433,18 @@
           "kind": "source",
           "path": "cores/cpu21/verification.md",
           "detail": "Age/fairness checker counts eligible service opportunities and enforces the documented intervention bound."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/results.json",
+          "detail": "The isolated old conflict has a 60-tick limit. Removing intervention trips the directed checker."
         }
       ],
       "required_interactions": [
         "Row-hit pressure \u00d7 age threshold \u00b11 \u00d7 refresh pressure \u00d7 QoS class."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Measure eligible opportunities around the 24-tick threshold under refresh interference and each QoS class. The directed bound covers one pattern."
       ],
       "inapplicability_reason": null
     },
@@ -144,13 +457,18 @@
           "kind": "source",
           "path": "cores/cpu21/verification.md",
           "detail": "Byte reference model checks data and masks at legal observation points; merging preserves read/write dependencies."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/results.json",
+          "detail": "The independent byte scoreboard checks masks, overlapping transactions, address reconstruction and fragment progress."
         }
       ],
       "required_interactions": [
         "Every byte-enable class \u00d7 overlap offset \u00d7 burst crossing \u00d7 read-after-write."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Close the full byte-mask and overlap cross. Record the scope of the no-merge implementation against the original merged-read case."
       ],
       "inapplicability_reason": null
     },
@@ -163,13 +481,18 @@
           "kind": "source",
           "path": "cores/cpu21/verification.md",
           "detail": "Reset contract checks drain/reinitialization outcomes and rejects late old-epoch completions."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/results.json",
+          "detail": "Each run drains through four restart points and rejects a write from an obsolete epoch."
         }
       ],
       "required_interactions": [
         "Each controller phase \u00d7 acknowledged/unacknowledged write \u00d7 retained/reinitialized memory."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Cross all phases with acknowledged and outstanding writes and explicitly test retained versus cold-initialized contents."
       ],
       "inapplicability_reason": null
     },
@@ -182,13 +505,18 @@
           "kind": "source",
           "path": "cores/cpu21/verification.md",
           "detail": "Configuration validator rejects impossible/unsupported combinations before traffic; checker uses identical pinned units, independent logic."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/results.json",
+          "detail": "Six invalid input profiles must refuse admission before the valid profile runs."
         }
       ],
       "required_interactions": [
         "Timing unit conversion \u00d7 minimum/maximum geometry \u00d7 illegal negative or inconsistent parameter."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Justify the excluded timing-unit conversions and geometry variants, and check every exposed configuration field."
       ],
       "inapplicability_reason": null
     },
@@ -201,34 +529,64 @@
           "kind": "source",
           "path": "cores/cpu21/verification.md",
           "detail": "Independent metrics reconcile command utilization with completed bytes and per-class latency; bounded tests drain."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/results.json",
+          "detail": "Matched experiments record four classes, two loads, page policies, channel counts, useful bytes and latency distributions."
         }
       ],
       "required_interactions": [
         "Traffic mix \u00d7 channel count \u00d7 open/closed page \u00d7 below/near saturation."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Calibrate offered loads to establish saturation regimes for each mode and repeat with actual vector and coherent writeback sources."
       ],
       "inapplicability_reason": null
     },
     {
       "id": "CPU21-V012",
       "title": "Mutate a timing comparison, suppress refresh, corrupt an ID, and remove age intervention.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
           "path": "cores/cpu21/verification.md",
           "detail": "Timing, refresh, data/identity, and fairness checkers each detect the targeted mutant."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/results.json",
+          "detail": "Four separate RTL edits trigger their exact diagnostic. Six continuous and paced seed runs per selected policy measure throughput and p99."
         }
       ],
       "required_interactions": [
         "Every mutant caught; FR-FCFS/bounded-age ablation records throughput and p99 latency."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Every mutant caught; FR-FCFS/bounded-age ablation records throughput and p99 latency.",
+          "required_cells": [
+            "V012.age",
+            "V012.baseline",
+            "V012.bounded",
+            "V012.identity",
+            "V012.rcd",
+            "V012.refresh"
+          ],
+          "hit_cells": [
+            "V012.age",
+            "V012.baseline",
+            "V012.bounded",
+            "V012.identity",
+            "V012.rcd",
+            "V012.refresh"
+          ],
+          "path": "cores/cpu21/verification/results.json"
+        }
+      ]
     },
     {
       "id": "CPU21-G001",
@@ -239,11 +597,16 @@
           "kind": "source",
           "path": "cores/cpu21/verification.md",
           "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/results.json",
+          "detail": "Four 64-hart uncached processor configurations pass the peer handoff program."
         }
       ],
       "required_interactions": [],
       "open": [
-        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
+        "Integrate the CPU19 mesh and CPU20 hierarchy. Re-establish inherited suites, formal bank-state and platform obligations, and run a kernel-only workload."
       ],
       "inapplicability_reason": null
     }

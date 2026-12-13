@@ -1,6 +1,17 @@
 # CPU21 — Multichannel DRAM processor
 
-**Status: curriculum defined; RTL and stage verification are planned, not implemented or passed.** Build on CPU20 and retain its architectural and platform contracts. The DUT, verification components, and independent behavioral models are written in SystemVerilog.
+**Waves 1 and 2 passed for the standalone controller and uncached processor profile.** CPU21 schedules two channels of abstract DRAM and runs a cross-tile RISC-V program on 32 SMT2 tiles. The coherent CPU19/20 path and graduation remain open.
+
+Start with the [operating contract](contract.md), [wave plan](wave-plan.md), [measured results](validation.md) and [policy comparison](verification/measurements.csv). The original lesson follows.
+
+```sh
+make bootstrap
+make wave1 CPU=21
+make wave2 CPU=21
+make report CPU=21
+```
+
+The commands above run at the repository root. To work from a detached copy of this folder, provide Verilator 5.054 on PATH and set UVM_HOME to the Accellera UVM 2020.3.2 installation. Run `make test`, `make unit`, `make system`, `make uvm` or `make wave2`. Use `make check` to verify the archived results with Python alone.
 
 ## Why a memory request becomes several commands
 

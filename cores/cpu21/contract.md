@@ -1,0 +1,62 @@
+# CPU21 controller and processor contract
+
+## Two executable tops
+
+[The controller](rtl/cpu21_core.sv) accepts one decoupled byte request and returns one decoupled completion. [The system](rtl/cpu21_system.sv) connects the same controller to 32 local SMT2 processors. Both run on one rising-edge clock. The physical interface is an abstract, always-accepting command bus per enabled channel. The testbench models devices. There is no electrical PHY, external memory clock, EDAC, device discovery, or timing claim about a commercial part.
+
+The processor sources come from the published CPU18 tile at revision `381fe56`. CPU21 carries its own copies and widens the tile selector from three to five bits through the `mhartid` CSR. Each hart number is twice its tile number plus the thread bit. [The system list](system.f) has no other stage dependencies. CPU19 mesh and CPU20 adaptive cache integration, inherited workloads and the kernel gate are still open.
+
+## Request and completion
+
+| Field | Meaning |
+|---|---|
+| Address | Physical byte address in `0x80000000` through `0x80ffffff`, inclusive |
+| Length | 1 through 16 bytes. The entire transfer must be in range. |
+| Payload | Little endian. Byte zero is the byte at the requested address. Bit k of the write mask selects byte k within the length. Reads ignore the mask. |
+| Key | Domain (2 bits), hart (6), epoch (16), generation (16), transaction (8) |
+| Response | Complete key, error bit and right-justified read bytes. Unused bytes, write responses and error data are zero. |
+
+Hold valid and payload through a ready handshake. The [request queue](rtl/cpu21_rwq.sv) reserves one slot through response consumption. A live duplicate key or full queue applies backpressure. Bad lengths, bad ranges and stale epochs produce exactly one error response without a column command. Epoch and address validation precede the first fragment. There is no request merging.
+
+A pairwise age matrix orders live entries without wrapping ticket comparisons. Overlapping byte ranges wait for older operations to finish all fragments. This includes read/read pairs and masked-out bytes. Unrelated work can pass. Each slot offers its next fragment, bounded by the next eight-byte boundary. A 16-byte request starting at offset seven uses 1, 8 and 7 bytes. Only one fragment per slot is outstanding. A write takes effect on its command edge. A read launched at edge T supplies data for capture at T+1 on that channel. The model returns a full aligned eight-byte word. The queue shifts, masks and reassembles by slot. A completed response stays stable through any stall. The single response register has a selection bubble after a transfer.
+
+## Geometry and configuration
+
+Cold reset samples the configuration. The supported profile requires `trcd=4`, `interval=128` and `banks=8`. Hashing requires both channels. Inconsistent profiles raise `cfg_error_o` and prevent admission and command issue. Changing pins after reset has no effect. Select four or eight shared queue entries, one or two channels, open or closed page, and optional bounded-age arbitration.
+
+For the 24-bit byte offset A, the [address mapper](rtl/cpu21_addr_map.sv) uses the following fields. Each channel has two ranks. Each rank has eight banks in two groups selected by bank parity.
+
+| Coordinate | A bits |
+|---|---|
+| Byte and column | Byte 2:0, column formed from 8:5 followed by bit 3 |
+| Bank and rank | Bank 11:9, rank 12 |
+| Dual channel | Bit 4, optionally XOR bit 13. Row is 23:13. |
+| Single channel | Channel zero. Row is bit 4 followed by 23:13. |
+
+Capacity stays fixed at 16 MiB. Changing channel count changes peak transfer opportunities and the number of rows per bank. Firmware can describe a uniform region using the above mapping. The system profile reserves the first 4 KiB for immutable instructions and routes data in the remaining bytes through DRAM.
+
+## Timing and policy
+
+All values below are minimum rising-edge separations except the maximum refresh interval. One command can issue per channel per tick. Each READ or WRITE transfers one eight-byte word.
+
+| Constraint | Ticks |
+|---|---|
+| ACT to READ/WRITE, PRE to ACT/REF, ACT to PRE | 4, 4, 9 |
+| READ to PRE, WRITE to PRE | 3, 6 |
+| ACT to ACT within a rank | 2 across groups and 4 within a group |
+| Four-activate window | At most four ACTs per rank in any 12 consecutive ticks |
+| Column commands | 2 across groups, 3 in the same rank and group, at least 3 across ranks |
+| READ to WRITE, WRITE to READ | 4, 5 on the channel |
+| REF exclusion, maximum interval | 12, 128 per rank |
+
+The [timing guard](rtl/cpu21_timing_guard.sv) tracks independent bank and group timers and an 11-edge ACT history. At 96 elapsed ticks, a rank stops accepting demand commands. The [scheduler](rtl/cpu21_cmd_sched.sv) precharges eligible banks, observes tRP and refreshes the rank. Refresh has priority over page closure and normal demand. Both ranks may be due together. No debt or deferral past the maximum is permitted. The 32-tick lead covers up to eight remaining ACT recovery ticks, sixteen precharges, four ticks of precharge recovery and two refresh commands. Service of other eligible ranks can continue while waiting.
+
+A normal decision favors a ready column command, then the preferred direction, then the oldest request. Three visible writes start write preference. Four consecutive writes withdraw the preference when reads compete. This is a preference limit, not a hard limit on consecutive writes if no read is ready. A row with waiting hits is protected until the oldest visible request on that channel ages to 24 ticks. With intervention enabled, it then owns demand issue through its next beat. It can precharge a conflicting row even with hits queued. This deliberately conservative choice can waste opportunities in other banks. The comparison profile disables that override. The directed conflict test requires a read within 60 ticks of acceptance in its isolated pattern. The 2,048-tick watchdog in the traffic suite assumes the tested response stalls and continued clocking. Neither figure is a universal service bound.
+
+## Reset and ownership
+
+Cold reset initializes a fresh experiment with empty queues, epoch zero and zeroed model memory. It is legal only at initialization or between drained trials. A live restart uses `restart_i && restart_ready_o`. Admission stops on that edge. Accepted work drains, including stalled responses. The controller preserves device contents, open rows and refresh timers, increments the epoch and pulses `restarted_o`. It refuses restart at epoch 65535. No old-epoch request can write after the rotation. Consumers must keep accepting outstanding responses.
+
+## Processor profile
+
+The system has one registered request and return reservation per tile, round-robin arbitration with a held choice under backpressure, and a full saved internal owner per tile. The controller key carries the physical hart and low 24 ticket bits. At most one live ticket per tile and synchronous on-chip returns allow the bridge to restore the full local owner. No delayed external packets are admitted. A mismatch raises a fault. Instruction fetches read the supplied ROM. Data reads and writes use eight-byte aligned words and lane strobes. Unsupported operations receive errors. Writes broadcast a replay snoop at admission. The path is uncached and excludes AMOs, LR/SC, independently reset tiles, live processor restart and cache-coherence qualification.

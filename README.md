@@ -4,7 +4,7 @@ Build a small processor that you can explain cycle by cycle, then evolve it into
 
 The sequence follows the project's **Comprehensive Architecture Map for the 28-CPU RISC-V SystemVerilog Curriculum**, with the accompanying architecture reports used to explain the mechanisms, their historical development, their limits, and the experiments that distinguish a useful design from a larger one.
 
-## Independent builds for CPU1–19
+## Independent builds for CPU1–19 and CPU21
 
 Each [CPU folder](cores/) contains its RTL, testbenches, reference packages, UVM environment and ordered file lists. Copy one directory to build it on its own. CPU14 uses its own six-wide core and locally compiled components. Names such as `cpu11_csr` identify a block's origin in the lessons.
 
@@ -25,8 +25,9 @@ The [build and verification guide](docs/standalone.md) covers detached builds, C
 | [CPU17](cores/cpu17/README.md) | Two hardware threads with shared scalar and vector lanes, coherent on-chip RAM, per-hart runahead, [paired measurements](cores/cpu17/verification/workloads.csv) and [kernel-only SMP boots](cores/cpu17/validation.md) | `make graduation CPU=17` |
 | [CPU18](cores/cpu18/README.md) | Eight SMT2 tiles with private L2 banks, distributed directories and [16-hart atomic, restart and kernel tests](cores/cpu18/validation.md) | `make report CPU=18` |
 | [CPU19](cores/cpu19/README.md) | Sixteen SMT2 tiles on a 4×4 mesh with four virtual channels, credit flow control and a [coherent handoff and atomic counter](cores/cpu19/validation.md) | `make wave2 CPU=19` |
+| [CPU21](cores/cpu21/README.md) | Multichannel DRAM scheduling and [64-hart uncached execution](cores/cpu21/validation.md) in Waves 1 and 2. Coherent integration remains open. | `make report CPU=21` |
 
-Use `make report CPU=15`, `make report CPU=16`, `make report CPU=17`, `make report CPU=18` or `make report CPU=19` for a quick check of the
+Use `make report CPU=15`, `make report CPU=16`, `make report CPU=17`, `make report CPU=18`, `make report CPU=19` or `make report CPU=21` for a quick check of the
 source-bound records. See [CPU15 results](cores/cpu15/standalone-validation.md),
 [CPU16 results](cores/cpu16/validation.md), [CPU17 results](cores/cpu17/validation.md), [CPU18 results](cores/cpu18/validation.md) and [CPU19 results](cores/cpu19/validation.md) for exact coverage and exclusions.
 Use `make workloads CPU=16` for the scalar and vector loops. Run

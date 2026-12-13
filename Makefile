@@ -42,7 +42,7 @@ help:
 	@echo 'make hardware-boundary CPU=14   Exercise synthesis-defined RTL with randomized initialization'
 	@echo 'make csr-mutation CPU=5  Reproduce three interrupt defects in a disposable RTL copy'
 	@echo 'make boundary CPU=6    Check architectural edge cases for one stage'
-	@echo 'make flat-check        Check standalone build inputs for CPU1 through CPU19'
+	@echo 'make flat-check        Check standalone build inputs for CPU1 through CPU19 and CPU21'
 	@echo 'make regress-all        Run CPU1 through CPU14 regressions sequentially'
 	@echo 'make unit-test CPU=3    Exhaustive C decode, iterative M and cache ownership tests'
 	@echo 'make soc-test CPU=4     Execute protected MCU firmware against the SoC'
@@ -92,6 +92,9 @@ help:
 	@echo 'make wave3-check CPU=17  Verify the archived CPU17 campaigns and workload metrics'
 	@echo 'make wave2 CPU=17      Run two-hart recovery, shared resources, vector faults and prior checks'
 	@echo 'CPU15 and CPU16 have partial standalone suites. Use make regress CPU=N.'
+	@echo 'make wave1 CPU=21      Check DRAM mappings, command boundaries and split transfers'
+	@echo 'make wave2 CPU=21      Add queue stress, 64-hart execution, UVM and RTL mutations'
+	@echo 'make report CPU=21     Verify the archived partial-stage results'
 bootstrap:
 	sh tools/bootstrap.sh
 ifneq ($(filter 15 16,$(CPU_NUMBER)),)
@@ -200,6 +203,20 @@ uvm-regress: uvm
 wave1-check wave2-check report: guard
 	$(CPU19_MAKE) check
 	python3 tools/coverage-audit.py --cpu 19 --validate-evidence
+else ifeq ($(CPU_NUMBER),21)
+.PHONY: wave1 wave2 wave1-check wave2-check system
+guard:
+	@test -s cores/cpu21/rtl.f
+CPU21_MAKE = $(MAKE) -C cores/cpu21 VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' JOBS=$(JOBS) SEED=$(SEED)
+lint test system uvm rtl-mutation wave1 wave2 regress: guard
+	$(CPU21_MAKE) $@
+unit-test boundary: guard
+	$(CPU21_MAKE) unit
+fast-regress: wave1
+uvm-regress: uvm
+wave1-check wave2-check report: guard
+	$(CPU21_MAKE) check
+	python3 tools/coverage-audit.py --cpu 21 --validate-evidence
 else ifeq ($(CPU_NUMBER),18)
 .PHONY: wave1 wave1-check wave2 wave2-check wave3 wave3-check system kernel-sweep endpoint-proof
 guard:
@@ -347,7 +364,12 @@ plan:
 	  test '$(CPU)' -ge 1 && test '$(CPU)' -le 28 || exit 2; \
 	  num=$$(echo '$(CPU)' | sed 's/^0*//'); core=$$(printf 'cpu%02d' "$$num"); cat "cores/$$core/verification.md"
 .PHONY: isolated-uvm isolated-fullcore-uvm
-ifneq ($(filter 15 16,$(CPU_NUMBER)),)
+ifeq ($(CPU_NUMBER),21)
+isolated-uvm: flat-check
+	@set -eu; d=$$(mktemp -d); trap 'rm -rf "$$d"' EXIT; \
+	  (cd cores/cpu21 && tar cf - $$(cat uvm.f) *.f *.mk Makefile verification/hierarchy.mk) | tar xf - -C "$$d"; \
+	  $(MAKE) -C "$$d" uvm VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' SEED=21 JOBS=$(JOBS)
+else ifneq ($(filter 15 16,$(CPU_NUMBER)),)
 isolated-uvm isolated-fullcore-uvm: flat-check
 	@set -eu; d=$$(mktemp -d); trap 'rm -rf "$$d"' EXIT; \
 	  (cd cores/$(CORE) && tar cf - $$(cat uvm.f) *.f *.mk Makefile $(if $(filter 15,$(CPU_NUMBER)),GNUmakefile)) | tar xf - -C "$$d"; \
@@ -364,7 +386,7 @@ flat-check:
 	python3 tools/check-flat.py
 	python3 tools/test-portability.py
 
-ifeq ($(filter 15 16 17 18 19,$(CPU_NUMBER)),)
+ifeq ($(filter 15 16 17 18 19 21,$(CPU_NUMBER)),)
 boundary hardware-boundary: guard
 	python3 tools/boundary.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)' --jobs $(JOBS) $(if $(filter hardware-boundary,$@),--hardware)
 
@@ -400,7 +422,7 @@ endif
 hardware-check: guard
 	python3 tools/rtl-hardware.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)'
 
-ifneq ($(filter 15 16 17 18 19,$(CPU_NUMBER)),)
+ifneq ($(filter 15 16 17 18 19 21,$(CPU_NUMBER)),)
 regress: hardware-check
 else
 regress: boundary hardware-check

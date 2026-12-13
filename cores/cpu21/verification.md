@@ -1,6 +1,6 @@
 # CPU21 verification plan
 
-**Status: planned requirements and scenarios. No CPU21 DUT, executable stage suite, coverage result, or proof is claimed by this document.** Inherit every applicable CPU01–CPU20 suite; a changed implementation must re-establish the same contract. Unsupported configuration features are excluded explicitly in the manifest, never silently counted as passes.
+The [Wave 1 and 2 measurements](validation.md) cover a finite controller profile, UVM and a 64-hart program. [The requirement ledger](verification/requirements.json) distinguishes the checked rows from remaining interactions. The table below keeps the complete graduation requirements, including future work. All applicable CPU01–CPU20 suites still require qualification on the integrated design.
 
 ## Environment and observation
 

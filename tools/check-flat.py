@@ -39,7 +39,7 @@ def check(n):
             require(sum(bool(re.search(rf'\bmodule\s+{top}\b', s.read_text())) for s in sources) == 1,
                     f"{path} must define {top} exactly once")
     require({'rtl', 'fast', 'uvm'} <= lists.keys(), f"Missing file lists for {base.name}")
-    if n in (15, 16, 17, 18, 19):
+    if n in (15, 16, 17, 18, 19, 21):
         # These builds use the file lists directly. Do not interpret the
         # preserved historical CPU15 reproduction archives as build inputs.
         for tier, paths in lists.items():
@@ -100,5 +100,5 @@ def check(n):
 
 
 if __name__ == '__main__':
-    for number in range(1, 20):
+    for number in (*range(1, 20), 21):
         check(number)

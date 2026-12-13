@@ -38,12 +38,21 @@ def check(n):
             top = tops[path.stem.upper()]
             require(sum(bool(re.search(rf'\bmodule\s+{top}\b', s.read_text())) for s in sources) == 1,
                     f"{path} must define {top} exactly once")
+    if n == 21:
+        for tier in ("kernel", "mesh", "policy", "stress", "mix"):
+            path = verify / "wave3" / (tier + ".f")
+            paths = [local(base, line) for line in path.read_text().splitlines()]
+            require(paths and len(set(paths)) == len(paths) and all(p.suffix == ".sv" for p in paths),
+                    f"Invalid Wave 3 inputs in {path}")
+            lists[tier] = [str(p.relative_to(ROOT)) for p in paths]
     require({'rtl', 'fast', 'uvm'} <= lists.keys(), f"Missing file lists for {base.name}")
-    if n in (15, 16, 17, 18, 19, 21):
+    if n in (15, 16, 17, 18, 19, 20, 21):
         # These builds use the file lists directly. Do not interpret the
         # preserved historical CPU15 reproduction archives as build inputs.
         for tier, paths in lists.items():
-            if paths[:len(lists['rtl'])] != lists['rtl']:
+            if n == 21 and tier == "policy":
+                require(paths[:3] == [lists['rtl'][i] for i in (0, 2, 3)], "wrong CPU21 scheduler inputs")
+            elif paths[:len(lists['rtl'])] != lists['rtl']:
                 raise SystemExit(f"{base.name} {tier} must start with the exact RTL list")
             for path in paths:
                 text = (ROOT / path).read_text()
@@ -100,5 +109,5 @@ def check(n):
 
 
 if __name__ == '__main__':
-    for number in (*range(1, 20), 21):
+    for number in range(1, 22):
         check(number)

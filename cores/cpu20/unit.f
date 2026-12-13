@@ -1,0 +1,10 @@
+rtl/cpu20_pkg.sv
+rtl/cpu20_partition.sv
+rtl/cpu20_rrip.sv
+rtl/cpu20_ship.sv
+rtl/cpu20_cache.sv
+rtl/cpu20_guard.sv
+rtl/cpu20_predict.sv
+rtl/cpu20_prefetch.sv
+rtl/cpu20_core.sv
+tb/cpu20_policy_tb.sv

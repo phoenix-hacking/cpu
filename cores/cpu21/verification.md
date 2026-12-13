@@ -1,6 +1,6 @@
 # CPU21 verification plan
 
-The [Wave 1 and 2 measurements](validation.md) cover a finite controller profile, UVM and a 64-hart program. [The requirement ledger](verification/requirements.json) distinguishes the checked rows from remaining interactions. The table below keeps the complete graduation requirements, including future work. All applicable CPU01–CPU20 suites still require qualification on the integrated design.
+The [validation record](validation.md) includes the original UVM campaign and Wave 3 tests on a coherent 64-hart mesh, a live mix of vector loads and dirty evictions, and a separate early Linux guest. The [Wave 3 runner](verification/wave3/run3.py) checks the source hashes, measured cells and independent accounting identities. [The requirement ledger](verification/requirements.json) distinguishes the checked rows from remaining interactions. The table below keeps the complete graduation requirements, including future work. Requalifying the applicable CPU01–CPU20 suites on this integration remains part of G001.
 
 ## Environment and observation
 

@@ -355,7 +355,7 @@
     {
       "id": "CPU21-V004",
       "title": "Keep demand queues busy across refresh deadlines and allowed deferral limits.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
@@ -366,20 +366,47 @@
           "kind": "coverage",
           "path": "cores/cpu21/verification/results.json",
           "detail": "Continuous, paced and idle phases run with independent refresh deadline checks. Suppressing refresh triggers DEADLINE."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/wave3/results.json",
+          "detail": "First eligible rank refresh with no open banks and all 16 banks open, plus simultaneous two-channel refresh. No postponed-debt or per-bank refresh mode exists."
         }
       ],
       "required_interactions": [
         "Idle/busy \u00d7 deferral minimum/maximum \u00d7 rank/bank mode \u00d7 refresh overlap."
       ],
-      "open": [
-        "Qualify refresh service at the extreme eligible edges with multiple active banks. This profile supports rank refresh without debt only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Idle/busy \u00d7 deferral minimum/maximum \u00d7 rank/bank mode \u00d7 refresh overlap.",
+          "required_cells": [
+            "V004.busy0.rank0.first_eligible",
+            "V004.busy0.rank1.first_eligible",
+            "V004.busy1.rank0.first_eligible",
+            "V004.busy1.rank1.first_eligible",
+            "V004.refresh.busy",
+            "V004.refresh.idle",
+            "V004.refresh.same_edge"
+          ],
+          "hit_cells": [
+            "V004.busy0.rank0.first_eligible",
+            "V004.busy0.rank1.first_eligible",
+            "V004.busy1.rank0.first_eligible",
+            "V004.busy1.rank1.first_eligible",
+            "V004.refresh.busy",
+            "V004.refresh.idle",
+            "V004.refresh.same_edge"
+          ],
+          "path": "cores/cpu21/verification/wave3/results.json"
+        }
+      ]
     },
     {
       "id": "CPU21-V005",
       "title": "Alternate reads and writes, then force long write batches with waiting reads.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
@@ -390,20 +417,49 @@
           "kind": "coverage",
           "path": "cores/cpu21/verification/results.json",
           "detail": "Command history checks direction changes, recovery and rank spacing. The sweep records drain ticks and turn counts."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/wave3/results.json",
+          "detail": "All read-rank and write-rank pairs cross four-write and sustained eight-write bursts. The oldest read reaches service at age 14 or 26 with both direction changes checked."
         }
       ],
       "required_interactions": [
         "Read-to-write/write-to-read \u00d7 batch boundary \u00d7 rank change \u00d7 oldest waiting request."
       ],
-      "open": [
-        "Cover batch transition and oldest-read combinations across both directions and rank changes, including the wait bound under each combination."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Read-to-write/write-to-read \u00d7 batch boundary \u00d7 rank change \u00d7 oldest waiting request.",
+          "required_cells": [
+            "V005.read0.write0.sustained0.both_turns",
+            "V005.read0.write0.sustained1.both_turns",
+            "V005.read0.write1.sustained0.both_turns",
+            "V005.read0.write1.sustained1.both_turns",
+            "V005.read1.write0.sustained0.both_turns",
+            "V005.read1.write0.sustained1.both_turns",
+            "V005.read1.write1.sustained0.both_turns",
+            "V005.read1.write1.sustained1.both_turns"
+          ],
+          "hit_cells": [
+            "V005.read0.write0.sustained0.both_turns",
+            "V005.read0.write0.sustained1.both_turns",
+            "V005.read0.write1.sustained0.both_turns",
+            "V005.read0.write1.sustained1.both_turns",
+            "V005.read1.write0.sustained0.both_turns",
+            "V005.read1.write0.sustained1.both_turns",
+            "V005.read1.write1.sustained0.both_turns",
+            "V005.read1.write1.sustained1.both_turns"
+          ],
+          "path": "cores/cpu21/verification/wave3/results.json"
+        }
+      ]
     },
     {
       "id": "CPU21-V006",
       "title": "Fill all request/response queues and reorder completions across channels.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
@@ -414,20 +470,41 @@
           "kind": "coverage",
           "path": "cores/cpu21/verification/results.json",
           "detail": "Every edge reconciles accepted, completed and live counts. The traffic suite checks pressure, duplicate refusal and parallel transfers."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/wave3/results.json",
+          "detail": "128 full-to-empty cycles with and without byte-range dependencies. Both channels finish aligned requests on a common edge at full occupancy. Responses subsequently retire through one port."
         }
       ],
       "required_interactions": [
         "Queue full/empty \u00d7 same-address dependency \u00d7 channels completing simultaneously."
       ],
-      "open": [
-        "Cross saturation, same-address ordering and paired channel completions. The controller currently shares a single response port."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Queue full/empty \u00d7 same-address dependency \u00d7 channels completing simultaneously.",
+          "required_cells": [
+            "V006.dependent0.full_drain",
+            "V006.dependent0.paired_final",
+            "V006.dependent1.full_drain",
+            "V006.dependent1.paired_final"
+          ],
+          "hit_cells": [
+            "V006.dependent0.full_drain",
+            "V006.dependent0.paired_final",
+            "V006.dependent1.full_drain",
+            "V006.dependent1.paired_final"
+          ],
+          "path": "cores/cpu21/verification/wave3/results.json"
+        }
+      ]
     },
     {
       "id": "CPU21-V007",
       "title": "Send sustained row hits competing with an old row-miss request.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
@@ -438,20 +515,65 @@
           "kind": "coverage",
           "path": "cores/cpu21/verification/results.json",
           "detail": "The isolated old conflict has a 60-tick limit. Removing intervention trips the directed checker."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/wave3/results.json",
+          "detail": "Two ranks, four equally weighted domain IDs and both refresh conditions. Eight younger hits precede the age override. Ages 23, 24 and 25 are checked and the oldest read issues by age 46."
         }
       ],
       "required_interactions": [
         "Row-hit pressure \u00d7 age threshold \u00b11 \u00d7 refresh pressure \u00d7 QoS class."
       ],
-      "open": [
-        "Measure eligible opportunities around the 24-tick threshold under refresh interference and each QoS class. The directed bound covers one pattern."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Row-hit pressure \u00d7 age threshold \u00b11 \u00d7 refresh pressure \u00d7 QoS class.",
+          "required_cells": [
+            "V007.domain0.pressure0.rank0.ages23_24_25",
+            "V007.domain0.pressure0.rank1.ages23_24_25",
+            "V007.domain0.pressure1.rank0.ages23_24_25",
+            "V007.domain0.pressure1.rank1.ages23_24_25",
+            "V007.domain1.pressure0.rank0.ages23_24_25",
+            "V007.domain1.pressure0.rank1.ages23_24_25",
+            "V007.domain1.pressure1.rank0.ages23_24_25",
+            "V007.domain1.pressure1.rank1.ages23_24_25",
+            "V007.domain2.pressure0.rank0.ages23_24_25",
+            "V007.domain2.pressure0.rank1.ages23_24_25",
+            "V007.domain2.pressure1.rank0.ages23_24_25",
+            "V007.domain2.pressure1.rank1.ages23_24_25",
+            "V007.domain3.pressure0.rank0.ages23_24_25",
+            "V007.domain3.pressure0.rank1.ages23_24_25",
+            "V007.domain3.pressure1.rank0.ages23_24_25",
+            "V007.domain3.pressure1.rank1.ages23_24_25"
+          ],
+          "hit_cells": [
+            "V007.domain0.pressure0.rank0.ages23_24_25",
+            "V007.domain0.pressure0.rank1.ages23_24_25",
+            "V007.domain0.pressure1.rank0.ages23_24_25",
+            "V007.domain0.pressure1.rank1.ages23_24_25",
+            "V007.domain1.pressure0.rank0.ages23_24_25",
+            "V007.domain1.pressure0.rank1.ages23_24_25",
+            "V007.domain1.pressure1.rank0.ages23_24_25",
+            "V007.domain1.pressure1.rank1.ages23_24_25",
+            "V007.domain2.pressure0.rank0.ages23_24_25",
+            "V007.domain2.pressure0.rank1.ages23_24_25",
+            "V007.domain2.pressure1.rank0.ages23_24_25",
+            "V007.domain2.pressure1.rank1.ages23_24_25",
+            "V007.domain3.pressure0.rank0.ages23_24_25",
+            "V007.domain3.pressure0.rank1.ages23_24_25",
+            "V007.domain3.pressure1.rank0.ages23_24_25",
+            "V007.domain3.pressure1.rank1.ages23_24_25"
+          ],
+          "path": "cores/cpu21/verification/wave3/results.json"
+        }
+      ]
     },
     {
       "id": "CPU21-V008",
       "title": "Mix partial writes, merged reads, and split bursts to overlapping addresses.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
@@ -462,20 +584,65 @@
           "kind": "coverage",
           "path": "cores/cpu21/verification/results.json",
           "detail": "The independent byte scoreboard checks masks, overlapping transactions, address reconstruction and fragment progress."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/wave3/results.json",
+          "detail": "Every 16-bit byte mask at each of 16 starting offsets. Three reads check the exact range and both aligned neighbors. The queue orders overlaps without merging and checks one terminal response per request."
         }
       ],
       "required_interactions": [
         "Every byte-enable class \u00d7 overlap offset \u00d7 burst crossing \u00d7 read-after-write."
       ],
-      "open": [
-        "Close the full byte-mask and overlap cross. Record the scope of the no-merge implementation against the original merged-read case."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Every byte-enable class \u00d7 overlap offset \u00d7 burst crossing \u00d7 read-after-write.",
+          "required_cells": [
+            "V008.start0.exact_and_aligned_neighbors",
+            "V008.start1.exact_and_aligned_neighbors",
+            "V008.start10.exact_and_aligned_neighbors",
+            "V008.start11.exact_and_aligned_neighbors",
+            "V008.start12.exact_and_aligned_neighbors",
+            "V008.start13.exact_and_aligned_neighbors",
+            "V008.start14.exact_and_aligned_neighbors",
+            "V008.start15.exact_and_aligned_neighbors",
+            "V008.start2.exact_and_aligned_neighbors",
+            "V008.start3.exact_and_aligned_neighbors",
+            "V008.start4.exact_and_aligned_neighbors",
+            "V008.start5.exact_and_aligned_neighbors",
+            "V008.start6.exact_and_aligned_neighbors",
+            "V008.start7.exact_and_aligned_neighbors",
+            "V008.start8.exact_and_aligned_neighbors",
+            "V008.start9.exact_and_aligned_neighbors"
+          ],
+          "hit_cells": [
+            "V008.start0.exact_and_aligned_neighbors",
+            "V008.start1.exact_and_aligned_neighbors",
+            "V008.start10.exact_and_aligned_neighbors",
+            "V008.start11.exact_and_aligned_neighbors",
+            "V008.start12.exact_and_aligned_neighbors",
+            "V008.start13.exact_and_aligned_neighbors",
+            "V008.start14.exact_and_aligned_neighbors",
+            "V008.start15.exact_and_aligned_neighbors",
+            "V008.start2.exact_and_aligned_neighbors",
+            "V008.start3.exact_and_aligned_neighbors",
+            "V008.start4.exact_and_aligned_neighbors",
+            "V008.start5.exact_and_aligned_neighbors",
+            "V008.start6.exact_and_aligned_neighbors",
+            "V008.start7.exact_and_aligned_neighbors",
+            "V008.start8.exact_and_aligned_neighbors",
+            "V008.start9.exact_and_aligned_neighbors"
+          ],
+          "path": "cores/cpu21/verification/wave3/results.json"
+        }
+      ]
     },
     {
       "id": "CPU21-V009",
       "title": "Reset during activation, burst transfer, refresh, and response backpressure.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
@@ -486,20 +653,65 @@
           "kind": "coverage",
           "path": "cores/cpu21/verification/results.json",
           "detail": "Each run drains through four restart points and rejects a write from an obsolete epoch."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/wave3/results.json",
+          "detail": "Each live restart phase crosses acknowledged or outstanding writes, a held response, an obsolete-epoch write, retained warm data and a fresh cold image after drain."
         }
       ],
       "required_interactions": [
         "Each controller phase \u00d7 acknowledged/unacknowledged write \u00d7 retained/reinitialized memory."
       ],
-      "open": [
-        "Cross all phases with acknowledged and outstanding writes and explicitly test retained versus cold-initialized contents."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Each controller phase \u00d7 acknowledged/unacknowledged write \u00d7 retained/reinitialized memory.",
+          "required_cells": [
+            "V009.phase0.ack0.cleared",
+            "V009.phase0.ack0.retained",
+            "V009.phase0.ack1.cleared",
+            "V009.phase0.ack1.retained",
+            "V009.phase1.ack0.cleared",
+            "V009.phase1.ack0.retained",
+            "V009.phase1.ack1.cleared",
+            "V009.phase1.ack1.retained",
+            "V009.phase2.ack0.cleared",
+            "V009.phase2.ack0.retained",
+            "V009.phase2.ack1.cleared",
+            "V009.phase2.ack1.retained",
+            "V009.phase3.ack0.cleared",
+            "V009.phase3.ack0.retained",
+            "V009.phase3.ack1.cleared",
+            "V009.phase3.ack1.retained"
+          ],
+          "hit_cells": [
+            "V009.phase0.ack0.cleared",
+            "V009.phase0.ack0.retained",
+            "V009.phase0.ack1.cleared",
+            "V009.phase0.ack1.retained",
+            "V009.phase1.ack0.cleared",
+            "V009.phase1.ack0.retained",
+            "V009.phase1.ack1.cleared",
+            "V009.phase1.ack1.retained",
+            "V009.phase2.ack0.cleared",
+            "V009.phase2.ack0.retained",
+            "V009.phase2.ack1.cleared",
+            "V009.phase2.ack1.retained",
+            "V009.phase3.ack0.cleared",
+            "V009.phase3.ack0.retained",
+            "V009.phase3.ack1.cleared",
+            "V009.phase3.ack1.retained"
+          ],
+          "path": "cores/cpu21/verification/wave3/results.json"
+        }
+      ]
     },
     {
       "id": "CPU21-V010",
       "title": "Load valid and deliberately inconsistent timing/geometry configurations.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
@@ -510,20 +722,35 @@
           "kind": "coverage",
           "path": "cores/cpu21/verification/results.json",
           "detail": "Six invalid input profiles must refuse admission before the valid profile runs."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/wave3/results.json",
+          "detail": "Symbolic reset sampling of all 25 configuration pins, with arbitrary pins on the following edge. Fixed unsigned controller ticks and geometry exclude external unit conversion. Unsupported encodings must refuse traffic."
         }
       ],
       "required_interactions": [
         "Timing unit conversion \u00d7 minimum/maximum geometry \u00d7 illegal negative or inconsistent parameter."
       ],
-      "open": [
-        "Justify the excluded timing-unit conversions and geometry variants, and check every exposed configuration field."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Timing unit conversion \u00d7 minimum/maximum geometry \u00d7 illegal negative or inconsistent parameter.",
+          "required_cells": [
+            "V010.symbolic_reset_pins"
+          ],
+          "hit_cells": [
+            "V010.symbolic_reset_pins"
+          ],
+          "path": "cores/cpu21/verification/wave3/results.json"
+        }
+      ]
     },
     {
       "id": "CPU21-V011",
       "title": "Combine vector streams with random scalar reads and coherence writebacks.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
@@ -534,15 +761,44 @@
           "kind": "coverage",
           "path": "cores/cpu21/verification/results.json",
           "detail": "Matched experiments record four classes, two loads, page policies, channel counts, useful bytes and latency distributions."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/wave3/results.json",
+          "detail": "Eight combinations of one or two channels, open or closed pages, and measured light or saturated load. A live vector unit, a coherent home with dirty recalls and evictions, and 14 random scalar ports share the arbiter."
         }
       ],
       "required_interactions": [
         "Traffic mix \u00d7 channel count \u00d7 open/closed page \u00d7 below/near saturation."
       ],
-      "open": [
-        "Calibrate offered loads to establish saturation regimes for each mode and repeat with actual vector and coherent writeback sources."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Traffic mix \u00d7 channel count \u00d7 open/closed page \u00d7 below/near saturation.",
+          "required_cells": [
+            "V011.channels1.closed0.paced0",
+            "V011.channels1.closed0.paced1",
+            "V011.channels1.closed1.paced0",
+            "V011.channels1.closed1.paced1",
+            "V011.channels2.closed0.paced0",
+            "V011.channels2.closed0.paced1",
+            "V011.channels2.closed1.paced0",
+            "V011.channels2.closed1.paced1"
+          ],
+          "hit_cells": [
+            "V011.channels1.closed0.paced0",
+            "V011.channels1.closed0.paced1",
+            "V011.channels1.closed1.paced0",
+            "V011.channels1.closed1.paced1",
+            "V011.channels2.closed0.paced0",
+            "V011.channels2.closed0.paced1",
+            "V011.channels2.closed1.paced0",
+            "V011.channels2.closed1.paced1"
+          ],
+          "path": "cores/cpu21/verification/wave3/results.json"
+        }
+      ]
     },
     {
       "id": "CPU21-V012",
@@ -602,11 +858,18 @@
           "kind": "coverage",
           "path": "cores/cpu21/verification/results.json",
           "detail": "Four 64-hart uncached processor configurations pass the peer handoff program."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu21/verification/wave3/results.json",
+          "detail": "Four 64-hart coherent runs through local CPU19/20 derivatives, symbolic guard transitions, bounded recovery checks and two single-hart instrumented Linux supervisor entries."
         }
       ],
       "required_interactions": [],
       "open": [
-        "Integrate the CPU19 mesh and CPU20 hierarchy. Re-establish inherited suites, formal bank-state and platform obligations, and run a kernel-only workload."
+        "Requalify applicable inherited suites on the integrated machine, including recovery, translation, cache and network behavior beyond the tested page.",
+        "Extend the coherent address space and kernel path for multi-hart privileged workloads. The early guest currently uses a separate one-hart bridge.",
+        "Complete the remaining assessment gates and broader platform proof obligations. The transition and finite recovery results do not establish unbounded system progress."
       ],
       "inapplicability_reason": null
     }

@@ -1,6 +1,6 @@
 # CPU21 — Multichannel DRAM processor
 
-**Waves 1 and 2 passed for the standalone controller and uncached processor profile.** CPU21 schedules two channels of abstract DRAM and runs a cross-tile RISC-V program on 32 SMT2 tiles. The coherent CPU19/20 path and graduation remain open.
+**CPU21 runs a coherent 64-hart RISC-V program through two modeled DRAM channels.** The Wave 3 integration connects a 4 × 8 mesh and 16 write-back homes to the controller. A separate one-hart test reaches Linux 6.12.60 kernel entry and checks supervisor vector stores in DRAM. All 12 stage scenarios have finite checks. Inherited qualification and graduation remain open.
 
 Start with the [operating contract](contract.md), [wave plan](wave-plan.md), [measured results](validation.md) and [policy comparison](verification/measurements.csv). The original lesson follows.
 
@@ -9,9 +9,10 @@ make bootstrap
 make wave1 CPU=21
 make wave2 CPU=21
 make report CPU=21
+make wave3 CPU=21 GUEST=/absolute/path/to/guest/build
 ```
 
-The commands above run at the repository root. To work from a detached copy of this folder, provide Verilator 5.054 on PATH and set UVM_HOME to the Accellera UVM 2020.3.2 installation. Run `make test`, `make unit`, `make system`, `make uvm` or `make wave2`. Use `make check` to verify the archived results with Python alone.
+The commands above run at the repository root. The final command needs the [pinned kernel inputs and proof tools](validation.md). To work from a detached copy of this folder, provide Verilator 5.054 on PATH and set UVM_HOME to the Accellera UVM 2020.3.2 installation. Run `make test`, `make unit`, `make system`, `make uvm` or `make wave2`. Use `make check` for the first two archives and `make -f verification/wave3/Makefile wave3-check` for the integration archive with Python alone.
 
 ## Why a memory request becomes several commands
 

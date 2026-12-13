@@ -42,7 +42,7 @@ help:
 	@echo 'make hardware-boundary CPU=14   Exercise synthesis-defined RTL with randomized initialization'
 	@echo 'make csr-mutation CPU=5  Reproduce three interrupt defects in a disposable RTL copy'
 	@echo 'make boundary CPU=6    Check architectural edge cases for one stage'
-	@echo 'make flat-check        Check standalone build inputs for CPU1 through CPU19 and CPU21'
+	@echo 'make flat-check        Check standalone build inputs for CPU1 through CPU21'
 	@echo 'make regress-all        Run CPU1 through CPU14 regressions sequentially'
 	@echo 'make unit-test CPU=3    Exhaustive C decode, iterative M and cache ownership tests'
 	@echo 'make soc-test CPU=4     Execute protected MCU firmware against the SoC'
@@ -78,6 +78,9 @@ help:
 	@echo 'make qualification CPU=13  Execute and bind the complete finite CPU13 contract'
 	@echo 'make qualification CPU=14  Execute and bind every declared CPU14 qualification gate'
 	@echo 'make graduation CPU=14  Revalidate archived CPU14 evidence without installed simulation tools'
+	@echo 'make wave1 CPU=20      Check RRIP, signature training, quotas, dirty data and bank UVM'
+	@echo 'make wave2 CPU=20      Add prefetch checks, paired 32-hart runs and five RTL mutations'
+	@echo 'make report CPU=20     Verify CPU20 measurements and open translation requirements'
 	@echo 'make wave1 CPU=19      Check mesh routing, framing, endpoint errors and UVM'
 	@echo 'make wave2 CPU=19      Add credit stress, arbitration, mutations and 32-hart traffic'
 	@echo 'make report CPU=19     Reconstruct the archived mesh coverage and check outstanding gates'
@@ -94,6 +97,8 @@ help:
 	@echo 'CPU15 and CPU16 have partial standalone suites. Use make regress CPU=N.'
 	@echo 'make wave1 CPU=21      Check DRAM mappings, command boundaries and split transfers'
 	@echo 'make wave2 CPU=21      Add queue stress, 64-hart execution, UVM and RTL mutations'
+	@echo 'make wave3 CPU=21      Run the coherent mesh, live traffic, proofs and early Linux gate (set GUEST)'
+	@echo 'make wave3-check CPU=21  Check archived CPU21 evidence without rebuilding'
 	@echo 'make report CPU=21     Verify the archived partial-stage results'
 bootstrap:
 	sh tools/bootstrap.sh
@@ -191,6 +196,18 @@ cpu16-configuration-report:
 boundary:
 	$(STAGE_MAKE) matrix
 endif
+else ifeq ($(CPU_NUMBER),20)
+.PHONY: wave1 wave2 wave1-check wave2-check system
+guard:
+	@test -s cores/cpu20/rtl.f
+CPU20_MAKE = $(MAKE) -C cores/cpu20 VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' JOBS=$(JOBS)
+lint test system uvm unit-test rtl-mutation wave1 wave2 regress: guard
+	$(CPU20_MAKE) $@ SEED=$(if $(filter file,$(origin SEED)),20,$(SEED))
+fast-regress: test
+uvm-regress: uvm
+wave1-check wave2-check report: guard
+	$(CPU20_MAKE) check
+	python3 tools/coverage-audit.py --cpu 20 --validate-evidence
 else ifeq ($(CPU_NUMBER),19)
 .PHONY: wave1 wave2 wave1-check wave2-check system
 guard:
@@ -204,7 +221,7 @@ wave1-check wave2-check report: guard
 	$(CPU19_MAKE) check
 	python3 tools/coverage-audit.py --cpu 19 --validate-evidence
 else ifeq ($(CPU_NUMBER),21)
-.PHONY: wave1 wave2 wave1-check wave2-check system
+.PHONY: wave3 wave3-check wave1 wave2 wave1-check wave2-check system
 guard:
 	@test -s cores/cpu21/rtl.f
 CPU21_MAKE = $(MAKE) -C cores/cpu21 VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' JOBS=$(JOBS) SEED=$(SEED)
@@ -214,8 +231,12 @@ unit-test boundary: guard
 	$(CPU21_MAKE) unit
 fast-regress: wave1
 uvm-regress: uvm
-wave1-check wave2-check report: guard
+wave3: guard
+	$(CPU21_MAKE) -f verification/wave3/Makefile wave3 $(if $(GUEST),GUEST="$(abspath $(GUEST))")
+wave1-check wave2-check: guard
 	$(CPU21_MAKE) check
+wave3-check report: wave2-check
+	$(CPU21_MAKE) -f verification/wave3/Makefile wave3-check
 	python3 tools/coverage-audit.py --cpu 21 --validate-evidence
 else ifeq ($(CPU_NUMBER),18)
 .PHONY: wave1 wave1-check wave2 wave2-check wave3 wave3-check system kernel-sweep endpoint-proof
@@ -386,7 +407,7 @@ flat-check:
 	python3 tools/check-flat.py
 	python3 tools/test-portability.py
 
-ifeq ($(filter 15 16 17 18 19 21,$(CPU_NUMBER)),)
+ifeq ($(filter 15 16 17 18 19 20 21,$(CPU_NUMBER)),)
 boundary hardware-boundary: guard
 	python3 tools/boundary.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)' --jobs $(JOBS) $(if $(filter hardware-boundary,$@),--hardware)
 
@@ -422,7 +443,7 @@ endif
 hardware-check: guard
 	python3 tools/rtl-hardware.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)'
 
-ifneq ($(filter 15 16 17 18 19 21,$(CPU_NUMBER)),)
+ifneq ($(filter 15 16 17 18 19 20 21,$(CPU_NUMBER)),)
 regress: hardware-check
 else
 regress: boundary hardware-check

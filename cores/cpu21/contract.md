@@ -1,10 +1,10 @@
 # CPU21 controller and processor contract
 
-## Two executable tops
+## Controller and execution profiles
 
 [The controller](rtl/cpu21_core.sv) accepts one decoupled byte request and returns one decoupled completion. [The system](rtl/cpu21_system.sv) connects the same controller to 32 local SMT2 processors. Both run on one rising-edge clock. The physical interface is an abstract, always-accepting command bus per enabled channel. The testbench models devices. There is no electrical PHY, external memory clock, EDAC, device discovery, or timing claim about a commercial part.
 
-The processor sources come from the published CPU18 tile at revision `381fe56`. CPU21 carries its own copies and widens the tile selector from three to five bits through the `mhartid` CSR. Each hart number is twice its tile number plus the thread bit. [The system list](system.f) has no other stage dependencies. CPU19 mesh and CPU20 adaptive cache integration, inherited workloads and the kernel gate are still open.
+The processor sources come from the published CPU18 tile at revision `381fe56`. CPU21 carries its own copies and widens the tile selector from three to five bits through the `mhartid` CSR. Each hart number is twice its tile number plus the thread bit. [The system list](system.f) has no other stage dependencies. The coherent and Linux profiles below use [separate local source lists](verification/wave3/Makefile). Each build stays inside CPU21.
 
 ## Request and completion
 
@@ -22,7 +22,7 @@ A pairwise age matrix orders live entries without wrapping ticket comparisons. O
 
 ## Geometry and configuration
 
-Cold reset samples the configuration. The supported profile requires `trcd=4`, `interval=128` and `banks=8`. Hashing requires both channels. Inconsistent profiles raise `cfg_error_o` and prevent admission and command issue. Changing pins after reset has no effect. Select four or eight shared queue entries, one or two channels, open or closed page, and optional bounded-age arbitration.
+Cold reset samples the configuration. The supported profile requires `trcd=4`, `interval=128` and `banks=8`. Hashing requires both channels. Inconsistent profiles raise `cfg_error_o` and prevent admission and command issue. Changing pins after reset has no effect. Inputs are unsigned counts of controller ticks. There is no external time-unit conversion, SPD configuration or programmable rank geometry. Of the 25 exposed bits, three valid mapping choices and eight independent policy settings yield 24 valid encodings. The all-ones timing encodings are unsupported. Select four or eight shared queue entries, one or two channels, open or closed page, and optional bounded-age arbitration.
 
 For the 24-bit byte offset A, the [address mapper](rtl/cpu21_addr_map.sv) uses the following fields. Each channel has two ranks. Each rank has eight banks in two groups selected by bank parity.
 
@@ -51,12 +51,24 @@ All values below are minimum rising-edge separations except the maximum refresh 
 
 The [timing guard](rtl/cpu21_timing_guard.sv) tracks independent bank and group timers and an 11-edge ACT history. At 96 elapsed ticks, a rank stops accepting demand commands. The [scheduler](rtl/cpu21_cmd_sched.sv) precharges eligible banks, observes tRP and refreshes the rank. Refresh has priority over page closure and normal demand. Both ranks may be due together. No debt or deferral past the maximum is permitted. The 32-tick lead covers up to eight remaining ACT recovery ticks, sixteen precharges, four ticks of precharge recovery and two refresh commands. Service of other eligible ranks can continue while waiting.
 
-A normal decision favors a ready column command, then the preferred direction, then the oldest request. Three visible writes start write preference. Four consecutive writes withdraw the preference when reads compete. This is a preference limit, not a hard limit on consecutive writes if no read is ready. A row with waiting hits is protected until the oldest visible request on that channel ages to 24 ticks. With intervention enabled, it then owns demand issue through its next beat. It can precharge a conflicting row even with hits queued. This deliberately conservative choice can waste opportunities in other banks. The comparison profile disables that override. The directed conflict test requires a read within 60 ticks of acceptance in its isolated pattern. The 2,048-tick watchdog in the traffic suite assumes the tested response stalls and continued clocking. Neither figure is a universal service bound.
+A normal decision favors a ready column command, then the preferred direction, then the oldest request. Three visible writes start write preference. Four consecutive writes withdraw the preference when reads compete. This is a preference limit, not a hard limit on consecutive writes if no read is ready. A row with waiting hits is protected until the oldest visible request on that channel ages to 24 ticks. With intervention enabled, it then owns demand issue through its next beat. It can precharge a conflicting row even with hits queued. This deliberately conservative choice can waste opportunities in other banks. The comparison profile disables that override. All four domain values receive the same policy and age threshold. They preserve request identity and carry no priority weights. The directed conflict test requires a read within 60 ticks of acceptance in its isolated pattern. The 2,048-tick watchdog in the traffic suite assumes the tested response stalls and continued clocking. Neither figure is a universal service bound.
 
 ## Reset and ownership
 
 Cold reset initializes a fresh experiment with empty queues, epoch zero and zeroed model memory. It is legal only at initialization or between drained trials. A live restart uses `restart_i && restart_ready_o`. Admission stops on that edge. Accepted work drains, including stalled responses. The controller preserves device contents, open rows and refresh timers, increments the epoch and pulses `restarted_o`. It refuses restart at epoch 65535. No old-epoch request can write after the rotation. Consumers must keep accepting outstanding responses.
 
-## Processor profile
+## Uncached processor profile
 
 The system has one registered request and return reservation per tile, round-robin arbitration with a held choice under backpressure, and a full saved internal owner per tile. The controller key carries the physical hart and low 24 ticket bits. At most one live ticket per tile and synchronous on-chip returns allow the bridge to restore the full local owner. No delayed external packets are admitted. A mismatch raises a fault. Instruction fetches read the supplied ROM. Data reads and writes use eight-byte aligned words and lane strobes. Unsupported operations receive errors. Writes broadcast a replay snoop at admission. The path is uncached and excludes AMOs, LR/SC, independently reset tiles, live processor restart and cache-coherence qualification.
+
+## Coherent processor profile
+
+[The mesh top](rtl/mesh/cpu21_mesh_system.sv) combines CPU21 processors with local adaptations of the CPU19 transport and CPU20 homes from revision `1a9a919`. The grid has four columns and eight rows, five-bit source IDs, four traffic classes and a 32-bit sharer vector per directory entry. Every tile can request service. Nodes 0 through 15 own the 16 interleaved home banks. The 4 KiB page at `0x80001000` has 256 lines of 16 bytes. Bits 7 through 4 select the home, bits 11 through 8 select its tag. Instruction fetches use the 4 KiB ROM at `0x80000000`. Data operations support ordinary reads and writes and the exercised aligned 64-bit atomic add.
+
+The directory serializes a transaction through its grant receipt. A store updates the home mirror and grants the requester a dirty copy. An ownership change checks returned dirty bytes against the mirror. The 16 directory entries at a home persist independently of its four resident data ways. On replacement, [the bank](rtl/mesh/cpu21_mesh_bank.sv) holds the selected victim stable, waits for a dirty writeback to complete, reads the requested line, then installs it. A demand waits through any speculative transaction already in flight. Both prefetches and demand misses reach the same controller. Valid dirty data may remain resident when quiescent.
+
+[The arbiter](rtl/mesh/cpu21_mesh_arb.sv) holds its choice across backpressure. Each home reserves one outstanding return. At this interface the hart field identifies the home, the domain identifies demand fill, prefetch fill or writeback, and the remaining ticket bits identify the transaction. The processor owner remains in the requester bridge. Epoch zero and a finite run before ticket exhaustion are required. No live mesh restart, link retraining or wraparound recovery is claimed. The baseline disables the predictors, SHiP and way partitioning together. The adaptive profile enables all three, so the comparison measures a joint policy change.
+
+## Kernel entry profile
+
+[The boot bridge](rtl/cpu21_boot_bridge.sv) connects one active hart to the controller with a 16 MiB data image and a separate immutable instruction image. It serializes reads, writes and atomic adds. It holds exclusive access during the two transactions of an add. That assumption requires one master. The binary is the existing instrumented 16-hart guest used for early entry. Only the boot hart runs in this test. The stop condition checks arrival in the supervisor probe, before its wait for the other harts. The coherent page above cannot host this guest. The test does not cover secondary startup, the scheduler, userspace or full Linux boot.

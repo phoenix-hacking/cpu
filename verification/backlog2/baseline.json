@@ -1,0 +1,1764 @@
+{
+  "baseline_commit": "4790e0c19ef02f79e20de240bcedcbd4bb2b96d8",
+  "open": 178,
+  "schema_version": 1,
+  "stages": {
+    "1": {
+      "ledger_sha256": "4df5802e0a44b2d22eacf8ab10e9af1c823dda145c9ef814816216cfcfe47d2a",
+      "requirements": [
+        {
+          "id": "CPU01-V001",
+          "required_interactions": [
+            "Opcode \u00d7 operand-sign class \u00d7 destination-zero; shift kind \u00d7 boundary amount."
+          ],
+          "status": "open",
+          "title": "Generate every register/immediate ALU class with zero, all ones, signed extrema, carry/borrow, and shift amounts 0/1/31. Results wrap at XLEN with correct signed comparisons."
+        },
+        {
+          "id": "CPU01-V002",
+          "required_interactions": [
+            "Format \u00d7 sign \u00d7 bit-boundary pattern; PC carry/no-carry."
+          ],
+          "status": "open",
+          "title": "Exercise LUI/AUIPC and every immediate format with top/bottom encoded bits, negative offsets, and PC carries."
+        },
+        {
+          "id": "CPU01-V003",
+          "required_interactions": [
+            "Branch kind \u00d7 outcome \u00d7 signed/unsigned disagreement."
+          ],
+          "status": "open",
+          "title": "Generate every branch condition with equal, adjacent, signed-extreme, and unsigned-extreme operands; alternate taken/untaken."
+        },
+        {
+          "id": "CPU01-V004",
+          "required_interactions": [
+            "Jump kind \u00d7 destination alias \u00d7 target alignment \u00d7 trap."
+          ],
+          "status": "checked",
+          "title": "JAL/JALR with `rd=0`, `rd=rs1`, negative offsets, and odd computed targets. Include unsupported target alignment."
+        },
+        {
+          "id": "CPU01-V005",
+          "required_interactions": [
+            "Width \u00d7 signedness \u00d7 lane \u00d7 extension class."
+          ],
+          "status": "checked",
+          "title": "Load every width/sign at every legal byte offset; initialize distinguishable bytes including `0x80` and `0xff`."
+        },
+        {
+          "id": "CPU01-V006",
+          "required_interactions": [
+            "Width \u00d7 lane \u00d7 strobe mask \u00d7 subsequent load width."
+          ],
+          "status": "checked",
+          "title": "Store byte/half/word into patterned memory and reload surrounding bytes; vary data and address aliases."
+        },
+        {
+          "id": "CPU01-V007",
+          "required_interactions": [
+            "Instruction class \u00d7 zero role \u00d7 access success/error."
+          ],
+          "status": "checked",
+          "title": "Use `x0` as all source/destination roles, including loads into `x0` from erroring addresses."
+        },
+        {
+          "id": "CPU01-V008",
+          "required_interactions": [
+            "Illegal field \u00d7 instruction class \u00d7 preceding successful class; ECALL/EBREAK separately."
+          ],
+          "status": "checked",
+          "title": "Inject reserved opcode/function fields and unsupported extension instructions, plus ECALL/EBREAK."
+        },
+        {
+          "id": "CPU01-V009",
+          "required_interactions": [
+            "Fetch/data \u00d7 read/write \u00d7 accept-delay bin \u00d7 response-delay bin."
+          ],
+          "status": "open",
+          "title": "Independently stall request acceptance and responses, including long accepted-store waits and immediate completion."
+        },
+        {
+          "id": "CPU01-V010",
+          "required_interactions": [
+            "Fault kind \u00d7 width \u00d7 PC/address boundary \u00d7 latency."
+          ],
+          "status": "open",
+          "title": "Inject fetch/load/store access errors and configured misalignment faults at each supported width."
+        },
+        {
+          "id": "CPU01-V011",
+          "required_interactions": [
+            "Fence predecessor/successor classes \u00d7 outstanding transaction state."
+          ],
+          "status": "checked",
+          "title": "Place FENCE between memory operations and exercise benign base-ISA encodings whose ordering effect is trivial in a one-in-flight core."
+        },
+        {
+          "id": "CPU01-V012",
+          "required_interactions": [
+            "Controller phase \u00d7 transaction accepted/pending \u00d7 response coincidence \u00d7 reset duration."
+          ],
+          "status": "checked",
+          "title": "Assert/deassert reset in every controller phase, before/at/after handshake; return an old response afterward where the interface allows it."
+        },
+        {
+          "id": "CPU01-G001",
+          "required_interactions": [
+            "Document the implemented ISA, reset/fault policy, ownership, and unsupported features before claiming compatibility."
+          ],
+          "status": "checked",
+          "title": "Supported ISA, platform and configuration contract"
+        },
+        {
+          "id": "CPU01-G002",
+          "required_interactions": [
+            "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
+          ],
+          "status": "open",
+          "title": "Inherited and stage executable regressions"
+        },
+        {
+          "id": "CPU01-G003",
+          "required_interactions": [
+            "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
+          ],
+          "status": "checked",
+          "title": "Required checker-negative experiments"
+        },
+        {
+          "id": "CPU01-G004",
+          "required_interactions": [
+            "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
+          ],
+          "status": "open",
+          "title": "Mandatory scenario and interaction closure"
+        },
+        {
+          "id": "CPU01-G005",
+          "required_interactions": [
+            "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+          ],
+          "status": "open",
+          "title": "Reproduce failure and repair"
+        },
+        {
+          "id": "CPU01-G006",
+          "required_interactions": [
+            "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+          ],
+          "status": "open",
+          "title": "Controlled mechanism and resource-limit experiment"
+        },
+        {
+          "id": "CPU01-G007",
+          "required_interactions": [
+            "## Closure and adversarial method\n\nBias random generation toward dependencies, small aliasing address pools, boundary values, and repeated accesses. Uniform random addresses rarely test byte overlap. Pair every semantic scenario with multiple memory delays and with reset at a meaningful transaction boundary. Do not invent reset cancellation: if memory reset cancels requests, reset both endpoints; if it does not, quarantine/drain responses as specified.\n\nUse reduced formal proofs for request ownership, `x0`, legal controller transitions, and no duplicate retirement. State assumptions about memory response uniqueness and fairness; cover the antecedent of each implication to detect vacuous proofs. Seed and opcode coverage alone do not establish ISA coverage.\n\nThe graduation gate is all mandatory scenario bins exercised, zero unexplained model/protocol mismatches, reviewed unsupported encodings/EEI behavior, and reproducible evidence under the [common assessment](../../docs/assessment.md). Include deliberate checker-negative experiments such as a corrupted load result and a duplicated retirement, and show that they fail. Full architecture compliance requires the complete supported-opcode matrix, not merely a successful sample program. Architectural authority and project-source context are linked from [sources](../../docs/sources.md)."
+          ],
+          "status": "open",
+          "title": "Stage-specific graduation and adversarial obligations"
+        },
+        {
+          "id": "CPU01-G008",
+          "required_interactions": [
+            "Use reduced formal proofs for request ownership, `x0`, legal controller transitions, and no duplicate retirement. State assumptions about memory response uniqueness and fairness; cover the antecedent of each implication to detect vacuous proofs. Seed and opcode coverage alone do not establish ISA coverage."
+          ],
+          "status": "open",
+          "title": "Reduced formal safety, nonvacuity and progress qualification"
+        }
+      ]
+    },
+    "10": {
+      "ledger_sha256": "059d4f300c6af950a9098643f77ba79f2a94d95410118b2c0d142b9ff17d2f68",
+      "requirements": [
+        {
+          "id": "CPU10-V001",
+          "required_interactions": [
+            "Mapping depth \u00d7 consumer age \u00d7 completion/commit ordering."
+          ],
+          "status": "open",
+          "title": "Execute repeated `x1` writes mapping p5\u2192p40\u2192p41 with intervening consumers and reversed completion order."
+        },
+        {
+          "id": "CPU10-V002",
+          "required_interactions": [
+            "Bundle lane \u00d7 alias pattern \u00d7 destination class \u00d7 accepted prefix."
+          ],
+          "status": "open",
+          "title": "Rename all intra-bundle RAW/WAW/WAR patterns, including multiple writers and `x0`."
+        },
+        {
+          "id": "CPU10-V003",
+          "required_interactions": [
+            "Namespace \u00d7 free count 0/1/bundle/full \u00d7 simultaneous events."
+          ],
+          "status": "open",
+          "title": "Exhaust integer or FP free registers while ROB/IQ capacity remains; free and allocate simultaneously."
+        },
+        {
+          "id": "CPU10-V004",
+          "required_interactions": [
+            "Producer kind \u00d7 port conflict \u00d7 same-cycle consumer \u00d7 bypass path."
+          ],
+          "status": "open",
+          "title": "Finish ALU/load/FP results with write-port backpressure and busy-table readers in the same cycle."
+        },
+        {
+          "id": "CPU10-V005",
+          "required_interactions": [
+            "Commit/allocation/redirect coincidence \u00d7 checkpoint depth \u00d7 namespace."
+          ],
+          "status": "open",
+          "title": "Recover a branch after older instructions commit and younger allocations occur."
+        },
+        {
+          "id": "CPU10-V006",
+          "required_interactions": [
+            "Reused register lineage \u00d7 branch age \u00d7 reclaim event order."
+          ],
+          "status": "open",
+          "title": "Allocate a register before a branch, free it by older commit, reallocate it after the branch, then mispredict."
+        },
+        {
+          "id": "CPU10-V007",
+          "required_interactions": [
+            "Depth \u00d7 resolution order \u00d7 checkpoint wrap \u00d7 live allocation count."
+          ],
+          "status": "open",
+          "title": "Nest branch checkpoints, resolve them out of order, and reuse checkpoint slots."
+        },
+        {
+          "id": "CPU10-V008",
+          "required_interactions": [
+            "Fault cause \u00d7 live namespace \u00d7 pending store state \u00d7 map divergence."
+          ],
+          "status": "open",
+          "title": "Fault at ROB head after many younger integer/FP writes and pending store-data operands."
+        },
+        {
+          "id": "CPU10-V009",
+          "required_interactions": [
+            "Unit \u00d7 reuse distance \u00d7 generation wrap policy \u00d7 response delay."
+          ],
+          "status": "open",
+          "title": "Deliver a squashed producer's late result after its physical index is allocated again."
+        },
+        {
+          "id": "CPU10-V010",
+          "required_interactions": [
+            "Consumer kind \u00d7 current/noncurrent mapping \u00d7 long latency \u00d7 squash."
+          ],
+          "status": "open",
+          "title": "Keep a noncurrent old physical value live in a delayed consumer/store while newer versions finish."
+        },
+        {
+          "id": "CPU10-V011",
+          "required_interactions": [
+            "Alias fanout \u00d7 overwrite order \u00d7 checkpoint/recovery \u00d7 integer/FP scope."
+          ],
+          "status": "open",
+          "title": "If move elimination is enabled, alias several architectural names, overwrite each, then rollback. Baseline copying must also pass."
+        },
+        {
+          "id": "CPU10-V012",
+          "required_interactions": [
+            "Phase \u00d7 namespace \u00d7 occupancy \u00d7 accepted old response."
+          ],
+          "status": "open",
+          "title": "Reset during rename/commit/writeback and under exhausted free-list conditions."
+        },
+        {
+          "id": "CPU10-G001",
+          "required_interactions": [
+            "Document the implemented ISA, reset/fault policy, ownership, and unsupported features before claiming compatibility."
+          ],
+          "status": "checked",
+          "title": "Supported ISA, platform and configuration contract"
+        },
+        {
+          "id": "CPU10-G002",
+          "required_interactions": [
+            "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
+          ],
+          "status": "open",
+          "title": "Inherited and stage executable regressions"
+        },
+        {
+          "id": "CPU10-G003",
+          "required_interactions": [
+            "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
+          ],
+          "status": "checked",
+          "title": "Required checker-negative experiments"
+        },
+        {
+          "id": "CPU10-G004",
+          "required_interactions": [
+            "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
+          ],
+          "status": "open",
+          "title": "Mandatory scenario and interaction closure"
+        },
+        {
+          "id": "CPU10-G005",
+          "required_interactions": [
+            "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+          ],
+          "status": "open",
+          "title": "Reproduce failure and repair"
+        },
+        {
+          "id": "CPU10-G006",
+          "required_interactions": [
+            "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+          ],
+          "status": "open",
+          "title": "Controlled mechanism and resource-limit experiment"
+        },
+        {
+          "id": "CPU10-G007",
+          "required_interactions": [
+            "## Adversarial and formal closure\n\nRun tiny PRFs only slightly larger than architectural state so lifetime pressure occurs constantly. Do not conflate \u201cnot in the speculative map\u201d with \u201cfree.\u201d Use a separate category for permanently reserved zero storage and, if enabled, aliases; conservation assertions must match the actual policy.\n\nReduced proofs cover rename-prefix atomicity, map/source ordering, free-list uniqueness/conservation, stale-destination release, and recovery allocation logs. Safety must hold with arbitrary delayed writeback; liveness adds explicit response fairness. Model free/allocate/commit/redirect in one step so event-priority assumptions are not hidden between assertions.\n\nGraduate under [assessment](../../docs/assessment.md) with all inherited suites, mandatory baseline bins, and explicit optional-feature status. Checker-negative experiments include premature old-value reuse and a free-list snapshot leak. Record PRF sizes and checkpoint policy in evidence; a run with abundant registers does not validate exhaustion/reclamation. Architectural and historical provenance is in [sources](../../docs/sources.md)."
+          ],
+          "status": "open",
+          "title": "Stage-specific graduation and adversarial obligations"
+        },
+        {
+          "id": "CPU10-G008",
+          "required_interactions": [
+            "Reduced proofs cover rename-prefix atomicity, map/source ordering, free-list uniqueness/conservation, stale-destination release, and recovery allocation logs. Safety must hold with arbitrary delayed writeback; liveness adds explicit response fairness. Model free/allocate/commit/redirect in one step so event-priority assumptions are not hidden between assertions."
+          ],
+          "status": "open",
+          "title": "Reduced formal safety, nonvacuity and progress qualification"
+        },
+        {
+          "id": "CPU10-G009",
+          "required_interactions": [
+            "Reproducible configured SBI/Linux boot through userspace; for CPU6 and later include secondary-hart startup and synchronization."
+          ],
+          "status": "open",
+          "title": "External firmware and OS qualification"
+        }
+      ]
+    },
+    "2": {
+      "ledger_sha256": "0ad1b0b820cdbfe91fe5c9ec74fce47c6448dda8eb337c93cf1db4bee2f6529e",
+      "requirements": [
+        {
+          "id": "CPU02-V001",
+          "required_interactions": [
+            "Source port \u00d7 distance \u00d7 producer stage \u00d7 ALU class."
+          ],
+          "status": "open",
+          "title": "Back-to-back ALU producer/consumer at dependency distances 1\u20134, both sources, and both register aliases."
+        },
+        {
+          "id": "CPU02-V002",
+          "required_interactions": [
+            "Both match / one match / neither \u00d7 destination zero \u00d7 stall."
+          ],
+          "status": "checked",
+          "title": "Two successive writers to one register followed by a consumer while both results are forwardable."
+        },
+        {
+          "id": "CPU02-V003",
+          "required_interactions": [
+            "Consumer kind \u00d7 source port \u00d7 hit/long wait \u00d7 dependency distance."
+          ],
+          "status": "open",
+          "title": "Load immediately followed by arithmetic, branch, address generation, and store-data consumption under variable response latency."
+        },
+        {
+          "id": "CPU02-V004",
+          "required_interactions": [
+            "Address dependency \u00d7 data dependency \u00d7 simultaneous forwarding \u00d7 backpressure."
+          ],
+          "status": "open",
+          "title": "Delay store address and store data with separate preceding producers; forward each independently."
+        },
+        {
+          "id": "CPU02-V005",
+          "required_interactions": [
+            "Killed class \u00d7 stage \u00d7 branch condition \u00d7 memory acceptance state."
+          ],
+          "status": "open",
+          "title": "Resolve taken branches with younger register writes, stores, illegal words, and faulting fetches in every reachable pipeline position."
+        },
+        {
+          "id": "CPU02-V006",
+          "required_interactions": [
+            "Fault type \u00d7 older writeback coincidence \u00d7 younger instruction class."
+          ],
+          "status": "open",
+          "title": "Cause a load fault with older completions and younger valid instructions; vary fault response timing."
+        },
+        {
+          "id": "CPU02-V007",
+          "required_interactions": [
+            "Redirect \u00d7 stage-stall vector \u00d7 valid vector; reachable combinations documented."
+          ],
+          "status": "open",
+          "title": "Coincide branch redirect, load wait, stage backpressure, and writeback."
+        },
+        {
+          "id": "CPU02-V008",
+          "required_interactions": [
+            "Old/discarded/current ownership \u00d7 buffer reuse \u00d7 held request \u00d7 response/replacement coincidence."
+          ],
+          "status": "open",
+          "title": "Return an accepted wrong-path instruction response after a redirect; reuse the fetch buffer and accept a replacement request on the old response's completion edge."
+        },
+        {
+          "id": "CPU02-V009",
+          "required_interactions": [
+            "Contending classes \u00d7 resource owner \u00d7 grant loser \u00d7 WB drain during EX stall."
+          ],
+          "status": "open",
+          "title": "Stress shared stage/ALU resources and independently stalled instruction/data ports with alternating loads, stores, jumps, and arithmetic."
+        },
+        {
+          "id": "CPU02-V010",
+          "required_interactions": [
+            "Control kind \u00d7 source producer \u00d7 taken/untaken \u00d7 alignment fault."
+          ],
+          "status": "open",
+          "title": "Branch comparisons depend on an ALU or load; JALR depends on a newly written target register."
+        },
+        {
+          "id": "CPU02-V011",
+          "required_interactions": [
+            "Empty/full pipeline \u00d7 stall location \u00d7 instruction mix \u00d7 signature."
+          ],
+          "status": "open",
+          "title": "Run the same generated program with randomized bubble/stall patterns and compare retirement streams."
+        },
+        {
+          "id": "CPU02-V012",
+          "required_interactions": [
+            "Occupied-stage mask \u00d7 request acceptance \u00d7 reset/redirect coincidence."
+          ],
+          "status": "open",
+          "title": "Reset with each stage occupied, accepted memory outstanding, and a simultaneous redirect/writeback."
+        },
+        {
+          "id": "CPU02-G001",
+          "required_interactions": [
+            "Document the implemented ISA, reset/fault policy, ownership, and unsupported features before claiming compatibility."
+          ],
+          "status": "checked",
+          "title": "Supported ISA, platform and configuration contract"
+        },
+        {
+          "id": "CPU02-G002",
+          "required_interactions": [
+            "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
+          ],
+          "status": "open",
+          "title": "Inherited and stage executable regressions"
+        },
+        {
+          "id": "CPU02-G003",
+          "required_interactions": [
+            "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
+          ],
+          "status": "checked",
+          "title": "Required checker-negative experiments"
+        },
+        {
+          "id": "CPU02-G004",
+          "required_interactions": [
+            "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
+          ],
+          "status": "open",
+          "title": "Mandatory scenario and interaction closure"
+        },
+        {
+          "id": "CPU02-G005",
+          "required_interactions": [
+            "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+          ],
+          "status": "open",
+          "title": "Reproduce failure and repair"
+        },
+        {
+          "id": "CPU02-G006",
+          "required_interactions": [
+            "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+          ],
+          "status": "open",
+          "title": "Controlled mechanism and resource-limit experiment"
+        },
+        {
+          "id": "CPU02-G007",
+          "required_interactions": [
+            "## Recovery, formal, and coverage closure\n\nCross each hazard class with a redirect or fault at a reachable nearby age. Independently delay instruction and data channels so that tests do not accidentally assume lockstep progress. Use very small queues and distinct instruction identities to make reuse frequent. A progress assertion requires a stated bound or fairness assumption for external memory; it cannot assume an arbitrarily stalled bus will finish.\n\nReduced formal targets include no double retirement, no younger effect after a fault, forwarding priority, and preservation of stalled state. Cover valid antecedents and reset exit. Deliberately mutate one forwarding priority and one kill-versus-stall rule in controlled checker-validation experiments; both must be detected.\n\nGraduate only when inherited ISA cases and all mandatory stage bins pass with archived configuration, seed, command, and trace evidence. Explain unreachable crosses, review coverage exclusions, and report gate status according to [assessment](../../docs/assessment.md). A throughput increase is accepted only with the same committed program result. See [sources](../../docs/sources.md) for architectural and historical authority."
+          ],
+          "status": "open",
+          "title": "Stage-specific graduation and adversarial obligations"
+        },
+        {
+          "id": "CPU02-G008",
+          "required_interactions": [
+            "The stage still owes per-bin functional-cross closure, reviewed unreachable combinations, formal evidence and physical timing evidence before graduation. An observed instruction sequence, a passing assertion on that sequence, and a proof over all allowed sequences are different evidence. The [PDF audit](../../docs/source-pdf-update.md) confirms these CPU2 obligations against the actual canonical and revised recovery PDFs.",
+            "Reduced formal targets include no double retirement, no younger effect after a fault, forwarding priority, and preservation of stalled state. Cover valid antecedents and reset exit. Deliberately mutate one forwarding priority and one kill-versus-stall rule in controlled checker-validation experiments; both must be detected."
+          ],
+          "status": "open",
+          "title": "Reduced formal safety, nonvacuity and progress qualification"
+        }
+      ]
+    },
+    "3": {
+      "ledger_sha256": "14c675f1f7142656bc07bcd45643e73c458f6d757b53756c7f0324d95656d2b5",
+      "requirements": [
+        {
+          "id": "CPU03-V001",
+          "required_interactions": [
+            "MUL/MULH/MULHSU/MULHU \u00d7 operand-sign pair \u00d7 high-half nonzero."
+          ],
+          "status": "checked",
+          "title": "Sweep multiply variants across signed extrema and values with distinct high/low products."
+        },
+        {
+          "id": "CPU03-V002",
+          "required_interactions": [
+            "DIV/DIVU/REM/REMU \u00d7 zero/overflow/ordinary \u00d7 result sign."
+          ],
+          "status": "checked",
+          "title": "Divide/remainder random pairs, zero divisors, minimum-signed divided by minus one, and magnitude boundaries."
+        },
+        {
+          "id": "CPU03-V003",
+          "required_interactions": [
+            "Operation \u00d7 execution age \u00d7 kill/reset \u00d7 output backpressure."
+          ],
+          "status": "checked",
+          "title": "Abort or reset a busy multiply/divide; allow its old completion to arrive after unit reuse where supported."
+        },
+        {
+          "id": "CPU03-V004",
+          "required_interactions": [
+            "Compressed family \u00d7 legal/reserved \u00d7 register restrictions \u00d7 offset."
+          ],
+          "status": "open",
+          "title": "Enumerate implemented compressed encodings and reserved forms; mix 16-/32-bit instructions at every fetch offset."
+        },
+        {
+          "id": "CPU03-V005",
+          "required_interactions": [
+            "First-half offset \u00d7 second response order/delay/error \u00d7 redirect."
+          ],
+          "status": "open",
+          "title": "Split a 32-bit instruction across line/page-fetch boundaries; fault or stall the second half."
+        },
+        {
+          "id": "CPU03-V006",
+          "required_interactions": [
+            "I/D cache \u00d7 tag conflict \u00d7 clean/dirty \u00d7 replacement choice."
+          ],
+          "status": "open",
+          "title": "Alternate addresses sharing an index but different tags; include clean and dirty victims."
+        },
+        {
+          "id": "CPU03-V007",
+          "required_interactions": [
+            "Writeback delay \u00d7 refill delay \u00d7 subsequent hit/miss \u00d7 dirty mask."
+          ],
+          "status": "open",
+          "title": "Delay dirty writeback while refilling the replacement line; interleave another request."
+        },
+        {
+          "id": "CPU03-V008",
+          "required_interactions": [
+            "Store width/lane \u00d7 load width \u00d7 line boundary \u00d7 hit/miss."
+          ],
+          "status": "open",
+          "title": "Stores modify selected bytes of a cached line, followed by loads and eviction/reload."
+        },
+        {
+          "id": "CPU03-V009",
+          "required_interactions": [
+            "Error beat \u00d7 I/D \u00d7 victim dirty \u00d7 trap/retry outcome."
+          ],
+          "status": "open",
+          "title": "Inject refill and writeback errors with partial beat delivery."
+        },
+        {
+          "id": "CPU03-V010",
+          "required_interactions": [
+            "Modified halfword/word \u00d7 cached/buffered/in-flight representation \u00d7 fence timing."
+          ],
+          "status": "open",
+          "title": "Modify executable bytes, synchronize with FENCE.I, then execute; race fence against outstanding old refill."
+        },
+        {
+          "id": "CPU03-V011",
+          "required_interactions": [
+            "Read/write \u00d7 region boundary \u00d7 wait/error \u00d7 neighboring cache hit."
+          ],
+          "status": "open",
+          "title": "Issue accesses to uncached side-effect devices adjacent to cached ranges."
+        },
+        {
+          "id": "CPU03-V012",
+          "required_interactions": [
+            "Cache state \u00d7 outstanding channel \u00d7 reset duration \u00d7 post-reset address reuse."
+          ],
+          "status": "open",
+          "title": "Fill caches, reset in each miss/writeback state, and restart with changed memory contents."
+        },
+        {
+          "id": "CPU03-G001",
+          "required_interactions": [
+            "Document the implemented ISA, reset/fault policy, ownership, and unsupported features before claiming compatibility."
+          ],
+          "status": "checked",
+          "title": "Supported ISA, platform and configuration contract"
+        },
+        {
+          "id": "CPU03-G002",
+          "required_interactions": [
+            "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
+          ],
+          "status": "open",
+          "title": "Inherited and stage executable regressions"
+        },
+        {
+          "id": "CPU03-G003",
+          "required_interactions": [
+            "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
+          ],
+          "status": "checked",
+          "title": "Required checker-negative experiments"
+        },
+        {
+          "id": "CPU03-G004",
+          "required_interactions": [
+            "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
+          ],
+          "status": "open",
+          "title": "Mandatory scenario and interaction closure"
+        },
+        {
+          "id": "CPU03-G005",
+          "required_interactions": [
+            "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+          ],
+          "status": "open",
+          "title": "Reproduce failure and repair"
+        },
+        {
+          "id": "CPU03-G006",
+          "required_interactions": [
+            "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+          ],
+          "status": "open",
+          "title": "Controlled mechanism and resource-limit experiment"
+        },
+        {
+          "id": "CPU03-G007",
+          "required_interactions": [
+            "## Adversarial campaign and proof targets\n\nThe executable baseline uses direct-mapped 16-byte lines, with the unit suite reducing the line count to force conflicts. Small associative caches remain a further implementation exercise. Do not test caches only with a working set that fits. Independently randomize refill-beat timing and writeback acceptance, while respecting the declared bus protocol. Cross compressed boundary assembly with cache misses and redirects; cross iterative M completion with memory stalls and reset.\n\nProve tag validity, refill completeness, dirty-victim preservation, and byte-mask conservation on reduced line/way configurations. If the implementation does not support burst interleaving, constrain that explicitly rather than presenting unsupported interleaving as a DUT failure. Fairness assumptions belong in proof evidence.\n\nGraduation requires inherited architectural suites, all implemented M/C forms, cache/error/fence mandatory bins, and controlled checker-negative failures for a bad compressed length and stale refill installation. Record functional/code/assertion coverage separately and follow [assessment](../../docs/assessment.md). Performance measurements must use the same memory contents and latency contract. The lesson's official ISA links and [sources](../../docs/sources.md) define scope; these tests are not a claim of third-party compliance certification."
+          ],
+          "status": "open",
+          "title": "Stage-specific graduation and adversarial obligations"
+        },
+        {
+          "id": "CPU03-G008",
+          "required_interactions": [
+            "## Adversarial campaign and proof targets",
+            "Prove tag validity, refill completeness, dirty-victim preservation, and byte-mask conservation on reduced line/way configurations. If the implementation does not support burst interleaving, constrain that explicitly rather than presenting unsupported interleaving as a DUT failure. Fairness assumptions belong in proof evidence."
+          ],
+          "status": "open",
+          "title": "Reduced formal safety, nonvacuity and progress qualification"
+        }
+      ]
+    },
+    "4": {
+      "ledger_sha256": "a0008379d2d4dc5b2eb6cf4db01d88d69e82d157141e31390542439493c77905",
+      "requirements": [
+        {
+          "id": "CPU04-V001",
+          "required_interactions": [
+            "Form \u00d7 read/write suppression \u00d7 CSR privilege/type \u00d7 field value class."
+          ],
+          "status": "open",
+          "title": "Exercise CSRRW/CSRRS/CSRRC and immediate forms, zero operands, read-only fields, and unsupported addresses."
+        },
+        {
+          "id": "CPU04-V002",
+          "required_interactions": [
+            "Cause \u00d7 origin mode \u00d7 mtvec mode \u00d7 pipeline occupancy."
+          ],
+          "status": "open",
+          "title": "Cause synchronous exceptions from M and U modes with older writes and younger stores."
+        },
+        {
+          "id": "CPU04-V003",
+          "required_interactions": [
+            "Previous-mode field \u00d7 interrupt state \u00d7 valid/illegal return."
+          ],
+          "status": "open",
+          "title": "Execute MRET after nested software-managed trap state; attempt privileged instructions from U mode."
+        },
+        {
+          "id": "CPU04-V004",
+          "required_interactions": [
+            "Address mode \u00d7 R/W/X \u00d7 privilege \u00d7 boundary/straddle."
+          ],
+          "status": "checked",
+          "title": "Configure PMP TOR/NAPOT/NA4 where supported; probe each range edge with all access widths."
+        },
+        {
+          "id": "CPU04-V005",
+          "required_interactions": [
+            "Match multiplicity \u00d7 entry priority \u00d7 lock \u00d7 origin mode."
+          ],
+          "status": "checked",
+          "title": "Overlap PMP regions, set lock bits, modify addresses/configuration, and access from M/U."
+        },
+        {
+          "id": "CPU04-V006",
+          "required_interactions": [
+            "Source \u00d7 enable/global-enable \u00d7 mode \u00d7 coincident synchronous fault."
+          ],
+          "status": "open",
+          "title": "Assert timer, software, and external interrupt sources with enable/pending changes around instruction completion."
+        },
+        {
+          "id": "CPU04-V007",
+          "required_interactions": [
+            "Counter boundary \u00d7 high/low write order \u00d7 compare relation."
+          ],
+          "status": "open",
+          "title": "Reprogram timer compare around counter rollover and multiword accesses on RV32; vary access order."
+        },
+        {
+          "id": "CPU04-V008",
+          "required_interactions": [
+            "Device operation \u00d7 empty/full/normal \u00d7 wait/error \u00d7 interrupt transition."
+          ],
+          "status": "open",
+          "title": "Poll and interrupt-drive UART/GPIO with delayed bus responses, FIFO boundaries, and read-clear/write-one-clear fields."
+        },
+        {
+          "id": "CPU04-V009",
+          "required_interactions": [
+            "Direction \u00d7 cache residency/dirty \u00d7 maintenance/order sequence."
+          ],
+          "status": "open",
+          "title": "DMA reads/writes cached and uncached shared buffers while CPU changes ownership according to the chosen policy."
+        },
+        {
+          "id": "CPU04-V010",
+          "required_interactions": [
+            "Master \u00d7 region \u00d7 allowed/denied \u00d7 error response."
+          ],
+          "status": "open",
+          "title": "Have DMA target a CPU-PMP-protected range and bus-error region."
+        },
+        {
+          "id": "CPU04-V011",
+          "required_interactions": [
+            "Halt entry cause \u00d7 instruction class \u00d7 outstanding transaction \u00d7 resume."
+          ],
+          "status": "open",
+          "title": "Halt/resume or single-step at supported boundaries, including pending interrupts and outstanding memory."
+        },
+        {
+          "id": "CPU04-V012",
+          "required_interactions": [
+            "Reset domain \u00d7 active master \u00d7 accepted/pending \u00d7 interrupt state."
+          ],
+          "status": "open",
+          "title": "Reset individual supported domains during timer/DMA/bus activity and cold-reset the SoC."
+        },
+        {
+          "id": "CPU04-G001",
+          "required_interactions": [
+            "Document the implemented ISA, reset/fault policy, ownership, and unsupported features before claiming compatibility."
+          ],
+          "status": "checked",
+          "title": "Supported ISA, platform and configuration contract"
+        },
+        {
+          "id": "CPU04-G002",
+          "required_interactions": [
+            "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
+          ],
+          "status": "open",
+          "title": "Inherited and stage executable regressions"
+        },
+        {
+          "id": "CPU04-G003",
+          "required_interactions": [
+            "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
+          ],
+          "status": "checked",
+          "title": "Required checker-negative experiments"
+        },
+        {
+          "id": "CPU04-G004",
+          "required_interactions": [
+            "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
+          ],
+          "status": "open",
+          "title": "Mandatory scenario and interaction closure"
+        },
+        {
+          "id": "CPU04-G005",
+          "required_interactions": [
+            "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+          ],
+          "status": "open",
+          "title": "Reproduce failure and repair"
+        },
+        {
+          "id": "CPU04-G006",
+          "required_interactions": [
+            "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+          ],
+          "status": "open",
+          "title": "Controlled mechanism and resource-limit experiment"
+        },
+        {
+          "id": "CPU04-G007",
+          "required_interactions": [
+            "## Recovery and closure\n\nSchedule interrupts independently of memory response timing and instruction retirement. Cross protection faults with cache hits and misses, and with M-mode versus U-mode execution. Program PMP through real CSR accesses rather than backdoor pokes for end-to-end tests; use backdoor initialization only in explicitly isolated unit tests.\n\nFormal targets include no forbidden CPU access leaving the protection boundary, monotonic lock behavior until reset, precise trap-state transitions, and stable bus requests under backpressure. Progress properties assume fair slave responses and an explicit interrupt service policy. Exercise antecedents and include reset-exit covers.\n\nGraduate after inherited regressions, mandatory access/interrupt/device bins, and a supervisor demonstration of protected user execution and deliberate faults. Demonstrate checker rejection of a denied store that was accidentally issued and a duplicated MMIO access. Follow [assessment](../../docs/assessment.md), with policy/parameter/version evidence and [source provenance](../../docs/sources.md). A serial-console demo alone does not close privilege, protection, or DMA verification."
+          ],
+          "status": "open",
+          "title": "Stage-specific graduation and adversarial obligations"
+        },
+        {
+          "id": "CPU04-G008",
+          "required_interactions": [
+            "Formal targets include no forbidden CPU access leaving the protection boundary, monotonic lock behavior until reset, precise trap-state transitions, and stable bus requests under backpressure. Progress properties assume fair slave responses and an explicit interrupt service policy. Exercise antecedents and include reset-exit covers."
+          ],
+          "status": "open",
+          "title": "Reduced formal safety, nonvacuity and progress qualification"
+        }
+      ]
+    },
+    "5": {
+      "ledger_sha256": "05565b693fc49f60e674bcbaa00e1e8fa5cbb974a315e1e80787e6e2caccbecb",
+      "requirements": [
+        {
+          "id": "CPU05-V001",
+          "required_interactions": [
+            "XLEN/word class \u00d7 high-half pattern \u00d7 signed boundary \u00d7 shift amount."
+          ],
+          "status": "open",
+          "title": "RV64 arithmetic and shifts with high-half differences; include ADDW/SUBW/SLLW/SRLW/SRAW and immediate forms."
+        },
+        {
+          "id": "CPU05-V002",
+          "required_interactions": [
+            "Width \u00d7 sign extension \u00d7 M corner \u00d7 compressed RV32/RV64 distinction."
+          ],
+          "status": "open",
+          "title": "RV64 load/store, M operations, and C encodings that differ from RV32; test signed high products and divide corner cases."
+        },
+        {
+          "id": "CPU05-V003",
+          "required_interactions": [
+            "Reservation valid/invalid \u00d7 invalidation reason \u00d7 SC success/failure \u00d7 width."
+          ],
+          "status": "open",
+          "title": "LR/SC success, intervening writes, address/granule changes, traps, and permitted spurious failures."
+        },
+        {
+          "id": "CPU05-V004",
+          "required_interactions": [
+            "AMO kind \u00d7 width \u00d7 operand class \u00d7 cache hit/miss."
+          ],
+          "status": "checked",
+          "title": "Every AMO operation with signed/unsigned extrema and competing memory activity."
+        },
+        {
+          "id": "CPU05-V005",
+          "required_interactions": [
+            "Ordering bits \u00d7 predecessor/successor type \u00d7 buffer occupancy."
+          ],
+          "status": "open",
+          "title": "FENCE and acquire/release combinations around loads, stores, and device traffic."
+        },
+        {
+          "id": "CPU05-V006",
+          "required_interactions": [
+            "Operation \u00d7 precision \u00d7 operand classes \u00d7 exception-flag combination."
+          ],
+          "status": "open",
+          "title": "F/D arithmetic, FMA, divide/sqrt, comparisons, classification, and conversions across normal/subnormal/zero/infinity/NaN classes."
+        },
+        {
+          "id": "CPU05-V007",
+          "required_interactions": [
+            "Rounding mode \u00d7 tie direction \u00d7 precision \u00d7 boxing validity."
+          ],
+          "status": "open",
+          "title": "All legal rounding modes, exact/inexact halfway cases, overflow/underflow, dynamic `frm`, and invalid NaN boxes."
+        },
+        {
+          "id": "CPU05-V008",
+          "required_interactions": [
+            "FS state \u00d7 operation \u00d7 trap/return \u00d7 CSR ordering."
+          ],
+          "status": "open",
+          "title": "Change FP state enable/dirty status and `fcsr` around FP operations, traps, and context switches."
+        },
+        {
+          "id": "CPU05-V009",
+          "required_interactions": [
+            "Origin/target mode \u00d7 delegation \u00d7 cause \u00d7 interrupt-enable state."
+          ],
+          "status": "open",
+          "title": "Delegate synchronous exceptions and interrupts between M/S/U; exercise MRET/SRET and privilege-sensitive CSRs."
+        },
+        {
+          "id": "CPU05-V010",
+          "required_interactions": [
+            "Walk level \u00d7 PTE class \u00d7 VA canonicality \u00d7 fault source."
+          ],
+          "status": "open",
+          "title": "Generate Sv39 base-page walks across all VPN levels, noncanonical VAs, pointer/leaf PTEs, and physical walk errors."
+        },
+        {
+          "id": "CPU05-V011",
+          "required_interactions": [
+            "Permission tuple \u00d7 privilege \u00d7 access type \u00d7 hit/miss \u00d7 A/D state."
+          ],
+          "status": "open",
+          "title": "R/W/X/U combinations, SUM/MXR, invalid W-without-R PTEs, instruction/data access, and chosen A/D policy."
+        },
+        {
+          "id": "CPU05-V012",
+          "required_interactions": [
+            "Leaf level \u00d7 page boundary \u00d7 instruction length \u00d7 malformed alignment."
+          ],
+          "status": "open",
+          "title": "Install base pages, aligned superpages, and malformed superpages; access first/last bytes and crossing instructions."
+        },
+        {
+          "id": "CPU05-V013",
+          "required_interactions": [
+            "Fence address/ASID scope \u00d7 hit/walk phase \u00d7 global/non-global \u00d7 reuse."
+          ],
+          "status": "open",
+          "title": "Reuse ASIDs, change `satp`, update PTEs, and issue address/ASID-selective SFENCE.VMA while walks are in flight."
+        },
+        {
+          "id": "CPU05-V014",
+          "required_interactions": [
+            "I/D walker requester \u00d7 cache pressure \u00d7 arbitration winner \u00d7 error."
+          ],
+          "status": "open",
+          "title": "Delay PTW memory behind cache misses/writebacks; inject repeated translations and bounded resource saturation."
+        },
+        {
+          "id": "CPU05-V015",
+          "required_interactions": [
+            "VA synonym \u00d7 PA remap \u00d7 execute permission \u00d7 outstanding fetch."
+          ],
+          "status": "open",
+          "title": "Execute synchronized self-modifying code through translated aliases and permission changes."
+        },
+        {
+          "id": "CPU05-V016",
+          "required_interactions": [
+            "Requester \u00d7 cache level \u00d7 victim state \u00d7 error/backpressure."
+          ],
+          "status": "open",
+          "title": "Interleave L1 misses, L2 hits/misses, dirty evictions, and physical access errors."
+        },
+        {
+          "id": "CPU05-V017",
+          "required_interactions": [
+            "Busy unit \u00d7 interrupt kind \u00d7 fault coincidence \u00d7 mode."
+          ],
+          "status": "open",
+          "title": "Present timer/external interrupts during divide, FP, atomic, PTW, and memory completion; inject simultaneous synchronous fault."
+        },
+        {
+          "id": "CPU05-V018",
+          "required_interactions": [
+            "Boot milestone \u00d7 wrong/valid handoff field \u00d7 memory/device region."
+          ],
+          "status": "open",
+          "title": "Boot tiny M/S payloads, then configured external firmware/kernel with documented hart ID, DTB, memory map, and `satp` state."
+        },
+        {
+          "id": "CPU05-V019",
+          "required_interactions": [
+            "Active subsystem \u00d7 accepted/pending \u00d7 epoch reuse \u00d7 reset duration."
+          ],
+          "status": "open",
+          "title": "Cold-reset with in-flight FP, walks, atomics, and dirty cache state under the declared memory-reset policy."
+        },
+        {
+          "id": "CPU05-G001",
+          "required_interactions": [
+            "Document the implemented ISA, reset/fault policy, ownership, and unsupported features before claiming compatibility."
+          ],
+          "status": "checked",
+          "title": "Supported ISA, platform and configuration contract"
+        },
+        {
+          "id": "CPU05-G002",
+          "required_interactions": [
+            "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
+          ],
+          "status": "open",
+          "title": "Inherited and stage executable regressions"
+        },
+        {
+          "id": "CPU05-G003",
+          "required_interactions": [
+            "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
+          ],
+          "status": "open",
+          "title": "Required checker-negative experiments"
+        },
+        {
+          "id": "CPU05-G004",
+          "required_interactions": [
+            "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
+          ],
+          "status": "open",
+          "title": "Mandatory scenario and interaction closure"
+        },
+        {
+          "id": "CPU05-G005",
+          "required_interactions": [
+            "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+          ],
+          "status": "open",
+          "title": "Reproduce failure and repair"
+        },
+        {
+          "id": "CPU05-G006",
+          "required_interactions": [
+            "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+          ],
+          "status": "open",
+          "title": "Controlled mechanism and resource-limit experiment"
+        },
+        {
+          "id": "CPU05-G007",
+          "required_interactions": [
+            "## Adversarial closure\n\nPair every translation fault class with both a cache hit and delayed walk path. Schedule PTE changes through legal architectural stores and synchronization, so the test does not require behavior the ISA leaves unspecified. For unsupported misaligned memory operations, verify the documented precise trap rather than demanding emulation. Avoid random FP distributions that almost never exercise subnormals, ties, or NaN boxes.\n\nReduced formal proofs target reservation success, atomic serialization, permission enforcement, TLB/walker epoch consistency, CSR privilege transitions, and oldest fault delivery. Liveness needs bounded/fair memory and documented LR/SC conditions. Deliberately corrupt a word sign extension, stale TLB permission, and FP rounding bit in checker-validation experiments.\n\nGraduate only with all five milestones closed, mandatory bins and reviewed exclusions, reproducible integration tests, and the [common assessment evidence](../../docs/assessment.md). Linux boot is an integration observation; it does not establish FP correctness, ISA completeness, all Sv39 permissions, or memory-model compliance by itself."
+          ],
+          "status": "open",
+          "title": "Stage-specific graduation and adversarial obligations"
+        },
+        {
+          "id": "CPU05-G008",
+          "required_interactions": [
+            "Reduced formal proofs target reservation success, atomic serialization, permission enforcement, TLB/walker epoch consistency, CSR privilege transitions, and oldest fault delivery. Liveness needs bounded/fair memory and documented LR/SC conditions. Deliberately corrupt a word sign extension, stale TLB permission, and FP rounding bit in checker-validation experiments."
+          ],
+          "status": "open",
+          "title": "Reduced formal safety, nonvacuity and progress qualification"
+        },
+        {
+          "id": "CPU05-G009",
+          "required_interactions": [
+            "Reproducible configured SBI/Linux boot through userspace; for CPU6 and later include secondary-hart startup and synchronization."
+          ],
+          "status": "open",
+          "title": "External firmware and OS qualification"
+        }
+      ]
+    },
+    "6": {
+      "ledger_sha256": "275791a306115d33564cb712fcc0e0fd9e2742e15fecc09548acc80eb1855c0e",
+      "requirements": [
+        {
+          "id": "CPU06-V001",
+          "required_interactions": [
+            "Initiator \u00d7 stable state pair \u00d7 request kind \u00d7 response ordering."
+          ],
+          "status": "open",
+          "title": "Read one line from both harts, then request writes from either in all stable states."
+        },
+        {
+          "id": "CPU06-V002",
+          "required_interactions": [
+            "Dirty owner \u00d7 requester \u00d7 data/ack order \u00d7 memory latency."
+          ],
+          "status": "open",
+          "title": "Read a line whose sole dirty owner holds data different from RAM; delay owner data independently of acknowledgments."
+        },
+        {
+          "id": "CPU06-V003",
+          "required_interactions": [
+            "Request-pair type \u00d7 transient state \u00d7 arbitration winner \u00d7 retry."
+          ],
+          "status": "open",
+          "title": "Simultaneous ownership requests, upgrades, and dirty evictions for one line."
+        },
+        {
+          "id": "CPU06-V004",
+          "required_interactions": [
+            "Probe kind \u00d7 transient phase \u00d7 dirty/clean \u00d7 channel blockage."
+          ],
+          "status": "open",
+          "title": "Probe a line during refill, eviction, pending store, and replacement-tag installation."
+        },
+        {
+          "id": "CPU06-V005",
+          "required_interactions": [
+            "Channel \u00d7 ID generation \u00d7 reuse distance \u00d7 expected rejection."
+          ],
+          "status": "open",
+          "title": "Send duplicate/late responses in negative-agent tests; wrap IDs during legal delayed traffic."
+        },
+        {
+          "id": "CPU06-V006",
+          "required_interactions": [
+            "Atomic kind \u00d7 granule overlap \u00d7 ownership transition \u00d7 SC outcome."
+          ],
+          "status": "open",
+          "title": "Compete LR/SC and AMOs from both harts on same/adjacent granules with unrelated traffic."
+        },
+        {
+          "id": "CPU06-V007",
+          "required_interactions": [
+            "Litmus \u00d7 ordering variant \u00d7 observed outcome \u00d7 cache initial state."
+          ],
+          "status": "open",
+          "title": "Message-passing, store-buffering, load-buffering, and coherence-order litmus cases with/without fences and aq/rl."
+        },
+        {
+          "id": "CPU06-V008",
+          "required_interactions": [
+            "Target hart \u00d7 ASID/page scope \u00d7 walk phase \u00d7 IPI delay."
+          ],
+          "status": "open",
+          "title": "Update PTEs, send IPIs, perform local/remote SFENCE.VMA, wait for acknowledgment, then reuse memory."
+        },
+        {
+          "id": "CPU06-V009",
+          "required_interactions": [
+            "Writer/executor hart \u00d7 old representation \u00d7 fence/IPI timing."
+          ],
+          "status": "open",
+          "title": "Modify shared executable code and coordinate remote instruction synchronization while the peer fetches/prefetches it."
+        },
+        {
+          "id": "CPU06-V010",
+          "required_interactions": [
+            "Master \u00d7 buffer state \u00d7 direction \u00d7 maintenance/ownership transfer."
+          ],
+          "status": "open",
+          "title": "Stream coherent DMA, or exercise the documented noncoherent maintenance protocol, against CPU-shared buffers."
+        },
+        {
+          "id": "CPU06-V011",
+          "required_interactions": [
+            "Reset type \u00d7 ownership state \u00d7 pending probe \u00d7 quiesce phase."
+          ],
+          "status": "open",
+          "title": "Quiesce/reset a supported individual core while it owns dirty lines; cold-reset the system separately."
+        },
+        {
+          "id": "CPU06-V012",
+          "required_interactions": [
+            "Queue full combinations \u00d7 arbiter grants \u00d7 boot stage \u00d7 sharing pattern."
+          ],
+          "status": "open",
+          "title": "Saturate requests, responses, writebacks, and interrupts; boot secondary hart and run synchronized workloads."
+        },
+        {
+          "id": "CPU06-G001",
+          "required_interactions": [
+            "Document the implemented ISA, reset/fault policy, ownership, and unsupported features before claiming compatibility."
+          ],
+          "status": "checked",
+          "title": "Supported ISA, platform and configuration contract"
+        },
+        {
+          "id": "CPU06-G002",
+          "required_interactions": [
+            "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
+          ],
+          "status": "open",
+          "title": "Inherited and stage executable regressions"
+        },
+        {
+          "id": "CPU06-G003",
+          "required_interactions": [
+            "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
+          ],
+          "status": "checked",
+          "title": "Required checker-negative experiments"
+        },
+        {
+          "id": "CPU06-G004",
+          "required_interactions": [
+            "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
+          ],
+          "status": "open",
+          "title": "Mandatory scenario and interaction closure"
+        },
+        {
+          "id": "CPU06-G005",
+          "required_interactions": [
+            "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+          ],
+          "status": "open",
+          "title": "Reproduce failure and repair"
+        },
+        {
+          "id": "CPU06-G006",
+          "required_interactions": [
+            "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+          ],
+          "status": "open",
+          "title": "Controlled mechanism and resource-limit experiment"
+        },
+        {
+          "id": "CPU06-G007",
+          "required_interactions": [
+            "## Closure and stress\n\nRandomize data and response channels independently, including dirty-data arrival before and after acknowledgments. Concentrate addresses in a small set to exercise true sharing and same-index replacement, then add disjoint lines to reveal unnecessary serialization. Cross each stable transition with reachable transient probes and backpressure, not just sequential cache accesses.\n\nProve single-writer/multiple-reader permissions and newest-value transfer on a reduced two-cache/two-line model. Add progress proofs only with explicit fair interconnect/memory assumptions and a clear bound or ranking argument. Checking stable-state letters alone misses lost dirty data and transient deadlocks.\n\nGraduation requires inherited per-hart suites, protocol transition coverage, required litmus checks, remote TLB/instruction synchronization evidence, and [assessment](../../docs/assessment.md). Demonstrate negative-checker detection of early ownership grant and stale dirty-data response. Report SMP Linux as integration evidence separately from coherence/order coverage. Reference [sources](../../docs/sources.md) for the selected ISA and protocol history."
+          ],
+          "status": "open",
+          "title": "Stage-specific graduation and adversarial obligations"
+        },
+        {
+          "id": "CPU06-G008",
+          "required_interactions": [
+            "No SMP Linux boot, SBI HSM, MESI exclusive state, coherent DMA, general weak\nmemory closure or formal liveness/permission proof is claimed. The controller\ndeliberately excludes overlapping transactions, so some concurrent transient\ncrosses in the plan become future design work rather than reachable bins in\nthis implementation. Duplicate/late-response adversarial injection and a full\nper-hart reset/restart campaign also remain open.",
+            "Prove single-writer/multiple-reader permissions and newest-value transfer on a reduced two-cache/two-line model. Add progress proofs only with explicit fair interconnect/memory assumptions and a clear bound or ranking argument. Checking stable-state letters alone misses lost dirty data and transient deadlocks."
+          ],
+          "status": "open",
+          "title": "Reduced formal safety, nonvacuity and progress qualification"
+        },
+        {
+          "id": "CPU06-G009",
+          "required_interactions": [
+            "Reproducible configured SBI/Linux boot through userspace; for CPU6 and later include secondary-hart startup and synchronization."
+          ],
+          "status": "open",
+          "title": "External firmware and OS qualification"
+        }
+      ]
+    },
+    "7": {
+      "ledger_sha256": "f9c3e2587f991cff94238c71c6d1a0fcbfc72284b28e9d086f4bc621b10dc52e",
+      "requirements": [
+        {
+          "id": "CPU07-V001",
+          "required_interactions": [
+            "Older class \u00d7 younger class \u00d7 accepted 0/1/2 \u00d7 resource conflict."
+          ],
+          "status": "open",
+          "title": "Issue independent pairs from every implemented instruction class and structural resource combination."
+        },
+        {
+          "id": "CPU07-V002",
+          "required_interactions": [
+            "Dependency source \u00d7 producer class \u00d7 bypass/reject \u00d7 destination zero."
+          ],
+          "status": "open",
+          "title": "Older destination aliases each younger source, including load, branch, store-address, and store-data dependencies."
+        },
+        {
+          "id": "CPU07-V003",
+          "required_interactions": [
+            "Alias kind \u00d7 write-port conflict \u00d7 older fault \u00d7 policy result."
+          ],
+          "status": "open",
+          "title": "Pair same-destination writers and older-read/younger-write combinations."
+        },
+        {
+          "id": "CPU07-V004",
+          "required_interactions": [
+            "Branch lane \u00d7 branch pair \u00d7 outcome \u00d7 target alignment."
+          ],
+          "status": "open",
+          "title": "Place conditional branches and JAL/JALR in either or both lanes with both direction outcomes."
+        },
+        {
+          "id": "CPU07-V005",
+          "required_interactions": [
+            "Fault lane \u00d7 other-lane class \u00d7 completed mask \u00d7 interrupt coincidence."
+          ],
+          "status": "open",
+          "title": "Fault either lane while the other succeeds; inject interrupts at partial completion/retirement."
+        },
+        {
+          "id": "CPU07-V006",
+          "required_interactions": [
+            "Valid mask \u00d7 stall source \u00d7 accepted prefix \u00d7 redirect."
+          ],
+          "status": "open",
+          "title": "Backpressure different pipeline resources with one valid lane and two valid lanes."
+        },
+        {
+          "id": "CPU07-V007",
+          "required_interactions": [
+            "Counter state \u00d7 actual outcome \u00d7 alias class \u00d7 prediction result."
+          ],
+          "status": "checked",
+          "title": "Train bimodal counters with strongly biased, alternating, loop-exit, and colliding-PC patterns."
+        },
+        {
+          "id": "CPU07-V008",
+          "required_interactions": [
+            "History pattern \u00d7 update latency \u00d7 correct/miss \u00d7 nested redirect."
+          ],
+          "status": "open",
+          "title": "Train gshare with correlated branches; delay retirement and squash wrong paths."
+        },
+        {
+          "id": "CPU07-V009",
+          "required_interactions": [
+            "BTB hit/miss \u00d7 tag/type \u00d7 branch offset \u00d7 C/32-bit length."
+          ],
+          "status": "open",
+          "title": "Exercise BTB misses, tag aliases, wrong types/targets, and branch positions inside mixed-length fetch groups."
+        },
+        {
+          "id": "CPU07-V010",
+          "required_interactions": [
+            "Push/pop/pop-plus-push \u00d7 depth boundary \u00d7 redirect \u00d7 link register."
+          ],
+          "status": "open",
+          "title": "Nested calls/returns, alternate link register, RAS overflow/underflow, and wrong-path calls."
+        },
+        {
+          "id": "CPU07-V011",
+          "required_interactions": [
+            "Request classes \u00d7 granted lane \u00d7 completion coincidence \u00d7 backpressure."
+          ],
+          "status": "open",
+          "title": "Compete two memory/FP requests for a single port/unit while another pipeline result completes."
+        },
+        {
+          "id": "CPU07-V012",
+          "required_interactions": [
+            "Valid mask \u00d7 response type \u00d7 reset/redirect \u00d7 slot reuse."
+          ],
+          "status": "open",
+          "title": "Reset or redirect with partially occupied bundles and outstanding fetch/data/predictor responses."
+        },
+        {
+          "id": "CPU07-G001",
+          "required_interactions": [
+            "Document the implemented ISA, reset/fault policy, ownership, and unsupported features before claiming compatibility."
+          ],
+          "status": "checked",
+          "title": "Supported ISA, platform and configuration contract"
+        },
+        {
+          "id": "CPU07-G002",
+          "required_interactions": [
+            "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
+          ],
+          "status": "open",
+          "title": "Inherited and stage executable regressions"
+        },
+        {
+          "id": "CPU07-G003",
+          "required_interactions": [
+            "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
+          ],
+          "status": "open",
+          "title": "Required checker-negative experiments"
+        },
+        {
+          "id": "CPU07-G004",
+          "required_interactions": [
+            "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
+          ],
+          "status": "open",
+          "title": "Mandatory scenario and interaction closure"
+        },
+        {
+          "id": "CPU07-G005",
+          "required_interactions": [
+            "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+          ],
+          "status": "open",
+          "title": "Reproduce failure and repair"
+        },
+        {
+          "id": "CPU07-G006",
+          "required_interactions": [
+            "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+          ],
+          "status": "open",
+          "title": "Controlled mechanism and resource-limit experiment"
+        },
+        {
+          "id": "CPU07-G007",
+          "required_interactions": [
+            "## Closure\n\nGenerate programs with deliberately high pairability and programs with a controlled dependency every other instruction. Random programs dominated by branches or cache misses may never exercise sustained two-lane acceptance. Cross pairing decisions with same-cycle faults and backpressure; retain separate predictor-only tests and architectural integration tests.\n\nReduced formal targets are contiguous-prefix acceptance/retirement, exclusive resource grants, forwarding priority across lanes, and preservation of older work on younger redirects. A predictor may be arbitrarily wrong in architectural proofs; correctness cannot depend on a minimum prediction accuracy. Progress requires fair functional units and memory.\n\nGraduate with inherited privilege/SMP tests, all mandatory pairing/prediction bins, and [assessment evidence](../../docs/assessment.md). Demonstrate that a deliberately wrong predictor leaves the architectural result unchanged, while a broken squash or saved-history index is detected. Report lane utilization, architectural IPC, and direction/target miss rates separately. Cite [sources](../../docs/sources.md) for the ISA and prediction mechanisms."
+          ],
+          "status": "open",
+          "title": "Stage-specific graduation and adversarial obligations"
+        },
+        {
+          "id": "CPU07-G008",
+          "required_interactions": [
+            "Reduced formal targets are contiguous-prefix acceptance/retirement, exclusive resource grants, forwarding priority across lanes, and preservation of older work on younger redirects. A predictor may be arbitrarily wrong in architectural proofs; correctness cannot depend on a minimum prediction accuracy. Progress requires fair functional units and memory."
+          ],
+          "status": "open",
+          "title": "Reduced formal safety, nonvacuity and progress qualification"
+        },
+        {
+          "id": "CPU07-G009",
+          "required_interactions": [
+            "Reproducible configured SBI/Linux boot through userspace; for CPU6 and later include secondary-hart startup and synchronization."
+          ],
+          "status": "open",
+          "title": "External firmware and OS qualification"
+        }
+      ]
+    },
+    "8": {
+      "ledger_sha256": "bc8c44b21a4720bba246d5ab3ba397d5ec0937cd61813cd1e13e37f7d9d71fa1",
+      "requirements": [
+        {
+          "id": "CPU08-V001",
+          "required_interactions": [
+            "Older unit \u00d7 younger unit \u00d7 completion permutation \u00d7 head wait."
+          ],
+          "status": "open",
+          "title": "Place independent short ALU work behind a long divide/load and reverse completion order."
+        },
+        {
+          "id": "CPU08-V002",
+          "required_interactions": [
+            "Source port \u00d7 producer state \u00d7 forwarding path \u00d7 wait length."
+          ],
+          "status": "open",
+          "title": "True RAW chains with consumers arriving before, during, and after producer completion/retirement."
+        },
+        {
+          "id": "CPU08-V003",
+          "required_interactions": [
+            "Writer classes \u00d7 busy state \u00d7 simultaneous clear/reallocate."
+          ],
+          "status": "checked",
+          "title": "Repeated writers to one architectural register while first writer remains in flight."
+        },
+        {
+          "id": "CPU08-V004",
+          "required_interactions": [
+            "Captured/not captured \u00d7 younger completion \u00d7 source alias."
+          ],
+          "status": "open",
+          "title": "Older instruction waits to capture a source while a younger writer becomes ready; repeat after source capture."
+        },
+        {
+          "id": "CPU08-V005",
+          "required_interactions": [
+            "Fault position \u00d7 completed-entry pattern \u00d7 store presence \u00d7 mode."
+          ],
+          "status": "open",
+          "title": "Oldest long instruction, younger completed add, later fault, then younger completed write/store."
+        },
+        {
+          "id": "CPU08-V006",
+          "required_interactions": [
+            "Occupancy 0/1/full \u00d7 wrap \u00d7 completion position \u00d7 dual events."
+          ],
+          "status": "open",
+          "title": "Fill completion queue with holes; wrap pointers with simultaneous allocate, finish, and retire."
+        },
+        {
+          "id": "CPU08-V007",
+          "required_interactions": [
+            "Completing-unit set \u00d7 winner \u00d7 stall duration \u00d7 result signs."
+          ],
+          "status": "open",
+          "title": "Complete multiple units when only one result slot/port is available."
+        },
+        {
+          "id": "CPU08-V008",
+          "required_interactions": [
+            "Killed unit/state \u00d7 surviving older unit \u00d7 same-cycle allocate/complete."
+          ],
+          "status": "open",
+          "title": "Branch squash clears younger producer reservations and occupied units while older work survives."
+        },
+        {
+          "id": "CPU08-V009",
+          "required_interactions": [
+            "Unit kind \u00d7 generation mismatch \u00d7 reuse distance \u00d7 output backpressure."
+          ],
+          "status": "open",
+          "title": "Late result arrives for a squashed operation after completion/FU slot reuse."
+        },
+        {
+          "id": "CPU08-V010",
+          "required_interactions": [
+            "Ready mask \u00d7 eligible ports \u00d7 age \u00d7 grant history."
+          ],
+          "status": "open",
+          "title": "Ready operations compete for asymmetric unit capabilities under sustained younger traffic."
+        },
+        {
+          "id": "CPU08-V011",
+          "required_interactions": [
+            "Memory kind \u00d7 older unresolved state \u00d7 interrupt/fault \u00d7 completed arithmetic."
+          ],
+          "status": "open",
+          "title": "Conservative loads/stores and MMIO coexist with dynamic arithmetic scheduling and interrupts."
+        },
+        {
+          "id": "CPU08-V012",
+          "required_interactions": [
+            "Scheduler phase \u00d7 outstanding response \u00d7 reset type \u00d7 reuse."
+          ],
+          "status": "open",
+          "title": "Reset during operand capture, FU execution, result arbitration, and retirement with dirty caches handled by platform contract."
+        },
+        {
+          "id": "CPU08-G001",
+          "required_interactions": [
+            "Document the implemented ISA, reset/fault policy, ownership, and unsupported features before claiming compatibility."
+          ],
+          "status": "checked",
+          "title": "Supported ISA, platform and configuration contract"
+        },
+        {
+          "id": "CPU08-G002",
+          "required_interactions": [
+            "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
+          ],
+          "status": "open",
+          "title": "Inherited and stage executable regressions"
+        },
+        {
+          "id": "CPU08-G003",
+          "required_interactions": [
+            "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
+          ],
+          "status": "checked",
+          "title": "Required checker-negative experiments"
+        },
+        {
+          "id": "CPU08-G004",
+          "required_interactions": [
+            "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
+          ],
+          "status": "open",
+          "title": "Mandatory scenario and interaction closure"
+        },
+        {
+          "id": "CPU08-G005",
+          "required_interactions": [
+            "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+          ],
+          "status": "open",
+          "title": "Reproduce failure and repair"
+        },
+        {
+          "id": "CPU08-G006",
+          "required_interactions": [
+            "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+          ],
+          "status": "open",
+          "title": "Controlled mechanism and resource-limit experiment"
+        },
+        {
+          "id": "CPU08-G007",
+          "required_interactions": [
+            "## Adversarial closure\n\nForce values of old architectural registers to differ from their pending producers so stale-read bugs cannot pass accidentally. Vary address and store-data readiness independently. Cross every queue-full condition with a redirect, and every FU completion with output backpressure. Use small circular queues to exercise reuse frequently.\n\nFormal proofs cover single writer under the baseline WAW policy, stable captured operands, unique FU ownership, ordered architectural effects, and oldest-fault handling. Prove safety even with arbitrarily delayed unit completion; liveness separately assumes eventual unit and memory service. Cover completion holes before asserting retirement behavior.\n\nGraduation requires all inherited suites and [assessment](../../docs/assessment.md), including a trace of the lesson's precise-fault example. Controlled negative-checker experiments must detect an out-of-order architectural write and a stale late completion. Report scoreboard stall classes and completion-head blocking separately from ordinary functional correctness. Historical and architectural context is in [sources](../../docs/sources.md)."
+          ],
+          "status": "open",
+          "title": "Stage-specific graduation and adversarial obligations"
+        },
+        {
+          "id": "CPU08-G008",
+          "required_interactions": [
+            "Formal proofs cover single writer under the baseline WAW policy, stable captured operands, unique FU ownership, ordered architectural effects, and oldest-fault handling. Prove safety even with arbitrarily delayed unit completion; liveness separately assumes eventual unit and memory service. Cover completion holes before asserting retirement behavior."
+          ],
+          "status": "open",
+          "title": "Reduced formal safety, nonvacuity and progress qualification"
+        },
+        {
+          "id": "CPU08-G009",
+          "required_interactions": [
+            "Reproducible configured SBI/Linux boot through userspace; for CPU6 and later include secondary-hart startup and synchronization."
+          ],
+          "status": "open",
+          "title": "External firmware and OS qualification"
+        }
+      ]
+    },
+    "9": {
+      "ledger_sha256": "e43554468318b79af4bd0cc376c8dff3d6a3e0dd18c871a75599c43ca308439a",
+      "requirements": [
+        {
+          "id": "CPU09-V001",
+          "required_interactions": [
+            "RAW/WAW/WAR combination \u00d7 completion order \u00d7 source port."
+          ],
+          "status": "open",
+          "title": "Execute the lesson's two writers to `x5` with consumers between/after them; complete the younger writer first."
+        },
+        {
+          "id": "CPU09-V002",
+          "required_interactions": [
+            "Dispatch relative to broadcast/retire \u00d7 value/tag source \u00d7 ready state."
+          ],
+          "status": "open",
+          "title": "Dispatch a consumer on the exact cycle its producer broadcasts, after completion, and at producer retirement."
+        },
+        {
+          "id": "CPU09-V003",
+          "required_interactions": [
+            "Map equal/different \u00d7 same-cycle rename \u00d7 destination class."
+          ],
+          "status": "checked",
+          "title": "Retire an older writer while the map already points to a younger same-register writer."
+        },
+        {
+          "id": "CPU09-V004",
+          "required_interactions": [
+            "Fanout \u00d7 dual-source match \u00d7 tag generation \u00d7 station age."
+          ],
+          "status": "open",
+          "title": "Have one broadcast match several station operands and both sources of one consumer; include equal index/different generation tags."
+        },
+        {
+          "id": "CPU09-V005",
+          "required_interactions": [
+            "Producer set \u00d7 winner/loser \u00d7 wait length \u00d7 squash while waiting."
+          ],
+          "status": "open",
+          "title": "Saturate common result bus with simultaneous ALU, multiply, FP, and load completions."
+        },
+        {
+          "id": "CPU09-V006",
+          "required_interactions": [
+            "Occupancy \u00d7 wrap \u00d7 completion-hole pattern \u00d7 concurrent events."
+          ],
+          "status": "open",
+          "title": "Fill and wrap ROB while allocation, writeback, exception recording, and multi-retire coincide."
+        },
+        {
+          "id": "CPU09-V007",
+          "required_interactions": [
+            "Alias pattern \u00d7 resource shortage \u00d7 accepted prefix \u00d7 destination zero."
+          ],
+          "status": "open",
+          "title": "Rename dual bundles with source/destination chains and insufficient ROB or reservation capacity."
+        },
+        {
+          "id": "CPU09-V008",
+          "required_interactions": [
+            "Nested depth \u00d7 resolving age \u00d7 surviving writers \u00d7 recovery mode."
+          ],
+          "status": "open",
+          "title": "Resolve nested branches out of order; test retirement-delayed recovery, committed-boundary restart, or surviving-map recovery."
+        },
+        {
+          "id": "CPU09-V009",
+          "required_interactions": [
+            "FU type \u00d7 reuse wrap \u00d7 old/new generation \u00d7 broadcast timing."
+          ],
+          "status": "open",
+          "title": "Return late FU result after its ROB slot has been squashed and reused."
+        },
+        {
+          "id": "CPU09-V010",
+          "required_interactions": [
+            "Fault kind \u00d7 ROB position \u00d7 older memory state \u00d7 FP flags."
+          ],
+          "status": "open",
+          "title": "Record a younger exception while older instructions and stores are unresolved."
+        },
+        {
+          "id": "CPU09-V011",
+          "required_interactions": [
+            "Store address/data readiness \u00d7 load alias \u00d7 MMIO kind \u00d7 branch squash."
+          ],
+          "status": "open",
+          "title": "Loads wait behind unresolved older stores; MMIO waits at the safe boundary despite available reservation stations."
+        },
+        {
+          "id": "CPU09-V012",
+          "required_interactions": [
+            "Version count \u00d7 station state \u00d7 result arbitration \u00d7 reset phase."
+          ],
+          "status": "open",
+          "title": "Reset with multiple versions of one register, captured values, unbroadcast results, and pending memory."
+        },
+        {
+          "id": "CPU09-G001",
+          "required_interactions": [
+            "Document the implemented ISA, reset/fault policy, ownership, and unsupported features before claiming compatibility."
+          ],
+          "status": "checked",
+          "title": "Supported ISA, platform and configuration contract"
+        },
+        {
+          "id": "CPU09-G002",
+          "required_interactions": [
+            "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
+          ],
+          "status": "open",
+          "title": "Inherited and stage executable regressions"
+        },
+        {
+          "id": "CPU09-G003",
+          "required_interactions": [
+            "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
+          ],
+          "status": "checked",
+          "title": "Required checker-negative experiments"
+        },
+        {
+          "id": "CPU09-G004",
+          "required_interactions": [
+            "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
+          ],
+          "status": "open",
+          "title": "Mandatory scenario and interaction closure"
+        },
+        {
+          "id": "CPU09-G005",
+          "required_interactions": [
+            "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+          ],
+          "status": "open",
+          "title": "Reproduce failure and repair"
+        },
+        {
+          "id": "CPU09-G006",
+          "required_interactions": [
+            "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+          ],
+          "status": "open",
+          "title": "Controlled mechanism and resource-limit experiment"
+        },
+        {
+          "id": "CPU09-G007",
+          "required_interactions": [
+            "## Recovery and closure\n\nAssign distinct data to successive versions; tests with equal values cannot expose wrong-producer selection. Force tag wraparound, short queue sizes, and result congestion. Cross simultaneous dispatch/broadcast with a squash of either the producer or consumer, preserving the correct older-survivor cases.\n\nFormal targets include map correctness relative to surviving program order, unique ROB ownership, value delivery only to matching source versions, conditional map clear, and oldest-fault precision. Model arbitrary result latency for safety, then use explicit fair-service assumptions for liveness. Check station entries remain eligible after losing arbitration rather than disappearing.\n\nGraduate with inherited architecture/platform suites, all required scenario bins, and [assessment](../../docs/assessment.md). Demonstrate checker rejection of a premature map clear and one missing generation comparison. Archive traces that separate dispatch, issue, completion, broadcast, and retirement, so performance explanations remain testable. See [sources](../../docs/sources.md) for historical and modern references."
+          ],
+          "status": "open",
+          "title": "Stage-specific graduation and adversarial obligations"
+        },
+        {
+          "id": "CPU09-G008",
+          "required_interactions": [
+            "Formal targets include map correctness relative to surviving program order, unique ROB ownership, value delivery only to matching source versions, conditional map clear, and oldest-fault precision. Model arbitrary result latency for safety, then use explicit fair-service assumptions for liveness. Check station entries remain eligible after losing arbitration rather than disappearing."
+          ],
+          "status": "open",
+          "title": "Reduced formal safety, nonvacuity and progress qualification"
+        },
+        {
+          "id": "CPU09-G009",
+          "required_interactions": [
+            "Reproducible configured SBI/Linux boot through userspace; for CPU6 and later include secondary-hart startup and synchronization."
+          ],
+          "status": "open",
+          "title": "External firmware and OS qualification"
+        }
+      ]
+    }
+  }
+}

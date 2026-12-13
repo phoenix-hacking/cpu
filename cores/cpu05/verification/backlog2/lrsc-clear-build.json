@@ -1,0 +1,64 @@
+{
+  "generation": [
+    "/workspace/scratch/3dfd0a6a6108/cpu/.tools/python/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--timing",
+    "--assert",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "--output-split-cfuncs",
+    "500",
+    "--output-groups",
+    "16",
+    "--top-module",
+    "cpu05_backlog2_lrsc_tb",
+    "cores/cpu05/rtl/cpu05_pkg.sv",
+    "cores/cpu05/verification/backlog2/mutants/clear/cpu05_l2.sv",
+    "cores/cpu05/verification/backlog2/cpu05_backlog2_lrsc_tb.sv",
+    "--Mdir",
+    "/workspace/scratch/3dfd0a6a6108/cpu/build/cpu05/backlog/backlog2-lrsc-clear",
+    "-o",
+    "sim"
+  ],
+  "compilation": [
+    "make",
+    "-C",
+    "/workspace/scratch/3dfd0a6a6108/cpu/build/cpu05/backlog/backlog2-lrsc-clear",
+    "-f",
+    "Vcpu05_backlog2_lrsc_tb.mk",
+    "-j",
+    "2",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=-std=c++20"
+  ],
+  "build_log": "cores/cpu05/verification/backlog2/backlog2-lrsc-clear-build.log",
+  "build_log_sha256": "e6d8841c0bd5da058a3a212e21b33d6635d7a6ac1370e05d1cbe3ea09af5eb16",
+  "link_log": "cores/cpu05/verification/backlog2/backlog2-lrsc-clear-link.log",
+  "link_log_sha256": "b5312218c3acff1c26e471606c2bb60904833022b5c4cdf30bf2106afa9aa582",
+  "binary_sha256": "311cf63a368abc4910450b60d6a1e041d66bb4965b624ab072919151e7466301",
+  "compiled_sources": [
+    "cores/cpu05/rtl/cpu05_pkg.sv",
+    "cores/cpu05/verification/backlog2/mutants/clear/cpu05_l2.sv",
+    "cores/cpu05/verification/backlog2/cpu05_backlog2_lrsc_tb.sv"
+  ],
+  "source_hashes": {
+    "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu05/verification/backlog2/mutants/clear/cpu05_l2.sv": "a680ff4287568ba38d87a06f4d4053152d7134044a3e90ec431efec752fb4ff6",
+    "cores/cpu05/verification/backlog2/cpu05_backlog2_lrsc_tb.sv": "97e1cb9c250969f1fcf0f16f23a583067899b4172c65f4336834f55d15070449"
+  },
+  "pre_build_source_hashes": {
+    "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu05/verification/backlog2/mutants/clear/cpu05_l2.sv": "a680ff4287568ba38d87a06f4d4053152d7134044a3e90ec431efec752fb4ff6",
+    "cores/cpu05/verification/backlog2/cpu05_backlog2_lrsc_tb.sv": "97e1cb9c250969f1fcf0f16f23a583067899b4172c65f4336834f55d15070449"
+  },
+  "input_receipt": "cores/cpu05/verification/backlog2/lrsc-clear-inputs.json",
+  "input_receipt_sha256": "98b39b1679cd9b145b62945bd76c4246cd3804bb628cc5f40f60193d9758a302",
+  "build_name": "lrsc-clear",
+  "generation_exit_code": 0,
+  "compilation_exit_code": 0
+}

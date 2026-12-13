@@ -61,7 +61,9 @@ Run `make wave3-check CPU=15` to audit the [CPU15 Wave 3 evidence](cores/cpu15/v
 
 ### CPU1–10 verification backlog
 
-The [December 13 backlog batch](verification/backlog/README.md) closes **17 additional requirement rows**, reducing the CPU1–10 open inventory from **195 to 178**. It adds measured interaction coverage, current integration controls, a reduced CPU2 forwarding proof, and stricter evidence validators. Each CPU retains its remaining obligations; full verification closure is not claimed. Production RTL was unchanged in this batch.
+The [second December 13 backlog batch](verification/backlog2/README.md) closes **50 additional existing requirement rows**, reducing the CPU1–10 open inventory from **178 to 128**. Together with the [first batch](verification/backlog/README.md), this closes **67 of the original 195 open requirements**. The new evidence covers pipeline dependencies, cache and translation interactions, coherence phases, prediction recovery, and backend register ownership. The combined check also revalidates the first batch's archived evidence.
+
+These are verified requirement closures, not counts of discovered RTL defects. Production RTL is unchanged in these two batches; verification tools and their evidence checks were corrected. Every remaining obligation keeps its original scope, and full verification closure is not claimed.
 
 ```sh
 make backlog-check

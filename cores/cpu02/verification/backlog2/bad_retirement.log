@@ -1,0 +1,11 @@
+COMMAND ["/workspace/scratch/3dfd0a6a6108/cpu/build/cpu02/backlog2/sim", "+MUTATE_TRACE"]
+BINARY_SHA256 1037b460cbc3a250ec0a9c39454993b7b3a3914ad99743f0043fb487ec35fac6
+MUTATION_TRIGGERED CPU02 retirement-data checker
+Mismatch test=alu_source_distance_stage order=0 pc=00000000 insn=80ff11b7
+DUT pc=00000000 next=00000004 rd_we=1 rd=3 value=80ff1001 trap=0 cause=0 tval=00000000
+REF pc=00000000 next=00000004 rd_we=1 rd=3 value=80ff1000 trap=0 cause=0 tval=00000000
+DUT memory addr=00000000 rmask=0 wmask=0 rdata=00000000 wdata=00000000
+REF memory addr=00000000 rmask=0 wmask=0 rdata=00000000 wdata=00000000
+[110000] %Fatal: cpu02_interaction_tb.sv:480: Assertion failed in cpu02_interaction_tb.compare_event: Architectural retirement mismatch
+%Error: /workspace/scratch/3dfd0a6a6108/cpu/cores/cpu02/verification/backlog2/cpu02_interaction_tb.sv:480: Verilog $stop
+Aborting...

@@ -1,0 +1,68 @@
+{
+  "generation": [
+    "/workspace/scratch/3dfd0a6a6108/cpu/.tools/python/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--timing",
+    "--assert",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "--output-split-cfuncs",
+    "500",
+    "--output-groups",
+    "16",
+    "--top-module",
+    "cpu07_backlog2_unit_tb",
+    "cores/cpu07/rtl/cpu07_pkg.sv",
+    "cores/cpu07/rtl/cpu07_pairing.sv",
+    "cores/cpu07/verification/backlog2/mutants/saved_index/cpu07_predictor.sv",
+    "cores/cpu07/verification/backlog2/cpu07_backlog2_unit_tb.sv",
+    "--Mdir",
+    "/workspace/scratch/3dfd0a6a6108/cpu/build/cpu07/backlog/backlog2-unit-saved_index",
+    "-o",
+    "sim"
+  ],
+  "compilation": [
+    "make",
+    "-C",
+    "/workspace/scratch/3dfd0a6a6108/cpu/build/cpu07/backlog/backlog2-unit-saved_index",
+    "-f",
+    "Vcpu07_backlog2_unit_tb.mk",
+    "-j",
+    "2",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=-std=c++20"
+  ],
+  "build_log": "cores/cpu07/verification/backlog2/backlog2-unit-saved_index-build.log",
+  "build_log_sha256": "79eea83e544a73a7fd465acb2704c1b7026702f529b33c4a02d3d29f1a784aa4",
+  "link_log": "cores/cpu07/verification/backlog2/backlog2-unit-saved_index-link.log",
+  "link_log_sha256": "88dc32a58abbfa693624d8c25c05dc1e6df02eb262be3b4cbf38bb77f6965d56",
+  "binary_sha256": "78bdfbbd3a121945e7c2fde6d2b1fa6b779e943e4bb92c570ec822370b65593e",
+  "compiled_sources": [
+    "cores/cpu07/rtl/cpu07_pkg.sv",
+    "cores/cpu07/rtl/cpu07_pairing.sv",
+    "cores/cpu07/verification/backlog2/mutants/saved_index/cpu07_predictor.sv",
+    "cores/cpu07/verification/backlog2/cpu07_backlog2_unit_tb.sv"
+  ],
+  "source_hashes": {
+    "cores/cpu07/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+    "cores/cpu07/rtl/cpu07_pairing.sv": "1085959e74bf2f18f3b33a4150e6b0b60e1ebf0370f4ddf09c40c58595c00b30",
+    "cores/cpu07/verification/backlog2/mutants/saved_index/cpu07_predictor.sv": "e85dd7f1ee86bc5ebebf781f6440c024ff65fa5364d3bb89afe90b66faebf6f7",
+    "cores/cpu07/verification/backlog2/cpu07_backlog2_unit_tb.sv": "ac0d3ad9ad7597876af33dd734822e8786a5d53dce3be0349873a2b555536766"
+  },
+  "pre_build_source_hashes": {
+    "cores/cpu07/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+    "cores/cpu07/rtl/cpu07_pairing.sv": "1085959e74bf2f18f3b33a4150e6b0b60e1ebf0370f4ddf09c40c58595c00b30",
+    "cores/cpu07/verification/backlog2/mutants/saved_index/cpu07_predictor.sv": "e85dd7f1ee86bc5ebebf781f6440c024ff65fa5364d3bb89afe90b66faebf6f7",
+    "cores/cpu07/verification/backlog2/cpu07_backlog2_unit_tb.sv": "ac0d3ad9ad7597876af33dd734822e8786a5d53dce3be0349873a2b555536766"
+  },
+  "input_receipt": "cores/cpu07/verification/backlog2/unit-saved_index-inputs.json",
+  "input_receipt_sha256": "f55c4fd76038ccdc83cb948fdc803ab1dd607e992c50946035adc9ff55485ad6",
+  "build_name": "unit-saved_index",
+  "generation_exit_code": 0,
+  "compilation_exit_code": 0
+}

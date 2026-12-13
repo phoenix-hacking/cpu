@@ -1,0 +1,64 @@
+{
+  "generation": [
+    "/workspace/scratch/3dfd0a6a6108/cpu/.tools/python/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--timing",
+    "--assert",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "--output-split-cfuncs",
+    "500",
+    "--output-groups",
+    "16",
+    "--top-module",
+    "cpu04_backlog2_timer_tb",
+    "cores/cpu04/rtl/cpu04_pkg.sv",
+    "cores/cpu04/rtl/cpu04_peripherals.sv",
+    "cores/cpu04/verification/backlog2/cpu04_backlog2_timer_tb.sv",
+    "--Mdir",
+    "/workspace/scratch/3dfd0a6a6108/cpu/build/cpu04/backlog/backlog2-timer",
+    "-o",
+    "sim"
+  ],
+  "compilation": [
+    "make",
+    "-C",
+    "/workspace/scratch/3dfd0a6a6108/cpu/build/cpu04/backlog/backlog2-timer",
+    "-f",
+    "Vcpu04_backlog2_timer_tb.mk",
+    "-j",
+    "2",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=-std=c++20"
+  ],
+  "build_log": "cores/cpu04/verification/backlog2/backlog2-timer-build.log",
+  "build_log_sha256": "5666b5902a5260bd464e05a2e67c20f9e576d6909200fa0322abd08eae764d5e",
+  "link_log": "cores/cpu04/verification/backlog2/backlog2-timer-link.log",
+  "link_log_sha256": "514ca632f556b8f7eb0d3738179156c103d1d93d1d8516c4d91eabcd1b5274e2",
+  "binary_sha256": "11a790ac34f22b6cbcbebe484091552c78a8f03687e3c8d8ccddb05ff9fb827d",
+  "compiled_sources": [
+    "cores/cpu04/rtl/cpu04_pkg.sv",
+    "cores/cpu04/rtl/cpu04_peripherals.sv",
+    "cores/cpu04/verification/backlog2/cpu04_backlog2_timer_tb.sv"
+  ],
+  "source_hashes": {
+    "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+    "cores/cpu04/rtl/cpu04_peripherals.sv": "75263bb9815d3e76d61e2c6c1cb4923ca486cf4b345bcf67d13a7ab4a55b9731",
+    "cores/cpu04/verification/backlog2/cpu04_backlog2_timer_tb.sv": "313135a62d5b637487be41874fa4a1d14791595cc5a9f51d7240cacf4c1b44c4"
+  },
+  "pre_build_source_hashes": {
+    "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+    "cores/cpu04/rtl/cpu04_peripherals.sv": "75263bb9815d3e76d61e2c6c1cb4923ca486cf4b345bcf67d13a7ab4a55b9731",
+    "cores/cpu04/verification/backlog2/cpu04_backlog2_timer_tb.sv": "313135a62d5b637487be41874fa4a1d14791595cc5a9f51d7240cacf4c1b44c4"
+  },
+  "input_receipt": "cores/cpu04/verification/backlog2/timer-inputs.json",
+  "input_receipt_sha256": "16b59e8ab2a0423217edbd58f8c97490bf302be789c6ad21c7e51d18fc12408a",
+  "build_name": "timer",
+  "generation_exit_code": 0,
+  "compilation_exit_code": 0
+}

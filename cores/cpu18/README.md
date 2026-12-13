@@ -1,6 +1,19 @@
 # CPU18 — Eight-core directory-coherent system
 
-**Status: curriculum defined; RTL and stage verification are planned, not implemented or passed.** Build on CPU17 and retain its architectural and platform contracts. The DUT, verification components, and independent behavioral models are written in SystemVerilog.
+**Waves 1 and 2 are implemented.** The [system](rtl/cpu18_system.sv) runs 16 RISC-V harts on eight independent SMT2 tiles. The [directory subsystem](rtl/cpu18_core.sv) also connects directly to verification agents for controlled overlap and fault injection. Each CPU18 build reads only local SystemVerilog inputs plus the external Accellera UVM package.
+
+Start with the [implementation contract](contract.md), [measured results](validation.md) and [wave plan](wave-plan.md). The current system executes a small machine-mode program from ROM. Cross-tile atomics, live reset and cumulative platform qualification remain open.
+
+From the repository root, run the following commands after `make bootstrap`.
+
+```sh
+make system CPU=18 SEED=73
+make wave1 CPU=18 JOBS=4
+make wave2 CPU=18 JOBS=4
+make report CPU=18
+```
+
+The second wave includes the first. Fresh runs write into the local `obj_dir`. The report validates the committed record, so a failed experiment cannot overwrite a prior pass. The sections below describe the full curriculum target.
 
 ## Why ownership needs an address
 

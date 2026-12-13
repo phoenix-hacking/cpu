@@ -53,13 +53,13 @@ def check(text):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--cpu', required=True, type=int, choices=range(1, 18))
+    parser.add_argument('--cpu', required=True, type=int, choices=range(1, 19))
     parser.add_argument('--verilator', default='verilator')
     opts = parser.parse_args()
     stage = ROOT / 'cores' / f'cpu{opts.cpu:02}'
     top = re.search(r'^RTL_TOP := (\w+)', (stage / 'tops.mk').read_text(), re.M)[1]
     command = [opts.verilator, '-DSYNTHESIS', '-f', 'rtl.f']
-    if opts.cpu in (15, 17):
+    if opts.cpu in (15, 17, 18):
         command += ['--unroll-count', '4']
     text = subprocess.check_output([*command, '-E', '-P'], cwd=stage, text=True)
     loops = check(text)

@@ -4,7 +4,7 @@ Build a small processor that you can explain cycle by cycle, then evolve it into
 
 The sequence follows the project's **Comprehensive Architecture Map for the 28-CPU RISC-V SystemVerilog Curriculum**, with the accompanying architecture reports used to explain the mechanisms, their historical development, their limits, and the experiments that distinguish a useful design from a larger one.
 
-## Independent builds for CPU1–17
+## Independent builds for CPU1–18
 
 Each [CPU folder](cores/) contains its RTL, testbenches, reference packages, UVM environment and ordered file lists. Copy one directory to build it on its own. CPU14 uses its own six-wide core and locally compiled components. Names such as `cpu11_csr` identify a block's origin in the lessons.
 
@@ -16,17 +16,18 @@ make boundary CPU=14
 make isolated-uvm CPU=14
 ```
 
-The [build and verification guide](docs/standalone.md) covers detached builds, CPU14's additional whole-core campaign, checked negative tests, coverage and the limits of RTL validation. CPU15 and CPU16 have open graduation requirements. CPU17 passed its finite two-hart contract through early Linux entry.
+The [build and verification guide](docs/standalone.md) covers detached builds, CPU14's additional whole-core campaign, checked negative tests, coverage and the limits of RTL validation. CPU15 and CPU16 have open graduation requirements. CPU17 passed its finite two-hart contract through early Linux entry. CPU18 has two completed waves and an open graduation gate.
 
 | Stage | Current target | Run |
 |---|---|---|
 | [CPU15](cores/cpu15/standalone.md) | Four- and six-wide scalar core with value prediction, selective repair, runahead and warm-reset protection | `make regress CPU=15` |
 | [CPU16](cores/cpu16/README.md) | Four- and six-wide out-of-order host with integer and FP vector arithmetic, banked writes and restartable translated memory | `make regress CPU=16` |
 | [CPU17](cores/cpu17/README.md) | Two hardware threads with shared scalar and vector lanes, coherent on-chip RAM, per-hart runahead, [paired measurements](cores/cpu17/verification/workloads.csv) and [kernel-only SMP boots](cores/cpu17/validation.md) | `make graduation CPU=17` |
+| [CPU18](cores/cpu18/README.md) | Eight SMT2 tiles with private L2 banks, distributed directories and a [16-hart coherence test](cores/cpu18/validation.md) | `make wave2 CPU=18` |
 
-Use `make report CPU=15`, `make report CPU=16` or `make report CPU=17` for a quick check of the
+Use `make report CPU=15`, `make report CPU=16`, `make report CPU=17` or `make report CPU=18` for a quick check of the
 source-bound records. See [CPU15 results](cores/cpu15/standalone-validation.md),
-[CPU16 results](cores/cpu16/validation.md) and [CPU17 results](cores/cpu17/validation.md) for exact coverage and exclusions.
+[CPU16 results](cores/cpu16/validation.md), [CPU17 results](cores/cpu17/validation.md) and [CPU18 results](cores/cpu18/validation.md) for exact coverage and exclusions.
 Use `make workloads CPU=16` for the scalar and vector loops. Run
 `make wave3-check CPU=16` to validate the [CPU16 program and unit records](cores/cpu16/validation.md) without rebuilding.
 Run `make wave3-check CPU=15` to audit the [CPU15 Wave 3 evidence](cores/cpu15/verification/final/README.md).

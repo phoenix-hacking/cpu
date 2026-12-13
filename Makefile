@@ -42,7 +42,7 @@ help:
 	@echo 'make hardware-boundary CPU=14   Exercise synthesis-defined RTL with randomized initialization'
 	@echo 'make csr-mutation CPU=5  Reproduce three interrupt defects in a disposable RTL copy'
 	@echo 'make boundary CPU=6    Check architectural edge cases for one stage'
-	@echo 'make flat-check        Check standalone build inputs for CPU1 through CPU17'
+	@echo 'make flat-check        Check standalone build inputs for CPU1 through CPU18'
 	@echo 'make regress-all        Run CPU1 through CPU14 regressions sequentially'
 	@echo 'make unit-test CPU=3    Exhaustive C decode, iterative M and cache ownership tests'
 	@echo 'make soc-test CPU=4     Execute protected MCU firmware against the SoC'
@@ -78,12 +78,15 @@ help:
 	@echo 'make qualification CPU=13  Execute and bind the complete finite CPU13 contract'
 	@echo 'make qualification CPU=14  Execute and bind every declared CPU14 qualification gate'
 	@echo 'make graduation CPU=14  Revalidate archived CPU14 evidence without installed simulation tools'
+	@echo 'make wave1 CPU=18      Check eight SMT tiles, permissions, data paths and address mapping'
+	@echo 'make wave2 CPU=18      Add races, pressure, stale responses, ID exhaustion and RTL mutations'
+	@echo 'make report CPU=18     Validate both archived waves and report remaining requirements'
 	@echo 'make wave3 CPU=17      Rebuild shared-memory, pressure and workload experiments with all prior checks'
 	@echo 'make graduation CPU=17   Revalidate the finite SMP and kernel-only campaign'
 	@echo 'make kernel-sweep CPU=17 LINUX_TAR=/path/linux-6.12.60.tar.xz  Run both boot orders and G001 tests'
 	@echo 'make wave3-check CPU=17  Verify the archived CPU17 campaigns and workload metrics'
 	@echo 'make wave2 CPU=17      Run two-hart recovery, shared resources, vector faults and prior checks'
-	@echo 'CPU15 and CPU16 have partial standalone suites. Use make regress CPU=N.'
+	@echo 'CPU15, CPU16 and CPU18 have partial standalone suites. Use make regress CPU=N.'
 bootstrap:
 	sh tools/bootstrap.sh
 ifneq ($(filter 15 16,$(CPU_NUMBER)),)
@@ -180,6 +183,18 @@ cpu16-configuration-report:
 boundary:
 	$(STAGE_MAKE) matrix
 endif
+else ifeq ($(CPU_NUMBER),18)
+.PHONY: wave1 wave1-check wave2 wave2-check system
+guard:
+	@test -s cores/cpu18/rtl.f
+CPU18_MAKE = $(MAKE) -C cores/cpu18 VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' JOBS=$(JOBS)
+lint test system uvm rtl-mutation wave1 wave2 regress: guard
+	$(CPU18_MAKE) $@
+fast-regress: test
+uvm-regress: uvm
+wave1-check wave2-check report: guard
+	$(CPU18_MAKE) check
+	python3 tools/coverage-audit.py --cpu 18 --validate-evidence
 else ifeq ($(CPU_NUMBER),17)
 .PHONY: wave1 wave1-check wave2 wave2-check wave3 wave3-check communication pressure workloads home-mutation service control pool vector
 guard:
@@ -332,7 +347,7 @@ flat-check:
 	python3 tools/check-flat.py
 	python3 tools/test-portability.py
 
-ifeq ($(filter 15 16 17,$(CPU_NUMBER)),)
+ifeq ($(filter 15 16 17 18,$(CPU_NUMBER)),)
 boundary hardware-boundary: guard
 	python3 tools/boundary.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)' --jobs $(JOBS) $(if $(filter hardware-boundary,$@),--hardware)
 
@@ -368,7 +383,7 @@ endif
 hardware-check: guard
 	python3 tools/rtl-hardware.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)'
 
-ifneq ($(filter 15 16 17,$(CPU_NUMBER)),)
+ifneq ($(filter 15 16 17 18,$(CPU_NUMBER)),)
 regress: hardware-check
 else
 regress: boundary hardware-check

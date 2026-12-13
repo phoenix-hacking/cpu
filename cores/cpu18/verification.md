@@ -1,6 +1,6 @@
 # CPU18 verification plan
 
-**Status: planned requirements and scenarios. No CPU18 DUT, executable stage suite, coverage result, or proof is claimed by this document.** Inherit every applicable CPU01–CPU17 suite; a changed implementation must re-establish the same contract. Unsupported configuration features are excluded explicitly in the manifest, never silently counted as passes.
+**Waves 1 and 2 have executable evidence for ten scenarios.** See the [validation report](validation.md) for the coverage definitions, [requirements](verification/requirements.json) for interaction mappings and [wave plan](wave-plan.md) for V008, V009 and G001. The [system contract](contract.md) defines the finite configuration. The complete obligations below remain in force, including all applicable inherited suites.
 
 ## Environment and observation
 

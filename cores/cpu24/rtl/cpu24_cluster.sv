@@ -31,7 +31,10 @@ module cpu24_cluster #(parameter int T=64, BIG=T/2,parameter bit HASH=0)(
     else if(a[0] && v[0]) begin
       dma_owner<=dma_ready_o && dma_valid_i;
       dma_turn<=!(dma_ready_o && dma_valid_i);
-    end else if(dma_rsp_valid_o) dma_owner<=0;
+    end else begin
+      if(dma_rsp_valid_o) dma_owner<=0;
+      if(a[0] && !rom_valid[0]) dma_turn<=1;
+    end
   end
   logic stop,error,drained;
   // Keep normal requests enabled while previously dispatched operations
@@ -81,9 +84,9 @@ module cpu24_cluster #(parameter int T=64, BIG=T/2,parameter bit HASH=0)(
     assign index_o[t]=q[t].payload.addr[23:3];
     logic [23:0] pending_irq;
     wire [23:0] interrupts=pending_irq | irq_i[t];
-    wire select_dma=t==0 && dma_valid_i && (dma_turn || !req) && phase==RUN;
+    wire select_dma=t==0 && dma_valid_i && dma_turn && phase==RUN;
     wire from_dma=t==0 && dma_owner;
-    if(t==0) assign dma_ready_o=a[0] && !rom_valid[0] && phase==RUN && (dma_turn || !req);
+    if(t==0) assign dma_ready_o=a[0] && !rom_valid[0] && phase==RUN && dma_turn;
     assign inject[t]=select_dma ? dma_i : q[t];
     assign v[t]=!rom_valid[t] && (select_dma || (req && !fetch && !isolated_o[t]));
     assign ready=!rom_valid[t] && a[t] && !select_dma && !isolated_o[t];

@@ -80,7 +80,7 @@ module cpu24_matrix import cpu24_pkg::*; #(parameter int TILE=2)(
       for(int i=0;i<4;i++) accum[i]<=0;
     end else begin
       if(reset_i) flushing<=1;
-      if(abort_i && active) cancel<=1;
+      if(abort_i && (active || pop)) cancel<=1;
       if(active && !waiting && stop_now)
         finish_cmd((reset_i || flushing) ? RESET : ABORTED,0);
       else if(!paused_o) case(state)

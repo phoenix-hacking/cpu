@@ -1,6 +1,6 @@
 # CPU23 — Virtualized server platform
 
-**Status: curriculum defined; RTL and stage verification are planned, not implemented or passed.** Build on CPU22 and retain its architectural and platform contracts. The DUT, verification components, and independent behavioral models are written in SystemVerilog.
+**CPU23 has a standalone RTL implementation and executable tests.** Read the [contract](contract.md), [wave plan](wave-plan.md) and [measured results](validation.md) before using it. Run `make report CPU=23` from the repository root to validate the archived results or `make test CPU=23` to execute the fast regressions. The Linux experiment uses a small, fixed-configuration HS monitor and a kernel-only VS driver.
 
 ## Why a guest needs more than a second page table
 

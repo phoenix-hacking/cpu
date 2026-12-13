@@ -241,13 +241,13 @@ kernel-sweep: guard
 	$(CPU19_MAKE) kernel-sweep LINUX_TAR='$(if $(LINUX_TAR),$(abspath $(LINUX_TAR)))'
 wave1-check wave2-check wave3-check report: graduation
 else ifeq ($(CPU_NUMBER),23)
-.PHONY: mmu io aia trap pressure device images litmus formal inherit wave1 wave2 wave3 kernel scale migrate
+.PHONY: mmu io aia trap pressure device images litmus formal inherit wave1 wave2 wave3 kernel scale migrate replay ral-negative g001
 guard:
 	@test -s cores/cpu23/rtl.f
 CPU23_MAKE = $(MAKE) -C cores/cpu23 VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' JOBS=$(JOBS)
-test lint mmu io aia trap pressure device images litmus uvm rtl-mutation formal inherit wave1 wave2 scale migrate: guard
+test lint mmu io aia trap pressure device images litmus uvm rtl-mutation ral-negative formal inherit wave1 wave2 scale migrate: guard
 	$(CPU23_MAKE) $@
-wave3 kernel regress: guard
+wave3 kernel regress replay: guard
 	$(CPU23_MAKE) $@ LINUX_TAR='$(if $(LINUX_TAR),$(abspath $(LINUX_TAR)))' GUEST_DIR='$(if $(GUEST_DIR),$(abspath $(GUEST_DIR)))'
 unit-test boundary: test
 system: device scale migrate
@@ -562,6 +562,7 @@ qualification:
 	python3 tools/finish-cpu14.py --write --bind
 	$(MAKE) graduation CPU=14
 else ifeq ($(CPU_NUMBER),23)
+g001: graduation
 graduation: report
 	python3 tools/coverage-audit.py --cpu 23 --require-closed
 qualification: regress

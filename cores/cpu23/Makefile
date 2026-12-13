@@ -22,6 +22,7 @@ kernel: obj_dir/v4/sim
 	@set -e; for n in 0 7; do python3 kernel/run.py "$(GUEST_PATH)" $$n; done
 	python3 kernel/run.py "$(GUEST_PATH)" 0 --vs
 	python3 kernel/run.py "$(GUEST_PATH)" 0 --vs --driver
+	python3 kernel/run.py "$(GUEST_PATH)" 0 --paired
 .DEFAULT_GOAL := test
 obj_dir/mmu%/sim: $(strip $(file <mmu.f)) tb/cpu23_mmu_tb.sv
 	mkdir -p $(@D)
@@ -121,3 +122,6 @@ wave3: images inherit litmus device scale migrate kernel
 regress: wave2 wave3
 report:
 	python3 verification/report.py
+.PHONY: replay
+replay:
+	bash verification/replay.sh

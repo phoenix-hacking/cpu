@@ -3,6 +3,9 @@ module cpu23_system_tb #(parameter int T=4);
   import cpu05_pkg::*;
   localparam int H=2*T;
   bit clk,rst_n,move_test,request_move,issued,moved;
+  bit paired,hs_entry,hs_launch;
+  bit [31:0] monitor_code[59];
+  int prior_records,host_at,launch_at,host_returns;
   bit guest;bit [H-1:0] g_fault,sbi,linux_entry;int groots;
   int before_move,after_move;
   always @(negedge clk) if(rst_n && move_test) begin
@@ -80,14 +83,32 @@ module cpu23_system_tb #(parameter int T=4);
       endcase
     end else begin
       if(mark>=64'he18 && mark<=64'he23) $fatal(1,"GUEST hart=%0d mark=%h",h,mark);
+      if(paired && h==0 && !hs_launch) begin
+        if(r.trap && (r.cause!=12 || r.pc[63])) $fatal(1,"HS kernel fault %h %h %h",r.pc,r.cause,r.tval);
+        if(r.pc==start_pc) begin
+          if(hs_entry || r.privilege!=PRIV_S || satp[0][0][63:60]!=8) $fatal(1,"HS entry");
+          hs_entry=1;host_at=cycle;
+          $display("HOST_KERNEL cycle=%0d pc=%h",cycle,r.pc);$fflush();
+        end
+        if(r.pc==primary && !hs_entry) $fatal(1,"premature launch");
+        if(r.insn==32'h10200073 && r.pc[63:12]==52'hffffffff801c0) begin
+          if(!hs_entry) $fatal(1,"launch before host");
+          hs_launch=1;launch_at=cycle;prior_records=records[h]+1;
+        end
+        records[h]++;total++;pc[h]=r.pc;
+        if(r.insn==32'h10500073 || cycle>150000) $fatal(1,"host parked %h",r.pc);
+        return;
+      end
+      if(paired && h==0 && r.insn==32'h10200073 && r.pc[63:12]==52'hffffffff801c0)
+        host_returns++;
       if(guest && !linux_entry[h] && r.pc!=64'h80200000) begin
         if($test$plusargs("TRACE") && h==leader) $display("BOOT pc=%h insn=%h val=%h cause=%h trap=%d",r.pc,r.insn,r.rd_data,r.cause,r.trap);
         if(r.trap) begin
-          if(r.cause==21 && !g_fault[h] && r.tval==64'h40000000) g_fault[h]=1;
+          if(r.cause==21 && !g_fault[h] && r.tval==(paired ? 64'h80a00000 : 64'h40000000)) g_fault[h]=1;
           else if(r.cause==10 && g_fault[h] && !sbi[h]) sbi[h]=1;
           else $fatal(1,"unexpected guest exit h=%d cause=%d pc=%h tval=%h",h,r.cause,r.pc,r.tval);
         end
-        if(records[h]>120 || r.insn==32'h10500073) $fatal(1,"HS boot did not return");
+        if(records[h]-(h==0 ? prior_records : 0)>120 || r.insn==32'h10500073) $fatal(1,"HS boot did not return");
         records[h]++;total++;pc[h]=r.pc;
         return;
       end
@@ -145,7 +166,7 @@ module cpu23_system_tb #(parameter int T=4);
         walks++;
         if(p.req.payload.addr==64'h80004010) groots++;
       end
-      if(driver && ev[d].write && p.req.payload.addr==64'h80014000) begin
+      if(driver && ev[d].write && p.req.payload.addr==(paired ? 64'h80bf0000 : 64'h80014000)) begin
         if(doorbell || !call_seen || ev[d].after_data[63:0]!='h23) $fatal(1,"SBI doorbell");
         submit_at=cycle;doorbell=1;
       end
@@ -197,6 +218,12 @@ module cpu23_system_tb #(parameter int T=4);
         $display("MOVE_PASS tiles=%0d pre=%0d post=%0d generation=%0d moves=%0d",T,before_move,after_move,generation,moves);
       end
       if(guest && (groots==0 || !(&sbi) || !(&g_fault))) $fatal(1,"VS evidence");
+      if(paired) begin
+        if(!hs_entry || !hs_launch || host_returns!=3 || launch_at<=host_at ||
+           entries[0]<=launch_at || !g_fault[0]) $fatal(1,"missing HS/VS boundary");
+        $display("PAIRED_PASS HS=%0d launch=%0d VS=%0d returns=%0d denied=%0d",
+                  host_at,launch_at,entries[0],host_returns,$countones(g_fault));
+      end
       if(driver) begin
         if(!confirmed || !call_seen || commands!=2 || fences!=1 || walk_reads!=6 ||
            exit_cost<=0 || complete_at<=submit_at) $fatal(1,"missing Linux device path");
@@ -224,7 +251,24 @@ module cpu23_system_tb #(parameter int T=4);
         // GPA 0x80000000 -> SPA 0x80000000. A/D/U/X/W/R/V.
         rom['h802]=64'h200000df;
       end
+      paired=$test$plusargs("PAIRED");
       driver=$test$plusargs("DRIVER");
+      if(paired) begin
+        if(!guest || !driver || leader!=0) $fatal(1,"paired options");
+        // The host Linux copy has its own data, BSS, page tables and
+        // stack. The guest cannot translate the host 2 MiB window.
+        for(int k=0;k<262144;k++) rom['h140000+k]=rom['h40000+k];
+        $readmemh("kernel/paired.hex",rom);
+        $readmemh("kernel/host.hex",monitor_code);
+        rom['h15c0b1][31:0]=monitor_code[0];
+        for(int k=0;k<29;k++) rom['h178000+k]={monitor_code[2*k+2],monitor_code[2*k+1]};
+        rom['h802]=64'h20006001;
+        for(int k=1;k<=7;k++) if(k!=5)
+          rom['h3000+k]=64'h200000df+(64'(k)<<19);
+        rom['h3000]=64'h20006401;
+        rom['h3200]=64'h2000005b;
+        for(int k=256;k<280;k++) rom['h3200+k]=64'h200000df+(64'(k)<<10);
+      end
       if(driver) begin
         if(!guest || primary!=64'hffffffff800e0588 || rom['h5c0b1][31:0]!=32'he8da7175)
           $fatal(1,"driver ABI");

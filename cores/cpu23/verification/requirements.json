@@ -1,251 +1,507 @@
 {
-  "schema_version": 1,
   "cpu": 23,
   "requirements": [
     {
-      "id": "CPU23-V001",
-      "title": "Cross VS-stage and G-stage read/write/execute permissions, page sizes, and Bare modes.",
-      "status": "open",
       "evidence": [
         {
+          "detail": "Independent nested translator applies both stages and all required page-table access permissions; no forbidden access reaches memory.",
           "kind": "source",
-          "path": "cores/cpu23/verification.md",
-          "detail": "Independent nested translator applies both stages and all required page-table access permissions; no forbidden access reaches memory."
+          "path": "cores/cpu23/verification.md"
+        },
+        {
+          "detail": "CPU23 finite profile. Replay make mmu. See validation.md for the stimulus, counters and exclusions.",
+          "kind": "coverage",
+          "path": "cores/cpu23/verification/results.json"
         }
       ],
+      "id": "CPU23-V001",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V001.n2.s23.matrix",
+            "V001.n2.s2718.matrix",
+            "V001.n8.s23.matrix",
+            "V001.n8.s2718.matrix"
+          ],
+          "interaction": "Stage mode \u00d7 permission \u00d7 privilege \u00d7 page size \u00d7 leaf/nonleaf outcome.",
+          "path": "cores/cpu23/verification/results.json",
+          "required_cells": [
+            "V001.n2.s23.matrix",
+            "V001.n2.s2718.matrix",
+            "V001.n8.s23.matrix",
+            "V001.n8.s2718.matrix"
+          ]
+        }
+      ],
+      "open": [],
       "required_interactions": [
         "Stage mode \u00d7 permission \u00d7 privilege \u00d7 page size \u00d7 leaf/nonleaf outcome."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "Cross VS-stage and G-stage read/write/execute permissions, page sizes, and Bare modes."
     },
     {
-      "id": "CPU23-V002",
-      "title": "Fault the guest access and each guest page-table access at each translation level.",
-      "status": "open",
       "evidence": [
         {
+          "detail": "Architectural trap model checks exact cause, destination, address metadata and guest state from the pinned H specification.",
           "kind": "source",
-          "path": "cores/cpu23/verification.md",
-          "detail": "Architectural trap model checks exact cause, destination, address metadata and guest state from the pinned H specification."
+          "path": "cores/cpu23/verification.md"
+        },
+        {
+          "detail": "CPU23 finite profile. Replay make mmu trap. See validation.md for the stimulus, counters and exclusions.",
+          "kind": "coverage",
+          "path": "cores/cpu23/verification/results.json"
         }
       ],
+      "id": "CPU23-V002",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V002.n2.s23.levels",
+            "V002.n2.s2718.levels",
+            "V002.n8.s23.levels",
+            "V002.n8.s2718.levels",
+            "V002.trap.HS",
+            "V002.trap.M",
+            "V002.trap.VS"
+          ],
+          "interaction": "VS/G-stage fault \u00d7 access kind \u00d7 walk level \u00d7 guest/host target.",
+          "path": "cores/cpu23/verification/results.json",
+          "required_cells": [
+            "V002.n2.s23.levels",
+            "V002.n2.s2718.levels",
+            "V002.n8.s23.levels",
+            "V002.n8.s2718.levels",
+            "V002.trap.HS",
+            "V002.trap.M",
+            "V002.trap.VS"
+          ]
+        }
+      ],
+      "open": [],
       "required_interactions": [
         "VS/G-stage fault \u00d7 access kind \u00d7 walk level \u00d7 guest/host target."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "Fault the guest access and each guest page-table access at each translation level."
     },
     {
-      "id": "CPU23-V003",
-      "title": "Reuse VMIDs, ASIDs and context slots while old translations remain cached.",
-      "status": "open",
       "evidence": [
         {
+          "detail": "Identity/generation oracle prevents cross-guest hits and verifies required invalidation before reuse.",
           "kind": "source",
-          "path": "cores/cpu23/verification.md",
-          "detail": "Identity/generation oracle prevents cross-guest hits and verifies required invalidation before reuse."
+          "path": "cores/cpu23/verification.md"
+        },
+        {
+          "detail": "CPU23 finite profile. Replay make mmu. See validation.md for the stimulus, counters and exclusions.",
+          "kind": "coverage",
+          "path": "cores/cpu23/verification/results.json"
         }
       ],
+      "id": "CPU23-V003",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V003.n2.s23.identities",
+            "V003.n2.s2718.identities",
+            "V003.n8.s23.identities",
+            "V003.n8.s2718.identities"
+          ],
+          "interaction": "Identifier wrap/reuse \u00d7 global entry \u00d7 nested cache level \u00d7 same virtual address.",
+          "path": "cores/cpu23/verification/results.json",
+          "required_cells": [
+            "V003.n2.s23.identities",
+            "V003.n2.s2718.identities",
+            "V003.n8.s23.identities",
+            "V003.n8.s2718.identities"
+          ]
+        }
+      ],
+      "open": [],
       "required_interactions": [
         "Identifier wrap/reuse \u00d7 global entry \u00d7 nested cache level \u00d7 same virtual address."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "Reuse VMIDs, ASIDs and context slots while old translations remain cached."
     },
     {
-      "id": "CPU23-V004",
-      "title": "Complete old page walks immediately before, during and after HFENCE/SFENCE completion.",
-      "status": "open",
       "evidence": [
         {
+          "detail": "Fence contract and outstanding-walk model prohibit stale repopulation within specified scope.",
           "kind": "source",
-          "path": "cores/cpu23/verification.md",
-          "detail": "Fence contract and outstanding-walk model prohibit stale repopulation within specified scope."
+          "path": "cores/cpu23/verification.md"
+        },
+        {
+          "detail": "CPU23 finite profile. Replay make mmu. See validation.md for the stimulus, counters and exclusions.",
+          "kind": "coverage",
+          "path": "cores/cpu23/verification/results.json"
         }
       ],
+      "id": "CPU23-V004",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V004.n2.s23.fence_cases",
+            "V004.n2.s2718.fence_cases",
+            "V004.n8.s23.fence_cases",
+            "V004.n8.s2718.fence_cases"
+          ],
+          "interaction": "Fence scope \u00d7 walk level \u00d7 completion ordering \u00d7 concurrent mapping change.",
+          "path": "cores/cpu23/verification/results.json",
+          "required_cells": [
+            "V004.n2.s23.fence_cases",
+            "V004.n2.s2718.fence_cases",
+            "V004.n8.s23.fence_cases",
+            "V004.n8.s2718.fence_cases"
+          ]
+        }
+      ],
+      "open": [],
       "required_interactions": [
         "Fence scope \u00d7 walk level \u00d7 completion ordering \u00d7 concurrent mapping change."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "Complete old page walks immediately before, during and after HFENCE/SFENCE completion."
     },
     {
-      "id": "CPU23-V005",
-      "title": "Fill IOMMU invalidation queues and interleave commands, completion records and DMA.",
-      "status": "open",
       "evidence": [
         {
+          "detail": "Command ledger verifies architectural ordering and completion guarantees independently of CPU fence events.",
           "kind": "source",
-          "path": "cores/cpu23/verification.md",
-          "detail": "Command ledger verifies architectural ordering and completion guarantees independently of CPU fence events."
+          "path": "cores/cpu23/verification.md"
+        },
+        {
+          "detail": "CPU23 finite profile. Replay make io uvm pressure. See validation.md for the stimulus, counters and exclusions.",
+          "kind": "coverage",
+          "path": "cores/cpu23/verification/results.json"
         }
       ],
+      "id": "CPU23-V005",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V005.ring.s23",
+            "V005.ring.s2718",
+            "V005.ring.s71",
+            "V005.ring.s8191",
+            "V005.uvm_cross"
+          ],
+          "interaction": "Queue wrap/full \u00d7 command type \u00d7 completion delay \u00d7 outstanding translation.",
+          "path": "cores/cpu23/verification/results.json",
+          "required_cells": [
+            "V005.ring.s23",
+            "V005.ring.s2718",
+            "V005.ring.s71",
+            "V005.ring.s8191",
+            "V005.uvm_cross"
+          ]
+        }
+      ],
+      "open": [],
       "required_interactions": [
         "Queue wrap/full \u00d7 command type \u00d7 completion delay \u00d7 outstanding translation."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "Fill IOMMU invalidation queues and interleave commands, completion records and DMA."
     },
     {
-      "id": "CPU23-V006",
-      "title": "Revoke a DMA buffer and reuse its physical page for another guest.",
-      "status": "open",
       "evidence": [
         {
+          "detail": "Versioned ownership scoreboard requires old accesses resolved before reuse and no late write into the new owner.",
           "kind": "source",
-          "path": "cores/cpu23/verification.md",
-          "detail": "Versioned ownership scoreboard requires old accesses resolved before reuse and no late write into the new owner."
+          "path": "cores/cpu23/verification.md"
+        },
+        {
+          "detail": "CPU23 finite profile. Replay make io device. See validation.md for the stimulus, counters and exclusions.",
+          "kind": "coverage",
+          "path": "cores/cpu23/verification/results.json"
         }
       ],
+      "id": "CPU23-V006",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V006.revoke.s23",
+            "V006.revoke.s2718",
+            "V006.revoke.s71",
+            "V006.revoke.s8191"
+          ],
+          "interaction": "Read/write DMA \u00d7 accepted/not accepted \u00d7 cache/walk hit \u00d7 revocation phase.",
+          "path": "cores/cpu23/verification/results.json",
+          "required_cells": [
+            "V006.revoke.s23",
+            "V006.revoke.s2718",
+            "V006.revoke.s71",
+            "V006.revoke.s8191"
+          ]
+        }
+      ],
+      "open": [],
       "required_interactions": [
         "Read/write DMA \u00d7 accepted/not accepted \u00d7 cache/walk hit \u00d7 revocation phase."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "Revoke a DMA buffer and reuse its physical page for another guest."
     },
     {
-      "id": "CPU23-V007",
-      "title": "Use identical addresses under different device/process contexts and inject malformed context entries.",
-      "status": "open",
       "evidence": [
         {
+          "detail": "IOMMU reference checks context lookup, permissions, configured translation stages and specified fault-queue records.",
           "kind": "source",
-          "path": "cores/cpu23/verification.md",
-          "detail": "IOMMU reference checks context lookup, permissions, configured translation stages and specified fault-queue records."
+          "path": "cores/cpu23/verification.md"
+        },
+        {
+          "detail": "CPU23 finite profile. Replay make io. See validation.md for the stimulus, counters and exclusions.",
+          "kind": "coverage",
+          "path": "cores/cpu23/verification/results.json"
         }
       ],
+      "id": "CPU23-V007",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V007.descriptor.s23",
+            "V007.descriptor.s2718",
+            "V007.descriptor.s71",
+            "V007.descriptor.s8191"
+          ],
+          "interaction": "Device/process alias \u00d7 context-cache hit/miss \u00d7 invalid descriptor \u00d7 fault-queue full.",
+          "path": "cores/cpu23/verification/results.json",
+          "required_cells": [
+            "V007.descriptor.s23",
+            "V007.descriptor.s2718",
+            "V007.descriptor.s71",
+            "V007.descriptor.s8191"
+          ]
+        }
+      ],
+      "open": [],
       "required_interactions": [
         "Device/process alias \u00d7 context-cache hit/miss \u00d7 invalid descriptor \u00d7 fault-queue full."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "Use identical addresses under different device/process contexts and inject malformed context entries."
     },
     {
-      "id": "CPU23-V008",
-      "title": "Retarget MSIs among harts and guest interrupt files during masking and reassignment.",
-      "status": "open",
       "evidence": [
         {
+          "detail": "Interrupt identity oracle checks legal target and no cross-guest delivery; stale context is invalidated as specified.",
           "kind": "source",
-          "path": "cores/cpu23/verification.md",
-          "detail": "Interrupt identity oracle checks legal target and no cross-guest delivery; stale context is invalidated as specified."
+          "path": "cores/cpu23/verification.md"
+        },
+        {
+          "detail": "CPU23 finite profile. Replay make aia device. See validation.md for the stimulus, counters and exclusions.",
+          "kind": "coverage",
+          "path": "cores/cpu23/verification/results.json"
         }
       ],
+      "id": "CPU23-V008",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V008.assignments",
+            "V008.device"
+          ],
+          "interaction": "Hart \u00d7 guest file \u00d7 enabled/pending \u00d7 reassignment ordering.",
+          "path": "cores/cpu23/verification/results.json",
+          "required_cells": [
+            "V008.assignments",
+            "V008.device"
+          ]
+        }
+      ],
+      "open": [],
       "required_interactions": [
         "Hart \u00d7 guest file \u00d7 enabled/pending \u00d7 reassignment ordering."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "Retarget MSIs among harts and guest interrupt files during masking and reassignment."
     },
     {
-      "id": "CPU23-V009",
-      "title": "Exercise APLIC source and IMSIC pending/enable/claim transitions through official registers.",
-      "status": "open",
       "evidence": [
         {
+          "detail": "RAL prediction checks defined access semantics and interrupt state, including repeated and simultaneous events.",
           "kind": "source",
-          "path": "cores/cpu23/verification.md",
-          "detail": "RAL prediction checks defined access semantics and interrupt state, including repeated and simultaneous events."
+          "path": "cores/cpu23/verification.md"
+        },
+        {
+          "detail": "CPU23 finite profile. Replay make aia. See validation.md for the stimulus, counters and exclusions.",
+          "kind": "coverage",
+          "path": "cores/cpu23/verification/results.json"
         }
       ],
+      "id": "CPU23-V009",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V009.sources"
+          ],
+          "interaction": "Source mode \u00d7 priority \u00d7 claim/complete/read/write side effects \u00d7 event coincidence.",
+          "path": "cores/cpu23/verification/results.json",
+          "required_cells": [
+            "V009.sources"
+          ]
+        }
+      ],
+      "open": [],
       "required_interactions": [
         "Source mode \u00d7 priority \u00d7 claim/complete/read/write side effects \u00d7 event coincidence."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "Exercise APLIC source and IMSIC pending/enable/claim transitions through official registers."
     },
     {
-      "id": "CPU23-V010",
-      "title": "Saturate nested walks, DMA faults, command queues and interrupt traffic together.",
-      "status": "open",
       "evidence": [
         {
+          "detail": "Conservation and progress monitors detect lost requests or circular waits under declared downstream fairness.",
           "kind": "source",
-          "path": "cores/cpu23/verification.md",
-          "detail": "Conservation and progress monitors detect lost requests or circular waits under declared downstream fairness."
+          "path": "cores/cpu23/verification.md"
+        },
+        {
+          "detail": "CPU23 finite profile. Replay make pressure. See validation.md for the stimulus, counters and exclusions.",
+          "kind": "coverage",
+          "path": "cores/cpu23/verification/results.json"
         }
       ],
+      "id": "CPU23-V010",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V010.full",
+            "V010.held",
+            "V010.overlap"
+          ],
+          "interaction": "All queues near full \u00d7 CPU/DMA/interrupt class \u00d7 response/error backpressure.",
+          "path": "cores/cpu23/verification/results.json",
+          "required_cells": [
+            "V010.full",
+            "V010.held",
+            "V010.overlap"
+          ]
+        }
+      ],
+      "open": [],
       "required_interactions": [
         "All queues near full \u00d7 CPU/DMA/interrupt class \u00d7 response/error backpressure."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "Saturate nested walks, DMA faults, command queues and interrupt traffic together."
     },
     {
-      "id": "CPU23-V011",
-      "title": "Reset devices, guests if supported, and the full platform with outstanding work.",
-      "status": "open",
       "evidence": [
         {
+          "detail": "Reset model distinguishes architectural context reset from global reset; late old-epoch effects cannot target new owners.",
           "kind": "source",
-          "path": "cores/cpu23/verification.md",
-          "detail": "Reset model distinguishes architectural context reset from global reset; late old-epoch effects cannot target new owners."
+          "path": "cores/cpu23/verification.md"
+        },
+        {
+          "detail": "CPU23 finite profile. Replay make mmu io aia device. See validation.md for the stimulus, counters and exclusions.",
+          "kind": "coverage",
+          "path": "cores/cpu23/verification/results.json"
         }
       ],
+      "id": "CPU23-V011",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V011.dma_reset.s23",
+            "V011.dma_reset.s2718",
+            "V011.dma_reset.s71",
+            "V011.dma_reset.s8191",
+            "V011.full_system"
+          ],
+          "interaction": "Reset scope \u00d7 in-flight DMA/walk/MSI \u00d7 retained queue memory \u00d7 context reuse.",
+          "path": "cores/cpu23/verification/results.json",
+          "required_cells": [
+            "V011.dma_reset.s23",
+            "V011.dma_reset.s2718",
+            "V011.dma_reset.s71",
+            "V011.dma_reset.s8191",
+            "V011.full_system"
+          ]
+        }
+      ],
+      "open": [],
       "required_interactions": [
         "Reset scope \u00d7 in-flight DMA/walk/MSI \u00d7 retained queue memory \u00d7 context reuse."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "Reset devices, guests if supported, and the full platform with outstanding work."
     },
     {
-      "id": "CPU23-V012",
-      "title": "Mutate a permission intersection, guest tag, invalidation completion, and RAL side-effect prediction.",
-      "status": "open",
       "evidence": [
         {
+          "detail": "Translation, isolation, lifecycle and register checkers reject the intended mutation with named requirements.",
           "kind": "source",
-          "path": "cores/cpu23/verification.md",
-          "detail": "Translation, isolation, lifecycle and register checkers reject the intended mutation with named requirements."
+          "path": "cores/cpu23/verification.md"
+        },
+        {
+          "detail": "CPU23 finite profile. Replay make rtl-mutation ral-negative. See validation.md for the stimulus, counters and exclusions.",
+          "kind": "coverage",
+          "path": "cores/cpu23/verification/results.json"
         }
       ],
+      "id": "CPU23-V012",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "V012.completion",
+            "V012.intersection",
+            "V012.native_cqcsr",
+            "V012.ral",
+            "V012.vmid"
+          ],
+          "interaction": "Each mutant detected; host/guest Linux and direct-device regression evidence attached.",
+          "path": "cores/cpu23/verification/results.json",
+          "required_cells": [
+            "V012.completion",
+            "V012.intersection",
+            "V012.native_cqcsr",
+            "V012.ral",
+            "V012.vmid"
+          ]
+        }
+      ],
+      "open": [],
       "required_interactions": [
         "Each mutant detected; host/guest Linux and direct-device regression evidence attached."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "Mutate a permission intersection, guest tag, invalidation completion, and RAL side-effect prediction."
     },
     {
-      "id": "CPU23-G001",
-      "title": "Complete inherited suites and all stage graduation obligations",
-      "status": "open",
       "evidence": [
         {
+          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative.",
           "kind": "source",
-          "path": "cores/cpu23/verification.md",
-          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+          "path": "cores/cpu23/verification.md"
+        },
+        {
+          "detail": "CPU23 finite profile. Replay make regress. See validation.md for the stimulus, counters and exclusions.",
+          "kind": "coverage",
+          "path": "cores/cpu23/verification/results.json"
         }
       ],
+      "id": "CPU23-G001",
+      "inapplicability_reason": null,
+      "interaction_evidence": [],
+      "open": [],
       "required_interactions": [],
-      "open": [
-        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "Complete inherited suites and all stage graduation obligations"
     }
-  ]
+  ],
+  "schema_version": 1
 }

@@ -15,6 +15,15 @@ _start:
   csrw mideleg,t0
   li t0,0xe00
   csrw mstatus,t0
+.ifdef PAIRED
+  # Secondary harts use the common low HS entry. The boot hart
+  # starts an independent early Linux image in host-only RAM.
+  bnez a0,secondary
+  li t0,0x80a00000
+  csrw mepc,t0
+  mret
+secondary:
+.endif
   la t0,host
   csrw mepc,t0
   mret
@@ -36,7 +45,11 @@ enter:
   csrs sstatus,t0
   sret
 guest:
+.ifdef PAIRED
+  li t1,0x80a00000
+.else
   li t1,0x40000000
+.endif
   ld t2,0(t1)
   mv s0,a0
   mv s1,a1

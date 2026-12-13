@@ -1,8 +1,8 @@
 # CPU23 verification plan
 
-**Status: planned requirements and scenarios. No CPU23 DUT, executable stage suite, coverage result, or proof is claimed by this document.** Inherit every applicable CPU01–CPU22 suite; a changed implementation must re-establish the same contract. Unsupported configuration features are excluded explicitly in the manifest, never silently counted as passes.
+**Executable finite profile.** The table below preserves the original requirements. [Validation](validation.md) identifies the measured interactions, replay commands and limits. [The contract](contract.md) describes the supported configuration. The reference specification and the teaching implementation have different scopes.
 
-## Environment and observation
+## Verification objectives
 
 Instantiate host/guest instruction agents, CPU translation/page-table agents, DMA device/process agents, interrupt/MSI agents, and official MMIO/queue agents. Coordinate them with virtual sequences; retain the full earlier coherence and memory-model suites.
 

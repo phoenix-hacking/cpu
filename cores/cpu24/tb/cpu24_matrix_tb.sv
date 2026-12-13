@@ -23,6 +23,7 @@ module cpu24_matrix_tb #(parameter int TILE=2);
   byte signed mem[65536];
   int cycles,delay_left,stores,issued,err_beat,terminals,submitted,checks;
   int seed_value,delay_max,stalls;
+  int rejected,revocations,page_faults,queue_trials;
   int epoch[4];
   int addr_q,word_q;
   bit we_q;
@@ -101,11 +102,13 @@ module cpu24_matrix_tb #(parameter int TILE=2);
   task automatic collect(input command_t d,input status_t status,input int visible);
     completion_t held;
     while(!complete) tick();
+    if(valid || delay_left!=0) $fatal(1,"VISIBILITY");
     held=result;
     if(held.ctx!=d.ctx || held.tag!=d.tag || held.generation!=d.generation ||
        held.status!=status || int'(held.visible)!=visible || irq)
       $fatal(1,"TERMINAL tag=%d result=%h expected=%s count=%d",d.tag,held,status.name(),visible);
     verify(d,visible);
+    if(status==BAD_DESCRIPTOR) rejected++;
     repeat(3) begin tick();if(!complete || irq || result!==held) $fatal(1,"POLL");end
     enable_irq=1;tick();
     if(!irq || result!==held) $fatal(1,"IRQ");
@@ -165,8 +168,8 @@ module cpu24_matrix_tb #(parameter int TILE=2);
     d=build(1,2,2,2,0);d.c=12280;send(d);
     while(!complete) tick();
     if(result.fault_va!=12288) $fatal(1,"FAULT_VA");
-    collect(d,PROTECTION,2);
-    configure(1,1,12);d=build(1,3,5,3,0);send(d);collect(d,PROTECTION,0);
+    collect(d,PROTECTION,2);page_faults++;
+    configure(1,1,12);d=build(1,3,5,3,0);send(d);collect(d,PROTECTION,0);page_faults++;
     configure(1,3,12);
     // Concurrent privileged remap while a read or write is presented.
     for(int id=0;id<4;id++) for(int write_phase=0;write_phase<2;write_phase++) begin
@@ -177,6 +180,7 @@ module cpu24_matrix_tb #(parameter int TILE=2);
       prev=issued;configure(id,3,12);
       d.tag=16'(submitted+1);send(d);collect(d,PROTECTION,0);
       if(issued!=prev) $fatal(1,"STALE");
+      revocations++;
     end
     // Inject a bus fault on every read and write of a whole command.
     d=build(0,3,3,2,0);prev=issued;send(d);collect(d,OK,9);cc=issued-prev;
@@ -224,10 +228,11 @@ module cpu24_matrix_tb #(parameter int TILE=2);
       end else begin
         pause_req=0;collect(d,OK,9);collect(d2,OK,4);collect(d3,OK,1);
       end
+      queue_trials++;
     end
     if(busy || submitted!=terminals || stalls==0) $fatal(1,"CONSERVATION");
-    $display("MATRIX_PASS tile=%0d commands=%0d checks=%0d beats=%0d stalls=%0d fault_points=%0d",
-      TILE,terminals,checks,issued,stalls,cc);
+    $display("MATRIX_PASS tile=%0d commands=%0d checks=%0d beats=%0d stalls=%0d fault_points=%0d seed=%0d invalid=%0d revoke=%0d page_faults=%0d fifo=%0d",
+      TILE,terminals,checks,issued,stalls,cc,seed_value,rejected,revocations,page_faults,queue_trials);
     $finish;
   end
 endmodule

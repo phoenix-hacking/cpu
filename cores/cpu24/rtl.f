@@ -84,3 +84,12 @@ rtl/cpu22_migrate.sv
 rtl/cpu22_numa.sv
 rtl/cpu24_power.sv
 rtl/cpu24_cluster.sv
+rtl/cpu24_pkg.sv
+rtl/cpu24_queue.sv
+rtl/cpu24_tensor_sram.sv
+rtl/cpu24_dma.sv
+rtl/cpu24_matrix.sv
+rtl/cpu24_cap_rom.sv
+rtl/cpu24_migration.sv
+rtl/cpu24_offload.sv
+rtl/cpu24_system.sv

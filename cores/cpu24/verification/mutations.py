@@ -1,4 +1,4 @@
-"""Compile four one-line RTL mutations and require the intended SV diagnostic."""
+"""Compile five one-line RTL mutations and require the intended SV diagnostic."""
 from pathlib import Path
 import os
 import subprocess
@@ -10,6 +10,7 @@ cases = [
     ('migration', 'p.vlen==need.vlen', "1'b1", 'CAPABILITY'),
     ('power', '|busy_i', 'busy_i[0]', 'QUIESCENCE'),
     ('matrix', '+$signed(operands[i])*', '+1+$signed(operands[i])*', 'NUMERIC'),
+    ('matrix', 'abort_i && (active || pop)', 'abort_i && active', 'TERMINAL'),
     ('matrix', 'assign complete_o=state==REPORT;', 'assign complete_o=state==REPORT || state==WRITE_WAIT;', 'VISIBILITY')
 ]
 def run(name, old, new, marker):

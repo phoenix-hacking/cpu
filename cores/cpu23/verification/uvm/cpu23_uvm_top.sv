@@ -28,7 +28,7 @@ package cpu23_env;
     function void host_write(logic [63:0] x);
       uvm_reg_data_t expected;
       expected=get_mirrored_value();
-      if((!expected[0] && x[0]) || x[10]) expected[10]=0;
+      if((!expected[0] && x[0]) || (x[10] && !$test$plusargs("MUTATE_CQ_W1C"))) expected[10]=0;
       expected[1:0]=x[1:0];expected[16]=x[0];
       if(!predict(expected)) $fatal(1,"RAL prediction failed");
     endfunction

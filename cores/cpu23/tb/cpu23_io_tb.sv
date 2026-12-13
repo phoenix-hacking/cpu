@@ -118,6 +118,7 @@ module cpu23_io_tb;
     if(commands!=tail || fences!=(one_batch ? 1 : 3)) $fatal(1,"batch compare");
     if(one_batch) batched_cycles=cycle-start;else single_cycles=cycle-start;
   endtask
+  `include "tb/io_races.svh"
   initial begin
     int old_count,old_writes,start;
     if(!$value$plusargs("SEED=%d",seed)) seed=23;
@@ -191,6 +192,10 @@ module cpu23_io_tb;
     setup_queues();dma.pid=1;dma.did=2;send(0);
     if(response.data!='h1122 || issued!=retired || mem[5120]!='hbeef) $fatal(1,"restart");
     for(int i=0;i<8;i++) revoke(i[0],i[1],i[2]);
+    for(int i=0;i<32;i++) ring_race(i/8,i[2],i[1],i[0]);
+    for(int i=0;i<16;i++) descriptor_race(i[3],i[2],i[1],i[0]);
+    for(int i=0;i<4;i++) reset_race(i);
+    $display("RACES_PASS rings=%0d aliases=%0d resets=%0d",ring_cases,alias_cases,reset_cases);
     fixed_latency=1;batching(0);batching(1);
     $display("REVOCATION_PASS cases=%0d cold_cycles=%0d hot_cycles=%0d single=%0d batch=%0d",revoked,old_latency[0],old_latency[1],single_cycles,batched_cycles);
     $display("IO_PASS seed=%d issued=%0d retired_or_cancelled=%0d denied=%0d old_writes=%0d reads=%0d revoke_cycles=%0d batch_cycles=%0d dma_cycles=%0d",seed,issued,retired,disallowed,stores,reads,delay_cycles,burst,latency);

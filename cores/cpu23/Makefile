@@ -28,9 +28,9 @@ obj_dir/mmu%/sim: $(strip $(file <mmu.f)) tb/cpu23_mmu_tb.sv
 	$(VERILATOR) --binary -j $(JOBS) --assert --timing $^ -GN=$* --top-module cpu23_mmu_tb --Mdir $(@D) -o sim
 mmu: obj_dir/mmu8/sim obj_dir/mmu2/sim
 	@set -e; for n in 2 8; do for s in 23 2718; do obj_dir/mmu$$n/sim +SEED=$$s; done; done
-obj_dir/io/sim: $(strip $(file <io.f)) tb/cpu23_io_tb.sv
+obj_dir/io/sim: $(strip $(file <io.f)) tb/cpu23_io_tb.sv tb/io_races.svh
 	mkdir -p $(@D)
-	$(VERILATOR) --binary -j $(JOBS) --assert --timing $^ --top-module cpu23_io_tb --Mdir $(@D) -o sim
+	$(VERILATOR) --binary -j $(JOBS) --assert --timing $(filter %.sv,$^) --top-module cpu23_io_tb --Mdir $(@D) -o sim
 io: obj_dir/io/sim
 	@set -e; for s in 23 71 2718 8191; do $< +SEED=$$s; done
 obj_dir/uvm/sim: $(strip $(file <uvm.f)) tb/dram.svh $(UVM_HOME)/src/uvm_pkg.sv verification/group_uvm.py verification/split_uvm.py
@@ -57,6 +57,7 @@ obj_dir/bridge/sim: $(strip $(file <system.f)) tb/cpu23_device_tb.sv tb/cpu21_hi
 	$(BUILD) -Wno-PINMISSING $(BLOCK)/cpu21_smp_processor.sv $(filter-out rtl/cpu21_smp_processor.sv,$(filter %.sv,$^)) $(abspath $(BLOCK)/libcpu21_smp_processor.a) --top-module cpu23_device_tb --Mdir $(@D) -o sim
 device: obj_dir/bridge/sim
 	$<
+	$< +RESET
 obj_dir/trap/sim: rtl/scalar/cpu05_pkg.sv rtl/cpu23_hypervisor_csr.sv tb/cpu23_trap_tb.sv
 	mkdir -p $(@D)
 	$(VERILATOR) --binary -j 1 --assert --timing $^ --top-module cpu23_trap_tb --Mdir $(@D) -o sim
@@ -112,7 +113,10 @@ formal:
 	python3 verification/formal/check.py
 test: mmu trap io aia pressure
 wave1: lint mmu trap
-wave2: wave1 io aia pressure rtl-mutation uvm formal
+.PHONY: ral-negative
+ral-negative: obj_dir/uvm/sim
+	python3 verification/ral_negative.py
+wave2: wave1 io aia pressure rtl-mutation uvm ral-negative formal
 wave3: images inherit litmus device scale migrate kernel
 regress: wave2 wave3
 report:

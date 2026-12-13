@@ -64,6 +64,30 @@ module cpu23_device_tb;
       end
     end
   end
+  task automatic reset_with_work();
+    // Deliveries disabled. Keep EIP live and a command queued behind the
+    // in-flight DMA. Reset the fabric and all external response owners
+    // together, preserving the contents of RAM.
+    dma='0;dma.did='h23;dma.tag=16'hbad;dma.write=1;dma.data='hdead;
+    io_reg(16,'h20002002);io_reg(24,'h20004802);io_reg(72,1);
+    rebind=1;tick();rebind=0;version=epoch;
+    wr=1;sel='hc0;value='h20;tick();wr=0;
+    msi=1;tick();msi=0;
+    dma_valid=1;#1;while(!dma_ready) tick();tick();dma_valid=0;
+    io_reg(36,2);
+    while(!(dut.bridge.io_inflight && dut.bridge.address==64'h8000c000)) tick();
+    if(topei!='h50005 || irq!=0 || commands!=0 || dma_done || io_writes!=0)
+      $fatal(1,"reset not concurrent");
+    rst_n=0;repeat(3) tick();
+    for(int d=0;d<4;d++) for(int c=0;c<2;c++) hist[d][c]=new();
+    cycle=0;io_reads=0;io_writes=0;
+    offset=36;msi=1;#1;
+    if(!rejected || topei!=0 || rdata!=0 || dma_done || epoch!=0 ||
+       ram[0]['h2400]!='h81 || ram[0]['h2402]!=64'h1234567800003402)
+      $fatal(1,"reset leakage");
+    tick();msi=0;rst_n=1;
+    $display("RESET_PASS inflight=1 pending=1 retained=1");
+  endtask
   initial begin
     $readmemh("kernel/device.hex",rom);
     ram[0]['h802]=64'h200000df; // HS G-stage identity mapping
@@ -77,6 +101,7 @@ module cpu23_device_tb;
     ram[0]['h2400]='h81;ram[0]['h2402]=64'h1234567800003402;
     ram[0]['h2403]=64'h20004c00;
     repeat(5) tick();rst_n=1;
+    if($test$plusargs("RESET")) reset_with_work();
     dma='0;dma.did='h23;
     io_reg(16,'h20002002);io_reg(24,'h20004802);io_reg(72,1);
     rebind=1;tick();rebind=0;version=epoch;

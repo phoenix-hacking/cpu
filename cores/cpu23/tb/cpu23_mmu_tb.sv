@@ -11,6 +11,7 @@ module cpu23_mmu_tb #(parameter int N=8);
   cpu23_gstage_mmu #(.ENTRIES(N)) dut(.*);
   int seed,random_state,tests,ticks,successes,vs_faults,g_faults,implicit_faults,races;
   int matrix,identity_cases,broken_vs,level_checks;
+  int bad_implicit_beat,small_cost,huge_cost;
   int vs_depth,g_depth,break_vs,break_g,stall_at,at,walks;
   bit [7:0] vf,gf;
   bit [63:0] spa;
@@ -59,7 +60,7 @@ module cpu23_mmu_tb #(parameter int N=8);
         addr=address;
         if(!table_mem.exists(addr)) $fatal(1,"bad PTE address %h",addr);
         repeat($urandom_range(2)) begin tick();if(address!=addr || !issue) $fatal(1,"offer changed");end
-        accepted=1;tick();accepted=0;at++;pte=table_mem[addr];
+        accepted=1;tick();accepted=0;at++;pte=at==bad_implicit_beat ? 0 : table_mem[addr];
         if(!receive_pte) $fatal(1,"no read owner");
         repeat($urandom_range(2)) tick();
         if(fence_step!=0 && at==fence_step) begin
@@ -135,6 +136,19 @@ module cpu23_mmu_tb #(parameter int N=8);
       if(int'(result.level)!=(stage==0 ? 0 : 3-l)) $fatal(1,"fault level");
       level_checks++;
     end
+    // Fault G at the two upper levels on each of the three implicit
+    // VS PTE fetches. The intermediate GPAs share those entries, so
+    // inject by response ordinal instead of corrupting an earlier fetch.
+    break_g=0;broken_vs=0;
+    for(int kind=0;kind<3;kind++) for(int step=1;step<=3;step++)
+    for(int gstep=1;gstep<=2;gstep++) begin
+      invalidate();request.execute=kind==0;request.store=kind==2;break_vs=step;
+      bad_implicit_beat=(step-1)*4+gstep;
+      configure_walk();run();check_access();
+      if(int'(result.level)!=3-gstep || at!=bad_implicit_beat) $fatal(1,"implicit level");
+      level_checks++;
+    end
+    bad_implicit_beat=0;
     break_vs=0;break_g=0;broken_vs=0;request.store=0;request.execute=0;
     for(stall_at=0;stall_at<3;stall_at++) for(int j=1;j<=15;j++) begin
       spa=64'h80000000;invalidate();configure_walk();run(j);check_access();
@@ -154,12 +168,23 @@ module cpu23_mmu_tb #(parameter int N=8);
       identity_cases++;
     end
     vf=8'hff;
+    // Equal cold references. VS and final G mappings at either 4 KiB
+    // or 1 GiB. G still translates the VS page-table backing at 4 KiB.
+    for(int big=0;big<2;big++) begin
+      int start;
+      invalidate();vs_depth=big==1 ? 1 : 3;g_depth=vs_depth;
+      start=reads;
+      for(int n=0;n<16;n++) begin invalidate();configure_walk();run();check_access();end
+      if(big==1) huge_cost=reads-start;else small_cost=reads-start;
+    end
+    if(huge_cost!=80 || small_cost!=240) $fatal(1,"walk amplification");
+    vs_depth=3;g_depth=3;configure_walk();
     invalidate();valid=1;tick();valid=0;while(!issue)tick();
     accepted=1;tick();accepted=0;rst_n=0;tick();rst_n=1;tick();
     if(!ready || done || issue || receive_pte) $fatal(1,"reset owner");
     invalidate();configure_walk();walks=ticks;
     for(int n=0;n<64;n++) begin request.va[14:12]=3'(n);table_mem[64'h13000+8*(64'(n)%8)]=64'h100000ff;run();end
-    $display("MMU_PASS entries=%0d tests=%0d matrix=%0d levels=%0d identities=%0d ok=%0d vs=%0d g=%0d implicit=%0d fence_cases=%0d sweep_cycles=%0d hits=%0d reads=%0d",N,tests,matrix,level_checks,identity_cases,successes,vs_faults,g_faults,implicit_faults,races,ticks-walks,hits,reads);
+    $display("MMU_PASS entries=%0d seed=%0d small_reads=%0d huge_reads=%0d tests=%0d matrix=%0d levels=%0d identities=%0d ok=%0d vs=%0d g=%0d implicit=%0d fence_cases=%0d sweep_cycles=%0d hits=%0d reads=%0d",N,seed,small_cost,huge_cost,tests,matrix,level_checks,identity_cases,successes,vs_faults,g_faults,implicit_faults,races,ticks-walks,hits,reads);
     $finish;
   end
 endmodule

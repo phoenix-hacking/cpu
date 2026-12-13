@@ -23,7 +23,7 @@ def run():
         top=f'cpu23_{suite}_tb'
         sources=Path(f'{suite}.f').read_text().split()+[f'tb/{top}.sv']
         with tempfile.TemporaryDirectory() as tmp:
-            for src in sources:
+            for src in sources + (['tb/io_races.svh'] if suite == 'io' else []):
                 dst=Path(tmp,src)
                 dst.parent.mkdir(exist_ok=True)
                 shutil.copyfile(src,dst)

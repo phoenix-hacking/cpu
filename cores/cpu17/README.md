@@ -1,8 +1,8 @@
 # CPU17 — SMT2 vector OoO
 
-**Wave 2 passes nine of twelve stage scenarios in the bounded simulation profile.** The two harts now share vector arithmetic and dispatch credits. Both retain private architectural state. The remaining work covers coherent memory communication, pressure testing, paired workload measurements and cumulative graduation.
+**All twelve named CPU17 scenarios pass in the bounded simulation profile.** Wave 3 connects both harts to a coherent 1 KiB data window and exercises simultaneous runahead. The [solo and paired results](verification/workloads.csv) include a workload where shared instruction delivery slows both harts. Cumulative graduation remains open.
 
-Read the [implementation contract](contract.md), [results and replay commands](validation.md) and [wave plan](wave-plan.md). Start with [the core](rtl/cpu17_core.sv), [credit allocator](rtl/cpu17_pool.sv), [recovery selector](rtl/cpu17_redirect.sv), [shared vector lanes](rtl/cpu17_lanes.sv) and [paired privileged programs](tb/cpu17_control_tb.sv).
+Read the [implementation contract](contract.md), [results and replay commands](validation.md) and [wave plan](wave-plan.md). Follow [a request](rtl/cpu17_memory.sv) from [the core](rtl/cpu17_core.sv) to [the shared bank](rtl/cpu17_home.sv), then compare [the program checker](tb/cpu17_system_tb.sv) with [the saturation test](tb/cpu17_pressure_tb.sv).
 
 ## Why this machine exists
 

@@ -7,11 +7,20 @@
 module cpu17_core #(
   parameter int WIDTH=4,ENTRIES=8,VLEN=256,LANES=2,
   parameter logic [63:0] RESET_PC=64'h8000_0000,
-  parameter bit SPECULATE=0,
+  parameter bit SPECULATE=0, SHARED=1,
+  parameter int RUNAHEAD_THRESHOLD=24,
   parameter int TRANSPORT_MAX_TAGS=65536
 )(
-  input logic clk_i,rst_ni,smt_enable_i,input logic [31:0] epoch_i,
+  input logic clk_i,rst_ni,smt_enable_i,solo_hart_i,input logic [31:0] epoch_i,
   input cpu17_pkg::switch_t switch_i,
+  // Cold-sampled options [2] runahead, [1] fixed partitions, [0] RR fetch.
+  input logic [2:0] tuning_i,
+  input logic peer_valid_i,output logic peer_ready_o,
+  input logic [6:0] peer_word_i,input logic [63:0] peer_data_i,input logic [7:0] peer_mask_i,
+  input logic [11:0] home_delay_i,
+  output logic probe_o,output logic [63:0] probe_addr_o,
+  output logic [3:0] home_occupancy_o,depth_o[2],
+  output cpu15_runahead_system_pkg::runahead_debug_t runahead_o[2],
   output logic switch_ready_o,switch_done_o,switch_reject_o,draining_o,
   output logic [1:0][15:0] domain_o,output logic [31:0] epoch_o,
   output logic [1:0] trap_wait_o,vector_busy_o,
@@ -31,14 +40,16 @@ module cpu17_core #(
 );
   import cpu08_pkg::*;
   import cpu17_pkg::*;
-  logic smt_q;
+  logic smt_q,solo_q;
+  logic [2:0] tuning_q;
+  logic [1:0] reservation_clear;
   logic [31:0] epoch_q;
   typedef enum logic [1:0] {RUN,DRAIN,SCRUB} mode_t;
   mode_t state_q;
   switch_t pending_q;
   logic [1:0] quiet;
   wire tile_reset_n=rst_ni && state_q!=SCRUB;
-  assign enabled_o={tile_reset_n && smt_q,tile_reset_n};
+  assign enabled_o={tile_reset_n && (smt_q || solo_q),tile_reset_n && (smt_q || !solo_q)};
   assign epoch_o=epoch_q;
   assign draining_o=state_q==DRAIN;
   assign switch_ready_o=rst_ni && state_q==RUN;
@@ -69,6 +80,8 @@ module cpu17_core #(
     if(!rst_ni) begin
       state_q<=RUN;
       smt_q<=smt_enable_i;
+      solo_q<=solo_hart_i;
+      tuning_q<=tuning_i;
       epoch_q<=epoch_i;
       domain_o<=0;
       pending_q<='0;
@@ -82,6 +95,7 @@ module cpu17_core #(
                occupancy[0]==0 && occupancy[1]==0) state_q<=SCRUB;
       SCRUB: begin
         smt_q<=pending_q.smt;
+        solo_q<=0;
         epoch_q<=pending_q.epoch;
         domain_o<=pending_q.domain;
         state_q<=RUN;
@@ -90,20 +104,54 @@ module cpu17_core #(
       default:state_q<=SCRUB;
     endcase
   end
-  cpu17_pool #(.WIDTH(WIDTH)) pool(.clk_i,.rst_ni(tile_reset_n),.epoch_i(epoch_q),
+  cpu17_pool #(.WIDTH(WIDTH)) pool(.static_i(tuning_q[1]),.clk_i,.rst_ni(tile_reset_n),.epoch_i(epoch_q),
     .enabled_i(enabled_o),.offer_i(dispatch),.need_i(demand),.admit_o(admit),
     .alloc_i(allocated),.retire_i(retired),.cut_i(cut),.slot_o(),.counts_o,.free_o(),.kill_o());
-  cpu17_fetch frontend(.clk_i,.rst_ni(tile_reset_n),.eligible_i(offer & enabled_o),
+  cpu17_fetch frontend(.round_robin_i(tuning_q[0]),.clk_i,.rst_ni(tile_reset_n),.eligible_i(offer & enabled_o),
     .occupancy_i(occupancy),.grant_o(fetch_o));
   cpu17_lanes #(.LANES(LANES)) vector_cluster(.clk_i,.rst_ni(tile_reset_n),.beat_i(beat),
     .grant_o(beat_grant),.result_o(beat_result),.lane_conflict_o(),.bank_conflict_o());
   cpu17_execution execution(.clk_i,.rst_ni(tile_reset_n),.epoch_i(epoch_q),.issue_i(issue),
     .grant_o(grant),.serial_fire_i(serial_fire),.serial_i(serial),.serial_ready_o(serial_accept),
     .result_o(completed),.ready_i(consume),.owner_o(),.reserved_o());
-  cpu17_memory memory(.clk_i,.rst_ni(tile_reset_n),.epoch_i(epoch_q),.valid_i(local_valid & enabled_o),
+  request_t outbound;
+  response_t inbound;
+  logic out_valid,out_ready,in_valid,in_ready;
+  cpu17_memory #(.DEPTH(SHARED ? 4 : 1)) memory(
+    .clk_i,.rst_ni(tile_reset_n),.epoch_i(epoch_q),.valid_i(local_valid & enabled_o),
     .grant_o(mem_grant_o),.req_i(request),.returned_o(returned),.take_i(take),.rsp_o(response),
-    .valid_o(req_valid_o),.ready_i(req_ready_i),.req_o,.rsp_valid_i,.rsp_ready_o,.rsp_i,
-    .stale_o,.occupied_o(occupied),.exhausted_o);
+    .valid_o(out_valid),.ready_i(out_ready),.req_o(outbound),.rsp_valid_i(in_valid),
+    .rsp_ready_o(in_ready),.rsp_i(inbound),.stale_o,.occupied_o(occupied),.exhausted_o,.depth_o);
+  assign req_o=outbound;
+  if(SHARED) begin: shared_data
+    wire local_access=!outbound.payload.instruction &&
+                      outbound.payload.addr[63:10]==SHARED_BASE[63:10];
+    logic home_ready,home_valid;
+    logic [1:0] accept;
+    response_t home_reply;
+    assign req_valid_o=out_valid && !local_access;
+    assign out_ready=local_access ? home_ready : req_ready_i;
+    cpu17_home home(.clk_i,.rst_ni(tile_reset_n),.clear_i(reservation_clear),
+      .valid_i(out_valid && local_access),.ready_o(home_ready),.req_i(outbound),
+      .delay_i(home_delay_i),.valid_o(home_valid),.ready_i(accept[1]),.rsp_o(home_reply),
+      .peer_valid_i,.peer_ready_o,.peer_word_i,.peer_data_i,.peer_mask_i,
+      .probe_o,.probe_addr_o,.occupancy_o(home_occupancy_o));
+    cpu17_rr returns(.clk_i,.rst_ni(tile_reset_n),.available_i(in_ready),
+      .eligible_i({home_valid,rsp_valid_i}),.grant_o(accept));
+    assign in_valid=|accept;
+    assign inbound=accept[1] ? home_reply : rsp_i;
+    assign rsp_ready_o=accept[0];
+  end else begin: private_data
+    assign req_valid_o=out_valid;
+    assign out_ready=req_ready_i;
+    assign in_valid=rsp_valid_i;
+    assign inbound=rsp_i;
+    assign rsp_ready_o=in_ready;
+    assign peer_ready_o=0;
+    assign probe_o=0;
+    assign probe_addr_o=0;
+    assign home_occupancy_o=0;
+  end
 
   for (genvar h=0;h<2;h++) begin: hart_state
     assign occupancy[h]=counts_o[h][ROB];
@@ -113,7 +161,7 @@ module cpu17_core #(
     // Rename, ROB, retirement, private vector service, privilege and
     // recovery have no cross-hart age comparison or global commit stall.
     cpu17_thread #(.WIDTH(WIDTH),.ENTRIES(ENTRIES),.VLEN(VLEN),.LANES(LANES),
-      .HART_ID(64'(h)),.RESET_PC(RESET_PC),.TRANSPORT_MAX_TAGS(TRANSPORT_MAX_TAGS)) thread_state(
+      .HART_ID(64'(h)),.RUNAHEAD_THRESHOLD(RUNAHEAD_THRESHOLD),.RESET_PC(RESET_PC),.TRANSPORT_MAX_TAGS(TRANSPORT_MAX_TAGS)) thread_state(
       .clk_i,.rst_ni(enabled_o[h]),.time_i,.irq_i(irq_i[h]),.boot_epoch_i(epoch_q),
       .beat_o(beat[h]),.beat_i(beat_result),.beat_grant_i(beat_grant[h]),
       .vstart_o(vstart_o[h]),.vl_o(vl_o[h]),.vector_busy_o(vector_busy_o[h]),
@@ -122,19 +170,19 @@ module cpu17_core #(
       .completed_i(completed[h]),.serial_result_o(serial[h]),.serial_accept_i(serial_accept[h]),
       .issue_o(issue[h]),.issue_ready_o(accepted[h]),.result_ready_o(consume[h]),
       .fusion_enable_i(1'b0),.opcache_enable_i(1'b1),.single_step_i(1'b0),
-      .predictive_enable_i(1'b0),.value_prediction_enable_i(SPECULATE),.runahead_enable_i(1'b0),
+      .predictive_enable_i(1'b0),.value_prediction_enable_i(SPECULATE),.runahead_enable_i(SHARED && tuning_q[2]),
       .quiesce_i(draining_o),.warm_reset_i(1'b0),.external_coherent_idle_i(!occupied[h]),
       .transport_recycle_ack_i(recycle[h]),.transport_recycle_request_o(recycle[h]),
       .mode_i(2'd0),.steering_i(1'b0),.writeback_enable_i(1'b1),
       .read_port_limit_i(2'd2),.write_port_limit_i(2'd2),.remote_port_limit_i(2'd1),
       .local_latency_i(8'd1),.remote_latency_i(8'd2),.prediction_enable_i(1'b0),.gshare_i(1'b1),
       .commit_ready_i(commit_ready_i[h]),.memory_policy_i(SPECULATE ? cpu11_pkg::MEM_BLIND : cpu11_pkg::MEM_CONSERVATIVE),
-      .snoop_valid_i(1'b0),.snoop_addr_i('0),.req_valid_o(local_valid[h]),
+      .snoop_valid_i(probe_o),.snoop_addr_i(probe_addr_o),.req_valid_o(local_valid[h]),
       .req_ready_i(mem_grant_o[h]),.req_o(request[h]),.rsp_valid_i(returned[h]),
       .rsp_ready_o(take[h]),.rsp_i(response[h]),.retire_o(retire_o[h]),
       .csr_state_o(csr_o[h]),.halted_o(halted_o[h]),
       // Unused private debug and policy outputs.
-      .policy_debug_o(),.runahead_debug_o(),.runahead_pseudo_o(),
+      .policy_debug_o(),.runahead_debug_o(runahead_o[h]),.runahead_pseudo_o(),
       .runahead_checkpoint_o(),.runahead_restore_o(),.runahead_architectural_o(),
       .runahead_admit_o(),.runahead_send_o(),.runahead_response_o(),
       .value_prediction_debug_o(),.value_prediction_use_o(),.transport_recycles_o(),
@@ -147,7 +195,7 @@ module cpu17_core #(
       .write_event_o(),.fabric_debug_o(),.allocation_cluster_o(),
       .issue_cluster_o(),.agu_event_o(),.store_data_event_o(),
       .translation_enqueue_o(),.translation_accept_o(),.cache_accept_o(),
-      .memory_capacity_o(),.reservation_clear_o(),.retire_token_o(),
+      .memory_capacity_o(),.reservation_clear_o(reservation_clear[h]),.retire_token_o(),
       .debug_o(),.allocation_o(allocation[h]),.live_o(),
       .result_o(),.memory_result_o(),.memory_result_ready_o(),
       .memory_issue_o(),.memory_token_o(),.memory_event_o(),

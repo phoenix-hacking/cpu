@@ -14,7 +14,7 @@ module cpu17_pool_tb;
   cut_t cut[2];
   counts_t counts[2];
   logic [7:0] freed,killed;
-  cpu17_pool #(.WIDTH(2)) pool(.clk_i(clk),.rst_ni(rst_n),.epoch_i(epoch),.enabled_i(enabled),
+  cpu17_pool #(.WIDTH(2)) pool(.static_i(1'b0),.clk_i(clk),.rst_ni(rst_n),.epoch_i(epoch),.enabled_i(enabled),
     .offer_i(offers),.need_i(needs),.admit_o(admit),.alloc_i(alloc),.retire_i(retire),
     .cut_i(cut),.slot_o(slot),.counts_o(counts),.free_o(freed),.kill_o(killed));
   logic [1:0] branch,load,value;

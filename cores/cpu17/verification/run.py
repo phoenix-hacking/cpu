@@ -1,4 +1,4 @@
-"""Run CPU17 Wave 2 or revalidate a compact source-bound transcript. No CPU model."""
+"""Run CPU17 Wave 3 or revalidate a compact source-bound transcript. No CPU model."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 
+import wave3
 from mutations import MUTANTS, run_mutations
 
 STAGE = Path(__file__).resolve().parents[1]
@@ -26,7 +27,7 @@ def require(test, message):
 
 def hashes():
     files = [Path(f) for f in ["Makefile", "tops.mk", "rtl.f", "fast.f", "uvm.f",
-                               "verification/run.py", "verification/mutations.py"]]
+                               "verification/run.py", "verification/wave3.py", "verification/mutations.py"]]
     for folder in ("rtl", "tb", "verification/uvm"):
         files.extend(p for p in Path(folder).rglob("*") if p.suffix in (".sv", ".svh"))
     return {f"cores/cpu17/{p}": sha256(p.read_bytes()).hexdigest() for p in sorted(files)}
@@ -108,11 +109,12 @@ def collect(verilator, jobs):
         reset = reset_task.result()
         programs = [line for task in runs for line in task.result()]
     negatives = run_mutations(verilator, jobs)
+    experiments = wave3.collect(jobs)
     require(hashes() == snapshot, "sources changed during campaign")
     return {"verilator": version, "source_hashes": snapshot, "pairs": pairs, "uvm": uvm,
             "native_cross": native_cross(coverage), "service": service, "programs": programs,
             "traps": traps, "switch": switch, "vector": vector, "pool": pool,
-            "reset": reset, "negative_seed": SEED, "failures": negatives}
+            "reset": reset, "negative_seed": SEED, "failures": negatives, "experiments": experiments}
 
 
 def summarize(raw):
@@ -179,7 +181,12 @@ def summarize(raw):
         require("%Fatal:" in text and location in text and text.endswith(": " + marker), "wrong mutation checker")
         cells["V012." + name] = 1
     require(set(cells) == expected_cells(), "incomplete Wave 2 cross")
-    return dict(raw, cpu=17, wave=2, status="pass", verification_closure="not_claimed",
+    additions, table = wave3.validate(raw["experiments"])
+    require(len(additions) == 268 and not set(cells).intersection(additions), "incomplete Wave 3 cross")
+    cells.update(additions)
+    # The curriculum reserves completion of the last wave for graduation.
+    # Report the active campaign separately from the last completed milestone.
+    return dict(raw, cpu=17, wave=2, active_wave=3, workload_sha256=sha256(table.encode()).hexdigest(), status="pass", verification_closure="not_claimed",
                 stage_graduation="open", defined=len(cells), cells=cells, unhit=[])
 
 
@@ -193,6 +200,8 @@ def main():
     if args.action == "validate":
         record = json.loads(ARCHIVE.read_text())
         require(summarize(record) == record, "inconsistent results")
+        require(ARCHIVE.with_name("workloads.csv").read_text() == wave3.validate(record["experiments"])[1],
+                "benchmark report differs from the simulated traces")
     else:
         tool = shutil.which(args.verilator)
         require(tool, "missing Verilator")
@@ -202,8 +211,9 @@ def main():
             run_mutations(tool, args.jobs)
             return
         record = summarize(collect(tool, args.jobs))
+        Path("obj_dir/workloads.csv").write_text(wave3.validate(record["experiments"])[1])
         Path("obj_dir/results.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
-    print(f"CPU17_WAVE2_PASS programs={len(PROGRAMS)} cells={record['defined']} graduation=open")
+    print(f"CPU17_WAVE3_PASS prior_programs={len(PROGRAMS)} workload_runs={len(wave3.MATRIX)} cells={record['defined']} graduation=open")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,21 @@
-# CPU17 Wave 2 implementation contract
+# CPU17 Wave 3 implementation contract
 
-The measured profile has one physical core and two hardware threads. Each hart has four-wide dispatch and retirement, an eight-entry private ROB, independent register maps, privilege state and a 256-bit architectural vector register file. Hart IDs are 0 and 1. Both start at 0x80000000 in M mode. Instruction images are selected by hart and each hart owns its writable memory. This profile has no general coherent writable sharing or Linux SMP support.
+The measured profile has one physical core and two hardware threads. Each hart has four-wide dispatch and retirement, an eight-entry private ROB, independent register maps, privilege state and a 256-bit architectural vector register file. Hart IDs are 0 and 1. Both start at 0x80000000 in M mode. Instruction images are selected by hart. A shared on-chip memory window supports coherent communication between the two harts and an external writer. Other writable addresses must remain private unless the system supplies a separate coherence mechanism. Linux SMP is outside the measured profile.
+
+## Configuration
+
+The default `SHARED=1` build routes non-instruction addresses 0x80000400 through 0x800007ff to an internal 1 KiB data RAM. Instruction reads always go to the external port. Reserve the window when mapping programs and avoid code/data aliases. The window has no initial contents guarantee. Reset and mode changes invalidate private ownership, caches and reservations while preserving the RAM. Initialize it through the peer port or with program stores. Software that reassigns memory to another domain must clear it first.
+
+The earlier program, reset and control sweeps explicitly build `SHARED=0` with the private provider and one transaction per hart. The new two-hart programs use `SHARED=1`, `SPECULATE=1` and four transport credits per enabled hart. Both variants use the same dispatch, execution and retirement RTL.
+
+| Input sampled on cold reset | Meaning |
+|---|---|
+| `smt_enable_i` | Enable both harts. Otherwise select the sole active hart with `solo_hart_i`. |
+| `tuning_i[0]` | Select round-robin fetch when set. The default uses ROB occupancy on the first contested grant. |
+| `tuning_i[1]` | Cap each hart at half of each budget while both are enabled. The default protects minimum reservations. A solo hart can use the full credit budget under either setting. |
+| `tuning_i[2]` | Permit runahead on either hart in the shared configuration, subject to the private policy CSR and entry checks. |
+
+A management switch preserves the tuning bits and selects hart 0 if it installs solo mode.
 
 ## Dispatch and recovery
 
@@ -31,10 +46,24 @@ Service bounds require finite execution, response latency, downstream holds and 
 
 ## Memory, reset and domain policy
 
-A single external port admits one outstanding transaction per hart. A credit covers the held request, external transaction and pending response until local consumption. The owner contains a hart, 32-bit epoch, global 64-bit ticket and inner 16-bit ID. The provider must echo the entire owner and payload ID. It may reply on the transfer edge or later, in either hart order. Incorrect or duplicate identities drain as stale. Tickets never wrap. At exhaustion switch to a fresh epoch. The inner transport may recycle independently after draining.
+The [memory port](rtl/cpu17_memory.sv) allocates a separate slot for every accepted request. A single outgoing register feeds the selected provider. A credit covers the held request, external transaction and pending response until local consumption. The owner contains a hart, 32-bit epoch, global 64-bit ticket and inner 16-bit ID. The provider must echo the entire owner and payload ID. It may reply on the transfer edge or later, in either hart order. Incorrect or duplicate identities drain as stale. Tickets never wrap. At exhaustion switch to a fresh epoch. The inner transport may recycle independently after draining.
+
+A returned response cannot displace a stalled response. A rotating arbiter chooses among ready slots on each hart, and a separate round-robin arbiter merges home and external replies. External responders must assert valid independently of ready and hold the entire response until transfer. The external provider must return exactly the owner it received. Wrong-identity filtering protects against stale replies. An external provider that forges a different outstanding owner's full identity violates the interface contract.
+
+### Home bank and probes
+
+[The home bank](rtl/cpu17_home.sv) accepts one hart operation or one peer write per clock. Its RAM is the single writable copy. The operation takes effect at request acceptance. Reads and AMOs snapshot the old word into an eight-entry delayed response table. The bank samples `home_delay_i` on acceptance. A zero setting still includes the table and output register. Ready entries rotate past older delayed ones. With all response slots occupied the peer can still write, because a peer write has no return obligation.
+
+The peer addresses one of 128 aligned words with `peer_word_i` and supplies byte enables in `peer_mask_i`. Hold address, mask and data until `peer_valid_i && peer_ready_o`. Nonempty writes, successful SCs and AMOs broadcast an aligned address to both private caches and load queues on that same edge. Each snoop invalidates the matching 16-byte line, advances the local cache version and revokes matching speculative loads. A changed version also conservatively rejects outstanding fills to unrelated lines. Serialized scalar and vector accesses use the same home. Vector stores take effect per element.
+
+LR reserves the exact address and width. A write to any byte in the same 16-byte granule cancels both matching reservations. SC also consumes the issuing hart's reservation on failure. A private clear event or tile reset drops the corresponding reservation. Word AMOs update just the addressed half. Doubleword AMOs update the entire word. The integration tests exercise AMOADD, AMOSWAP, LR, SC and a release/acquire message through this bank. They check a finite set of allowed outcomes and do not establish general RVWMO compliance or a directory protocol.
 
 Cold reset is synchronous and samples SMT enable and the initial epoch. Both domain IDs start at zero. Reset cancels internal ownership, and a new epoch must remain distinct from generations with late external responses. An independent hart reset is unsupported.
 
-A management request is sampled on valid and ready. It must advance the epoch and, if SMT is requested, install identical domain IDs. A rejected request pulses reject and leaves the current contexts running. On acceptance the controller blocks new dispatch, drains old transactions under their original domains, waits for both private quiescence reports and empty shared credits, and resets the tile for one edge. The completion pulse marks installation of the new epoch, domains and mode. **Both architectural contexts restart from reset.** The caller must save any state it wants to retain. Disabling SMT holds hart 1 in reset. Domains are a scheduling policy and the external provider associates requests with the active epoch. Neither reset nor switching reverses external side effects. The provider must honor completion and ordering before reassigning memory.
+A management request is sampled on valid and ready. It must advance the epoch and, if SMT is requested, install identical domain IDs. A rejected request pulses reject and leaves the current contexts running. On acceptance the controller blocks new dispatch, drains old transactions under their original domains, waits for both private quiescence reports and empty shared credits, and resets the tile for one edge. The completion pulse marks installation of the new epoch, domains and mode. **Both architectural contexts restart from reset.** The caller must save any state it wants to retain. The inactive hart remains in reset. Domains are a scheduling policy and the external provider associates requests with the active epoch. Neither reset nor switching reverses external side effects. The provider must honor completion and ordering before reassigning memory.
 
-Default programs use conservative memory ordering. The optional SPECULATE parameter enables the private value prediction controls and speculative load policy for the control bench. Runahead stays disabled. Predictors train privately and their contents are scrubbed on a successful switch. This is a functional isolation check. No timing-channel guarantee, physical implementation result or ISA certification is implied.
+### Runahead
+
+Private value prediction and speculative load ordering are selected by `SPECULATE`. Runahead is a separate cold option. A translated aligned M-mode LD must be at the ROB head with an outstanding physical demand. The default threshold is 24 clocks. The controller captures each hart's architectural image, suspends retirement and explores using a reserved instruction fetch slot and two data prefetch slots alongside the trigger. Exploration can only issue reads and never commits stores. A return, stop or cancellation leads to drainage and restoration before normal execution resumes. Cache version checks also apply to speculative fills. The tests use bare addressing and no PMP restrictions for this path.
+
+Predictors train privately and their contents are scrubbed on a successful switch. The simulations check functional separation. No timing-channel guarantee, physical implementation result or ISA certification is implied.

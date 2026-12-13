@@ -59,6 +59,7 @@ rtl/scalar/cpu17_thread.sv
 rtl/cpu17_rr.sv
 rtl/cpu17_execution.sv
 rtl/cpu17_memory.sv
+rtl/cpu17_home.sv
 rtl/cpu17_lanes.sv
 rtl/cpu17_pool.sv
 rtl/cpu17_fetch.sv

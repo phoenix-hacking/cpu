@@ -2,6 +2,7 @@
 // One real ROB-head LD prediction. Completion, retirement and a revocable LSQ
 // verdict remain separate events. The mirror below breaks ready/recovery loops.
 module cpu15_replay_control #(
+  parameter logic [63:0] HART_ID=0,
   parameter int WIDTH=6,PREDICTOR_ENTRIES=16,PREDICTOR_THRESHOLD=2
 )(
   input logic clk_i,rst_ni,enable_i,table_flush_i,
@@ -218,7 +219,7 @@ module cpu15_replay_control #(
         train_owner==owner_q&&train_pc==training_i.pc&&train_domain==owner_q.domain&&
         train_value==training_i.value))else $fatal(1,"CPU15_REAL_TRAIN_BINDING");
       assert(!admitted||(head_i.owner.generation==head_i.owner.token&&
-        head_i.owner.hart==0&&head_i.owner.domain==domain_i))else $fatal(1,"CPU15_OWNER_SCOPE");
+        head_i.owner.hart==HART_ID&&head_i.owner.domain==domain_i))else $fatal(1,"CPU15_OWNER_SCOPE");
       assert(!(value_valid&&value_accepted)||value_ready)else $fatal(1,"CPU15_ACTUAL_HANDSHAKE");
       assert(!(order_valid&&order_accepted)||order_ready)else $fatal(1,"CPU15_ORDER_HANDSHAKE");
       assert(!active_q||!tracker_store_allow)else $fatal(1,"CPU15_STORE_BARRIER");

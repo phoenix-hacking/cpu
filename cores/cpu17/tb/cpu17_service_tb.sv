@@ -22,7 +22,7 @@ module cpu17_service_tb;
   logic lane_conflict,bank_conflict;
   cpu17_lanes lanes(.clk_i(clk),.rst_ni(rst_n),.beat_i(vector_req),.grant_o(vgrant),
     .lane_conflict_o(lane_conflict),.bank_conflict_o(bank_conflict));
-  cpu17_fetch frontend(.clk_i(clk),.rst_ni(rst_n),.occupancy_i('{4'd2,4'd6}),
+  cpu17_fetch frontend(.round_robin_i(1'b0),.clk_i(clk),.rst_ni(rst_n),.occupancy_i('{4'd2,4'd6}),
     .eligible_i({2{drive}}),.grant_o(fetched));
   cpu17_execution cluster(.clk_i(clk),.rst_ni(rst_n),.epoch_i(epoch),.issue_i(issue),
     .grant_o(grant),.serial_fire_i('0),.serial_i(serial),.serial_ready_o(),

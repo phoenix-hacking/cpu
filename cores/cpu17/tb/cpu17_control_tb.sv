@@ -22,7 +22,7 @@ module cpu17_control_tb;
   int ticks,seed;
   bit pair_mode,hold_data,parked;
   assign commit=pair_mode && !(&waiting) ? ~waiting : 2'b11;
-  cpu17_core #(.SPECULATE(1)) dut(.clk_i(clk),.rst_ni(rst_n),.smt_enable_i(smt),
+  cpu17_core #(.SHARED(0),.SPECULATE(1)) dut(.clk_i(clk),.rst_ni(rst_n),.solo_hart_i(1'b0),.tuning_i('0),.peer_valid_i(1'b0),.peer_word_i('0),.peer_data_i('0),.peer_mask_i('0),.home_delay_i('0),.smt_enable_i(smt),
     .epoch_i(generation),.switch_i(change),.switch_ready_o(ready),.switch_done_o(done),
     .switch_reject_o(reject),.draining_o(draining),.domain_o(domains),.epoch_o(epoch),
     .irq_i(irq),.time_i(64'(ticks)),.commit_ready_i(commit),.req_valid_o(valid),

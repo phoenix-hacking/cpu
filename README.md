@@ -22,7 +22,7 @@ The [build and verification guide](docs/standalone.md) covers detached builds, C
 |---|---|---|
 | [CPU15](cores/cpu15/standalone.md) | Four- and six-wide scalar core with value prediction, selective repair, runahead and warm-reset protection | `make regress CPU=15` |
 | [CPU16](cores/cpu16/README.md) | Four- and six-wide out-of-order host with integer and FP vector arithmetic, banked writes and restartable translated memory | `make regress CPU=16` |
-| [CPU17](cores/cpu17/README.md) | Two hardware threads with dynamic admission, shared scalar and vector lanes, precise recovery and quiescent domain switching | `make regress CPU=17` |
+| [CPU17](cores/cpu17/README.md) | Two hardware threads with shared scalar and vector lanes, coherent on-chip RAM, per-hart runahead and [paired measurements](cores/cpu17/verification/workloads.csv) | `make wave3 CPU=17` |
 
 Use `make report CPU=15`, `make report CPU=16` or `make report CPU=17` for a quick check of the
 source-bound records. See [CPU15 results](cores/cpu15/standalone-validation.md),

@@ -78,6 +78,8 @@ help:
 	@echo 'make qualification CPU=13  Execute and bind the complete finite CPU13 contract'
 	@echo 'make qualification CPU=14  Execute and bind every declared CPU14 qualification gate'
 	@echo 'make graduation CPU=14  Revalidate archived CPU14 evidence without installed simulation tools'
+	@echo 'make wave3 CPU=17      Rebuild shared-memory, pressure and workload experiments with all prior checks'
+	@echo 'make wave3-check CPU=17  Verify the archived CPU17 campaigns and workload metrics'
 	@echo 'make wave2 CPU=17      Run two-hart recovery, shared resources, vector faults and prior checks'
 	@echo 'CPU15 through CPU17 have partial standalone suites. Use make regress CPU=N.'
 bootstrap:
@@ -177,16 +179,20 @@ boundary:
 	$(STAGE_MAKE) matrix
 endif
 else ifeq ($(CPU_NUMBER),17)
-.PHONY: wave1 wave1-check wave2 wave2-check service control pool vector
+.PHONY: wave1 wave1-check wave2 wave2-check wave3 wave3-check communication pressure workloads home-mutation service control pool vector
 guard:
 	@test -s cores/cpu17/rtl.f
 CPU17_MAKE = $(MAKE) -C cores/cpu17 VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' SEED=$(SEED) JOBS=$(JOBS)
-lint test unit-test service uvm regress wave1 wave2 control pool vector rtl-mutation: guard
+lint test unit-test service uvm regress wave1 wave2 wave3 communication pressure workloads control pool vector rtl-mutation: guard
 	$(CPU17_MAKE) $@
+home-mutation: guard
+	python3 cores/cpu17/verification/check_home.py run --verilator '$(VERILATOR)' --jobs $(JOBS)
+wave3: home-mutation
 fast-regress: test unit-test service
 uvm-regress: uvm
-report wave1-check wave2-check: guard
+report wave1-check wave2-check wave3-check: guard
 	$(CPU17_MAKE) check
+	python3 cores/cpu17/verification/check_home.py check
 	python3 cores/cpu17/verification/test_archive.py
 	python3 tools/coverage-audit.py --cpu 17 --validate-evidence
 else ifeq ($(CPU_NUMBER),14)

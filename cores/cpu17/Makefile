@@ -84,3 +84,23 @@ $(POOL): $(RTL) tb/cpu17_pool_tb.sv Makefile
 $(VECTOR): $(RTL) tb/cpu17_vector_tb.sv Makefile
 	mkdir -p $(@D)
 	$(VERILATOR) $(BUILD) $(FLAGS) -f rtl.f tb/cpu17_vector_tb.sv --top-module cpu17_vector_tb --Mdir $(@D) -o sim
+
+SYSTEM := obj_dir/system/sim
+$(SYSTEM): $(RTL) tb/cpu17_system_tb.sv Makefile
+	mkdir -p $(@D)
+	$(VERILATOR) $(BUILD) $(FLAGS) -f rtl.f tb/cpu17_system_tb.sv --top-module cpu17_system_tb --Mdir $(@D) -o sim
+
+PRESSURE := obj_dir/pressure/sim
+$(PRESSURE): $(RTL) tb/cpu17_pressure_tb.sv Makefile
+	mkdir -p $(@D)
+	$(VERILATOR) $(BUILD) $(FLAGS) -f rtl.f tb/cpu17_pressure_tb.sv --top-module cpu17_pressure_tb --Mdir $(@D) -o sim
+
+.PHONY: wave3 communication pressure workloads
+binaries: $(SYSTEM) $(PRESSURE)
+wave3: regress
+communication: $(SYSTEM) $(PRESSURE)
+	python3 verification/wave3.py communication --jobs $(JOBS)
+pressure: $(SYSTEM) $(PRESSURE)
+	python3 verification/wave3.py pressure --jobs $(JOBS)
+workloads: $(SYSTEM)
+	python3 verification/wave3.py workloads --jobs $(JOBS)

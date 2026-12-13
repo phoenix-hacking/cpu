@@ -1,5 +1,6 @@
 `timescale 1ns/1ps
 package cpu17_pkg;
+  localparam logic [63:0] SHARED_BASE=64'h8000_0400;
   localparam int PORTS=cpu08_pkg::FU_SERIAL;
   typedef struct packed {
     logic hart;

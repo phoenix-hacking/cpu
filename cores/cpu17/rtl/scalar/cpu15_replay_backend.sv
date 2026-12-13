@@ -284,7 +284,7 @@ module cpu15_replay_backend #(
         prediction_head.owner.generation=integer_owner_q[int'(queue_q[head_q].destination_physical)];
     end
   end
-  cpu15_replay_control #(.WIDTH(WIDTH),.PREDICTOR_ENTRIES(VALUE_PREDICTOR_ENTRIES),
+  cpu15_replay_control #(.HART_ID(HART_ID),.WIDTH(WIDTH),.PREDICTOR_ENTRIES(VALUE_PREDICTOR_ENTRIES),
     .PREDICTOR_THRESHOLD(VALUE_PREDICTOR_THRESHOLD)) value_prediction(
     .clk_i,.rst_ni,.enable_i(value_scope_enable),.table_flush_i(value_table_flush_i),.domain_i(value_domain_i),
     .head_i(prediction_head),.memory_candidate_i(value_prediction_candidate_i),

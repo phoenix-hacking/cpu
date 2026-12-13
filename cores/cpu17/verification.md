@@ -1,6 +1,6 @@
 # CPU17 verification plan
 
-**Wave 2 adds V002, V003, V004, V006 and V008 to the rechecked V001, V005, V009 and V012.** See the [supported configuration](contract.md) and [source-bound results](validation.md) for the distinct full-program and component checks. The following environment describes the complete graduation target. V007, V010, V011 and cumulative qualification remain open.
+**Wave 3 adds V007, V010 and V011 and rechecks the previous nine scenarios.** The [supported profile](contract.md) and [measured evidence](validation.md) distinguish full-core programs, component tests and negative controls. The environment below describes the full graduation target. G001 remains open.
 
 ## Environment and observation
 

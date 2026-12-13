@@ -405,7 +405,7 @@ module cpu17_thread #(
     if(!core_reset_no)ra_controller_rst_q<=0;
     else ra_controller_rst_q<=1;
   end
-  assign ra_scope=policy_runahead_enable&&HART_ID==0&&mode_i==0&&!single_step_i&&
+  assign ra_scope=policy_runahead_enable&&mode_i==0&&!single_step_i&&
     csr_state_o.privilege==PRIV_M&&csr_state_o.satp==0&&!csr_state_o.mstatus[17]&&csr_state_o.pmpcfg=='0;
   assign ra_candidate=ra_controller_rst_q&&ra_scope&&ra_state==0&&!admission_stop_o&&!irq_pending&&
     !value_prediction_busy&&ra_head.valid&&ra_head.eligible&&!ra_head.done&&ra_head_issued&&

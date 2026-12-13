@@ -3,7 +3,7 @@
 // Release/kill is evaluated against OLD identities before assigning slots.
 // Grant is a maximum prefix. Only actual backend allocations acquire credits.
 module cpu17_pool #(parameter int WIDTH=4)(
-  input logic clk_i,rst_ni,input logic [31:0] epoch_i,input logic [1:0] enabled_i,
+  input logic clk_i,rst_ni,static_i,input logic [31:0] epoch_i,input logic [1:0] enabled_i,
   input logic [WIDTH-1:0] offer_i[2],input cpu17_pkg::demand_t need_i[2][WIDTH],
   output logic [WIDTH-1:0] admit_o[2],
   input cpu17_pkg::event_t alloc_i[2][WIDTH],retire_i[2][WIDTH],
@@ -70,7 +70,8 @@ module cpu17_pool #(parameter int WIDTH=4)(
           logic [3:0] protected_count;
           protected_count=(enabled_i[other] && used[other][r]<MINIMUM[r]) ?
             MINIMUM[r] : used[other][r];
-          if(need_i[h][l][r] && used[h][r]+protected_count>=CAP[r]) prefix=0;
+          if(need_i[h][l][r] && (used[h][r]+protected_count>=CAP[r] ||
+             (static_i && enabled_i[other] && used[h][r]>=(CAP[r]>>1)))) prefix=0;
         end
         assigned[h][l]=3'(index);
         if(prefix) begin

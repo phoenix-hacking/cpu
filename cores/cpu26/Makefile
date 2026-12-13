@@ -3,11 +3,14 @@ JOBS ?= 3
 UVM_HOME ?= $(abspath ../../.tools/uvm)
 export MAKEFILES := $(strip $(MAKEFILES) $(abspath verification/hierarchy.mk))
 BUILD = $(VERILATOR) --binary --assert --timing -j $(JOBS) --unroll-count 4 -MAKEFLAGS 'OPT_FAST=-O1 OPT_SLOW=-O0' --output-groups 48 --output-groups-size 4194304 --output-split-cfuncs 500
-CPU := $(strip $(file <cpu.f))
-VM := $(filter %_vm_pkg.sv %_l2_tlb.sv %_ptw_cluster.sv,$(CPU))
-obj_dir/old/sim: $(CPU) tb/cpu21_smp_inherited_tb.sv tb/cpu26_pipeline.svh
+# Release the elaborator before GCC builds the two flat processor benches.
+FLAT_BUILD = $(subst --binary,--cc --main --exe,$(BUILD))
+PROCESSOR_RTL := $(strip $(file <cpu.f))
+VM := $(filter %_vm_pkg.sv %_l2_tlb.sv %_ptw_cluster.sv,$(PROCESSOR_RTL))
+obj_dir/old/sim: $(PROCESSOR_RTL) tb/cpu21_smp_inherited_tb.sv tb/cpu26_pipeline.svh
 	mkdir -p $(@D)
-	$(BUILD) -Wno-PINMISSING -Wno-BLKANDNBLK -Wno-MULTIDRIVEN $(filter %.sv,$^) --top-module cpu21_smp_inherited_tb --Mdir $(@D) -o sim
+	$(FLAT_BUILD) -Wno-PINMISSING -Wno-BLKANDNBLK -Wno-MULTIDRIVEN $(filter %.sv,$^) --top-module cpu21_smp_inherited_tb --Mdir $(@D) -o sim
+	$(MAKE) -C $(@D) -f Vcpu21_smp_inherited_tb.mk -j$(JOBS) OPT_FAST=-O1 OPT_SLOW=-O0
 obj_dir/vm/sim: $(VM) tb/cpu21_smp_vm_tb.sv
 	mkdir -p $(@D)
 	$(BUILD) $^ --top-module cpu21_smp_vm_tb --Mdir $(@D) -o sim
@@ -99,7 +102,7 @@ software: obj_dir/service/run
 	obj_dir/edac < obj_dir/service.log
 
 .DEFAULT_GOAL := test
-.PHONY: test lint memory directory service software formal rtl-mutation pipeline inherit litmus uvm numa kernel images scale migrate stop wave1 wave2 wave3 report regress guest hardware-check
+.PHONY: test lint memory directory service software formal rtl-mutation pipeline inherit litmus uvm numa kernel images scale migrate stop wave1 wave2 wave3 report regress guest hardware-check records cost firmware
 export VERILATOR JOBS
 lint:
 	$(VERILATOR) --lint-only -DSYNTHESIS -Wall -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -f unit.f --top-module cpu22_numa
@@ -108,33 +111,28 @@ hardware-check: lint
 	rm -rf obj_dir/hardware
 	mkdir -p obj_dir/hardware
 	$(VERILATOR) --cc --hierarchical --unroll-count 4 -DSYNTHESIS -f platform.f --top-module cpu26_core --Mdir obj_dir/hardware
-test: memory directory service
-wave1: lint test formal software rtl-mutation
-wave2: pipeline inherit numa images litmus uvm
+test: memory directory service records
+wave1: lint test formal software rtl-mutation cost
+wave2: pipeline inherit numa images litmus uvm firmware
 wave3: scale migrate stop kernel
 regress: hardware-check wave1 wave2 wave3
 report:
 	python3 verification/report.py
 guest:
 	bash kernel/build.sh "$(LINUX_TAR)" obj_dir/guest
-.PHONY: records
 records: obj_dir/records/run
 	$<
-test: records
-.PHONY: cost
 cost:
 	python3 verification/cost.py
-wave1: cost
-.PHONY: firmware
 obj_dir/firmware.hex: firmware/entry.S firmware/poll.c firmware/ras.c firmware/ras.h firmware/firmware.ld
 	mkdir -p obj_dir
 	$(CROSS_COMPILE)gcc -march=rv64im_zicsr -mabi=lp64 -mcmodel=medany -Os -ffreestanding -nostdlib -static -fno-pic -fno-stack-protector -Wl,--no-relax,--build-id=none,-T,firmware/firmware.ld $(filter %.S %.c,$^) -o obj_dir/firmware.elf
 	$(CROSS_COMPILE)objcopy -O binary obj_dir/firmware.elf obj_dir/firmware.bin
 	od -An -v -tx8 --endian=little -w8 obj_dir/firmware.bin > $@
-obj_dir/fw/sim: $(CPU) $(RAS) tb/cpu26_firmware_tb.sv
+obj_dir/fw/sim: $(PROCESSOR_RTL) $(RAS) tb/cpu26_firmware_tb.sv
 	mkdir -p $(@D)
-	$(BUILD) $^ --top-module cpu26_firmware_tb --Mdir $(@D) -o sim
+	$(FLAT_BUILD) $^ --top-module cpu26_firmware_tb --Mdir $(@D) -o sim
+	$(MAKE) -C $(@D) -f Vcpu26_firmware_tb.mk -j$(JOBS) OPT_FAST=-O1 OPT_SLOW=-O0
 firmware: obj_dir/fw/sim obj_dir/firmware.hex
 	$<
 	$< +POISON
-wave2: firmware

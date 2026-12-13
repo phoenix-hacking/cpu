@@ -6,6 +6,7 @@ leave obj_dir/uvm.dat in place. The default audit uses only committed files.
 import argparse
 from hashlib import sha256
 from itertools import product
+from math import prod
 import json
 from pathlib import Path
 import re
@@ -18,6 +19,7 @@ GROUPS = {
     "ecc": (3, 72 * 73 // 2),
     "parity": (2, 32 * 33 // 2),
     "authority": (4, 4, 2, 3, 3),
+    "lanes": (2, 2, 6),
     "scrub": (2, 4, 2),
     "metadata": (3, 4, 4, 4),
     "deposits": (4, 6),
@@ -30,7 +32,7 @@ GROUPS = {
     "saturated": (2, 7),
 }
 SCENARIOS = [
-    "ecc properties", "parity", "authority", "scrub", "storage stop",
+    "ecc properties", "parity", "authority lanes", "scrub", "storage stop",
     "metadata deposits", "delivery uvm", "log firmware", "authorization",
     "observers reuse sibling", "reset saturated", "mutants",
 ]
@@ -48,6 +50,7 @@ V009_PASS negatives=48 clean_bist=64 stuck_detected=1
 V010_PASS paired_cells=48
 V011_PASS reset_cells=20
 DIRECTORY_STORAGE_PASS cells=24
+DIRECTORY_DATA_PASS corrected=16 contained=8
 REUSE_PASS pairs=32
 FULL_RESET_PASS cells=14
 LOG_MATRIX_PASS cells=192
@@ -77,6 +80,8 @@ def capture(logs):
             if not line.strip():
                 continue
             require(not re.search(r"%Error|%Fatal|^make.*\*\*\*|^Traceback ", line), log)
+            # The repository may invoke a pinned Verilator by absolute path.
+            line = re.sub(r"^\S*/verilator ", "verilator ", line)
             if line.split()[0] in PREFIXES or re.fullmatch(r"UVM_(WARNING|ERROR|FATAL)\s*:\s*\d+", line):
                 rows.append(line)
             elif line.startswith(("verilator --lint-only -DSYNTHESIS", "verilator --cc --hierarchical --unroll-count 4 -DSYNTHESIS")):
@@ -89,7 +94,6 @@ def capture(logs):
 
 
 def validate(raw):
-    import math
     lines = raw.splitlines()
     for marker in SUMMARY:
         require(lines.count(marker) == 1, marker)
@@ -112,7 +116,7 @@ def validate(raw):
     cells = {}
     require(len(rows("CROSS")) == len(GROUPS), "cross count")
     for _, key, mask in map(str.split, rows("CROSS")):
-        size = math.prod(GROUPS[key])
+        size = prod(GROUPS[key])
         require(key not in cells and int(mask, 16) == (1 << size) - 1, key)
         cells[key] = int(mask, 16).bit_count()
     storage = numeric("STORAGE_HIT")
@@ -121,11 +125,14 @@ def validate(raw):
     cells["stop"] = cartesian("stop", [(x["site"], x["cycle"]) for x in numeric("CORE_STOP_PASS")],
                               range(1, 5), (10, 24, 50))
     bins = [tuple(map(int, s.split()[1:])) for s in rows("UVM_CELL")]
-    require(all(b[-1] > 0 for b in bins), "zero UVM hits")
+    require(all(b[-1] == 1 for b in bins), "zero UVM hits")
     cells["uvm"] = cartesian("uvm", [b[:-1] for b in bins], range(4), range(4), range(2), range(2))
     for level in ("UVM_FATAL", "UVM_ERROR"):
         require([int(s.split()[-1]) for s in rows(level)] == [0], level)
     cells["sibling"] = len(rows("SMT_PAIR_PASS"))
+    samples = [int(s.split()[1], 16) for s in rows("EDAC_SAMPLE")]
+    require(len(samples) == 2 and [n & 0xffff for n in samples] == [0xff2f, 0x0149]
+            and all((n >> 60) == 2 for n in samples), "EDAC replay records")
     service = one("SERVICE_PASS")
     require(service["admitted"] == service["completed"] + service["cancelled"]
             and service["cancelled"] == 74 and service["completed"] == 5327, "conservation")
@@ -164,6 +171,8 @@ def validate(raw):
         actual = [(int(s.split()[1][2:]), int(s.split()[-1][3:], 16)) for s in entries[offset:offset+8]]
         require(sorted(actual) == [(h, syms["start_kernel" if h == leader else "smp_callin"])
                                    for h in range(8)], f"Linux leader {leader}")
+    require([x["grants"] for x in systems] == [x["local"] + x["remote"] for x in systems]
+            and all(x["cycles"] > 0 and x["columns"] > 0 for x in systems), "system accounting")
     for top in ("cpu22_numa", "cpu26_ras_ctrl", "cpu26_core"):
         require(any("--top-module " + top in line and "-DSYNTHESIS" in line
                     for line in rows("verilator")), top)
@@ -175,9 +184,32 @@ def validate(raw):
                 cost=cost, scrub=scrub, vm=vm, numa=numa, litmus=litmus)
 
 
+def controls(raw):
+    # Test the audit itself without modifying files or any DUT input.
+    changes = [
+        ("CROSS scrub ffff", "CROSS scrub fffe"),
+        ("UVM_CELL 0 0 0 0 1", "UVM_CELL 1 0 0 0 1"),
+        ("STORAGE_HIT phase=5 site=7", "STORAGE_HIT phase=5 site=6"),
+        ("checker=ECC_ORACLE", "checker=unrelated"),
+        ("ECC_PROVED balanced", "ECC_SKIPPED balanced"),
+        ("K22_ENTRY h=7", "K22_ENTRY h=0"),
+        ("CPU26_RECOVERY corrected=1", "CPU26_RECOVERY corrected=0"),
+        ("FIRMWARE_PASS poison=1", "FIRMWARE_PASS poison=0"),
+    ]
+    for original, changed in changes:
+        require(original in raw, original)
+        try:
+            validate(raw.replace(original, changed, 1))
+        except ValueError:
+            continue
+        raise ValueError(f"Invalid record accepted for {original}")
+    return len(changes)
+
+
 def audit(record):
     raw = capture(record) if record else TRANSCRIPT.read_text()
     report = validate(raw)
+    report["audit_controls"] = controls(raw)
     requirements = json.loads((HERE / "requirements.json").read_text())["requirements"]
     for index, groups in enumerate(SCENARIOS, 1):
         row = requirements[index - 1]

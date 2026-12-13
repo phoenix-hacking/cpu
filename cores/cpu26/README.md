@@ -1,6 +1,8 @@
 # CPU26 — Integrated security, RAS and serviceability
 
-**Status: curriculum defined; RTL and stage verification are planned, not implemented or passed.** Build on CPU25 and retain its architectural and platform contracts. The DUT, verification components, and independent behavioral models are written in SystemVerilog.
+**Three CPU26 waves passed on the standalone CPU22 baseline.** The [implementation contract](contract.md) describes the protected state, fault model, trust boundary and error registers. The [results](validation.md) cover all 12 CPU26 scenarios in this configuration. CPU25 remains the curriculum prerequisite. G001 awaits the planned CPU23–25 integration.
+
+Run `make test CPU=26` for the local tests and `make report CPU=26` for the archived audit from the repository root. The [wave guide](wave-plan.md) lists the UVM, firmware, 128-hart and kernel runs. The [processor top](rtl/cpu26_core.sv) uses only the files in [platform.f](platform.f) under this directory.
 
 ## Why detection must lead to a defined outcome
 

@@ -129,6 +129,6 @@ module cpu26_directory_tb;
     $display("V006_PASS cells=%0d sites=3 phases=4 pairs=16",cells_seen);
   endtask
   `include "tb/cpu26_directory_faults.svh"
-  initial begin parity();coherence();metadata();actual_storage();$finish;end
+  initial begin parity();coherence();metadata();actual_storage();stored_data();$finish;end
   initial #1000000 $fatal(1,"WATCHDOG");
 endmodule

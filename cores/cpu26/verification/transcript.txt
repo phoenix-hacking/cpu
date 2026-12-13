@@ -17,6 +17,8 @@ CROSS metadata ffffffffffffffffffffffffffffffffffffffffffffffff
 V006_PASS cells=192 sites=3 phases=4 pairs=16
 CROSS deposits ffffff
 DIRECTORY_STORAGE_PASS cells=24
+CROSS lanes ffffff
+DIRECTORY_DATA_PASS corrected=16 contained=8
 CROSS authorization ffffffffffff
 V009_PASS negatives=48 clean_bist=64 stuck_detected=1
 CROSS delivery ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
@@ -36,11 +38,6 @@ SERVICE_PASS admitted=5401 completed=5327 cancelled=74
 CROSS log ffffffffffffffffffffffffffffffffffffffffffffffff
 LOG_MATRIX_PASS cells=192
 EDAC_PASS records=2 isolate=1 overflow_stop=1 core_stop=1
-IMAGE_PASS
-MUTANT_CAUGHT decode checker=ECC_ORACLE
-MUTANT_CAUGHT version checker=STALE_SCRUB
-MUTANT_CAUGHT propagate checker=ECC_LEDGER
-MUTANT_CAUGHT authorize checker=DEBUG_POLICY
 ECC_PROVED clean nodes 6835
 ECC_PROVED single nodes 82846
 ECC_PROVED double nodes 394434
@@ -50,6 +47,10 @@ ECC_PROVED balanced nodes 411472
 LANE_COST parity gates 127 levels 7 {'$_XOR_': 127}
 LANE_COST secded gates 1375 levels 81 {'$_NOT_': 525, '$_XOR_': 148, '$_AND_': 76, '$_OR_': 102, '$_MUX_': 524}
 LANE_COST balanced gates 799 levels 20 {'$_NOT_': 137, '$_XOR_': 356, '$_OR_': 102, '$_AND_': 76, '$_MUX_': 128}
+MUTANT_CAUGHT decode checker=ECC_ORACLE
+MUTANT_CAUGHT version checker=STALE_SCRUB
+MUTANT_CAUGHT propagate checker=ECC_LEDGER
+MUTANT_CAUGHT authorize checker=DEBUG_POLICY
 STORAGE_HIT phase=0 site=0 cycle=38
 STORAGE_HIT phase=0 site=1 cycle=38
 STORAGE_HIT phase=0 site=2 cycle=38
@@ -106,13 +107,14 @@ W20_TRANSLATE seed=22 queries=540 completions=506 kills=34 reads=914 stalls=2062
 W20_TRANSLATE seed=71 queries=540 completions=506 kills=34 reads=914 stalls=2125 restarts=38 merged=39 pwc=1
 W20_TRANSLATE seed=2026 queries=540 completions=506 kills=34 reads=914 stalls=2220 restarts=38 merged=39 pwc=1
 NUMA_PASS tiles=8 hash=0 broadcast=0 seed=26 cycles=330081 completed=8886 local=2531 remote=6355 probes=8369 bytes=471368 dirty=2996 recalls=5911 wb=1376 moves=22 max=108 full=1257 stalled=5773 partial=283
+IMAGE_PASS
 LITMUS_PASS harts=8 cycles=1481 records=446 retries=29 amos=45 remote=112 sb=210 messages=8
-FIRMWARE_PASS poison=0 records=1284 cycles=15555 notifications=1 acks=1
-FIRMWARE_PASS poison=1 records=1285 cycles=15579 notifications=1 acks=1
 CPU26_UVM_PASS transactions=64 cross=64
 UVM_WARNING :  130
 UVM_ERROR :    0
 UVM_FATAL :    0
+FIRMWARE_PASS poison=0 records=1284 cycles=15555 notifications=1 acks=1
+FIRMWARE_PASS poison=1 records=1285 cycles=15579 notifications=1 acks=1
 CPU26_RECOVERY corrected=0
 SYSTEM_PASS tiles=64 leader=0 cycles=3011 records=1408 grants=384 local=96 remote=288 forwards=7 columns=736 refresh=485 walks=0 placements=0
 MOVE_PASS tiles=64 pre=256 post=128 generation=1 moves=1

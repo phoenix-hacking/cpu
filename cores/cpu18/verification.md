@@ -1,6 +1,6 @@
 # CPU18 verification plan
 
-**Waves 1 and 2 have executable evidence for ten scenarios.** See the [validation report](validation.md) for the coverage definitions, [requirements](verification/requirements.json) for interaction mappings and [wave plan](wave-plan.md) for V008, V009 and G001. The [system contract](contract.md) defines the finite configuration. The complete obligations below remain in force, including all applicable inherited suites.
+**All 12 scenarios and G001 have executable evidence under the finite [system contract](contract.md).** The [validation report](validation.md) defines each measured cross and its limits. The [ledger](verification/requirements.json) maps the original requirements below to the [first two waves](verification/results.json) and [Wave 3](verification/graduation.json).
 
 ## Environment and observation
 

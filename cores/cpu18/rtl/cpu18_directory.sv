@@ -3,9 +3,9 @@
 // Only launch reads stable permissions. Publication waits for all probes,
 // independent data transfer, and a globally available snoop turn.
 module cpu18_directory #(
-  parameter logic [2:0] HOME=0
+  parameter logic [2:0] HOME=0, parameter bit LARGE=0
 )(
-  input logic clk_i,rst_ni,input logic [15:0] epoch_i,
+  input logic clk_i,rst_ni,rotate_i,reduced_i,input logic [15:0] epoch_i,
   input logic launch_i,grant_i,input logic [2:0] requester_i,input cpu18_pkg::req_t req_i,
   input cpu18_pkg::flow_t flow_i,input cpu18_pkg::packet_t replay_i,
   output logic busy_o,eligible_o,exhausted_o,
@@ -16,7 +16,7 @@ module cpu18_directory #(
   meta_t directory[4],prior,updated;
   work_t plan,job;
   logic [17:0] serial;
-  logic [7:0] line,review_line;
+  logic [19:0] line,review_line;
   logic [1:0] idx;
   logic match,needs,fetch,exclusive,hit,evict,install,wb,fill,drop,valid_review;
   mask_t self,probe,ack,waiting;
@@ -24,8 +24,8 @@ module cpu18_directory #(
   key_t echo[8];
   line_t snapshot[8],routed[8],home_data,beat,latest,previous,final_line,backing,clean;
   copy_t current[8];
-  assign line=busy_o ? job.key.line : req_i.addr[11:4];
-  assign idx=line[4:3];
+  assign line=busy_o ? job.key.line : req_i.addr[23:4];
+  assign idx=cache_slot(line,reduced_i);
   assign prior=directory[idx];
   assign self=8'd1<<requester_i;
   assign match=prior.valid && prior.line==line;
@@ -56,7 +56,7 @@ module cpu18_directory #(
   end
 
   cpu18_dir_mshr transient(
-    .clk_i,.rst_ni,.launch_i,.grant_i,.plan_i(plan),.flow_i,.replay_i,
+    .clk_i,.rst_ni(rst_ni && !rotate_i),.launch_i,.grant_i,.plan_i(plan),.flow_i,.replay_i,
     .echo_i(echo),.snapshot_i(snapshot),.busy_o,.eligible_o,.exhausted_o,
     .sequence_o(serial),.work_o(job),.discard_o(discard),.data_fire_o(data_fire),
     .probe_o(probe),.ack_o(ack),.waiting_o(waiting),.beat_o(beat),.home_data_o(home_data));
@@ -88,7 +88,10 @@ module cpu18_directory #(
       if(job.req.op==RECALL) updated='0;
     end
     if(!updated.modified) updated.owner=0;
-    result_o='{job.key,1'b0,fetch ? final_line : 128'b0};
+    result_o='0;
+    result_o.key=job.key;
+    result_o.sc_success=exclusive && job.req.atomic && job.req.funct==3;
+    if(fetch) result_o.data=job.req.atomic ? previous : final_line;
   end
   // Modified-to-modified transfer keeps backing memory stale. A downgrade,
   // replacement or owner withdrawal restores it before the next lookup.
@@ -99,13 +102,13 @@ module cpu18_directory #(
               (match && job.req.op inside {PUTS,PUTM} && job.need_data));
   assign drop=grant_i && (match && job.req.op inside {DROP_DATA,RECALL});
   assign install=grant_i && fetch;
-  cpu18_llc_slice slice(.clk_i,.rst_ni,.lookup_i(line),.review_i(review_line),
+  cpu18_llc_slice #(.LARGE(LARGE)) slice(.clk_i,.rst_ni,.reduced_i,.lookup_i(line),.review_i(review_line),
     .write_line_i(job.target),.write_i(wb),.fill_i(fill),.drop_i(drop),
     .write_data_i(latest),.fill_data_i(exclusive ? backing : previous),.backing_o(backing),
     .hit_data_o(clean),.hit_o(hit),.review_hit_o(review_o.llc_valid),
     .review_data_o(review_o.llc),.review_backing_o(review_o.backing));
   for(genvar i=0;i<8;i++) begin: private_banks
-    cpu18_l2_private bank(.clk_i,.rst_ni,.set_i(idx),.review_set_i(review_line[4:3]),
+    cpu18_l2_private bank(.clk_i,.rst_ni,.set_i(idx),.review_set_i(cache_slot(review_line,reduced_i)),
       .probe_i(probe[i]),.downgrade_i(job.downgrade),.key_i(job.key),
       .install_i(install && job.key.src==i),.dirty_i(updated.modified),.line_i(final_line),
       .direct_i(data_fire && job.direct && job.key.src==i),.transfer_i(beat),
@@ -113,7 +116,7 @@ module cpu18_directory #(
       .current_o(current[i]),.review_o(review_o.l2[i]));
   end
   assign review_o.valid=valid_review;
-  assign review_o.meta=directory[review_line[4:3]];
+  assign review_o.meta=directory[cache_slot(review_line,reduced_i)];
   always_comb begin
     event_o='0;
     event_o.start=launch_i; event_o.busy=busy_o; event_o.grant=grant_i;
@@ -138,6 +141,7 @@ module cpu18_directory #(
   end
 `ifndef SYNTHESIS
   always @(posedge clk_i) if(rst_ni) begin
+    if(launch_i && !LARGE) assert(req_i.addr[23:12]==0);
     if(launch_i && prior.modified)
       assert(prior.copies==(8'd1<<prior.owner)) else $fatal(1,"C18_SINGLE_WRITER");
     for(int i=0;i<8;i++) if(probe[i])

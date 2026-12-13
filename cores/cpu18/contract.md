@@ -6,17 +6,22 @@
 
 [The coherence subsystem](rtl/cpu18_core.sv) is the smaller RTL top for protocol experiments. It has eight independent tile ports and eight homes. Three-agent experiments drive only ports 0–2. CPU18 uses the same eight-home RTL at both scales. No other stage directory is a build input.
 
-| Physical addresses | System behavior |
-|---|---|
-| `0x80000000–0x80000fff` | Immutable instruction page, supplied as one aligned 64-bit word per tile per cycle. The reset PC is the first byte. |
-| `0x80001000–0x80001fff` | Coherent data page, 256 lines of 16 bytes. Ordinary loads and stores select a 64-bit half and use byte strobes. |
-| Other addresses or unsupported request kinds | Local error response. The bridge supports no atomic memory commands, devices or Linux memory map yet. |
+| Profile | Physical addresses | Behavior |
+|---|---|---|
+| Default | `0x80000000–0x80000fff` | Immutable instruction page, one 64-bit word per tile per cycle. Reset starts at the first byte. |
+| Default | `0x80001000–0x80001fff` | Coherent data page with 256 lines of 16 bytes each. |
+| `LARGE=1` | `0x80000000–0x80ffffff` | A 16 MiB coherent data aperture and a separately supplied immutable instruction image at the same physical addresses. The platform must initialize RAM before releasing reset. |
+| Either | Outside the specified region | Local error response. There is no device model. |
+
+The small profile uses the byte offset within the data page. The large profile retains all 24 offset bits, including for page-table reads. Code must stay immutable. This experiment excludes self-modifying code, instruction-side coherence and DMA.
 
 The tile memory concentrator reserves four entries per hart. The outer bridge accepts one outstanding request per tile, saves its full local identity and half selector, and restores the local tag on return. A wrong tile, hart, epoch, low ticket byte or unexpected retry raises a fault. The directory can also operate independently with a queued demand behind a stalled response. The direct test agents exercise that extra occupancy.
 
 ## Addressing and data ownership
 
-Let L be the 8-bit line number within the data page. Reset selects either `L[2:0]` or `L[2:0] XOR L[7:5]` for the home. Each home uses `L[4:3]` for its four direct-mapped slots and `L[7:3]` for 32 backing words. Given a home and the upper five bits, either mapping uniquely determines the low three bits. Each private L2 has a four-line bank per home, or 512 bytes per tile. The distributed LLC holds 32 data lines total, with 32 separate directory slots. Each directory entry records one valid bit, an eight-bit line number, eight tile sharer bits, one modified bit and three owner bits.
+Let L be the 20-bit line number in the data aperture. Reset selects either `L[2:0]` or `L[2:0] XOR L[7:5]` for the home. Within each home `L[19:3]` selects one of 131,072 backing lines in the large profile. The small profile uses `L[7:3]` and the upper bits are zero. The home and backing index together reconstruct the entire address.
+
+Each home normally indexes four slots using `L[4:3]`. Each tile has four private lines per home, or 512 bytes total. The distributed LLC holds 32 lines with separate directory records. Each record uses 33 bits for validity, a 20-bit line tag, eight sharer bits, a modified bit and three owner bits. That gives 1,056 stable metadata bits, excluding the LLC tags, replacement machinery and transient state. The 16-slot experiment forces the high slot bit low for the directory, private banks and LLC. It changes effective data capacity too. The same arrays remain allocated.
 
 An absent line has no tracked private copy. A shared line has clean readers, possibly none. A modified line has exactly one writable tile, with its bit as the sole sharer. In that state backing RAM and a resident LLC snapshot can be stale. Only the recorded owner or its captured probe data can supply modified bytes.
 
@@ -39,4 +44,14 @@ A launched transaction has an epoch, generation, two-bit transaction ID, home, r
 
 The replay port substitutes a response for one cycle. A response must match the full live key and an outstanding source whose probe was accepted. A matching source is trusted to return correct data. In the integrated system replay is tied off. The directed tests inject stale and duplicate traffic at the subsystem boundary.
 
-Reset samples the mapping and epoch and clears the entire machine, including backing RAM. Use it only at cold initialization or between independent, drained tests. Live reset, independent tile removal, recovery of dirty state, cross-address architectural ordering and Linux execution remain outside this evidence.
+## Atomic operations
+
+The [package](rtl/cpu18_pkg.sv) implements swap, add, XOR, OR, AND, signed min/max and unsigned min/max. An RMW obtains exclusive access and uses the most recent 128-bit line. At a single home publication it returns the old data to the bridge and installs the merged data. The operation selects either 32-bit word or the full 64-bit half. The other bytes survive unchanged. The architecture test uses ordered doubleword RMWs. The directory tests exercise both widths and the Linux startup lottery and barrier exercise word operations.
+
+Each hart owns one reservation. A published LR records its byte address and width mask. An SC compares both at launch at the selected home, which serializes all subsequent writers to the line until publication. A mismatch finishes without a probe or store. Success writes once. Both consume the reservation. Any published write to the 16-byte line cancels all reservations for that line. A trap, MRET, SRET or coordinated restart clears the affected reservations. Fences alone leave them intact. Direct agents must issue well-formed requests and serialize their own atomic sequence.
+
+## Two kinds of reset
+
+Cold initialization samples the home map, capacity mode and epoch, clears cache state and resets the small backing store. It discards outstanding work and is only valid before operation or between independent drained trials. The large RAM has no hardware clearing loop.
+
+A live restart is global. Request it on a rising edge with `restart_i && restart_ready_o`. Keep supplying clocks, commit grants, probe returns and response acceptance until `restarted_o`. In the system, the controller stops new instruction admission and waits for all eight tiles and their bridges to drain. At the fabric interface it closes demand admission on the accepting edge and drains all accepted work, including stalled returns. It increments the epoch once, resets per-home serials, clears reservations and preserves private dirty copies, directory ownership, LLC contents, backing RAM and cumulative counters. All contexts restart from the reset PC. Late packets from the prior epoch cannot complete new work. A restart is refused at epoch `0xffff`. Independent hot removal and arbitrary live assertion of cold reset are outside the contract.

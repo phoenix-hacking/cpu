@@ -234,7 +234,10 @@ def mapping(record, requirements):
     require(set(rows) == checked | {"V008", "V009", "G001"}, "scenario enumeration")
     for label, row in rows.items():
         if label not in checked:
-            require(row["status"] == "open" and row["open"], "premature closure")
+            # These are independently reconstructed by the Wave 3 validator.
+            require(row["status"] == "checked" and not row["open"] and
+                    any(e.get("path") == "cores/cpu18/verification/graduation.json"
+                        for e in row["evidence"]), "missing Wave 3 evidence")
             continue
         keys = sorted(key for key in record["cells"] if key.startswith(label+"."))
         require(row["status"] == "checked" and row["interaction_evidence"] ==

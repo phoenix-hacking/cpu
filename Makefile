@@ -80,13 +80,15 @@ help:
 	@echo 'make graduation CPU=14  Revalidate archived CPU14 evidence without installed simulation tools'
 	@echo 'make wave1 CPU=18      Check eight SMT tiles, permissions, data paths and address mapping'
 	@echo 'make wave2 CPU=18      Add races, pressure, stale responses, ID exhaustion and RTL mutations'
-	@echo 'make report CPU=18     Validate both archived waves and report remaining requirements'
+	@echo 'make wave3 CPU=18      Run ordered RMW, LR/SC, replay, reset, workload and proof checks'
+	@echo 'make qualification CPU=18 LINUX_TAR=/path/linux-6.12.60.tar.xz  Reproduce all three waves and kernel entries'
+	@echo 'make report CPU=18     Validate the source-bound 16-hart graduation evidence'
 	@echo 'make wave3 CPU=17      Rebuild shared-memory, pressure and workload experiments with all prior checks'
 	@echo 'make graduation CPU=17   Revalidate the finite SMP and kernel-only campaign'
 	@echo 'make kernel-sweep CPU=17 LINUX_TAR=/path/linux-6.12.60.tar.xz  Run both boot orders and G001 tests'
 	@echo 'make wave3-check CPU=17  Verify the archived CPU17 campaigns and workload metrics'
 	@echo 'make wave2 CPU=17      Run two-hart recovery, shared resources, vector faults and prior checks'
-	@echo 'CPU15, CPU16 and CPU18 have partial standalone suites. Use make regress CPU=N.'
+	@echo 'CPU15 and CPU16 have partial standalone suites. Use make regress CPU=N.'
 bootstrap:
 	sh tools/bootstrap.sh
 ifneq ($(filter 15 16,$(CPU_NUMBER)),)
@@ -184,17 +186,17 @@ boundary:
 	$(STAGE_MAKE) matrix
 endif
 else ifeq ($(CPU_NUMBER),18)
-.PHONY: wave1 wave1-check wave2 wave2-check system
+.PHONY: wave1 wave1-check wave2 wave2-check wave3 wave3-check system kernel-sweep endpoint-proof
 guard:
 	@test -s cores/cpu18/rtl.f
 CPU18_MAKE = $(MAKE) -C cores/cpu18 VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' JOBS=$(JOBS)
-lint test system uvm rtl-mutation wave1 wave2 regress: guard
+lint test system uvm rtl-mutation wave1 wave2 wave3 endpoint-proof regress: guard
 	$(CPU18_MAKE) $@
 fast-regress: test
 uvm-regress: uvm
-wave1-check wave2-check report: guard
-	$(CPU18_MAKE) check
-	python3 tools/coverage-audit.py --cpu 18 --validate-evidence
+kernel-sweep: guard
+	$(CPU18_MAKE) kernel-sweep LINUX_TAR='$(if $(LINUX_TAR),$(abspath $(LINUX_TAR)))'
+wave1-check wave2-check wave3-check report: graduation
 else ifeq ($(CPU_NUMBER),17)
 .PHONY: wave1 wave1-check wave2 wave2-check wave3 wave3-check communication pressure workloads home-mutation service control pool vector
 guard:
@@ -440,6 +442,18 @@ qualification:
 	python3 tools/test-cpu14-inherited-publish.py
 	python3 tools/finish-cpu14.py --write --bind
 	$(MAKE) graduation CPU=14
+else ifeq ($(CPU_NUMBER),18)
+graduation: guard
+	python3 tools/coverage-audit.py --cpu 18 --require-closed
+
+qualification: guard
+	@test -f '$(LINUX_TAR)' || { echo 'Supply LINUX_TAR=/path/linux-6.12.60.tar.xz' >&2; exit 2; }
+	$(MAKE) hardware-check CPU=18
+	cd cores/cpu18 && '$(VERILATOR)' --lint-only -DSYNTHESIS -Wall -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM --unroll-count 4 -f rtl.f --top-module cpu18_system "-GLARGE=1'b1"
+	$(MAKE) wave3 CPU=18 JOBS=$(JOBS)
+	$(MAKE) kernel-sweep CPU=18 JOBS=$(JOBS)
+	cd cores/cpu18 && python3 verification/wave3/run3.py compare
+	$(MAKE) graduation CPU=18
 else ifeq ($(CPU_NUMBER),17)
 graduation:
 	python3 tools/coverage-audit.py --cpu 17 --require-closed

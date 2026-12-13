@@ -15,7 +15,7 @@ module cpu18_tile #(
   input cpu17_pkg::switch_t switch_i,
   // Cold-sampled options [2] runahead, [1] fixed partitions, [0] RR fetch.
   input logic [2:0] tuning_i,
-  input logic [2:0] tile_id_i,
+  input logic [2:0] tile_id_i,input logic freeze_i,output logic quiet_o,
   input logic snoop_i,input logic [63:0] snoop_addr_i,
   output logic [3:0] depth_o[2],
   output cpu15_runahead_system_pkg::runahead_debug_t runahead_o[2],
@@ -69,6 +69,8 @@ module cpu18_tile #(
   event_t allocated[2][WIDTH],retired[2][WIDTH];
   allocation_t allocation[2][WIDTH];
   logic [3:0] occupancy[2];
+  assign quiet_o=&(quiet | ~enabled_o) && !req_valid_o && !(|occupied) &&
+                   occupancy[0]==0 && occupancy[1]==0;
   // Domain changes are destructive context switches. First stop dispatch
   // and drain old work using the old domain. One scrub edge resets the
   // entire tile before a fresh epoch, mode and domains become observable.
@@ -145,7 +147,7 @@ module cpu18_tile #(
       .issue_o(issue[h]),.issue_ready_o(accepted[h]),.result_ready_o(consume[h]),
       .fusion_enable_i(1'b0),.opcache_enable_i(1'b1),.single_step_i(1'b0),
       .predictive_enable_i(1'b0),.value_prediction_enable_i(SPECULATE),.runahead_enable_i(tuning_q[2]),
-      .quiesce_i(draining_o),.warm_reset_i(1'b0),.external_coherent_idle_i(!occupied[h]),
+      .quiesce_i(draining_o || freeze_i),.warm_reset_i(1'b0),.external_coherent_idle_i(!occupied[h]),
       .transport_recycle_ack_i(recycle[h]),.transport_recycle_request_o(recycle[h]),
       .mode_i(2'd0),.steering_i(1'b0),.writeback_enable_i(1'b1),
       .read_port_limit_i(2'd2),.write_port_limit_i(2'd2),.remote_port_limit_i(2'd1),

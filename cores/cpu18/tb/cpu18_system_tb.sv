@@ -6,7 +6,7 @@ module cpu18_system_tb;
   always #5 clk=~clk;
   localparam logic [63:0] BASE=64'h80000000,DATA=64'h80001000;
   logic [31:0] rom[1024];
-  logic [8:0] word_index[8];
+  logic [20:0] word_index[8];
   logic [63:0] bus[8];
   logic [23:0] irq[8];
   flow_t flow[8];
@@ -21,11 +21,11 @@ module cpu18_system_tb;
   logic [15:0] identities;
   for(genvar t=0;t<8;t++) begin: tile
     assign irq[t]=0;
-    assign bus[t]={rom[{word_index[t],1'b1}],rom[{word_index[t],1'b0}]};
+    assign bus[t]={rom[{word_index[t][8:0],1'b1}],rom[{word_index[t][8:0],1'b0}]};
     assign flow[t]='{'1,{8{(cycles+t+seed)%7!=1}},(cycles+t)%5!=0,(cycles+t)%3!=0};
     assign commit_ok[t*2+:2]={(cycles+t+seed)%11!=0,(cycles+t)%7!=2};
   end
-  cpu18_system dut(.clk_i(clk),.rst_ni(rst_n),.epoch_i(16'd18),.hash_i(seed[0]),.time_i(64'(cycles)),
+  cpu18_system dut(.restart_i(1'b0),.restart_ready_o(),.restarted_o(),.satp_o(),.scratch_o(),.clk_i(clk),.rst_ni(rst_n),.epoch_i(16'd18),.hash_i(seed[0]),.time_i(64'(cycles)),
     .irq_i(irq),.commit_ready_i(commit_ok),.rom_word_o(word_index),.rom_data_i(bus),.flow_i(flow),
     .halted_o(halted),.trace_o(trace),.pmu_o(pmu),.idle_o(idle),.fault_o(fault));
 

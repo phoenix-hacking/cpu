@@ -15,11 +15,13 @@ module cpu18_stress_tb;
   review_t view[8];
   pmu_t pmu;
   logic snoop;
-  mask_t snoop_line,snoop_mask;
+  logic [19:0] snoop_line;
+  mask_t snoop_mask;
   int submitted,completed,rejected,stale,probes,acks,dirty,direct,cycles,max_age;
   int agents,seed,peak,offered[8],classes[6],hot,concurrent;
   logic [31:0] random_state;
-  cpu18_core dut(.clk_i(clk),.rst_ni(rst_n),.hash_i(hashed),.epoch_i(epoch),
+  cpu18_core dut(.restart_i(1'b0),.reduced_i(1'b0),.clear_i(16'b0),
+    .restart_ready_o(),.restarted_o(),.epoch_o(),.clk_i(clk),.rst_ni(rst_n),.hash_i(hashed),.epoch_i(epoch),
     .valid_i(valid),.ready_o(take),.req_i(req),.valid_o(reply),.ready_i(accept),.rsp_o(rsp),
     .flow_i(flow),.replay_i(replay),.event_o(ev),.review_o(view),.pending_o(pending),
     .active_o(active),.retry_o(retry),.busy_o(busy),.exhausted_o(exhausted),
@@ -47,7 +49,7 @@ module cpu18_stress_tb;
     // Guarantee one initial wave with a unique home per source. Random
     // demand can collide at a home and cannot guarantee peak concurrency.
     for(int i=0;i<agents;i++) begin
-      req[i]='{GETM,{1'b0,4'b0000,3'(i),4'b0},64'(i+1),'1,8'hff,1'b0,1'b0,1'b0};
+      req[i]='{GETM,{17'b0,3'(i),4'b0},64'(i+1),'1,8'hff,1'b0,1'b0,1'b0,1'b0,5'd0};
       valid[i]=1;
     end
     @(negedge clk);
@@ -73,7 +75,7 @@ module cpu18_stress_tb;
             default:req[i].op=RECALL;
           endcase
           // Mix true sharing, set thrash and unrelated homes.
-          req[i].addr={x[4] ? x[12:5] : {5'b0,x[7:5]},x[13],3'b0};
+          req[i].addr={12'b0,x[4] ? x[12:5] : {5'b0,x[7:5]},x[13],3'b0};
           if(!x[4]) hot++;
           req[i].bytes=x[21:14]|1;
           req[i].direct=x[22];req[i].try_only=x[23] && x[24];

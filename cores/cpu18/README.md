@@ -1,19 +1,22 @@
 # CPU18 — Eight-core directory-coherent system
 
-**Waves 1 and 2 are implemented.** The [system](rtl/cpu18_system.sv) runs 16 RISC-V harts on eight independent SMT2 tiles. The [directory subsystem](rtl/cpu18_core.sv) also connects directly to verification agents for controlled overlap and fault injection. Each CPU18 build reads only local SystemVerilog inputs plus the external Accellera UVM package.
+**All three waves passed the finite stage contract.** The [system](rtl/cpu18_system.sv) runs 16 RISC-V harts on eight independent SMT2 tiles. The [directory subsystem](rtl/cpu18_core.sv) also connects directly to verification agents for controlled overlap and fault injection. Each CPU18 build reads only local SystemVerilog inputs plus the external Accellera UVM package.
 
-Start with the [implementation contract](contract.md), [measured results](validation.md) and [wave plan](wave-plan.md). The current system executes a small machine-mode program from ROM. Cross-tile atomics, live reset and cumulative platform qualification remain open.
+Start with the [implementation contract](contract.md), [measured results](validation.md) and [wave plan](wave-plan.md). Follow a load through [replay](verification/wave3/cpu18_arch_tb.sv), inspect the [40 measurements](verification/measurements.csv) or trace the two [early Linux runs](verification/kernel/cpu18_kernel_tb.sv). Each run stops in the kernel after all harts complete a vector calculation and an atomic barrier.
 
-From the repository root, run the following commands after `make bootstrap`.
+Run `make report CPU=18` from a checkout to validate the archived evidence with Python and Make. A detached CPU18 directory supports `make check` for its own records. The repository report also checks the inherited records.
+
+For fresh execution, use `make bootstrap` and the [dependencies listed in validation](validation.md#reproduction-and-limits).
 
 ```sh
 make system CPU=18 SEED=73
 make wave1 CPU=18 JOBS=4
 make wave2 CPU=18 JOBS=4
-make report CPU=18
+make wave3 CPU=18 JOBS=4
+make qualification CPU=18 JOBS=4 LINUX_TAR=/path/linux-6.12.60.tar.xz
 ```
 
-The second wave includes the first. Fresh runs write into the local `obj_dir`. The report validates the committed record, so a failed experiment cannot overwrite a prior pass. The sections below describe the full curriculum target.
+The waves are cumulative. Qualification runs all three, rebuilds the guest, checks both boot orders and compares the generated records to the committed results. Routine runs only write to the local `obj_dir`.
 
 ## Why ownership needs an address
 

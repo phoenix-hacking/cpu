@@ -16,14 +16,14 @@ make boundary CPU=14
 make isolated-uvm CPU=14
 ```
 
-The [build and verification guide](docs/standalone.md) covers detached builds, CPU14's additional whole-core campaign, checked negative tests, coverage and the limits of RTL validation. CPU15 and CPU16 have open graduation requirements. CPU17 passed its finite two-hart contract through early Linux entry. CPU18 has two completed waves and an open graduation gate.
+The [build and verification guide](docs/standalone.md) covers detached builds, CPU14's additional whole-core campaign, checked negative tests, coverage and the limits of RTL validation. CPU15 and CPU16 have open graduation requirements. CPU17 passed its finite two-hart contract through early Linux entry. CPU18 passed all three finite waves, including early Linux kernel entry and vector execution on 16 harts.
 
 | Stage | Current target | Run |
 |---|---|---|
 | [CPU15](cores/cpu15/standalone.md) | Four- and six-wide scalar core with value prediction, selective repair, runahead and warm-reset protection | `make regress CPU=15` |
 | [CPU16](cores/cpu16/README.md) | Four- and six-wide out-of-order host with integer and FP vector arithmetic, banked writes and restartable translated memory | `make regress CPU=16` |
 | [CPU17](cores/cpu17/README.md) | Two hardware threads with shared scalar and vector lanes, coherent on-chip RAM, per-hart runahead, [paired measurements](cores/cpu17/verification/workloads.csv) and [kernel-only SMP boots](cores/cpu17/validation.md) | `make graduation CPU=17` |
-| [CPU18](cores/cpu18/README.md) | Eight SMT2 tiles with private L2 banks, distributed directories and a [16-hart coherence test](cores/cpu18/validation.md) | `make wave2 CPU=18` |
+| [CPU18](cores/cpu18/README.md) | Eight SMT2 tiles with private L2 banks, distributed directories and [16-hart atomic, restart and kernel tests](cores/cpu18/validation.md) | `make report CPU=18` |
 
 Use `make report CPU=15`, `make report CPU=16`, `make report CPU=17` or `make report CPU=18` for a quick check of the
 source-bound records. See [CPU15 results](cores/cpu15/standalone-validation.md),

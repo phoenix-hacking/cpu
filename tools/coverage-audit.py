@@ -150,6 +150,13 @@ def audit(cpu: int, strict_evidence: bool) -> dict:
 
 
 def check_bin_closure(cpu: int) -> None:
+    if cpu == 18:
+        # The local archive is standalone. Graduation also requires the
+        # preserved inherited platform and workload evidence to validate.
+        subprocess.run(["make", "--no-print-directory", "-C", "cores/cpu18", "check"],
+                       cwd=ROOT, check=True)
+        subprocess.run(["make", "--no-print-directory", "report", "CPU=17"], cwd=ROOT, check=True)
+        return
     if cpu == 17:
         # Reconstruct both sets of finite obligations and recheck the
         # source-bound inherited, workload, mutation and kernel reports.

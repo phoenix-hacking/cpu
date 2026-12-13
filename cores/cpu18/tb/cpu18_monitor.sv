@@ -3,7 +3,7 @@
 // functions or private hierarchy. Only observed transfers advance state.
 module cpu18_monitor(
   input logic clk,rst_n,hashed,input logic [15:0] epoch,
-  input logic snoop,input logic [7:0] snoop_line,snoop_mask,
+  input logic snoop,input logic [19:0] snoop_line,input logic [7:0] snoop_mask,
   input logic [7:0] valid,take,reply,accept,pending,active,retry,busy,
   input cpu18_pkg::req_t req[8],input cpu18_pkg::rsp_t rsp[8],
   input cpu18_pkg::event_t ev[8],input cpu18_pkg::review_t view[8],
@@ -64,7 +64,7 @@ module cpu18_monitor(
     req_t q;
     t=int'(e.work.key.src);q=inbox[t];a=int'(q.addr[11:4]);s=slot(a);r=resident[s];
     if(!queued[t] || occupied[h] || running[t] || receipts[t] || decode(a)!=h || e.work.req!=q ||
-       e.work.key.home!=3'(h) || e.work.key.epoch!=epoch || e.work.key.line!=8'(a) ||
+       e.work.key.home!=3'(h) || e.work.key.epoch!=epoch || e.work.key.line!=20'(a) ||
        e.work.key.tag!=q.tag || e.work.key.hart!=q.hart ||
        int'({e.work.key.generation,e.work.key.tid})!=serial[h]) $fatal(1,"C18_BIND");
     serial[h]++;
@@ -101,7 +101,7 @@ module cpu18_monitor(
     targets=(w.req.op==GETS && r==a) ? 0 : sent[h];
     if(w.req.op==GETM) targets|=requester;
     expect_snoop=|targets;
-    if(expect_snoop && (snoop_line!=8'(victim[h]) || snoop_mask!=targets))
+    if(expect_snoop && (snoop_line!=20'(victim[h]) || snoop_mask!=targets))
       $fatal(1,"C18_SNOOP_RECIPIENTS");
     if(w.req.op inside {GETS,GETM}) begin
       if(r>=0 && r!=a) begin
@@ -129,7 +129,7 @@ module cpu18_monitor(
         default: $fatal(1,"C18_UNKNOWN");
       endcase
     end
-    receipt[t].key=w.key;receipt[t].retry=0;
+    receipt[t].sc_success=0;receipt[t].key=w.key;receipt[t].retry=0;
     receipt[t].data=w.req.op inside {GETS,GETM} ? truth[a] : 128'b0;
     receipts[t]=1;running[t]=0;occupied[h]=0;inspect[h]=1;last[h]=8'(a);
     publishes++;
@@ -185,7 +185,7 @@ module cpu18_monitor(
           if(!queued[i] || !inbox[i].try_only || running[i] || receipts[i]) $fatal(1,"C18_RETRY");
           receipt[i]='0;
           receipt[i].key='{epoch,16'd0,2'd0,3'(decode(int'(inbox[i].addr[11:4]))),3'(i),
-                           inbox[i].addr[11:4],inbox[i].tag,inbox[i].hart};
+                           inbox[i].addr[23:4],inbox[i].tag,inbox[i].hart};
           receipt[i].retry=1;receipts[i]=1;issued[i]=age[i];queued[i]=0;rejected++;
         end
       end

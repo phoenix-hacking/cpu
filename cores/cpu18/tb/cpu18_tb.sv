@@ -6,7 +6,8 @@ module cpu18_tb #(parameter bit USE_UVM=0);
   logic [15:0] epoch;
   mask_t valid,take,reply,accept,pending,active,retry,busy,exhausted;
   logic snoop;
-  mask_t snoop_line,snoop_mask;
+  logic [19:0] snoop_line;
+  mask_t snoop_mask;
   req_t req[8];
   rsp_t rsp[8];
   flow_t flow[8],channel[8];
@@ -24,7 +25,8 @@ module cpu18_tb #(parameter bit USE_UVM=0);
   int submitted,completed,rejected,stale,probes,acks,dirty,direct,cycles,max_age;
   int seed,agents,wave,tags,hits,peak,full,peak_queue,held;
   bit smoke;
-  cpu18_core dut(.clk_i(clk),.rst_ni(rst_n),.hash_i(hashed),.epoch_i(epoch),
+  cpu18_core dut(.restart_i(1'b0),.reduced_i(1'b0),.clear_i(16'b0),
+    .restart_ready_o(),.restarted_o(),.epoch_o(),.clk_i(clk),.rst_ni(rst_n),.hash_i(hashed),.epoch_i(epoch),
     .valid_i(valid),.ready_o(take),.req_i(req),.valid_o(reply),.ready_i(accept),.rsp_o(rsp),
     .flow_i(channel),.replay_i(replay),.event_o(ev),.review_o(view),.pending_o(pending),
     .active_o(active),.retry_o(retry),.busy_o(busy),.exhausted_o(exhausted),
@@ -71,7 +73,7 @@ module cpu18_tb #(parameter bit USE_UVM=0);
   function automatic req_t request(int t,op_t op,int line,int half,mask_t bytes,
                                     bit route,attempt,int stamp);
     req_t q;
-    q.op=op;q.addr={8'(line),half[0],3'b0};q.bytes=bytes;
+    q='0;q.op=op;q.addr={20'(line),half[0],3'b0};q.bytes=bytes;
     q.tag=8'(stamp);q.hart=stamp[0];q.direct=route;q.try_only=attempt;
     q.data=64'hb3c6_821d_f47e_95a0 ^ (64'(seed)*64'h10001) ^ (64'(stamp)*64'h102030405) ^ (64'(t)<<41);
     return q;

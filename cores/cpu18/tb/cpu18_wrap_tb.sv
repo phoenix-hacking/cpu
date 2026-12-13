@@ -12,8 +12,8 @@ module cpu18_wrap_tb;
   logic busy,eligible,exhausted;
   int issued,completed,wraps,tail;
   key_t previous;
-  assign request='{GETS,12'h060,64'b0,8'b0,8'hb5,1'b1,1'b0,1'b0};
-  cpu18_directory #(.HOME(6)) bank(.clk_i(clk),.rst_ni(rst_n),.epoch_i(16'd18),
+  assign request='{GETS,24'h060,64'b0,8'b0,8'hb5,1'b1,1'b0,1'b0,1'b0,5'd0};
+  cpu18_directory #(.HOME(6)) bank(.clk_i(clk),.rst_ni(rst_n),.reduced_i(1'b0),.rotate_i(1'b0),.epoch_i(16'd18),
     .launch_i(rst_n && !busy && !exhausted),.grant_i(eligible),.requester_i(3'd5),
     .req_i(request),.flow_i('1),.replay_i('0),.busy_o(busy),.eligible_o(eligible),
     .exhausted_o(exhausted),.result_o(result),.event_o(ev),.review_o(published));

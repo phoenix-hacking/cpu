@@ -1,6 +1,8 @@
 # CPU17 — SMT2 vector OoO
 
-**Status: curriculum defined; RTL and stage verification are planned, not implemented or passed.** Build on CPU16 and retain its architectural and platform contracts. The DUT, verification components, and independent behavioral models are written in SystemVerilog.
+**Wave 1 passes the static two-hart profile.** Both harts execute RV64 programs through a single arithmetic cluster with tagged returns and an arbitrated memory port. Four of twelve stage scenarios have bounded evidence. SMT graduation remains open.
+
+Read the [implementation contract](contract.md), [results and replay commands](validation.md) and [remaining waves](wave-plan.md). Start with [the core](rtl/cpu17_core.sv), [shared execution](rtl/cpu17_execution.sv), [memory](rtl/cpu17_memory.sv) and [the paired programs](tb/cpu17_program_tb.sv).
 
 ## Why this machine exists
 

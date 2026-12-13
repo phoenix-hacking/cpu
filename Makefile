@@ -42,7 +42,7 @@ help:
 	@echo 'make hardware-boundary CPU=14   Exercise synthesis-defined RTL with randomized initialization'
 	@echo 'make csr-mutation CPU=5  Reproduce three interrupt defects in a disposable RTL copy'
 	@echo 'make boundary CPU=6    Check architectural edge cases for one stage'
-	@echo 'make flat-check        Check standalone build inputs for CPU1 through CPU16'
+	@echo 'make flat-check        Check standalone build inputs for CPU1 through CPU17'
 	@echo 'make regress-all        Run CPU1 through CPU14 regressions sequentially'
 	@echo 'make unit-test CPU=3    Exhaustive C decode, iterative M and cache ownership tests'
 	@echo 'make soc-test CPU=4     Execute protected MCU firmware against the SoC'
@@ -78,7 +78,8 @@ help:
 	@echo 'make qualification CPU=13  Execute and bind the complete finite CPU13 contract'
 	@echo 'make qualification CPU=14  Execute and bind every declared CPU14 qualification gate'
 	@echo 'make graduation CPU=14  Revalidate archived CPU14 evidence without installed simulation tools'
-	@echo 'CPU15 and CPU16 have partial standalone suites. Use make regress CPU=15 or CPU=16.'
+	@echo 'make wave1 CPU=17      Run the two-hart RTL, identity, service, reset and mutation suites'
+	@echo 'CPU15 through CPU17 have partial standalone suites. Use make regress CPU=N.'
 bootstrap:
 	sh tools/bootstrap.sh
 ifneq ($(filter 15 16,$(CPU_NUMBER)),)
@@ -175,6 +176,19 @@ cpu16-configuration-report:
 boundary:
 	$(STAGE_MAKE) matrix
 endif
+else ifeq ($(CPU_NUMBER),17)
+.PHONY: wave1 wave1-check service
+guard:
+	@test -s cores/cpu17/rtl.f
+CPU17_MAKE = $(MAKE) -C cores/cpu17 VERILATOR='$(VERILATOR)' UVM_HOME='$(UVM_HOME)' SEED=$(SEED) JOBS=$(JOBS)
+lint test unit-test service uvm regress wave1 rtl-mutation: guard
+	$(CPU17_MAKE) $@
+fast-regress: test unit-test service
+uvm-regress: uvm
+report wave1-check: guard
+	$(CPU17_MAKE) check
+	python3 cores/cpu17/verification/test_archive.py
+	python3 tools/coverage-audit.py --cpu 17 --validate-evidence
 else ifeq ($(CPU_NUMBER),14)
 include tools/cpu14.mk
 else ifeq ($(CPU_NUMBER),13)
@@ -301,7 +315,7 @@ flat-check:
 	python3 tools/check-flat.py
 	python3 tools/test-portability.py
 
-ifeq ($(filter 15 16,$(CPU_NUMBER)),)
+ifeq ($(filter 15 16 17,$(CPU_NUMBER)),)
 boundary hardware-boundary: guard
 	python3 tools/boundary.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)' --jobs $(JOBS) $(if $(filter hardware-boundary,$@),--hardware)
 
@@ -337,7 +351,7 @@ endif
 hardware-check: guard
 	python3 tools/rtl-hardware.py --cpu $(CPU_NUMBER) --verilator '$(VERILATOR)'
 
-ifneq ($(filter 15 16,$(CPU_NUMBER)),)
+ifneq ($(filter 15 16 17,$(CPU_NUMBER)),)
 regress: hardware-check
 else
 regress: boundary hardware-check

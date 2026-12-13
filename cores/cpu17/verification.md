@@ -1,6 +1,6 @@
 # CPU17 verification plan
 
-**Status: planned requirements and scenarios. No CPU17 DUT, executable stage suite, coverage result, or proof is claimed by this document.** Inherit every applicable CPU01–CPU16 suite; a changed implementation must re-establish the same contract. Unsupported configuration features are excluded explicitly in the manifest, never silently counted as passes.
+**Wave 1 covers V001, V005, V009 and V012 for the [static configuration](contract.md).** The [source-bound results](validation.md) separate integrated programs, component tests and checker mutations. The verification environment below describes the complete graduation target. Inheritance and full two-hart closure remain open.
 
 ## Environment and observation
 

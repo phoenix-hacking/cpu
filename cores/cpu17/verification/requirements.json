@@ -5,21 +5,87 @@
     {
       "id": "CPU17-V001",
       "title": "Run different programs at identical PCs with colliding local transaction numbers.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
-          "path": "cores/cpu17/verification.md",
-          "detail": "Full hart/epoch identity scoreboard checks destinations, memory responses, and independent precise prefixes."
+          "path": "cores/cpu17/tb/cpu17_program_tb.sv",
+          "detail": "Full program prefixes and destinations, local ID recycle, colliding IDs and five independent stale response fields."
+        },
+        {
+          "kind": "source",
+          "path": "cores/cpu17/verification/uvm/cpu17_uvm_top.sv",
+          "detail": "Passive monitor and subscriber reconstruct accepted result pairs. Native coverage and observed bins agree."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu17/verification/results.json",
+          "detail": "Verilator 5.054 static two-hart profile, replayed with make regress CPU=17. See validation.md for scope, seeds and observed counts."
         }
       ],
       "required_interactions": [
         "Same/different PC \u00d7 same/different local tag \u00d7 scalar/FP/vector result \u00d7 simultaneous completion."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Same/different PC \u00d7 same/different local tag \u00d7 scalar/FP/vector result \u00d7 simultaneous completion.",
+          "path": "cores/cpu17/verification/results.json",
+          "required_cells": [
+            "V001.class0.samepc0.sametag0.together0",
+            "V001.class0.samepc0.sametag0.together1",
+            "V001.class0.samepc0.sametag1.together0",
+            "V001.class0.samepc0.sametag1.together1",
+            "V001.class0.samepc1.sametag0.together0",
+            "V001.class0.samepc1.sametag0.together1",
+            "V001.class0.samepc1.sametag1.together0",
+            "V001.class0.samepc1.sametag1.together1",
+            "V001.class1.samepc0.sametag0.together0",
+            "V001.class1.samepc0.sametag0.together1",
+            "V001.class1.samepc0.sametag1.together0",
+            "V001.class1.samepc0.sametag1.together1",
+            "V001.class1.samepc1.sametag0.together0",
+            "V001.class1.samepc1.sametag0.together1",
+            "V001.class1.samepc1.sametag1.together0",
+            "V001.class1.samepc1.sametag1.together1",
+            "V001.class2.samepc0.sametag0.together0",
+            "V001.class2.samepc0.sametag0.together1",
+            "V001.class2.samepc0.sametag1.together0",
+            "V001.class2.samepc0.sametag1.together1",
+            "V001.class2.samepc1.sametag0.together0",
+            "V001.class2.samepc1.sametag0.together1",
+            "V001.class2.samepc1.sametag1.together0",
+            "V001.class2.samepc1.sametag1.together1"
+          ],
+          "hit_cells": [
+            "V001.class0.samepc0.sametag0.together0",
+            "V001.class0.samepc0.sametag0.together1",
+            "V001.class0.samepc0.sametag1.together0",
+            "V001.class0.samepc0.sametag1.together1",
+            "V001.class0.samepc1.sametag0.together0",
+            "V001.class0.samepc1.sametag0.together1",
+            "V001.class0.samepc1.sametag1.together0",
+            "V001.class0.samepc1.sametag1.together1",
+            "V001.class1.samepc0.sametag0.together0",
+            "V001.class1.samepc0.sametag0.together1",
+            "V001.class1.samepc0.sametag1.together0",
+            "V001.class1.samepc0.sametag1.together1",
+            "V001.class1.samepc1.sametag0.together0",
+            "V001.class1.samepc1.sametag0.together1",
+            "V001.class1.samepc1.sametag1.together0",
+            "V001.class1.samepc1.sametag1.together1",
+            "V001.class2.samepc0.sametag0.together0",
+            "V001.class2.samepc0.sametag0.together1",
+            "V001.class2.samepc0.sametag1.together0",
+            "V001.class2.samepc0.sametag1.together1",
+            "V001.class2.samepc1.sametag0.together0",
+            "V001.class2.samepc1.sametag0.together1",
+            "V001.class2.samepc1.sametag1.together0",
+            "V001.class2.samepc1.sametag1.together1"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU17-V002",
@@ -36,7 +102,7 @@
         "Trap/trap, trap/interrupt, interrupt/interrupt \u00d7 privilege modes \u00d7 outstanding vector work."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Check same-cycle privileged traps and interrupts at distinct ages, including outstanding vector work."
       ],
       "inapplicability_reason": null
     },
@@ -55,7 +121,7 @@
         "Recovering hart 0/1 \u00d7 branch/value/load replay \u00d7 same-cycle allocation/free/writeback."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Verify branch squash, value and load replay, stale returns and entry reuse on both harts."
       ],
       "inapplicability_reason": null
     },
@@ -74,28 +140,65 @@
         "ROB/IQ/PRF/LSQ/MSHR/vector queue \u00d7 below/at/above quota \u00d7 inactive/active sibling."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Introduce dynamic reservation accounting and exercise all six allocation classes with active and idle siblings."
       ],
       "inapplicability_reason": null
     },
     {
       "id": "CPU17-V005",
       "title": "Block one hart on memory and keep the other requesting fetch/issue/commit.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
-          "path": "cores/cpu17/verification.md",
-          "detail": "Bounded-service properties under explicit fair downstream assumptions; never infer starvation from a fixed arbitrary timeout alone."
+          "path": "cores/cpu17/tb/cpu17_service_tb.sv",
+          "detail": "Six inter-hart arbiters under sustained offers, finite release and independent sibling stalls."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu17/verification/results.json",
+          "detail": "Verilator 5.054 static two-hart profile, replayed with make regress CPU=17. See validation.md for scope, seeds and observed counts."
         }
       ],
       "required_interactions": [
         "Every arbiter \u00d7 continuous contention \u00d7 finite resource release \u00d7 each requesting hart served."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Every arbiter \u00d7 continuous contention \u00d7 finite resource release \u00d7 each requesting hart served.",
+          "path": "cores/cpu17/verification/results.json",
+          "required_cells": [
+            "V005.port0.continuous.finite.hart0",
+            "V005.port0.continuous.finite.hart1",
+            "V005.port1.continuous.finite.hart0",
+            "V005.port1.continuous.finite.hart1",
+            "V005.port2.continuous.finite.hart0",
+            "V005.port2.continuous.finite.hart1",
+            "V005.port3.continuous.finite.hart0",
+            "V005.port3.continuous.finite.hart1",
+            "V005.port4.continuous.finite.hart0",
+            "V005.port4.continuous.finite.hart1",
+            "V005.port5.continuous.finite.hart0",
+            "V005.port5.continuous.finite.hart1"
+          ],
+          "hit_cells": [
+            "V005.port0.continuous.finite.hart0",
+            "V005.port0.continuous.finite.hart1",
+            "V005.port1.continuous.finite.hart0",
+            "V005.port1.continuous.finite.hart1",
+            "V005.port2.continuous.finite.hart0",
+            "V005.port2.continuous.finite.hart1",
+            "V005.port3.continuous.finite.hart0",
+            "V005.port3.continuous.finite.hart1",
+            "V005.port4.continuous.finite.hart0",
+            "V005.port4.continuous.finite.hart1",
+            "V005.port5.continuous.finite.hart0",
+            "V005.port5.continuous.finite.hart1"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU17-V006",
@@ -112,7 +215,7 @@
         "Same vector register number \u00d7 lane/bank conflict \u00d7 fault index \u00d7 both harts dirty."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Check shared lane and bank contention, partial fault state and restart on both harts."
       ],
       "inapplicability_reason": null
     },
@@ -131,7 +234,7 @@
         "Same/different cache line \u00d7 contention \u00d7 coherence probe \u00d7 scalar/vector memory interaction."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Add coherent writable memory and qualify sibling communication, including AMO linearization and LR/SC invalidation."
       ],
       "inapplicability_reason": null
     },
@@ -150,28 +253,89 @@
         "Mode transition \u00d7 outstanding work \u00d7 same predictor index \u00d7 allowed/forbidden sharing."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Verify security domain transitions, predictor policy and mode changes at explicit quiescent boundaries beyond cold enable."
       ],
       "inapplicability_reason": null
     },
     {
       "id": "CPU17-V009",
       "title": "Reset one architectural context if supported, and separately reset the whole core.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
-          "path": "cores/cpu17/verification.md",
-          "detail": "Reset reference distinguishes per-hart from shared-resource reset; no surviving sibling request is silently lost."
+          "path": "cores/cpu17/tb/cpu17_reset.svh",
+          "detail": "Whole-tile reset at three issued queue depths, late replay and four interrupt masks. Only whole-tile reset exists."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu17/verification/results.json",
+          "detail": "Verilator 5.054 static two-hart profile, replayed with make regress CPU=17. See validation.md for scope, seeds and observed counts."
         }
       ],
       "required_interactions": [
         "Reset scope \u00d7 queue occupancy \u00d7 old response arrival \u00d7 pending interrupt."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Reset scope \u00d7 queue occupancy \u00d7 old response arrival \u00d7 pending interrupt.",
+          "path": "cores/cpu17/verification/results.json",
+          "required_cells": [
+            "V009.tile.depth0.old0.irq0",
+            "V009.tile.depth0.old0.irq1",
+            "V009.tile.depth0.old0.irq2",
+            "V009.tile.depth0.old0.irq3",
+            "V009.tile.depth0.old1.irq0",
+            "V009.tile.depth0.old1.irq1",
+            "V009.tile.depth0.old1.irq2",
+            "V009.tile.depth0.old1.irq3",
+            "V009.tile.depth1.old0.irq0",
+            "V009.tile.depth1.old0.irq1",
+            "V009.tile.depth1.old0.irq2",
+            "V009.tile.depth1.old0.irq3",
+            "V009.tile.depth1.old1.irq0",
+            "V009.tile.depth1.old1.irq1",
+            "V009.tile.depth1.old1.irq2",
+            "V009.tile.depth1.old1.irq3",
+            "V009.tile.depth2.old0.irq0",
+            "V009.tile.depth2.old0.irq1",
+            "V009.tile.depth2.old0.irq2",
+            "V009.tile.depth2.old0.irq3",
+            "V009.tile.depth2.old1.irq0",
+            "V009.tile.depth2.old1.irq1",
+            "V009.tile.depth2.old1.irq2",
+            "V009.tile.depth2.old1.irq3"
+          ],
+          "hit_cells": [
+            "V009.tile.depth0.old0.irq0",
+            "V009.tile.depth0.old0.irq1",
+            "V009.tile.depth0.old0.irq2",
+            "V009.tile.depth0.old0.irq3",
+            "V009.tile.depth0.old1.irq0",
+            "V009.tile.depth0.old1.irq1",
+            "V009.tile.depth0.old1.irq2",
+            "V009.tile.depth0.old1.irq3",
+            "V009.tile.depth1.old0.irq0",
+            "V009.tile.depth1.old0.irq1",
+            "V009.tile.depth1.old0.irq2",
+            "V009.tile.depth1.old0.irq3",
+            "V009.tile.depth1.old1.irq0",
+            "V009.tile.depth1.old1.irq1",
+            "V009.tile.depth1.old1.irq2",
+            "V009.tile.depth1.old1.irq3",
+            "V009.tile.depth2.old0.irq0",
+            "V009.tile.depth2.old0.irq1",
+            "V009.tile.depth2.old0.irq2",
+            "V009.tile.depth2.old0.irq3",
+            "V009.tile.depth2.old1.irq0",
+            "V009.tile.depth2.old1.irq1",
+            "V009.tile.depth2.old1.irq2",
+            "V009.tile.depth2.old1.irq3"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU17-V010",
@@ -188,7 +352,7 @@
         "Traffic class \u00d7 hart \u00d7 all finite queues near full \u00d7 delayed response."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Exercise coherent probes, runahead and demand traffic together at near-full occupancy."
       ],
       "inapplicability_reason": null
     },
@@ -207,28 +371,47 @@
         "Compute/branch/vector/latency/bandwidth pair matrix; weighted speedup and max slowdown recorded."
       ],
       "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
+        "Run matched solo and paired workloads and measure throughput, tail latency, slowdown and attribution across policies."
       ],
       "inapplicability_reason": null
     },
     {
       "id": "CPU17-V012",
       "title": "Mutate hart tags, resource release accounting, and fetch fairness priority.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "source",
-          "path": "cores/cpu17/verification.md",
-          "detail": "Identity, conservation, and bounded-service checkers must each detect their targeted mutation."
+          "path": "cores/cpu17/verification/mutations.py",
+          "detail": "Compile three disposable RTL defects at seed 17 and require the expected first failing checker."
+        },
+        {
+          "kind": "coverage",
+          "path": "cores/cpu17/verification/results.json",
+          "detail": "Verilator 5.054 static two-hart profile, replayed with make regress CPU=17. See validation.md for scope, seeds and observed counts."
         }
       ],
       "required_interactions": [
         "Every mutant detected with preserved deterministic seed and the expected failing requirement."
       ],
-      "open": [
-        "Implement this stage and execute the independent checks, required interactions and proof obligations; the stage is currently specified only."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Every mutant detected with preserved deterministic seed and the expected failing requirement.",
+          "path": "cores/cpu17/verification/results.json",
+          "required_cells": [
+            "V012.fetch",
+            "V012.hart",
+            "V012.release"
+          ],
+          "hit_cells": [
+            "V012.fetch",
+            "V012.hart",
+            "V012.release"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU17-G001",

@@ -2,7 +2,21 @@
 module cpu22_system_tb #(parameter int T=4);
   import cpu05_pkg::*;
   localparam int H=2*T;
-  bit clk,rst_n;
+  bit clk,rst_n,move_test,request_move,issued,moved;
+  int before_move,after_move;
+  always @(negedge clk) if(rst_n && move_test) begin
+    request_move=!issued && grants>=16 && ready;
+    if(request_move) begin
+      issued=1;
+      if(&halted || grants>=3*H) $fatal(1,"MOVE_TOO_LATE");
+    end
+    if(rejected) $fatal(1,"MOVE_REJECTED");
+    if(finished) begin
+      if(!issued || moved || moves!=1 || generation!=1 || ram[3][128]==0 ||
+         ram[3][128]>64'(H)) $fatal(1,"BAD_MOVE");
+      moved=1;
+    end
+  end
   always #5 clk=~clk;
   int cycle,leader,quiet,total,grants,walks,local_count,remote_count;
   int records[H],faults[H],entries[H],vectors[H];
@@ -35,8 +49,8 @@ module cpu22_system_tb #(parameter int T=4);
   end
   cpu22_system #(.T(T),.HASH(T!=4)) dut(.clk,.rst_n,.time_i(64'(cycle)),.commit_i(commit),
     .irq_i(irq),.index_o(index),.rom_i(bus),.cmd_o(cmd),.rd_i(rd),.halted_o(halted),
-    .trace_o(trace),.satp_o(satp),.scratch_o(scratch),.manage_i(1'b0),.restart_i(1'b0),
-    .remove_i(1'b0),.readonly_i(1'b0),.page_i('0),.dest_i('0),.manage_ready_o(ready),
+    .trace_o(trace),.satp_o(satp),.scratch_o(scratch),.manage_i(request_move),.restart_i(1'b0),
+    .remove_i(1'b0),.readonly_i(1'b0),.page_i('0),.dest_i(2'd3),.manage_ready_o(ready),
     .done_o(finished),.reject_o(rejected),.generation_o(generation),.moves_o(moves),
     .idle_o(idle),.fault_o(fault),.event_o(ev),.pmu_o(pmu));
 
@@ -105,6 +119,11 @@ module cpu22_system_tb #(parameter int T=4);
       p=ev[d].pkt;grants++;
       if(p.req.payload.kind==MEM_READ && p.req.payload.amo==31) walks++;
       if(p.home!=2'(d) || p.src!=2'(int'(p.tile)/(T/4))) $fatal(1,"ROUTE");
+      if(move_test) begin
+        if(p.req.payload.addr[23:12]!=0 || p.mc!=(moved ? 3 : 0) ||
+           p.generation!=16'(moved)) $fatal(1,"STALE_ROUTE");
+        if(moved) after_move++;else before_move++;
+      end
       if(p.src==p.mc) local_count++;else remote_count++;
       if(T==4 && p.req.payload.addr[21:12]>=256 && p.req.payload.addr[21:12]<280) begin
         slot=int'(p.req.payload.addr[21:12])-256;
@@ -124,7 +143,7 @@ module cpu22_system_tb #(parameter int T=4);
       $display("SCALE_PROGRESS cycles=%0d records=%0d grants=%0d parked=%0d",cycle,total,grants,$countones(done));
       $fflush();
     end
-    if(fault || (T!=4 && cycle>8000) || cycle>3000000) $fatal(1,"TIMEOUT pc=%h halted=%h fault=%b",pc[leader],halted,fault);
+    if(fault || (T!=4 && cycle>(move_test ? 50000 : 8000)) || cycle>3000000) $fatal(1,"TIMEOUT pc=%h halted=%h fault=%b",pc[leader],halted,fault);
     if(cycle%50000==0) begin $display("K22_PROGRESS %0d pc=%h done=%h",cycle,pc[leader],done);$fflush();end
     if(&halted && idle) quiet++;else quiet=0;
     if(quiet==8) begin
@@ -138,6 +157,10 @@ module cpu22_system_tb #(parameter int T=4);
          refresh==0 || columns==0 || fwd==0) $fatal(1,"DRAIN seen=%h done=%h tickets=%h",seen,done,tickets);
       if(T==4 && (!(&visited && &returns && &stores && &loads) || walks==0)) $fatal(1,"LINUX_DRAIN");
       if(T!=4 && (total!=11*H || grants!=3*H)) $fatal(1,"SCALE_COUNT");
+      if(move_test) begin
+        if(!moved || before_move<16 || after_move==0) $fatal(1,"MOVE_COVERAGE");
+        $display("MOVE_PASS tiles=%0d pre=%0d post=%0d generation=%0d moves=%0d",T,before_move,after_move,generation,moves);
+      end
       $display("SYSTEM_PASS tiles=%0d leader=%0d cycles=%0d records=%0d grants=%0d local=%0d remote=%0d forwards=%0d columns=%0d refresh=%0d walks=%0d placements=%0d",
                T,leader,cycle,total,grants,nearby,remote,fwd,columns,refresh,walks,$countones(loads));
       $finish;
@@ -145,6 +168,7 @@ module cpu22_system_tb #(parameter int T=4);
   end
   always @(negedge clk) if(rst_n) cycle++;
   initial begin
+    move_test=$test$plusargs("MOVE");
     if(T==4) begin
       if(!$value$plusargs("DIR=%s",image) || !$value$plusargs("LEADER=%d",leader) ||
          !$value$plusargs("START=%h",start_pc) || !$value$plusargs("CALLIN=%h",callin) ||

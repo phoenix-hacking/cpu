@@ -18,13 +18,14 @@
     end
     for(int i=0;i<12;i++) begin
       int x;
-      x=8192+256*i;
+      x=((i/3)<<22)+8192+256*i;
       op(0,x,MEM_WRITE,64'(i+100));
       returns=0;randomize_flow=0;ra='1;progress='1;
       offer(1,x,MEM_READ);launch();
-      while(!dut.probing[0]) tick();
+      while(!dut.probing[i/3]) tick();
       repeat(i%3) tick();
-      offer(W,x,MEM_WRITE,64'(i));offer(2*W,x,MEM_WRITE,~64'(i));
+      offer(((i/3+1)%4)*W,x,MEM_WRITE,64'(i));
+      offer(((i/3+2)%4)*W,x,MEM_WRITE,~64'(i));
       launch();repeat(2) tick();returns='1;randomize_flow=1;drain();
       op(T-1,x,MEM_READ);
       $display("CELL V003.%0d",i);
@@ -39,6 +40,17 @@
       if(k[2]) barrier(0,0,1);
       $display("CELL V004.%0d",k);
     end
+  endtask
+  task automatic boundaries();
+    // Drive the two boundary cache regions with all low line hashes.
+    for(int n=0;n<4;n++) for(int edge_id=0;edge_id<2;edge_id++)
+      for(int way=0;way<4;way++) begin
+        int x;
+        x=(n<<22)+(edge_id==0 ? 0 : 4194240)+16*way;
+        op(n*W,x,MEM_WRITE,64'(x+17));
+        op(((n+1)%4)*W,x,MEM_READ);
+        if(HASH) $display("CELL V005.edge.%0d.%0d.%0d",n,edge_id,home(x));
+      end
   endtask
   task automatic migrate_cases();
     for(int src=0;src<4;src++) begin
@@ -113,8 +125,32 @@
       case(j)
         0:fn=0;1:fn=1;2:fn=4;3:fn=8;4:fn=12;5:fn=16;6:fn=20;7:fn=24;default:fn=28;
       endcase
-      op(1,64,MEM_WRITE,64'h8000000000000005);
-      op(W,64,MEM_AMO,17,255,1,fn);
+      for(int lane=0;lane<3;lane++) for(int sign_case=0;sign_case<2;sign_case++) begin
+        int a0,mask;
+        logic [63:0] data;
+        a0=64+(lane==1 ? 4 : 0);
+        mask=lane==2 ? 255 : lane==1 ? 240 : 15;
+        data=sign_case==0 ? 64'h0000001100000011 : 64'hffffffffffffffff;
+        op(1,64,MEM_WRITE,64'h8000000580000005);
+        offer(W,a0,MEM_AMO,data,mask,1,fn);
+        if(lane!=2) req[W].payload.size=2;
+        launch();drain();
+        op(3*W,64,MEM_READ);
+        $display("CELL V007.amo.%0d.%0d.%0d",fn,lane,sign_case);
+      end
+    end
+    for(int lane=0;lane<2;lane++) for(int mismatch=0;mismatch<3;mismatch++) begin
+      int x;
+      x=128+4*lane;
+      offer(2*W,x,MEM_LR);req[2*W].payload.size=2;launch();drain();
+      if(mismatch==1) offer(2*W,128,MEM_SC,1);
+      else begin
+        offer(2*W,x^(mismatch==2 ? 4 : 0),MEM_SC,64'h1100000011,lane==0 ? 15 : 240);
+        req[2*W].payload.size=2;
+      end
+      launch();drain();
+      if(expected[2*W].payload.sc_success!=(mismatch==0)) $fatal(1,"SC_WORD");
+      $display("CELL V007.sc.%0d.%0d",lane,mismatch);
     end
   endtask
   task automatic reset_cases();
@@ -191,7 +227,7 @@
          base!=32'h80000000+j*4194304 || distance!=(j==i/(2*W) ? 10 : 20)) $fatal(1,"TOPOLOGY");
     end
     $display("CELL V008.rom.%0d",T);
-    coherence();reset_cases();pressure();atomics();migrate_cases();benchmark();
+    coherence();boundaries();reset_cases();pressure();atomics();migrate_cases();benchmark();
     probes=0;bytes_out=0;nlocal=0;nremote=0;recalls=0;writebacks=0;
     for(int d=0;d<4;d++) begin
       if(wanted_bytes[d]!=pmu[d].bytes_sent || probe_count[d]!=pmu[d].probes)
@@ -202,6 +238,10 @@
     end
     if(total!=accepted || total!=completed || !idle || nearby!=nlocal || remote!=nremote ||
        moves!=migrations || recalls==0 || writebacks==0) $fatal(1,"ACCOUNTING");
+    locks.sort();
+    if(locks.size()!=16*3*W || occupancy_peak<16) $fatal(1,"MEASUREMENT");
+    $display("PROFILE lock_samples=%0d lock_p95=%0d lock_p99=%0d peak_slots=%0d slot_cycles=%0d",
+      locks.size(),locks[(95*locks.size()-1)/100],locks[(99*locks.size()-1)/100],occupancy_peak,occupancy_cycles);
     $display("NUMA_PASS tiles=%0d hash=%0d broadcast=%0d seed=%0d cycles=%0d completed=%0d local=%0d remote=%0d probes=%0d bytes=%0d dirty=%0d recalls=%0d wb=%0d moves=%0d max=%0d full=%0d stalled=%0d partial=%0d",
       T,HASH,BROADCAST,seed,cycle,completed,nearby,remote,probes,bytes_out,dirty_returns,recalls,writebacks,moves,max_latency,filled,stalled,partial_acks);
     $finish;

@@ -46,7 +46,8 @@ module cpu22_tb #(parameter int T=8,parameter bit HASH=0,BROADCAST=0);
   logic invalid[4];
   bit [31:0] rng;
   bit randomize_flow;
-  int latencies[$];
+  int latencies[$],locks[$],occupancy_peak,occupancy_cycles;
+  logic [15:0] resident[4];
   `include "tb/dram.svh"
   cpu22_topology_rom #(.T(T)) rom(.hart_i(hart),.memory_i(mem_id),.present_o(present),
     .core_o(core_id),.node_o(node_id),.distance_o(distance),.base_o(base),.bytes_o(capacity));
@@ -58,6 +59,7 @@ module cpu22_tb #(parameter int T=8,parameter bit HASH=0,BROADCAST=0);
     .stop_o(stopped),.shoot_o(shoot),.ack_i(ack),.ack_gen_i(ack_gen),.generation_o(generation),
     .moves_o(moves),.cmd_o(cmd),.rd_i(rd),.idle_o(idle),.fault_o(fault),.event_o(ev),.pmu_o(pmu));
   for(genvar d=0;d<4;d++) begin: taps
+    assign resident[d]=dut.homes[d].directory.resident;
     assign observed_groups[d]=dut.homes[d].directory.domains[dut.homes[d].directory.slot];
     assign notice[d]=dut.homes[d].directory.notice;
     assign invalid[d]=dut.homes[d].directory.invalidate;
@@ -104,7 +106,23 @@ module cpu22_tb #(parameter int T=8,parameter bit HASH=0,BROADCAST=0);
       if(e.before_data!==old) $fatal(1,"ORACLE_OLD line=%h got=%h want=%h",l,e.before_data,old);
       if(write_op) begin
         if(e.holders!=0 || e.domains!=0 || sharers[l]!=0) $fatal(1,"ORACLE_EXCLUSIVE");
-        if(op.kind==MEM_AMO) case(op.amo)
+        if(op.kind==MEM_AMO && op.size==2) begin
+          bit [31:0] word_a,word_b,answer;
+          word_a=result[32*op.addr[2]+:32];word_b=op.wdata[32*op.addr[2]+:32];
+          case(op.amo)
+            0:answer=word_a+word_b;
+            1:answer=word_b;
+            4:answer=word_a^word_b;
+            8:answer=word_a|word_b;
+            12:answer=word_a&word_b;
+            16:answer=$signed(word_a)<$signed(word_b) ? word_a : word_b;
+            20:answer=$signed(word_a)>$signed(word_b) ? word_a : word_b;
+            24:answer=word_a<word_b ? word_a : word_b;
+            28:answer=word_a>word_b ? word_a : word_b;
+            default:$fatal(1,"AMO32");
+          endcase
+          operand={answer,answer};
+        end else if(op.kind==MEM_AMO) case(op.amo)
           0:operand=result+op.wdata;
           1:operand=op.wdata;
           4:operand=result^op.wdata;
@@ -162,6 +180,11 @@ module cpu22_tb #(parameter int T=8,parameter bit HASH=0,BROADCAST=0);
     prev_probe[d]=dut.probing[d];
   endtask
   always @(posedge clk) if(rst_n) begin
+    int slots;
+    slots=0;
+    for(int d=0;d<4;d++) slots+=$countones(resident[d]);
+    occupancy_cycles+=slots;
+    if(slots>occupancy_peak) occupancy_peak=slots;
     if(fault || cycle>2000000) $fatal(1,"FABRIC_TIMEOUT");
     if(generation!=epoch) begin
       if(owes!=0 || !done) $fatal(1,"ORACLE_SHOOTDOWN");
@@ -187,6 +210,9 @@ module cpu22_tb #(parameter int T=8,parameter bit HASH=0,BROADCAST=0);
         live[i]=0;committed[i]=0;completed++;last_latency=cycle-age[i];
         if(last_latency>max_latency) max_latency=last_latency;
         latencies.push_back(last_latency);
+        if(issued[i].payload.kind==MEM_AMO && issued[i].payload.amo==1 &&
+           issued[i].payload.addr[21:12]==48 && int'(mc[issued[i].payload.addr[23:12]])!=i/W)
+          locks.push_back(last_latency);
       end
     end
     if($countones(live)>peak) peak=$countones(live);

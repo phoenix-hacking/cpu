@@ -15,22 +15,46 @@ module cpu22_system #(parameter int T=64,parameter bit HASH=0)(
   logic [T-1:0] v,a,rv,ra,snoop,shoot,ack,quiet,bad,rom_valid;
   logic [2*T-1:0] cancel;
   logic stop,error,drained;
-  // A single-core domain uses its direct probes. Larger domains have
-  // independent write notices for load ordering, separate from recalls.
+  // Keep normal requests enabled while previously dispatched operations
+  // drain. Only after all tiles are quiet may the fabric stop accepting
+  // traffic. Otherwise a frozen page walk could span the shootdown.
+  typedef enum logic [1:0] {RUN,QUIESCE,SUBMIT,MANAGE} phase_t;
+  phase_t phase;
+  logic restart,remove,protect,issue,can_issue;
+  logic [11:0] page;
+  logic [1:0] dest;
+  assign manage_ready_o=rst_n && phase==RUN;
+  assign issue=phase==SUBMIT;
+  always_ff @(posedge clk) begin
+    if(!rst_n) begin
+      phase<=RUN;restart<=0;remove<=0;protect<=0;page<=0;dest<=0;
+    end else case(phase)
+      RUN: if(manage_i) begin
+        restart<=restart_i;remove<=remove_i;protect<=readonly_i;
+        page<=page_i;dest<=dest_i;phase<=QUIESCE;
+      end
+      QUIESCE: if((&quiet) && rom_valid==0 && drained) phase<=SUBMIT;
+      SUBMIT: if(can_issue) phase<=MANAGE;
+      MANAGE: if(done_o || reject_o) phase<=RUN;
+      default: phase<=RUN;
+    endcase
+  end
+  // A committed write changes the observed version even if a preceding
+  // eviction removed the directory entry for a speculative reader.
   logic [3:0][20:0] changes;
   for(genvar d=0;d<4;d++) begin: write_ports
-    assign changes[d]={T>4 && event_o[d].valid && event_o[d].write,
+    assign changes[d]={event_o[d].valid && event_o[d].write,
                        event_o[d].pkt.req.payload.addr[23:4]};
   end
   logic [63:0] addr;
   cpu17_pkg::request_t q[T];
   cpu17_pkg::response_t r[T],rom_rsp[T];
   assign fault_o=|bad || error;
-  assign idle_o=drained && rom_valid==0 && !stop;
+  assign idle_o=drained && rom_valid==0 && !stop && phase==RUN;
   cpu22_numa #(.T(T),.HASH(HASH)) fabric(.clk,.rst_n,.valid_i(v),.ready_o(a),.request_i(q),
     .valid_o(rv),.ready_i(ra),.response_o(r),.clear_i(cancel),.snoop_o(snoop),.address_o(addr),
-    .progress_i('1),.return_i('1),.manage_i,.restart_i,.remove_i,.readonly_i,.page_i,.dest_i,
-    .manage_ready_o,.done_o,.reject_o,.stop_o(stop),.shoot_o(shoot),.ack_i(ack),.ack_gen_i(generation_o),
+    .progress_i('1),.return_i('1),.manage_i(issue),.restart_i(restart),.remove_i(remove),
+    .readonly_i(protect),.page_i(page),.dest_i(dest),.manage_ready_o(can_issue),.done_o,.reject_o,.stop_o(stop),.shoot_o(shoot),.ack_i(ack),.ack_gen_i(generation_o),
     .generation_o,.moves_o,.cmd_o,.rd_i,.idle_o(drained),.fault_o(error),.event_o,.pmu_o);
   for(genvar t=0;t<T;t++) begin: tile
     logic req,ready,take;
@@ -50,10 +74,10 @@ module cpu22_system #(parameter int T=64,parameter bit HASH=0)(
         (trace_o[t][4*h].trap || trace_o[t][4*h].insn inside {32'h30200073,32'h10200073});
     end
     cpu21_smp_processor cpu(.clk_i(clk),.rst_ni(rst_n),.tile_i(6'(t)),.epoch_i(32'd22),
-      .time_i,.irq_i(irq_i[t]),.commit_ready_i(commit_i[2*t+:2]),.writes_i(changes),.snoop_i(T==4 && snoop[t]),.snoop_addr_i(addr),
+      .time_i,.irq_i(irq_i[t]),.commit_ready_i(commit_i[2*t+:2]),.writes_i(changes),.snoop_i(1'b0),.snoop_addr_i(addr),
       .valid_o(req),.ready_i(ready),.request_o(q[t]),.valid_i(rv[t] || rom_valid[t]),.ready_o(take),
       .response_i(rom_valid[t] ? rom_rsp[t] : r[t]),.halted_o(halted_o[2*t+:2]),.trace_o(trace_o[t]),
-      .flush_i(shoot[t] && !ack[t]),.freeze_i(stop),.quiet_o(quiet[t]),
+      .flush_i(shoot[t] && !ack[t]),.freeze_i(phase!=RUN),.quiet_o(quiet[t]),
       .satp_o(satp_o[t]),.scratch_o(scratch_o[t]),.fault_o(bad[t]));
   end
 endmodule

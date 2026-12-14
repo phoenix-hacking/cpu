@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+    "-s",
+    "yices",
+    "--unroll",
+    "--presat",
+    "--noprogress",
+    "--timeout",
+    "300",
+    "--smtc",
+    "cores/cpu08/verification/backlog7/proof/result-retention.smtc",
+    "-t",
+    "24",
+    "--dump-vcd",
+    "cores/cpu08/verification/backlog7/proof/bad-stale-identity-%.vcd",
+    "build/cpu08/backlog7/proof/bad-stale-identity.smt2"
+  ],
+  "exit_code": 1,
+  "input_fingerprint": "9bd695ddfa245359700c02efea80360c75218eb0875aa2165ae8ad1d0649fd30",
+  "log_sha256": "c2019f34e856cdbfe9c5a5b79ca47e47f4585629b32036b36e5d81e5373d2462",
+  "model": "bad-stale-identity",
+  "name": "bad-stale-identity",
+  "witness_hashes": {
+    "cores/cpu08/verification/backlog7/proof/bad-stale-identity-%.vcd": "8a350ca9cc5c53ad89befc208baf5060870044409a044dee2078203f9b379809"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+    "-s",
+    "yices",
+    "--unroll",
+    "--presat",
+    "--noprogress",
+    "--timeout",
+    "300",
+    "-c",
+    "--smtc",
+    "cores/cpu08/verification/backlog7/proof/result-retention.smtc",
+    "-t",
+    "40",
+    "--smtc",
+    "cores/cpu08/verification/backlog7/proof/fair-drain.smtc",
+    "--dump-vcd",
+    "cores/cpu08/verification/backlog7/proof/cover-10-six-owner-drain-%.vcd",
+    "build/cpu08/backlog7/proof/cover-bit-10.smt2"
+  ],
+  "exit_code": 0,
+  "input_fingerprint": "9bd695ddfa245359700c02efea80360c75218eb0875aa2165ae8ad1d0649fd30",
+  "log_sha256": "7513d59efb1a46e4c26c7f12b0aa08797c021fa168f90004499d4b9e6c8e6655",
+  "model": "cover-bit-10",
+  "name": "cover-10-six-owner-drain",
+  "witness_hashes": {
+    "cores/cpu08/verification/backlog7/proof/cover-10-six-owner-drain-0.vcd": "79d32ecfdacf5038ef073eb5743cf4dac271be862a6520cdd8c6f36744f027b8"
+  }
+}

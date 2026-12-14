@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+    "-s",
+    "yices",
+    "--unroll",
+    "--presat",
+    "--noprogress",
+    "--timeout",
+    "300",
+    "-t",
+    "1",
+    "--smtc",
+    "cores/cpu08/verification/backlog7/formal/select-07.smtc",
+    "build/cpu08/backlog7/proof/step.smt2"
+  ],
+  "exit_code": 0,
+  "input_fingerprint": "9bd695ddfa245359700c02efea80360c75218eb0875aa2165ae8ad1d0649fd30",
+  "log_sha256": "852352c374cedb7f6ebd89778d5475170df4e6db6eb53b1e44136705da1bad9e",
+  "model": "step",
+  "name": "inductive-07-source-domain",
+  "witness_hashes": {}
+}

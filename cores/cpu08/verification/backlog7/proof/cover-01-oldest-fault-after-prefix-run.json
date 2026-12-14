@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+    "-s",
+    "yices",
+    "--unroll",
+    "--presat",
+    "--noprogress",
+    "--timeout",
+    "300",
+    "-c",
+    "--smtc",
+    "cores/cpu08/verification/backlog7/proof/result-retention.smtc",
+    "-t",
+    "40",
+    "--dump-vcd",
+    "cores/cpu08/verification/backlog7/proof/cover-01-oldest-fault-after-prefix-%.vcd",
+    "build/cpu08/backlog7/proof/cover-bit-01.smt2"
+  ],
+  "exit_code": 0,
+  "input_fingerprint": "9bd695ddfa245359700c02efea80360c75218eb0875aa2165ae8ad1d0649fd30",
+  "log_sha256": "e7ae5a264e8d9e030d3ebf4d45eb008dc3d2612df7d025c7015e21b18426c733",
+  "model": "cover-bit-01",
+  "name": "cover-01-oldest-fault-after-prefix",
+  "witness_hashes": {
+    "cores/cpu08/verification/backlog7/proof/cover-01-oldest-fault-after-prefix-0.vcd": "8dc3fef17d37e7352c0d5b829950609b7b075d2983daa012652b1a4a77478dc2"
+  }
+}

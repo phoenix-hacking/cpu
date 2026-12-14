@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+    "-s",
+    "yices",
+    "--unroll",
+    "--presat",
+    "--noprogress",
+    "--timeout",
+    "300",
+    "-c",
+    "--smtc",
+    "cores/cpu08/verification/backlog7/proof/result-retention.smtc",
+    "-t",
+    "40",
+    "--dump-vcd",
+    "cores/cpu08/verification/backlog7/proof/cover-03-dual-allocation-%.vcd",
+    "build/cpu08/backlog7/proof/cover-bit-03.smt2"
+  ],
+  "exit_code": 0,
+  "input_fingerprint": "9bd695ddfa245359700c02efea80360c75218eb0875aa2165ae8ad1d0649fd30",
+  "log_sha256": "5b4bea5f8d216722cbf19d7246f9143747dd54a520725f1e13069f01535d0d96",
+  "model": "cover-bit-03",
+  "name": "cover-03-dual-allocation",
+  "witness_hashes": {
+    "cores/cpu08/verification/backlog7/proof/cover-03-dual-allocation-0.vcd": "10ffb5c1f624dac833a13f336f10f2b569141d0f8df2e2267b396fc89a8a3861"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+    "-s",
+    "yices",
+    "--unroll",
+    "--presat",
+    "--noprogress",
+    "--timeout",
+    "300",
+    "-t",
+    "1",
+    "--smtc",
+    "cores/cpu08/verification/backlog7/formal/select-23.smtc",
+    "build/cpu08/backlog7/proof/repair.smt2"
+  ],
+  "exit_code": 0,
+  "input_fingerprint": "9bd695ddfa245359700c02efea80360c75218eb0875aa2165ae8ad1d0649fd30",
+  "log_sha256": "aace90c128e6929d0f4c6e10bfb0b242ca81614c1de89ebced7a5c6b10f2fca3",
+  "model": "repair",
+  "name": "repaired-23",
+  "witness_hashes": {}
+}

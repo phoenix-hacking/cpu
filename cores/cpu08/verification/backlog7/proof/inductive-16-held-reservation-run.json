@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+    "-s",
+    "yices",
+    "--unroll",
+    "--presat",
+    "--noprogress",
+    "--timeout",
+    "300",
+    "-t",
+    "1",
+    "--smtc",
+    "cores/cpu08/verification/backlog7/formal/select-16.smtc",
+    "build/cpu08/backlog7/proof/step.smt2"
+  ],
+  "exit_code": 0,
+  "input_fingerprint": "9bd695ddfa245359700c02efea80360c75218eb0875aa2165ae8ad1d0649fd30",
+  "log_sha256": "a40d73c373470bfb1a1fb5ac539ce762d3c4f08b4be3d3a28bb2adc49ce95c2e",
+  "model": "step",
+  "name": "inductive-16-held-reservation",
+  "witness_hashes": {}
+}

@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+    "-s",
+    "yices",
+    "--unroll",
+    "--presat",
+    "--noprogress",
+    "--timeout",
+    "300",
+    "--smtc",
+    "cores/cpu08/verification/backlog7/proof/result-retention.smtc",
+    "-t",
+    "24",
+    "--dump-vcd",
+    "cores/cpu08/verification/backlog7/proof/bad-waw-%.vcd",
+    "build/cpu08/backlog7/proof/bad-waw.smt2"
+  ],
+  "exit_code": 1,
+  "input_fingerprint": "9bd695ddfa245359700c02efea80360c75218eb0875aa2165ae8ad1d0649fd30",
+  "log_sha256": "ccb4bcc50ff086ab91bd6e3f5d16e6d34f4e222ee698ebb9bcf565dc39a81502",
+  "model": "bad-waw",
+  "name": "bad-waw",
+  "witness_hashes": {
+    "cores/cpu08/verification/backlog7/proof/bad-waw-%.vcd": "6b70ce538d5206b9ff5a6130c604a3d11ac879f64c39981b8c0b4e1076485063"
+  }
+}

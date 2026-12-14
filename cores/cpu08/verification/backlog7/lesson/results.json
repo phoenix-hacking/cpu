@@ -1,0 +1,261 @@
+{
+  "build": {
+    "binary": "build/cpu08/backlog4/backlog7-lesson/sim",
+    "binary_sha256": "b1abd15b65a1cb7081b6232a58bbc2fa1e6e0b5389e96028cbbeb5b76c643051",
+    "cpu": 8,
+    "generate_command": [
+      "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+      "--cc",
+      "--exe",
+      "--main",
+      "--timing",
+      "--assert",
+      "--output-split-cfuncs",
+      "500",
+      "--output-groups",
+      "16",
+      "-Wall",
+      "-Wno-UNUSEDSIGNAL",
+      "-Wno-UNUSEDPARAM",
+      "-Wno-PINCONNECTEMPTY",
+      "-Wno-BLKSEQ",
+      "-Wno-DECLFILENAME",
+      "-Wno-WIDTH",
+      "-Icores/cpu08/verification/backlog7",
+      "cores/cpu08/rtl/cpu05_pkg.sv",
+      "cores/cpu08/rtl/cpu08_pkg.sv",
+      "cores/cpu08/rtl/cpu08_backend.sv",
+      "cores/cpu08/verification/backlog7/lesson_trace.sv",
+      "--top-module",
+      "cpu08_backlog7_lesson_trace",
+      "--Mdir",
+      "build/cpu08/backlog4/backlog7-lesson",
+      "-o",
+      "sim"
+    ],
+    "generate_log": {
+      "path": "cores/cpu08/verification/backlog7/lesson/backlog7-lesson-generate.log.gz",
+      "sha256": "e087f7376c2248bc10a2758d1f1328ae9cc8d21ece9ca7188197a1d2af32c3a3"
+    },
+    "include": "cores/cpu08/verification/backlog7",
+    "jobs": 1,
+    "link_command": [
+      "make",
+      "-C",
+      "build/cpu08/backlog4/backlog7-lesson",
+      "-f",
+      "Vcpu08_backlog7_lesson_trace.mk",
+      "-j",
+      "1",
+      "OPT_FAST=-O0",
+      "OPT_SLOW=-O0",
+      "CXXFLAGS=-std=c++20"
+    ],
+    "link_log": {
+      "path": "cores/cpu08/verification/backlog7/lesson/backlog7-lesson-link.log.gz",
+      "sha256": "d0905f78e0823cb486c8981705bdcc8184e2dc94215f1796f85efdc281666771"
+    },
+    "name": "backlog7-lesson",
+    "parameters": [
+      "-Wno-WIDTH"
+    ],
+    "source_fingerprint": "c2d0b3f8b043de6f712cf1195f506758f9cbc1ce0d25124db7c4d5dadc164017",
+    "source_hashes": {
+      "cores/cpu08/README.md": "24b1a31977843384ed7bdb3f8729b7af5c8473bf657c220d5a48d2b4accc304d",
+      "cores/cpu08/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+      "cores/cpu08/rtl/cpu08_backend.sv": "bc66764c9d0d2e3ca4bffcca139836797e79c8a63770c5f049850a2c5f5eaf66",
+      "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+      "cores/cpu08/verification/backlog7/README.md": "e6f67efc3059e19a293340c3314326b63c525925ab63d78f89f9802f72ea90bb",
+      "cores/cpu08/verification/backlog7/lesson_trace.sv": "5717c33f5a06efa9c7a4b8923e8e4525350273abf560bf2640ff1fcdf88dc1df",
+      "tools/cpu07-10-backlog4-support.py": "d838f5dff8999dc27820a59927b6354124c3b90d1927b4db992ff224d8ddd604",
+      "tools/cpu08-backlog7-lesson.py": "de0f2e1c6a7c1ae8a2ef73baa54483b3bbd425e36e94b541f5775d97f050911f"
+    },
+    "sources": [
+      "cores/cpu08/rtl/cpu05_pkg.sv",
+      "cores/cpu08/rtl/cpu08_pkg.sv",
+      "cores/cpu08/rtl/cpu08_backend.sv",
+      "cores/cpu08/verification/backlog7/lesson_trace.sv"
+    ],
+    "tool_sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+    "tool_version": "Verilator 5.054 2026-11-01 rev v5.054",
+    "top": "cpu08_backlog7_lesson_trace",
+    "verilator": "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator"
+  },
+  "cells": {
+    "lesson/completion-hole-clocks": 6,
+    "lesson/exact-decoded-instructions": 4,
+    "lesson/head-only-serial-service": 1,
+    "lesson/independent-checks": 1308,
+    "lesson/killed-younger-result": 1,
+    "lesson/older-prefix": 2,
+    "lesson/oldest-load-page-fault": 1
+  },
+  "cpu": 8,
+  "defined": 7,
+  "observed": {
+    "completions": [
+      [
+        28,
+        8,
+        16,
+        0
+      ],
+      [
+        29,
+        10,
+        1,
+        0
+      ],
+      [
+        32,
+        7,
+        12,
+        0
+      ],
+      [
+        35,
+        9,
+        0,
+        1
+      ]
+    ],
+    "issues": [
+      [
+        26,
+        0,
+        8,
+        2147483684
+      ],
+      [
+        26,
+        2,
+        7,
+        2147483680
+      ],
+      [
+        27,
+        1,
+        10,
+        2147483692
+      ],
+      [
+        34,
+        4,
+        9,
+        2147483688
+      ]
+    ],
+    "retirements": [
+      {
+        "cause": 0,
+        "cycle": 4,
+        "order": 0,
+        "pc": 2147483648,
+        "rd": 6,
+        "trap": 0,
+        "value": 84
+      },
+      {
+        "cause": 0,
+        "cycle": 8,
+        "order": 1,
+        "pc": 2147483652,
+        "rd": 7,
+        "trap": 0,
+        "value": 7
+      },
+      {
+        "cause": 0,
+        "cycle": 12,
+        "order": 2,
+        "pc": 2147483656,
+        "rd": 9,
+        "trap": 0,
+        "value": 7
+      },
+      {
+        "cause": 0,
+        "cycle": 16,
+        "order": 3,
+        "pc": 2147483660,
+        "rd": 10,
+        "trap": 0,
+        "value": 9
+      },
+      {
+        "cause": 0,
+        "cycle": 20,
+        "order": 4,
+        "pc": 2147483664,
+        "rd": 12,
+        "trap": 0,
+        "value": 2415919104
+      },
+      {
+        "cause": 0,
+        "cycle": 24,
+        "order": 5,
+        "pc": 2147483668,
+        "rd": 13,
+        "trap": 0,
+        "value": 99
+      },
+      {
+        "cause": 0,
+        "cycle": 33,
+        "order": 6,
+        "pc": 2147483680,
+        "rd": 5,
+        "trap": 0,
+        "value": 12
+      },
+      {
+        "cause": 0,
+        "cycle": 33,
+        "order": 7,
+        "pc": 2147483684,
+        "rd": 8,
+        "trap": 0,
+        "value": 16
+      },
+      {
+        "cause": 13,
+        "cycle": 36,
+        "order": 8,
+        "pc": 2147483688,
+        "rd": 11,
+        "trap": 1,
+        "value": 0
+      }
+    ],
+    "summary": {
+      "allocations": 10,
+      "cause": 13,
+      "checks": 1308,
+      "completion_holes": 6,
+      "retirements": 9,
+      "writes": 8,
+      "x11": 0,
+      "x13": 99,
+      "x5": 12,
+      "x8": 16
+    }
+  },
+  "run": {
+    "args": [],
+    "build_fingerprint": "ad98c465ca0b417aa46c89389b819a0374c0c797c77cf4634d2ecd0b0450e062",
+    "command": [
+      "build/cpu08/backlog4/backlog7-lesson/sim"
+    ],
+    "command_sha256": "7986e657659cabe7775d75de98091dc320472ee5d8645e2886def3be7720c644",
+    "exit_code": 0,
+    "log": {
+      "path": "cores/cpu08/verification/backlog7/lesson/lesson.log.gz",
+      "sha256": "ac97984f075fd7ad6eedf8d82afc62f4803a49d98835dd70c20fa94998cc7bd1"
+    },
+    "name": "lesson"
+  },
+  "schema_version": 1,
+  "status": "pass",
+  "unhit": []
+}

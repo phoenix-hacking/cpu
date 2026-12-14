@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+    "-s",
+    "yices",
+    "--unroll",
+    "--presat",
+    "--noprogress",
+    "--timeout",
+    "300",
+    "-c",
+    "--smtc",
+    "cores/cpu08/verification/backlog7/proof/result-retention.smtc",
+    "-t",
+    "40",
+    "--dump-vcd",
+    "cores/cpu08/verification/backlog7/proof/cover-00-completion-hole-%.vcd",
+    "build/cpu08/backlog7/proof/cover-bit-00.smt2"
+  ],
+  "exit_code": 0,
+  "input_fingerprint": "9bd695ddfa245359700c02efea80360c75218eb0875aa2165ae8ad1d0649fd30",
+  "log_sha256": "0ff1349c3897f6c8e249ed8a134496834e8d4ad6bf739ffc2038d956c18df9de",
+  "model": "cover-bit-00",
+  "name": "cover-00-completion-hole",
+  "witness_hashes": {
+    "cores/cpu08/verification/backlog7/proof/cover-00-completion-hole-0.vcd": "d2f953c46283f017495080f25367e80276eee9a76291cda97c2219b854adef44"
+  }
+}

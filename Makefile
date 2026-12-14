@@ -689,6 +689,15 @@ qualification:
 	@for file in results.json workloads.csv home-negatives.json kernel/results.json; do \
 	  cmp cores/cpu17/obj_dir/$$file cores/cpu17/verification/$$file || exit 1; done
 	$(MAKE) graduation CPU=17
+else ifeq ($(CPU_NUMBER),8)
+# CPU8's full source-bound archive includes the native ordinary-bin database.
+# A clean checkout must not depend on an untracked build/results summary.
+graduation:
+	python3 tools/cpu08-backlog7-graduation.py check
+	python3 tools/coverage-audit.py --cpu 8 --validate-evidence
+
+qualification:
+	$(MAKE) cpu08-completion-check
 else
 graduation:
 	python3 tools/coverage-audit.py --cpu $(CPU_NUMBER) --require-closed
@@ -703,9 +712,10 @@ qualification:
 	$(MAKE) graduation CPU=$(CPU_NUMBER)
 endif
 
-.PHONY: backlog-check backlog4-check backlog5-ten-check backlog6-nine-check
+.PHONY: backlog-check backlog4-check backlog5-ten-check backlog6-nine-check cpu08-completion-check
 backlog-check:
-	python3 tools/early-backlog6-nine.py check
+	python3 tools/cpu08-completion.py check
 backlog4-check: backlog-check
 backlog5-ten-check: backlog-check
 backlog6-nine-check: backlog-check
+cpu08-completion-check: backlog-check

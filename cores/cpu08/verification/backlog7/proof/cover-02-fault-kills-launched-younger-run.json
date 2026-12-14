@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+    "-s",
+    "yices",
+    "--unroll",
+    "--presat",
+    "--noprogress",
+    "--timeout",
+    "300",
+    "-c",
+    "--smtc",
+    "cores/cpu08/verification/backlog7/proof/result-retention.smtc",
+    "-t",
+    "40",
+    "--dump-vcd",
+    "cores/cpu08/verification/backlog7/proof/cover-02-fault-kills-launched-younger-%.vcd",
+    "build/cpu08/backlog7/proof/cover-bit-02.smt2"
+  ],
+  "exit_code": 0,
+  "input_fingerprint": "9bd695ddfa245359700c02efea80360c75218eb0875aa2165ae8ad1d0649fd30",
+  "log_sha256": "a31efb935071b83ec25307a5bca8d30fe1662ba36638c6f02ec32db740c62ba4",
+  "model": "cover-bit-02",
+  "name": "cover-02-fault-kills-launched-younger",
+  "witness_hashes": {
+    "cores/cpu08/verification/backlog7/proof/cover-02-fault-kills-launched-younger-0.vcd": "8375159b1d54e5c01b7c9e63378e8f20e49196f90f2933acdd6a891e124e385b"
+  }
+}

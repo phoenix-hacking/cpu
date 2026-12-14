@@ -1,0 +1,13 @@
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc", "-s", "yices", "--unroll", "--presat", "--noprogress", "--timeout", "300", "-c", "--smtc", "cores/cpu08/verification/backlog7/proof/result-retention.smtc", "-t", "40", "--dump-vcd", "cores/cpu08/verification/backlog7/proof/cover-01-oldest-fault-after-prefix-%.vcd", "build/cpu08/backlog7/proof/cover-bit-01.smt2"]
+MODEL_SHA256 56b2e987ac086a261989ad1ba2528419428b585b68c71805dfe8fd67a3ca8160
+##   0:00:00  Solver: yices
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:00  Checking cover reachability in step 3..
+##   0:00:01  Checking cover reachability in step 4..
+##   0:00:05  Checking cover reachability in step 5..
+##   0:00:11  Checking cover reachability in step 6..
+##   0:00:19  Reached cover statement in step 6 at cpu08_backlog7_cover: reset_reachable_source_witness_1 (source_witness_1)
+##   0:00:19  Writing trace to VCD file: cores/cpu08/verification/backlog7/proof/cover-01-oldest-fault-after-prefix-0.vcd
+##   0:00:21  Status: PASSED

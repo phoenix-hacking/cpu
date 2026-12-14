@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+    "-s",
+    "yices",
+    "--unroll",
+    "--presat",
+    "--noprogress",
+    "--timeout",
+    "300",
+    "-c",
+    "--smtc",
+    "cores/cpu08/verification/backlog7/proof/result-retention.smtc",
+    "-t",
+    "40",
+    "--dump-vcd",
+    "cores/cpu08/verification/backlog7/proof/cover-12-captured-value-after-producer-retirement-%.vcd",
+    "build/cpu08/backlog7/proof/cover-bit-12.smt2"
+  ],
+  "exit_code": 0,
+  "input_fingerprint": "9bd695ddfa245359700c02efea80360c75218eb0875aa2165ae8ad1d0649fd30",
+  "log_sha256": "9c1787082e44854c39e7819b47db16c3ff9f4dfbcae964b5f683e7250a1d47d2",
+  "model": "cover-bit-12",
+  "name": "cover-12-captured-value-after-producer-retirement",
+  "witness_hashes": {
+    "cores/cpu08/verification/backlog7/proof/cover-12-captured-value-after-producer-retirement-0.vcd": "d4f1e6857b324ec481104944387686a80d760f0b3dd838018cb52647482b8dfe"
+  }
+}

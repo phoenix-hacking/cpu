@@ -1,0 +1,5 @@
+{
+  "clear_output_ports": true,
+  "frontend": "read_slang -D SYNTHESIS --top cpu08_backlog7_properties -G BASE=1 cores/cpu08/rtl/cpu05_pkg.sv cores/cpu08/rtl/cpu08_pkg.sv cores/cpu08/rtl/cpu08_backend.sv cores/cpu08/verification/backlog7/formal/properties.sv",
+  "passes": "opt; memory_map; opt; wreduce; opt; async2sync; dffunmap; opt_clean; write_smt2 -wires build/cpu08/backlog7/formal/base.smt2"
+}

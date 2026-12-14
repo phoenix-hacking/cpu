@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+    "-s",
+    "yices",
+    "--unroll",
+    "--presat",
+    "--noprogress",
+    "--timeout",
+    "300",
+    "-c",
+    "--smtc",
+    "cores/cpu08/verification/backlog7/proof/result-retention.smtc",
+    "-t",
+    "40",
+    "--dump-vcd",
+    "cores/cpu08/verification/backlog7/proof/cover-06-request-backpressure-%.vcd",
+    "build/cpu08/backlog7/proof/cover-bit-06.smt2"
+  ],
+  "exit_code": 0,
+  "input_fingerprint": "9bd695ddfa245359700c02efea80360c75218eb0875aa2165ae8ad1d0649fd30",
+  "log_sha256": "e788e61c8db20dd2a62bbda44f0ba6d783b2feb2fdd4b12ca8fb96d6aa0d231f",
+  "model": "cover-bit-06",
+  "name": "cover-06-request-backpressure",
+  "witness_hashes": {
+    "cores/cpu08/verification/backlog7/proof/cover-06-request-backpressure-0.vcd": "0d88f85cd371f050b68d3348c3800c097cc049b26a78569a6feca67a67ca7309"
+  }
+}

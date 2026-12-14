@@ -1,0 +1,44 @@
+BOOT_INPUTS cpu=9 harts=2 image_bytes=4563464 dtb_bytes=2018
+BOOT_TRAP cpu=9 hart=0 pc=000000008000d86c cause=0000000000000002 tval=000000003c002873
+BOOT_TRAP cpu=9 hart=0 pc=000000008000e6b2 cause=0000000000000002 tval=00000000b0302873
+BOOT_TRAP cpu=9 hart=0 pc=000000008000e700 cause=0000000000000002 tval=00000000b0381073
+BOOT_TRAP cpu=9 hart=0 pc=000000008000e78a cause=0000000000000002 tval=00000000b0402873
+BOOT_TRAP cpu=9 hart=0 pc=000000008000e7c6 cause=0000000000000002 tval=00000000b0502873
+BOOT_TRAP cpu=9 hart=0 pc=000000008000e802 cause=0000000000000002 tval=00000000b0602873
+BOOT_TRAP cpu=9 hart=0 pc=000000008000e83e cause=0000000000000002 tval=00000000b0702873
+BOOT_TRAP cpu=9 hart=0 pc=000000008000e87a cause=0000000000000002 tval=00000000b0802873
+BOOT_TRAP cpu=9 hart=0 pc=000000008000e8b6 cause=0000000000000002 tval=00000000b0902873
+BOOT_TRAP cpu=9 hart=0 pc=000000008000e8f2 cause=0000000000000002 tval=00000000b0a02873
+BOOT_TRAP cpu=9 hart=0 pc=000000008000e92e cause=0000000000000002 tval=00000000b0b02873
+BOOT_TRAP cpu=9 hart=0 pc=000000008000e96a cause=0000000000000002 tval=00000000b0c02873
+Linux version 6.12.60 (cpu-curriculum@verification) (riscv64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP Mon Dec 14 00:00:00 UTC 2026
+random: crng init done
+Machine model: CPU verification 2-hart SystemVerilog boot platform
+Forcing kernel command line to: console=ttyS0,115200 earlycon=uart8250,mmio,0x10000000 rdinit=/init mem=16M lpj=1 no4lvl no5lvl
+SBI specification v2.0 detected
+SBI implementation ID=0x1 Version=0x10006
+SBI TIME extension detected
+SBI IPI extension detected
+SBI RFENCE extension detected
+SBI DBCN extension detected
+earlycon: uart8250 at MMIO 0x0000000010000000 (options '')
+printk: legacy bootconsole [uart8250] enabled
+Memory limited to 16MB
+Disabled 4-level and 5-level paging
+Disabled 5-level paging
+efi: UEFI not found.
+OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+BOOT_PROGRESS cpu=9 hart=0 cycles=13516304 events=1000000 pc=ffffffff8014325e user=0
+Zone ranges:
+  DMA32    [mem 0x0000000080000000-0x0000000080ffffff]
+  Normal   empty
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000080000000-0x0000000080ffffff]
+Initmem setup node 0 [mem 0x0000000080000000-0x0000000080ffffff]
+SBI HSM extension detected
+riscv: base ISA extensions acdfim
+riscv: ELF capabilities acdfim
+percpu: Embedded 14 pages/cpu s27360 r0 d29984 u57344
+Kernel command line: console=ttyS0,115200 earlycon=uart8250,mmio,0x10000000 rdinit=/init mem=16M lpj=1 no4lvl no5lvl
+BOOT_CHECKPOINT cycles=25000000

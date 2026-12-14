@@ -1,0 +1,85 @@
+{
+  "binary": "build/cpu09/backlog4/backlog7-adversarial-4/sim",
+  "binary_sha256": "c102a69685b47aa66f4863438c70e6d9fed1066f5502b7b2d95706bd2e5b62d3",
+  "cpu": 9,
+  "generate_command": [
+    "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--timing",
+    "--assert",
+    "--output-split-cfuncs",
+    "500",
+    "--output-groups",
+    "16",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "-Wno-BLKSEQ",
+    "-Wno-DECLFILENAME",
+    "-Wno-WIDTH",
+    "-GENTRIES=4",
+    "-Icores/cpu09/verification/backlog7/adversarial",
+    "cores/cpu09/rtl/cpu05_pkg.sv",
+    "cores/cpu09/rtl/cpu08_pkg.sv",
+    "cores/cpu09/rtl/cpu09_backend.sv",
+    "cores/cpu09/verification/backlog7/adversarial/adversarial_trace.sv",
+    "--top-module",
+    "cpu09_backlog7_adversarial",
+    "--Mdir",
+    "build/cpu09/backlog4/backlog7-adversarial-4",
+    "-o",
+    "sim"
+  ],
+  "generate_log": {
+    "path": "cores/cpu09/verification/backlog7/adversarial/backlog7-adversarial-4-generate.log.gz",
+    "sha256": "509693d3ca3301792cbe41fc3baf49c52fbf3cd7d79851adf6601ad2502b2189"
+  },
+  "include": "cores/cpu09/verification/backlog7/adversarial",
+  "jobs": 1,
+  "link_command": [
+    "make",
+    "-C",
+    "build/cpu09/backlog4/backlog7-adversarial-4",
+    "-f",
+    "Vcpu09_backlog7_adversarial.mk",
+    "-j",
+    "1",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=-std=c++20"
+  ],
+  "link_log": {
+    "path": "cores/cpu09/verification/backlog7/adversarial/backlog7-adversarial-4-link.log.gz",
+    "sha256": "4c81336272f28b2da59e6365da39aedbd8a57fbf8f1867a8626efdcfbec2b090"
+  },
+  "name": "backlog7-adversarial-4",
+  "parameters": [
+    "-Wno-WIDTH",
+    "-GENTRIES=4"
+  ],
+  "source_fingerprint": "03bb744a8595b3070a5467b94a7391816075ac0ea7611828bd160a452a90d621",
+  "source_hashes": {
+    "cores/cpu09/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu09/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+    "cores/cpu09/rtl/cpu09_backend.sv": "a215ebf9df01b6d8a91488d1cc6b2634d7423de873460f27ec9485440200afdd",
+    "cores/cpu09/verification/backlog4/backend_shared.svh": "fef4d00ea95a979479e78fdabc4c4fad02bf0d237b778f6eb4d84612e004a0b1",
+    "cores/cpu09/verification/backlog7/adversarial/README.md": "ba4249b964f33ffa6492bc94aad614ceb08113668b68f8a1b14fa74b4dbe0986",
+    "cores/cpu09/verification/backlog7/adversarial/adversarial_cases.svh": "cc138ae8341752103413ebe4ce39218a4ec241d1b218e7a53b654428dbe74ae2",
+    "cores/cpu09/verification/backlog7/adversarial/adversarial_trace.sv": "34b5769c4991a8c39d615082f7019556cef2eede4b0f8301d2ee399dcf152620",
+    "tools/cpu07-10-backlog4-support.py": "d838f5dff8999dc27820a59927b6354124c3b90d1927b4db992ff224d8ddd604",
+    "tools/cpu09-backlog7-adversarial.py": "d3c74c6c53ef49517ffae88fc8f8aa6d129cd8555160af5dda7538e69970f059"
+  },
+  "sources": [
+    "cores/cpu09/rtl/cpu05_pkg.sv",
+    "cores/cpu09/rtl/cpu08_pkg.sv",
+    "cores/cpu09/rtl/cpu09_backend.sv",
+    "cores/cpu09/verification/backlog7/adversarial/adversarial_trace.sv"
+  ],
+  "tool_sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+  "tool_version": "Verilator 5.054 2026-11-01 rev v5.054",
+  "top": "cpu09_backlog7_adversarial",
+  "verilator": "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator"
+}

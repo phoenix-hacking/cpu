@@ -1,0 +1,80 @@
+{
+  "binary": "build/cpu08/backlog4/backend-mutant/sim",
+  "binary_sha256": "f15170152b16fb31ff95cd5d603a31128e83db55e0349a35002726b81acbb262",
+  "cpu": 8,
+  "generate_command": [
+    "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--timing",
+    "--assert",
+    "--output-split-cfuncs",
+    "500",
+    "--output-groups",
+    "16",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "-Wno-BLKSEQ",
+    "-Wno-DECLFILENAME",
+    "-Icores/cpu08/verification/backlog4",
+    "cores/cpu08/rtl/cpu05_pkg.sv",
+    "cores/cpu08/rtl/cpu08_pkg.sv",
+    "cores/cpu08/verification/backlog4/mutant/cpu08_backend.sv",
+    "cores/cpu08/verification/backlog4/cpu08_backlog4_tb.sv",
+    "--top-module",
+    "cpu08_backlog4_tb",
+    "--Mdir",
+    "build/cpu08/backlog4/backend-mutant",
+    "-o",
+    "sim"
+  ],
+  "generate_log": {
+    "path": "cores/cpu08/verification/backlog4/backend/backend-mutant-generate.log.gz",
+    "sha256": "7a2f32dff6ba56fd5fd2f56f9443b08f031619f78ba9f5135bbb12c08f7abc88"
+  },
+  "include": "cores/cpu08/verification/backlog4",
+  "jobs": 1,
+  "link_command": [
+    "make",
+    "-C",
+    "build/cpu08/backlog4/backend-mutant",
+    "-f",
+    "Vcpu08_backlog4_tb.mk",
+    "-j",
+    "1",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=-std=c++20"
+  ],
+  "link_log": {
+    "path": "cores/cpu08/verification/backlog4/backend/backend-mutant-link.log.gz",
+    "sha256": "cfd2fb677eb1b8594f98712f734cd1d142e6e8cfd886f75f0486ad5e39e07215"
+  },
+  "name": "backend-mutant",
+  "parameters": [],
+  "source_fingerprint": "afd34afbc911b09f8493bbf4318ed5fa44313b8d0fa4c1c6e5f091a1a408c3fb",
+  "source_hashes": {
+    "cores/cpu08/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu08/rtl/cpu08_backend.sv": "bc66764c9d0d2e3ca4bffcca139836797e79c8a63770c5f049850a2c5f5eaf66",
+    "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+    "cores/cpu08/verification/backlog4/backend_shared.svh": "fef4d00ea95a979479e78fdabc4c4fad02bf0d237b778f6eb4d84612e004a0b1",
+    "cores/cpu08/verification/backlog4/cpu08_backlog4_tb.sv": "c5cb10bc36a6033ef50fd06327ca6f929899e3f595fa02fa09cb41f2b03bd00f",
+    "cores/cpu08/verification/backlog4/mutant/cpu08_backend.sv": "8ecb565b2a8e882d1275ed880318c63edacea20bd1e432ecbfa4817e986193d8",
+    "cores/cpu08/verification/contract.md": "f3e65fd5f8b5f8a1324881864901cc6cf42c5dcdb22491f4c62f5623677d810a",
+    "tools/cpu07-10-backlog4-support.py": "d838f5dff8999dc27820a59927b6354124c3b90d1927b4db992ff224d8ddd604",
+    "tools/cpu08-10-backlog4.py": "55f38e3449c9e854686095be199fe29e3d719cd8c150f5f560c95c6c7fad6d74"
+  },
+  "sources": [
+    "cores/cpu08/rtl/cpu05_pkg.sv",
+    "cores/cpu08/rtl/cpu08_pkg.sv",
+    "cores/cpu08/verification/backlog4/mutant/cpu08_backend.sv",
+    "cores/cpu08/verification/backlog4/cpu08_backlog4_tb.sv"
+  ],
+  "tool_sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+  "tool_version": "Verilator 5.054 2026-11-01 rev v5.054",
+  "top": "cpu08_backlog4_tb",
+  "verilator": "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator"
+}

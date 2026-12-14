@@ -1,0 +1,337 @@
+{
+  "builds": [
+    {
+      "binary_sha256": "6cf4a0b162ee440efda1c31059646d86a483ef534a65ce833d0622b24d386f07",
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wall",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-DECLFILENAME",
+        "-j",
+        "1",
+        "-CFLAGS",
+        "-std=c++20",
+        "-MAKEFLAGS",
+        "OPT_FAST=-O0 OPT_SLOW=-O0",
+        "--top-module",
+        "cpu01_backlog4_resource_tb",
+        "--Mdir",
+        "/workspace/scratch/36840c8e271c/cpu/build/cpu01/backlog4-resource-0",
+        "-o",
+        "sim",
+        "cores/cpu01/rtl/cpu01_pkg.sv",
+        "cores/cpu01/rtl/rv32i_decode.sv",
+        "cores/cpu01/rtl/rv32i_alu.sv",
+        "cores/cpu01/rtl/cpu01_core.sv",
+        "cores/cpu01/tb/cpu01_ref_pkg.sv",
+        "cores/cpu01/verification/backlog4/cpu01_resource_baseline.sv",
+        "cores/cpu01/verification/backlog4/cpu01_backlog4_resource_tb.sv"
+      ],
+      "cwd": "/workspace/scratch/36840c8e271c/cpu",
+      "cxx": "c++ (Debian 14.2.0-19) 14.2.0",
+      "exit_code": 0,
+      "fingerprint": "eb413746beff0fa9690f7bcc15e323196bcc462202d9e78c1525f15586546c8b",
+      "inputs_sha256": {
+        "cores/cpu01/rtl/cpu01_core.sv": "447aeebf5a8c7856a567b19dd465e1a73ee2603c04ff52b082ebb7245a6bc9d4",
+        "cores/cpu01/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu01/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu01/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu01/tb/cpu01_ref_pkg.sv": "7854f42a3a61b79174abd99df5553c4a9f58e7ee34b71cf775f2cebb518dcf1c",
+        "cores/cpu01/verification/backlog4/cpu01_backlog4_resource_tb.sv": "9150e0ae8f59bf53ed67faffc5f312303e4d19b05304fa9af558648fcd477f57",
+        "cores/cpu01/verification/backlog4/cpu01_resource_baseline.sv": "66868fc73a4fdb99a5e4dbc4d3e9b424697b219a86a5df3e34bcf5913d7fb449"
+      },
+      "log": "cores/cpu01/verification/backlog4/build-resource-0.log",
+      "log_sha256": "ec95f9c229b97629b0bea9cbfc28f92c537e7533db014d3ef2399389a3abe206",
+      "name": "resource-0",
+      "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+    },
+    {
+      "binary_sha256": "caae147dc1cb015e8a7f25f51ae37ac704ce8c7948188e76ed5dd1315d75d1e1",
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wall",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-DECLFILENAME",
+        "+define+CPU01_RESOURCE_BASELINE",
+        "-j",
+        "1",
+        "-CFLAGS",
+        "-std=c++20",
+        "-MAKEFLAGS",
+        "OPT_FAST=-O0 OPT_SLOW=-O0",
+        "--top-module",
+        "cpu01_backlog4_resource_tb",
+        "--Mdir",
+        "/workspace/scratch/36840c8e271c/cpu/build/cpu01/backlog4-resource-1",
+        "-o",
+        "sim",
+        "cores/cpu01/rtl/cpu01_pkg.sv",
+        "cores/cpu01/rtl/rv32i_decode.sv",
+        "cores/cpu01/rtl/rv32i_alu.sv",
+        "cores/cpu01/rtl/cpu01_core.sv",
+        "cores/cpu01/tb/cpu01_ref_pkg.sv",
+        "cores/cpu01/verification/backlog4/cpu01_resource_baseline.sv",
+        "cores/cpu01/verification/backlog4/cpu01_backlog4_resource_tb.sv"
+      ],
+      "cwd": "/workspace/scratch/36840c8e271c/cpu",
+      "cxx": "c++ (Debian 14.2.0-19) 14.2.0",
+      "exit_code": 0,
+      "fingerprint": "51f16463eada41273860b92ac8024c5c7c431c1b6e1881696785be9a865b780f",
+      "inputs_sha256": {
+        "cores/cpu01/rtl/cpu01_core.sv": "447aeebf5a8c7856a567b19dd465e1a73ee2603c04ff52b082ebb7245a6bc9d4",
+        "cores/cpu01/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu01/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu01/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu01/tb/cpu01_ref_pkg.sv": "7854f42a3a61b79174abd99df5553c4a9f58e7ee34b71cf775f2cebb518dcf1c",
+        "cores/cpu01/verification/backlog4/cpu01_backlog4_resource_tb.sv": "9150e0ae8f59bf53ed67faffc5f312303e4d19b05304fa9af558648fcd477f57",
+        "cores/cpu01/verification/backlog4/cpu01_resource_baseline.sv": "66868fc73a4fdb99a5e4dbc4d3e9b424697b219a86a5df3e34bcf5913d7fb449"
+      },
+      "log": "cores/cpu01/verification/backlog4/build-resource-1.log",
+      "log_sha256": "2336f64e1fbfe3d71f523b11869a0e0267c8e13b72a77537fc6aa62e2aa1e168",
+      "name": "resource-1",
+      "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+    }
+  ],
+  "cells": {
+    "mix=0 size=256": 1,
+    "mix=0 size=64": 1,
+    "mix=1 size=256": 1,
+    "mix=1 size=64": 1,
+    "mix=2 size=256": 1,
+    "mix=2 size=64": 1
+  },
+  "defined": 6,
+  "metrics": {
+    "baseline": {
+      "mix=0 size=256": {
+        "cycles": 1304,
+        "data": 0,
+        "events": 261,
+        "peak_bus": 1,
+        "peak_instructions": 1,
+        "requests": 261,
+        "retired": 260,
+        "serial_cycles": 783,
+        "trace_sha256": "a89f844334ae7eb6caab6fbd4f9d82ea88ac8705d050576546d0a5a28087f9ac",
+        "writes": 0
+      },
+      "mix=0 size=64": {
+        "cycles": 344,
+        "data": 0,
+        "events": 69,
+        "peak_bus": 1,
+        "peak_instructions": 1,
+        "requests": 69,
+        "retired": 68,
+        "serial_cycles": 207,
+        "trace_sha256": "6e8c5bc52b350d7cf9179bc8398fb453c534cf2e31d19f052ae975c16f398014",
+        "writes": 0
+      },
+      "mix=1 size=256": {
+        "cycles": 5400,
+        "data": 512,
+        "events": 773,
+        "peak_bus": 1,
+        "peak_instructions": 1,
+        "requests": 1285,
+        "retired": 772,
+        "serial_cycles": 3343,
+        "trace_sha256": "82bb5c18437482a67877a4997f206b814c9b1e233588dcae359c0a9e1be6b8ed",
+        "writes": 256
+      },
+      "mix=1 size=64": {
+        "cycles": 1368,
+        "data": 128,
+        "events": 197,
+        "peak_bus": 1,
+        "peak_instructions": 1,
+        "requests": 325,
+        "retired": 196,
+        "serial_cycles": 847,
+        "trace_sha256": "11e1b164545c0432b1eb011cb78877f6ea5265baa087fa0ff5bdc7393e11063d",
+        "writes": 64
+      },
+      "mix=2 size=256": {
+        "cycles": 2584,
+        "data": 0,
+        "events": 517,
+        "peak_bus": 1,
+        "peak_instructions": 1,
+        "requests": 517,
+        "retired": 516,
+        "serial_cycles": 1551,
+        "trace_sha256": "17f2930e65e4138d0c94bf36ef31b55c701a5ec0d65da9e33f5fb5e121a5d0c8",
+        "writes": 0
+      },
+      "mix=2 size=64": {
+        "cycles": 664,
+        "data": 0,
+        "events": 133,
+        "peak_bus": 1,
+        "peak_instructions": 1,
+        "requests": 133,
+        "retired": 132,
+        "serial_cycles": 399,
+        "trace_sha256": "9c4724a613d6e5f4434794cfa78fddcd4ee549340b1b5e5f880f7a9498c28af9",
+        "writes": 0
+      }
+    },
+    "production": {
+      "mix=0 size=256": {
+        "cycles": 1044,
+        "data": 0,
+        "events": 261,
+        "peak_bus": 1,
+        "peak_instructions": 1,
+        "requests": 261,
+        "retired": 260,
+        "serial_cycles": 783,
+        "trace_sha256": "a89f844334ae7eb6caab6fbd4f9d82ea88ac8705d050576546d0a5a28087f9ac",
+        "writes": 0
+      },
+      "mix=0 size=64": {
+        "cycles": 276,
+        "data": 0,
+        "events": 69,
+        "peak_bus": 1,
+        "peak_instructions": 1,
+        "requests": 69,
+        "retired": 68,
+        "serial_cycles": 207,
+        "trace_sha256": "6e8c5bc52b350d7cf9179bc8398fb453c534cf2e31d19f052ae975c16f398014",
+        "writes": 0
+      },
+      "mix=1 size=256": {
+        "cycles": 4628,
+        "data": 512,
+        "events": 773,
+        "peak_bus": 1,
+        "peak_instructions": 1,
+        "requests": 1285,
+        "retired": 772,
+        "serial_cycles": 3343,
+        "trace_sha256": "82bb5c18437482a67877a4997f206b814c9b1e233588dcae359c0a9e1be6b8ed",
+        "writes": 256
+      },
+      "mix=1 size=64": {
+        "cycles": 1172,
+        "data": 128,
+        "events": 197,
+        "peak_bus": 1,
+        "peak_instructions": 1,
+        "requests": 325,
+        "retired": 196,
+        "serial_cycles": 847,
+        "trace_sha256": "11e1b164545c0432b1eb011cb78877f6ea5265baa087fa0ff5bdc7393e11063d",
+        "writes": 64
+      },
+      "mix=2 size=256": {
+        "cycles": 2068,
+        "data": 0,
+        "events": 517,
+        "peak_bus": 1,
+        "peak_instructions": 1,
+        "requests": 517,
+        "retired": 516,
+        "serial_cycles": 1551,
+        "trace_sha256": "17f2930e65e4138d0c94bf36ef31b55c701a5ec0d65da9e33f5fb5e121a5d0c8",
+        "writes": 0
+      },
+      "mix=2 size=64": {
+        "cycles": 532,
+        "data": 0,
+        "events": 133,
+        "peak_bus": 1,
+        "peak_instructions": 1,
+        "requests": 133,
+        "retired": 132,
+        "serial_cycles": 399,
+        "trace_sha256": "9c4724a613d6e5f4434794cfa78fddcd4ee549340b1b5e5f880f7a9498c28af9",
+        "writes": 0
+      }
+    }
+  },
+  "runs": [
+    {
+      "arguments": [],
+      "binary_sha256": "6cf4a0b162ee440efda1c31059646d86a483ef534a65ce833d0622b24d386f07",
+      "build": "resource-0",
+      "build_fingerprint": "eb413746beff0fa9690f7bcc15e323196bcc462202d9e78c1525f15586546c8b",
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu/build/cpu01/backlog4-resource-0/sim"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu01/verification/backlog4/resource-production.log",
+      "log_sha256": "cad5384f5e65e409080900474124d4f1ef0cb66838f19c7d39d1f8a5b75d310f",
+      "name": "resource-production"
+    },
+    {
+      "arguments": [],
+      "binary_sha256": "caae147dc1cb015e8a7f25f51ae37ac704ce8c7948188e76ed5dd1315d75d1e1",
+      "build": "resource-1",
+      "build_fingerprint": "51f16463eada41273860b92ac8024c5c7c431c1b6e1881696785be9a865b780f",
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu/build/cpu01/backlog4-resource-1/sim"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu01/verification/backlog4/resource-baseline.log",
+      "log_sha256": "663ee2f2c174bf4780d39aab279c5b7037ad41fc4b75b7aea16689dbdb0e6e9b",
+      "name": "resource-baseline"
+    },
+    {
+      "arguments": [
+        "+CORRUPT_WITNESS"
+      ],
+      "binary_sha256": "6cf4a0b162ee440efda1c31059646d86a483ef534a65ce833d0622b24d386f07",
+      "build": "resource-0",
+      "build_fingerprint": "eb413746beff0fa9690f7bcc15e323196bcc462202d9e78c1525f15586546c8b",
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu/build/cpu01/backlog4-resource-0/sim",
+        "+CORRUPT_WITNESS"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu01/verification/backlog4/resource-negative.log",
+      "log_sha256": "e79d5ca97621913a8009239f42e6ad298829d7a72bd094ee133c4cd365d2c16c",
+      "name": "resource-negative"
+    },
+    {
+      "arguments": [],
+      "binary_sha256": "6cf4a0b162ee440efda1c31059646d86a483ef534a65ce833d0622b24d386f07",
+      "build": "resource-0",
+      "build_fingerprint": "eb413746beff0fa9690f7bcc15e323196bcc462202d9e78c1525f15586546c8b",
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu/build/cpu01/backlog4-resource-0/sim"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu01/verification/backlog4/resource-repair.log",
+      "log_sha256": "29a57a9c0a756dbe8a2289b58f2b49c63577ca8fbbb6fecade0bd5ef956585ed",
+      "name": "resource-repair"
+    }
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "cores/cpu01/rtl.f": "81501f1fc22bcfcd6dba5865cbdffe7908f75bd7f706857583aa9247fa72a968",
+    "cores/cpu01/rtl/cpu01_core.sv": "447aeebf5a8c7856a567b19dd465e1a73ee2603c04ff52b082ebb7245a6bc9d4",
+    "cores/cpu01/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+    "cores/cpu01/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+    "cores/cpu01/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+    "cores/cpu01/tb/cpu01_ref_pkg.sv": "7854f42a3a61b79174abd99df5553c4a9f58e7ee34b71cf775f2cebb518dcf1c",
+    "cores/cpu01/tb/cpu01_tb.sv": "64b727b768c9cf6708b699e71cda864f6fecd796d8669ed97bfff986c48ed7d9",
+    "cores/cpu01/verification/backlog4/cpu01_backlog4_resource_tb.sv": "9150e0ae8f59bf53ed67faffc5f312303e4d19b05304fa9af558648fcd477f57",
+    "cores/cpu01/verification/backlog4/cpu01_resource_baseline.sv": "66868fc73a4fdb99a5e4dbc4d3e9b424697b219a86a5df3e34bcf5913d7fb449",
+    "cores/cpu01/verification/backlog4/resource.md": "2455558abeaed0eacf8b8599a722a0c29eceecc63ad840b547086d55f80107ce",
+    "cores/cpu01/verification/backlog4/resource.sv.inc": "8b4b28251c61830da3e303817869f1c78cc5926179a37a21ec35a20b8f79e0ca",
+    "tools/backlog4-evidence.py": "8a4a236b1e859dc24ac15c5d5dd5c8cfc7d74f70fcb9c9047168fde894aeab88",
+    "tools/cpu01-backlog4-resource.py": "61c815d9a00677510af01886eaabba6141f74af54a44df702c8638c7ee5a1e04"
+  },
+  "status": "pass",
+  "unhit": []
+}

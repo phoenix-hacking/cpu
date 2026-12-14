@@ -1,0 +1,79 @@
+{
+  "binary": "build/cpu10/backlog4/backend-baseline/sim",
+  "binary_sha256": "1e3d1bf78d0d7be258b9986777f40959ca7e34f8d03735a680aaa6dc6090c6bf",
+  "cpu": 10,
+  "generate_command": [
+    "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--timing",
+    "--assert",
+    "--output-split-cfuncs",
+    "500",
+    "--output-groups",
+    "16",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "-Wno-BLKSEQ",
+    "-Wno-DECLFILENAME",
+    "-Icores/cpu10/verification/backlog4",
+    "cores/cpu10/rtl/cpu05_pkg.sv",
+    "cores/cpu10/rtl/cpu08_pkg.sv",
+    "cores/cpu10/rtl/cpu10_backend.sv",
+    "cores/cpu10/verification/backlog4/cpu10_backlog4_tb.sv",
+    "--top-module",
+    "cpu10_backlog4_tb",
+    "--Mdir",
+    "build/cpu10/backlog4/backend-baseline",
+    "-o",
+    "sim"
+  ],
+  "generate_log": {
+    "path": "cores/cpu10/verification/backlog4/backend/backend-baseline-generate.log.gz",
+    "sha256": "33bd42b616142ac738762fd3f56205fb6482a953a9d9aaa172821d4568a4b33d"
+  },
+  "include": "cores/cpu10/verification/backlog4",
+  "jobs": 1,
+  "link_command": [
+    "make",
+    "-C",
+    "build/cpu10/backlog4/backend-baseline",
+    "-f",
+    "Vcpu10_backlog4_tb.mk",
+    "-j",
+    "1",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=-std=c++20"
+  ],
+  "link_log": {
+    "path": "cores/cpu10/verification/backlog4/backend/backend-baseline-link.log.gz",
+    "sha256": "5c8508d1daf6b5b1518c8b404a093721b107b8ac2abd8b75b1520f5c5acff573"
+  },
+  "name": "backend-baseline",
+  "parameters": [],
+  "source_fingerprint": "a96b960be887a6d8ee27d7ae46a8d1e22ffeae23065df41690a02304f4a99fc8",
+  "source_hashes": {
+    "cores/cpu10/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu10/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+    "cores/cpu10/rtl/cpu10_backend.sv": "4343be5825287d5beb578cea99e45a737bbd80e7c96c2ed60fffa8fc9a2aa83a",
+    "cores/cpu10/verification/backlog4/backend_shared.svh": "fef4d00ea95a979479e78fdabc4c4fad02bf0d237b778f6eb4d84612e004a0b1",
+    "cores/cpu10/verification/backlog4/cpu10_backlog4_tb.sv": "97fb8491c5fc5b08983441b3302409ff32a8d1b9693c3eb541bebdffbe1dc5ef",
+    "cores/cpu10/verification/contract.md": "7fd6f055890c41f0869aa8baa07e05095f423634c9bbfd74e3d9ad54da316f6e",
+    "tools/cpu07-10-backlog4-support.py": "d838f5dff8999dc27820a59927b6354124c3b90d1927b4db992ff224d8ddd604",
+    "tools/cpu08-10-backlog4.py": "55f38e3449c9e854686095be199fe29e3d719cd8c150f5f560c95c6c7fad6d74"
+  },
+  "sources": [
+    "cores/cpu10/rtl/cpu05_pkg.sv",
+    "cores/cpu10/rtl/cpu08_pkg.sv",
+    "cores/cpu10/rtl/cpu10_backend.sv",
+    "cores/cpu10/verification/backlog4/cpu10_backlog4_tb.sv"
+  ],
+  "tool_sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+  "tool_version": "Verilator 5.054 2026-11-01 rev v5.054",
+  "top": "cpu10_backlog4_tb",
+  "verilator": "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator"
+}

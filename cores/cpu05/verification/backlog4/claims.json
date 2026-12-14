@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "cpu": 5,
+  "baseline_revision": "c782d99e6401aa186a935848029daa24fa4a5336",
+  "requirements": [
+    {
+      "id": "CPU05-V005",
+      "title": "FENCE and acquire/release combinations around loads, stores, and device traffic.",
+      "required_interactions": [
+        "Ordering bits \u00d7 predecessor/successor type \u00d7 buffer occupancy."
+      ],
+      "groups": [
+        "ordering"
+      ]
+    },
+    {
+      "id": "CPU05-V007",
+      "title": "All legal rounding modes, exact/inexact halfway cases, overflow/underflow, dynamic `frm`, and invalid NaN boxes.",
+      "required_interactions": [
+        "Rounding mode \u00d7 tie direction \u00d7 precision \u00d7 boxing validity."
+      ],
+      "groups": [
+        "rounding",
+        "dynamic_frm"
+      ]
+    },
+    {
+      "id": "CPU05-V012",
+      "title": "Install base pages, aligned superpages, and malformed superpages; access first/last bytes and crossing instructions.",
+      "required_interactions": [
+        "Leaf level \u00d7 page boundary \u00d7 instruction length \u00d7 malformed alignment."
+      ],
+      "groups": [
+        "page",
+        "fetch_boundary"
+      ]
+    },
+    {
+      "id": "CPU05-V013",
+      "title": "Reuse ASIDs, change `satp`, update PTEs, and issue address/ASID-selective SFENCE.VMA while walks are in flight.",
+      "required_interactions": [
+        "Fence address/ASID scope \u00d7 hit/walk phase \u00d7 global/non-global \u00d7 reuse."
+      ],
+      "groups": [
+        "fence",
+        "sfence_encoding"
+      ]
+    },
+    {
+      "id": "CPU05-V014",
+      "title": "Delay PTW memory behind cache misses/writebacks; inject repeated translations and bounded resource saturation.",
+      "required_interactions": [
+        "I/D walker requester \u00d7 cache pressure \u00d7 arbitration winner \u00d7 error."
+      ],
+      "groups": [
+        "ptw_delay",
+        "ptw_cache"
+      ]
+    },
+    {
+      "id": "CPU05-V015",
+      "title": "Execute synchronized self-modifying code through translated aliases and permission changes.",
+      "required_interactions": [
+        "VA synonym \u00d7 PA remap \u00d7 execute permission \u00d7 outstanding fetch."
+      ],
+      "groups": [
+        "selfmod"
+      ]
+    },
+    {
+      "id": "CPU05-V016",
+      "title": "Interleave L1 misses, L2 hits/misses, dirty evictions, and physical access errors.",
+      "required_interactions": [
+        "Requester \u00d7 cache level \u00d7 victim state \u00d7 error/backpressure."
+      ],
+      "groups": [
+        "cache",
+        "ptw_cache"
+      ]
+    },
+    {
+      "id": "CPU05-V017",
+      "title": "Present timer/external interrupts during divide, FP, atomic, PTW, and memory completion; inject simultaneous synchronous fault.",
+      "required_interactions": [
+        "Busy unit \u00d7 interrupt kind \u00d7 fault coincidence \u00d7 mode."
+      ],
+      "groups": [
+        "busy_interrupt"
+      ]
+    },
+    {
+      "id": "CPU05-V019",
+      "title": "Cold-reset with in-flight FP, walks, atomics, and dirty cache state under the declared memory-reset policy.",
+      "required_interactions": [
+        "Active subsystem \u00d7 accepted/pending \u00d7 epoch reuse \u00d7 reset duration."
+      ],
+      "groups": [
+        "core_reset",
+        "cache_reset"
+      ]
+    },
+    {
+      "id": "CPU05-G002",
+      "title": "Inherited and stage executable regressions",
+      "required_interactions": [
+        "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
+      ],
+      "groups": [
+        "complete_manifest_regression"
+      ]
+    },
+    {
+      "id": "CPU05-G005",
+      "title": "Reproduce failure and repair",
+      "required_interactions": [
+        "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+      ],
+      "groups": [
+        "exact_controls",
+        "inherited_mutation_and_repair"
+      ]
+    },
+    {
+      "id": "CPU05-G006",
+      "title": "Controlled mechanism and resource-limit experiment",
+      "required_interactions": [
+        "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+      ],
+      "groups": [
+        "resource"
+      ]
+    }
+  ]
+}

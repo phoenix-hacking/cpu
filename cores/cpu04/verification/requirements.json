@@ -22720,61 +22720,75 @@
     {
       "id": "CPU04-G002",
       "title": "Inherited and stage executable regressions",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/cpu04/results/fast-seed-1.log.run.json",
-          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/unit.log.run.json",
-          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/soc-seed-1-delay-7.log.run.json",
-          "detail": "Canonical soc run: {\"max_delay\": 7, \"seed\": 1}. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/cpu04_smoke_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu04_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/cpu04_csr_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu04_csr_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/cpu04_pmp_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu04_pmp_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/cpu04_interrupt_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu04_interrupt_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/cpu04_debug_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu04_debug_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/cpu04_reset_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu04_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "kind": "coverage",
+          "path": "cores/cpu04/verification/backlog4/qualification.json",
+          "detail": "All original canonical fast/unit/platform/native-UVM runs are retained and reparsed with exact scenario/command/build/source identities; original positive and deliberate-negative scenarios remain in scope."
         }
       ],
       "required_interactions": [
         "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
       ],
-      "open": [
-        "Regenerate all source-bound campaign evidence for the final source snapshot; ordinary-bin preflights alone do not replace complete inherited/unit/platform tiers."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Pass inherited executable suites and new cases; record adaptations at changed interfaces.",
+          "path": "cores/cpu04/verification/backlog4/qualification.json",
+          "required_cells": [
+            "G002/canonical/cpu04_csr_test-seed-1",
+            "G002/canonical/cpu04_csr_test-seed-42",
+            "G002/canonical/cpu04_debug_test-seed-1",
+            "G002/canonical/cpu04_debug_test-seed-42",
+            "G002/canonical/cpu04_denied_store_mutation_test-seed-1",
+            "G002/canonical/cpu04_duplicate_mmio_mutation_test-seed-1",
+            "G002/canonical/cpu04_interrupt_test-seed-1",
+            "G002/canonical/cpu04_interrupt_test-seed-42",
+            "G002/canonical/cpu04_mutation_test-seed-1",
+            "G002/canonical/cpu04_pmp_test-seed-1",
+            "G002/canonical/cpu04_pmp_test-seed-42",
+            "G002/canonical/cpu04_reset_test-seed-1",
+            "G002/canonical/cpu04_reset_test-seed-42",
+            "G002/canonical/cpu04_smoke_test-seed-1",
+            "G002/canonical/cpu04_smoke_test-seed-42",
+            "G002/canonical/fast-long-delay",
+            "G002/canonical/fast-no-stalls",
+            "G002/canonical/fast-seed-1",
+            "G002/canonical/fast-seed-42",
+            "G002/canonical/soc-seed-1-delay-7",
+            "G002/canonical/soc-seed-257-delay-0",
+            "G002/canonical/soc-seed-37-delay-31",
+            "G002/canonical/unit"
+          ],
+          "hit_cells": [
+            "G002/canonical/cpu04_csr_test-seed-1",
+            "G002/canonical/cpu04_csr_test-seed-42",
+            "G002/canonical/cpu04_debug_test-seed-1",
+            "G002/canonical/cpu04_debug_test-seed-42",
+            "G002/canonical/cpu04_denied_store_mutation_test-seed-1",
+            "G002/canonical/cpu04_duplicate_mmio_mutation_test-seed-1",
+            "G002/canonical/cpu04_interrupt_test-seed-1",
+            "G002/canonical/cpu04_interrupt_test-seed-42",
+            "G002/canonical/cpu04_mutation_test-seed-1",
+            "G002/canonical/cpu04_pmp_test-seed-1",
+            "G002/canonical/cpu04_pmp_test-seed-42",
+            "G002/canonical/cpu04_reset_test-seed-1",
+            "G002/canonical/cpu04_reset_test-seed-42",
+            "G002/canonical/cpu04_smoke_test-seed-1",
+            "G002/canonical/cpu04_smoke_test-seed-42",
+            "G002/canonical/fast-long-delay",
+            "G002/canonical/fast-no-stalls",
+            "G002/canonical/fast-seed-1",
+            "G002/canonical/fast-seed-42",
+            "G002/canonical/soc-seed-1-delay-7",
+            "G002/canonical/soc-seed-257-delay-0",
+            "G002/canonical/soc-seed-37-delay-31",
+            "G002/canonical/unit"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU04-G003",
@@ -22812,61 +22826,53 @@
     {
       "id": "CPU04-G004",
       "title": "Mandatory scenario and interaction closure",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/cpu04/results/fast-seed-1.log.run.json",
-          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/unit.log.run.json",
-          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/soc-seed-1-delay-7.log.run.json",
-          "detail": "Canonical soc run: {\"max_delay\": 7, \"seed\": 1}. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/cpu04_smoke_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu04_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/cpu04_csr_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu04_csr_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/cpu04_pmp_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu04_pmp_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/cpu04_interrupt_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu04_interrupt_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/cpu04_debug_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu04_debug_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu04/results/cpu04_reset_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu04_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "kind": "coverage",
+          "path": "cores/cpu04/verification/backlog4/qualification.json",
+          "detail": "Every original V requirement passes strict current-source evidence validation, including all unchanged mandatory interaction maps. Historical raw archive validators are re-executed in the publication gate; reviewed exclusions are retained with their actual RTL contract."
         }
       ],
       "required_interactions": [
         "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
       ],
-      "open": [
-        "All Vxxx required interactions must be enumerated and either executed with independent checking or reviewed as impossible under the supported contract."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer.",
+          "path": "cores/cpu04/verification/backlog4/qualification.json",
+          "required_cells": [
+            "G004/CPU04-V001/Form \u00d7 read/write suppression \u00d7 CSR privilege/type \u00d7 field value class.",
+            "G004/CPU04-V002/Cause \u00d7 origin mode \u00d7 mtvec mode \u00d7 pipeline occupancy.",
+            "G004/CPU04-V003/Previous-mode field \u00d7 interrupt state \u00d7 valid/illegal return.",
+            "G004/CPU04-V004/Address mode \u00d7 R/W/X \u00d7 privilege \u00d7 boundary/straddle.",
+            "G004/CPU04-V005/Match multiplicity \u00d7 entry priority \u00d7 lock \u00d7 origin mode.",
+            "G004/CPU04-V006/Source \u00d7 enable/global-enable \u00d7 mode \u00d7 coincident synchronous fault.",
+            "G004/CPU04-V007/Counter boundary \u00d7 high/low write order \u00d7 compare relation.",
+            "G004/CPU04-V008/Device operation \u00d7 empty/full/normal \u00d7 wait/error \u00d7 interrupt transition.",
+            "G004/CPU04-V009/Direction \u00d7 cache residency/dirty \u00d7 maintenance/order sequence.",
+            "G004/CPU04-V010/Master \u00d7 region \u00d7 allowed/denied \u00d7 error response.",
+            "G004/CPU04-V011/Halt entry cause \u00d7 instruction class \u00d7 outstanding transaction \u00d7 resume.",
+            "G004/CPU04-V012/Reset domain \u00d7 active master \u00d7 accepted/pending \u00d7 interrupt state."
+          ],
+          "hit_cells": [
+            "G004/CPU04-V001/Form \u00d7 read/write suppression \u00d7 CSR privilege/type \u00d7 field value class.",
+            "G004/CPU04-V002/Cause \u00d7 origin mode \u00d7 mtvec mode \u00d7 pipeline occupancy.",
+            "G004/CPU04-V003/Previous-mode field \u00d7 interrupt state \u00d7 valid/illegal return.",
+            "G004/CPU04-V004/Address mode \u00d7 R/W/X \u00d7 privilege \u00d7 boundary/straddle.",
+            "G004/CPU04-V005/Match multiplicity \u00d7 entry priority \u00d7 lock \u00d7 origin mode.",
+            "G004/CPU04-V006/Source \u00d7 enable/global-enable \u00d7 mode \u00d7 coincident synchronous fault.",
+            "G004/CPU04-V007/Counter boundary \u00d7 high/low write order \u00d7 compare relation.",
+            "G004/CPU04-V008/Device operation \u00d7 empty/full/normal \u00d7 wait/error \u00d7 interrupt transition.",
+            "G004/CPU04-V009/Direction \u00d7 cache residency/dirty \u00d7 maintenance/order sequence.",
+            "G004/CPU04-V010/Master \u00d7 region \u00d7 allowed/denied \u00d7 error response.",
+            "G004/CPU04-V011/Halt entry cause \u00d7 instruction class \u00d7 outstanding transaction \u00d7 resume.",
+            "G004/CPU04-V012/Reset domain \u00d7 active master \u00d7 accepted/pending \u00d7 interrupt state."
+          ]
+        }
+      ]
     },
     {
       "id": "CPU04-G005",

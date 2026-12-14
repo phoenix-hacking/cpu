@@ -1,0 +1,32 @@
+{
+  "cpu": 7,
+  "date": "2026-12-14",
+  "findings": [
+    "Independent root inspected production pairing, engine and wrapper, the exact new bench/assertions and raw witnesses; the portable304-cell checker passes.",
+    "Only simple integer ALU pairs are admitted. Physical lane-one-only acceptance/retirement, mixed-unit pairs and physical lane-one branch/fault/memory/FP operations are unreachable under the supported contract. Candidate-valid binary10 is reachable for illegal compressed first plus legal second instruction and is explicitly executed with older precise fault and no younger effect; it is not excluded.",
+    "Reset evidence distinguishes prior candidate mask, current candidate mask and actual allocated group prefix. Current candidates are zero outside DECODE; serialized data groups allocate prefix01 despite prior candidate11. Accepted independent ALU pairs allocate prefix11 during predictor-owned fetch, and both response phases plus before/after paired COMMIT are executed.",
+    "Production blocking engine accepts its external response before EXECUTE and COMMIT/TRAP, so a pending external response at COMMIT recovery or TRAP cancellation is unreachable. Eight actual pre/post recovery/cancellation edge reset cases observe the asserted boundary and zero pending response, with correct absent/present retirement and fresh slot reuse.",
+    "Joint cold reset includes caches and external ownership. Warm dirty-cache retention and retained pre-reset external response ownership are not supported. Delayed/stale predictor token cancel/reuse behavior is separately covered by validated retained finite evidence.",
+    "Original IDs, titles and mandatory interaction wording remain intact. G007/G008/G009 stay open; the finite suite does not establish formal proof or full platform/OS qualification."
+  ],
+  "requirements": [
+    "CPU07-V004",
+    "CPU07-V005",
+    "CPU07-V006",
+    "CPU07-V011",
+    "CPU07-V012"
+  ],
+  "reviewer": "/root independent integration review",
+  "schema_version": 1,
+  "source_hashes": {
+    "cores/cpu07/rtl/cpu05_engine.sv": "a5b95379d6cb5166f6bf73193f4caf7f92b6db5dda00baed3f073ba90f18c008",
+    "cores/cpu07/rtl/cpu07_core.sv": "8fd2f98824f9eac5b0ba8ee7d4644d190fd908aa462b25246223fa04f169f989",
+    "cores/cpu07/rtl/cpu07_pairing.sv": "1085959e74bf2f18f3b33a4150e6b0b60e1ebf0370f4ddf09c40c58595c00b30",
+    "cores/cpu07/rtl/cpu07_predictor.sv": "3a7a4a092126e52d1e018ccab28673eba40bbd529eaab2509520f36c5392d2c2",
+    "cores/cpu07/verification/backlog4/README.md": "18d0028a9ef83effd61e03dce06db332eae4029e2457e8c92662021f2db7c2f4",
+    "cores/cpu07/verification/backlog4/cpu07_backlog4_core_tb.sv": "9ba3c58546b700cc84101d000be1c3d4679a99ab5b8915bde3b8120781b53eb2",
+    "cores/cpu07/verification/contract.md": "8f1d4f2a8271178124d8f6dabdba566a8b2c83b510d852e361cadff3b08f9b44",
+    "tools/cpu07-backlog4-core.py": "818d0e4a443f67a551ce56696e420b167d243dbe4f390e8686d1b7677d0e8d13"
+  },
+  "status": "approved"
+}

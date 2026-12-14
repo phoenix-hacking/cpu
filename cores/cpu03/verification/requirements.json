@@ -24955,71 +24955,79 @@
     {
       "id": "CPU03-G002",
       "title": "Inherited and stage executable regressions",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/cpu03/results/fast-seed-1.log.run.json",
-          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/unit.log.run.json",
-          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_smoke_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_random_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_random_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_muldiv_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_muldiv_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_compressed_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_compressed_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_cache_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_cache_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_selfmod_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_selfmod_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_fault_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_fault_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_reset_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_latency_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "kind": "coverage",
+          "path": "cores/cpu03/verification/backlog4/qualification.json",
+          "detail": "All original canonical fast/unit/platform/native-UVM runs are retained and reparsed with exact scenario/command/build/source identities; original positive and deliberate-negative scenarios remain in scope."
         }
       ],
       "required_interactions": [
         "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
       ],
-      "open": [
-        "Regenerate all source-bound campaign evidence for the final source snapshot; ordinary-bin preflights alone do not replace complete inherited/unit/platform tiers."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Pass inherited executable suites and new cases; record adaptations at changed interfaces.",
+          "path": "cores/cpu03/verification/backlog4/qualification.json",
+          "required_cells": [
+            "G002/canonical/cpu03_cache_test-seed-1",
+            "G002/canonical/cpu03_cache_test-seed-42",
+            "G002/canonical/cpu03_compressed_test-seed-1",
+            "G002/canonical/cpu03_compressed_test-seed-42",
+            "G002/canonical/cpu03_fault_test-seed-1",
+            "G002/canonical/cpu03_fault_test-seed-42",
+            "G002/canonical/cpu03_latency_test-seed-1",
+            "G002/canonical/cpu03_latency_test-seed-42",
+            "G002/canonical/cpu03_muldiv_test-seed-1",
+            "G002/canonical/cpu03_muldiv_test-seed-42",
+            "G002/canonical/cpu03_mutation_test-seed-1",
+            "G002/canonical/cpu03_random_test-seed-1",
+            "G002/canonical/cpu03_random_test-seed-42",
+            "G002/canonical/cpu03_reset_test-seed-1",
+            "G002/canonical/cpu03_reset_test-seed-42",
+            "G002/canonical/cpu03_selfmod_test-seed-1",
+            "G002/canonical/cpu03_selfmod_test-seed-42",
+            "G002/canonical/cpu03_smoke_test-seed-1",
+            "G002/canonical/cpu03_smoke_test-seed-42",
+            "G002/canonical/cpu03_stale_refill_mutation_test-seed-1",
+            "G002/canonical/fast-long-delay",
+            "G002/canonical/fast-no-stalls",
+            "G002/canonical/fast-seed-1",
+            "G002/canonical/fast-seed-42",
+            "G002/canonical/unit"
+          ],
+          "hit_cells": [
+            "G002/canonical/cpu03_cache_test-seed-1",
+            "G002/canonical/cpu03_cache_test-seed-42",
+            "G002/canonical/cpu03_compressed_test-seed-1",
+            "G002/canonical/cpu03_compressed_test-seed-42",
+            "G002/canonical/cpu03_fault_test-seed-1",
+            "G002/canonical/cpu03_fault_test-seed-42",
+            "G002/canonical/cpu03_latency_test-seed-1",
+            "G002/canonical/cpu03_latency_test-seed-42",
+            "G002/canonical/cpu03_muldiv_test-seed-1",
+            "G002/canonical/cpu03_muldiv_test-seed-42",
+            "G002/canonical/cpu03_mutation_test-seed-1",
+            "G002/canonical/cpu03_random_test-seed-1",
+            "G002/canonical/cpu03_random_test-seed-42",
+            "G002/canonical/cpu03_reset_test-seed-1",
+            "G002/canonical/cpu03_reset_test-seed-42",
+            "G002/canonical/cpu03_selfmod_test-seed-1",
+            "G002/canonical/cpu03_selfmod_test-seed-42",
+            "G002/canonical/cpu03_smoke_test-seed-1",
+            "G002/canonical/cpu03_smoke_test-seed-42",
+            "G002/canonical/cpu03_stale_refill_mutation_test-seed-1",
+            "G002/canonical/fast-long-delay",
+            "G002/canonical/fast-no-stalls",
+            "G002/canonical/fast-seed-1",
+            "G002/canonical/fast-seed-42",
+            "G002/canonical/unit"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU03-G003",
@@ -25027,27 +25035,9 @@
       "status": "checked",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_mutation_test-seed-1.log.run.json",
-          "result": "expected_failure",
-          "detail": "bad_compressed_length: exact CPU03_DIFF rejection; validated current-source provenance and the same compiled binary."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_smoke_test-seed-1.log.run.json",
-          "result": "pass",
-          "detail": "stale_refill_installation: passing unmutated counterpart; validated current-source provenance and the same compiled binary."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_stale_refill_mutation_test-seed-1.log.run.json",
-          "result": "expected_failure",
-          "detail": "stale_refill_installation: exact CPU03_REFILL_OWNER rejection; validated current-source provenance and the same compiled binary."
-        },
-        {
           "kind": "coverage",
-          "path": "cores/cpu03/verification/evidence/checker-negatives.json",
-          "detail": "Every named mandatory checker negative observed exactly one intended fatal, no positive completion and no negative-run coverage, with a passing unmutated counterpart. CPU2/9 additionally require actual isolated RTL mutations; CPU7 requires exact architectural equivalence under its real wrong-predictor RTL experiment."
+          "path": "cores/cpu03/verification/backlog4/qualification.json",
+          "detail": "All original canonical fast/unit/platform/native-UVM runs are retained and reparsed with exact scenario/command/build/source identities; original positive and deliberate-negative scenarios remain in scope."
         }
       ],
       "required_interactions": [
@@ -25058,15 +25048,15 @@
       "interaction_evidence": [
         {
           "interaction": "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage.",
+          "path": "cores/cpu03/verification/backlog4/qualification.json",
           "required_cells": [
-            "bad_compressed_length:CPU03_DIFF",
-            "stale_refill_installation:CPU03_REFILL_OWNER"
+            "G003/canonical/cpu03_mutation_test-seed-1",
+            "G003/canonical/cpu03_stale_refill_mutation_test-seed-1"
           ],
           "hit_cells": [
-            "bad_compressed_length:CPU03_DIFF",
-            "stale_refill_installation:CPU03_REFILL_OWNER"
-          ],
-          "path": "cores/cpu03/verification/evidence/checker-negatives.json"
+            "G003/canonical/cpu03_mutation_test-seed-1",
+            "G003/canonical/cpu03_stale_refill_mutation_test-seed-1"
+          ]
         }
       ]
     },

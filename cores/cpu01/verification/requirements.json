@@ -31339,46 +31339,61 @@
     {
       "id": "CPU01-G002",
       "title": "Inherited and stage executable regressions",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/results/fast-seed-1.log.run.json",
-          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/results/cpu01_smoke_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu01_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/results/cpu01_random_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu01_random_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/results/cpu01_fault_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu01_fault_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/results/cpu01_reset_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu01_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/results/cpu01_latency_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu01_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "kind": "coverage",
+          "path": "cores/cpu01/verification/backlog4/qualification.json",
+          "detail": "All original canonical fast/unit/platform/native-UVM runs are retained and reparsed with exact scenario/command/build/source identities; original positive and deliberate-negative scenarios remain in scope."
         }
       ],
       "required_interactions": [
         "Pass inherited executable suites and new cases; record adaptations at changed interfaces."
       ],
-      "open": [
-        "Regenerate all source-bound campaign evidence for the final source snapshot; ordinary-bin preflights alone do not replace complete inherited/unit/platform tiers."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Pass inherited executable suites and new cases; record adaptations at changed interfaces.",
+          "path": "cores/cpu01/verification/backlog4/qualification.json",
+          "required_cells": [
+            "G002/canonical/cpu01_duplicate_retirement_mutation_test-seed-1",
+            "G002/canonical/cpu01_fault_test-seed-1",
+            "G002/canonical/cpu01_fault_test-seed-42",
+            "G002/canonical/cpu01_latency_test-seed-1",
+            "G002/canonical/cpu01_latency_test-seed-42",
+            "G002/canonical/cpu01_mutation_test-seed-1",
+            "G002/canonical/cpu01_random_test-seed-1",
+            "G002/canonical/cpu01_random_test-seed-42",
+            "G002/canonical/cpu01_reset_test-seed-1",
+            "G002/canonical/cpu01_reset_test-seed-42",
+            "G002/canonical/cpu01_smoke_test-seed-1",
+            "G002/canonical/cpu01_smoke_test-seed-42",
+            "G002/canonical/fast-long-delay",
+            "G002/canonical/fast-no-stalls",
+            "G002/canonical/fast-seed-1",
+            "G002/canonical/fast-seed-42"
+          ],
+          "hit_cells": [
+            "G002/canonical/cpu01_duplicate_retirement_mutation_test-seed-1",
+            "G002/canonical/cpu01_fault_test-seed-1",
+            "G002/canonical/cpu01_fault_test-seed-42",
+            "G002/canonical/cpu01_latency_test-seed-1",
+            "G002/canonical/cpu01_latency_test-seed-42",
+            "G002/canonical/cpu01_mutation_test-seed-1",
+            "G002/canonical/cpu01_random_test-seed-1",
+            "G002/canonical/cpu01_random_test-seed-42",
+            "G002/canonical/cpu01_reset_test-seed-1",
+            "G002/canonical/cpu01_reset_test-seed-42",
+            "G002/canonical/cpu01_smoke_test-seed-1",
+            "G002/canonical/cpu01_smoke_test-seed-42",
+            "G002/canonical/fast-long-delay",
+            "G002/canonical/fast-no-stalls",
+            "G002/canonical/fast-seed-1",
+            "G002/canonical/fast-seed-42"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU01-G003",
@@ -31386,27 +31401,9 @@
       "status": "checked",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/results/cpu01_mutation_test-seed-1.log.run.json",
-          "result": "expected_failure",
-          "detail": "corrupted_load: exact CPU01_DIFF rejection; validated current-source provenance and the same compiled binary."
-        },
-        {
-          "kind": "run",
-          "path": "build/results/cpu01_smoke_test-seed-1.log.run.json",
-          "result": "pass",
-          "detail": "duplicate_retirement: passing unmutated counterpart; validated current-source provenance and the same compiled binary."
-        },
-        {
-          "kind": "run",
-          "path": "build/results/cpu01_duplicate_retirement_mutation_test-seed-1.log.run.json",
-          "result": "expected_failure",
-          "detail": "duplicate_retirement: exact CPU01_DUPLICATE_RETIRE rejection; validated current-source provenance and the same compiled binary."
-        },
-        {
           "kind": "coverage",
-          "path": "cores/cpu01/verification/evidence/checker-negatives.json",
-          "detail": "Every named mandatory checker negative observed exactly one intended fatal, no positive completion and no negative-run coverage, with a passing unmutated counterpart. CPU2/9 additionally require actual isolated RTL mutations; CPU7 requires exact architectural equivalence under its real wrong-predictor RTL experiment."
+          "path": "cores/cpu01/verification/backlog4/qualification.json",
+          "detail": "All original canonical fast/unit/platform/native-UVM runs are retained and reparsed with exact scenario/command/build/source identities; original positive and deliberate-negative scenarios remain in scope."
         }
       ],
       "required_interactions": [
@@ -31417,15 +31414,15 @@
       "interaction_evidence": [
         {
           "interaction": "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage.",
+          "path": "cores/cpu01/verification/backlog4/qualification.json",
           "required_cells": [
-            "corrupted_load:CPU01_DIFF",
-            "duplicate_retirement:CPU01_DUPLICATE_RETIRE"
+            "G003/canonical/cpu01_duplicate_retirement_mutation_test-seed-1",
+            "G003/canonical/cpu01_mutation_test-seed-1"
           ],
           "hit_cells": [
-            "corrupted_load:CPU01_DIFF",
-            "duplicate_retirement:CPU01_DUPLICATE_RETIRE"
-          ],
-          "path": "cores/cpu01/verification/evidence/checker-negatives.json"
+            "G003/canonical/cpu01_duplicate_retirement_mutation_test-seed-1",
+            "G003/canonical/cpu01_mutation_test-seed-1"
+          ]
         }
       ]
     },
@@ -47815,46 +47812,41 @@
     {
       "id": "CPU01-G006",
       "title": "Controlled mechanism and resource-limit experiment",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/results/fast-seed-1.log.run.json",
-          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/results/cpu01_smoke_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu01_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/results/cpu01_random_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu01_random_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/results/cpu01_fault_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu01_fault_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/results/cpu01_reset_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu01_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/results/cpu01_latency_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu01_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "kind": "coverage",
+          "path": "cores/cpu01/verification/backlog4/resource-results.json",
+          "detail": "Six equal-work controller-reuse experiments retain complete independent retirement traces, unchanged memory service, exact cycle accounting, a reached single-instruction/single-request limit and failure/repair controls."
         }
       ],
       "required_interactions": [
         "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
       ],
-      "open": [
-        "Review the raw controlled-baseline and stress-limit evidence for this CPU; cycle counts from differently delayed streams are not a controlled speedup."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit.",
+          "path": "cores/cpu01/verification/backlog4/resource-results.json",
+          "required_cells": [
+            "mix=0 size=256",
+            "mix=0 size=64",
+            "mix=1 size=256",
+            "mix=1 size=64",
+            "mix=2 size=256",
+            "mix=2 size=64"
+          ],
+          "hit_cells": [
+            "mix=0 size=256",
+            "mix=0 size=64",
+            "mix=1 size=256",
+            "mix=1 size=64",
+            "mix=2 size=256",
+            "mix=2 size=64"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU01-G007",

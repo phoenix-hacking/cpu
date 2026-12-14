@@ -1,0 +1,9 @@
+COMMAND ["/workspace/scratch/36840c8e271c/cpu/build/cpu02/backlog4-matrix/sim", "+RESET_FILE=cores/cpu02/verification/backlog4/reset-witnesses.txt", "+MUTATE_RESET"]
+Mismatch test=post_reset_register_and_memory_oracle order=0 pc=00000000 insn=00108093
+DUT pc=00000000 next=00000004 rd_we=1 rd=1 value=00000000 trap=0 cause=0 tval=00000000
+REF pc=00000000 next=00000004 rd_we=1 rd=1 value=00000001 trap=0 cause=0 tval=00000000
+DUT memory addr=00000000 rmask=0 wmask=0 rdata=00000000 wdata=00000000
+REF memory addr=00000000 rmask=0 wmask=0 rdata=00000000 wdata=00000000
+[7930000] %Fatal: cpu02_backlog4_matrix_tb.sv:479: Assertion failed in cpu02_backlog4_matrix_tb.compare_event: Architectural retirement mismatch
+%Error: cores/cpu02/verification/backlog4/cpu02_backlog4_matrix_tb.sv:479: Verilog $stop
+Aborting...

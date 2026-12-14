@@ -1,0 +1,2052 @@
+{
+  "build": {
+    "binary": "build/cpu07/backlog4/core/sim",
+    "binary_sha256": "5e020606ec77135c8b0ae9b014abf2b24a07883111d07c3b025547839ecaf527",
+    "cpu": 7,
+    "generate_command": [
+      "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+      "--cc",
+      "--exe",
+      "--main",
+      "--timing",
+      "--assert",
+      "--output-split-cfuncs",
+      "500",
+      "--output-groups",
+      "16",
+      "-Wall",
+      "-Wno-UNUSEDSIGNAL",
+      "-Wno-UNUSEDPARAM",
+      "-Wno-PINCONNECTEMPTY",
+      "-Wno-BLKSEQ",
+      "-Wno-DECLFILENAME",
+      "-Icores/cpu07/verification/backlog4",
+      "cores/cpu07/rtl/cpu05_pkg.sv",
+      "cores/cpu07/rtl/cpu05_fp_pkg.sv",
+      "cores/cpu07/rtl/cpu05_fp_execute.sv",
+      "cores/cpu07/rtl/rv64c_decode.sv",
+      "cores/cpu07/rtl/rv64_execute.sv",
+      "cores/cpu07/rtl/cpu05_pmp.sv",
+      "cores/cpu07/rtl/cpu05_csr.sv",
+      "cores/cpu07/rtl/cpu05_mmu.sv",
+      "cores/cpu07/rtl/cpu05_engine.sv",
+      "cores/cpu07/rtl/cpu05_l2.sv",
+      "cores/cpu07/rtl/cpu06_pkg.sv",
+      "cores/cpu07/rtl/cpu06_l1.sv",
+      "cores/cpu07/rtl/cpu06_fabric.sv",
+      "cores/cpu07/rtl/cpu07_pkg.sv",
+      "cores/cpu07/rtl/cpu07_pairing.sv",
+      "cores/cpu07/rtl/cpu07_predictor.sv",
+      "cores/cpu07/rtl/cpu07_core.sv",
+      "cores/cpu07/rtl/cpu07_soc.sv",
+      "cores/cpu07/tb/cpu05_ref_pkg.sv",
+      "cores/cpu07/tb/cpu05_program_pkg.sv",
+      "cores/cpu07/verification/backlog4/cpu07_backlog4_core_tb.sv",
+      "--top-module",
+      "cpu07_backlog4_core_tb",
+      "--Mdir",
+      "build/cpu07/backlog4/core",
+      "-o",
+      "sim"
+    ],
+    "generate_log": {
+      "path": "cores/cpu07/verification/backlog4/core/core-generate.log.gz",
+      "sha256": "1c41b4fe7d3088dbba364be1861ae1ec32d18728fd6341098c9808f217024206"
+    },
+    "include": "cores/cpu07/verification/backlog4",
+    "jobs": 1,
+    "link_command": [
+      "make",
+      "-C",
+      "build/cpu07/backlog4/core",
+      "-f",
+      "Vcpu07_backlog4_core_tb.mk",
+      "-j",
+      "1",
+      "OPT_FAST=-O0",
+      "OPT_SLOW=-O0",
+      "CXXFLAGS=-std=c++20"
+    ],
+    "link_log": {
+      "path": "cores/cpu07/verification/backlog4/core/core-link.log.gz",
+      "sha256": "b3233707014d98f0ccfb1597e0c99908a4544a4a02677462b39113d1a1f61c00"
+    },
+    "name": "core",
+    "parameters": [],
+    "source_fingerprint": "96c2f241dacbd3f68df99179007c9cd1874ebdf7eef40c979d3503832deecd7d",
+    "source_hashes": {
+      "cores/cpu07/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+      "cores/cpu07/rtl/cpu05_engine.sv": "a5b95379d6cb5166f6bf73193f4caf7f92b6db5dda00baed3f073ba90f18c008",
+      "cores/cpu07/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+      "cores/cpu07/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+      "cores/cpu07/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+      "cores/cpu07/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+      "cores/cpu07/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+      "cores/cpu07/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+      "cores/cpu07/rtl/cpu06_fabric.sv": "2155c0f2bef82f0e7b5fd92a548b4ab2e301f471009a32648d2ca87df3b60feb",
+      "cores/cpu07/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+      "cores/cpu07/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+      "cores/cpu07/rtl/cpu07_core.sv": "8fd2f98824f9eac5b0ba8ee7d4644d190fd908aa462b25246223fa04f169f989",
+      "cores/cpu07/rtl/cpu07_pairing.sv": "1085959e74bf2f18f3b33a4150e6b0b60e1ebf0370f4ddf09c40c58595c00b30",
+      "cores/cpu07/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+      "cores/cpu07/rtl/cpu07_predictor.sv": "3a7a4a092126e52d1e018ccab28673eba40bbd529eaab2509520f36c5392d2c2",
+      "cores/cpu07/rtl/cpu07_soc.sv": "bb918c5531d3291e3cf1b7821f83ce9cc5fd82f1072b782152bfe8c59d33cfe8",
+      "cores/cpu07/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+      "cores/cpu07/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+      "cores/cpu07/tb/cpu05_program_pkg.sv": "d9c72601e4774c0a78dbc6005ec6412064bed6db58cb2f10dafa7042bd3e53a7",
+      "cores/cpu07/tb/cpu05_ref_pkg.sv": "5130ed0495551e3202659b4ba580fb1cf402e623bcc7b08a8ff0cb9543f06e36",
+      "cores/cpu07/verification/backlog4/cpu07_backlog4_core_tb.sv": "9ba3c58546b700cc84101d000be1c3d4679a99ab5b8915bde3b8120781b53eb2",
+      "cores/cpu07/verification/contract.md": "8f1d4f2a8271178124d8f6dabdba566a8b2c83b510d852e361cadff3b08f9b44",
+      "cores/cpu07/verification/sources.json": "54ee72cddbde11654a7a732fe65d6094133a65558467a7bd6bfd14d9ad67d348",
+      "cores/cpu07/verification/vectors/fp/SOFTFLOAT-LICENSE.txt": "145ea96b4a4a04a1a7738d2a2bf9e830f861971e69606187b018d9e8fc0b95c7",
+      "cores/cpu07/verification/vectors/fp/TESTFLOAT-LICENSE.txt": "862c7f1238c07addea5e7af00ae4a9b6e59150029091c4261c896bcdce02a059",
+      "cores/cpu07/verification/vectors/fp/f32_add.hex": "63dab1e461a1b2f51120c68a8b6e62f0203525248d2cddac7ef15e4df282979d",
+      "cores/cpu07/verification/vectors/fp/f32_div.hex": "0c8a1f0ee86d121fd06351912c370775925944959fb0d55d1fcefa4ea86a84ec",
+      "cores/cpu07/verification/vectors/fp/f32_eq.hex": "f2d96161191515da3a4ec02c162854d4ef93894cb9e3e72aabe6d87faa79bd67",
+      "cores/cpu07/verification/vectors/fp/f32_le.hex": "8d6f47380fc0eb5531924a9d6d4396738b389a996975dd4062c86b150763cf63",
+      "cores/cpu07/verification/vectors/fp/f32_lt.hex": "e18afe4e32f2e3e0c3e6851f7955f99ecdf6be9c28856681c6454e907d7ff80a",
+      "cores/cpu07/verification/vectors/fp/f32_mul.hex": "1e5e254e9220a58a41746630857481dec33b3157dbc5e45624f33c0e114255bb",
+      "cores/cpu07/verification/vectors/fp/f32_mulAdd.hex": "2042da8490d310991bef901700096da2c0132bd7de3fb1e4c18c448cc325e661",
+      "cores/cpu07/verification/vectors/fp/f32_sqrt.hex": "0c458001f5f4b65053817483f5799e7de04e34429823a0ce4c5f4fba13b29098",
+      "cores/cpu07/verification/vectors/fp/f32_sub.hex": "8871b2bb859df522a2b8e170a36092d7fc112102a383f4000847824c822f2933",
+      "cores/cpu07/verification/vectors/fp/f32_to_f64.hex": "f924100e2e9fed14d1eb47d8fe2503ae20b5669d6fc8e8943912b7e3c076542d",
+      "cores/cpu07/verification/vectors/fp/f32_to_i32.hex": "d4d79e10b967f16e4cc34a6128fde01ded6fa1af4c602509097ac2285a7c8633",
+      "cores/cpu07/verification/vectors/fp/f32_to_i64.hex": "58cea4ec3b5bfb4b25722340a94bd11e0a19c4c3ed8cdcfcd373ceae84027e8f",
+      "cores/cpu07/verification/vectors/fp/f32_to_ui32.hex": "e4d0e00379756cb23b8f39a98ff47158514a287a50bb8d786f596d2a19e42d95",
+      "cores/cpu07/verification/vectors/fp/f32_to_ui64.hex": "04705f4c2aebd28e863851fd54ff5ee450fe0a6b979aae25ca43e4623db0d3e3",
+      "cores/cpu07/verification/vectors/fp/f64_add.hex": "f081627d164ce0a60602f2410f8d7896ea69561d5a0f52e7240187159042ff06",
+      "cores/cpu07/verification/vectors/fp/f64_div.hex": "aa6f6b71e4ed08d4f107b40d5316091248cbfe2fd9ee9d5010c2496683f5e689",
+      "cores/cpu07/verification/vectors/fp/f64_eq.hex": "acc475f21df278e9bcda99b212b61bbb8a2ae59df923db1a87efb4ade5021e6b",
+      "cores/cpu07/verification/vectors/fp/f64_le.hex": "8e2c3d8c8a029c375d975d4592b4d45367e3e790fb3c5daf0d4fc990275376bd",
+      "cores/cpu07/verification/vectors/fp/f64_lt.hex": "2de630e96274f43481faea928b36f3b646a71e019621d4719b45f3b25b13697c",
+      "cores/cpu07/verification/vectors/fp/f64_mul.hex": "6e011f494166a618e9c295b3e04f2338c27333476187d56216db9cb0042e44fb",
+      "cores/cpu07/verification/vectors/fp/f64_mulAdd.hex": "128987d293d24d1ef4538a6cf6be280bfca6c885388f3f5787df60a3b006d574",
+      "cores/cpu07/verification/vectors/fp/f64_sqrt.hex": "a2e0158b4744791c47aade42425e63eb031b0b11c0a415a3849c3b823712e0ae",
+      "cores/cpu07/verification/vectors/fp/f64_sub.hex": "859b4132cc6b73466ff7a2bd737efac7a444172db2c8e5b9db53e8d23c8fb1e7",
+      "cores/cpu07/verification/vectors/fp/f64_to_f32.hex": "338b43dd2537ca938a38dff507d087315e46f7f26a5ec52d7fab922b7578dadb",
+      "cores/cpu07/verification/vectors/fp/f64_to_i32.hex": "6212a329aba98693a7ee6ea6d79cc72831aada1d451ee36befc8a24dbfaa0a82",
+      "cores/cpu07/verification/vectors/fp/f64_to_i64.hex": "a0493f6472088ce9da16ad7d52c3ef9ea2af03c03228fb673bee2f01adb26db2",
+      "cores/cpu07/verification/vectors/fp/f64_to_ui32.hex": "bf72b04ed3ffa4f99f75c61d4de242eb83ad5182abd88fa1b4960d2211e33584",
+      "cores/cpu07/verification/vectors/fp/f64_to_ui64.hex": "b07d7be0a3d74390e22fa3db66e1803723b6267b874067cbc5beb34e64d0a76d",
+      "cores/cpu07/verification/vectors/fp/i32_to_f32.hex": "4c7034a21efd64320b38bb7dbd2806046c26b89120bb2493690f9e09ca9437b6",
+      "cores/cpu07/verification/vectors/fp/i32_to_f64.hex": "ac44c278a34014eb12640096558df93014a5aee2be92e594906fec581b3c1982",
+      "cores/cpu07/verification/vectors/fp/i64_to_f32.hex": "c93b12accf6b491fe34d4afbe9bcb72e0df035f518e4245d53f365400e930772",
+      "cores/cpu07/verification/vectors/fp/i64_to_f64.hex": "ada946e61295b2ce8ac0ec1187ef3e0adfd9e1d2dd7f104efc233320e97cb665",
+      "cores/cpu07/verification/vectors/fp/index.txt": "04cffb335f087ec1b92300e5555ddd2cf5b98ee496b823ef20e999e63209c899",
+      "cores/cpu07/verification/vectors/fp/manifest.json": "69a8ee8befbbfb59c9d27f562dceaae5b92371f08ec95230563e4757addbaefe",
+      "cores/cpu07/verification/vectors/fp/ui32_to_f32.hex": "bcffbcf422684d03fdcc7824327c29965f62ea7f83ac359e73650cfade4a2883",
+      "cores/cpu07/verification/vectors/fp/ui32_to_f64.hex": "eae76e30cf4df90cd0e18d470a44a054a052c5eb4f1b698ccea328891bf4e06e",
+      "cores/cpu07/verification/vectors/fp/ui64_to_f32.hex": "806a7e10c393b864ed62a3e42557875d1067561b368960f1021e8ba16dc34c93",
+      "cores/cpu07/verification/vectors/fp/ui64_to_f64.hex": "cc3798db8b98afa4a43bcee0bea5965366eb59736a7b89fcda5f213534a8c0d7",
+      "tools/cpu07-10-backlog4-support.py": "d838f5dff8999dc27820a59927b6354124c3b90d1927b4db992ff224d8ddd604",
+      "tools/cpu07-backlog4-core.py": "818d0e4a443f67a551ce56696e420b167d243dbe4f390e8686d1b7677d0e8d13"
+    },
+    "sources": [
+      "cores/cpu07/rtl/cpu05_pkg.sv",
+      "cores/cpu07/rtl/cpu05_fp_pkg.sv",
+      "cores/cpu07/rtl/cpu05_fp_execute.sv",
+      "cores/cpu07/rtl/rv64c_decode.sv",
+      "cores/cpu07/rtl/rv64_execute.sv",
+      "cores/cpu07/rtl/cpu05_pmp.sv",
+      "cores/cpu07/rtl/cpu05_csr.sv",
+      "cores/cpu07/rtl/cpu05_mmu.sv",
+      "cores/cpu07/rtl/cpu05_engine.sv",
+      "cores/cpu07/rtl/cpu05_l2.sv",
+      "cores/cpu07/rtl/cpu06_pkg.sv",
+      "cores/cpu07/rtl/cpu06_l1.sv",
+      "cores/cpu07/rtl/cpu06_fabric.sv",
+      "cores/cpu07/rtl/cpu07_pkg.sv",
+      "cores/cpu07/rtl/cpu07_pairing.sv",
+      "cores/cpu07/rtl/cpu07_predictor.sv",
+      "cores/cpu07/rtl/cpu07_core.sv",
+      "cores/cpu07/rtl/cpu07_soc.sv",
+      "cores/cpu07/tb/cpu05_ref_pkg.sv",
+      "cores/cpu07/tb/cpu05_program_pkg.sv",
+      "cores/cpu07/verification/backlog4/cpu07_backlog4_core_tb.sv"
+    ],
+    "tool_sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+    "tool_version": "Verilator 5.054 2026-11-01 rev v5.054",
+    "top": "cpu07_backlog4_core_tb",
+    "verilator": "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator"
+  },
+  "cpu": 7,
+  "runs": [
+    {
+      "args": [],
+      "build_fingerprint": "1ee31bbcb066ab2d743de4ae77b3074673f469c29b1640b0ad1c35cbd24b86e1",
+      "command": [
+        "build/cpu07/backlog4/core/sim"
+      ],
+      "command_sha256": "b82088ee60cf686bcf8bf623785413a2c3f22c6964ad06293249fe100332fdd5",
+      "exit_code": 0,
+      "log": {
+        "path": "cores/cpu07/verification/backlog4/core/baseline.log.gz",
+        "sha256": "9c40b0ff2d5899ef1886839c87f189a3073ee37ec82c716752c83f0cb857bd4f"
+      },
+      "name": "baseline",
+      "observed": {
+        "boundary_witnesses": [
+          [
+            "0",
+            "0",
+            "0",
+            "3",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "3",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "3",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "3",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0"
+          ]
+        ],
+        "branch_witnesses": [
+          [
+            "kind=0:second=0:outcome=0:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "kind=0:second=0:outcome=0:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "0"
+          ],
+          [
+            "kind=0:second=0:outcome=0:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "kind=0:second=0:outcome=0:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "0"
+          ],
+          [
+            "kind=0:second=0:outcome=1:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=0:outcome=1:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=0:second=0:outcome=1:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=0:outcome=1:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=0:second=1:outcome=0:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "kind=0:second=1:outcome=0:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "0"
+          ],
+          [
+            "kind=0:second=1:outcome=0:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "kind=0:second=1:outcome=0:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "0"
+          ],
+          [
+            "kind=0:second=1:outcome=0:outcome2=1:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=1:outcome=0:outcome2=1:lane=0:alignment=1",
+            "1",
+            "3",
+            "60",
+            "1"
+          ],
+          [
+            "kind=0:second=1:outcome=0:outcome2=1:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=1:outcome=0:outcome2=1:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=0:second=1:outcome=1:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=1:outcome=1:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=0:second=1:outcome=1:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=1:outcome=1:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=0:second=1:outcome=1:outcome2=1:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=1:outcome=1:outcome2=1:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=0:second=1:outcome=1:outcome2=1:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=1:outcome=1:outcome2=1:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=0:second=2:outcome=0:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=2:outcome=0:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "60",
+            "1"
+          ],
+          [
+            "kind=0:second=2:outcome=0:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=2:outcome=0:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=0:second=2:outcome=1:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=2:outcome=1:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=0:second=2:outcome=1:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=2:outcome=1:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=0:second=3:outcome=0:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=3:outcome=0:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "60",
+            "1"
+          ],
+          [
+            "kind=0:second=3:outcome=0:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=3:outcome=0:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=0:second=3:outcome=1:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=3:outcome=1:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=0:second=3:outcome=1:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=0:second=3:outcome=1:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=1:second=0:outcome=1:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=1:second=0:outcome=1:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=1:second=0:outcome=1:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=1:second=0:outcome=1:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=1:second=1:outcome=1:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=1:second=1:outcome=1:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=1:second=1:outcome=1:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=1:second=1:outcome=1:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=1:second=1:outcome=1:outcome2=1:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=1:second=1:outcome=1:outcome2=1:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=1:second=1:outcome=1:outcome2=1:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=1:second=1:outcome=1:outcome2=1:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=1:second=2:outcome=1:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=1:second=2:outcome=1:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=1:second=2:outcome=1:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=1:second=2:outcome=1:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=1:second=3:outcome=1:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=1:second=3:outcome=1:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=1:second=3:outcome=1:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=1:second=3:outcome=1:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=2:second=0:outcome=1:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=2:second=0:outcome=1:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=2:second=0:outcome=1:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=2:second=0:outcome=1:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=2:second=1:outcome=1:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=2:second=1:outcome=1:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=2:second=1:outcome=1:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=2:second=1:outcome=1:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=2:second=1:outcome=1:outcome2=1:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=2:second=1:outcome=1:outcome2=1:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=2:second=1:outcome=1:outcome2=1:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=2:second=1:outcome=1:outcome2=1:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=2:second=2:outcome=1:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=2:second=2:outcome=1:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=2:second=2:outcome=1:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=2:second=2:outcome=1:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=2:second=3:outcome=1:outcome2=0:lane=0:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=2:second=3:outcome=1:outcome2=0:lane=0:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ],
+          [
+            "kind=2:second=3:outcome=1:outcome2=0:lane=1:alignment=0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "kind=2:second=3:outcome=1:outcome2=0:lane=1:alignment=1",
+            "1",
+            "3",
+            "48",
+            "1"
+          ]
+        ],
+        "cells": {
+          "CPU07-V004": {
+            "kind=0:second=0:outcome=0:outcome2=0:lane=0:alignment=0": 1,
+            "kind=0:second=0:outcome=0:outcome2=0:lane=0:alignment=1": 1,
+            "kind=0:second=0:outcome=0:outcome2=0:lane=1:alignment=0": 1,
+            "kind=0:second=0:outcome=0:outcome2=0:lane=1:alignment=1": 1,
+            "kind=0:second=0:outcome=1:outcome2=0:lane=0:alignment=0": 1,
+            "kind=0:second=0:outcome=1:outcome2=0:lane=0:alignment=1": 1,
+            "kind=0:second=0:outcome=1:outcome2=0:lane=1:alignment=0": 1,
+            "kind=0:second=0:outcome=1:outcome2=0:lane=1:alignment=1": 1,
+            "kind=0:second=1:outcome=0:outcome2=0:lane=0:alignment=0": 1,
+            "kind=0:second=1:outcome=0:outcome2=0:lane=0:alignment=1": 1,
+            "kind=0:second=1:outcome=0:outcome2=0:lane=1:alignment=0": 1,
+            "kind=0:second=1:outcome=0:outcome2=0:lane=1:alignment=1": 1,
+            "kind=0:second=1:outcome=0:outcome2=1:lane=0:alignment=0": 1,
+            "kind=0:second=1:outcome=0:outcome2=1:lane=0:alignment=1": 1,
+            "kind=0:second=1:outcome=0:outcome2=1:lane=1:alignment=0": 1,
+            "kind=0:second=1:outcome=0:outcome2=1:lane=1:alignment=1": 1,
+            "kind=0:second=1:outcome=1:outcome2=0:lane=0:alignment=0": 1,
+            "kind=0:second=1:outcome=1:outcome2=0:lane=0:alignment=1": 1,
+            "kind=0:second=1:outcome=1:outcome2=0:lane=1:alignment=0": 1,
+            "kind=0:second=1:outcome=1:outcome2=0:lane=1:alignment=1": 1,
+            "kind=0:second=1:outcome=1:outcome2=1:lane=0:alignment=0": 1,
+            "kind=0:second=1:outcome=1:outcome2=1:lane=0:alignment=1": 1,
+            "kind=0:second=1:outcome=1:outcome2=1:lane=1:alignment=0": 1,
+            "kind=0:second=1:outcome=1:outcome2=1:lane=1:alignment=1": 1,
+            "kind=0:second=2:outcome=0:outcome2=0:lane=0:alignment=0": 1,
+            "kind=0:second=2:outcome=0:outcome2=0:lane=0:alignment=1": 1,
+            "kind=0:second=2:outcome=0:outcome2=0:lane=1:alignment=0": 1,
+            "kind=0:second=2:outcome=0:outcome2=0:lane=1:alignment=1": 1,
+            "kind=0:second=2:outcome=1:outcome2=0:lane=0:alignment=0": 1,
+            "kind=0:second=2:outcome=1:outcome2=0:lane=0:alignment=1": 1,
+            "kind=0:second=2:outcome=1:outcome2=0:lane=1:alignment=0": 1,
+            "kind=0:second=2:outcome=1:outcome2=0:lane=1:alignment=1": 1,
+            "kind=0:second=3:outcome=0:outcome2=0:lane=0:alignment=0": 1,
+            "kind=0:second=3:outcome=0:outcome2=0:lane=0:alignment=1": 1,
+            "kind=0:second=3:outcome=0:outcome2=0:lane=1:alignment=0": 1,
+            "kind=0:second=3:outcome=0:outcome2=0:lane=1:alignment=1": 1,
+            "kind=0:second=3:outcome=1:outcome2=0:lane=0:alignment=0": 1,
+            "kind=0:second=3:outcome=1:outcome2=0:lane=0:alignment=1": 1,
+            "kind=0:second=3:outcome=1:outcome2=0:lane=1:alignment=0": 1,
+            "kind=0:second=3:outcome=1:outcome2=0:lane=1:alignment=1": 1,
+            "kind=1:second=0:outcome=1:outcome2=0:lane=0:alignment=0": 1,
+            "kind=1:second=0:outcome=1:outcome2=0:lane=0:alignment=1": 1,
+            "kind=1:second=0:outcome=1:outcome2=0:lane=1:alignment=0": 1,
+            "kind=1:second=0:outcome=1:outcome2=0:lane=1:alignment=1": 1,
+            "kind=1:second=1:outcome=1:outcome2=0:lane=0:alignment=0": 1,
+            "kind=1:second=1:outcome=1:outcome2=0:lane=0:alignment=1": 1,
+            "kind=1:second=1:outcome=1:outcome2=0:lane=1:alignment=0": 1,
+            "kind=1:second=1:outcome=1:outcome2=0:lane=1:alignment=1": 1,
+            "kind=1:second=1:outcome=1:outcome2=1:lane=0:alignment=0": 1,
+            "kind=1:second=1:outcome=1:outcome2=1:lane=0:alignment=1": 1,
+            "kind=1:second=1:outcome=1:outcome2=1:lane=1:alignment=0": 1,
+            "kind=1:second=1:outcome=1:outcome2=1:lane=1:alignment=1": 1,
+            "kind=1:second=2:outcome=1:outcome2=0:lane=0:alignment=0": 1,
+            "kind=1:second=2:outcome=1:outcome2=0:lane=0:alignment=1": 1,
+            "kind=1:second=2:outcome=1:outcome2=0:lane=1:alignment=0": 1,
+            "kind=1:second=2:outcome=1:outcome2=0:lane=1:alignment=1": 1,
+            "kind=1:second=3:outcome=1:outcome2=0:lane=0:alignment=0": 1,
+            "kind=1:second=3:outcome=1:outcome2=0:lane=0:alignment=1": 1,
+            "kind=1:second=3:outcome=1:outcome2=0:lane=1:alignment=0": 1,
+            "kind=1:second=3:outcome=1:outcome2=0:lane=1:alignment=1": 1,
+            "kind=2:second=0:outcome=1:outcome2=0:lane=0:alignment=0": 1,
+            "kind=2:second=0:outcome=1:outcome2=0:lane=0:alignment=1": 1,
+            "kind=2:second=0:outcome=1:outcome2=0:lane=1:alignment=0": 1,
+            "kind=2:second=0:outcome=1:outcome2=0:lane=1:alignment=1": 1,
+            "kind=2:second=1:outcome=1:outcome2=0:lane=0:alignment=0": 1,
+            "kind=2:second=1:outcome=1:outcome2=0:lane=0:alignment=1": 1,
+            "kind=2:second=1:outcome=1:outcome2=0:lane=1:alignment=0": 1,
+            "kind=2:second=1:outcome=1:outcome2=0:lane=1:alignment=1": 1,
+            "kind=2:second=1:outcome=1:outcome2=1:lane=0:alignment=0": 1,
+            "kind=2:second=1:outcome=1:outcome2=1:lane=0:alignment=1": 1,
+            "kind=2:second=1:outcome=1:outcome2=1:lane=1:alignment=0": 1,
+            "kind=2:second=1:outcome=1:outcome2=1:lane=1:alignment=1": 1,
+            "kind=2:second=2:outcome=1:outcome2=0:lane=0:alignment=0": 1,
+            "kind=2:second=2:outcome=1:outcome2=0:lane=0:alignment=1": 1,
+            "kind=2:second=2:outcome=1:outcome2=0:lane=1:alignment=0": 1,
+            "kind=2:second=2:outcome=1:outcome2=0:lane=1:alignment=1": 1,
+            "kind=2:second=3:outcome=1:outcome2=0:lane=0:alignment=0": 1,
+            "kind=2:second=3:outcome=1:outcome2=0:lane=0:alignment=1": 1,
+            "kind=2:second=3:outcome=1:outcome2=0:lane=1:alignment=0": 1,
+            "kind=2:second=3:outcome=1:outcome2=0:lane=1:alignment=1": 1
+          },
+          "CPU07-V005": {
+            "lane=0:fault=0:other=0:irq=0": 1,
+            "lane=0:fault=0:other=0:irq=1": 1,
+            "lane=0:fault=0:other=1:irq=0": 1,
+            "lane=0:fault=0:other=1:irq=1": 1,
+            "lane=0:fault=0:other=2:irq=0": 1,
+            "lane=0:fault=0:other=2:irq=1": 1,
+            "lane=0:fault=0:other=3:irq=0": 1,
+            "lane=0:fault=0:other=3:irq=1": 1,
+            "lane=0:fault=0:other=4:irq=0": 1,
+            "lane=0:fault=0:other=4:irq=1": 1,
+            "lane=0:fault=1:other=0:irq=0": 1,
+            "lane=0:fault=1:other=0:irq=1": 1,
+            "lane=0:fault=1:other=1:irq=0": 1,
+            "lane=0:fault=1:other=1:irq=1": 1,
+            "lane=0:fault=1:other=2:irq=0": 1,
+            "lane=0:fault=1:other=2:irq=1": 1,
+            "lane=0:fault=1:other=3:irq=0": 1,
+            "lane=0:fault=1:other=3:irq=1": 1,
+            "lane=0:fault=1:other=4:irq=0": 1,
+            "lane=0:fault=1:other=4:irq=1": 1,
+            "lane=0:fault=2:other=0:irq=0": 1,
+            "lane=0:fault=2:other=0:irq=1": 1,
+            "lane=0:fault=2:other=1:irq=0": 1,
+            "lane=0:fault=2:other=1:irq=1": 1,
+            "lane=0:fault=2:other=2:irq=0": 1,
+            "lane=0:fault=2:other=2:irq=1": 1,
+            "lane=0:fault=2:other=3:irq=0": 1,
+            "lane=0:fault=2:other=3:irq=1": 1,
+            "lane=0:fault=2:other=4:irq=0": 1,
+            "lane=0:fault=2:other=4:irq=1": 1,
+            "lane=0:fault=3:other=0:irq=0": 1,
+            "lane=0:fault=3:other=0:irq=1": 1,
+            "lane=0:fault=3:other=1:irq=0": 1,
+            "lane=0:fault=3:other=1:irq=1": 1,
+            "lane=0:fault=3:other=2:irq=0": 1,
+            "lane=0:fault=3:other=2:irq=1": 1,
+            "lane=0:fault=3:other=3:irq=0": 1,
+            "lane=0:fault=3:other=3:irq=1": 1,
+            "lane=0:fault=3:other=4:irq=0": 1,
+            "lane=0:fault=3:other=4:irq=1": 1,
+            "lane=0:fault=4:other=0:irq=0": 1,
+            "lane=0:fault=4:other=0:irq=1": 1,
+            "lane=0:fault=4:other=1:irq=0": 1,
+            "lane=0:fault=4:other=1:irq=1": 1,
+            "lane=0:fault=4:other=2:irq=0": 1,
+            "lane=0:fault=4:other=2:irq=1": 1,
+            "lane=0:fault=4:other=3:irq=0": 1,
+            "lane=0:fault=4:other=3:irq=1": 1,
+            "lane=0:fault=4:other=4:irq=0": 1,
+            "lane=0:fault=4:other=4:irq=1": 1,
+            "lane=1:fault=0:other=0:irq=0": 1,
+            "lane=1:fault=0:other=0:irq=1": 1,
+            "lane=1:fault=0:other=1:irq=0": 1,
+            "lane=1:fault=0:other=1:irq=1": 1,
+            "lane=1:fault=0:other=2:irq=0": 1,
+            "lane=1:fault=0:other=2:irq=1": 1,
+            "lane=1:fault=0:other=3:irq=0": 1,
+            "lane=1:fault=0:other=3:irq=1": 1,
+            "lane=1:fault=0:other=4:irq=0": 1,
+            "lane=1:fault=0:other=4:irq=1": 1,
+            "lane=1:fault=1:other=0:irq=0": 1,
+            "lane=1:fault=1:other=0:irq=1": 1,
+            "lane=1:fault=1:other=1:irq=0": 1,
+            "lane=1:fault=1:other=1:irq=1": 1,
+            "lane=1:fault=1:other=2:irq=0": 1,
+            "lane=1:fault=1:other=2:irq=1": 1,
+            "lane=1:fault=1:other=3:irq=0": 1,
+            "lane=1:fault=1:other=3:irq=1": 1,
+            "lane=1:fault=1:other=4:irq=0": 1,
+            "lane=1:fault=1:other=4:irq=1": 1,
+            "lane=1:fault=2:other=0:irq=0": 1,
+            "lane=1:fault=2:other=0:irq=1": 1,
+            "lane=1:fault=2:other=1:irq=0": 1,
+            "lane=1:fault=2:other=1:irq=1": 1,
+            "lane=1:fault=2:other=2:irq=0": 1,
+            "lane=1:fault=2:other=2:irq=1": 1,
+            "lane=1:fault=2:other=3:irq=0": 1,
+            "lane=1:fault=2:other=3:irq=1": 1,
+            "lane=1:fault=2:other=4:irq=0": 1,
+            "lane=1:fault=2:other=4:irq=1": 1,
+            "lane=1:fault=3:other=0:irq=0": 1,
+            "lane=1:fault=3:other=0:irq=1": 1,
+            "lane=1:fault=3:other=1:irq=0": 1,
+            "lane=1:fault=3:other=1:irq=1": 1,
+            "lane=1:fault=3:other=2:irq=0": 1,
+            "lane=1:fault=3:other=2:irq=1": 1,
+            "lane=1:fault=3:other=3:irq=0": 1,
+            "lane=1:fault=3:other=3:irq=1": 1,
+            "lane=1:fault=3:other=4:irq=0": 1,
+            "lane=1:fault=3:other=4:irq=1": 1,
+            "lane=1:fault=4:other=0:irq=0": 1,
+            "lane=1:fault=4:other=0:irq=1": 1,
+            "lane=1:fault=4:other=1:irq=0": 1,
+            "lane=1:fault=4:other=1:irq=1": 1,
+            "lane=1:fault=4:other=2:irq=0": 1,
+            "lane=1:fault=4:other=2:irq=1": 1,
+            "lane=1:fault=4:other=3:irq=0": 1,
+            "lane=1:fault=4:other=3:irq=1": 1,
+            "lane=1:fault=4:other=4:irq=0": 1,
+            "lane=1:fault=4:other=4:irq=1": 1
+          },
+          "CPU07-V011": {
+            "older=0:younger=0:mask=0:delay=0": 1,
+            "older=0:younger=0:mask=0:delay=1": 1,
+            "older=0:younger=0:mask=1:delay=0": 1,
+            "older=0:younger=0:mask=1:delay=1": 1,
+            "older=0:younger=1:mask=0:delay=0": 1,
+            "older=0:younger=1:mask=0:delay=1": 1,
+            "older=0:younger=1:mask=1:delay=0": 1,
+            "older=0:younger=1:mask=1:delay=1": 1,
+            "older=0:younger=2:mask=0:delay=0": 1,
+            "older=0:younger=2:mask=0:delay=1": 1,
+            "older=0:younger=2:mask=1:delay=0": 1,
+            "older=0:younger=2:mask=1:delay=1": 1,
+            "older=0:younger=3:mask=0:delay=0": 1,
+            "older=0:younger=3:mask=0:delay=1": 1,
+            "older=0:younger=3:mask=1:delay=0": 1,
+            "older=0:younger=3:mask=1:delay=1": 1,
+            "older=0:younger=4:mask=0:delay=0": 1,
+            "older=0:younger=4:mask=0:delay=1": 1,
+            "older=0:younger=4:mask=1:delay=0": 1,
+            "older=0:younger=4:mask=1:delay=1": 1,
+            "older=1:younger=0:mask=0:delay=0": 1,
+            "older=1:younger=0:mask=0:delay=1": 1,
+            "older=1:younger=0:mask=1:delay=0": 1,
+            "older=1:younger=0:mask=1:delay=1": 1,
+            "older=1:younger=1:mask=0:delay=0": 1,
+            "older=1:younger=1:mask=0:delay=1": 1,
+            "older=1:younger=1:mask=1:delay=0": 1,
+            "older=1:younger=1:mask=1:delay=1": 1,
+            "older=1:younger=2:mask=0:delay=0": 1,
+            "older=1:younger=2:mask=0:delay=1": 1,
+            "older=1:younger=2:mask=1:delay=0": 1,
+            "older=1:younger=2:mask=1:delay=1": 1,
+            "older=1:younger=3:mask=0:delay=0": 1,
+            "older=1:younger=3:mask=0:delay=1": 1,
+            "older=1:younger=3:mask=1:delay=0": 1,
+            "older=1:younger=3:mask=1:delay=1": 1,
+            "older=1:younger=4:mask=0:delay=0": 1,
+            "older=1:younger=4:mask=0:delay=1": 1,
+            "older=1:younger=4:mask=1:delay=0": 1,
+            "older=1:younger=4:mask=1:delay=1": 1,
+            "older=2:younger=0:mask=0:delay=0": 1,
+            "older=2:younger=0:mask=0:delay=1": 1,
+            "older=2:younger=0:mask=1:delay=0": 1,
+            "older=2:younger=0:mask=1:delay=1": 1,
+            "older=2:younger=1:mask=0:delay=0": 1,
+            "older=2:younger=1:mask=0:delay=1": 1,
+            "older=2:younger=1:mask=1:delay=0": 1,
+            "older=2:younger=1:mask=1:delay=1": 1,
+            "older=2:younger=2:mask=0:delay=0": 1,
+            "older=2:younger=2:mask=0:delay=1": 1,
+            "older=2:younger=2:mask=1:delay=0": 1,
+            "older=2:younger=2:mask=1:delay=1": 1,
+            "older=2:younger=3:mask=0:delay=0": 1,
+            "older=2:younger=3:mask=0:delay=1": 1,
+            "older=2:younger=3:mask=1:delay=0": 1,
+            "older=2:younger=3:mask=1:delay=1": 1,
+            "older=2:younger=4:mask=0:delay=0": 1,
+            "older=2:younger=4:mask=0:delay=1": 1,
+            "older=2:younger=4:mask=1:delay=0": 1,
+            "older=2:younger=4:mask=1:delay=1": 1,
+            "older=3:younger=0:mask=0:delay=0": 1,
+            "older=3:younger=0:mask=0:delay=1": 1,
+            "older=3:younger=0:mask=1:delay=0": 1,
+            "older=3:younger=0:mask=1:delay=1": 1,
+            "older=3:younger=1:mask=0:delay=0": 1,
+            "older=3:younger=1:mask=0:delay=1": 1,
+            "older=3:younger=1:mask=1:delay=0": 1,
+            "older=3:younger=1:mask=1:delay=1": 1,
+            "older=3:younger=2:mask=0:delay=0": 1,
+            "older=3:younger=2:mask=0:delay=1": 1,
+            "older=3:younger=2:mask=1:delay=0": 1,
+            "older=3:younger=2:mask=1:delay=1": 1,
+            "older=3:younger=3:mask=0:delay=0": 1,
+            "older=3:younger=3:mask=0:delay=1": 1,
+            "older=3:younger=3:mask=1:delay=0": 1,
+            "older=3:younger=3:mask=1:delay=1": 1,
+            "older=3:younger=4:mask=0:delay=0": 1,
+            "older=3:younger=4:mask=0:delay=1": 1,
+            "older=3:younger=4:mask=1:delay=0": 1,
+            "older=3:younger=4:mask=1:delay=1": 1,
+            "older=4:younger=0:mask=0:delay=0": 1,
+            "older=4:younger=0:mask=0:delay=1": 1,
+            "older=4:younger=0:mask=1:delay=0": 1,
+            "older=4:younger=0:mask=1:delay=1": 1,
+            "older=4:younger=1:mask=0:delay=0": 1,
+            "older=4:younger=1:mask=0:delay=1": 1,
+            "older=4:younger=1:mask=1:delay=0": 1,
+            "older=4:younger=1:mask=1:delay=1": 1,
+            "older=4:younger=2:mask=0:delay=0": 1,
+            "older=4:younger=2:mask=0:delay=1": 1,
+            "older=4:younger=2:mask=1:delay=0": 1,
+            "older=4:younger=2:mask=1:delay=1": 1,
+            "older=4:younger=3:mask=0:delay=0": 1,
+            "older=4:younger=3:mask=0:delay=1": 1,
+            "older=4:younger=3:mask=1:delay=0": 1,
+            "older=4:younger=3:mask=1:delay=1": 1,
+            "older=4:younger=4:mask=0:delay=0": 1,
+            "older=4:younger=4:mask=0:delay=1": 1,
+            "older=4:younger=4:mask=1:delay=0": 1,
+            "older=4:younger=4:mask=1:delay=1": 1
+          },
+          "CPU07-V012": {
+            "boundary=0:layout=0:after=0": 1,
+            "boundary=0:layout=0:after=1": 1,
+            "boundary=0:layout=1:after=0": 1,
+            "boundary=0:layout=1:after=1": 1,
+            "boundary=1:layout=0:after=0": 1,
+            "boundary=1:layout=0:after=1": 1,
+            "boundary=1:layout=1:after=0": 1,
+            "boundary=1:layout=1:after=1": 1,
+            "paired=0:edge=0": 1,
+            "paired=0:edge=1": 1,
+            "paired=1:edge=0": 1,
+            "paired=1:edge=1": 1,
+            "response=0:layout=0:presented=0": 1,
+            "response=0:layout=0:presented=1": 1,
+            "response=0:layout=1:presented=0": 1,
+            "response=0:layout=1:presented=1": 1,
+            "response=1:layout=0:presented=0": 1,
+            "response=1:layout=0:presented=1": 1,
+            "response=1:layout=1:presented=0": 1,
+            "response=1:layout=1:presented=1": 1,
+            "response=2:layout=0:presented=0": 1,
+            "response=2:layout=0:presented=1": 1,
+            "response=2:layout=1:presented=0": 1,
+            "response=2:layout=1:presented=1": 1
+          }
+        },
+        "paired_reset_witnesses": [
+          [
+            "0",
+            "0",
+            "3",
+            "0",
+            "3",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "3",
+            "0",
+            "3",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "3",
+            "0",
+            "3",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "3",
+            "0",
+            "3",
+            "1",
+            "0",
+            "0"
+          ]
+        ],
+        "reset_witnesses": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "3",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "3",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            "0",
+            "0",
+            "3",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            "0",
+            "1",
+            "3",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            "1",
+            "1",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0"
+          ]
+        ],
+        "serial_witnesses": [
+          [
+            "older=0:younger=0:mask=0:delay=0",
+            "2",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=0:younger=0:mask=0:delay=1",
+            "2",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=0:younger=0:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=0:younger=0:mask=1:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=0:younger=1:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=0:younger=1:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=0:younger=1:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=0:younger=1:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=0:younger=2:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=0:younger=2:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=0:younger=2:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=0:younger=2:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=0:younger=3:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=0:younger=3:mask=0:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=0:younger=3:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=0:younger=3:mask=1:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=0:younger=4:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=0:younger=4:mask=0:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=0:younger=4:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=0:younger=4:mask=1:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=1:younger=0:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=1:younger=0:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=1:younger=0:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=1:younger=0:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=1:younger=1:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=1:younger=1:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=1:younger=1:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=1:younger=1:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=1:younger=2:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=1:younger=2:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=1:younger=2:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=1:younger=2:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=1:younger=3:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=1:younger=3:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=1:younger=3:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=1:younger=3:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=1:younger=4:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=1:younger=4:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=1:younger=4:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=1:younger=4:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=2:younger=0:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=2:younger=0:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=2:younger=0:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=2:younger=0:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=2:younger=1:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=2:younger=1:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=2:younger=1:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=2:younger=1:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=2:younger=2:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=2:younger=2:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=2:younger=2:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=2:younger=2:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=2:younger=3:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=2:younger=3:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=2:younger=3:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=2:younger=3:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=2:younger=4:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=2:younger=4:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=2:younger=4:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=2:younger=4:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=3:younger=0:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=3:younger=0:mask=0:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=3:younger=0:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=3:younger=0:mask=1:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=3:younger=1:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=3:younger=1:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=3:younger=1:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=3:younger=1:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=3:younger=2:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=3:younger=2:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=3:younger=2:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=3:younger=2:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=3:younger=3:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=3:younger=3:mask=0:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=3:younger=3:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=3:younger=3:mask=1:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=3:younger=4:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=3:younger=4:mask=0:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=3:younger=4:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=3:younger=4:mask=1:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=4:younger=0:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=4:younger=0:mask=0:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=4:younger=0:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=4:younger=0:mask=1:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=4:younger=1:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=4:younger=1:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=4:younger=1:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=4:younger=1:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=4:younger=2:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=4:younger=2:mask=0:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=4:younger=2:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=4:younger=2:mask=1:delay=1",
+            "1",
+            "3",
+            "140",
+            "0"
+          ],
+          [
+            "older=4:younger=3:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=4:younger=3:mask=0:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=4:younger=3:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=4:younger=3:mask=1:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=4:younger=4:mask=0:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=4:younger=4:mask=0:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ],
+          [
+            "older=4:younger=4:mask=1:delay=0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "older=4:younger=4:mask=1:delay=1",
+            "1",
+            "3",
+            "112",
+            "0"
+          ]
+        ],
+        "summary": {
+          "bus": 2642,
+          "cells": 304,
+          "checks": 5228,
+          "data": 730,
+          "events": 2830,
+          "fetch": 3220,
+          "holds": 654,
+          "resets": 24
+        }
+      }
+    },
+    {
+      "args": [
+        "+MUTATE=retire"
+      ],
+      "build_fingerprint": "1ee31bbcb066ab2d743de4ae77b3074673f469c29b1640b0ad1c35cbd24b86e1",
+      "command": [
+        "build/cpu07/backlog4/core/sim",
+        "+MUTATE=retire"
+      ],
+      "command_sha256": "d1809a32413130260ea878f08cc3537e120183eb2ef3eb0eb6189be437bc88dc",
+      "exit_code": 1,
+      "expected_failure": "CPU05_DIFF",
+      "log": {
+        "path": "cores/cpu07/verification/backlog4/core/oracle-negative.log.gz",
+        "sha256": "420f592a34b91c4763bc9b05dd842a42041ef5d6b21261d2b97e7ae0b56ee014"
+      },
+      "name": "oracle-negative"
+    }
+  ],
+  "schema_version": 1
+}

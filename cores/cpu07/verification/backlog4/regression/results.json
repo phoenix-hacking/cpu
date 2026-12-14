@@ -1,0 +1,1182 @@
+{
+  "builds": {
+    "fast": {
+      "binary_sha256": "eb4ed95415dc42ffaf67555620a6097ce01ffca555e15656b71127334019b148",
+      "generate_command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--cc",
+        "--exe",
+        "--main",
+        "--timing",
+        "--assert",
+        "--output-split-cfuncs",
+        "500",
+        "--output-groups",
+        "16",
+        "-Wall",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-PINCONNECTEMPTY",
+        "cores/cpu07/rtl/cpu05_pkg.sv",
+        "cores/cpu07/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu07/rtl/cpu05_fp_execute.sv",
+        "cores/cpu07/rtl/rv64c_decode.sv",
+        "cores/cpu07/rtl/rv64_execute.sv",
+        "cores/cpu07/rtl/cpu05_pmp.sv",
+        "cores/cpu07/rtl/cpu05_csr.sv",
+        "cores/cpu07/rtl/cpu05_mmu.sv",
+        "cores/cpu07/rtl/cpu05_engine.sv",
+        "cores/cpu07/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu06_pkg.sv",
+        "cores/cpu07/rtl/cpu06_l1.sv",
+        "cores/cpu07/rtl/cpu06_fabric.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_pairing.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu07/rtl/cpu07_core.sv",
+        "cores/cpu07/rtl/cpu07_soc.sv",
+        "cores/cpu07/tb/cpu07_integer_ref_pkg.sv",
+        "cores/cpu07/verification/uvm/cpu07_uvm_if.sv",
+        "cores/cpu07/tb/cpu07_tb.sv",
+        "--top-module",
+        "cpu07_tb",
+        "--Mdir",
+        "build/cpu07/backlog4-regression/fast",
+        "-o",
+        "sim"
+      ],
+      "generate_log": "cores/cpu07/verification/backlog4/regression/fast-generate.log.gz",
+      "generate_log_sha256": "e9a301f493a002463a97a72f9784fd7008af85bfe1cd429dc2e6c2e366b2e1d9",
+      "link_command": [
+        "make",
+        "-C",
+        "build/cpu07/backlog4-regression/fast",
+        "-f",
+        "Vcpu07_tb.mk",
+        "-j",
+        "1",
+        "OPT_FAST=-O0",
+        "OPT_SLOW=-O0",
+        "CXXFLAGS=-std=c++20"
+      ],
+      "link_log": "cores/cpu07/verification/backlog4/regression/fast-link.log.gz",
+      "link_log_sha256": "ea7b9a9e106c2ccb26f2afbb57421449a88d8c8ac23fb5ed96d9e093f498ba3d",
+      "source_fingerprint": "26824e9876ccade182b9d006a318e2fb88da0a20127aec756ff0b13ebee3d8af",
+      "source_hashes": {
+        "cores/cpu07/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+        "cores/cpu07/rtl/cpu05_engine.sv": "a5b95379d6cb5166f6bf73193f4caf7f92b6db5dda00baed3f073ba90f18c008",
+        "cores/cpu07/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+        "cores/cpu07/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+        "cores/cpu07/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+        "cores/cpu07/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+        "cores/cpu07/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu07/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+        "cores/cpu07/rtl/cpu06_fabric.sv": "2155c0f2bef82f0e7b5fd92a548b4ab2e301f471009a32648d2ca87df3b60feb",
+        "cores/cpu07/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+        "cores/cpu07/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+        "cores/cpu07/rtl/cpu07_core.sv": "8fd2f98824f9eac5b0ba8ee7d4644d190fd908aa462b25246223fa04f169f989",
+        "cores/cpu07/rtl/cpu07_pairing.sv": "1085959e74bf2f18f3b33a4150e6b0b60e1ebf0370f4ddf09c40c58595c00b30",
+        "cores/cpu07/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+        "cores/cpu07/rtl/cpu07_predictor.sv": "3a7a4a092126e52d1e018ccab28673eba40bbd529eaab2509520f36c5392d2c2",
+        "cores/cpu07/rtl/cpu07_soc.sv": "bb918c5531d3291e3cf1b7821f83ce9cc5fd82f1072b782152bfe8c59d33cfe8",
+        "cores/cpu07/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+        "cores/cpu07/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+        "cores/cpu07/tb/cpu07_integer_ref_pkg.sv": "da5fa017c8edbc269a2db2e42c2d1f339a9f961b8bdeec2b44b981edd542a2ea",
+        "cores/cpu07/tb/cpu07_tb.sv": "dd8a1b295751d493fdf641ce89284009d29f128627b908147d82b7de0c8100cb",
+        "cores/cpu07/verification/sources.json": "54ee72cddbde11654a7a732fe65d6094133a65558467a7bd6bfd14d9ad67d348",
+        "cores/cpu07/verification/uvm/cpu07_uvm_if.sv": "2bc530af9808b5775d5881e0120822e3190256265d3b1c07485c74694b6c982d",
+        "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+        "tools/cpu07-10-backlog4-regression.py": "8bc37ef9f1646426b0c84ff3e7900c5e1b26459e44f12521cdb0c0e4b2627058",
+        "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+      },
+      "tool": {
+        "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+        "version": "Verilator 5.054 2026-11-01 rev v5.054"
+      },
+      "uvm_source_hashes": {}
+    },
+    "inherited": {
+      "binary_sha256": "6d6bf680f0fdbda6152d825743c35069dd8607c0557e9d4caa08bb9a351c5807",
+      "generate_command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--cc",
+        "--exe",
+        "--main",
+        "--timing",
+        "--assert",
+        "--output-split-cfuncs",
+        "500",
+        "--output-groups",
+        "16",
+        "-Wall",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-PINCONNECTEMPTY",
+        "cores/cpu07/rtl/cpu05_pkg.sv",
+        "cores/cpu07/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu07/rtl/cpu05_fp_execute.sv",
+        "cores/cpu07/rtl/rv64c_decode.sv",
+        "cores/cpu07/rtl/rv64_execute.sv",
+        "cores/cpu07/rtl/cpu05_pmp.sv",
+        "cores/cpu07/rtl/cpu05_csr.sv",
+        "cores/cpu07/rtl/cpu05_mmu.sv",
+        "cores/cpu07/rtl/cpu05_engine.sv",
+        "cores/cpu07/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu06_pkg.sv",
+        "cores/cpu07/rtl/cpu06_l1.sv",
+        "cores/cpu07/rtl/cpu06_fabric.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_pairing.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu07/rtl/cpu07_core.sv",
+        "cores/cpu07/rtl/cpu07_soc.sv",
+        "cores/cpu07/tb/cpu05_ref_pkg.sv",
+        "cores/cpu07/tb/cpu05_program_pkg.sv",
+        "cores/cpu07/tb/cpu07_inherited_tb.sv",
+        "--top-module",
+        "cpu07_inherited_tb",
+        "--Mdir",
+        "build/cpu07/backlog4-regression/inherited",
+        "-o",
+        "sim"
+      ],
+      "generate_log": "cores/cpu07/verification/backlog4/regression/inherited-generate.log.gz",
+      "generate_log_sha256": "11d4c2e4aab47744c9fa9e8af2dec18f667a8bf04250ef0a010821505b4b24ef",
+      "link_command": [
+        "make",
+        "-C",
+        "build/cpu07/backlog4-regression/inherited",
+        "-f",
+        "Vcpu07_inherited_tb.mk",
+        "-j",
+        "1",
+        "OPT_FAST=-O0",
+        "OPT_SLOW=-O0",
+        "CXXFLAGS=-std=c++20"
+      ],
+      "link_log": "cores/cpu07/verification/backlog4/regression/inherited-link.log.gz",
+      "link_log_sha256": "96f99d8ba457b69c62daf356e010eb7f8e28a1eca96d443ca1214ce20489447f",
+      "source_fingerprint": "57728dc61129587266986aac1be8f70670df214fe1060af4ea450868acf3b47d",
+      "source_hashes": {
+        "cores/cpu07/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+        "cores/cpu07/rtl/cpu05_engine.sv": "a5b95379d6cb5166f6bf73193f4caf7f92b6db5dda00baed3f073ba90f18c008",
+        "cores/cpu07/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+        "cores/cpu07/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+        "cores/cpu07/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+        "cores/cpu07/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+        "cores/cpu07/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu07/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+        "cores/cpu07/rtl/cpu06_fabric.sv": "2155c0f2bef82f0e7b5fd92a548b4ab2e301f471009a32648d2ca87df3b60feb",
+        "cores/cpu07/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+        "cores/cpu07/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+        "cores/cpu07/rtl/cpu07_core.sv": "8fd2f98824f9eac5b0ba8ee7d4644d190fd908aa462b25246223fa04f169f989",
+        "cores/cpu07/rtl/cpu07_pairing.sv": "1085959e74bf2f18f3b33a4150e6b0b60e1ebf0370f4ddf09c40c58595c00b30",
+        "cores/cpu07/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+        "cores/cpu07/rtl/cpu07_predictor.sv": "3a7a4a092126e52d1e018ccab28673eba40bbd529eaab2509520f36c5392d2c2",
+        "cores/cpu07/rtl/cpu07_soc.sv": "bb918c5531d3291e3cf1b7821f83ce9cc5fd82f1072b782152bfe8c59d33cfe8",
+        "cores/cpu07/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+        "cores/cpu07/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+        "cores/cpu07/tb/cpu05_program_pkg.sv": "d9c72601e4774c0a78dbc6005ec6412064bed6db58cb2f10dafa7042bd3e53a7",
+        "cores/cpu07/tb/cpu05_ref_pkg.sv": "5130ed0495551e3202659b4ba580fb1cf402e623bcc7b08a8ff0cb9543f06e36",
+        "cores/cpu07/tb/cpu07_inherited_tb.sv": "665edf00722af8f2bdab342a3081d7e4419885a1d503df575bf2af56fd67c888",
+        "cores/cpu07/verification/generate-fp-vectors.py": "ae80ef81050117e8d1f05ab0238ea3bef8a4f7de25a735a4d895902f66a63977",
+        "cores/cpu07/verification/sources.json": "54ee72cddbde11654a7a732fe65d6094133a65558467a7bd6bfd14d9ad67d348",
+        "cores/cpu07/verification/vectors/fp/SOFTFLOAT-LICENSE.txt": "145ea96b4a4a04a1a7738d2a2bf9e830f861971e69606187b018d9e8fc0b95c7",
+        "cores/cpu07/verification/vectors/fp/TESTFLOAT-LICENSE.txt": "862c7f1238c07addea5e7af00ae4a9b6e59150029091c4261c896bcdce02a059",
+        "cores/cpu07/verification/vectors/fp/f32_add.hex": "63dab1e461a1b2f51120c68a8b6e62f0203525248d2cddac7ef15e4df282979d",
+        "cores/cpu07/verification/vectors/fp/f32_div.hex": "0c8a1f0ee86d121fd06351912c370775925944959fb0d55d1fcefa4ea86a84ec",
+        "cores/cpu07/verification/vectors/fp/f32_eq.hex": "f2d96161191515da3a4ec02c162854d4ef93894cb9e3e72aabe6d87faa79bd67",
+        "cores/cpu07/verification/vectors/fp/f32_le.hex": "8d6f47380fc0eb5531924a9d6d4396738b389a996975dd4062c86b150763cf63",
+        "cores/cpu07/verification/vectors/fp/f32_lt.hex": "e18afe4e32f2e3e0c3e6851f7955f99ecdf6be9c28856681c6454e907d7ff80a",
+        "cores/cpu07/verification/vectors/fp/f32_mul.hex": "1e5e254e9220a58a41746630857481dec33b3157dbc5e45624f33c0e114255bb",
+        "cores/cpu07/verification/vectors/fp/f32_mulAdd.hex": "2042da8490d310991bef901700096da2c0132bd7de3fb1e4c18c448cc325e661",
+        "cores/cpu07/verification/vectors/fp/f32_sqrt.hex": "0c458001f5f4b65053817483f5799e7de04e34429823a0ce4c5f4fba13b29098",
+        "cores/cpu07/verification/vectors/fp/f32_sub.hex": "8871b2bb859df522a2b8e170a36092d7fc112102a383f4000847824c822f2933",
+        "cores/cpu07/verification/vectors/fp/f32_to_f64.hex": "f924100e2e9fed14d1eb47d8fe2503ae20b5669d6fc8e8943912b7e3c076542d",
+        "cores/cpu07/verification/vectors/fp/f32_to_i32.hex": "d4d79e10b967f16e4cc34a6128fde01ded6fa1af4c602509097ac2285a7c8633",
+        "cores/cpu07/verification/vectors/fp/f32_to_i64.hex": "58cea4ec3b5bfb4b25722340a94bd11e0a19c4c3ed8cdcfcd373ceae84027e8f",
+        "cores/cpu07/verification/vectors/fp/f32_to_ui32.hex": "e4d0e00379756cb23b8f39a98ff47158514a287a50bb8d786f596d2a19e42d95",
+        "cores/cpu07/verification/vectors/fp/f32_to_ui64.hex": "04705f4c2aebd28e863851fd54ff5ee450fe0a6b979aae25ca43e4623db0d3e3",
+        "cores/cpu07/verification/vectors/fp/f64_add.hex": "f081627d164ce0a60602f2410f8d7896ea69561d5a0f52e7240187159042ff06",
+        "cores/cpu07/verification/vectors/fp/f64_div.hex": "aa6f6b71e4ed08d4f107b40d5316091248cbfe2fd9ee9d5010c2496683f5e689",
+        "cores/cpu07/verification/vectors/fp/f64_eq.hex": "acc475f21df278e9bcda99b212b61bbb8a2ae59df923db1a87efb4ade5021e6b",
+        "cores/cpu07/verification/vectors/fp/f64_le.hex": "8e2c3d8c8a029c375d975d4592b4d45367e3e790fb3c5daf0d4fc990275376bd",
+        "cores/cpu07/verification/vectors/fp/f64_lt.hex": "2de630e96274f43481faea928b36f3b646a71e019621d4719b45f3b25b13697c",
+        "cores/cpu07/verification/vectors/fp/f64_mul.hex": "6e011f494166a618e9c295b3e04f2338c27333476187d56216db9cb0042e44fb",
+        "cores/cpu07/verification/vectors/fp/f64_mulAdd.hex": "128987d293d24d1ef4538a6cf6be280bfca6c885388f3f5787df60a3b006d574",
+        "cores/cpu07/verification/vectors/fp/f64_sqrt.hex": "a2e0158b4744791c47aade42425e63eb031b0b11c0a415a3849c3b823712e0ae",
+        "cores/cpu07/verification/vectors/fp/f64_sub.hex": "859b4132cc6b73466ff7a2bd737efac7a444172db2c8e5b9db53e8d23c8fb1e7",
+        "cores/cpu07/verification/vectors/fp/f64_to_f32.hex": "338b43dd2537ca938a38dff507d087315e46f7f26a5ec52d7fab922b7578dadb",
+        "cores/cpu07/verification/vectors/fp/f64_to_i32.hex": "6212a329aba98693a7ee6ea6d79cc72831aada1d451ee36befc8a24dbfaa0a82",
+        "cores/cpu07/verification/vectors/fp/f64_to_i64.hex": "a0493f6472088ce9da16ad7d52c3ef9ea2af03c03228fb673bee2f01adb26db2",
+        "cores/cpu07/verification/vectors/fp/f64_to_ui32.hex": "bf72b04ed3ffa4f99f75c61d4de242eb83ad5182abd88fa1b4960d2211e33584",
+        "cores/cpu07/verification/vectors/fp/f64_to_ui64.hex": "b07d7be0a3d74390e22fa3db66e1803723b6267b874067cbc5beb34e64d0a76d",
+        "cores/cpu07/verification/vectors/fp/i32_to_f32.hex": "4c7034a21efd64320b38bb7dbd2806046c26b89120bb2493690f9e09ca9437b6",
+        "cores/cpu07/verification/vectors/fp/i32_to_f64.hex": "ac44c278a34014eb12640096558df93014a5aee2be92e594906fec581b3c1982",
+        "cores/cpu07/verification/vectors/fp/i64_to_f32.hex": "c93b12accf6b491fe34d4afbe9bcb72e0df035f518e4245d53f365400e930772",
+        "cores/cpu07/verification/vectors/fp/i64_to_f64.hex": "ada946e61295b2ce8ac0ec1187ef3e0adfd9e1d2dd7f104efc233320e97cb665",
+        "cores/cpu07/verification/vectors/fp/index.txt": "04cffb335f087ec1b92300e5555ddd2cf5b98ee496b823ef20e999e63209c899",
+        "cores/cpu07/verification/vectors/fp/manifest.json": "69a8ee8befbbfb59c9d27f562dceaae5b92371f08ec95230563e4757addbaefe",
+        "cores/cpu07/verification/vectors/fp/ui32_to_f32.hex": "bcffbcf422684d03fdcc7824327c29965f62ea7f83ac359e73650cfade4a2883",
+        "cores/cpu07/verification/vectors/fp/ui32_to_f64.hex": "eae76e30cf4df90cd0e18d470a44a054a052c5eb4f1b698ccea328891bf4e06e",
+        "cores/cpu07/verification/vectors/fp/ui64_to_f32.hex": "806a7e10c393b864ed62a3e42557875d1067561b368960f1021e8ba16dc34c93",
+        "cores/cpu07/verification/vectors/fp/ui64_to_f64.hex": "cc3798db8b98afa4a43bcee0bea5965366eb59736a7b89fcda5f213534a8c0d7",
+        "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+        "tools/cpu07-10-backlog4-regression.py": "8bc37ef9f1646426b0c84ff3e7900c5e1b26459e44f12521cdb0c0e4b2627058",
+        "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+      },
+      "tool": {
+        "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+        "version": "Verilator 5.054 2026-11-01 rev v5.054"
+      },
+      "uvm_source_hashes": {}
+    },
+    "smp": {
+      "binary_sha256": "0734c9dee623dfcf6044fa50e537715227f6373d487a09cbc846d73fbbfa9348",
+      "generate_command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--cc",
+        "--exe",
+        "--main",
+        "--timing",
+        "--assert",
+        "--output-split-cfuncs",
+        "500",
+        "--output-groups",
+        "16",
+        "-Wall",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-PINCONNECTEMPTY",
+        "cores/cpu07/rtl/cpu05_pkg.sv",
+        "cores/cpu07/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu07/rtl/cpu05_fp_execute.sv",
+        "cores/cpu07/rtl/rv64c_decode.sv",
+        "cores/cpu07/rtl/rv64_execute.sv",
+        "cores/cpu07/rtl/cpu05_pmp.sv",
+        "cores/cpu07/rtl/cpu05_csr.sv",
+        "cores/cpu07/rtl/cpu05_mmu.sv",
+        "cores/cpu07/rtl/cpu05_engine.sv",
+        "cores/cpu07/rtl/cpu05_l2.sv",
+        "cores/cpu07/rtl/cpu06_pkg.sv",
+        "cores/cpu07/rtl/cpu06_l1.sv",
+        "cores/cpu07/rtl/cpu06_fabric.sv",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_pairing.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu07/rtl/cpu07_core.sv",
+        "cores/cpu07/rtl/cpu07_soc.sv",
+        "cores/cpu07/tb/cpu05_ref_pkg.sv",
+        "cores/cpu07/tb/cpu06_program_pkg.sv",
+        "cores/cpu07/tb/cpu06_ref_pkg.sv",
+        "cores/cpu07/tb/cpu07_smp_inherited_tb.sv",
+        "--top-module",
+        "cpu07_smp_inherited_tb",
+        "--Mdir",
+        "build/cpu07/backlog4-regression/smp",
+        "-o",
+        "sim"
+      ],
+      "generate_log": "cores/cpu07/verification/backlog4/regression/smp-generate.log.gz",
+      "generate_log_sha256": "add4569ea0bf0e9bdb93440447f65b2d66a9f7a69aafd4b38b70a869ebfbc5ce",
+      "link_command": [
+        "make",
+        "-C",
+        "build/cpu07/backlog4-regression/smp",
+        "-f",
+        "Vcpu07_smp_inherited_tb.mk",
+        "-j",
+        "1",
+        "OPT_FAST=-O0",
+        "OPT_SLOW=-O0",
+        "CXXFLAGS=-std=c++20"
+      ],
+      "link_log": "cores/cpu07/verification/backlog4/regression/smp-link.log.gz",
+      "link_log_sha256": "bb3683099075918f691d7b44b9a037c4dc4eefa17c54ebe9cf54308c03053eb7",
+      "source_fingerprint": "eb5487426620da9538f9c45a9efadb14857e67c3d756871b53bcd44a074a33a1",
+      "source_hashes": {
+        "cores/cpu07/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+        "cores/cpu07/rtl/cpu05_engine.sv": "a5b95379d6cb5166f6bf73193f4caf7f92b6db5dda00baed3f073ba90f18c008",
+        "cores/cpu07/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+        "cores/cpu07/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+        "cores/cpu07/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+        "cores/cpu07/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+        "cores/cpu07/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu07/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+        "cores/cpu07/rtl/cpu06_fabric.sv": "2155c0f2bef82f0e7b5fd92a548b4ab2e301f471009a32648d2ca87df3b60feb",
+        "cores/cpu07/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+        "cores/cpu07/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+        "cores/cpu07/rtl/cpu07_core.sv": "8fd2f98824f9eac5b0ba8ee7d4644d190fd908aa462b25246223fa04f169f989",
+        "cores/cpu07/rtl/cpu07_pairing.sv": "1085959e74bf2f18f3b33a4150e6b0b60e1ebf0370f4ddf09c40c58595c00b30",
+        "cores/cpu07/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+        "cores/cpu07/rtl/cpu07_predictor.sv": "3a7a4a092126e52d1e018ccab28673eba40bbd529eaab2509520f36c5392d2c2",
+        "cores/cpu07/rtl/cpu07_soc.sv": "bb918c5531d3291e3cf1b7821f83ce9cc5fd82f1072b782152bfe8c59d33cfe8",
+        "cores/cpu07/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+        "cores/cpu07/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+        "cores/cpu07/tb/cpu05_ref_pkg.sv": "5130ed0495551e3202659b4ba580fb1cf402e623bcc7b08a8ff0cb9543f06e36",
+        "cores/cpu07/tb/cpu06_program_pkg.sv": "ebf4e0e4eb8519103bcfa0e35ffcbc077f737688377df3cba68372ef4fd5c875",
+        "cores/cpu07/tb/cpu06_ref_pkg.sv": "71962944476c8aaa597b9d2f89d6b78014c9205e561ba5582441d293c272a1fe",
+        "cores/cpu07/tb/cpu07_smp_inherited_tb.sv": "86208f6fe6ea6a55510603410a5e54da7232dba93c63dc58dbfb15b4f45b7bf2",
+        "cores/cpu07/verification/generate-fp-vectors.py": "ae80ef81050117e8d1f05ab0238ea3bef8a4f7de25a735a4d895902f66a63977",
+        "cores/cpu07/verification/sources.json": "54ee72cddbde11654a7a732fe65d6094133a65558467a7bd6bfd14d9ad67d348",
+        "cores/cpu07/verification/vectors/fp/SOFTFLOAT-LICENSE.txt": "145ea96b4a4a04a1a7738d2a2bf9e830f861971e69606187b018d9e8fc0b95c7",
+        "cores/cpu07/verification/vectors/fp/TESTFLOAT-LICENSE.txt": "862c7f1238c07addea5e7af00ae4a9b6e59150029091c4261c896bcdce02a059",
+        "cores/cpu07/verification/vectors/fp/f32_add.hex": "63dab1e461a1b2f51120c68a8b6e62f0203525248d2cddac7ef15e4df282979d",
+        "cores/cpu07/verification/vectors/fp/f32_div.hex": "0c8a1f0ee86d121fd06351912c370775925944959fb0d55d1fcefa4ea86a84ec",
+        "cores/cpu07/verification/vectors/fp/f32_eq.hex": "f2d96161191515da3a4ec02c162854d4ef93894cb9e3e72aabe6d87faa79bd67",
+        "cores/cpu07/verification/vectors/fp/f32_le.hex": "8d6f47380fc0eb5531924a9d6d4396738b389a996975dd4062c86b150763cf63",
+        "cores/cpu07/verification/vectors/fp/f32_lt.hex": "e18afe4e32f2e3e0c3e6851f7955f99ecdf6be9c28856681c6454e907d7ff80a",
+        "cores/cpu07/verification/vectors/fp/f32_mul.hex": "1e5e254e9220a58a41746630857481dec33b3157dbc5e45624f33c0e114255bb",
+        "cores/cpu07/verification/vectors/fp/f32_mulAdd.hex": "2042da8490d310991bef901700096da2c0132bd7de3fb1e4c18c448cc325e661",
+        "cores/cpu07/verification/vectors/fp/f32_sqrt.hex": "0c458001f5f4b65053817483f5799e7de04e34429823a0ce4c5f4fba13b29098",
+        "cores/cpu07/verification/vectors/fp/f32_sub.hex": "8871b2bb859df522a2b8e170a36092d7fc112102a383f4000847824c822f2933",
+        "cores/cpu07/verification/vectors/fp/f32_to_f64.hex": "f924100e2e9fed14d1eb47d8fe2503ae20b5669d6fc8e8943912b7e3c076542d",
+        "cores/cpu07/verification/vectors/fp/f32_to_i32.hex": "d4d79e10b967f16e4cc34a6128fde01ded6fa1af4c602509097ac2285a7c8633",
+        "cores/cpu07/verification/vectors/fp/f32_to_i64.hex": "58cea4ec3b5bfb4b25722340a94bd11e0a19c4c3ed8cdcfcd373ceae84027e8f",
+        "cores/cpu07/verification/vectors/fp/f32_to_ui32.hex": "e4d0e00379756cb23b8f39a98ff47158514a287a50bb8d786f596d2a19e42d95",
+        "cores/cpu07/verification/vectors/fp/f32_to_ui64.hex": "04705f4c2aebd28e863851fd54ff5ee450fe0a6b979aae25ca43e4623db0d3e3",
+        "cores/cpu07/verification/vectors/fp/f64_add.hex": "f081627d164ce0a60602f2410f8d7896ea69561d5a0f52e7240187159042ff06",
+        "cores/cpu07/verification/vectors/fp/f64_div.hex": "aa6f6b71e4ed08d4f107b40d5316091248cbfe2fd9ee9d5010c2496683f5e689",
+        "cores/cpu07/verification/vectors/fp/f64_eq.hex": "acc475f21df278e9bcda99b212b61bbb8a2ae59df923db1a87efb4ade5021e6b",
+        "cores/cpu07/verification/vectors/fp/f64_le.hex": "8e2c3d8c8a029c375d975d4592b4d45367e3e790fb3c5daf0d4fc990275376bd",
+        "cores/cpu07/verification/vectors/fp/f64_lt.hex": "2de630e96274f43481faea928b36f3b646a71e019621d4719b45f3b25b13697c",
+        "cores/cpu07/verification/vectors/fp/f64_mul.hex": "6e011f494166a618e9c295b3e04f2338c27333476187d56216db9cb0042e44fb",
+        "cores/cpu07/verification/vectors/fp/f64_mulAdd.hex": "128987d293d24d1ef4538a6cf6be280bfca6c885388f3f5787df60a3b006d574",
+        "cores/cpu07/verification/vectors/fp/f64_sqrt.hex": "a2e0158b4744791c47aade42425e63eb031b0b11c0a415a3849c3b823712e0ae",
+        "cores/cpu07/verification/vectors/fp/f64_sub.hex": "859b4132cc6b73466ff7a2bd737efac7a444172db2c8e5b9db53e8d23c8fb1e7",
+        "cores/cpu07/verification/vectors/fp/f64_to_f32.hex": "338b43dd2537ca938a38dff507d087315e46f7f26a5ec52d7fab922b7578dadb",
+        "cores/cpu07/verification/vectors/fp/f64_to_i32.hex": "6212a329aba98693a7ee6ea6d79cc72831aada1d451ee36befc8a24dbfaa0a82",
+        "cores/cpu07/verification/vectors/fp/f64_to_i64.hex": "a0493f6472088ce9da16ad7d52c3ef9ea2af03c03228fb673bee2f01adb26db2",
+        "cores/cpu07/verification/vectors/fp/f64_to_ui32.hex": "bf72b04ed3ffa4f99f75c61d4de242eb83ad5182abd88fa1b4960d2211e33584",
+        "cores/cpu07/verification/vectors/fp/f64_to_ui64.hex": "b07d7be0a3d74390e22fa3db66e1803723b6267b874067cbc5beb34e64d0a76d",
+        "cores/cpu07/verification/vectors/fp/i32_to_f32.hex": "4c7034a21efd64320b38bb7dbd2806046c26b89120bb2493690f9e09ca9437b6",
+        "cores/cpu07/verification/vectors/fp/i32_to_f64.hex": "ac44c278a34014eb12640096558df93014a5aee2be92e594906fec581b3c1982",
+        "cores/cpu07/verification/vectors/fp/i64_to_f32.hex": "c93b12accf6b491fe34d4afbe9bcb72e0df035f518e4245d53f365400e930772",
+        "cores/cpu07/verification/vectors/fp/i64_to_f64.hex": "ada946e61295b2ce8ac0ec1187ef3e0adfd9e1d2dd7f104efc233320e97cb665",
+        "cores/cpu07/verification/vectors/fp/index.txt": "04cffb335f087ec1b92300e5555ddd2cf5b98ee496b823ef20e999e63209c899",
+        "cores/cpu07/verification/vectors/fp/manifest.json": "69a8ee8befbbfb59c9d27f562dceaae5b92371f08ec95230563e4757addbaefe",
+        "cores/cpu07/verification/vectors/fp/ui32_to_f32.hex": "bcffbcf422684d03fdcc7824327c29965f62ea7f83ac359e73650cfade4a2883",
+        "cores/cpu07/verification/vectors/fp/ui32_to_f64.hex": "eae76e30cf4df90cd0e18d470a44a054a052c5eb4f1b698ccea328891bf4e06e",
+        "cores/cpu07/verification/vectors/fp/ui64_to_f32.hex": "806a7e10c393b864ed62a3e42557875d1067561b368960f1021e8ba16dc34c93",
+        "cores/cpu07/verification/vectors/fp/ui64_to_f64.hex": "cc3798db8b98afa4a43bcee0bea5965366eb59736a7b89fcda5f213534a8c0d7",
+        "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+        "tools/cpu07-10-backlog4-regression.py": "8bc37ef9f1646426b0c84ff3e7900c5e1b26459e44f12521cdb0c0e4b2627058",
+        "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+      },
+      "tool": {
+        "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+        "version": "Verilator 5.054 2026-11-01 rev v5.054"
+      },
+      "uvm_source_hashes": {}
+    },
+    "unit": {
+      "binary_sha256": "ea8e9ede65135d01956913e6b20f6f61d1f474b6d1ff80752250a2f1ed69968b",
+      "generate_command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--cc",
+        "--exe",
+        "--main",
+        "--timing",
+        "--assert",
+        "--output-split-cfuncs",
+        "500",
+        "--output-groups",
+        "16",
+        "-Wall",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-PINCONNECTEMPTY",
+        "cores/cpu07/rtl/cpu07_pkg.sv",
+        "cores/cpu07/rtl/cpu07_pairing.sv",
+        "cores/cpu07/rtl/cpu07_predictor.sv",
+        "cores/cpu07/tb/cpu07_unit_tb.sv",
+        "--top-module",
+        "cpu07_unit_tb",
+        "--Mdir",
+        "build/cpu07/backlog4-regression/unit",
+        "-o",
+        "sim"
+      ],
+      "generate_log": "cores/cpu07/verification/backlog4/regression/unit-generate.log.gz",
+      "generate_log_sha256": "935f2cac0ca2ec9934d64856e162f65b352a3be78f8557086d95d48b59e8c9ca",
+      "link_command": [
+        "make",
+        "-C",
+        "build/cpu07/backlog4-regression/unit",
+        "-f",
+        "Vcpu07_unit_tb.mk",
+        "-j",
+        "1",
+        "OPT_FAST=-O0",
+        "OPT_SLOW=-O0",
+        "CXXFLAGS=-std=c++20"
+      ],
+      "link_log": "cores/cpu07/verification/backlog4/regression/unit-link.log.gz",
+      "link_log_sha256": "9e8b69c58c659010584f7030f61494bfc09adfba297c60e1ce55e23ca783abc9",
+      "source_fingerprint": "fe93c3758d2ea4281917ba0d375c8767ddebaae56cec5f1b54a7df141e20878d",
+      "source_hashes": {
+        "cores/cpu07/rtl/cpu07_pairing.sv": "1085959e74bf2f18f3b33a4150e6b0b60e1ebf0370f4ddf09c40c58595c00b30",
+        "cores/cpu07/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+        "cores/cpu07/rtl/cpu07_predictor.sv": "3a7a4a092126e52d1e018ccab28673eba40bbd529eaab2509520f36c5392d2c2",
+        "cores/cpu07/tb/cpu07_unit_tb.sv": "7b164f60262c37affd7741e66bd7ff983d3b37eeb7f2dd5b475c432bc60c8791",
+        "cores/cpu07/verification/sources.json": "54ee72cddbde11654a7a732fe65d6094133a65558467a7bd6bfd14d9ad67d348",
+        "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+        "tools/cpu07-10-backlog4-regression.py": "8bc37ef9f1646426b0c84ff3e7900c5e1b26459e44f12521cdb0c0e4b2627058",
+        "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+      },
+      "tool": {
+        "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+        "version": "Verilator 5.054 2026-11-01 rev v5.054"
+      },
+      "uvm_source_hashes": {}
+    }
+  },
+  "cpu": 7,
+  "kind": "complete-declared-regression",
+  "reused": [
+    {
+      "command": [
+        "python3",
+        "tools/cpu07-backlog-uvm.py",
+        "check"
+      ],
+      "path": "cores/cpu07/verification/backlog/uvm/results.json",
+      "sha256": "ff6f92be218476c94cf68043677e2d7262c807bc7ae726f82ab8bb64c81711c1"
+    }
+  ],
+  "runner_sha256": "8bc37ef9f1646426b0c84ff3e7900c5e1b26459e44f12521cdb0c0e4b2627058",
+  "runs": [
+    {
+      "build_fingerprint": "907b0e6c1aff01e42f87df930ac79003b2c08de20bc165733d0e9414b8e8838a",
+      "command": [
+        "build/cpu07/backlog4-regression/fast/sim",
+        "+SEED=1"
+      ],
+      "command_sha256": "53ca0ab8f36f17502dcfea42e0bc34b64ec532148880091e85af77cbfe4fa91b",
+      "contract": {
+        "args": [
+          "+SEED=1"
+        ],
+        "name": "fast-seed-1",
+        "tier": "fast"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/fast-seed-1.log.gz",
+      "log_sha256": "a1421c3d19288354e4775a5db994359b1047db074ed99688673209d2f7568cd3",
+      "values": {
+        "branches": 654,
+        "bus_checks": 5050,
+        "cases": 36,
+        "compressed": 324,
+        "events": 5820,
+        "held": 782,
+        "loads": 21,
+        "muldiv": 144,
+        "pairs": 1372,
+        "permission_checks": 77684,
+        "physical_errors": 2,
+        "predictions": 3954,
+        "recoveries": 386,
+        "seed": 1,
+        "stores": 55,
+        "straddles": 144,
+        "traps": 9
+      }
+    },
+    {
+      "build_fingerprint": "907b0e6c1aff01e42f87df930ac79003b2c08de20bc165733d0e9414b8e8838a",
+      "command": [
+        "build/cpu07/backlog4-regression/fast/sim",
+        "+SEED=42"
+      ],
+      "command_sha256": "1670dcdded9214d66c59999ec858b8c1c91f24eb7cd2c34c971652efa5bbf994",
+      "contract": {
+        "args": [
+          "+SEED=42"
+        ],
+        "name": "fast-seed-42",
+        "tier": "fast"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/fast-seed-42.log.gz",
+      "log_sha256": "5797d448f2acdc21311073b13b9c94899be0e4e82fa1cf5a2b758a84dcd64d81",
+      "values": {
+        "branches": 654,
+        "bus_checks": 5048,
+        "cases": 36,
+        "compressed": 324,
+        "events": 5820,
+        "held": 829,
+        "loads": 21,
+        "muldiv": 144,
+        "pairs": 1374,
+        "permission_checks": 77768,
+        "physical_errors": 2,
+        "predictions": 3952,
+        "recoveries": 386,
+        "seed": 42,
+        "stores": 55,
+        "straddles": 144,
+        "traps": 9
+      }
+    },
+    {
+      "build_fingerprint": "907b0e6c1aff01e42f87df930ac79003b2c08de20bc165733d0e9414b8e8838a",
+      "command": [
+        "build/cpu07/backlog4-regression/fast/sim",
+        "+SEED=1",
+        "+NO_STALLS"
+      ],
+      "command_sha256": "22a74a14a84660d16b55085793b856ed46a3998054ccfdbbe29772c0910f658a",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+NO_STALLS"
+        ],
+        "name": "fast-no-stalls",
+        "tier": "fast"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/fast-no-stalls.log.gz",
+      "log_sha256": "12ce961861c00e4411fac8de28a51b14a97b47adcff20c57b1f01b7d366207e5",
+      "values": {
+        "branches": 654,
+        "bus_checks": 5046,
+        "cases": 36,
+        "compressed": 324,
+        "events": 5820,
+        "held": 0,
+        "loads": 21,
+        "muldiv": 144,
+        "pairs": 1376,
+        "permission_checks": 68594,
+        "physical_errors": 2,
+        "predictions": 3950,
+        "recoveries": 386,
+        "seed": 1,
+        "stores": 55,
+        "straddles": 144,
+        "traps": 9
+      }
+    },
+    {
+      "build_fingerprint": "907b0e6c1aff01e42f87df930ac79003b2c08de20bc165733d0e9414b8e8838a",
+      "command": [
+        "build/cpu07/backlog4-regression/fast/sim",
+        "+SEED=20261205",
+        "+MAX_DELAY=31"
+      ],
+      "command_sha256": "67673b2680c5d6160210e8a7ab6e42d86a91d4a53090c9be27e09e6df16a83ea",
+      "contract": {
+        "args": [
+          "+SEED=20261205",
+          "+MAX_DELAY=31"
+        ],
+        "name": "fast-long-delay",
+        "tier": "fast"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/fast-long-delay.log.gz",
+      "log_sha256": "7d93f43ddc5ea7b599dd3753871e7ff6120c1b9976bc258953183c90c95b8ee7",
+      "values": {
+        "branches": 654,
+        "bus_checks": 5044,
+        "cases": 36,
+        "compressed": 324,
+        "events": 5820,
+        "held": 789,
+        "loads": 21,
+        "muldiv": 144,
+        "pairs": 1378,
+        "permission_checks": 106677,
+        "physical_errors": 2,
+        "predictions": 3948,
+        "recoveries": 386,
+        "seed": 20261205,
+        "stores": 55,
+        "straddles": 144,
+        "traps": 9
+      }
+    },
+    {
+      "build_fingerprint": "5eae7fe212eef298e6fe9c91c50801290d120608dfecb5c380c0a09b9f0d0b5b",
+      "command": [
+        "build/cpu07/backlog4-regression/unit/sim"
+      ],
+      "command_sha256": "761c0d7b7521d30486bd3ca07f9bf78c8daf7b02ef59e49e064dcbc413100ba7",
+      "contract": {
+        "args": [],
+        "name": "unit",
+        "tier": "unit"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/unit.log.gz",
+      "log_sha256": "16cbc87eb409a05488e7c78ca66dc6a88c116794f21dadc3faeaca05ef534313",
+      "values": {
+        "bimodal_cross_cells": 1152,
+        "cancellations": 770,
+        "hint_checks": 48,
+        "history_cross_cells": 576,
+        "lookups": 14994,
+        "pairing_checks": 381452,
+        "pairing_cross_cells": 262144,
+        "predictor_checks": 92771,
+        "resets": 1730,
+        "resolutions": 14607,
+        "stale": 388
+      }
+    },
+    {
+      "build_fingerprint": "1ea3490b7ccda40ebd5c600e51017cfa101ee11766eca831701a2faba73cc5c1",
+      "command": [
+        "build/cpu07/backlog4-regression/inherited/sim",
+        "+SEED=1",
+        "+MAX_DELAY=0"
+      ],
+      "command_sha256": "f576f5fd44317b8122acbda7fa33c59b10c11ac07615675a01b7fe7d0f05f898",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=0"
+        ],
+        "name": "inherited-seed-1-delay-0",
+        "tier": "inherited"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/inherited-seed-1-delay-0.log.gz",
+      "log_sha256": "9bce64161950349eed79e5d03fee11a061c473c16912680ab992e82789858dd2",
+      "values": {
+        "atomic_events": 88,
+        "bus_checks": 3040,
+        "case_mask": 8388607,
+        "compressed_events": 44,
+        "dual": 1,
+        "events": 3057,
+        "fault_mask": 63,
+        "final_cache_bytes": 10272,
+        "final_register_checks": 1472,
+        "fp_events": 801,
+        "gshare": 1,
+        "max_delay": 0,
+        "prediction": 1,
+        "rounding_mask": 31,
+        "seed": 1,
+        "stage": 7,
+        "tests": 23,
+        "trap_events": 23
+      }
+    },
+    {
+      "build_fingerprint": "1ea3490b7ccda40ebd5c600e51017cfa101ee11766eca831701a2faba73cc5c1",
+      "command": [
+        "build/cpu07/backlog4-regression/inherited/sim",
+        "+SEED=1",
+        "+MAX_DELAY=7"
+      ],
+      "command_sha256": "fe21b7264118aa3479fb9468fdfb2e927acf146c7e061bdca891c88a1afb5d80",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=7"
+        ],
+        "name": "inherited-seed-1-delay-7",
+        "tier": "inherited"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/inherited-seed-1-delay-7.log.gz",
+      "log_sha256": "b4ae193b7ad251447f8280a6aac9ed5efd16d5ba8fc028e0e3f21a0e31b2ea53",
+      "values": {
+        "atomic_events": 88,
+        "bus_checks": 3040,
+        "case_mask": 8388607,
+        "compressed_events": 44,
+        "dual": 1,
+        "events": 3057,
+        "fault_mask": 63,
+        "final_cache_bytes": 10272,
+        "final_register_checks": 1472,
+        "fp_events": 801,
+        "gshare": 1,
+        "max_delay": 7,
+        "prediction": 1,
+        "rounding_mask": 31,
+        "seed": 1,
+        "stage": 7,
+        "tests": 23,
+        "trap_events": 23
+      }
+    },
+    {
+      "build_fingerprint": "1ea3490b7ccda40ebd5c600e51017cfa101ee11766eca831701a2faba73cc5c1",
+      "command": [
+        "build/cpu07/backlog4-regression/inherited/sim",
+        "+SEED=42",
+        "+MAX_DELAY=7"
+      ],
+      "command_sha256": "ed06f70b7406399d7cb3eb4e7436f64c99ca385fe896cb83c5890e5bdd073c40",
+      "contract": {
+        "args": [
+          "+SEED=42",
+          "+MAX_DELAY=7"
+        ],
+        "name": "inherited-seed-42-delay-7",
+        "tier": "inherited"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/inherited-seed-42-delay-7.log.gz",
+      "log_sha256": "c76b74ed72ba9dbf86cb8c8bc42bd7e79c05ed16d1ce7bdda73d3831c1dc78e2",
+      "values": {
+        "atomic_events": 88,
+        "bus_checks": 3040,
+        "case_mask": 8388607,
+        "compressed_events": 44,
+        "dual": 1,
+        "events": 3057,
+        "fault_mask": 63,
+        "final_cache_bytes": 10272,
+        "final_register_checks": 1472,
+        "fp_events": 801,
+        "gshare": 1,
+        "max_delay": 7,
+        "prediction": 1,
+        "rounding_mask": 31,
+        "seed": 42,
+        "stage": 7,
+        "tests": 23,
+        "trap_events": 23
+      }
+    },
+    {
+      "build_fingerprint": "1ea3490b7ccda40ebd5c600e51017cfa101ee11766eca831701a2faba73cc5c1",
+      "command": [
+        "build/cpu07/backlog4-regression/inherited/sim",
+        "+SEED=20261205",
+        "+MAX_DELAY=31"
+      ],
+      "command_sha256": "3aaa502f29acbdacd4551b0ef10998107bc7718cf5c4cae89ba623516e09f399",
+      "contract": {
+        "args": [
+          "+SEED=20261205",
+          "+MAX_DELAY=31"
+        ],
+        "name": "inherited-seed-20261205-delay-31",
+        "tier": "inherited"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/inherited-seed-20261205-delay-31.log.gz",
+      "log_sha256": "8be3194a633982818fd971c5b64dca64a463781df49ccc56d6b1feb43902a87b",
+      "values": {
+        "atomic_events": 88,
+        "bus_checks": 3040,
+        "case_mask": 8388607,
+        "compressed_events": 44,
+        "dual": 1,
+        "events": 3057,
+        "fault_mask": 63,
+        "final_cache_bytes": 10272,
+        "final_register_checks": 1472,
+        "fp_events": 801,
+        "gshare": 1,
+        "max_delay": 31,
+        "prediction": 1,
+        "rounding_mask": 31,
+        "seed": 20261205,
+        "stage": 7,
+        "tests": 23,
+        "trap_events": 23
+      }
+    },
+    {
+      "build_fingerprint": "1ea3490b7ccda40ebd5c600e51017cfa101ee11766eca831701a2faba73cc5c1",
+      "command": [
+        "build/cpu07/backlog4-regression/inherited/sim",
+        "+SEED=1",
+        "+MAX_DELAY=0",
+        "+DUAL=0",
+        "+PREDICT=0"
+      ],
+      "command_sha256": "4e48c4a120fdd2345727ddda3258c63b81e3c11848da71a47d4835d903455ca0",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=0",
+          "+DUAL=0",
+          "+PREDICT=0"
+        ],
+        "exact": {
+          "dual": 0,
+          "prediction": 0
+        },
+        "name": "inherited-single-no-prediction",
+        "tier": "inherited"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/inherited-single-no-prediction.log.gz",
+      "log_sha256": "b35154fe97966830ee89fac22901dfed48dedd2f8ea259771cec08e4ddcfda71",
+      "values": {
+        "atomic_events": 88,
+        "bus_checks": 2942,
+        "case_mask": 8388607,
+        "compressed_events": 44,
+        "dual": 0,
+        "events": 3057,
+        "fault_mask": 63,
+        "final_cache_bytes": 10144,
+        "final_register_checks": 1472,
+        "fp_events": 801,
+        "gshare": 1,
+        "max_delay": 0,
+        "prediction": 0,
+        "rounding_mask": 31,
+        "seed": 1,
+        "stage": 7,
+        "tests": 23,
+        "trap_events": 23
+      }
+    },
+    {
+      "build_fingerprint": "1ea3490b7ccda40ebd5c600e51017cfa101ee11766eca831701a2faba73cc5c1",
+      "command": [
+        "build/cpu07/backlog4-regression/inherited/sim",
+        "+SEED=42",
+        "+MAX_DELAY=13",
+        "+GSHARE=0"
+      ],
+      "command_sha256": "67aad0790fba5ae9d909fef69faee70cc8b07db3442699f57235bbfeddb878bc",
+      "contract": {
+        "args": [
+          "+SEED=42",
+          "+MAX_DELAY=13",
+          "+GSHARE=0"
+        ],
+        "exact": {
+          "gshare": 0
+        },
+        "name": "inherited-bimodal",
+        "tier": "inherited"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/inherited-bimodal.log.gz",
+      "log_sha256": "a09c18c08095cf8a8e1c502a568d61c8d304430181510a50cf8327e275eb46dd",
+      "values": {
+        "atomic_events": 88,
+        "bus_checks": 3040,
+        "case_mask": 8388607,
+        "compressed_events": 44,
+        "dual": 1,
+        "events": 3057,
+        "fault_mask": 63,
+        "final_cache_bytes": 10272,
+        "final_register_checks": 1472,
+        "fp_events": 801,
+        "gshare": 0,
+        "max_delay": 13,
+        "prediction": 1,
+        "rounding_mask": 31,
+        "seed": 42,
+        "stage": 7,
+        "tests": 23,
+        "trap_events": 23
+      }
+    },
+    {
+      "build_fingerprint": "1ea3490b7ccda40ebd5c600e51017cfa101ee11766eca831701a2faba73cc5c1",
+      "command": [
+        "build/cpu07/backlog4-regression/inherited/sim",
+        "+SEED=1",
+        "+MAX_DELAY=7",
+        "+MUTATE_FINAL_CACHE"
+      ],
+      "command_sha256": "8498f5f555fb668cdd7e1376024b0854d187cf944e39c76e4528780e178b6a3f",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=7",
+          "+MUTATE_FINAL_CACHE"
+        ],
+        "name": "inherited-final-cache-mutation",
+        "standalone_fatal": "CPU07_INHERITED_FINAL_CACHE",
+        "tier": "inherited"
+      },
+      "exit_code": 1,
+      "log": "cores/cpu07/verification/backlog4/regression/inherited-final-cache-mutation.log.gz",
+      "log_sha256": "64799e56d9250635a26206417cd0e5feab9362bf550f48152e8ed119591b2271",
+      "values": {
+        "expected_fatal": "CPU07_INHERITED_FINAL_CACHE",
+        "fatal_records": 1
+      }
+    },
+    {
+      "build_fingerprint": "01357feb5da1783f3a6308d03316cadcaf196eb1d220bd1ba07f5ad6b1aba848",
+      "command": [
+        "build/cpu07/backlog4-regression/smp/sim",
+        "+SEED=1",
+        "+MAX_DELAY=0"
+      ],
+      "command_sha256": "2d6cd4d5a2310368e775d686969248ba969769a9484b3352db01966440e708f8",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=0"
+        ],
+        "name": "smp-seed-1-delay-0",
+        "tier": "smp"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/smp-seed-1-delay-0.log.gz",
+      "log_sha256": "9b3679cb4f3612da8409abbe55c9542fed1a060a03fc34438f76c5200505f8d9",
+      "values": {
+        "atomics": 32,
+        "checks": 3658435,
+        "coherence_events": 525,
+        "cycles": 6723,
+        "dual": 3,
+        "events": 343,
+        "external_requests": 180,
+        "gshare": 3,
+        "hart0": 174,
+        "hart1": 169,
+        "ifences": 2,
+        "interrupts": 1,
+        "interventions": 18,
+        "invalidations": 17,
+        "memory_events": 81,
+        "prediction": 3,
+        "programs": 1,
+        "ptw_requests": 50,
+        "sfences": 2,
+        "stage": 7,
+        "user_ecalls": 3
+      }
+    },
+    {
+      "build_fingerprint": "01357feb5da1783f3a6308d03316cadcaf196eb1d220bd1ba07f5ad6b1aba848",
+      "command": [
+        "build/cpu07/backlog4-regression/smp/sim",
+        "+SEED=1",
+        "+MAX_DELAY=7"
+      ],
+      "command_sha256": "b29397563c6fb6ae43fbf062fe01126796415558a13d60467bb3d7c8369725a4",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=7"
+        ],
+        "name": "smp-seed-1-delay-7",
+        "tier": "smp"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/smp-seed-1-delay-7.log.gz",
+      "log_sha256": "a1d24ea4de83734c28a266b9e32a4bdab2173eb5afb00ea7742d1296c075a0b7",
+      "values": {
+        "atomics": 32,
+        "checks": 4055011,
+        "coherence_events": 525,
+        "cycles": 7452,
+        "dual": 3,
+        "events": 343,
+        "external_requests": 180,
+        "gshare": 3,
+        "hart0": 174,
+        "hart1": 169,
+        "ifences": 2,
+        "interrupts": 1,
+        "interventions": 18,
+        "invalidations": 17,
+        "memory_events": 81,
+        "prediction": 3,
+        "programs": 1,
+        "ptw_requests": 50,
+        "sfences": 2,
+        "stage": 7,
+        "user_ecalls": 3
+      }
+    },
+    {
+      "build_fingerprint": "01357feb5da1783f3a6308d03316cadcaf196eb1d220bd1ba07f5ad6b1aba848",
+      "command": [
+        "build/cpu07/backlog4-regression/smp/sim",
+        "+SEED=42",
+        "+MAX_DELAY=7"
+      ],
+      "command_sha256": "2bfce293038792cc790ae10368720200083ec9c825f31b5408c606e9a0220f90",
+      "contract": {
+        "args": [
+          "+SEED=42",
+          "+MAX_DELAY=7"
+        ],
+        "name": "smp-seed-42-delay-7",
+        "tier": "smp"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/smp-seed-42-delay-7.log.gz",
+      "log_sha256": "cfc901f12d79ff21206c6436699d6f4c8a265d8e994d649e9b469b9f13e3bed2",
+      "values": {
+        "atomics": 32,
+        "checks": 4051203,
+        "coherence_events": 525,
+        "cycles": 7445,
+        "dual": 3,
+        "events": 343,
+        "external_requests": 180,
+        "gshare": 3,
+        "hart0": 174,
+        "hart1": 169,
+        "ifences": 2,
+        "interrupts": 1,
+        "interventions": 18,
+        "invalidations": 17,
+        "memory_events": 81,
+        "prediction": 3,
+        "programs": 1,
+        "ptw_requests": 50,
+        "sfences": 2,
+        "stage": 7,
+        "user_ecalls": 3
+      }
+    },
+    {
+      "build_fingerprint": "01357feb5da1783f3a6308d03316cadcaf196eb1d220bd1ba07f5ad6b1aba848",
+      "command": [
+        "build/cpu07/backlog4-regression/smp/sim",
+        "+SEED=20261205",
+        "+MAX_DELAY=31"
+      ],
+      "command_sha256": "a5fdf5af009c2a3b585827d7e87ede7f9b5b557f8e4e18e587b74e3b8502cc79",
+      "contract": {
+        "args": [
+          "+SEED=20261205",
+          "+MAX_DELAY=31"
+        ],
+        "name": "smp-seed-20261205-delay-31",
+        "tier": "smp"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/smp-seed-20261205-delay-31.log.gz",
+      "log_sha256": "dbf1ba04d85c4f308d0c590e4ee4cdbb10b7d93933dd7324352b2af9ba15f5db",
+      "values": {
+        "atomics": 32,
+        "checks": 5354083,
+        "coherence_events": 525,
+        "cycles": 9840,
+        "dual": 3,
+        "events": 343,
+        "external_requests": 180,
+        "gshare": 3,
+        "hart0": 174,
+        "hart1": 169,
+        "ifences": 2,
+        "interrupts": 1,
+        "interventions": 18,
+        "invalidations": 17,
+        "memory_events": 81,
+        "prediction": 3,
+        "programs": 1,
+        "ptw_requests": 50,
+        "sfences": 2,
+        "stage": 7,
+        "user_ecalls": 3
+      }
+    },
+    {
+      "build_fingerprint": "01357feb5da1783f3a6308d03316cadcaf196eb1d220bd1ba07f5ad6b1aba848",
+      "command": [
+        "build/cpu07/backlog4-regression/smp/sim",
+        "+SEED=1",
+        "+MAX_DELAY=0",
+        "+DUAL=0",
+        "+PREDICT=0"
+      ],
+      "command_sha256": "7c7f4740d12218295ab292041f0c68b2c3e40b51b56f020fdf3346a90985152c",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=0",
+          "+DUAL=0",
+          "+PREDICT=0"
+        ],
+        "exact": {
+          "dual": 0,
+          "prediction": 0
+        },
+        "name": "smp-single-no-prediction",
+        "tier": "smp"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/smp-single-no-prediction.log.gz",
+      "log_sha256": "a125180170b57973b7627cac5dd821dc52540e719f8fc098af0bb2878d40a30c",
+      "values": {
+        "atomics": 32,
+        "checks": 2579025,
+        "coherence_events": 331,
+        "cycles": 4739,
+        "dual": 0,
+        "events": 375,
+        "external_requests": 156,
+        "gshare": 3,
+        "hart0": 194,
+        "hart1": 181,
+        "ifences": 2,
+        "interrupts": 1,
+        "interventions": 17,
+        "invalidations": 18,
+        "memory_events": 97,
+        "prediction": 0,
+        "programs": 1,
+        "ptw_requests": 50,
+        "sfences": 2,
+        "stage": 7,
+        "user_ecalls": 3
+      }
+    },
+    {
+      "build_fingerprint": "01357feb5da1783f3a6308d03316cadcaf196eb1d220bd1ba07f5ad6b1aba848",
+      "command": [
+        "build/cpu07/backlog4-regression/smp/sim",
+        "+SEED=42",
+        "+MAX_DELAY=13",
+        "+GSHARE=0"
+      ],
+      "command_sha256": "e379a3fbb041d30248705d495a2c1a2f4f69e666f5dabf7105c2abde2eb2fb92",
+      "contract": {
+        "args": [
+          "+SEED=42",
+          "+MAX_DELAY=13",
+          "+GSHARE=0"
+        ],
+        "exact": {
+          "gshare": 0
+        },
+        "name": "smp-bimodal",
+        "tier": "smp"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog4/regression/smp-bimodal.log.gz",
+      "log_sha256": "f70d5c16e81840f61f4bc94675e12015c09fe4b82def78e6c189fb5f0b6c90f2",
+      "values": {
+        "atomics": 32,
+        "checks": 4242683,
+        "coherence_events": 517,
+        "cycles": 7797,
+        "dual": 3,
+        "events": 343,
+        "external_requests": 180,
+        "gshare": 0,
+        "hart0": 174,
+        "hart1": 169,
+        "ifences": 2,
+        "interrupts": 1,
+        "interventions": 18,
+        "invalidations": 17,
+        "memory_events": 81,
+        "prediction": 3,
+        "programs": 1,
+        "ptw_requests": 50,
+        "sfences": 2,
+        "stage": 7,
+        "user_ecalls": 3
+      }
+    }
+  ],
+  "schema_version": 1
+}

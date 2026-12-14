@@ -61,15 +61,15 @@ Run `make wave3-check CPU=15` to audit the [CPU15 Wave 3 evidence](cores/cpu15/v
 
 ### CPU1–10 verification backlog
 
-The [third December 13 backlog batch](verification/backlog3/README.md) closes **50 additional existing requirement rows**, reducing the CPU1–10 open inventory from **128 to 78**. Together with the [first](verification/backlog/README.md) and [second](verification/backlog2/README.md) batches, this closes **117 of the original 195 open requirements**. New evidence covers arithmetic and control-flow products, recovery, instruction-cache synchronization, FP context and privilege, DMA/coherence/reset, predictor aliases and return stacks, and backend queue/register ownership. CPU1 and CPU3 now have all twelve mandatory scenario rows checked; their separate graduation gates retain their own status. The combined check also revalidates the earlier archived evidence.
+The [fourth, December 14 backlog batch](verification/backlog4/README.md) closes **50 additional original requirements**, reducing the CPU1–10 backlog from **78 to 28 open**. Together with the [first](verification/backlog/README.md), [second](verification/backlog2/README.md) and [third](verification/backlog3/README.md) batches, **167 of the original 195 requirements are closed**. The repository contains **45 open requirements in total**: those 28 plus 17 on CPU15, CPU16 and CPU28. Counts follow the canonical audit's current ledgers, including CPU24–26's synchronized records. The batch report lists every changed ID and every remaining ID.
 
-These are verified requirement closures, not counts of discovered RTL defects. Production RTL is unchanged in this batch; verification tools and their evidence checks were corrected. The [publication review](verification/backlog3/README.md#publication-review) adds measured pipeline-stall and failed-quiesce retry evidence and strengthens archive acceptance. Every remaining obligation keeps its original scope, and full verification closure is not claimed.
+New evidence covers complete canonical regressions, CPU2 stall/reset interactions, CPU5 translation/privilege/FP cases, actual two-hart ordering and synchronization, CPU7 bundle recovery, and CPU8–10 serialization, precise events and resource limits. The production RTL is unchanged. New testbench source, independent checkers, exact deliberate failures, repaired replays, raw validation records and reviewed reachability explanations support these finite requirement closures. Every original title and required interaction is retained; unfinished obligations remain open.
 
 ```sh
 make backlog-check
 ```
 
-This command checks the committed raw evidence, current source fingerprints, newly closed requirement rows and damaged-evidence rejection tests. It needs neither a simulator nor old build products. A dedicated GitHub Actions job runs the same gate on pushes and pull requests. The linked batch report gives commands for fresh execution and distinguishes unit, whole-core, UVM and formal evidence.
+This command checks the committed raw evidence, current source fingerprints, all 50 new transitions and damaged-evidence rejection tests. It also replays the three previous archive gates against their preserved original ledger view, verifying all 12,598 files from the starting revision. It needs neither a simulator nor old build products. A dedicated GitHub Actions job runs the same gate on pushes and pull requests. The linked batch report gives commands for fresh execution and the exact scope of each campaign.
 
 ## Earlier validation records
 

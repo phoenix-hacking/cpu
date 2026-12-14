@@ -1,0 +1,3028 @@
+{
+  "builds": {
+    "execution": {
+      "binary_sha256": "ef6e39602ebe51c37f673b0bc6b5d8ddd2847e21b5df58aaae1df8049c296639",
+      "generate_command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--cc",
+        "--exe",
+        "--main",
+        "--timing",
+        "--assert",
+        "--output-split-cfuncs",
+        "500",
+        "--output-groups",
+        "16",
+        "-Wall",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-PINCONNECTEMPTY",
+        "cores/cpu08/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/tb/cpu08_execute_unit_tb.sv",
+        "--top-module",
+        "cpu08_execute_unit_tb",
+        "--Mdir",
+        "build/cpu08/backlog4-regression/execution",
+        "-o",
+        "sim"
+      ],
+      "generate_log": "cores/cpu08/verification/backlog4/regression/execution-generate.log.gz",
+      "generate_log_sha256": "603fa0bfec7e85906d2e946be8457d268d010406663708c3a22f181eff79249e",
+      "link_command": [
+        "make",
+        "-C",
+        "build/cpu08/backlog4-regression/execution",
+        "-f",
+        "Vcpu08_execute_unit_tb.mk",
+        "-j",
+        "1",
+        "OPT_FAST=-O0",
+        "OPT_SLOW=-O0",
+        "CXXFLAGS=-std=c++20"
+      ],
+      "link_log": "cores/cpu08/verification/backlog4/regression/execution-link.log.gz",
+      "link_log_sha256": "e624131c53682a3bcd812e035f37c182ffcedf8cb7471c8d6748d32ec3fb51b7",
+      "source_fingerprint": "3079261918d553d6ed23312886b6463e2dfadac7b0ec2a1126b3d68350f8f3f4",
+      "source_hashes": {
+        "cores/cpu08/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu08/rtl/cpu08_muldiv.sv": "e5054e876a4fa339a4ff62dc636cb9949d0db19fcda24129c4d50d99fc456172",
+        "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+        "cores/cpu08/tb/cpu08_execute_unit_tb.sv": "c2dfc3e3593c72ed6afa6f3d8358f13df7fca9d3270853f1294cb7057581408d",
+        "cores/cpu08/verification/sources.json": "b28e6b2271aaf6b1f72426b7cdc72a3f79dc9ac41c8c7bf7df20b81e1c7d9e0c",
+        "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+        "tools/cpu07-10-backlog4-regression.py": "8bc37ef9f1646426b0c84ff3e7900c5e1b26459e44f12521cdb0c0e4b2627058",
+        "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+      },
+      "tool": {
+        "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+        "version": "Verilator 5.054 2026-11-01 rev v5.054"
+      },
+      "uvm_source_hashes": {}
+    },
+    "fast": {
+      "binary_sha256": "bd14752a83857550099f4da140e6e77fe292487c18c110d4cc0da92f26dc88e3",
+      "generate_command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--cc",
+        "--exe",
+        "--main",
+        "--timing",
+        "--assert",
+        "--output-split-cfuncs",
+        "500",
+        "--output-groups",
+        "16",
+        "-Wall",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-PINCONNECTEMPTY",
+        "-GSTAGE=8",
+        "cores/cpu08/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu08/rtl/cpu05_fp_execute.sv",
+        "cores/cpu08/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/rv64_execute.sv",
+        "cores/cpu08/rtl/cpu05_pmp.sv",
+        "cores/cpu08/rtl/cpu05_csr.sv",
+        "cores/cpu08/rtl/cpu05_mmu.sv",
+        "cores/cpu08/rtl/cpu05_l2.sv",
+        "cores/cpu08/rtl/cpu07_pkg.sv",
+        "cores/cpu08/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu08/rtl/cpu08_frontend.sv",
+        "cores/cpu08/rtl/cpu08_backend.sv",
+        "cores/cpu08/rtl/cpu08_core.sv",
+        "cores/cpu08/tb/cpu05_ref_pkg.sv",
+        "cores/cpu08/tb/cpu05_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_tb.sv",
+        "--top-module",
+        "cpu08_tb",
+        "--Mdir",
+        "build/cpu08/backlog4-regression/fast",
+        "-o",
+        "sim"
+      ],
+      "generate_log": "cores/cpu08/verification/backlog4/regression/fast-generate.log.gz",
+      "generate_log_sha256": "c5c3884bb4455cc89cdff8feb7e0e34af9ab8987009b06be8de7f3c92845147c",
+      "link_command": [
+        "make",
+        "-C",
+        "build/cpu08/backlog4-regression/fast",
+        "-f",
+        "Vcpu08_tb.mk",
+        "-j",
+        "1",
+        "OPT_FAST=-O0",
+        "OPT_SLOW=-O0",
+        "CXXFLAGS=-std=c++20"
+      ],
+      "link_log": "cores/cpu08/verification/backlog4/regression/fast-link.log.gz",
+      "link_log_sha256": "d571b3f672efdc5a6b7717fb6e0fa8e09c5b8c03023ddf585acff1e628dad1df",
+      "source_fingerprint": "599dc0984f3724949f6103c9839d2d19b174b6018cec9ec9b2a050d5bff8e232",
+      "source_hashes": {
+        "cores/cpu08/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+        "cores/cpu08/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+        "cores/cpu08/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+        "cores/cpu08/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+        "cores/cpu08/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+        "cores/cpu08/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu08/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+        "cores/cpu08/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+        "cores/cpu08/rtl/cpu07_predictor.sv": "3a7a4a092126e52d1e018ccab28673eba40bbd529eaab2509520f36c5392d2c2",
+        "cores/cpu08/rtl/cpu08_backend.sv": "bc66764c9d0d2e3ca4bffcca139836797e79c8a63770c5f049850a2c5f5eaf66",
+        "cores/cpu08/rtl/cpu08_core.sv": "74f90dd296f5fb75bb67b672a838fbe0956b179911254a7917c1918181ae7520",
+        "cores/cpu08/rtl/cpu08_decode.sv": "1230a21f4e39d1d7a71f0f1d6ff1c3a224be7ef685299a4a51d5e294737da293",
+        "cores/cpu08/rtl/cpu08_execute_units.sv": "aaed21ef6d4f180f5e5234169273ea1fb48065d3b5ac25f3c027359a37de4ec9",
+        "cores/cpu08/rtl/cpu08_frontend.sv": "fbf9e0dbf44b9f41242ddacb60bd3904baa083503d99ebfa6156629f4527db63",
+        "cores/cpu08/rtl/cpu08_muldiv.sv": "e5054e876a4fa339a4ff62dc636cb9949d0db19fcda24129c4d50d99fc456172",
+        "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+        "cores/cpu08/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+        "cores/cpu08/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+        "cores/cpu08/tb/cpu05_program_pkg.sv": "91be307d959de4d2e332bb9b7b83ca9011c68a822714b0ca4a9fcf5f12221f38",
+        "cores/cpu08/tb/cpu05_ref_pkg.sv": "0f95b8d86f104c4ef5f64813f028a3ef901de58a8880309af16081df121dcaaa",
+        "cores/cpu08/tb/cpu08_program_pkg.sv": "a6c360ef816ba348e27b7bbaca91e7dc89a6bf8e7dbeda39fd71416b71c0c03d",
+        "cores/cpu08/tb/cpu08_tb.sv": "125b2b00a7684b47ab1fcd1e0ded302abf086c7eec0a4b4ac0954fb6bd3498d0",
+        "cores/cpu08/verification/generate-fp-vectors.py": "ae80ef81050117e8d1f05ab0238ea3bef8a4f7de25a735a4d895902f66a63977",
+        "cores/cpu08/verification/sources.json": "b28e6b2271aaf6b1f72426b7cdc72a3f79dc9ac41c8c7bf7df20b81e1c7d9e0c",
+        "cores/cpu08/verification/vectors/fp/SOFTFLOAT-LICENSE.txt": "145ea96b4a4a04a1a7738d2a2bf9e830f861971e69606187b018d9e8fc0b95c7",
+        "cores/cpu08/verification/vectors/fp/TESTFLOAT-LICENSE.txt": "862c7f1238c07addea5e7af00ae4a9b6e59150029091c4261c896bcdce02a059",
+        "cores/cpu08/verification/vectors/fp/f32_add.hex": "63dab1e461a1b2f51120c68a8b6e62f0203525248d2cddac7ef15e4df282979d",
+        "cores/cpu08/verification/vectors/fp/f32_div.hex": "0c8a1f0ee86d121fd06351912c370775925944959fb0d55d1fcefa4ea86a84ec",
+        "cores/cpu08/verification/vectors/fp/f32_eq.hex": "f2d96161191515da3a4ec02c162854d4ef93894cb9e3e72aabe6d87faa79bd67",
+        "cores/cpu08/verification/vectors/fp/f32_le.hex": "8d6f47380fc0eb5531924a9d6d4396738b389a996975dd4062c86b150763cf63",
+        "cores/cpu08/verification/vectors/fp/f32_lt.hex": "e18afe4e32f2e3e0c3e6851f7955f99ecdf6be9c28856681c6454e907d7ff80a",
+        "cores/cpu08/verification/vectors/fp/f32_mul.hex": "1e5e254e9220a58a41746630857481dec33b3157dbc5e45624f33c0e114255bb",
+        "cores/cpu08/verification/vectors/fp/f32_mulAdd.hex": "2042da8490d310991bef901700096da2c0132bd7de3fb1e4c18c448cc325e661",
+        "cores/cpu08/verification/vectors/fp/f32_sqrt.hex": "0c458001f5f4b65053817483f5799e7de04e34429823a0ce4c5f4fba13b29098",
+        "cores/cpu08/verification/vectors/fp/f32_sub.hex": "8871b2bb859df522a2b8e170a36092d7fc112102a383f4000847824c822f2933",
+        "cores/cpu08/verification/vectors/fp/f32_to_f64.hex": "f924100e2e9fed14d1eb47d8fe2503ae20b5669d6fc8e8943912b7e3c076542d",
+        "cores/cpu08/verification/vectors/fp/f32_to_i32.hex": "d4d79e10b967f16e4cc34a6128fde01ded6fa1af4c602509097ac2285a7c8633",
+        "cores/cpu08/verification/vectors/fp/f32_to_i64.hex": "58cea4ec3b5bfb4b25722340a94bd11e0a19c4c3ed8cdcfcd373ceae84027e8f",
+        "cores/cpu08/verification/vectors/fp/f32_to_ui32.hex": "e4d0e00379756cb23b8f39a98ff47158514a287a50bb8d786f596d2a19e42d95",
+        "cores/cpu08/verification/vectors/fp/f32_to_ui64.hex": "04705f4c2aebd28e863851fd54ff5ee450fe0a6b979aae25ca43e4623db0d3e3",
+        "cores/cpu08/verification/vectors/fp/f64_add.hex": "f081627d164ce0a60602f2410f8d7896ea69561d5a0f52e7240187159042ff06",
+        "cores/cpu08/verification/vectors/fp/f64_div.hex": "aa6f6b71e4ed08d4f107b40d5316091248cbfe2fd9ee9d5010c2496683f5e689",
+        "cores/cpu08/verification/vectors/fp/f64_eq.hex": "acc475f21df278e9bcda99b212b61bbb8a2ae59df923db1a87efb4ade5021e6b",
+        "cores/cpu08/verification/vectors/fp/f64_le.hex": "8e2c3d8c8a029c375d975d4592b4d45367e3e790fb3c5daf0d4fc990275376bd",
+        "cores/cpu08/verification/vectors/fp/f64_lt.hex": "2de630e96274f43481faea928b36f3b646a71e019621d4719b45f3b25b13697c",
+        "cores/cpu08/verification/vectors/fp/f64_mul.hex": "6e011f494166a618e9c295b3e04f2338c27333476187d56216db9cb0042e44fb",
+        "cores/cpu08/verification/vectors/fp/f64_mulAdd.hex": "128987d293d24d1ef4538a6cf6be280bfca6c885388f3f5787df60a3b006d574",
+        "cores/cpu08/verification/vectors/fp/f64_sqrt.hex": "a2e0158b4744791c47aade42425e63eb031b0b11c0a415a3849c3b823712e0ae",
+        "cores/cpu08/verification/vectors/fp/f64_sub.hex": "859b4132cc6b73466ff7a2bd737efac7a444172db2c8e5b9db53e8d23c8fb1e7",
+        "cores/cpu08/verification/vectors/fp/f64_to_f32.hex": "338b43dd2537ca938a38dff507d087315e46f7f26a5ec52d7fab922b7578dadb",
+        "cores/cpu08/verification/vectors/fp/f64_to_i32.hex": "6212a329aba98693a7ee6ea6d79cc72831aada1d451ee36befc8a24dbfaa0a82",
+        "cores/cpu08/verification/vectors/fp/f64_to_i64.hex": "a0493f6472088ce9da16ad7d52c3ef9ea2af03c03228fb673bee2f01adb26db2",
+        "cores/cpu08/verification/vectors/fp/f64_to_ui32.hex": "bf72b04ed3ffa4f99f75c61d4de242eb83ad5182abd88fa1b4960d2211e33584",
+        "cores/cpu08/verification/vectors/fp/f64_to_ui64.hex": "b07d7be0a3d74390e22fa3db66e1803723b6267b874067cbc5beb34e64d0a76d",
+        "cores/cpu08/verification/vectors/fp/i32_to_f32.hex": "4c7034a21efd64320b38bb7dbd2806046c26b89120bb2493690f9e09ca9437b6",
+        "cores/cpu08/verification/vectors/fp/i32_to_f64.hex": "ac44c278a34014eb12640096558df93014a5aee2be92e594906fec581b3c1982",
+        "cores/cpu08/verification/vectors/fp/i64_to_f32.hex": "c93b12accf6b491fe34d4afbe9bcb72e0df035f518e4245d53f365400e930772",
+        "cores/cpu08/verification/vectors/fp/i64_to_f64.hex": "ada946e61295b2ce8ac0ec1187ef3e0adfd9e1d2dd7f104efc233320e97cb665",
+        "cores/cpu08/verification/vectors/fp/index.txt": "04cffb335f087ec1b92300e5555ddd2cf5b98ee496b823ef20e999e63209c899",
+        "cores/cpu08/verification/vectors/fp/manifest.json": "69a8ee8befbbfb59c9d27f562dceaae5b92371f08ec95230563e4757addbaefe",
+        "cores/cpu08/verification/vectors/fp/ui32_to_f32.hex": "bcffbcf422684d03fdcc7824327c29965f62ea7f83ac359e73650cfade4a2883",
+        "cores/cpu08/verification/vectors/fp/ui32_to_f64.hex": "eae76e30cf4df90cd0e18d470a44a054a052c5eb4f1b698ccea328891bf4e06e",
+        "cores/cpu08/verification/vectors/fp/ui64_to_f32.hex": "806a7e10c393b864ed62a3e42557875d1067561b368960f1021e8ba16dc34c93",
+        "cores/cpu08/verification/vectors/fp/ui64_to_f64.hex": "cc3798db8b98afa4a43bcee0bea5965366eb59736a7b89fcda5f213534a8c0d7",
+        "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+        "tools/cpu07-10-backlog4-regression.py": "8bc37ef9f1646426b0c84ff3e7900c5e1b26459e44f12521cdb0c0e4b2627058",
+        "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+      },
+      "tool": {
+        "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+        "version": "Verilator 5.054 2026-11-01 rev v5.054"
+      },
+      "uvm_source_hashes": {}
+    },
+    "inherited": {
+      "binary_sha256": "6bf24a2f90521699b4f00c0ad0701b1dcb121c9c03de5fe2ecc01ec0c41548e2",
+      "generate_command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--cc",
+        "--exe",
+        "--main",
+        "--timing",
+        "--assert",
+        "--output-split-cfuncs",
+        "500",
+        "--output-groups",
+        "16",
+        "-Wall",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-PINCONNECTEMPTY",
+        "-GSTAGE=8",
+        "cores/cpu08/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu08/rtl/cpu05_fp_execute.sv",
+        "cores/cpu08/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/rv64_execute.sv",
+        "cores/cpu08/rtl/cpu05_pmp.sv",
+        "cores/cpu08/rtl/cpu05_csr.sv",
+        "cores/cpu08/rtl/cpu05_mmu.sv",
+        "cores/cpu08/rtl/cpu05_l2.sv",
+        "cores/cpu08/rtl/cpu07_pkg.sv",
+        "cores/cpu08/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu08/rtl/cpu08_frontend.sv",
+        "cores/cpu08/rtl/cpu08_backend.sv",
+        "cores/cpu08/rtl/cpu08_core.sv",
+        "cores/cpu08/tb/cpu05_ref_pkg.sv",
+        "cores/cpu08/tb/cpu05_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_inherited_tb.sv",
+        "--top-module",
+        "cpu08_inherited_tb",
+        "--Mdir",
+        "build/cpu08/backlog4-regression/inherited",
+        "-o",
+        "sim"
+      ],
+      "generate_log": "cores/cpu08/verification/backlog4/regression/inherited-generate.log.gz",
+      "generate_log_sha256": "cb36a09cc82fdf1f406fbda38d794b3df270242699d8d0a64a8379f147f580f1",
+      "link_command": [
+        "make",
+        "-C",
+        "build/cpu08/backlog4-regression/inherited",
+        "-f",
+        "Vcpu08_inherited_tb.mk",
+        "-j",
+        "1",
+        "OPT_FAST=-O0",
+        "OPT_SLOW=-O0",
+        "CXXFLAGS=-std=c++20"
+      ],
+      "link_log": "cores/cpu08/verification/backlog4/regression/inherited-link.log.gz",
+      "link_log_sha256": "3d1b9696b787f43f0814119b92e716f874ccc63be04c98fcce2642eff7ec6369",
+      "source_fingerprint": "bf37d02d27a3c35a77372756b981982a69a3eb1ba35003ee5fcb2377eaf7bdfe",
+      "source_hashes": {
+        "cores/cpu08/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+        "cores/cpu08/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+        "cores/cpu08/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+        "cores/cpu08/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+        "cores/cpu08/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+        "cores/cpu08/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu08/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+        "cores/cpu08/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+        "cores/cpu08/rtl/cpu07_predictor.sv": "3a7a4a092126e52d1e018ccab28673eba40bbd529eaab2509520f36c5392d2c2",
+        "cores/cpu08/rtl/cpu08_backend.sv": "bc66764c9d0d2e3ca4bffcca139836797e79c8a63770c5f049850a2c5f5eaf66",
+        "cores/cpu08/rtl/cpu08_core.sv": "74f90dd296f5fb75bb67b672a838fbe0956b179911254a7917c1918181ae7520",
+        "cores/cpu08/rtl/cpu08_decode.sv": "1230a21f4e39d1d7a71f0f1d6ff1c3a224be7ef685299a4a51d5e294737da293",
+        "cores/cpu08/rtl/cpu08_execute_units.sv": "aaed21ef6d4f180f5e5234169273ea1fb48065d3b5ac25f3c027359a37de4ec9",
+        "cores/cpu08/rtl/cpu08_frontend.sv": "fbf9e0dbf44b9f41242ddacb60bd3904baa083503d99ebfa6156629f4527db63",
+        "cores/cpu08/rtl/cpu08_muldiv.sv": "e5054e876a4fa339a4ff62dc636cb9949d0db19fcda24129c4d50d99fc456172",
+        "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+        "cores/cpu08/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+        "cores/cpu08/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+        "cores/cpu08/tb/cpu05_program_pkg.sv": "91be307d959de4d2e332bb9b7b83ca9011c68a822714b0ca4a9fcf5f12221f38",
+        "cores/cpu08/tb/cpu05_ref_pkg.sv": "0f95b8d86f104c4ef5f64813f028a3ef901de58a8880309af16081df121dcaaa",
+        "cores/cpu08/tb/cpu08_inherited_tb.sv": "b8d9df6fd6d35b0a7f09ec6f7cee575285f54b2528e65f54fb5e53480365160e",
+        "cores/cpu08/verification/generate-fp-vectors.py": "ae80ef81050117e8d1f05ab0238ea3bef8a4f7de25a735a4d895902f66a63977",
+        "cores/cpu08/verification/sources.json": "b28e6b2271aaf6b1f72426b7cdc72a3f79dc9ac41c8c7bf7df20b81e1c7d9e0c",
+        "cores/cpu08/verification/vectors/fp/SOFTFLOAT-LICENSE.txt": "145ea96b4a4a04a1a7738d2a2bf9e830f861971e69606187b018d9e8fc0b95c7",
+        "cores/cpu08/verification/vectors/fp/TESTFLOAT-LICENSE.txt": "862c7f1238c07addea5e7af00ae4a9b6e59150029091c4261c896bcdce02a059",
+        "cores/cpu08/verification/vectors/fp/f32_add.hex": "63dab1e461a1b2f51120c68a8b6e62f0203525248d2cddac7ef15e4df282979d",
+        "cores/cpu08/verification/vectors/fp/f32_div.hex": "0c8a1f0ee86d121fd06351912c370775925944959fb0d55d1fcefa4ea86a84ec",
+        "cores/cpu08/verification/vectors/fp/f32_eq.hex": "f2d96161191515da3a4ec02c162854d4ef93894cb9e3e72aabe6d87faa79bd67",
+        "cores/cpu08/verification/vectors/fp/f32_le.hex": "8d6f47380fc0eb5531924a9d6d4396738b389a996975dd4062c86b150763cf63",
+        "cores/cpu08/verification/vectors/fp/f32_lt.hex": "e18afe4e32f2e3e0c3e6851f7955f99ecdf6be9c28856681c6454e907d7ff80a",
+        "cores/cpu08/verification/vectors/fp/f32_mul.hex": "1e5e254e9220a58a41746630857481dec33b3157dbc5e45624f33c0e114255bb",
+        "cores/cpu08/verification/vectors/fp/f32_mulAdd.hex": "2042da8490d310991bef901700096da2c0132bd7de3fb1e4c18c448cc325e661",
+        "cores/cpu08/verification/vectors/fp/f32_sqrt.hex": "0c458001f5f4b65053817483f5799e7de04e34429823a0ce4c5f4fba13b29098",
+        "cores/cpu08/verification/vectors/fp/f32_sub.hex": "8871b2bb859df522a2b8e170a36092d7fc112102a383f4000847824c822f2933",
+        "cores/cpu08/verification/vectors/fp/f32_to_f64.hex": "f924100e2e9fed14d1eb47d8fe2503ae20b5669d6fc8e8943912b7e3c076542d",
+        "cores/cpu08/verification/vectors/fp/f32_to_i32.hex": "d4d79e10b967f16e4cc34a6128fde01ded6fa1af4c602509097ac2285a7c8633",
+        "cores/cpu08/verification/vectors/fp/f32_to_i64.hex": "58cea4ec3b5bfb4b25722340a94bd11e0a19c4c3ed8cdcfcd373ceae84027e8f",
+        "cores/cpu08/verification/vectors/fp/f32_to_ui32.hex": "e4d0e00379756cb23b8f39a98ff47158514a287a50bb8d786f596d2a19e42d95",
+        "cores/cpu08/verification/vectors/fp/f32_to_ui64.hex": "04705f4c2aebd28e863851fd54ff5ee450fe0a6b979aae25ca43e4623db0d3e3",
+        "cores/cpu08/verification/vectors/fp/f64_add.hex": "f081627d164ce0a60602f2410f8d7896ea69561d5a0f52e7240187159042ff06",
+        "cores/cpu08/verification/vectors/fp/f64_div.hex": "aa6f6b71e4ed08d4f107b40d5316091248cbfe2fd9ee9d5010c2496683f5e689",
+        "cores/cpu08/verification/vectors/fp/f64_eq.hex": "acc475f21df278e9bcda99b212b61bbb8a2ae59df923db1a87efb4ade5021e6b",
+        "cores/cpu08/verification/vectors/fp/f64_le.hex": "8e2c3d8c8a029c375d975d4592b4d45367e3e790fb3c5daf0d4fc990275376bd",
+        "cores/cpu08/verification/vectors/fp/f64_lt.hex": "2de630e96274f43481faea928b36f3b646a71e019621d4719b45f3b25b13697c",
+        "cores/cpu08/verification/vectors/fp/f64_mul.hex": "6e011f494166a618e9c295b3e04f2338c27333476187d56216db9cb0042e44fb",
+        "cores/cpu08/verification/vectors/fp/f64_mulAdd.hex": "128987d293d24d1ef4538a6cf6be280bfca6c885388f3f5787df60a3b006d574",
+        "cores/cpu08/verification/vectors/fp/f64_sqrt.hex": "a2e0158b4744791c47aade42425e63eb031b0b11c0a415a3849c3b823712e0ae",
+        "cores/cpu08/verification/vectors/fp/f64_sub.hex": "859b4132cc6b73466ff7a2bd737efac7a444172db2c8e5b9db53e8d23c8fb1e7",
+        "cores/cpu08/verification/vectors/fp/f64_to_f32.hex": "338b43dd2537ca938a38dff507d087315e46f7f26a5ec52d7fab922b7578dadb",
+        "cores/cpu08/verification/vectors/fp/f64_to_i32.hex": "6212a329aba98693a7ee6ea6d79cc72831aada1d451ee36befc8a24dbfaa0a82",
+        "cores/cpu08/verification/vectors/fp/f64_to_i64.hex": "a0493f6472088ce9da16ad7d52c3ef9ea2af03c03228fb673bee2f01adb26db2",
+        "cores/cpu08/verification/vectors/fp/f64_to_ui32.hex": "bf72b04ed3ffa4f99f75c61d4de242eb83ad5182abd88fa1b4960d2211e33584",
+        "cores/cpu08/verification/vectors/fp/f64_to_ui64.hex": "b07d7be0a3d74390e22fa3db66e1803723b6267b874067cbc5beb34e64d0a76d",
+        "cores/cpu08/verification/vectors/fp/i32_to_f32.hex": "4c7034a21efd64320b38bb7dbd2806046c26b89120bb2493690f9e09ca9437b6",
+        "cores/cpu08/verification/vectors/fp/i32_to_f64.hex": "ac44c278a34014eb12640096558df93014a5aee2be92e594906fec581b3c1982",
+        "cores/cpu08/verification/vectors/fp/i64_to_f32.hex": "c93b12accf6b491fe34d4afbe9bcb72e0df035f518e4245d53f365400e930772",
+        "cores/cpu08/verification/vectors/fp/i64_to_f64.hex": "ada946e61295b2ce8ac0ec1187ef3e0adfd9e1d2dd7f104efc233320e97cb665",
+        "cores/cpu08/verification/vectors/fp/index.txt": "04cffb335f087ec1b92300e5555ddd2cf5b98ee496b823ef20e999e63209c899",
+        "cores/cpu08/verification/vectors/fp/manifest.json": "69a8ee8befbbfb59c9d27f562dceaae5b92371f08ec95230563e4757addbaefe",
+        "cores/cpu08/verification/vectors/fp/ui32_to_f32.hex": "bcffbcf422684d03fdcc7824327c29965f62ea7f83ac359e73650cfade4a2883",
+        "cores/cpu08/verification/vectors/fp/ui32_to_f64.hex": "eae76e30cf4df90cd0e18d470a44a054a052c5eb4f1b698ccea328891bf4e06e",
+        "cores/cpu08/verification/vectors/fp/ui64_to_f32.hex": "806a7e10c393b864ed62a3e42557875d1067561b368960f1021e8ba16dc34c93",
+        "cores/cpu08/verification/vectors/fp/ui64_to_f64.hex": "cc3798db8b98afa4a43bcee0bea5965366eb59736a7b89fcda5f213534a8c0d7",
+        "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+        "tools/cpu07-10-backlog4-regression.py": "8bc37ef9f1646426b0c84ff3e7900c5e1b26459e44f12521cdb0c0e4b2627058",
+        "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+      },
+      "tool": {
+        "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+        "version": "Verilator 5.054 2026-11-01 rev v5.054"
+      },
+      "uvm_source_hashes": {}
+    },
+    "smp": {
+      "binary_sha256": "510a42fc3bd2ed007a150643fa0a345c671dd55a505377514fe8830d669733d5",
+      "generate_command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--cc",
+        "--exe",
+        "--main",
+        "--timing",
+        "--assert",
+        "--output-split-cfuncs",
+        "500",
+        "--output-groups",
+        "16",
+        "-Wall",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-PINCONNECTEMPTY",
+        "-GSTAGE=8",
+        "cores/cpu08/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu08/rtl/cpu05_fp_execute.sv",
+        "cores/cpu08/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/rv64_execute.sv",
+        "cores/cpu08/rtl/cpu05_pmp.sv",
+        "cores/cpu08/rtl/cpu05_csr.sv",
+        "cores/cpu08/rtl/cpu05_mmu.sv",
+        "cores/cpu08/rtl/cpu05_l2.sv",
+        "cores/cpu08/rtl/cpu07_pkg.sv",
+        "cores/cpu08/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu08/rtl/cpu08_frontend.sv",
+        "cores/cpu08/rtl/cpu08_backend.sv",
+        "cores/cpu08/rtl/cpu08_core.sv",
+        "cores/cpu08/rtl/cpu06_pkg.sv",
+        "cores/cpu08/rtl/cpu06_l1.sv",
+        "cores/cpu08/rtl/cpu06_fabric.sv",
+        "cores/cpu08/rtl/cpu08_smp.sv",
+        "cores/cpu08/tb/cpu05_ref_pkg.sv",
+        "cores/cpu08/tb/cpu06_program_pkg.sv",
+        "cores/cpu08/tb/cpu06_ref_pkg.sv",
+        "cores/cpu08/tb/cpu08_smp_inherited_tb.sv",
+        "--top-module",
+        "cpu08_smp_inherited_tb",
+        "--Mdir",
+        "build/cpu08/backlog4-regression/smp",
+        "-o",
+        "sim"
+      ],
+      "generate_log": "cores/cpu08/verification/backlog4/regression/smp-generate.log.gz",
+      "generate_log_sha256": "0fe19cc8726ab48c0e5a7e9afb994c626ea07b49fb9b7988fe8d5e845b2c8706",
+      "link_command": [
+        "make",
+        "-C",
+        "build/cpu08/backlog4-regression/smp",
+        "-f",
+        "Vcpu08_smp_inherited_tb.mk",
+        "-j",
+        "1",
+        "OPT_FAST=-O0",
+        "OPT_SLOW=-O0",
+        "CXXFLAGS=-std=c++20"
+      ],
+      "link_log": "cores/cpu08/verification/backlog4/regression/smp-link.log.gz",
+      "link_log_sha256": "97a060293250d4f6db272c5c853cc03380e39aa4d430b9d8c86375d134109142",
+      "source_fingerprint": "eb8829c0775e0715d5bec88e006ee98d56ce26c2121b0820606a120b4f9bc56e",
+      "source_hashes": {
+        "cores/cpu08/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+        "cores/cpu08/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+        "cores/cpu08/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+        "cores/cpu08/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+        "cores/cpu08/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+        "cores/cpu08/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu08/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+        "cores/cpu08/rtl/cpu06_fabric.sv": "2155c0f2bef82f0e7b5fd92a548b4ab2e301f471009a32648d2ca87df3b60feb",
+        "cores/cpu08/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+        "cores/cpu08/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+        "cores/cpu08/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+        "cores/cpu08/rtl/cpu07_predictor.sv": "3a7a4a092126e52d1e018ccab28673eba40bbd529eaab2509520f36c5392d2c2",
+        "cores/cpu08/rtl/cpu08_backend.sv": "bc66764c9d0d2e3ca4bffcca139836797e79c8a63770c5f049850a2c5f5eaf66",
+        "cores/cpu08/rtl/cpu08_core.sv": "74f90dd296f5fb75bb67b672a838fbe0956b179911254a7917c1918181ae7520",
+        "cores/cpu08/rtl/cpu08_decode.sv": "1230a21f4e39d1d7a71f0f1d6ff1c3a224be7ef685299a4a51d5e294737da293",
+        "cores/cpu08/rtl/cpu08_execute_units.sv": "aaed21ef6d4f180f5e5234169273ea1fb48065d3b5ac25f3c027359a37de4ec9",
+        "cores/cpu08/rtl/cpu08_frontend.sv": "fbf9e0dbf44b9f41242ddacb60bd3904baa083503d99ebfa6156629f4527db63",
+        "cores/cpu08/rtl/cpu08_muldiv.sv": "e5054e876a4fa339a4ff62dc636cb9949d0db19fcda24129c4d50d99fc456172",
+        "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+        "cores/cpu08/rtl/cpu08_smp.sv": "8351a098b5105b1835f71639a5297e8198a94ea6d52c62474d12a5d1c484c9df",
+        "cores/cpu08/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+        "cores/cpu08/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+        "cores/cpu08/tb/cpu05_ref_pkg.sv": "0f95b8d86f104c4ef5f64813f028a3ef901de58a8880309af16081df121dcaaa",
+        "cores/cpu08/tb/cpu06_program_pkg.sv": "ebf4e0e4eb8519103bcfa0e35ffcbc077f737688377df3cba68372ef4fd5c875",
+        "cores/cpu08/tb/cpu06_ref_pkg.sv": "71962944476c8aaa597b9d2f89d6b78014c9205e561ba5582441d293c272a1fe",
+        "cores/cpu08/tb/cpu08_smp_inherited_tb.sv": "50acd665484ec733fd1057861d013739d3d8900ff404b1f85a8a2f88d53f30e4",
+        "cores/cpu08/verification/generate-fp-vectors.py": "ae80ef81050117e8d1f05ab0238ea3bef8a4f7de25a735a4d895902f66a63977",
+        "cores/cpu08/verification/sources.json": "b28e6b2271aaf6b1f72426b7cdc72a3f79dc9ac41c8c7bf7df20b81e1c7d9e0c",
+        "cores/cpu08/verification/vectors/fp/SOFTFLOAT-LICENSE.txt": "145ea96b4a4a04a1a7738d2a2bf9e830f861971e69606187b018d9e8fc0b95c7",
+        "cores/cpu08/verification/vectors/fp/TESTFLOAT-LICENSE.txt": "862c7f1238c07addea5e7af00ae4a9b6e59150029091c4261c896bcdce02a059",
+        "cores/cpu08/verification/vectors/fp/f32_add.hex": "63dab1e461a1b2f51120c68a8b6e62f0203525248d2cddac7ef15e4df282979d",
+        "cores/cpu08/verification/vectors/fp/f32_div.hex": "0c8a1f0ee86d121fd06351912c370775925944959fb0d55d1fcefa4ea86a84ec",
+        "cores/cpu08/verification/vectors/fp/f32_eq.hex": "f2d96161191515da3a4ec02c162854d4ef93894cb9e3e72aabe6d87faa79bd67",
+        "cores/cpu08/verification/vectors/fp/f32_le.hex": "8d6f47380fc0eb5531924a9d6d4396738b389a996975dd4062c86b150763cf63",
+        "cores/cpu08/verification/vectors/fp/f32_lt.hex": "e18afe4e32f2e3e0c3e6851f7955f99ecdf6be9c28856681c6454e907d7ff80a",
+        "cores/cpu08/verification/vectors/fp/f32_mul.hex": "1e5e254e9220a58a41746630857481dec33b3157dbc5e45624f33c0e114255bb",
+        "cores/cpu08/verification/vectors/fp/f32_mulAdd.hex": "2042da8490d310991bef901700096da2c0132bd7de3fb1e4c18c448cc325e661",
+        "cores/cpu08/verification/vectors/fp/f32_sqrt.hex": "0c458001f5f4b65053817483f5799e7de04e34429823a0ce4c5f4fba13b29098",
+        "cores/cpu08/verification/vectors/fp/f32_sub.hex": "8871b2bb859df522a2b8e170a36092d7fc112102a383f4000847824c822f2933",
+        "cores/cpu08/verification/vectors/fp/f32_to_f64.hex": "f924100e2e9fed14d1eb47d8fe2503ae20b5669d6fc8e8943912b7e3c076542d",
+        "cores/cpu08/verification/vectors/fp/f32_to_i32.hex": "d4d79e10b967f16e4cc34a6128fde01ded6fa1af4c602509097ac2285a7c8633",
+        "cores/cpu08/verification/vectors/fp/f32_to_i64.hex": "58cea4ec3b5bfb4b25722340a94bd11e0a19c4c3ed8cdcfcd373ceae84027e8f",
+        "cores/cpu08/verification/vectors/fp/f32_to_ui32.hex": "e4d0e00379756cb23b8f39a98ff47158514a287a50bb8d786f596d2a19e42d95",
+        "cores/cpu08/verification/vectors/fp/f32_to_ui64.hex": "04705f4c2aebd28e863851fd54ff5ee450fe0a6b979aae25ca43e4623db0d3e3",
+        "cores/cpu08/verification/vectors/fp/f64_add.hex": "f081627d164ce0a60602f2410f8d7896ea69561d5a0f52e7240187159042ff06",
+        "cores/cpu08/verification/vectors/fp/f64_div.hex": "aa6f6b71e4ed08d4f107b40d5316091248cbfe2fd9ee9d5010c2496683f5e689",
+        "cores/cpu08/verification/vectors/fp/f64_eq.hex": "acc475f21df278e9bcda99b212b61bbb8a2ae59df923db1a87efb4ade5021e6b",
+        "cores/cpu08/verification/vectors/fp/f64_le.hex": "8e2c3d8c8a029c375d975d4592b4d45367e3e790fb3c5daf0d4fc990275376bd",
+        "cores/cpu08/verification/vectors/fp/f64_lt.hex": "2de630e96274f43481faea928b36f3b646a71e019621d4719b45f3b25b13697c",
+        "cores/cpu08/verification/vectors/fp/f64_mul.hex": "6e011f494166a618e9c295b3e04f2338c27333476187d56216db9cb0042e44fb",
+        "cores/cpu08/verification/vectors/fp/f64_mulAdd.hex": "128987d293d24d1ef4538a6cf6be280bfca6c885388f3f5787df60a3b006d574",
+        "cores/cpu08/verification/vectors/fp/f64_sqrt.hex": "a2e0158b4744791c47aade42425e63eb031b0b11c0a415a3849c3b823712e0ae",
+        "cores/cpu08/verification/vectors/fp/f64_sub.hex": "859b4132cc6b73466ff7a2bd737efac7a444172db2c8e5b9db53e8d23c8fb1e7",
+        "cores/cpu08/verification/vectors/fp/f64_to_f32.hex": "338b43dd2537ca938a38dff507d087315e46f7f26a5ec52d7fab922b7578dadb",
+        "cores/cpu08/verification/vectors/fp/f64_to_i32.hex": "6212a329aba98693a7ee6ea6d79cc72831aada1d451ee36befc8a24dbfaa0a82",
+        "cores/cpu08/verification/vectors/fp/f64_to_i64.hex": "a0493f6472088ce9da16ad7d52c3ef9ea2af03c03228fb673bee2f01adb26db2",
+        "cores/cpu08/verification/vectors/fp/f64_to_ui32.hex": "bf72b04ed3ffa4f99f75c61d4de242eb83ad5182abd88fa1b4960d2211e33584",
+        "cores/cpu08/verification/vectors/fp/f64_to_ui64.hex": "b07d7be0a3d74390e22fa3db66e1803723b6267b874067cbc5beb34e64d0a76d",
+        "cores/cpu08/verification/vectors/fp/i32_to_f32.hex": "4c7034a21efd64320b38bb7dbd2806046c26b89120bb2493690f9e09ca9437b6",
+        "cores/cpu08/verification/vectors/fp/i32_to_f64.hex": "ac44c278a34014eb12640096558df93014a5aee2be92e594906fec581b3c1982",
+        "cores/cpu08/verification/vectors/fp/i64_to_f32.hex": "c93b12accf6b491fe34d4afbe9bcb72e0df035f518e4245d53f365400e930772",
+        "cores/cpu08/verification/vectors/fp/i64_to_f64.hex": "ada946e61295b2ce8ac0ec1187ef3e0adfd9e1d2dd7f104efc233320e97cb665",
+        "cores/cpu08/verification/vectors/fp/index.txt": "04cffb335f087ec1b92300e5555ddd2cf5b98ee496b823ef20e999e63209c899",
+        "cores/cpu08/verification/vectors/fp/manifest.json": "69a8ee8befbbfb59c9d27f562dceaae5b92371f08ec95230563e4757addbaefe",
+        "cores/cpu08/verification/vectors/fp/ui32_to_f32.hex": "bcffbcf422684d03fdcc7824327c29965f62ea7f83ac359e73650cfade4a2883",
+        "cores/cpu08/verification/vectors/fp/ui32_to_f64.hex": "eae76e30cf4df90cd0e18d470a44a054a052c5eb4f1b698ccea328891bf4e06e",
+        "cores/cpu08/verification/vectors/fp/ui64_to_f32.hex": "806a7e10c393b864ed62a3e42557875d1067561b368960f1021e8ba16dc34c93",
+        "cores/cpu08/verification/vectors/fp/ui64_to_f64.hex": "cc3798db8b98afa4a43bcee0bea5965366eb59736a7b89fcda5f213534a8c0d7",
+        "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+        "tools/cpu07-10-backlog4-regression.py": "8bc37ef9f1646426b0c84ff3e7900c5e1b26459e44f12521cdb0c0e4b2627058",
+        "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+      },
+      "tool": {
+        "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+        "version": "Verilator 5.054 2026-11-01 rev v5.054"
+      },
+      "uvm_source_hashes": {}
+    },
+    "unit": {
+      "binary_sha256": "3852f6270341e8363a1f038e2a1d2b0dd34e383eea08fce79a51c906fe0a7cdb",
+      "generate_command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--cc",
+        "--exe",
+        "--main",
+        "--timing",
+        "--assert",
+        "--output-split-cfuncs",
+        "500",
+        "--output-groups",
+        "16",
+        "-Wall",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-PINCONNECTEMPTY",
+        "cores/cpu08/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_backend.sv",
+        "cores/cpu08/tb/cpu08_backend_tb.sv",
+        "--top-module",
+        "cpu08_backend_tb",
+        "--Mdir",
+        "build/cpu08/backlog4-regression/unit",
+        "-o",
+        "sim"
+      ],
+      "generate_log": "cores/cpu08/verification/backlog4/regression/unit-generate.log.gz",
+      "generate_log_sha256": "9db0d09cf9f18fd1406398312ed935a789bd39cea25f125263dd853ca5fb618f",
+      "link_command": [
+        "make",
+        "-C",
+        "build/cpu08/backlog4-regression/unit",
+        "-f",
+        "Vcpu08_backend_tb.mk",
+        "-j",
+        "1",
+        "OPT_FAST=-O0",
+        "OPT_SLOW=-O0",
+        "CXXFLAGS=-std=c++20"
+      ],
+      "link_log": "cores/cpu08/verification/backlog4/regression/unit-link.log.gz",
+      "link_log_sha256": "c3f8f38a76380e9dc21b00c3d8780a2052af98d6e704203fab9d46e3c2198fad",
+      "source_fingerprint": "945cfdfe240e9c059bc58cc01e820fb0ee1f3ebebb5030cafdf820c20e92b216",
+      "source_hashes": {
+        "cores/cpu08/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu08/rtl/cpu08_backend.sv": "bc66764c9d0d2e3ca4bffcca139836797e79c8a63770c5f049850a2c5f5eaf66",
+        "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+        "cores/cpu08/tb/cpu08_backend_tb.sv": "c78a794f8c4444ca79d6c5f888d13954557d43116d0ec9f311cb74d14ed48812",
+        "cores/cpu08/verification/sources.json": "b28e6b2271aaf6b1f72426b7cdc72a3f79dc9ac41c8c7bf7df20b81e1c7d9e0c",
+        "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+        "tools/cpu07-10-backlog4-regression.py": "8bc37ef9f1646426b0c84ff3e7900c5e1b26459e44f12521cdb0c0e4b2627058",
+        "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+      },
+      "tool": {
+        "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+        "version": "Verilator 5.054 2026-11-01 rev v5.054"
+      },
+      "uvm_source_hashes": {}
+    },
+    "uvm": {
+      "binary_sha256": "f9f60e3a29fef2abfca81d6a6fb4a393bb579f309da118247a72479a5a1333d5",
+      "generate_command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--cc",
+        "--exe",
+        "--main",
+        "--timing",
+        "--assert",
+        "--output-split-cfuncs",
+        "500",
+        "--output-groups",
+        "16",
+        "--coverage",
+        "--trace",
+        "-Wno-fatal",
+        "-Wno-lint",
+        "-Wno-style",
+        "-Wno-TIMESCALEMOD",
+        "+define+UVM_NO_DPI",
+        "+incdir+/workspace/scratch/36840c8e271c/cpu/.tools/uvm/src",
+        "/workspace/scratch/36840c8e271c/cpu/.tools/uvm/src/uvm_pkg.sv",
+        "cores/cpu08/rtl/cpu05_pkg.sv",
+        "cores/cpu08/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu08/rtl/cpu05_fp_execute.sv",
+        "cores/cpu08/rtl/rv64c_decode.sv",
+        "cores/cpu08/rtl/rv64_execute.sv",
+        "cores/cpu08/rtl/cpu05_pmp.sv",
+        "cores/cpu08/rtl/cpu05_csr.sv",
+        "cores/cpu08/rtl/cpu05_mmu.sv",
+        "cores/cpu08/rtl/cpu05_l2.sv",
+        "cores/cpu08/rtl/cpu07_pkg.sv",
+        "cores/cpu08/rtl/cpu07_predictor.sv",
+        "cores/cpu08/rtl/cpu08_pkg.sv",
+        "cores/cpu08/rtl/cpu08_decode.sv",
+        "cores/cpu08/rtl/cpu08_muldiv.sv",
+        "cores/cpu08/rtl/cpu08_execute_units.sv",
+        "cores/cpu08/rtl/cpu08_frontend.sv",
+        "cores/cpu08/rtl/cpu08_backend.sv",
+        "cores/cpu08/rtl/cpu08_core.sv",
+        "cores/cpu08/tb/cpu05_ref_pkg.sv",
+        "cores/cpu08/tb/cpu05_program_pkg.sv",
+        "cores/cpu08/tb/cpu08_program_pkg.sv",
+        "cores/cpu08/verification/uvm/cpu08_uvm_if.sv",
+        "cores/cpu08/verification/uvm/cpu08_uvm_pkg.sv",
+        "cores/cpu08/verification/uvm/cpu08_uvm_harness.sv",
+        "cores/cpu08/verification/uvm/cpu08_uvm_top.sv",
+        "--top-module",
+        "cpu08_uvm_top",
+        "--Mdir",
+        "build/cpu08/backlog4-regression/uvm",
+        "-o",
+        "sim"
+      ],
+      "generate_log": "cores/cpu08/verification/backlog4/regression/uvm-generate.log.gz",
+      "generate_log_sha256": "0537978e517aaa411d3cb554c87d488a9df3a6111222e7555e1fdc5898c7762e",
+      "link_command": [
+        "make",
+        "-C",
+        "build/cpu08/backlog4-regression/uvm",
+        "-f",
+        "Vcpu08_uvm_top.mk",
+        "-j",
+        "1",
+        "OPT_FAST=-O0",
+        "OPT_SLOW=-O0",
+        "CXXFLAGS=-std=c++20"
+      ],
+      "link_log": "cores/cpu08/verification/backlog4/regression/uvm-link.log.gz",
+      "link_log_sha256": "e1015b12427ba724f12b2417da595e80559a77c9d1673b908109c851221f1301",
+      "source_fingerprint": "a62527e54f393562f15030537c4c1b175a534aec569275205896584d23f1a313",
+      "source_hashes": {
+        "cores/cpu08/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+        "cores/cpu08/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+        "cores/cpu08/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+        "cores/cpu08/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+        "cores/cpu08/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+        "cores/cpu08/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu08/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+        "cores/cpu08/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+        "cores/cpu08/rtl/cpu07_predictor.sv": "3a7a4a092126e52d1e018ccab28673eba40bbd529eaab2509520f36c5392d2c2",
+        "cores/cpu08/rtl/cpu08_backend.sv": "bc66764c9d0d2e3ca4bffcca139836797e79c8a63770c5f049850a2c5f5eaf66",
+        "cores/cpu08/rtl/cpu08_core.sv": "74f90dd296f5fb75bb67b672a838fbe0956b179911254a7917c1918181ae7520",
+        "cores/cpu08/rtl/cpu08_decode.sv": "1230a21f4e39d1d7a71f0f1d6ff1c3a224be7ef685299a4a51d5e294737da293",
+        "cores/cpu08/rtl/cpu08_execute_units.sv": "aaed21ef6d4f180f5e5234169273ea1fb48065d3b5ac25f3c027359a37de4ec9",
+        "cores/cpu08/rtl/cpu08_frontend.sv": "fbf9e0dbf44b9f41242ddacb60bd3904baa083503d99ebfa6156629f4527db63",
+        "cores/cpu08/rtl/cpu08_muldiv.sv": "e5054e876a4fa339a4ff62dc636cb9949d0db19fcda24129c4d50d99fc456172",
+        "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+        "cores/cpu08/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+        "cores/cpu08/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+        "cores/cpu08/tb/cpu05_program_pkg.sv": "91be307d959de4d2e332bb9b7b83ca9011c68a822714b0ca4a9fcf5f12221f38",
+        "cores/cpu08/tb/cpu05_ref_pkg.sv": "0f95b8d86f104c4ef5f64813f028a3ef901de58a8880309af16081df121dcaaa",
+        "cores/cpu08/tb/cpu08_program_pkg.sv": "a6c360ef816ba348e27b7bbaca91e7dc89a6bf8e7dbeda39fd71416b71c0c03d",
+        "cores/cpu08/verification/generate-fp-vectors.py": "ae80ef81050117e8d1f05ab0238ea3bef8a4f7de25a735a4d895902f66a63977",
+        "cores/cpu08/verification/sources.json": "b28e6b2271aaf6b1f72426b7cdc72a3f79dc9ac41c8c7bf7df20b81e1c7d9e0c",
+        "cores/cpu08/verification/uvm/cpu08_uvm_harness.sv": "5f0af2a08f4f2bfdbe411046f11f042a51eea67944d4713162e08adbf89c2909",
+        "cores/cpu08/verification/uvm/cpu08_uvm_if.sv": "f9b92852d036877b7e93caca39de24d010b1947daacce5e84056c088c04296fc",
+        "cores/cpu08/verification/uvm/cpu08_uvm_pkg.sv": "324c94862a963022adb26d6d1f5f2d0388a8b600f53b6f29b13d957bd22d4816",
+        "cores/cpu08/verification/uvm/cpu08_uvm_top.sv": "fbda7f9f84a4837a452d044cebe6a94c0d1a206934431e6c4c3aad17c3ad7856",
+        "cores/cpu08/verification/vectors/fp/SOFTFLOAT-LICENSE.txt": "145ea96b4a4a04a1a7738d2a2bf9e830f861971e69606187b018d9e8fc0b95c7",
+        "cores/cpu08/verification/vectors/fp/TESTFLOAT-LICENSE.txt": "862c7f1238c07addea5e7af00ae4a9b6e59150029091c4261c896bcdce02a059",
+        "cores/cpu08/verification/vectors/fp/f32_add.hex": "63dab1e461a1b2f51120c68a8b6e62f0203525248d2cddac7ef15e4df282979d",
+        "cores/cpu08/verification/vectors/fp/f32_div.hex": "0c8a1f0ee86d121fd06351912c370775925944959fb0d55d1fcefa4ea86a84ec",
+        "cores/cpu08/verification/vectors/fp/f32_eq.hex": "f2d96161191515da3a4ec02c162854d4ef93894cb9e3e72aabe6d87faa79bd67",
+        "cores/cpu08/verification/vectors/fp/f32_le.hex": "8d6f47380fc0eb5531924a9d6d4396738b389a996975dd4062c86b150763cf63",
+        "cores/cpu08/verification/vectors/fp/f32_lt.hex": "e18afe4e32f2e3e0c3e6851f7955f99ecdf6be9c28856681c6454e907d7ff80a",
+        "cores/cpu08/verification/vectors/fp/f32_mul.hex": "1e5e254e9220a58a41746630857481dec33b3157dbc5e45624f33c0e114255bb",
+        "cores/cpu08/verification/vectors/fp/f32_mulAdd.hex": "2042da8490d310991bef901700096da2c0132bd7de3fb1e4c18c448cc325e661",
+        "cores/cpu08/verification/vectors/fp/f32_sqrt.hex": "0c458001f5f4b65053817483f5799e7de04e34429823a0ce4c5f4fba13b29098",
+        "cores/cpu08/verification/vectors/fp/f32_sub.hex": "8871b2bb859df522a2b8e170a36092d7fc112102a383f4000847824c822f2933",
+        "cores/cpu08/verification/vectors/fp/f32_to_f64.hex": "f924100e2e9fed14d1eb47d8fe2503ae20b5669d6fc8e8943912b7e3c076542d",
+        "cores/cpu08/verification/vectors/fp/f32_to_i32.hex": "d4d79e10b967f16e4cc34a6128fde01ded6fa1af4c602509097ac2285a7c8633",
+        "cores/cpu08/verification/vectors/fp/f32_to_i64.hex": "58cea4ec3b5bfb4b25722340a94bd11e0a19c4c3ed8cdcfcd373ceae84027e8f",
+        "cores/cpu08/verification/vectors/fp/f32_to_ui32.hex": "e4d0e00379756cb23b8f39a98ff47158514a287a50bb8d786f596d2a19e42d95",
+        "cores/cpu08/verification/vectors/fp/f32_to_ui64.hex": "04705f4c2aebd28e863851fd54ff5ee450fe0a6b979aae25ca43e4623db0d3e3",
+        "cores/cpu08/verification/vectors/fp/f64_add.hex": "f081627d164ce0a60602f2410f8d7896ea69561d5a0f52e7240187159042ff06",
+        "cores/cpu08/verification/vectors/fp/f64_div.hex": "aa6f6b71e4ed08d4f107b40d5316091248cbfe2fd9ee9d5010c2496683f5e689",
+        "cores/cpu08/verification/vectors/fp/f64_eq.hex": "acc475f21df278e9bcda99b212b61bbb8a2ae59df923db1a87efb4ade5021e6b",
+        "cores/cpu08/verification/vectors/fp/f64_le.hex": "8e2c3d8c8a029c375d975d4592b4d45367e3e790fb3c5daf0d4fc990275376bd",
+        "cores/cpu08/verification/vectors/fp/f64_lt.hex": "2de630e96274f43481faea928b36f3b646a71e019621d4719b45f3b25b13697c",
+        "cores/cpu08/verification/vectors/fp/f64_mul.hex": "6e011f494166a618e9c295b3e04f2338c27333476187d56216db9cb0042e44fb",
+        "cores/cpu08/verification/vectors/fp/f64_mulAdd.hex": "128987d293d24d1ef4538a6cf6be280bfca6c885388f3f5787df60a3b006d574",
+        "cores/cpu08/verification/vectors/fp/f64_sqrt.hex": "a2e0158b4744791c47aade42425e63eb031b0b11c0a415a3849c3b823712e0ae",
+        "cores/cpu08/verification/vectors/fp/f64_sub.hex": "859b4132cc6b73466ff7a2bd737efac7a444172db2c8e5b9db53e8d23c8fb1e7",
+        "cores/cpu08/verification/vectors/fp/f64_to_f32.hex": "338b43dd2537ca938a38dff507d087315e46f7f26a5ec52d7fab922b7578dadb",
+        "cores/cpu08/verification/vectors/fp/f64_to_i32.hex": "6212a329aba98693a7ee6ea6d79cc72831aada1d451ee36befc8a24dbfaa0a82",
+        "cores/cpu08/verification/vectors/fp/f64_to_i64.hex": "a0493f6472088ce9da16ad7d52c3ef9ea2af03c03228fb673bee2f01adb26db2",
+        "cores/cpu08/verification/vectors/fp/f64_to_ui32.hex": "bf72b04ed3ffa4f99f75c61d4de242eb83ad5182abd88fa1b4960d2211e33584",
+        "cores/cpu08/verification/vectors/fp/f64_to_ui64.hex": "b07d7be0a3d74390e22fa3db66e1803723b6267b874067cbc5beb34e64d0a76d",
+        "cores/cpu08/verification/vectors/fp/i32_to_f32.hex": "4c7034a21efd64320b38bb7dbd2806046c26b89120bb2493690f9e09ca9437b6",
+        "cores/cpu08/verification/vectors/fp/i32_to_f64.hex": "ac44c278a34014eb12640096558df93014a5aee2be92e594906fec581b3c1982",
+        "cores/cpu08/verification/vectors/fp/i64_to_f32.hex": "c93b12accf6b491fe34d4afbe9bcb72e0df035f518e4245d53f365400e930772",
+        "cores/cpu08/verification/vectors/fp/i64_to_f64.hex": "ada946e61295b2ce8ac0ec1187ef3e0adfd9e1d2dd7f104efc233320e97cb665",
+        "cores/cpu08/verification/vectors/fp/index.txt": "04cffb335f087ec1b92300e5555ddd2cf5b98ee496b823ef20e999e63209c899",
+        "cores/cpu08/verification/vectors/fp/manifest.json": "69a8ee8befbbfb59c9d27f562dceaae5b92371f08ec95230563e4757addbaefe",
+        "cores/cpu08/verification/vectors/fp/ui32_to_f32.hex": "bcffbcf422684d03fdcc7824327c29965f62ea7f83ac359e73650cfade4a2883",
+        "cores/cpu08/verification/vectors/fp/ui32_to_f64.hex": "eae76e30cf4df90cd0e18d470a44a054a052c5eb4f1b698ccea328891bf4e06e",
+        "cores/cpu08/verification/vectors/fp/ui64_to_f32.hex": "806a7e10c393b864ed62a3e42557875d1067561b368960f1021e8ba16dc34c93",
+        "cores/cpu08/verification/vectors/fp/ui64_to_f64.hex": "cc3798db8b98afa4a43bcee0bea5965366eb59736a7b89fcda5f213534a8c0d7",
+        "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+        "tools/cpu07-10-backlog4-regression.py": "8bc37ef9f1646426b0c84ff3e7900c5e1b26459e44f12521cdb0c0e4b2627058",
+        "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+      },
+      "tool": {
+        "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+        "version": "Verilator 5.054 2026-11-01 rev v5.054"
+      },
+      "uvm_source_hashes": {
+        "src/base/uvm_barrier.svh": "97a583b0fa428434a9efe7bd135a2d2a3e81434a4c0d66875d231e6b77938b9c",
+        "src/base/uvm_base.svh": "0d4ff984106fcdd9f0051aea870544e050a8c52bd5954f9b0bf312e6e536d826",
+        "src/base/uvm_bottomup_phase.svh": "fa3cc0a23e00c5a59e846b3fea07292980a59ab3534713b03b9c61ca2e12fcd0",
+        "src/base/uvm_cache.svh": "1448cab889766d1a4586f5b019bb3f5cece603f3ab491afdb52d27d02317550b",
+        "src/base/uvm_callback.svh": "aedf64af9e84d24d92d0fde574e942b0ebdda736642618e4646c93a2c1f4395c",
+        "src/base/uvm_cmdline_processor.svh": "fdf46bd77a9d4522f9c39ee934eaef22b13424d1f66b0d6cbe9e643fa3963121",
+        "src/base/uvm_cmdline_report.svh": "31533c97fdd27d4ab7465ebaa52f9de1b4fd9aa39943584394a967a710fe8535",
+        "src/base/uvm_common_phases.svh": "2ab70f508e202d0207e482452b4f87a935b6df29b368c813067960396848f97f",
+        "src/base/uvm_comparer.svh": "dbeb47006109b543c6bbf8b1c010fffac84caaa01ee8c6d75ad30eb7077589da",
+        "src/base/uvm_component.svh": "810f99ee487b2cd5656ff10529fa54741e226dd8714f42d78bb8a86edaf4d942",
+        "src/base/uvm_config_db.svh": "19b98ac6502b4ac58e3e0933f5e799f76126c4e9539d48a61fc02b10459d0e6e",
+        "src/base/uvm_config_db_implementation.svh": "de3503f6b1b8871b7dba389f79a91bc1499080cfb8ee5a5f581367b186fad7a5",
+        "src/base/uvm_copier.svh": "ccdac5d3693483884bcd88ec76387db6cb33687fdcdf32ab922ed21c05379cb1",
+        "src/base/uvm_core_state_callback.svh": "409050cfa0d70879d78d981415817087f67ff49d0c0ef0047b25d3b45fb45a8a",
+        "src/base/uvm_coreservice.svh": "f481ea9c8a931ecc182f62c145dbfda8221923fb129b76aa448cfb82dfba2dc6",
+        "src/base/uvm_deferred_initialization.svh": "735b9b1ee86f7d7a08389cdf5a57b71a44c1fd6fcd274edb1221bf50913ad6d7",
+        "src/base/uvm_domain.svh": "78c04e759a132da5ce681467f986906804b0953a6214c08d4e4572f115b14fd9",
+        "src/base/uvm_event.svh": "882eb8839db188b7c510a1bc19bdac4ffd3f792fc92f4c950d853b235599bd4f",
+        "src/base/uvm_event_callback.svh": "9c636efa3c491e1eb2edd9f42d9c6ab82592329c7f5c3e67b7190a41efaea93a",
+        "src/base/uvm_factory.svh": "b1cd2bf240b0b2f8ce8c54c21df11d566927e10f091fc707dc6e932dfd22ac3f",
+        "src/base/uvm_field_op.svh": "24ecde51e7b2bf80f2b84d30755eb198fef463e78991c9a72586d67632ac587a",
+        "src/base/uvm_globals.svh": "b28c1ca91aa4b9d284ca91eaac43e689548e8bba472b1859a4519eec36c784c1",
+        "src/base/uvm_hdl_polling.svh": "f43a864c5a7a1e34bbf6d65572d2a530049ad355c237503e126b345ee973a502",
+        "src/base/uvm_heartbeat.svh": "3a2cb3bd8e8e21d1929d8c075f1e753eb069d571da169913a47fb0fd3a5ae243",
+        "src/base/uvm_links.svh": "dd8d89427d7f18f9aa10a26fcc857039ccbe349f1247e8322d00114f319b0aea",
+        "src/base/uvm_lru_cache.svh": "3385a8b2a6a9236c3a06c6c92a7dd9e3e22743e02b821ee6205ef03862c157f7",
+        "src/base/uvm_misc.svh": "d94a5e65b9a9dc8ee6b4651519f0471bafc87765efc4912d88382deb77ebed73",
+        "src/base/uvm_object.svh": "b57eb3d00919118ffef0f20ad6ca222f1b4df0e75adf8bd94fefd3eae5fa3e1d",
+        "src/base/uvm_object_globals.svh": "ccb05396cbcc0f987a501ef806cefb0a7aa46019524f5d321efe9e0a1020eccb",
+        "src/base/uvm_objection.svh": "14b9d3f33f65bae68a4f350f6b8f586315d8c895ac24545dc244952040555e4a",
+        "src/base/uvm_packer.svh": "ea09b16cfab77b7382643604b547c7eceb7400ca3e44f75881569f1aff109833",
+        "src/base/uvm_packer_array_extension.svh": "c039b064520e5080a85709a70e46cf2db62359c4d89441502c44bf4bfa5536a6",
+        "src/base/uvm_phase.svh": "140aae6bd4f9a008ac6fe1b157d82a75ed15ae6d60ea54e14adaca32efc15c12",
+        "src/base/uvm_phase_hopper.svh": "c59fc022e50e9f0324e8528b175e4408341e096095145e00dd901951292d6f14",
+        "src/base/uvm_policy.svh": "9b6575fbfabe970bab172a953e0029f5632bde7953624fb497594d94f1a22b4d",
+        "src/base/uvm_pool.svh": "3a58b9d3a70b31b822df147a370db8f7832b7d9b0e343d6143295428d9a742b7",
+        "src/base/uvm_port_base.svh": "ef171afa46e18ce6abac599c19e9db154a98097bf51137432b1415f98f234f50",
+        "src/base/uvm_printer.svh": "c2df6a610cd8714ec200cccce53a98b7ef6c4f66068c04b5cf8a42a9c29d6493",
+        "src/base/uvm_process_guard.svh": "5d7a4f167ed045cc4578fa4124604eb11c2be044c0905bca610b3264f485f3b0",
+        "src/base/uvm_process_guard_base.svh": "ff30d611f1c7acafbf031e22edc6170c270d4b2f1def3f68a14cb4efd65d3aac",
+        "src/base/uvm_queue.svh": "20a55290b77acf914a9fcef76853f1442f0b1a5a14140dc1f93774460cd204f9",
+        "src/base/uvm_recorder.svh": "d500e7e621f1df518f8117222e90b986ec7b8a5811f07fb28430947aa3c822f1",
+        "src/base/uvm_regex_cache.svh": "7270244f8b0df75c56801fe50dea7c17d4fd5bba410e0f749aec1a0139f79215",
+        "src/base/uvm_registry.svh": "a94e186a894c04447b15e1f6102e04205942335be29bfadd4386cba30cf1873d",
+        "src/base/uvm_report_catcher.svh": "5366805efcdcba80d26aba1cab3e746f7f9db8a0a83d669d455a330cf643bc63",
+        "src/base/uvm_report_handler.svh": "b2a4789f63de890a5f178810d32363b0df655f0155e4b95afc63289e4aacf5c8",
+        "src/base/uvm_report_message.svh": "3221daf5b6a28892f5b3b20bb80c4e3f51cdb20b1d6bd3a1163c9965d1785139",
+        "src/base/uvm_report_object.svh": "3c1e6ec93854b427ca22180e1c9a47cf39e5834d481cf8c19743ac1c2f246d74",
+        "src/base/uvm_report_server.svh": "298726675b53ea8000642a8fb5fc975c66bc57b01204faf5abd82a8b01d01909",
+        "src/base/uvm_resource.svh": "2201a98c8964514e551003066c791c941e5efbc3120eb24de279feae8602406d",
+        "src/base/uvm_resource_base.svh": "49726c25767d222d2f0a84ef02023529223ab8de9e430909a36f8c08aa9bfb19",
+        "src/base/uvm_resource_db.svh": "ff19cdfbe583004b2fe525845d8980bd9577e79fc958f74fb95cbeeb25bc5ebc",
+        "src/base/uvm_resource_db_implementation.svh": "09606c79830bd113daecebe5dfea9d0562504ae277bb897b8d803caa06622555",
+        "src/base/uvm_resource_db_options.svh": "c22e6714d9afb39305e38133580ec150da1c704ed00c61d8a5b974d053e954e2",
+        "src/base/uvm_resource_pool.svh": "db3b5d8762272f1e70d1611199003c6163e6c0a6a0c6e168d8ecc72f04cac696",
+        "src/base/uvm_resource_specializations.svh": "6492464c44de55185a69ce08fb9732e33676b819e700d9e4a8d75433d1e284d8",
+        "src/base/uvm_root.svh": "cfe1b5820883b39453f0cbcc1c44774ca5c14eb2b3e8ef518d86cca0d37b9066",
+        "src/base/uvm_run_test_callback.svh": "689c4cbc1adc2f263db3405e623b19ec3c79e8d5c8c75a818f1f845eb01442bb",
+        "src/base/uvm_runtime_phases.svh": "bdc767a75e7cca2f9978aa44802e42ce922eb48bd53fb35fab43617fbb0a3f3f",
+        "src/base/uvm_spell_chkr.svh": "a2f124e88dc6920dd82ac2270788fe23ee2d4d0a99dea754a326a354a55423fd",
+        "src/base/uvm_task_phase.svh": "2b11109232d35d3d29ba50fc38c1a8a6ca08752fb2d8c78b75d4f5de20b096df",
+        "src/base/uvm_test_runner.svh": "79aee14d9eaefe251635d8eae6a444705bafc3db895e63a1bc9077e262c876d5",
+        "src/base/uvm_text_tr_database.svh": "1f4f71aabdb896aca0ef8a0e9b65f8ad1e2c3f2eedc646fb90a251ca51546d36",
+        "src/base/uvm_text_tr_stream.svh": "71d22687a3708fb8723e9e52362cc4bac8119f0bd2eeb0b9f1695a6fadfe9be8",
+        "src/base/uvm_topdown_phase.svh": "6b8c09c682540335c207695b248f341569e4ea52ff3e0a17d9c047d054f656a8",
+        "src/base/uvm_tr_database.svh": "0eeec8c07f184fe87e0a71ac43f0265831b69ad654d14ae030f864cf7d0275b5",
+        "src/base/uvm_tr_stream.svh": "bc5259184717641518553f8c8a0537165c96c3b63c836e8f68e6b7976ec88bee",
+        "src/base/uvm_transaction.svh": "60160f5a5c15787b677ecc76ebfe7f9d5aa00ed07da7de216bd8c0d9ede354f8",
+        "src/base/uvm_traversal.svh": "4d3122882ba4fdb9eb4ee152bdc83ce67d532fd1ef3caf49bf615f3017b994b5",
+        "src/base/uvm_version.svh": "72e3c8291e0374a5cb88b04a863e27f5c317fd8e0ec071a3dab350a4dd027901",
+        "src/comps/uvm_agent.svh": "968a2de9e7870214aaa12f3861b7486fea3de5c8fe32c122812f89ebe73cef02",
+        "src/comps/uvm_algorithmic_comparator.svh": "e3fcb3c74143e9bdbcb50e28601bfdbe6d9fad9ea31eb866490eb5f4904a2d3f",
+        "src/comps/uvm_comps.svh": "82ed0a1de196a26630e32e29dba14511fbab58d30a448ff1e16c8d7a8ff58278",
+        "src/comps/uvm_driver.svh": "52967017b12838c57cd409187116d89842c5fd430990d5d5d13939c6c2b8d9c6",
+        "src/comps/uvm_env.svh": "92b606daf6c2f594f195e348167475f5d927d4061f398bd5866ae697ee69beda",
+        "src/comps/uvm_in_order_comparator.svh": "a3e2f1b4f9a3e53478c1add48d837b13f633686599685945f6b01c6d9aa0b4c0",
+        "src/comps/uvm_monitor.svh": "adec3d2995465fb8df76754876f8d4183aaf812c10082962dc8c7905d9cddccb",
+        "src/comps/uvm_pair.svh": "439ebb5237484df723c3624f8cc408dc87cd542593e64ff883482433c8857616",
+        "src/comps/uvm_policies.svh": "e6e968d0e01e652ec2df710c7566c06512c0cf0e74fc222b17edb5e1b4a07d6d",
+        "src/comps/uvm_push_driver.svh": "ad4fb12d2fb82b069b7c1ffb7e484b66d3c1d46cdfbac61579c7384f0fc11fdb",
+        "src/comps/uvm_random_stimulus.svh": "4b05317cf5a7e4a3fe350d2ade3cf5f28bcb9e419483d2cf3dc791ac8e518cb2",
+        "src/comps/uvm_scoreboard.svh": "af8c1c4a28791c939f1d5ee7c341f9df1e72461943373fbf1c1dea654af18fc1",
+        "src/comps/uvm_subscriber.svh": "841c5631a5527724857db0b413567ab116bbeaa348086867ecc0ab3d3ebdb135",
+        "src/comps/uvm_test.svh": "cb15e1aea25ee6a5f820e018ca4b563a6f8f08c9b4a7b77d4f8e4872c776e6e6",
+        "src/dap/uvm_dap.svh": "5c22da0c5c78666e9fb53920e27df9051da115c167036af23030781f75a57a5b",
+        "src/dap/uvm_get_to_lock_dap.svh": "891d18fd9b5046f9a62ce597167815e73038448ddd0f53b790293b973bba154f",
+        "src/dap/uvm_set_before_get_dap.svh": "3999f71e5013cde389edf0daea758ce3744ac0812c1f9f2d3d138acf675549bb",
+        "src/dap/uvm_set_get_dap_base.svh": "dac0405e718c5ba4f01a36218157fe1b0cd51bf6a6ea79f3cc33591810190bf7",
+        "src/dap/uvm_simple_lock_dap.svh": "c67e87b89699febeb235e17cd0382a15cbca373222c75908ecfe1d9c019b424e",
+        "src/deprecated/macros/uvm_sequence_defines.svh": "6bcf69e8831e9922f65f5e9c5d90eb0224c77097b7e815ada5d416e92395ea06",
+        "src/deprecated/readme.important": "0b0f95a67c9fd0992c56361cbd39da615d324e7b5b04f449665fdefe4acaf35a",
+        "src/dpi/uvm_common.c": "3d36c3ee2bd6d0d751e4b9c6040ce73fbc61c9ed964830dd3127e3ef7b1859b8",
+        "src/dpi/uvm_dpi.cc": "5730f1e372362463c9d378b6bacc85162ffd94d037dcf3f18611c7c5d3f62899",
+        "src/dpi/uvm_dpi.h": "02fb5dd1256c932b6a53edd4d5b243a083326705b8d14b9a0514e9dcba839885",
+        "src/dpi/uvm_dpi.svh": "b0b395bc983c2c24c312f03ef15c38d3d8755b21d5f4d2294f0c324c1249eb9a",
+        "src/dpi/uvm_hdl.c": "5b73c24bd3391a2817f96f11daa11f8d022fa5b1800e1ffc29a1711044491abb",
+        "src/dpi/uvm_hdl.svh": "fe7c11d1c6a4c9b123e88d857f0da0d32f610c7025391b3cff70c3d650c8e149",
+        "src/dpi/uvm_hdl_polling.c": "6aa9e44bd94c4537b81b10a8a69aafbe6d89dfa132e4b2ebc0c13d6564fc1d30",
+        "src/dpi/uvm_hdl_questa.c": "45f2ac843d7a0a7b3ee0a780957e61e7c0f21c35a9de87b6349e9e78bf9e1b48",
+        "src/dpi/uvm_hdl_vcs.c": "c001a85b43e0ec4f39f08ea40a576a807d064d487ad2e0ed59f0e69d2caaf59f",
+        "src/dpi/uvm_hdl_verilator.c": "8d8ec4756558d69aaff0ff7b28c9cfa02dd33053d8c195562117dae6b42357e5",
+        "src/dpi/uvm_hdl_xcelium.c": "26b52b8bbef340ef551a0f1f005f76307435c78d2d1121ea6f26d02a44843939",
+        "src/dpi/uvm_polling_dpi.svh": "f08b96a078829c0ef88e63d49284117a6a50f440e10cd9c9631f3dfdac2d54d4",
+        "src/dpi/uvm_regex.cc": "76c9302cb4ee79267062fb59cd70b0f2c723d291903332d42cdf63af38ac6836",
+        "src/dpi/uvm_regex.svh": "b52037aee1250839b0f2dead0942b5ef6e2166bc67371846e1ec63b23f0cad10",
+        "src/dpi/uvm_svcmd_dpi.c": "5f4f2cb431379d597fe77d876b709663ab0e0c4d5d4532b820147b8a650fb28d",
+        "src/dpi/uvm_svcmd_dpi.svh": "a72ca555ffb207f11cdb433b8c3504b41f56f78d106de5b12af51e96d7d37312",
+        "src/macros/uvm_callback_defines.svh": "758c7c9cbb7a0bd5e07a482a1d5d0b02b2bdd7a9341f146f5d03916a10d9a510",
+        "src/macros/uvm_comparer_defines.svh": "2df6967a0b363ff95bbb71039342c4c06b8f79007aa970131bdd1702a14792c2",
+        "src/macros/uvm_copier_defines.svh": "fe9594c794f17dbf063bb882a536768d4eac9141c6ce5fa527d17e5661da612b",
+        "src/macros/uvm_global_defines.svh": "34a05a57700e5eba4b47eab09b6dff94e1b02d68a195d192d9a39271a50bfc01",
+        "src/macros/uvm_init_macros.svh": "2de1adcf8b17c4b8887656b31b3edfbd8cb79443c4728a892b9304621834e2cc",
+        "src/macros/uvm_message_defines.svh": "55ff3eb5a3af6aa8e3862f1e1479826bd12dd7fd9cff4b89d63e14828019d8c9",
+        "src/macros/uvm_object_defines.svh": "f75e099c20db70979bbbf85b29aaea49bc3661ee98f7a68583870349e8015bad",
+        "src/macros/uvm_packer_defines.svh": "3ba3af24bf24ec5f3202302b03ad166774f90324247fa925d7dc997ccb601f75",
+        "src/macros/uvm_phase_defines.svh": "6381b896ed2111f4e9a96be73fdbd01f8a244f87bf25079fcab160e0c8f040ce",
+        "src/macros/uvm_printer_defines.svh": "93b05838e720a362a953e101b0438a6eb5e0895ca1f8b6d40b0c0cfc848cb7d1",
+        "src/macros/uvm_recorder_defines.svh": "96fa335ce0eb43d0fc14432dcc71eff7433399bec7744292174a7e53cc7203c3",
+        "src/macros/uvm_reg_defines.svh": "60b008879e8f1e8f947f288e8444e2b016fb85d805fbc520accb89900102021a",
+        "src/macros/uvm_resource_defines.svh": "b3b2931e8f1e3dd1345b68632a3b141d88051779fd30d11af555eb87ea1d37af",
+        "src/macros/uvm_sequence_defines.svh": "9560e1bfb2ea8053e7545d5f2471eea5b4e2ea27185c18549821fa9a779bc6d8",
+        "src/macros/uvm_tlm_defines.svh": "96b42a820b74f543bcaabdfddc256cd395f3364cfa511b301e9727c80123c3c9",
+        "src/macros/uvm_undefineall.svh": "12e76b52e2619d91c46584fc354f95b49a74d216b3b9ea53f22aab0f4d2dcf65",
+        "src/macros/uvm_version_defines.svh": "ce03359300c17a3cb0dc3bc436f220025d7696e95a9a1ed71ff992df7846684e",
+        "src/reg/sequences/uvm_mem_access_seq.svh": "0c09c6fede88a4c1f477b53af5338537056497c985a63d4c07dcb40a1a1bf1b4",
+        "src/reg/sequences/uvm_mem_walk_seq.svh": "cead79e9c7621e561f36f3d5499899790504108a25a5850c0e3eebefc7111e5b",
+        "src/reg/sequences/uvm_reg_access_seq.svh": "8903a68dd75b6be05a69fd391931a3a3a6dde6fd2ec470aeda833afbf3c3a332",
+        "src/reg/sequences/uvm_reg_bit_bash_seq.svh": "df437eff08cd1588d988ec88c40c61877bea2ecad783ace83fad1d342132c2ec",
+        "src/reg/sequences/uvm_reg_hw_reset_seq.svh": "a8d697411bb030b1c5c65e76a3d1acf16856b51ee72a92b16c6cd2a9009f2629",
+        "src/reg/sequences/uvm_reg_mem_built_in_seq.svh": "b7545efad0091513a9c23feb09974fdca138c17e3681b91ea5d85f6a34c52a55",
+        "src/reg/sequences/uvm_reg_mem_hdl_paths_seq.svh": "76a567d24f0dd3f76fa625be80dd371aa1028cd5f813503d2d16da3513142e97",
+        "src/reg/sequences/uvm_reg_mem_shared_access_seq.svh": "4c9db5157536ccc871d2b83ad22b1b04c85b31cf2e9756961084dbb9395bb20e",
+        "src/reg/sequences/uvm_reg_randval.svh": "c88c685eeacdaca546ebd40c4da3a3c070ac82b16357c2c0dd10e9e960853ca9",
+        "src/reg/uvm_mem.svh": "1d35c6d3733cd4bbd4727734603da2cb89a9ce052660924ab39fcf34114d831a",
+        "src/reg/uvm_mem_mam.svh": "71159251923c0f25a8c1690d31ada2e53031178852d4639c6b25dd85e9ca1da8",
+        "src/reg/uvm_reg.svh": "45b0c924baef91a276006fddc30a76806302380a0afaa455184443f58a490ed8",
+        "src/reg/uvm_reg_adapter.svh": "b07dcbbd1a428798a6bedae19925d1d51f37ba0d1a590fabef11d6bd1746d380",
+        "src/reg/uvm_reg_backdoor.svh": "91eb9887a09adfeb1b76f5209ba05940f7fda26b92f7e72502c1180bc6903221",
+        "src/reg/uvm_reg_block.svh": "fe4ae89c5392dc3a82c6ed60c6d314834dbba51ceaf38b76d565ffdd94793647",
+        "src/reg/uvm_reg_cbs.svh": "cbc6911e98d87986b70ef64e25d03dda7d7ad6b122f803ae08d8abeba218ef99",
+        "src/reg/uvm_reg_field.svh": "3afa3cb8596024de755745d8a1ab3d98b701828a230df9cc0c34ca41aefb7b40",
+        "src/reg/uvm_reg_fifo.svh": "3e19c420a7b663f4684ef003361011bcdb9b598dd283453210d80824db4c9686",
+        "src/reg/uvm_reg_file.svh": "a4b3f01fb1b0367bcea165f3ef0d0cf26d76d50368f85e08842f1ddf78be5ed2",
+        "src/reg/uvm_reg_indirect.svh": "5d58904fb3d63648bdaf0f77e45faf87ea549df868230b1b33114598851323cc",
+        "src/reg/uvm_reg_item.svh": "dafb3ab2822c119568ebbba44052b54eab363c3a731c05054d7cf63f7e9a4cb5",
+        "src/reg/uvm_reg_map.svh": "7cf3f3f03583c1a0ca422992aa72c792d3e17be733feef8dccad89f3615c4bca",
+        "src/reg/uvm_reg_model.svh": "c721e5d667301afdd220f7294b205a7478acec4c96b3fdc14db268c9f6164794",
+        "src/reg/uvm_reg_predictor.svh": "5ad0dcb7ba55deca030c295c618e79d35096d85b757f82398120fea766f3d632",
+        "src/reg/uvm_reg_sequence.svh": "f4ed751712b442131053692bba406a913556272db8762c4785240d2e07f04951",
+        "src/reg/uvm_vreg.svh": "a860750668d34ef1f08c2689313e52f292d1e1ff01669ba36af749c06b219b2d",
+        "src/reg/uvm_vreg_field.svh": "e2c448ef097026d209f684ab4396e3fc16eedaab86d70888c69081f4251d115c",
+        "src/seq/uvm_push_sequencer.svh": "2e700fbdc83a8aa2de9e35f72a49abc069ab25c25d219dd95d93a939c0d159eb",
+        "src/seq/uvm_seq.svh": "6b9c61a19ea6beab5c25458931fa15d43851c7ecdbc468f64a23572be0a4f782",
+        "src/seq/uvm_sequence.svh": "0d53cc52d7fdefa78ef0080589034b3f89931e7c5aafbc347c7daf1a405b508e",
+        "src/seq/uvm_sequence_base.svh": "89de5d81dbb436d5828f2279c534173ae54843509c53490b0b2fa215edb3c129",
+        "src/seq/uvm_sequence_item.svh": "255231f4f8ec420aa2bd7ef55a32a2bba95964c7b9e9812ec92085dab14392a1",
+        "src/seq/uvm_sequence_library.svh": "7ad34698130abfcc21e335ca168183b0af8411fef73ca56d0d25382a8b23fdc1",
+        "src/seq/uvm_sequencer.svh": "a1b4a0a4b8e7afb15007c961971393da103fc9c3a5c97b78fad7ccf0bdc4784a",
+        "src/seq/uvm_sequencer_analysis_fifo.svh": "a085e74c130ed2de9c1482db45075db9c93c66d4e729a49911bdcb12eee46f20",
+        "src/seq/uvm_sequencer_base.svh": "ead3297f81e1ef17c5c42032d1406e7762f83c11305d90eedd46a338ee4a7cd0",
+        "src/seq/uvm_sequencer_param_base.svh": "c6988a7f552ab36e809fef912402cea779f160a007f799d75759c29f59d44929",
+        "src/tlm1/uvm_analysis_port.svh": "c505e896e45010201550cc8597a40a26a03ab10086362b846c00d91393100916",
+        "src/tlm1/uvm_exports.svh": "d02c393b435bf8edf09c1da17939006d8f228f91930b8ae52b22907c777f735d",
+        "src/tlm1/uvm_imps.svh": "39fa5501690e9d60ce927ccb96e4b4bf5cf78a1dfb026b87da0fb650365bc192",
+        "src/tlm1/uvm_ports.svh": "1395e34ead4b462c29bebade6ab9a03f91e82f90e8832929779dda5013064192",
+        "src/tlm1/uvm_sqr_connections.svh": "783472741aca36d060aea7d49e3daa835577febc5fcf9cfbf344b855dc71631a",
+        "src/tlm1/uvm_sqr_ifs.svh": "22b6a2d1d37f322a032f48e50d2758bf19c5192cffbf51e3e8a9aca64dc1fd6a",
+        "src/tlm1/uvm_tlm.svh": "6b2933ab4d821a1133acdf34e283cfa7c867ddbb89032da7ee9aacca15bd6fb5",
+        "src/tlm1/uvm_tlm_fifo_base.svh": "6422be0d9fe43581408442e7c3084e18fe85c630ca1b57db434a01fad65922ae",
+        "src/tlm1/uvm_tlm_fifos.svh": "059f18fcc291c4a59c73475c564025441ac32abfa53364ac48fb5b6e41528170",
+        "src/tlm1/uvm_tlm_ifs.svh": "bd9fa0233afce40270a6bd788978328a969c3fd12d1bdf54d5d335d122d28bdb",
+        "src/tlm1/uvm_tlm_imps.svh": "39ccb1ed4ccfa342953e4cb440fdf7c460a7561c179fd513af43ec3ce140ffb4",
+        "src/tlm1/uvm_tlm_req_rsp.svh": "87a468c39da273c716ee0effce02734a129e44e4fe870b4c8d2312db2fc6512f",
+        "src/tlm2/uvm_tlm2.svh": "7e799a33d3c8c6252b82874af2264abadd571c5e90f9fb886ba4da94a286d043",
+        "src/tlm2/uvm_tlm2_defines.svh": "d6b3a2d14ab7317667533f892890a8d7516ef4d7786b0edd619e33f97c4cd37d",
+        "src/tlm2/uvm_tlm2_exports.svh": "1b520603accd744d44b10a90ec34401ca36309ee75bc052843e0b37f90811694",
+        "src/tlm2/uvm_tlm2_generic_payload.svh": "efe63b70d305f830a74f2b4427e70a2b87cec9af802fd4057eadc299f52a12b1",
+        "src/tlm2/uvm_tlm2_ifs.svh": "c646360106c4386baff619f5bac80a7e989f53ecdec58d66d8ed3c553dea3505",
+        "src/tlm2/uvm_tlm2_imps.svh": "3257cf0986a751acf19d55b3fed678edd98dc91dd8327de098100eb6b5ba043c",
+        "src/tlm2/uvm_tlm2_ports.svh": "5b2167f9a11a21b8af9a9e98d73d980ecfbd2703c709bdeceb03d7590ba66802",
+        "src/tlm2/uvm_tlm2_sockets.svh": "bd9ab5fb1b7509c93fb1b3edea8242e512d1a78f7ea778ab8d747d492f820cd2",
+        "src/tlm2/uvm_tlm2_sockets_base.svh": "49d3c05febf5725e20a8a2d38a3ca327dcfcfabd0eb5ab11c5aabbcde19797f5",
+        "src/tlm2/uvm_tlm_time.svh": "2eec496f4b740bf4c740611d3b5a0d0f0bd934c90a836564ec0c961903d7415b",
+        "src/uvm.sv": "e0edf2abf60ba7644275b960b8de852d790a40dfd01bb530ae92152306229fb4",
+        "src/uvm_macros.svh": "d2fe13c3a17b0f1d5096cc81891eacf5aff1ae51b011113983d383d6af29da65",
+        "src/uvm_pkg.sv": "f7064d1e5f2a87a8827b7da1ddb2ab86acf6efdec17a7ef6814fc3b3b010a366"
+      }
+    }
+  },
+  "cpu": 8,
+  "kind": "complete-declared-regression",
+  "reused": [],
+  "runner_sha256": "8bc37ef9f1646426b0c84ff3e7900c5e1b26459e44f12521cdb0c0e4b2627058",
+  "runs": [
+    {
+      "build_fingerprint": "13201e5f5ccd7f8d2b9d66e048b73769ff91b542a2751d5068a3c59c56a9797f",
+      "command": [
+        "build/cpu08/backlog4-regression/fast/sim",
+        "+SEED=1",
+        "+MAX_DELAY=0"
+      ],
+      "command_sha256": "d2155882db11abd01fed994d24f9d581754807ec769aad8e67cddff31a44eae7",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=0"
+        ],
+        "name": "fast-seed-1-delay-0",
+        "tier": "fast"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/fast-seed-1-delay-0.log.gz",
+      "log_sha256": "c53ef59d55e1c39a11496aede44cc33c246adff939d0d94db506824e5aa34f51",
+      "values": {
+        "bus_checks": 788,
+        "cycles": 11628,
+        "events": 1372,
+        "max_delay": 0,
+        "max_occupancy": 8,
+        "out_of_order": 634,
+        "recoveries": 38,
+        "seed": 1,
+        "stage": 8,
+        "tests": 14
+      }
+    },
+    {
+      "build_fingerprint": "13201e5f5ccd7f8d2b9d66e048b73769ff91b542a2751d5068a3c59c56a9797f",
+      "command": [
+        "build/cpu08/backlog4-regression/fast/sim",
+        "+SEED=1",
+        "+MAX_DELAY=7"
+      ],
+      "command_sha256": "7bc72b9496f8f859d840b4fddb3ee035227a7dd501c244834683ff6b34a84312",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=7"
+        ],
+        "name": "fast-seed-1-delay-7",
+        "tier": "fast"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/fast-seed-1-delay-7.log.gz",
+      "log_sha256": "7f67460c5604b5e70435da18bd05a740d7ca2b941d9fa65cb60b4edb2f96bd65",
+      "values": {
+        "bus_checks": 788,
+        "cycles": 12985,
+        "events": 1372,
+        "max_delay": 7,
+        "max_occupancy": 8,
+        "out_of_order": 646,
+        "recoveries": 38,
+        "seed": 1,
+        "stage": 8,
+        "tests": 14
+      }
+    },
+    {
+      "build_fingerprint": "13201e5f5ccd7f8d2b9d66e048b73769ff91b542a2751d5068a3c59c56a9797f",
+      "command": [
+        "build/cpu08/backlog4-regression/fast/sim",
+        "+SEED=42",
+        "+MAX_DELAY=7"
+      ],
+      "command_sha256": "a55ed885b5b592d33a9dca5cca33904662870709d8baca90a322d108ae7a6e54",
+      "contract": {
+        "args": [
+          "+SEED=42",
+          "+MAX_DELAY=7"
+        ],
+        "name": "fast-seed-42-delay-7",
+        "tier": "fast"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/fast-seed-42-delay-7.log.gz",
+      "log_sha256": "5060ac89e9f19b31c8f8987ac45d10a3555f8b363abbd40de650056d3042a17a",
+      "values": {
+        "bus_checks": 788,
+        "cycles": 12841,
+        "events": 1372,
+        "max_delay": 7,
+        "max_occupancy": 8,
+        "out_of_order": 641,
+        "recoveries": 38,
+        "seed": 42,
+        "stage": 8,
+        "tests": 14
+      }
+    },
+    {
+      "build_fingerprint": "13201e5f5ccd7f8d2b9d66e048b73769ff91b542a2751d5068a3c59c56a9797f",
+      "command": [
+        "build/cpu08/backlog4-regression/fast/sim",
+        "+SEED=20261205",
+        "+MAX_DELAY=31"
+      ],
+      "command_sha256": "d413649a1f7787a21bc2f0607d3b96059c5c75daa03161df63423be95e02a176",
+      "contract": {
+        "args": [
+          "+SEED=20261205",
+          "+MAX_DELAY=31"
+        ],
+        "name": "fast-seed-20261205-delay-31",
+        "tier": "fast"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/fast-seed-20261205-delay-31.log.gz",
+      "log_sha256": "d891747ae6163d0f9a4f210937267ffb082eac03474444e840e1809f104d9e5f",
+      "values": {
+        "bus_checks": 788,
+        "cycles": 20759,
+        "events": 1372,
+        "max_delay": 31,
+        "max_occupancy": 8,
+        "out_of_order": 511,
+        "recoveries": 38,
+        "seed": 20261205,
+        "stage": 8,
+        "tests": 14
+      }
+    },
+    {
+      "build_fingerprint": "a0988abaf0ba7a79957c671f6b1e43b0d0e65f785183640ea6b6a3fdb82b9abf",
+      "command": [
+        "build/cpu08/backlog4-regression/inherited/sim",
+        "+SEED=1",
+        "+MAX_DELAY=0"
+      ],
+      "command_sha256": "72de193bdb12f5787f814283356ad05d23ffe447dc5fab4b7c70374f7ae3f39c",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=0"
+        ],
+        "name": "inherited-seed-1-delay-0",
+        "tier": "inherited"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/inherited-seed-1-delay-0.log.gz",
+      "log_sha256": "82242a7ed1ff17856174fd4ce4cb5f85cf743a30813ab1e81c98c66bdcc4532a",
+      "values": {
+        "bus_checks": 2934,
+        "events": 3057,
+        "max_delay": 0,
+        "seed": 1,
+        "stage": 8,
+        "tests": 23
+      }
+    },
+    {
+      "build_fingerprint": "a0988abaf0ba7a79957c671f6b1e43b0d0e65f785183640ea6b6a3fdb82b9abf",
+      "command": [
+        "build/cpu08/backlog4-regression/inherited/sim",
+        "+SEED=1",
+        "+MAX_DELAY=7"
+      ],
+      "command_sha256": "d70c4facac9e4f0d6e0ce05c213fd28c80cd6c2a78249dc9c7b0c036358673f0",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=7"
+        ],
+        "name": "inherited-seed-1-delay-7",
+        "tier": "inherited"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/inherited-seed-1-delay-7.log.gz",
+      "log_sha256": "753c1b1c239c28ece3ad4e5d9f34690d36e591f88df766a8b0f88691aed4181a",
+      "values": {
+        "bus_checks": 2934,
+        "events": 3057,
+        "max_delay": 7,
+        "seed": 1,
+        "stage": 8,
+        "tests": 23
+      }
+    },
+    {
+      "build_fingerprint": "a0988abaf0ba7a79957c671f6b1e43b0d0e65f785183640ea6b6a3fdb82b9abf",
+      "command": [
+        "build/cpu08/backlog4-regression/inherited/sim",
+        "+SEED=42",
+        "+MAX_DELAY=7"
+      ],
+      "command_sha256": "e5f30f1945a746f637fda9fa17ee0e378ebc2294d7a2059a153472c1a0da7af2",
+      "contract": {
+        "args": [
+          "+SEED=42",
+          "+MAX_DELAY=7"
+        ],
+        "name": "inherited-seed-42-delay-7",
+        "tier": "inherited"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/inherited-seed-42-delay-7.log.gz",
+      "log_sha256": "2b84aae0dcc7bc4c21b9e326a6af2a2fe80b615de8c063834fb91b0a13256a24",
+      "values": {
+        "bus_checks": 2934,
+        "events": 3057,
+        "max_delay": 7,
+        "seed": 42,
+        "stage": 8,
+        "tests": 23
+      }
+    },
+    {
+      "build_fingerprint": "a0988abaf0ba7a79957c671f6b1e43b0d0e65f785183640ea6b6a3fdb82b9abf",
+      "command": [
+        "build/cpu08/backlog4-regression/inherited/sim",
+        "+SEED=20261205",
+        "+MAX_DELAY=31"
+      ],
+      "command_sha256": "5eadb51636c66fcc36b513a66f302b73465e2724b8ef674373ca120a79358b7b",
+      "contract": {
+        "args": [
+          "+SEED=20261205",
+          "+MAX_DELAY=31"
+        ],
+        "name": "inherited-seed-20261205-delay-31",
+        "tier": "inherited"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/inherited-seed-20261205-delay-31.log.gz",
+      "log_sha256": "ef8711a07c394c483e8a0e5ae22d97968a968142c49ccbbdbcaed0683776247c",
+      "values": {
+        "bus_checks": 2930,
+        "events": 3057,
+        "max_delay": 31,
+        "seed": 20261205,
+        "stage": 8,
+        "tests": 23
+      }
+    },
+    {
+      "build_fingerprint": "fc28991c0ef4e34919e0f4e95d62a2c8e100805a357d85d8948fc5644bde1cc3",
+      "command": [
+        "build/cpu08/backlog4-regression/smp/sim",
+        "+SEED=1",
+        "+MAX_DELAY=0"
+      ],
+      "command_sha256": "0a6fa8538fe6c3d4c832c2c447fab6c8e765759a6fe89abf777014293a7a0392",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=0"
+        ],
+        "name": "smp-seed-1-delay-0",
+        "tier": "smp"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/smp-seed-1-delay-0.log.gz",
+      "log_sha256": "4c443aad904f4b4d1cba453c738036222b3fc2fb4b2e04204e3d889ec609d09f",
+      "values": {
+        "atomics": 32,
+        "checks": 2764433,
+        "coherence_events": 340,
+        "cycles": 5080,
+        "events": 333,
+        "external_requests": 162,
+        "hart0": 166,
+        "hart1": 167,
+        "ifences": 2,
+        "interrupts": 1,
+        "interventions": 17,
+        "invalidations": 17,
+        "memory_events": 76,
+        "programs": 1,
+        "ptw_requests": 50,
+        "sfences": 2,
+        "stage": 8,
+        "user_ecalls": 3
+      }
+    },
+    {
+      "build_fingerprint": "fc28991c0ef4e34919e0f4e95d62a2c8e100805a357d85d8948fc5644bde1cc3",
+      "command": [
+        "build/cpu08/backlog4-regression/smp/sim",
+        "+SEED=1",
+        "+MAX_DELAY=7"
+      ],
+      "command_sha256": "ae3bc03e592f75ceb1b99ce6f319bef1104a582f1e766d21b5b5549b368dc8df",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=7"
+        ],
+        "name": "smp-seed-1-delay-7",
+        "tier": "smp"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/smp-seed-1-delay-7.log.gz",
+      "log_sha256": "822d2f2c7f04528bce41126b8b25658c3d415b6d27834cebcb766eea919258ee",
+      "values": {
+        "atomics": 32,
+        "checks": 3113681,
+        "coherence_events": 340,
+        "cycles": 5722,
+        "events": 333,
+        "external_requests": 162,
+        "hart0": 166,
+        "hart1": 167,
+        "ifences": 2,
+        "interrupts": 1,
+        "interventions": 17,
+        "invalidations": 17,
+        "memory_events": 76,
+        "programs": 1,
+        "ptw_requests": 50,
+        "sfences": 2,
+        "stage": 8,
+        "user_ecalls": 3
+      }
+    },
+    {
+      "build_fingerprint": "fc28991c0ef4e34919e0f4e95d62a2c8e100805a357d85d8948fc5644bde1cc3",
+      "command": [
+        "build/cpu08/backlog4-regression/smp/sim",
+        "+SEED=42",
+        "+MAX_DELAY=7"
+      ],
+      "command_sha256": "2d091511710eca9a1e1e154d252047948bfc6db3174ae8c78d14141011653b43",
+      "contract": {
+        "args": [
+          "+SEED=42",
+          "+MAX_DELAY=7"
+        ],
+        "name": "smp-seed-42-delay-7",
+        "tier": "smp"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/smp-seed-42-delay-7.log.gz",
+      "log_sha256": "b664f53baba205cda0e23ff0df3c6b95fa4c339217f942e10d9184207adf594f",
+      "values": {
+        "atomics": 32,
+        "checks": 3114225,
+        "coherence_events": 340,
+        "cycles": 5723,
+        "events": 333,
+        "external_requests": 162,
+        "hart0": 166,
+        "hart1": 167,
+        "ifences": 2,
+        "interrupts": 1,
+        "interventions": 17,
+        "invalidations": 17,
+        "memory_events": 76,
+        "programs": 1,
+        "ptw_requests": 50,
+        "sfences": 2,
+        "stage": 8,
+        "user_ecalls": 3
+      }
+    },
+    {
+      "build_fingerprint": "fc28991c0ef4e34919e0f4e95d62a2c8e100805a357d85d8948fc5644bde1cc3",
+      "command": [
+        "build/cpu08/backlog4-regression/smp/sim",
+        "+SEED=20261205",
+        "+MAX_DELAY=31"
+      ],
+      "command_sha256": "9589aa8d2ff3d151f975a6669ddeba934f4658e4f7154e8708240d00cb612a57",
+      "contract": {
+        "args": [
+          "+SEED=20261205",
+          "+MAX_DELAY=31"
+        ],
+        "name": "smp-seed-20261205-delay-31",
+        "tier": "smp"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/smp-seed-20261205-delay-31.log.gz",
+      "log_sha256": "febc778543511cbfa844442ff302265d19aded087fc903bc2cd21660ffef5f23",
+      "values": {
+        "atomics": 32,
+        "checks": 4325713,
+        "coherence_events": 340,
+        "cycles": 7950,
+        "events": 333,
+        "external_requests": 162,
+        "hart0": 166,
+        "hart1": 167,
+        "ifences": 2,
+        "interrupts": 1,
+        "interventions": 17,
+        "invalidations": 17,
+        "memory_events": 76,
+        "programs": 1,
+        "ptw_requests": 50,
+        "sfences": 2,
+        "stage": 8,
+        "user_ecalls": 3
+      }
+    },
+    {
+      "build_fingerprint": "1c2b179b0087c9f458abbfc302d171988f2ee7e0c8529745216cecb0c52d5f42",
+      "command": [
+        "build/cpu08/backlog4-regression/unit/sim",
+        "+SEED=1"
+      ],
+      "command_sha256": "97efbd5f656672440335a3e988153b9e4e914aa938d7e18935a052418c576293",
+      "contract": {
+        "args": [
+          "+SEED=1"
+        ],
+        "name": "unit-seed-1",
+        "tier": "unit"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/unit-seed-1.log.gz",
+      "log_sha256": "6459a39cef2fcc1690bd2727862b9464bad4740f53c6eaa59d0b9317011aef0f",
+      "values": {
+        "allocations": 122,
+        "checks": 55117,
+        "completions": 117,
+        "conflicts": 5,
+        "dependencies": 91,
+        "full_waits": 1326,
+        "held": 46,
+        "issues": 119,
+        "out_of_order": 34,
+        "phases": 12,
+        "redirects": 1,
+        "resets": 1,
+        "retirements": 118,
+        "seed": 1,
+        "serial": 1,
+        "stale": 1,
+        "stale_reuse": 1,
+        "traps": 1,
+        "waw_waits": 81
+      }
+    },
+    {
+      "build_fingerprint": "1c2b179b0087c9f458abbfc302d171988f2ee7e0c8529745216cecb0c52d5f42",
+      "command": [
+        "build/cpu08/backlog4-regression/unit/sim",
+        "+SEED=42"
+      ],
+      "command_sha256": "c63786a94062322ea7834d56624cf5a6963927a7dde4f19fb3be3a11b511bf4d",
+      "contract": {
+        "args": [
+          "+SEED=42"
+        ],
+        "name": "unit-seed-42",
+        "tier": "unit"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/unit-seed-42.log.gz",
+      "log_sha256": "e1ee9dad379e43f1d06010256a01e2fb4e3f63f132dcaa4d0898ff15e2585299",
+      "values": {
+        "allocations": 122,
+        "checks": 55373,
+        "completions": 117,
+        "conflicts": 3,
+        "dependencies": 91,
+        "full_waits": 1330,
+        "held": 61,
+        "issues": 119,
+        "out_of_order": 33,
+        "phases": 12,
+        "redirects": 1,
+        "resets": 1,
+        "retirements": 118,
+        "seed": 42,
+        "serial": 1,
+        "stale": 1,
+        "stale_reuse": 1,
+        "traps": 1,
+        "waw_waits": 81
+      }
+    },
+    {
+      "build_fingerprint": "1c2b179b0087c9f458abbfc302d171988f2ee7e0c8529745216cecb0c52d5f42",
+      "command": [
+        "build/cpu08/backlog4-regression/unit/sim",
+        "+SEED=1",
+        "+MUTATE_STALE_COMPLETION"
+      ],
+      "command_sha256": "64e57ed4ed636cffaba1b692b8e30e8b1c9a21dcbede3eebb00f0868263eadd5",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MUTATE_STALE_COMPLETION"
+        ],
+        "name": "stale-completion-mutation",
+        "standalone_fatal": "CPU08_UNIT_ORDERED_VALUE",
+        "tier": "unit"
+      },
+      "exit_code": 1,
+      "log": "cores/cpu08/verification/backlog4/regression/stale-completion-mutation.log.gz",
+      "log_sha256": "3a7220720265a965ef8c6c305cdbd13cda4cd79cf17a43a2543deab0fa237bca",
+      "values": {
+        "expected_fatal": "CPU08_UNIT_ORDERED_VALUE",
+        "fatal_records": 1
+      }
+    },
+    {
+      "build_fingerprint": "1c2b179b0087c9f458abbfc302d171988f2ee7e0c8529745216cecb0c52d5f42",
+      "command": [
+        "build/cpu08/backlog4-regression/unit/sim",
+        "+SEED=1",
+        "+MUTATE_EARLY_WRITE"
+      ],
+      "command_sha256": "f107589f9b8f7d3675f526bcc084587d0bdbbf526787927cce59c2f34d01df6f",
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MUTATE_EARLY_WRITE"
+        ],
+        "name": "early-write-mutation",
+        "standalone_fatal": "CPU08_UNIT_PRECISE_STATE",
+        "tier": "unit"
+      },
+      "exit_code": 1,
+      "log": "cores/cpu08/verification/backlog4/regression/early-write-mutation.log.gz",
+      "log_sha256": "c91bc50ea567ad62c546a9c94101f70c63d278e26821a4f369e699c992e60794",
+      "values": {
+        "expected_fatal": "CPU08_UNIT_PRECISE_STATE",
+        "fatal_records": 1
+      }
+    },
+    {
+      "build_fingerprint": "485aa5e9922a3229ac6a2f0302020cd1e6fd7533657cd307b285b724c0437bc0",
+      "command": [
+        "build/cpu08/backlog4-regression/execution/sim",
+        "+SEED=1"
+      ],
+      "command_sha256": "d21492af2e3220668f60b4840fdc5bf424a59167df7d16b696429def3a66a41f",
+      "contract": {
+        "args": [
+          "+SEED=1"
+        ],
+        "name": "execution-seed-1",
+        "tier": "execution"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/execution-seed-1.log.gz",
+      "log_sha256": "0a9c6dc5aaa87c80528972a6ac9a7993108039b1f9dc9142cca5af029bcefebe",
+      "values": {
+        "busy_cycles": 177760,
+        "holds": 10686,
+        "illegal": 3,
+        "operations": 3555,
+        "request_blocks": 69,
+        "resets": 17,
+        "seed": 1
+      }
+    },
+    {
+      "build_fingerprint": "485aa5e9922a3229ac6a2f0302020cd1e6fd7533657cd307b285b724c0437bc0",
+      "command": [
+        "build/cpu08/backlog4-regression/execution/sim",
+        "+SEED=42"
+      ],
+      "command_sha256": "64850d1ff4b0374fa1e2c14e9a3aca9e5d8d840848d0a5f74870abb5446fb067",
+      "contract": {
+        "args": [
+          "+SEED=42"
+        ],
+        "name": "execution-seed-42",
+        "tier": "execution"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/execution-seed-42.log.gz",
+      "log_sha256": "b3a5f63650395965af42c7c8ebf0109f2d1b9b1dc076836b536e67af735d4a28",
+      "values": {
+        "busy_cycles": 177760,
+        "holds": 10743,
+        "illegal": 3,
+        "operations": 3555,
+        "request_blocks": 69,
+        "resets": 17,
+        "seed": 42
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_smoke_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/smoke-seed-1.dat"
+      ],
+      "command_sha256": "2bc19fd062ed0596421e13547d1df8f9f8ebf496e2dfc94e05d00ae2f94023c8",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "name": "smoke-seed-1",
+        "seed": 1,
+        "test": "cpu08_smoke_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/smoke-seed-1.dat.gz",
+      "coverage_sha256": "7d2591aa13eac18220f142421a7e621162619191664e145596ee44dbeeb40748",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/smoke-seed-1.log.gz",
+      "log_sha256": "2d734531973eb40a42f930196ca56642fb88d8e8e1b85a5ee8fdeb19dc8117fd",
+      "values": {
+        "allocations": 92,
+        "authorized_effects": 2,
+        "bus_checks": 58,
+        "compared_events": 88,
+        "completed_cases": 2,
+        "completed_results": 88,
+        "cycles": 834,
+        "dependency_checks": 14,
+        "direct_writes": 0,
+        "dual_retire": 28,
+        "fp_events": 0,
+        "issue_checks": 146,
+        "max_occupancy": 4,
+        "recoveries": 4,
+        "reset_epochs": 0,
+        "result_conflicts": 30,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_smoke_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/smoke-seed-42.dat"
+      ],
+      "command_sha256": "b7c83c8212345cdb2ec1a3b9a2e9408f4d882e805def211ea422a8261b4ba5c1",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "name": "smoke-seed-42",
+        "seed": 42,
+        "test": "cpu08_smoke_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/smoke-seed-42.dat.gz",
+      "coverage_sha256": "703be6c959cec4c019768a4a22a669f6e5938cab8e6de7141213532cb6eb4f1a",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/smoke-seed-42.log.gz",
+      "log_sha256": "d5c5fb2432780449ba4236da5708c8c718f7338e596d3394ba35d4fb22ccca03",
+      "values": {
+        "allocations": 92,
+        "authorized_effects": 2,
+        "bus_checks": 58,
+        "compared_events": 88,
+        "completed_cases": 2,
+        "completed_results": 88,
+        "cycles": 1291,
+        "dependency_checks": 14,
+        "direct_writes": 0,
+        "dual_retire": 30,
+        "fp_events": 0,
+        "issue_checks": 146,
+        "max_occupancy": 4,
+        "recoveries": 4,
+        "reset_epochs": 0,
+        "result_conflicts": 30,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_integer_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/integer-seed-1.dat"
+      ],
+      "command_sha256": "ae940d18f5c6237a2b066abf4b367a6c323be0d4893ec2b9416406ea1bedfff9",
+      "contract": {
+        "exact": {
+          "completed_cases": 4
+        },
+        "name": "integer-seed-1",
+        "seed": 1,
+        "test": "cpu08_integer_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/integer-seed-1.dat.gz",
+      "coverage_sha256": "0f69e7babffd7c7185053b74c2a879c46cc1f0184f8244e139a34dd3ce3349db",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/integer-seed-1.log.gz",
+      "log_sha256": "840b4596f7e9dab5575f6ec7729ac4b02bc47710c3fe9583aab7cc385350c970",
+      "values": {
+        "allocations": 1568,
+        "authorized_effects": 0,
+        "bus_checks": 864,
+        "compared_events": 1568,
+        "completed_cases": 4,
+        "completed_results": 1568,
+        "cycles": 30175,
+        "dependency_checks": 452,
+        "direct_writes": 0,
+        "dual_retire": 518,
+        "fp_events": 0,
+        "issue_checks": 2680,
+        "max_occupancy": 8,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 291,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 520
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_integer_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/integer-seed-42.dat"
+      ],
+      "command_sha256": "bf9e0362305f3c0582901d7d4ac8e325407f64c62e95224bf65a8b468039f379",
+      "contract": {
+        "exact": {
+          "completed_cases": 4
+        },
+        "name": "integer-seed-42",
+        "seed": 42,
+        "test": "cpu08_integer_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/integer-seed-42.dat.gz",
+      "coverage_sha256": "8d90c3b564eb3bfef10c26998a2f9510021b69a6dbf012ad03dacff81b97eae6",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/integer-seed-42.log.gz",
+      "log_sha256": "bc3e12f6fde9a644ad508d7c0a08af6fc43e8da0f243da0e00cef89831e6ab6e",
+      "values": {
+        "allocations": 1568,
+        "authorized_effects": 0,
+        "bus_checks": 864,
+        "compared_events": 1568,
+        "completed_cases": 4,
+        "completed_results": 1568,
+        "cycles": 30935,
+        "dependency_checks": 452,
+        "direct_writes": 0,
+        "dual_retire": 523,
+        "fp_events": 0,
+        "issue_checks": 2680,
+        "max_occupancy": 8,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 288,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 520
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_atomic_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/atomic-seed-1.dat"
+      ],
+      "command_sha256": "6d89d9abe932b098192348dc737751c3b513c4a4a881c8c4c58079ffce9dec80",
+      "contract": {
+        "exact": {
+          "completed_cases": 4
+        },
+        "name": "atomic-seed-1",
+        "seed": 1,
+        "test": "cpu08_atomic_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/atomic-seed-1.dat.gz",
+      "coverage_sha256": "7c6e10bc1b064dfdd6e39919f2b0f5bdac3962e1450897a6a29f1e7292567a55",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/atomic-seed-1.log.gz",
+      "log_sha256": "8ce3da78a3ac6223d45b2ae5df7be68848d64daa799c9337f1a9914637d769c9",
+      "values": {
+        "allocations": 392,
+        "authorized_effects": 192,
+        "bus_checks": 564,
+        "compared_events": 392,
+        "completed_cases": 4,
+        "completed_results": 392,
+        "cycles": 6381,
+        "dependency_checks": 148,
+        "direct_writes": 0,
+        "dual_retire": 0,
+        "fp_events": 0,
+        "issue_checks": 520,
+        "max_occupancy": 8,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 0,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_atomic_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/atomic-seed-42.dat"
+      ],
+      "command_sha256": "fe2eb862adf9478e43584721c9e54151eb60ef2db26f9c05166d806a71f30826",
+      "contract": {
+        "exact": {
+          "completed_cases": 4
+        },
+        "name": "atomic-seed-42",
+        "seed": 42,
+        "test": "cpu08_atomic_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/atomic-seed-42.dat.gz",
+      "coverage_sha256": "ea6d6c213015cc953b9c87f29d748be07111be9f74939d165c38167e88193e59",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/atomic-seed-42.log.gz",
+      "log_sha256": "9a7cd984492d8396f97dbfe2ca846bc0adad55d414d67b6ee0b77b0afd4e87a9",
+      "values": {
+        "allocations": 392,
+        "authorized_effects": 192,
+        "bus_checks": 564,
+        "compared_events": 392,
+        "completed_cases": 4,
+        "completed_results": 392,
+        "cycles": 7225,
+        "dependency_checks": 148,
+        "direct_writes": 0,
+        "dual_retire": 0,
+        "fp_events": 0,
+        "issue_checks": 520,
+        "max_occupancy": 8,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 0,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_compressed_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/compressed-seed-1.dat"
+      ],
+      "command_sha256": "924bab45a83fededd17a5a36f4535a3b92f81570163f2d62b18e26ddc9662552",
+      "contract": {
+        "exact": {
+          "completed_cases": 4
+        },
+        "name": "compressed-seed-1",
+        "seed": 1,
+        "test": "cpu08_compressed_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/compressed-seed-1.dat.gz",
+      "coverage_sha256": "1bd19891e8c052d8a4127d7710b0b806ec12a15a01ab0c91d760ea06e042df98",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/compressed-seed-1.log.gz",
+      "log_sha256": "e40c02bd38a9e28a58d91bfb59b3ab95bc867730a1c09e838d8f55c501b6a24b",
+      "values": {
+        "allocations": 132,
+        "authorized_effects": 16,
+        "bus_checks": 108,
+        "compared_events": 132,
+        "completed_cases": 4,
+        "completed_results": 132,
+        "cycles": 1581,
+        "dependency_checks": 28,
+        "direct_writes": 0,
+        "dual_retire": 16,
+        "fp_events": 12,
+        "issue_checks": 156,
+        "max_occupancy": 6,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 12,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_compressed_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/compressed-seed-42.dat"
+      ],
+      "command_sha256": "ea9c05e78e9596e42e1587d58e3966ac3f82246a609d5bd02738a222d32aa652",
+      "contract": {
+        "exact": {
+          "completed_cases": 4
+        },
+        "name": "compressed-seed-42",
+        "seed": 42,
+        "test": "cpu08_compressed_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/compressed-seed-42.dat.gz",
+      "coverage_sha256": "b7c2270476706d07cd0ee9d04c01d166ea9b84869c82263d6547f8e74ebb3fdc",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/compressed-seed-42.log.gz",
+      "log_sha256": "07716fa12244a96e2c05bd72a9e5f7323b36823afb2548c622d067aaa70cc26d",
+      "values": {
+        "allocations": 132,
+        "authorized_effects": 16,
+        "bus_checks": 108,
+        "compared_events": 132,
+        "completed_cases": 4,
+        "completed_results": 132,
+        "cycles": 1855,
+        "dependency_checks": 28,
+        "direct_writes": 0,
+        "dual_retire": 16,
+        "fp_events": 12,
+        "issue_checks": 156,
+        "max_occupancy": 6,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 12,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_fp_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/fp-seed-1.dat"
+      ],
+      "command_sha256": "029bd403e152188c09e4dc279ea082fd2386a1a43484de1623167bb6c49849cf",
+      "contract": {
+        "exact": {
+          "completed_cases": 5
+        },
+        "name": "fp-seed-1",
+        "seed": 1,
+        "test": "cpu08_fp_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/fp-seed-1.dat.gz",
+      "coverage_sha256": "6b3f3bc8696001a044a3d529f8a198f937c83cd12c5c90a621fb316bb73a69c1",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/fp-seed-1.log.gz",
+      "log_sha256": "5acea457b2863ebc10de86db98c437104ca979fd2563baafaa52d844cd97a552",
+      "values": {
+        "allocations": 1525,
+        "authorized_effects": 0,
+        "bus_checks": 1835,
+        "compared_events": 1525,
+        "completed_cases": 5,
+        "completed_results": 1525,
+        "cycles": 26254,
+        "dependency_checks": 80,
+        "direct_writes": 0,
+        "dual_retire": 0,
+        "fp_events": 795,
+        "issue_checks": 1645,
+        "max_occupancy": 5,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 0,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_fp_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/fp-seed-42.dat"
+      ],
+      "command_sha256": "4ca3eec7f7cad334c6f4d1d33f7c20815ee7b52d5dd479796cb07dce6c048bee",
+      "contract": {
+        "exact": {
+          "completed_cases": 5
+        },
+        "name": "fp-seed-42",
+        "seed": 42,
+        "test": "cpu08_fp_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/fp-seed-42.dat.gz",
+      "coverage_sha256": "0ac7f53c52c1294237dad1e5bd82971d75624b4db08578e08503fbd097b06c3b",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/fp-seed-42.log.gz",
+      "log_sha256": "c4e531c725182f5455a7c3af0c5701e919267336ecc65b6ba6356fab5258178a",
+      "values": {
+        "allocations": 1525,
+        "authorized_effects": 0,
+        "bus_checks": 1835,
+        "compared_events": 1525,
+        "completed_cases": 5,
+        "completed_results": 1525,
+        "cycles": 34903,
+        "dependency_checks": 80,
+        "direct_writes": 0,
+        "dual_retire": 1,
+        "fp_events": 795,
+        "issue_checks": 1645,
+        "max_occupancy": 5,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 0,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_csr_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/csr-seed-1.dat"
+      ],
+      "command_sha256": "f8663108a1fb78fdb15e72895990ad89bbec896669c4da9607426dd283b22b7c",
+      "contract": {
+        "exact": {
+          "completed_cases": 4
+        },
+        "name": "csr-seed-1",
+        "seed": 1,
+        "test": "cpu08_csr_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/csr-seed-1.dat.gz",
+      "coverage_sha256": "f75effba0224da2c3938b0fa52f338230373686825e433f1d2311c57c16fd6d6",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/csr-seed-1.log.gz",
+      "log_sha256": "86b688e094c2ee1d1cbe81cd777af7432ceecfbf4ac94118211c721e8e6e6162",
+      "values": {
+        "allocations": 388,
+        "authorized_effects": 0,
+        "bus_checks": 364,
+        "compared_events": 388,
+        "completed_cases": 4,
+        "completed_results": 388,
+        "cycles": 5780,
+        "dependency_checks": 16,
+        "direct_writes": 0,
+        "dual_retire": 0,
+        "fp_events": 0,
+        "issue_checks": 284,
+        "max_occupancy": 2,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 0,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_csr_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/csr-seed-42.dat"
+      ],
+      "command_sha256": "cb3e97f28710775389ae246e8908f662df975cdd25b0b9533fc20a05d1de8a6e",
+      "contract": {
+        "exact": {
+          "completed_cases": 4
+        },
+        "name": "csr-seed-42",
+        "seed": 42,
+        "test": "cpu08_csr_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/csr-seed-42.dat.gz",
+      "coverage_sha256": "9f1c6007cab76d4f21a9ddfedd64c533d9900281e8f96accba9aee281002dfe8",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/csr-seed-42.log.gz",
+      "log_sha256": "77ac785e80e6784d7bb87f0a7ad2126c85486e68ae6debe5d8267fced43640eb",
+      "values": {
+        "allocations": 388,
+        "authorized_effects": 0,
+        "bus_checks": 364,
+        "compared_events": 388,
+        "completed_cases": 4,
+        "completed_results": 388,
+        "cycles": 6251,
+        "dependency_checks": 16,
+        "direct_writes": 0,
+        "dual_retire": 0,
+        "fp_events": 0,
+        "issue_checks": 284,
+        "max_occupancy": 2,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 0,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_memory_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/memory-seed-1.dat"
+      ],
+      "command_sha256": "ee88da838b0783b38ca431741df7b404d9f2aa7c4646d95b675407565bcb5887",
+      "contract": {
+        "exact": {
+          "completed_cases": 4
+        },
+        "name": "memory-seed-1",
+        "seed": 1,
+        "test": "cpu08_memory_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/memory-seed-1.dat.gz",
+      "coverage_sha256": "9f11b46cc5216a7bbefec1998b4d5ea13e658bdab4cb25943656eeba47c948d3",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/memory-seed-1.log.gz",
+      "log_sha256": "5081480606caf078de762343bd90051ba3f96ccc0a84c44f51fc8a58bbb13dbc",
+      "values": {
+        "allocations": 640,
+        "authorized_effects": 208,
+        "bus_checks": 952,
+        "compared_events": 640,
+        "completed_cases": 4,
+        "completed_results": 640,
+        "cycles": 11316,
+        "dependency_checks": 204,
+        "direct_writes": 0,
+        "dual_retire": 0,
+        "fp_events": 0,
+        "issue_checks": 836,
+        "max_occupancy": 8,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 0,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_memory_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/memory-seed-42.dat"
+      ],
+      "command_sha256": "c49751a1bfe05be8551bce027ee67642dd1812f4e8862894323efc54af88cdcd",
+      "contract": {
+        "exact": {
+          "completed_cases": 4
+        },
+        "name": "memory-seed-42",
+        "seed": 42,
+        "test": "cpu08_memory_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/memory-seed-42.dat.gz",
+      "coverage_sha256": "dba95abd2e79079ab2779cf1c6b586e246f47802a01269a3d943f4bbddb03b03",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/memory-seed-42.log.gz",
+      "log_sha256": "868253a3d93599f350e67987deb0075d46a604482f3d381e1779d6e7c648b935",
+      "values": {
+        "allocations": 640,
+        "authorized_effects": 208,
+        "bus_checks": 952,
+        "compared_events": 640,
+        "completed_cases": 4,
+        "completed_results": 640,
+        "cycles": 13190,
+        "dependency_checks": 204,
+        "direct_writes": 0,
+        "dual_retire": 0,
+        "fp_events": 0,
+        "issue_checks": 836,
+        "max_occupancy": 8,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 0,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_fault_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/fault-seed-1.dat"
+      ],
+      "command_sha256": "3196fe4c6fc939156758951d31ef063cb3c7335c77b9326485b624ca33a29b0c",
+      "contract": {
+        "exact": {
+          "completed_cases": 6
+        },
+        "name": "fault-seed-1",
+        "seed": 1,
+        "test": "cpu08_fault_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/fault-seed-1.dat.gz",
+      "coverage_sha256": "22261fba3cc51957887d7c019962a07f28f5be15203d1dc15034c465a3c148f0",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/fault-seed-1.log.gz",
+      "log_sha256": "12f899bae51c0af4d1acc4203523d5eb9f15313983be24a224f30048ba916af8",
+      "values": {
+        "allocations": 26,
+        "authorized_effects": 0,
+        "bus_checks": 26,
+        "compared_events": 24,
+        "completed_cases": 6,
+        "completed_results": 22,
+        "cycles": 369,
+        "dependency_checks": 9,
+        "direct_writes": 0,
+        "dual_retire": 0,
+        "fp_events": 0,
+        "issue_checks": 16,
+        "max_occupancy": 3,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 0,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_fault_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/fault-seed-42.dat"
+      ],
+      "command_sha256": "ecce6d2f3cd791224ee846464acc8e9859b6dd255b6002ab161290221735f489",
+      "contract": {
+        "exact": {
+          "completed_cases": 6
+        },
+        "name": "fault-seed-42",
+        "seed": 42,
+        "test": "cpu08_fault_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/fault-seed-42.dat.gz",
+      "coverage_sha256": "f4cefd14d5c5315e0ed91bbace78f04843d550405d84d80759f8aa4ba19a1936",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/fault-seed-42.log.gz",
+      "log_sha256": "66e0403c14bc401202f883b2a3c4c43d6629209331da4b44005a87f21ea17953",
+      "values": {
+        "allocations": 26,
+        "authorized_effects": 0,
+        "bus_checks": 26,
+        "compared_events": 24,
+        "completed_cases": 6,
+        "completed_results": 22,
+        "cycles": 455,
+        "dependency_checks": 9,
+        "direct_writes": 0,
+        "dual_retire": 0,
+        "fp_events": 0,
+        "issue_checks": 16,
+        "max_occupancy": 3,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 0,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_reset_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/reset-seed-1.dat"
+      ],
+      "command_sha256": "de6d0640b429a7c20f83d6c6b89bc52a3b4d0243684ce0d59a49af3bfca76f3b",
+      "contract": {
+        "exact": {
+          "completed_cases": 3,
+          "reset_epochs": 3
+        },
+        "name": "reset-seed-1",
+        "seed": 1,
+        "test": "cpu08_reset_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/reset-seed-1.dat.gz",
+      "coverage_sha256": "51fa9e14c1b771a0331121ffc3b6b2b74f9c3694be1e965ec4b1bee96c8bd6db",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/reset-seed-1.log.gz",
+      "log_sha256": "d4ac4c4d1417b6821b532636b5b191c601095285267f81ac56b8b73a040928d0",
+      "values": {
+        "allocations": 270,
+        "authorized_effects": 0,
+        "bus_checks": 135,
+        "compared_events": 264,
+        "completed_cases": 3,
+        "completed_results": 267,
+        "cycles": 3847,
+        "dependency_checks": 103,
+        "direct_writes": 0,
+        "dual_retire": 67,
+        "fp_events": 0,
+        "issue_checks": 369,
+        "max_occupancy": 6,
+        "recoveries": 0,
+        "reset_epochs": 3,
+        "result_conflicts": 13,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_reset_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/reset-seed-42.dat"
+      ],
+      "command_sha256": "321316744988e4b882437184da8240401c39552c677209400fae0a2d1772f58f",
+      "contract": {
+        "exact": {
+          "completed_cases": 3,
+          "reset_epochs": 3
+        },
+        "name": "reset-seed-42",
+        "seed": 42,
+        "test": "cpu08_reset_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/reset-seed-42.dat.gz",
+      "coverage_sha256": "53612b722198b1e125651c309d3fa4ba8d059ce29a3657f7accda93e2f011bb1",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/reset-seed-42.log.gz",
+      "log_sha256": "305941622c5ba4faec8385266d2bf0549e8864a9e94a839ec56d7bf1d39cba96",
+      "values": {
+        "allocations": 270,
+        "authorized_effects": 0,
+        "bus_checks": 135,
+        "compared_events": 264,
+        "completed_cases": 3,
+        "completed_results": 267,
+        "cycles": 3904,
+        "dependency_checks": 100,
+        "direct_writes": 0,
+        "dual_retire": 70,
+        "fp_events": 0,
+        "issue_checks": 369,
+        "max_occupancy": 6,
+        "recoveries": 0,
+        "reset_epochs": 3,
+        "result_conflicts": 20,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_versions_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/versions-seed-1.dat"
+      ],
+      "command_sha256": "2b09883b9e72ec37e172571173d5cd0d5367706029f53e09f5344233c135843f",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "minimum": {
+          "dependency_checks": 1
+        },
+        "name": "versions-seed-1",
+        "seed": 1,
+        "test": "cpu08_versions_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/versions-seed-1.dat.gz",
+      "coverage_sha256": "701b900f8f4e5095460e44373ed851fbb079fa5c461e9ad0e8a1f63d96b4f3cf",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/versions-seed-1.log.gz",
+      "log_sha256": "8331423b94a8ea854a2e97db7c6ab9fee9f3e16ddf56e93a1da24ec84d752047",
+      "values": {
+        "allocations": 176,
+        "authorized_effects": 0,
+        "bus_checks": 88,
+        "compared_events": 176,
+        "completed_cases": 2,
+        "completed_results": 176,
+        "cycles": 1723,
+        "dependency_checks": 105,
+        "direct_writes": 0,
+        "dual_retire": 53,
+        "fp_events": 0,
+        "issue_checks": 244,
+        "max_occupancy": 6,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 2,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_versions_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/versions-seed-42.dat"
+      ],
+      "command_sha256": "f96ea44663f9c08d14c4b625ed98461f4063570f4174c7f7e4fc0abdd4bdf33b",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "minimum": {
+          "dependency_checks": 1
+        },
+        "name": "versions-seed-42",
+        "seed": 42,
+        "test": "cpu08_versions_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/versions-seed-42.dat.gz",
+      "coverage_sha256": "dc25ed969ffea129798037d2b3f8053b232b0cfe9121946d13864c06507d5f74",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/versions-seed-42.log.gz",
+      "log_sha256": "c1c3aafc67d1651cb9c895db95f289b697388c6f67d0d15dcad8c8e926c4eea5",
+      "values": {
+        "allocations": 176,
+        "authorized_effects": 0,
+        "bus_checks": 88,
+        "compared_events": 176,
+        "completed_cases": 2,
+        "completed_results": 176,
+        "cycles": 2109,
+        "dependency_checks": 87,
+        "direct_writes": 0,
+        "dual_retire": 47,
+        "fp_events": 0,
+        "issue_checks": 244,
+        "max_occupancy": 6,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 6,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_recovery_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/recovery-seed-1.dat"
+      ],
+      "command_sha256": "f098ee383e729e24e2f12f807d23582fba93949eb4b9c11292ac1a8c92be37c1",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "minimum": {
+          "recoveries": 1
+        },
+        "name": "recovery-seed-1",
+        "seed": 1,
+        "test": "cpu08_recovery_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/recovery-seed-1.dat.gz",
+      "coverage_sha256": "b67cd5de2dae09ccf428c4499500b8012e0b62d3de34936198d852fc10606aa5",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/recovery-seed-1.log.gz",
+      "log_sha256": "e52918801e4860593f478ebea6eb66f59509be459eebcd5072c10bde3cdd8c78",
+      "values": {
+        "allocations": 178,
+        "authorized_effects": 0,
+        "bus_checks": 142,
+        "compared_events": 96,
+        "completed_cases": 2,
+        "completed_results": 144,
+        "cycles": 1977,
+        "dependency_checks": 32,
+        "direct_writes": 0,
+        "dual_retire": 5,
+        "fp_events": 0,
+        "issue_checks": 206,
+        "max_occupancy": 8,
+        "recoveries": 16,
+        "reset_epochs": 0,
+        "result_conflicts": 16,
+        "stale_results": 12,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_recovery_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/recovery-seed-42.dat"
+      ],
+      "command_sha256": "babea7c16cff9b9171db6c175e242f22b19dde3806b77ca749f3e40ae102c6d9",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "minimum": {
+          "recoveries": 1
+        },
+        "name": "recovery-seed-42",
+        "seed": 42,
+        "test": "cpu08_recovery_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/recovery-seed-42.dat.gz",
+      "coverage_sha256": "55509a9c0fcbcc2239da45d6e30b532fb8eb05064f8e26a85ce3d1921103cf4d",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/recovery-seed-42.log.gz",
+      "log_sha256": "f6442a9adfe897a7324e98a230d7aac64a718e80ce2ed4cb2945d8c615b1c4d7",
+      "values": {
+        "allocations": 157,
+        "authorized_effects": 0,
+        "bus_checks": 127,
+        "compared_events": 96,
+        "completed_cases": 2,
+        "completed_results": 130,
+        "cycles": 2218,
+        "dependency_checks": 32,
+        "direct_writes": 0,
+        "dual_retire": 4,
+        "fp_events": 0,
+        "issue_checks": 190,
+        "max_occupancy": 8,
+        "recoveries": 16,
+        "reset_epochs": 0,
+        "result_conflicts": 10,
+        "stale_results": 11,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_pressure_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/pressure-seed-1.dat"
+      ],
+      "command_sha256": "afae9e12d896c4c93c2d4e5792c05201c66b5af35ef848ad7d988157f4d3c46e",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "minimum": {
+          "dual_retire": 1,
+          "max_occupancy": 4
+        },
+        "name": "pressure-seed-1",
+        "seed": 1,
+        "test": "cpu08_pressure_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/pressure-seed-1.dat.gz",
+      "coverage_sha256": "195a41cf80aa69837231baeac47b924cd3d194602322db84afe3650691e3636f",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/pressure-seed-1.log.gz",
+      "log_sha256": "c52febc83919c67caaf6a9abaa2ee2f8f254e60d64dea9d4373e2605368b547e",
+      "values": {
+        "allocations": 360,
+        "authorized_effects": 0,
+        "bus_checks": 180,
+        "compared_events": 360,
+        "completed_cases": 2,
+        "completed_results": 360,
+        "cycles": 2623,
+        "dependency_checks": 2,
+        "direct_writes": 0,
+        "dual_retire": 147,
+        "fp_events": 0,
+        "issue_checks": 388,
+        "max_occupancy": 6,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 128,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_pressure_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/pressure-seed-42.dat"
+      ],
+      "command_sha256": "319ad6ec2235abfa8f93c8f9a0c190796f2eb6e033f34d42b12d7d5f58db0aab",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "minimum": {
+          "dual_retire": 1,
+          "max_occupancy": 4
+        },
+        "name": "pressure-seed-42",
+        "seed": 42,
+        "test": "cpu08_pressure_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/pressure-seed-42.dat.gz",
+      "coverage_sha256": "3ea90be812f0a792506d7dab88080ead0ffe4a951c2e025d1fe8386eb1ba600e",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/pressure-seed-42.log.gz",
+      "log_sha256": "f0385a69488501a91b479c8d0cb52d36bcedfb8e062ff0907aa801a0297e6b41",
+      "values": {
+        "allocations": 360,
+        "authorized_effects": 0,
+        "bus_checks": 180,
+        "compared_events": 360,
+        "completed_cases": 2,
+        "completed_results": 360,
+        "cycles": 3857,
+        "dependency_checks": 2,
+        "direct_writes": 0,
+        "dual_retire": 107,
+        "fp_events": 0,
+        "issue_checks": 388,
+        "max_occupancy": 6,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 147,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_fp_versions_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/fp_versions-seed-1.dat"
+      ],
+      "command_sha256": "234cac07b6961a91ff8b3cab2789ca40ff4ae09c33b4c46cf80197623004f14c",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "minimum": {
+          "dependency_checks": 1
+        },
+        "name": "fp_versions-seed-1",
+        "seed": 1,
+        "test": "cpu08_fp_versions_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/fp_versions-seed-1.dat.gz",
+      "coverage_sha256": "a984ca89f1e2f257429756c8f0bb0a9de46fccb1b30860499599899c1d156ad3",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/fp_versions-seed-1.log.gz",
+      "log_sha256": "52e8a4b197e475cdb00a60727b07db67e3c90d5f3ab2455530cfd0c6a4230bb3",
+      "values": {
+        "allocations": 182,
+        "authorized_effects": 0,
+        "bus_checks": 100,
+        "compared_events": 182,
+        "completed_cases": 2,
+        "completed_results": 182,
+        "cycles": 1474,
+        "dependency_checks": 40,
+        "direct_writes": 0,
+        "dual_retire": 4,
+        "fp_events": 96,
+        "issue_checks": 226,
+        "max_occupancy": 3,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 0,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_fp_versions_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/fp_versions-seed-42.dat"
+      ],
+      "command_sha256": "a070316e6ae4116297f31a2bd3e0cb286d36212ad53e5e28a3f86559c855ff95",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "minimum": {
+          "dependency_checks": 1
+        },
+        "name": "fp_versions-seed-42",
+        "seed": 42,
+        "test": "cpu08_fp_versions_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/fp_versions-seed-42.dat.gz",
+      "coverage_sha256": "d65e7b72d7a021bd231f23d4fd83cad7f472e92c7ca2887e7378dbdaa5ad76cc",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/fp_versions-seed-42.log.gz",
+      "log_sha256": "9958096320fab27690a658030c16de42c29a20d16de48680f0fff2223bd20791",
+      "values": {
+        "allocations": 182,
+        "authorized_effects": 0,
+        "bus_checks": 100,
+        "compared_events": 182,
+        "completed_cases": 2,
+        "completed_results": 182,
+        "cycles": 2231,
+        "dependency_checks": 40,
+        "direct_writes": 0,
+        "dual_retire": 8,
+        "fp_events": 96,
+        "issue_checks": 226,
+        "max_occupancy": 3,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 0,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_serial_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/serial-seed-1.dat"
+      ],
+      "command_sha256": "bfdc0dbb71a761032f78a4184daa4aa66c78f93afd71ebd13a36271f92b4a81b",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "minimum": {
+          "authorized_effects": 1
+        },
+        "name": "serial-seed-1",
+        "seed": 1,
+        "test": "cpu08_serial_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/serial-seed-1.dat.gz",
+      "coverage_sha256": "71d37fbea288af94849333e2680efc81d1be23504a0e3c4c9bf33663311ad02b",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/serial-seed-1.log.gz",
+      "log_sha256": "3f7b4eb37600ebba3643ab87c37d6c07af7f49c7a97efdf6da806fc71b35fd7a",
+      "values": {
+        "allocations": 342,
+        "authorized_effects": 34,
+        "bus_checks": 246,
+        "compared_events": 342,
+        "completed_cases": 2,
+        "completed_results": 342,
+        "cycles": 3790,
+        "dependency_checks": 72,
+        "direct_writes": 2,
+        "dual_retire": 98,
+        "fp_events": 0,
+        "issue_checks": 432,
+        "max_occupancy": 8,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 66,
+        "stale_results": 0,
+        "uncached_effects": 2,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_serial_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/serial-seed-42.dat"
+      ],
+      "command_sha256": "a3dfd7efb8dc62b8f810f6914ccd54dfe665402d938eb7b4f53bde7356aef1c7",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "minimum": {
+          "authorized_effects": 1
+        },
+        "name": "serial-seed-42",
+        "seed": 42,
+        "test": "cpu08_serial_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/serial-seed-42.dat.gz",
+      "coverage_sha256": "a5bce290c81e0c513ad23c2b368b0750e8475d9c4965f346269645e0f9975613",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/serial-seed-42.log.gz",
+      "log_sha256": "8be13e83dfd02651f3a625b0b13f087a878a8ba9f6391f0426d3ce0635c20053",
+      "values": {
+        "allocations": 342,
+        "authorized_effects": 34,
+        "bus_checks": 246,
+        "compared_events": 342,
+        "completed_cases": 2,
+        "completed_results": 342,
+        "cycles": 5465,
+        "dependency_checks": 60,
+        "direct_writes": 2,
+        "dual_retire": 93,
+        "fp_events": 0,
+        "issue_checks": 432,
+        "max_occupancy": 8,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 82,
+        "stale_results": 0,
+        "uncached_effects": 2,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_precise_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/precise-seed-1.dat"
+      ],
+      "command_sha256": "53d426a4dd1805e8fa88982c97dfee11a5227f530e6b5fa292e974d6b7771380",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "name": "precise-seed-1",
+        "seed": 1,
+        "test": "cpu08_precise_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/precise-seed-1.dat.gz",
+      "coverage_sha256": "31f00578ff528693adada2a9b4fb266b1262b7f848179f1ef474f38684a594fd",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/precise-seed-1.log.gz",
+      "log_sha256": "20dd35a6163476c4d3652316b21bd3b439668e3466c739ea67846ae656a0e440",
+      "values": {
+        "allocations": 20,
+        "authorized_effects": 0,
+        "bus_checks": 12,
+        "compared_events": 12,
+        "completed_cases": 2,
+        "completed_results": 16,
+        "cycles": 275,
+        "dependency_checks": 2,
+        "direct_writes": 0,
+        "dual_retire": 2,
+        "fp_events": 0,
+        "issue_checks": 16,
+        "max_occupancy": 6,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 4,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_precise_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/precise-seed-42.dat"
+      ],
+      "command_sha256": "53236c8a957a9a17a37c77209b1e381e751d7e7268565eca9fd736d1d455b13b",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "name": "precise-seed-42",
+        "seed": 42,
+        "test": "cpu08_precise_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/precise-seed-42.dat.gz",
+      "coverage_sha256": "340286c088a777edc68b293dd141121d94333f9aec8f22a83bb5f2b5c9c47559",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/precise-seed-42.log.gz",
+      "log_sha256": "8197f236435b6da9c3d59fef7934bf40b1b1818e0e00d0af48c6c182edd47a45",
+      "values": {
+        "allocations": 20,
+        "authorized_effects": 0,
+        "bus_checks": 12,
+        "compared_events": 12,
+        "completed_cases": 2,
+        "completed_results": 16,
+        "cycles": 334,
+        "dependency_checks": 2,
+        "direct_writes": 0,
+        "dual_retire": 2,
+        "fp_events": 0,
+        "issue_checks": 16,
+        "max_occupancy": 6,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 4,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_straddle_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/straddle-seed-1.dat"
+      ],
+      "command_sha256": "74e055f97f0faaa4ef34ce2a3fa528170cd0e60f0e404d13e57fc0e8b4f4d2f8",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "name": "straddle-seed-1",
+        "seed": 1,
+        "test": "cpu08_straddle_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/straddle-seed-1.dat.gz",
+      "coverage_sha256": "6c941ea44d41aaeaaa694e9bf50f733d499ce6a89f3a2471cadb8b1f40ffd78a",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/straddle-seed-1.log.gz",
+      "log_sha256": "f27c87d359cd50311579a18aa105bc5fd64203ad2eb6754f9df5d8a03996b843",
+      "values": {
+        "allocations": 212,
+        "authorized_effects": 0,
+        "bus_checks": 82,
+        "compared_events": 212,
+        "completed_cases": 2,
+        "completed_results": 212,
+        "cycles": 1370,
+        "dependency_checks": 0,
+        "direct_writes": 0,
+        "dual_retire": 73,
+        "fp_events": 0,
+        "issue_checks": 220,
+        "max_occupancy": 8,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 64,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_straddle_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+42",
+        "+verilator+coverage+file+cores/cpu08/verification/backlog4/regression/straddle-seed-42.dat"
+      ],
+      "command_sha256": "bd08c13a26b93832634f7bc37bbb29ca66d021d579f1528c1fa6e33787fc1378",
+      "contract": {
+        "exact": {
+          "completed_cases": 2
+        },
+        "name": "straddle-seed-42",
+        "seed": 42,
+        "test": "cpu08_straddle_test",
+        "tier": "uvm"
+      },
+      "coverage": "cores/cpu08/verification/backlog4/regression/straddle-seed-42.dat.gz",
+      "coverage_sha256": "152591d435eeb14b8782a744892e70be3728abb8658dd740fdc5379e52ff696b",
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/straddle-seed-42.log.gz",
+      "log_sha256": "d0f0d9f639b4627cfd764fadbc00db55c765a1af4477ac347b6e5a460c48556b",
+      "values": {
+        "allocations": 212,
+        "authorized_effects": 0,
+        "bus_checks": 82,
+        "compared_events": 212,
+        "completed_cases": 2,
+        "completed_results": 212,
+        "cycles": 1965,
+        "dependency_checks": 0,
+        "direct_writes": 0,
+        "dual_retire": 72,
+        "fp_events": 0,
+        "issue_checks": 220,
+        "max_occupancy": 8,
+        "recoveries": 0,
+        "reset_epochs": 0,
+        "result_conflicts": 68,
+        "stale_results": 0,
+        "uncached_effects": 0,
+        "word_events": 0
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_arch_mutation_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1"
+      ],
+      "command_sha256": "8907154d6994ad94f2273a1bc1197b924237234fef7481fdb002be9268998b57",
+      "contract": {
+        "fatal_id": "CPU08_ARCH_VALUE",
+        "name": "arch-checker-negative",
+        "seed": 1,
+        "test": "cpu08_arch_mutation_test",
+        "tier": "uvm"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/arch-checker-negative.log.gz",
+      "log_sha256": "f693c83edd6528d95a99fdd9d189c550a3334090d0a090869fb59df65ea05245",
+      "values": {
+        "expected_fatal": "CPU08_ARCH_VALUE",
+        "fatal_records": 1
+      }
+    },
+    {
+      "build_fingerprint": "5bff52c930b5c8caa5e752c4c67ed9f01ccdc1a66dd6c8516b2299f86c08de68",
+      "command": [
+        "build/cpu08/backlog4-regression/uvm/sim",
+        "+UVM_TESTNAME=cpu08_source_mutation_test",
+        "+UVM_NO_RELNOTES",
+        "+verilator+seed+1"
+      ],
+      "command_sha256": "56ffed11d55735343428c3519eb69148a5dba394abf6dd38c3d3eb18bf5da795",
+      "contract": {
+        "fatal_id": "CPU08_SOURCE_VALUE",
+        "name": "source-checker-negative",
+        "seed": 1,
+        "test": "cpu08_source_mutation_test",
+        "tier": "uvm"
+      },
+      "exit_code": 0,
+      "log": "cores/cpu08/verification/backlog4/regression/source-checker-negative.log.gz",
+      "log_sha256": "c11b81e4189f4fb148cc1619717c437fa921ed31801e0bfc7a9eab9733ffb37b",
+      "values": {
+        "expected_fatal": "CPU08_SOURCE_VALUE",
+        "fatal_records": 1
+      }
+    }
+  ],
+  "schema_version": 1
+}

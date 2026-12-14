@@ -1,0 +1,102 @@
+{
+  "approved_requirements": [
+    "CPU06-V007",
+    "CPU06-V008",
+    "CPU06-V009",
+    "CPU06-V012"
+  ],
+  "author": "/root/recover_unpublished_cpu",
+  "readme_sha256": "6c8aee8d996d6809aa0b5ee7b3a6e8eba1935aa2aba163d67784019f8cd7380d",
+  "requirements": {
+    "CPU06-V007": [
+      {
+        "anchors": [
+          "cores/cpu06/rtl/cpu05_engine.sv: state transitions WAIT_RSP -> COMMIT -> BOUNDARY",
+          "cores/cpu06/rtl/cpu06_fabric.sv: req_ready_o only when state_q==IDLE; RESPONSE waits for matching consumer"
+        ],
+        "reason": "The blocking harts and globally serialized fabric permit only the six program-order-preserving total orders for two operations per hart. Outcomes absent from that exhaustive SC oracle are unreachable in this implementation, although a weaker ISA model may permit more outcomes."
+      },
+      {
+        "anchors": [
+          "cores/cpu06/rtl/cpu06_fabric.sv: PEER_CHANGE_CMD invalidates before INSTALL_M",
+          "cores/cpu06/verification/backlog4/cpu06_backlog4_litmus_tb.sv: wanted_state and initial-cache assertions"
+        ],
+        "reason": "Stable MM, MS and SM pairs violate the MSI single-writer invariant. The six legal II/SI/IS/SS/MI/IM pairs are actually initialized and observed for both test locations."
+      }
+    ],
+    "CPU06-V008": [
+      {
+        "anchors": [
+          "cores/cpu06/rtl/cpu05_engine.sv: decoded SFENCE sets flush_q",
+          "cores/cpu06/rtl/cpu05_mmu.sv: sfence_i clears all ITLB/DTLB valid entries"
+        ],
+        "reason": "All four decoded SFENCE.VMA operand forms legally invalidate both TLBs. Selective retention is not promised; each instruction form is executed in the full-core fixture and the shared flush pulse is exercised at every MMU boundary phase."
+      },
+      {
+        "anchors": [
+          "cores/cpu06/rtl/cpu05_engine.sv: mmu_flush=(state==COMMIT)&&flush_q; XREQ and XWAIT precede SEND/DECODE",
+          "cores/cpu06/verification/backlog4/cpu06_backlog4_mmu_tb.sv: observed send/wait/idle/done phase, old response snapshot and new translation oracle"
+        ],
+        "reason": "A same-hart software SFENCE or IPI-handler SFENCE cannot retire during its own blocking XREQ/XWAIT walk. The integrated program tests reachable instruction ordering; a separately labeled production-MMU fixture qualifies pending-walk flush pulses without claiming an impossible integrated instruction trace."
+      }
+    ],
+    "CPU06-V009": [
+      {
+        "anchors": [
+          "cores/cpu06/rtl/cpu05_engine.sv: word_valid/word_data and load_group; FETCH2 assembly; COMMIT flush and TRAP invalidation",
+          "cores/cpu06/verification/backlog4/cpu06_backlog4_code_tb.sv: old word/decode/half and post-fence/IPI assertions"
+        ],
+        "reason": "The ordinary persistent fetched word, current raw/decoded instruction and straddled halves are present and explicitly observed by the 54-program code supplement. Invalid buffer data bits may remain; valid bits and control state prevent reuse, with new raw/decoded instructions checked after real fence/IPI synchronization."
+      },
+      {
+        "anchors": [
+          "cores/cpu06/rtl/cpu06_hart.sv: .pair_allow_i(1'b0),.pred_valid_i(1'b0)",
+          "cores/cpu06/verification/backlog4/cpu06_backlog4_code_tb.sv: CPU06_B4_CODE_NO_PREDICTIVE_STATE"
+        ],
+        "reason": "Predictive prefetch state cannot become valid because cpu06_hart ties pred_valid_i to zero; pair_allow_i is zero, so a second raw slot cannot independently retire. These exclusions do not exclude the ordinary fetched-word buffer. There is no separate instruction cache or decoded-operation cache in CPU06."
+      }
+    ],
+    "CPU06-V012": [
+      {
+        "anchors": [
+          "cores/cpu06/rtl/cpu06_core.sv: hart reset gates the production hart reset input",
+          "cores/cpu06/rtl/cpu05_engine.sv: reset establishes BOUNDARY, clears outstanding and issues no request",
+          "cores/cpu06/verification/backlog4/cpu06_backlog4_stress_boot_tb.sv: wanted_data, classified actual stage, raw-mask and held-owner observations",
+          "tools/cpu06-backlog4-stress-boot.py: exact production wrapper reconstruction and all160 ordered observed cells"
+        ],
+        "reason": "When secondary hart reset is asserted, that hart cannot offer an engine request or receive a grant. Other offered masks and every eligible grant are measured at actual M-boot, S-work and post-IPI program milestones, rather than inferred from a fabric-only product."
+      },
+      {
+        "anchors": [
+          "cores/cpu06/rtl/cpu06_fabric.sv: IDLE selection, single master_q/req_q, and RESPONSE drain",
+          "cores/cpu06/rtl/cpu05_l2.sv: serialized request/writeback state machine"
+        ],
+        "reason": "The fabric accepts exactly one global transaction and consumes its owner response before accepting another. Independent simultaneous request/response/writeback FIFO-full combinations are absent. Reachable offered/blocked masks, held responses and serialized writeback/refill pressure are explicitly exercised."
+      },
+      {
+        "anchors": [
+          "cores/cpu06/rtl/cpu06_fabric.sv: master_q==2 accepts only DMA_BASE<=addr<DMA_LIMIT and MEM_READ/MEM_WRITE, then RAW_REQ"
+        ],
+        "reason": "DMA requests are restricted to the uncached firewall aperture and cannot own dirty cache lines; DMA-winner dirty-writeback cells are therefore impossible. All eligible hart-winner dirty-writeback cells are executed."
+      }
+    ]
+  },
+  "review_summary": "Independent integration reviewer /root inspected the production RTL, complete code and boot supplements, exact adapter reconstruction, source-bound raw-log validators and structural exclusions; approved all four original behavioral requirements after the additional fetched-word and real boot cross witnesses passed.",
+  "reviewer": "/root",
+  "source_hashes": {
+    "cores/cpu06/rtl/cpu05_engine.sv": "a5b95379d6cb5166f6bf73193f4caf7f92b6db5dda00baed3f073ba90f18c008",
+    "cores/cpu06/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+    "cores/cpu06/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+    "cores/cpu06/rtl/cpu06_core.sv": "132d9675abf7a930520ac1d42f5c78e7f5153aba91aaf7625659992627102c9a",
+    "cores/cpu06/rtl/cpu06_fabric.sv": "2155c0f2bef82f0e7b5fd92a548b4ab2e301f471009a32648d2ca87df3b60feb",
+    "cores/cpu06/rtl/cpu06_hart.sv": "a2f56ea64d79f20f857b2a25ea2b270f6d26559e74aaba34e888bdb11f0db439",
+    "cores/cpu06/verification/backlog4/cpu06_backlog4_code_tb.sv": "d8a3876ac55e02cb0b11867c4493abd5d643c6bb6ea5b5e2236812d2c8fe60b3",
+    "cores/cpu06/verification/backlog4/cpu06_backlog4_litmus_tb.sv": "303cb6f803678ee7e5cfaf5456999929d6657e54ff8136d68b259cf1aac11dff",
+    "cores/cpu06/verification/backlog4/cpu06_backlog4_mmu_tb.sv": "3409074fd8e2437779591669842323294193b5f90307747906ea69fd7fa6dccf",
+    "cores/cpu06/verification/backlog4/cpu06_backlog4_stress_boot_tb.sv": "60c0a09042e9691dc560cba3287c384297f2705d724f9a450972901e033f559f",
+    "cores/cpu06/verification/backlog4/cpu06_backlog4_stress_tb.sv": "27cc970e8f3a93e87081ee40b54846170bdd7d37c1eeca223524a5bc938ac82a",
+    "tools/cpu06-backlog4-stress-boot.py": "e59646829d1200bbd780ef3bb12ad8b9da9fbf04533c2c0fc9555ff6e6fdf121",
+    "tools/cpu06-backlog4-stress.py": "e3f736259d5a2a69559031478fae943d43b14872cb3d397d19845b3330ffcae3"
+  },
+  "status": "reviewed"
+}

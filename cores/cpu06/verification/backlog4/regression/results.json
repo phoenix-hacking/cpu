@@ -1,0 +1,2296 @@
+{
+  "base_revision": "c782d99e6401aa186a935848029daa24fa4a5336",
+  "builds": {
+    "fast": {
+      "build_log": {
+        "path": "cores/cpu06/verification/backlog4/regression/fast-build.log.gz",
+        "raw_sha256": "720fbadc33e994d725c91f3df741963fb4fe034478d2a79ea60e4f0a59626b8a",
+        "sha256": "af255c054909d9062502c19b1c69f04c6571edcdf109019f7afad4b0d4e14e86"
+      },
+      "command_provenance": "Reconstructed exactly from the executed source-bound advanced.py build path and canonical --jobs 1 invocation; raw compiler/link output retained.",
+      "generation_and_link_command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-j",
+        "1",
+        "-Wall",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-PINCONNECTEMPTY",
+        "cores/cpu06/rtl/cpu05_pkg.sv",
+        "cores/cpu06/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu06/rtl/cpu05_fp_execute.sv",
+        "cores/cpu06/rtl/rv64c_decode.sv",
+        "cores/cpu06/rtl/rv64_execute.sv",
+        "cores/cpu06/rtl/cpu05_pmp.sv",
+        "cores/cpu06/rtl/cpu05_csr.sv",
+        "cores/cpu06/rtl/cpu05_mmu.sv",
+        "cores/cpu06/rtl/cpu05_engine.sv",
+        "cores/cpu06/rtl/cpu06_hart.sv",
+        "cores/cpu06/rtl/cpu05_l2.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu06/rtl/cpu06_core.sv",
+        "cores/cpu06/tb/cpu05_ref_pkg.sv",
+        "cores/cpu06/tb/cpu06_program_pkg.sv",
+        "cores/cpu06/tb/cpu06_ref_pkg.sv",
+        "cores/cpu06/tb/cpu06_tb.sv",
+        "--top-module",
+        "cpu06_tb",
+        "--Mdir",
+        "build/cpu06/fast",
+        "-o",
+        "cpu06_tb"
+      ],
+      "input_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/fast-inputs.json.gz",
+        "raw_sha256": "0b4a16723737d5922948ccefd7f30800e80d84dddae06a39ba0beea39898fd16",
+        "sha256": "72b6cecf3547852b5ea79a7e95178626ac8d1ae296a704580a8f2c81711148a9"
+      },
+      "manifest": {
+        "binary": "build/cpu06/fast/cpu06_tb",
+        "binary_sha256": "471f573482fbe531cef5c08f3140a3f9b4b49cdce7648a0bb01f8ac2337b7919",
+        "build_fingerprint": "052c5481c2afa6994ee4d0708edeb44f8d4b7b622c756ec45c1edacb4e10f4ee",
+        "finished_at": "2026-12-14T11:55:33Z",
+        "input_fingerprint": "0229f0815b2d51cf92eb5c5043393b264aa501276c9c263041bc8317982a0159",
+        "inputs": {
+          "cpu": 6,
+          "dependency_hashes": {},
+          "source_hashes": {
+            "cores/cpu06/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+            "cores/cpu06/rtl/cpu05_engine.sv": "a5b95379d6cb5166f6bf73193f4caf7f92b6db5dda00baed3f073ba90f18c008",
+            "cores/cpu06/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+            "cores/cpu06/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+            "cores/cpu06/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+            "cores/cpu06/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+            "cores/cpu06/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+            "cores/cpu06/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+            "cores/cpu06/rtl/cpu06_core.sv": "132d9675abf7a930520ac1d42f5c78e7f5153aba91aaf7625659992627102c9a",
+            "cores/cpu06/rtl/cpu06_fabric.sv": "2155c0f2bef82f0e7b5fd92a548b4ab2e301f471009a32648d2ca87df3b60feb",
+            "cores/cpu06/rtl/cpu06_hart.sv": "a2f56ea64d79f20f857b2a25ea2b270f6d26559e74aaba34e888bdb11f0db439",
+            "cores/cpu06/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+            "cores/cpu06/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+            "cores/cpu06/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+            "cores/cpu06/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+            "cores/cpu06/tb/cpu05_ref_pkg.sv": "1f807d02b1e96a5af56ea8328c29ea1040d35df1a981d4a4187350336f718c32",
+            "cores/cpu06/tb/cpu06_program_pkg.sv": "ebf4e0e4eb8519103bcfa0e35ffcbc077f737688377df3cba68372ef4fd5c875",
+            "cores/cpu06/tb/cpu06_ref_pkg.sv": "71962944476c8aaa597b9d2f89d6b78014c9205e561ba5582441d293c272a1fe",
+            "cores/cpu06/tb/cpu06_tb.sv": "03af3ec40a026c4ee29d385dcd5900a964f9cc8783fcc93f060b07885252fcc2",
+            "cores/cpu06/verification/generate-fp-vectors.py": "ae80ef81050117e8d1f05ab0238ea3bef8a4f7de25a735a4d895902f66a63977",
+            "cores/cpu06/verification/sources.json": "5d84544653f29c502802f65a43c0b61c0471eb6b86a8011e19f54b9bdbd74be1",
+            "cores/cpu06/verification/vectors/fp/SOFTFLOAT-LICENSE.txt": "145ea96b4a4a04a1a7738d2a2bf9e830f861971e69606187b018d9e8fc0b95c7",
+            "cores/cpu06/verification/vectors/fp/TESTFLOAT-LICENSE.txt": "862c7f1238c07addea5e7af00ae4a9b6e59150029091c4261c896bcdce02a059",
+            "cores/cpu06/verification/vectors/fp/f32_add.hex": "63dab1e461a1b2f51120c68a8b6e62f0203525248d2cddac7ef15e4df282979d",
+            "cores/cpu06/verification/vectors/fp/f32_div.hex": "0c8a1f0ee86d121fd06351912c370775925944959fb0d55d1fcefa4ea86a84ec",
+            "cores/cpu06/verification/vectors/fp/f32_eq.hex": "f2d96161191515da3a4ec02c162854d4ef93894cb9e3e72aabe6d87faa79bd67",
+            "cores/cpu06/verification/vectors/fp/f32_le.hex": "8d6f47380fc0eb5531924a9d6d4396738b389a996975dd4062c86b150763cf63",
+            "cores/cpu06/verification/vectors/fp/f32_lt.hex": "e18afe4e32f2e3e0c3e6851f7955f99ecdf6be9c28856681c6454e907d7ff80a",
+            "cores/cpu06/verification/vectors/fp/f32_mul.hex": "1e5e254e9220a58a41746630857481dec33b3157dbc5e45624f33c0e114255bb",
+            "cores/cpu06/verification/vectors/fp/f32_mulAdd.hex": "2042da8490d310991bef901700096da2c0132bd7de3fb1e4c18c448cc325e661",
+            "cores/cpu06/verification/vectors/fp/f32_sqrt.hex": "0c458001f5f4b65053817483f5799e7de04e34429823a0ce4c5f4fba13b29098",
+            "cores/cpu06/verification/vectors/fp/f32_sub.hex": "8871b2bb859df522a2b8e170a36092d7fc112102a383f4000847824c822f2933",
+            "cores/cpu06/verification/vectors/fp/f32_to_f64.hex": "f924100e2e9fed14d1eb47d8fe2503ae20b5669d6fc8e8943912b7e3c076542d",
+            "cores/cpu06/verification/vectors/fp/f32_to_i32.hex": "d4d79e10b967f16e4cc34a6128fde01ded6fa1af4c602509097ac2285a7c8633",
+            "cores/cpu06/verification/vectors/fp/f32_to_i64.hex": "58cea4ec3b5bfb4b25722340a94bd11e0a19c4c3ed8cdcfcd373ceae84027e8f",
+            "cores/cpu06/verification/vectors/fp/f32_to_ui32.hex": "e4d0e00379756cb23b8f39a98ff47158514a287a50bb8d786f596d2a19e42d95",
+            "cores/cpu06/verification/vectors/fp/f32_to_ui64.hex": "04705f4c2aebd28e863851fd54ff5ee450fe0a6b979aae25ca43e4623db0d3e3",
+            "cores/cpu06/verification/vectors/fp/f64_add.hex": "f081627d164ce0a60602f2410f8d7896ea69561d5a0f52e7240187159042ff06",
+            "cores/cpu06/verification/vectors/fp/f64_div.hex": "aa6f6b71e4ed08d4f107b40d5316091248cbfe2fd9ee9d5010c2496683f5e689",
+            "cores/cpu06/verification/vectors/fp/f64_eq.hex": "acc475f21df278e9bcda99b212b61bbb8a2ae59df923db1a87efb4ade5021e6b",
+            "cores/cpu06/verification/vectors/fp/f64_le.hex": "8e2c3d8c8a029c375d975d4592b4d45367e3e790fb3c5daf0d4fc990275376bd",
+            "cores/cpu06/verification/vectors/fp/f64_lt.hex": "2de630e96274f43481faea928b36f3b646a71e019621d4719b45f3b25b13697c",
+            "cores/cpu06/verification/vectors/fp/f64_mul.hex": "6e011f494166a618e9c295b3e04f2338c27333476187d56216db9cb0042e44fb",
+            "cores/cpu06/verification/vectors/fp/f64_mulAdd.hex": "128987d293d24d1ef4538a6cf6be280bfca6c885388f3f5787df60a3b006d574",
+            "cores/cpu06/verification/vectors/fp/f64_sqrt.hex": "a2e0158b4744791c47aade42425e63eb031b0b11c0a415a3849c3b823712e0ae",
+            "cores/cpu06/verification/vectors/fp/f64_sub.hex": "859b4132cc6b73466ff7a2bd737efac7a444172db2c8e5b9db53e8d23c8fb1e7",
+            "cores/cpu06/verification/vectors/fp/f64_to_f32.hex": "338b43dd2537ca938a38dff507d087315e46f7f26a5ec52d7fab922b7578dadb",
+            "cores/cpu06/verification/vectors/fp/f64_to_i32.hex": "6212a329aba98693a7ee6ea6d79cc72831aada1d451ee36befc8a24dbfaa0a82",
+            "cores/cpu06/verification/vectors/fp/f64_to_i64.hex": "a0493f6472088ce9da16ad7d52c3ef9ea2af03c03228fb673bee2f01adb26db2",
+            "cores/cpu06/verification/vectors/fp/f64_to_ui32.hex": "bf72b04ed3ffa4f99f75c61d4de242eb83ad5182abd88fa1b4960d2211e33584",
+            "cores/cpu06/verification/vectors/fp/f64_to_ui64.hex": "b07d7be0a3d74390e22fa3db66e1803723b6267b874067cbc5beb34e64d0a76d",
+            "cores/cpu06/verification/vectors/fp/i32_to_f32.hex": "4c7034a21efd64320b38bb7dbd2806046c26b89120bb2493690f9e09ca9437b6",
+            "cores/cpu06/verification/vectors/fp/i32_to_f64.hex": "ac44c278a34014eb12640096558df93014a5aee2be92e594906fec581b3c1982",
+            "cores/cpu06/verification/vectors/fp/i64_to_f32.hex": "c93b12accf6b491fe34d4afbe9bcb72e0df035f518e4245d53f365400e930772",
+            "cores/cpu06/verification/vectors/fp/i64_to_f64.hex": "ada946e61295b2ce8ac0ec1187ef3e0adfd9e1d2dd7f104efc233320e97cb665",
+            "cores/cpu06/verification/vectors/fp/index.txt": "04cffb335f087ec1b92300e5555ddd2cf5b98ee496b823ef20e999e63209c899",
+            "cores/cpu06/verification/vectors/fp/manifest.json": "69a8ee8befbbfb59c9d27f562dceaae5b92371f08ec95230563e4757addbaefe",
+            "cores/cpu06/verification/vectors/fp/ui32_to_f32.hex": "bcffbcf422684d03fdcc7824327c29965f62ea7f83ac359e73650cfade4a2883",
+            "cores/cpu06/verification/vectors/fp/ui32_to_f64.hex": "eae76e30cf4df90cd0e18d470a44a054a052c5eb4f1b698ccea328891bf4e06e",
+            "cores/cpu06/verification/vectors/fp/ui64_to_f32.hex": "806a7e10c393b864ed62a3e42557875d1067561b368960f1021e8ba16dc34c93",
+            "cores/cpu06/verification/vectors/fp/ui64_to_f64.hex": "cc3798db8b98afa4a43bcee0bea5965366eb59736a7b89fcda5f213534a8c0d7",
+            "tools/advanced.mk": "fc2a1bf3313920d3d4cf85fe7020356a57d5d135e8f98aca216f6176720d2e29",
+            "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1"
+          },
+          "tier": "fast",
+          "tool": {
+            "path": ".tools/python/verilator/bin/verilator",
+            "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+            "version": "Verilator 5.054 2026-11-01 rev v5.054"
+          },
+          "uvm_home": null
+        },
+        "kind": "build",
+        "schema_version": 1
+      },
+      "manifest_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/fast-build.json.gz",
+        "raw_sha256": "c71e64d6e501b4637989b82ff83cf4cabecfd85d90584590fc26cf2c63e862a5",
+        "sha256": "19241358fa641559eced306cdea5b7b5257743f04906b1d409ff1f63290719b3"
+      }
+    },
+    "inherited": {
+      "build_log": {
+        "path": "cores/cpu06/verification/backlog4/regression/inherited-build.log.gz",
+        "raw_sha256": "dd93d4e6169e713c961410baaa3a780f622f0a4fc0a6363d4a52c4853b6f49f9",
+        "sha256": "e7b1708944d286d30f368b987840770877e0c2b8ec56743784bd9181d0348bd2"
+      },
+      "command_provenance": "Reconstructed exactly from the executed source-bound advanced.py build path and canonical --jobs 1 invocation; raw compiler/link output retained.",
+      "generation_and_link_command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-j",
+        "1",
+        "-Wall",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-PINCONNECTEMPTY",
+        "cores/cpu06/rtl/cpu05_pkg.sv",
+        "cores/cpu06/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu06/rtl/cpu05_fp_execute.sv",
+        "cores/cpu06/rtl/rv64c_decode.sv",
+        "cores/cpu06/rtl/rv64_execute.sv",
+        "cores/cpu06/rtl/cpu05_pmp.sv",
+        "cores/cpu06/rtl/cpu05_csr.sv",
+        "cores/cpu06/rtl/cpu05_mmu.sv",
+        "cores/cpu06/rtl/cpu05_engine.sv",
+        "cores/cpu06/rtl/cpu06_hart.sv",
+        "cores/cpu06/rtl/cpu05_l2.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu06/rtl/cpu06_core.sv",
+        "cores/cpu06/tb/cpu05_ref_pkg.sv",
+        "cores/cpu06/tb/cpu05_program_pkg.sv",
+        "cores/cpu06/tb/cpu06_ref_pkg.sv",
+        "cores/cpu06/tb/cpu06_inherited_tb.sv",
+        "--top-module",
+        "cpu06_inherited_tb",
+        "--Mdir",
+        "build/cpu06/inherited",
+        "-o",
+        "cpu06_inherited"
+      ],
+      "input_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/inherited-inputs.json.gz",
+        "raw_sha256": "c9902544af1bd6cd889c7e53b94075e89495f1f2a27276f1aa37dc5ab87d0829",
+        "sha256": "fd288ee8bdfd8bafd01424f049252b19e963094f4b033b85caa81459f622f859"
+      },
+      "manifest": {
+        "binary": "build/cpu06/inherited/cpu06_inherited",
+        "binary_sha256": "f5be19a170f795c234da1d92fb270230bd495f535dc6c08a864c382aaf1d4aa6",
+        "build_fingerprint": "24f56b05a988a0d736a9dccb860e463e5513051571b3ccce4b11df930c6fc578",
+        "finished_at": "2026-12-14T12:20:24Z",
+        "input_fingerprint": "0d7b5b38162736793118f9ad860f3a78b84036eb42ffbc8df700c974edba802f",
+        "inputs": {
+          "cpu": 6,
+          "dependency_hashes": {},
+          "source_hashes": {
+            "cores/cpu06/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+            "cores/cpu06/rtl/cpu05_engine.sv": "a5b95379d6cb5166f6bf73193f4caf7f92b6db5dda00baed3f073ba90f18c008",
+            "cores/cpu06/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+            "cores/cpu06/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+            "cores/cpu06/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+            "cores/cpu06/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+            "cores/cpu06/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+            "cores/cpu06/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+            "cores/cpu06/rtl/cpu06_core.sv": "132d9675abf7a930520ac1d42f5c78e7f5153aba91aaf7625659992627102c9a",
+            "cores/cpu06/rtl/cpu06_fabric.sv": "2155c0f2bef82f0e7b5fd92a548b4ab2e301f471009a32648d2ca87df3b60feb",
+            "cores/cpu06/rtl/cpu06_hart.sv": "a2f56ea64d79f20f857b2a25ea2b270f6d26559e74aaba34e888bdb11f0db439",
+            "cores/cpu06/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+            "cores/cpu06/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+            "cores/cpu06/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+            "cores/cpu06/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+            "cores/cpu06/tb/cpu05_program_pkg.sv": "e39cf636bfe8624369e257f29633df6f9758b6ea7515c5a2d8983832d252d85f",
+            "cores/cpu06/tb/cpu05_ref_pkg.sv": "1f807d02b1e96a5af56ea8328c29ea1040d35df1a981d4a4187350336f718c32",
+            "cores/cpu06/tb/cpu06_inherited_tb.sv": "a2a8129c7643e595838f52fb4d11145c3cfce9aa63a72463156385277d727649",
+            "cores/cpu06/tb/cpu06_ref_pkg.sv": "71962944476c8aaa597b9d2f89d6b78014c9205e561ba5582441d293c272a1fe",
+            "cores/cpu06/verification/generate-fp-vectors.py": "ae80ef81050117e8d1f05ab0238ea3bef8a4f7de25a735a4d895902f66a63977",
+            "cores/cpu06/verification/sources.json": "5d84544653f29c502802f65a43c0b61c0471eb6b86a8011e19f54b9bdbd74be1",
+            "cores/cpu06/verification/vectors/fp/SOFTFLOAT-LICENSE.txt": "145ea96b4a4a04a1a7738d2a2bf9e830f861971e69606187b018d9e8fc0b95c7",
+            "cores/cpu06/verification/vectors/fp/TESTFLOAT-LICENSE.txt": "862c7f1238c07addea5e7af00ae4a9b6e59150029091c4261c896bcdce02a059",
+            "cores/cpu06/verification/vectors/fp/f32_add.hex": "63dab1e461a1b2f51120c68a8b6e62f0203525248d2cddac7ef15e4df282979d",
+            "cores/cpu06/verification/vectors/fp/f32_div.hex": "0c8a1f0ee86d121fd06351912c370775925944959fb0d55d1fcefa4ea86a84ec",
+            "cores/cpu06/verification/vectors/fp/f32_eq.hex": "f2d96161191515da3a4ec02c162854d4ef93894cb9e3e72aabe6d87faa79bd67",
+            "cores/cpu06/verification/vectors/fp/f32_le.hex": "8d6f47380fc0eb5531924a9d6d4396738b389a996975dd4062c86b150763cf63",
+            "cores/cpu06/verification/vectors/fp/f32_lt.hex": "e18afe4e32f2e3e0c3e6851f7955f99ecdf6be9c28856681c6454e907d7ff80a",
+            "cores/cpu06/verification/vectors/fp/f32_mul.hex": "1e5e254e9220a58a41746630857481dec33b3157dbc5e45624f33c0e114255bb",
+            "cores/cpu06/verification/vectors/fp/f32_mulAdd.hex": "2042da8490d310991bef901700096da2c0132bd7de3fb1e4c18c448cc325e661",
+            "cores/cpu06/verification/vectors/fp/f32_sqrt.hex": "0c458001f5f4b65053817483f5799e7de04e34429823a0ce4c5f4fba13b29098",
+            "cores/cpu06/verification/vectors/fp/f32_sub.hex": "8871b2bb859df522a2b8e170a36092d7fc112102a383f4000847824c822f2933",
+            "cores/cpu06/verification/vectors/fp/f32_to_f64.hex": "f924100e2e9fed14d1eb47d8fe2503ae20b5669d6fc8e8943912b7e3c076542d",
+            "cores/cpu06/verification/vectors/fp/f32_to_i32.hex": "d4d79e10b967f16e4cc34a6128fde01ded6fa1af4c602509097ac2285a7c8633",
+            "cores/cpu06/verification/vectors/fp/f32_to_i64.hex": "58cea4ec3b5bfb4b25722340a94bd11e0a19c4c3ed8cdcfcd373ceae84027e8f",
+            "cores/cpu06/verification/vectors/fp/f32_to_ui32.hex": "e4d0e00379756cb23b8f39a98ff47158514a287a50bb8d786f596d2a19e42d95",
+            "cores/cpu06/verification/vectors/fp/f32_to_ui64.hex": "04705f4c2aebd28e863851fd54ff5ee450fe0a6b979aae25ca43e4623db0d3e3",
+            "cores/cpu06/verification/vectors/fp/f64_add.hex": "f081627d164ce0a60602f2410f8d7896ea69561d5a0f52e7240187159042ff06",
+            "cores/cpu06/verification/vectors/fp/f64_div.hex": "aa6f6b71e4ed08d4f107b40d5316091248cbfe2fd9ee9d5010c2496683f5e689",
+            "cores/cpu06/verification/vectors/fp/f64_eq.hex": "acc475f21df278e9bcda99b212b61bbb8a2ae59df923db1a87efb4ade5021e6b",
+            "cores/cpu06/verification/vectors/fp/f64_le.hex": "8e2c3d8c8a029c375d975d4592b4d45367e3e790fb3c5daf0d4fc990275376bd",
+            "cores/cpu06/verification/vectors/fp/f64_lt.hex": "2de630e96274f43481faea928b36f3b646a71e019621d4719b45f3b25b13697c",
+            "cores/cpu06/verification/vectors/fp/f64_mul.hex": "6e011f494166a618e9c295b3e04f2338c27333476187d56216db9cb0042e44fb",
+            "cores/cpu06/verification/vectors/fp/f64_mulAdd.hex": "128987d293d24d1ef4538a6cf6be280bfca6c885388f3f5787df60a3b006d574",
+            "cores/cpu06/verification/vectors/fp/f64_sqrt.hex": "a2e0158b4744791c47aade42425e63eb031b0b11c0a415a3849c3b823712e0ae",
+            "cores/cpu06/verification/vectors/fp/f64_sub.hex": "859b4132cc6b73466ff7a2bd737efac7a444172db2c8e5b9db53e8d23c8fb1e7",
+            "cores/cpu06/verification/vectors/fp/f64_to_f32.hex": "338b43dd2537ca938a38dff507d087315e46f7f26a5ec52d7fab922b7578dadb",
+            "cores/cpu06/verification/vectors/fp/f64_to_i32.hex": "6212a329aba98693a7ee6ea6d79cc72831aada1d451ee36befc8a24dbfaa0a82",
+            "cores/cpu06/verification/vectors/fp/f64_to_i64.hex": "a0493f6472088ce9da16ad7d52c3ef9ea2af03c03228fb673bee2f01adb26db2",
+            "cores/cpu06/verification/vectors/fp/f64_to_ui32.hex": "bf72b04ed3ffa4f99f75c61d4de242eb83ad5182abd88fa1b4960d2211e33584",
+            "cores/cpu06/verification/vectors/fp/f64_to_ui64.hex": "b07d7be0a3d74390e22fa3db66e1803723b6267b874067cbc5beb34e64d0a76d",
+            "cores/cpu06/verification/vectors/fp/i32_to_f32.hex": "4c7034a21efd64320b38bb7dbd2806046c26b89120bb2493690f9e09ca9437b6",
+            "cores/cpu06/verification/vectors/fp/i32_to_f64.hex": "ac44c278a34014eb12640096558df93014a5aee2be92e594906fec581b3c1982",
+            "cores/cpu06/verification/vectors/fp/i64_to_f32.hex": "c93b12accf6b491fe34d4afbe9bcb72e0df035f518e4245d53f365400e930772",
+            "cores/cpu06/verification/vectors/fp/i64_to_f64.hex": "ada946e61295b2ce8ac0ec1187ef3e0adfd9e1d2dd7f104efc233320e97cb665",
+            "cores/cpu06/verification/vectors/fp/index.txt": "04cffb335f087ec1b92300e5555ddd2cf5b98ee496b823ef20e999e63209c899",
+            "cores/cpu06/verification/vectors/fp/manifest.json": "69a8ee8befbbfb59c9d27f562dceaae5b92371f08ec95230563e4757addbaefe",
+            "cores/cpu06/verification/vectors/fp/ui32_to_f32.hex": "bcffbcf422684d03fdcc7824327c29965f62ea7f83ac359e73650cfade4a2883",
+            "cores/cpu06/verification/vectors/fp/ui32_to_f64.hex": "eae76e30cf4df90cd0e18d470a44a054a052c5eb4f1b698ccea328891bf4e06e",
+            "cores/cpu06/verification/vectors/fp/ui64_to_f32.hex": "806a7e10c393b864ed62a3e42557875d1067561b368960f1021e8ba16dc34c93",
+            "cores/cpu06/verification/vectors/fp/ui64_to_f64.hex": "cc3798db8b98afa4a43bcee0bea5965366eb59736a7b89fcda5f213534a8c0d7",
+            "tools/advanced.mk": "fc2a1bf3313920d3d4cf85fe7020356a57d5d135e8f98aca216f6176720d2e29",
+            "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1"
+          },
+          "tier": "inherited",
+          "tool": {
+            "path": ".tools/python/verilator/bin/verilator",
+            "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+            "version": "Verilator 5.054 2026-11-01 rev v5.054"
+          },
+          "uvm_home": null
+        },
+        "kind": "build",
+        "schema_version": 1
+      },
+      "manifest_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/inherited-build.json.gz",
+        "raw_sha256": "96e947f8ac6d9e515022e9f890198c3164e114ae450c1d5e4b791ee25ee18f7f",
+        "sha256": "ca26d1b7b41de3e030fbd7af0479ebf4b4cb85228bfd3c43d8aa79d1121977d6"
+      }
+    },
+    "unit": {
+      "build_log": {
+        "path": "cores/cpu06/verification/backlog4/regression/unit-build.log.gz",
+        "raw_sha256": "7ef6689b3e258bae91685a7373e2a0fd40789b27d1f3f56e1a86d9563cf33392",
+        "sha256": "47dd1f2ad444eec41656a2e522bafe973f093bffd6e2c928ac2c8d75e20acdb9"
+      },
+      "command_provenance": "Reconstructed exactly from the executed source-bound advanced.py build path and canonical --jobs 1 invocation; raw compiler/link output retained.",
+      "generation_and_link_command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-j",
+        "1",
+        "-Wall",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-PINCONNECTEMPTY",
+        "cores/cpu06/rtl/cpu05_pkg.sv",
+        "cores/cpu06/rtl/cpu05_l2.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu06/tb/cpu06_litmus_pkg.sv",
+        "cores/cpu06/tb/cpu06_unit_tb.sv",
+        "--top-module",
+        "cpu06_unit_tb",
+        "--Mdir",
+        "build/cpu06/unit",
+        "-o",
+        "cpu06_unit_tb"
+      ],
+      "input_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/unit-inputs.json.gz",
+        "raw_sha256": "90f83718cac1317d026c6473f3413c58bc45825f786571c44bd4d6f7d6c207f7",
+        "sha256": "9f7c7aa9fe6461b996a49d728da4319333401fc4ec624505d99421527c4cf768"
+      },
+      "manifest": {
+        "binary": "build/cpu06/unit/cpu06_unit_tb",
+        "binary_sha256": "00ad4fd090054f29c0a5670e8d3f92ef3217a1dc23b02149b9c6a387a66e1f8f",
+        "build_fingerprint": "906ba72712ab3c831a25c55a3656e310104e420b20835b1661b987eaf8513ef6",
+        "finished_at": "2026-12-14T11:56:10Z",
+        "input_fingerprint": "76037d082659fc544b669519aec5faa218e2f42ac245542a6c6827ef2509d495",
+        "inputs": {
+          "cpu": 6,
+          "dependency_hashes": {},
+          "source_hashes": {
+            "cores/cpu06/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+            "cores/cpu06/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+            "cores/cpu06/rtl/cpu06_fabric.sv": "2155c0f2bef82f0e7b5fd92a548b4ab2e301f471009a32648d2ca87df3b60feb",
+            "cores/cpu06/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+            "cores/cpu06/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+            "cores/cpu06/tb/cpu06_litmus_pkg.sv": "a40e071fac8f923bfccaa7fcd24c685918393559aec4e2c57c42be53cb436677",
+            "cores/cpu06/tb/cpu06_unit_tb.sv": "9b12a3967cab9037151ab6573033197fb8f303e0ac7fd6c8cb25ba79f5fedb8c",
+            "cores/cpu06/verification/sources.json": "5d84544653f29c502802f65a43c0b61c0471eb6b86a8011e19f54b9bdbd74be1",
+            "tools/advanced.mk": "fc2a1bf3313920d3d4cf85fe7020356a57d5d135e8f98aca216f6176720d2e29",
+            "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1"
+          },
+          "tier": "unit",
+          "tool": {
+            "path": ".tools/python/verilator/bin/verilator",
+            "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+            "version": "Verilator 5.054 2026-11-01 rev v5.054"
+          },
+          "uvm_home": null
+        },
+        "kind": "build",
+        "schema_version": 1
+      },
+      "manifest_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/unit-build.json.gz",
+        "raw_sha256": "b9551c68faee8e61ef377b9fa78dbcaf2eb88a44732d2f15d675f1325dbf1f20",
+        "sha256": "eb4326e67cc10f2abd7addeedc801e2667ccac40f6aaa7e5603e7b2e0aa23edb"
+      }
+    },
+    "uvm": {
+      "build_log": {
+        "path": "cores/cpu06/verification/backlog4/regression/uvm-build.log.gz",
+        "raw_sha256": "a2abab513d9efeba60bd2ce70f04953c32b339c392c4ae6553938c245ae44585",
+        "sha256": "ccb5695912c25d36488769af2fb1896dd24e15cdc10f8925ce84cc01cbb15adf"
+      },
+      "command_provenance": "Reconstructed exactly from the executed source-bound advanced.py build path and canonical --jobs 1 invocation; raw compiler/link output retained.",
+      "generation_and_link_command": [
+        "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-j",
+        "1",
+        "--coverage",
+        "--trace",
+        "--output-groups",
+        "64",
+        "--output-groups-size",
+        "33554432",
+        "-MAKEFLAGS",
+        "OPT_FAST=-O0 OPT_SLOW=-O0",
+        "-Wno-fatal",
+        "-Wno-lint",
+        "-Wno-style",
+        "-Wno-TIMESCALEMOD",
+        "+define+UVM_NO_DPI",
+        "+incdir+/workspace/scratch/36840c8e271c/cpu/.tools/uvm/src",
+        "/workspace/scratch/36840c8e271c/cpu/.tools/uvm/src/uvm_pkg.sv",
+        "cores/cpu06/rtl/cpu05_pkg.sv",
+        "cores/cpu06/rtl/cpu05_fp_pkg.sv",
+        "cores/cpu06/rtl/cpu05_fp_execute.sv",
+        "cores/cpu06/rtl/rv64c_decode.sv",
+        "cores/cpu06/rtl/rv64_execute.sv",
+        "cores/cpu06/rtl/cpu05_pmp.sv",
+        "cores/cpu06/rtl/cpu05_csr.sv",
+        "cores/cpu06/rtl/cpu05_mmu.sv",
+        "cores/cpu06/rtl/cpu05_engine.sv",
+        "cores/cpu06/rtl/cpu06_hart.sv",
+        "cores/cpu06/rtl/cpu05_l2.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu06/rtl/cpu06_core.sv",
+        "cores/cpu06/tb/cpu05_ref_pkg.sv",
+        "cores/cpu06/tb/cpu06_program_pkg.sv",
+        "cores/cpu06/tb/cpu06_ref_pkg.sv",
+        "cores/cpu06/verification/uvm/cpu06_uvm_if.sv",
+        "cores/cpu06/verification/uvm/cpu06_uvm_pkg.sv",
+        "cores/cpu06/verification/uvm/cpu06_uvm_top.sv",
+        "--top-module",
+        "cpu06_uvm_top",
+        "--Mdir",
+        "build/cpu06/uvm",
+        "-o",
+        "cpu06_uvm"
+      ],
+      "input_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/uvm-inputs.json.gz",
+        "raw_sha256": "d370e0c45d05e1828e4a3f6d365b2a43eff2ff5784ebd09331915f3a1ebd7bde",
+        "sha256": "4b31bd11f974bd1d09287881b7b0993ef9df8691f3d257ecf7404526ddfcf6a1"
+      },
+      "manifest": {
+        "binary": "build/cpu06/uvm/cpu06_uvm",
+        "binary_sha256": "eff6298f97d2d68c60f56120b6bad665397031437918eb923333a4514f1d4900",
+        "build_fingerprint": "8a85c8fb9ddd388c9b98b32a9c06df19248fb3d5c1dbe8d1c36552f1c57773d1",
+        "finished_at": "2026-12-14T12:13:24Z",
+        "input_fingerprint": "e75f798b2a76b40da469dc1ad09721fe8de8bcc0976f91a96fbe330a6085fd45",
+        "inputs": {
+          "cpu": 6,
+          "dependency_hashes": {
+            "src/base/uvm_barrier.svh": "97a583b0fa428434a9efe7bd135a2d2a3e81434a4c0d66875d231e6b77938b9c",
+            "src/base/uvm_base.svh": "0d4ff984106fcdd9f0051aea870544e050a8c52bd5954f9b0bf312e6e536d826",
+            "src/base/uvm_bottomup_phase.svh": "fa3cc0a23e00c5a59e846b3fea07292980a59ab3534713b03b9c61ca2e12fcd0",
+            "src/base/uvm_cache.svh": "1448cab889766d1a4586f5b019bb3f5cece603f3ab491afdb52d27d02317550b",
+            "src/base/uvm_callback.svh": "aedf64af9e84d24d92d0fde574e942b0ebdda736642618e4646c93a2c1f4395c",
+            "src/base/uvm_cmdline_processor.svh": "fdf46bd77a9d4522f9c39ee934eaef22b13424d1f66b0d6cbe9e643fa3963121",
+            "src/base/uvm_cmdline_report.svh": "31533c97fdd27d4ab7465ebaa52f9de1b4fd9aa39943584394a967a710fe8535",
+            "src/base/uvm_common_phases.svh": "2ab70f508e202d0207e482452b4f87a935b6df29b368c813067960396848f97f",
+            "src/base/uvm_comparer.svh": "dbeb47006109b543c6bbf8b1c010fffac84caaa01ee8c6d75ad30eb7077589da",
+            "src/base/uvm_component.svh": "810f99ee487b2cd5656ff10529fa54741e226dd8714f42d78bb8a86edaf4d942",
+            "src/base/uvm_config_db.svh": "19b98ac6502b4ac58e3e0933f5e799f76126c4e9539d48a61fc02b10459d0e6e",
+            "src/base/uvm_config_db_implementation.svh": "de3503f6b1b8871b7dba389f79a91bc1499080cfb8ee5a5f581367b186fad7a5",
+            "src/base/uvm_copier.svh": "ccdac5d3693483884bcd88ec76387db6cb33687fdcdf32ab922ed21c05379cb1",
+            "src/base/uvm_core_state_callback.svh": "409050cfa0d70879d78d981415817087f67ff49d0c0ef0047b25d3b45fb45a8a",
+            "src/base/uvm_coreservice.svh": "f481ea9c8a931ecc182f62c145dbfda8221923fb129b76aa448cfb82dfba2dc6",
+            "src/base/uvm_deferred_initialization.svh": "735b9b1ee86f7d7a08389cdf5a57b71a44c1fd6fcd274edb1221bf50913ad6d7",
+            "src/base/uvm_domain.svh": "78c04e759a132da5ce681467f986906804b0953a6214c08d4e4572f115b14fd9",
+            "src/base/uvm_event.svh": "882eb8839db188b7c510a1bc19bdac4ffd3f792fc92f4c950d853b235599bd4f",
+            "src/base/uvm_event_callback.svh": "9c636efa3c491e1eb2edd9f42d9c6ab82592329c7f5c3e67b7190a41efaea93a",
+            "src/base/uvm_factory.svh": "b1cd2bf240b0b2f8ce8c54c21df11d566927e10f091fc707dc6e932dfd22ac3f",
+            "src/base/uvm_field_op.svh": "24ecde51e7b2bf80f2b84d30755eb198fef463e78991c9a72586d67632ac587a",
+            "src/base/uvm_globals.svh": "b28c1ca91aa4b9d284ca91eaac43e689548e8bba472b1859a4519eec36c784c1",
+            "src/base/uvm_hdl_polling.svh": "f43a864c5a7a1e34bbf6d65572d2a530049ad355c237503e126b345ee973a502",
+            "src/base/uvm_heartbeat.svh": "3a2cb3bd8e8e21d1929d8c075f1e753eb069d571da169913a47fb0fd3a5ae243",
+            "src/base/uvm_links.svh": "dd8d89427d7f18f9aa10a26fcc857039ccbe349f1247e8322d00114f319b0aea",
+            "src/base/uvm_lru_cache.svh": "3385a8b2a6a9236c3a06c6c92a7dd9e3e22743e02b821ee6205ef03862c157f7",
+            "src/base/uvm_misc.svh": "d94a5e65b9a9dc8ee6b4651519f0471bafc87765efc4912d88382deb77ebed73",
+            "src/base/uvm_object.svh": "b57eb3d00919118ffef0f20ad6ca222f1b4df0e75adf8bd94fefd3eae5fa3e1d",
+            "src/base/uvm_object_globals.svh": "ccb05396cbcc0f987a501ef806cefb0a7aa46019524f5d321efe9e0a1020eccb",
+            "src/base/uvm_objection.svh": "14b9d3f33f65bae68a4f350f6b8f586315d8c895ac24545dc244952040555e4a",
+            "src/base/uvm_packer.svh": "ea09b16cfab77b7382643604b547c7eceb7400ca3e44f75881569f1aff109833",
+            "src/base/uvm_packer_array_extension.svh": "c039b064520e5080a85709a70e46cf2db62359c4d89441502c44bf4bfa5536a6",
+            "src/base/uvm_phase.svh": "140aae6bd4f9a008ac6fe1b157d82a75ed15ae6d60ea54e14adaca32efc15c12",
+            "src/base/uvm_phase_hopper.svh": "c59fc022e50e9f0324e8528b175e4408341e096095145e00dd901951292d6f14",
+            "src/base/uvm_policy.svh": "9b6575fbfabe970bab172a953e0029f5632bde7953624fb497594d94f1a22b4d",
+            "src/base/uvm_pool.svh": "3a58b9d3a70b31b822df147a370db8f7832b7d9b0e343d6143295428d9a742b7",
+            "src/base/uvm_port_base.svh": "ef171afa46e18ce6abac599c19e9db154a98097bf51137432b1415f98f234f50",
+            "src/base/uvm_printer.svh": "c2df6a610cd8714ec200cccce53a98b7ef6c4f66068c04b5cf8a42a9c29d6493",
+            "src/base/uvm_process_guard.svh": "5d7a4f167ed045cc4578fa4124604eb11c2be044c0905bca610b3264f485f3b0",
+            "src/base/uvm_process_guard_base.svh": "ff30d611f1c7acafbf031e22edc6170c270d4b2f1def3f68a14cb4efd65d3aac",
+            "src/base/uvm_queue.svh": "20a55290b77acf914a9fcef76853f1442f0b1a5a14140dc1f93774460cd204f9",
+            "src/base/uvm_recorder.svh": "d500e7e621f1df518f8117222e90b986ec7b8a5811f07fb28430947aa3c822f1",
+            "src/base/uvm_regex_cache.svh": "7270244f8b0df75c56801fe50dea7c17d4fd5bba410e0f749aec1a0139f79215",
+            "src/base/uvm_registry.svh": "a94e186a894c04447b15e1f6102e04205942335be29bfadd4386cba30cf1873d",
+            "src/base/uvm_report_catcher.svh": "5366805efcdcba80d26aba1cab3e746f7f9db8a0a83d669d455a330cf643bc63",
+            "src/base/uvm_report_handler.svh": "b2a4789f63de890a5f178810d32363b0df655f0155e4b95afc63289e4aacf5c8",
+            "src/base/uvm_report_message.svh": "3221daf5b6a28892f5b3b20bb80c4e3f51cdb20b1d6bd3a1163c9965d1785139",
+            "src/base/uvm_report_object.svh": "3c1e6ec93854b427ca22180e1c9a47cf39e5834d481cf8c19743ac1c2f246d74",
+            "src/base/uvm_report_server.svh": "298726675b53ea8000642a8fb5fc975c66bc57b01204faf5abd82a8b01d01909",
+            "src/base/uvm_resource.svh": "2201a98c8964514e551003066c791c941e5efbc3120eb24de279feae8602406d",
+            "src/base/uvm_resource_base.svh": "49726c25767d222d2f0a84ef02023529223ab8de9e430909a36f8c08aa9bfb19",
+            "src/base/uvm_resource_db.svh": "ff19cdfbe583004b2fe525845d8980bd9577e79fc958f74fb95cbeeb25bc5ebc",
+            "src/base/uvm_resource_db_implementation.svh": "09606c79830bd113daecebe5dfea9d0562504ae277bb897b8d803caa06622555",
+            "src/base/uvm_resource_db_options.svh": "c22e6714d9afb39305e38133580ec150da1c704ed00c61d8a5b974d053e954e2",
+            "src/base/uvm_resource_pool.svh": "db3b5d8762272f1e70d1611199003c6163e6c0a6a0c6e168d8ecc72f04cac696",
+            "src/base/uvm_resource_specializations.svh": "6492464c44de55185a69ce08fb9732e33676b819e700d9e4a8d75433d1e284d8",
+            "src/base/uvm_root.svh": "cfe1b5820883b39453f0cbcc1c44774ca5c14eb2b3e8ef518d86cca0d37b9066",
+            "src/base/uvm_run_test_callback.svh": "689c4cbc1adc2f263db3405e623b19ec3c79e8d5c8c75a818f1f845eb01442bb",
+            "src/base/uvm_runtime_phases.svh": "bdc767a75e7cca2f9978aa44802e42ce922eb48bd53fb35fab43617fbb0a3f3f",
+            "src/base/uvm_spell_chkr.svh": "a2f124e88dc6920dd82ac2270788fe23ee2d4d0a99dea754a326a354a55423fd",
+            "src/base/uvm_task_phase.svh": "2b11109232d35d3d29ba50fc38c1a8a6ca08752fb2d8c78b75d4f5de20b096df",
+            "src/base/uvm_test_runner.svh": "79aee14d9eaefe251635d8eae6a444705bafc3db895e63a1bc9077e262c876d5",
+            "src/base/uvm_text_tr_database.svh": "1f4f71aabdb896aca0ef8a0e9b65f8ad1e2c3f2eedc646fb90a251ca51546d36",
+            "src/base/uvm_text_tr_stream.svh": "71d22687a3708fb8723e9e52362cc4bac8119f0bd2eeb0b9f1695a6fadfe9be8",
+            "src/base/uvm_topdown_phase.svh": "6b8c09c682540335c207695b248f341569e4ea52ff3e0a17d9c047d054f656a8",
+            "src/base/uvm_tr_database.svh": "0eeec8c07f184fe87e0a71ac43f0265831b69ad654d14ae030f864cf7d0275b5",
+            "src/base/uvm_tr_stream.svh": "bc5259184717641518553f8c8a0537165c96c3b63c836e8f68e6b7976ec88bee",
+            "src/base/uvm_transaction.svh": "60160f5a5c15787b677ecc76ebfe7f9d5aa00ed07da7de216bd8c0d9ede354f8",
+            "src/base/uvm_traversal.svh": "4d3122882ba4fdb9eb4ee152bdc83ce67d532fd1ef3caf49bf615f3017b994b5",
+            "src/base/uvm_version.svh": "72e3c8291e0374a5cb88b04a863e27f5c317fd8e0ec071a3dab350a4dd027901",
+            "src/comps/uvm_agent.svh": "968a2de9e7870214aaa12f3861b7486fea3de5c8fe32c122812f89ebe73cef02",
+            "src/comps/uvm_algorithmic_comparator.svh": "e3fcb3c74143e9bdbcb50e28601bfdbe6d9fad9ea31eb866490eb5f4904a2d3f",
+            "src/comps/uvm_comps.svh": "82ed0a1de196a26630e32e29dba14511fbab58d30a448ff1e16c8d7a8ff58278",
+            "src/comps/uvm_driver.svh": "52967017b12838c57cd409187116d89842c5fd430990d5d5d13939c6c2b8d9c6",
+            "src/comps/uvm_env.svh": "92b606daf6c2f594f195e348167475f5d927d4061f398bd5866ae697ee69beda",
+            "src/comps/uvm_in_order_comparator.svh": "a3e2f1b4f9a3e53478c1add48d837b13f633686599685945f6b01c6d9aa0b4c0",
+            "src/comps/uvm_monitor.svh": "adec3d2995465fb8df76754876f8d4183aaf812c10082962dc8c7905d9cddccb",
+            "src/comps/uvm_pair.svh": "439ebb5237484df723c3624f8cc408dc87cd542593e64ff883482433c8857616",
+            "src/comps/uvm_policies.svh": "e6e968d0e01e652ec2df710c7566c06512c0cf0e74fc222b17edb5e1b4a07d6d",
+            "src/comps/uvm_push_driver.svh": "ad4fb12d2fb82b069b7c1ffb7e484b66d3c1d46cdfbac61579c7384f0fc11fdb",
+            "src/comps/uvm_random_stimulus.svh": "4b05317cf5a7e4a3fe350d2ade3cf5f28bcb9e419483d2cf3dc791ac8e518cb2",
+            "src/comps/uvm_scoreboard.svh": "af8c1c4a28791c939f1d5ee7c341f9df1e72461943373fbf1c1dea654af18fc1",
+            "src/comps/uvm_subscriber.svh": "841c5631a5527724857db0b413567ab116bbeaa348086867ecc0ab3d3ebdb135",
+            "src/comps/uvm_test.svh": "cb15e1aea25ee6a5f820e018ca4b563a6f8f08c9b4a7b77d4f8e4872c776e6e6",
+            "src/dap/uvm_dap.svh": "5c22da0c5c78666e9fb53920e27df9051da115c167036af23030781f75a57a5b",
+            "src/dap/uvm_get_to_lock_dap.svh": "891d18fd9b5046f9a62ce597167815e73038448ddd0f53b790293b973bba154f",
+            "src/dap/uvm_set_before_get_dap.svh": "3999f71e5013cde389edf0daea758ce3744ac0812c1f9f2d3d138acf675549bb",
+            "src/dap/uvm_set_get_dap_base.svh": "dac0405e718c5ba4f01a36218157fe1b0cd51bf6a6ea79f3cc33591810190bf7",
+            "src/dap/uvm_simple_lock_dap.svh": "c67e87b89699febeb235e17cd0382a15cbca373222c75908ecfe1d9c019b424e",
+            "src/deprecated/macros/uvm_sequence_defines.svh": "6bcf69e8831e9922f65f5e9c5d90eb0224c77097b7e815ada5d416e92395ea06",
+            "src/deprecated/readme.important": "0b0f95a67c9fd0992c56361cbd39da615d324e7b5b04f449665fdefe4acaf35a",
+            "src/dpi/uvm_common.c": "3d36c3ee2bd6d0d751e4b9c6040ce73fbc61c9ed964830dd3127e3ef7b1859b8",
+            "src/dpi/uvm_dpi.cc": "5730f1e372362463c9d378b6bacc85162ffd94d037dcf3f18611c7c5d3f62899",
+            "src/dpi/uvm_dpi.h": "02fb5dd1256c932b6a53edd4d5b243a083326705b8d14b9a0514e9dcba839885",
+            "src/dpi/uvm_dpi.svh": "b0b395bc983c2c24c312f03ef15c38d3d8755b21d5f4d2294f0c324c1249eb9a",
+            "src/dpi/uvm_hdl.c": "5b73c24bd3391a2817f96f11daa11f8d022fa5b1800e1ffc29a1711044491abb",
+            "src/dpi/uvm_hdl.svh": "fe7c11d1c6a4c9b123e88d857f0da0d32f610c7025391b3cff70c3d650c8e149",
+            "src/dpi/uvm_hdl_polling.c": "6aa9e44bd94c4537b81b10a8a69aafbe6d89dfa132e4b2ebc0c13d6564fc1d30",
+            "src/dpi/uvm_hdl_questa.c": "45f2ac843d7a0a7b3ee0a780957e61e7c0f21c35a9de87b6349e9e78bf9e1b48",
+            "src/dpi/uvm_hdl_vcs.c": "c001a85b43e0ec4f39f08ea40a576a807d064d487ad2e0ed59f0e69d2caaf59f",
+            "src/dpi/uvm_hdl_verilator.c": "8d8ec4756558d69aaff0ff7b28c9cfa02dd33053d8c195562117dae6b42357e5",
+            "src/dpi/uvm_hdl_xcelium.c": "26b52b8bbef340ef551a0f1f005f76307435c78d2d1121ea6f26d02a44843939",
+            "src/dpi/uvm_polling_dpi.svh": "f08b96a078829c0ef88e63d49284117a6a50f440e10cd9c9631f3dfdac2d54d4",
+            "src/dpi/uvm_regex.cc": "76c9302cb4ee79267062fb59cd70b0f2c723d291903332d42cdf63af38ac6836",
+            "src/dpi/uvm_regex.svh": "b52037aee1250839b0f2dead0942b5ef6e2166bc67371846e1ec63b23f0cad10",
+            "src/dpi/uvm_svcmd_dpi.c": "5f4f2cb431379d597fe77d876b709663ab0e0c4d5d4532b820147b8a650fb28d",
+            "src/dpi/uvm_svcmd_dpi.svh": "a72ca555ffb207f11cdb433b8c3504b41f56f78d106de5b12af51e96d7d37312",
+            "src/macros/uvm_callback_defines.svh": "758c7c9cbb7a0bd5e07a482a1d5d0b02b2bdd7a9341f146f5d03916a10d9a510",
+            "src/macros/uvm_comparer_defines.svh": "2df6967a0b363ff95bbb71039342c4c06b8f79007aa970131bdd1702a14792c2",
+            "src/macros/uvm_copier_defines.svh": "fe9594c794f17dbf063bb882a536768d4eac9141c6ce5fa527d17e5661da612b",
+            "src/macros/uvm_global_defines.svh": "34a05a57700e5eba4b47eab09b6dff94e1b02d68a195d192d9a39271a50bfc01",
+            "src/macros/uvm_init_macros.svh": "2de1adcf8b17c4b8887656b31b3edfbd8cb79443c4728a892b9304621834e2cc",
+            "src/macros/uvm_message_defines.svh": "55ff3eb5a3af6aa8e3862f1e1479826bd12dd7fd9cff4b89d63e14828019d8c9",
+            "src/macros/uvm_object_defines.svh": "f75e099c20db70979bbbf85b29aaea49bc3661ee98f7a68583870349e8015bad",
+            "src/macros/uvm_packer_defines.svh": "3ba3af24bf24ec5f3202302b03ad166774f90324247fa925d7dc997ccb601f75",
+            "src/macros/uvm_phase_defines.svh": "6381b896ed2111f4e9a96be73fdbd01f8a244f87bf25079fcab160e0c8f040ce",
+            "src/macros/uvm_printer_defines.svh": "93b05838e720a362a953e101b0438a6eb5e0895ca1f8b6d40b0c0cfc848cb7d1",
+            "src/macros/uvm_recorder_defines.svh": "96fa335ce0eb43d0fc14432dcc71eff7433399bec7744292174a7e53cc7203c3",
+            "src/macros/uvm_reg_defines.svh": "60b008879e8f1e8f947f288e8444e2b016fb85d805fbc520accb89900102021a",
+            "src/macros/uvm_resource_defines.svh": "b3b2931e8f1e3dd1345b68632a3b141d88051779fd30d11af555eb87ea1d37af",
+            "src/macros/uvm_sequence_defines.svh": "9560e1bfb2ea8053e7545d5f2471eea5b4e2ea27185c18549821fa9a779bc6d8",
+            "src/macros/uvm_tlm_defines.svh": "96b42a820b74f543bcaabdfddc256cd395f3364cfa511b301e9727c80123c3c9",
+            "src/macros/uvm_undefineall.svh": "12e76b52e2619d91c46584fc354f95b49a74d216b3b9ea53f22aab0f4d2dcf65",
+            "src/macros/uvm_version_defines.svh": "ce03359300c17a3cb0dc3bc436f220025d7696e95a9a1ed71ff992df7846684e",
+            "src/reg/sequences/uvm_mem_access_seq.svh": "0c09c6fede88a4c1f477b53af5338537056497c985a63d4c07dcb40a1a1bf1b4",
+            "src/reg/sequences/uvm_mem_walk_seq.svh": "cead79e9c7621e561f36f3d5499899790504108a25a5850c0e3eebefc7111e5b",
+            "src/reg/sequences/uvm_reg_access_seq.svh": "8903a68dd75b6be05a69fd391931a3a3a6dde6fd2ec470aeda833afbf3c3a332",
+            "src/reg/sequences/uvm_reg_bit_bash_seq.svh": "df437eff08cd1588d988ec88c40c61877bea2ecad783ace83fad1d342132c2ec",
+            "src/reg/sequences/uvm_reg_hw_reset_seq.svh": "a8d697411bb030b1c5c65e76a3d1acf16856b51ee72a92b16c6cd2a9009f2629",
+            "src/reg/sequences/uvm_reg_mem_built_in_seq.svh": "b7545efad0091513a9c23feb09974fdca138c17e3681b91ea5d85f6a34c52a55",
+            "src/reg/sequences/uvm_reg_mem_hdl_paths_seq.svh": "76a567d24f0dd3f76fa625be80dd371aa1028cd5f813503d2d16da3513142e97",
+            "src/reg/sequences/uvm_reg_mem_shared_access_seq.svh": "4c9db5157536ccc871d2b83ad22b1b04c85b31cf2e9756961084dbb9395bb20e",
+            "src/reg/sequences/uvm_reg_randval.svh": "c88c685eeacdaca546ebd40c4da3a3c070ac82b16357c2c0dd10e9e960853ca9",
+            "src/reg/uvm_mem.svh": "1d35c6d3733cd4bbd4727734603da2cb89a9ce052660924ab39fcf34114d831a",
+            "src/reg/uvm_mem_mam.svh": "71159251923c0f25a8c1690d31ada2e53031178852d4639c6b25dd85e9ca1da8",
+            "src/reg/uvm_reg.svh": "45b0c924baef91a276006fddc30a76806302380a0afaa455184443f58a490ed8",
+            "src/reg/uvm_reg_adapter.svh": "b07dcbbd1a428798a6bedae19925d1d51f37ba0d1a590fabef11d6bd1746d380",
+            "src/reg/uvm_reg_backdoor.svh": "91eb9887a09adfeb1b76f5209ba05940f7fda26b92f7e72502c1180bc6903221",
+            "src/reg/uvm_reg_block.svh": "fe4ae89c5392dc3a82c6ed60c6d314834dbba51ceaf38b76d565ffdd94793647",
+            "src/reg/uvm_reg_cbs.svh": "cbc6911e98d87986b70ef64e25d03dda7d7ad6b122f803ae08d8abeba218ef99",
+            "src/reg/uvm_reg_field.svh": "3afa3cb8596024de755745d8a1ab3d98b701828a230df9cc0c34ca41aefb7b40",
+            "src/reg/uvm_reg_fifo.svh": "3e19c420a7b663f4684ef003361011bcdb9b598dd283453210d80824db4c9686",
+            "src/reg/uvm_reg_file.svh": "a4b3f01fb1b0367bcea165f3ef0d0cf26d76d50368f85e08842f1ddf78be5ed2",
+            "src/reg/uvm_reg_indirect.svh": "5d58904fb3d63648bdaf0f77e45faf87ea549df868230b1b33114598851323cc",
+            "src/reg/uvm_reg_item.svh": "dafb3ab2822c119568ebbba44052b54eab363c3a731c05054d7cf63f7e9a4cb5",
+            "src/reg/uvm_reg_map.svh": "7cf3f3f03583c1a0ca422992aa72c792d3e17be733feef8dccad89f3615c4bca",
+            "src/reg/uvm_reg_model.svh": "c721e5d667301afdd220f7294b205a7478acec4c96b3fdc14db268c9f6164794",
+            "src/reg/uvm_reg_predictor.svh": "5ad0dcb7ba55deca030c295c618e79d35096d85b757f82398120fea766f3d632",
+            "src/reg/uvm_reg_sequence.svh": "f4ed751712b442131053692bba406a913556272db8762c4785240d2e07f04951",
+            "src/reg/uvm_vreg.svh": "a860750668d34ef1f08c2689313e52f292d1e1ff01669ba36af749c06b219b2d",
+            "src/reg/uvm_vreg_field.svh": "e2c448ef097026d209f684ab4396e3fc16eedaab86d70888c69081f4251d115c",
+            "src/seq/uvm_push_sequencer.svh": "2e700fbdc83a8aa2de9e35f72a49abc069ab25c25d219dd95d93a939c0d159eb",
+            "src/seq/uvm_seq.svh": "6b9c61a19ea6beab5c25458931fa15d43851c7ecdbc468f64a23572be0a4f782",
+            "src/seq/uvm_sequence.svh": "0d53cc52d7fdefa78ef0080589034b3f89931e7c5aafbc347c7daf1a405b508e",
+            "src/seq/uvm_sequence_base.svh": "89de5d81dbb436d5828f2279c534173ae54843509c53490b0b2fa215edb3c129",
+            "src/seq/uvm_sequence_item.svh": "255231f4f8ec420aa2bd7ef55a32a2bba95964c7b9e9812ec92085dab14392a1",
+            "src/seq/uvm_sequence_library.svh": "7ad34698130abfcc21e335ca168183b0af8411fef73ca56d0d25382a8b23fdc1",
+            "src/seq/uvm_sequencer.svh": "a1b4a0a4b8e7afb15007c961971393da103fc9c3a5c97b78fad7ccf0bdc4784a",
+            "src/seq/uvm_sequencer_analysis_fifo.svh": "a085e74c130ed2de9c1482db45075db9c93c66d4e729a49911bdcb12eee46f20",
+            "src/seq/uvm_sequencer_base.svh": "ead3297f81e1ef17c5c42032d1406e7762f83c11305d90eedd46a338ee4a7cd0",
+            "src/seq/uvm_sequencer_param_base.svh": "c6988a7f552ab36e809fef912402cea779f160a007f799d75759c29f59d44929",
+            "src/tlm1/uvm_analysis_port.svh": "c505e896e45010201550cc8597a40a26a03ab10086362b846c00d91393100916",
+            "src/tlm1/uvm_exports.svh": "d02c393b435bf8edf09c1da17939006d8f228f91930b8ae52b22907c777f735d",
+            "src/tlm1/uvm_imps.svh": "39fa5501690e9d60ce927ccb96e4b4bf5cf78a1dfb026b87da0fb650365bc192",
+            "src/tlm1/uvm_ports.svh": "1395e34ead4b462c29bebade6ab9a03f91e82f90e8832929779dda5013064192",
+            "src/tlm1/uvm_sqr_connections.svh": "783472741aca36d060aea7d49e3daa835577febc5fcf9cfbf344b855dc71631a",
+            "src/tlm1/uvm_sqr_ifs.svh": "22b6a2d1d37f322a032f48e50d2758bf19c5192cffbf51e3e8a9aca64dc1fd6a",
+            "src/tlm1/uvm_tlm.svh": "6b2933ab4d821a1133acdf34e283cfa7c867ddbb89032da7ee9aacca15bd6fb5",
+            "src/tlm1/uvm_tlm_fifo_base.svh": "6422be0d9fe43581408442e7c3084e18fe85c630ca1b57db434a01fad65922ae",
+            "src/tlm1/uvm_tlm_fifos.svh": "059f18fcc291c4a59c73475c564025441ac32abfa53364ac48fb5b6e41528170",
+            "src/tlm1/uvm_tlm_ifs.svh": "bd9fa0233afce40270a6bd788978328a969c3fd12d1bdf54d5d335d122d28bdb",
+            "src/tlm1/uvm_tlm_imps.svh": "39ccb1ed4ccfa342953e4cb440fdf7c460a7561c179fd513af43ec3ce140ffb4",
+            "src/tlm1/uvm_tlm_req_rsp.svh": "87a468c39da273c716ee0effce02734a129e44e4fe870b4c8d2312db2fc6512f",
+            "src/tlm2/uvm_tlm2.svh": "7e799a33d3c8c6252b82874af2264abadd571c5e90f9fb886ba4da94a286d043",
+            "src/tlm2/uvm_tlm2_defines.svh": "d6b3a2d14ab7317667533f892890a8d7516ef4d7786b0edd619e33f97c4cd37d",
+            "src/tlm2/uvm_tlm2_exports.svh": "1b520603accd744d44b10a90ec34401ca36309ee75bc052843e0b37f90811694",
+            "src/tlm2/uvm_tlm2_generic_payload.svh": "efe63b70d305f830a74f2b4427e70a2b87cec9af802fd4057eadc299f52a12b1",
+            "src/tlm2/uvm_tlm2_ifs.svh": "c646360106c4386baff619f5bac80a7e989f53ecdec58d66d8ed3c553dea3505",
+            "src/tlm2/uvm_tlm2_imps.svh": "3257cf0986a751acf19d55b3fed678edd98dc91dd8327de098100eb6b5ba043c",
+            "src/tlm2/uvm_tlm2_ports.svh": "5b2167f9a11a21b8af9a9e98d73d980ecfbd2703c709bdeceb03d7590ba66802",
+            "src/tlm2/uvm_tlm2_sockets.svh": "bd9ab5fb1b7509c93fb1b3edea8242e512d1a78f7ea778ab8d747d492f820cd2",
+            "src/tlm2/uvm_tlm2_sockets_base.svh": "49d3c05febf5725e20a8a2d38a3ca327dcfcfabd0eb5ab11c5aabbcde19797f5",
+            "src/tlm2/uvm_tlm_time.svh": "2eec496f4b740bf4c740611d3b5a0d0f0bd934c90a836564ec0c961903d7415b",
+            "src/uvm.sv": "e0edf2abf60ba7644275b960b8de852d790a40dfd01bb530ae92152306229fb4",
+            "src/uvm_macros.svh": "d2fe13c3a17b0f1d5096cc81891eacf5aff1ae51b011113983d383d6af29da65",
+            "src/uvm_pkg.sv": "f7064d1e5f2a87a8827b7da1ddb2ab86acf6efdec17a7ef6814fc3b3b010a366"
+          },
+          "source_hashes": {
+            "cores/cpu06/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+            "cores/cpu06/rtl/cpu05_engine.sv": "a5b95379d6cb5166f6bf73193f4caf7f92b6db5dda00baed3f073ba90f18c008",
+            "cores/cpu06/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+            "cores/cpu06/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+            "cores/cpu06/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+            "cores/cpu06/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+            "cores/cpu06/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+            "cores/cpu06/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+            "cores/cpu06/rtl/cpu06_core.sv": "132d9675abf7a930520ac1d42f5c78e7f5153aba91aaf7625659992627102c9a",
+            "cores/cpu06/rtl/cpu06_fabric.sv": "2155c0f2bef82f0e7b5fd92a548b4ab2e301f471009a32648d2ca87df3b60feb",
+            "cores/cpu06/rtl/cpu06_hart.sv": "a2f56ea64d79f20f857b2a25ea2b270f6d26559e74aaba34e888bdb11f0db439",
+            "cores/cpu06/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+            "cores/cpu06/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+            "cores/cpu06/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+            "cores/cpu06/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+            "cores/cpu06/tb/cpu05_ref_pkg.sv": "1f807d02b1e96a5af56ea8328c29ea1040d35df1a981d4a4187350336f718c32",
+            "cores/cpu06/tb/cpu06_program_pkg.sv": "ebf4e0e4eb8519103bcfa0e35ffcbc077f737688377df3cba68372ef4fd5c875",
+            "cores/cpu06/tb/cpu06_ref_pkg.sv": "71962944476c8aaa597b9d2f89d6b78014c9205e561ba5582441d293c272a1fe",
+            "cores/cpu06/verification/generate-fp-vectors.py": "ae80ef81050117e8d1f05ab0238ea3bef8a4f7de25a735a4d895902f66a63977",
+            "cores/cpu06/verification/sources.json": "5d84544653f29c502802f65a43c0b61c0471eb6b86a8011e19f54b9bdbd74be1",
+            "cores/cpu06/verification/uvm/cpu06_uvm_if.sv": "d55f046a2f653979562d4b91fb8212c9b9bc62058ce4a2f6f1be99a42c76b333",
+            "cores/cpu06/verification/uvm/cpu06_uvm_pkg.sv": "61e6265ba8a679557ba25e11f4cacb0e3d23d0a40d25a5fd9bb36d08f47a6b50",
+            "cores/cpu06/verification/uvm/cpu06_uvm_top.sv": "bcf22435e1c745908d2fa4a9595488be240182a89d7e4c8aecb510e700f907ef",
+            "cores/cpu06/verification/vectors/fp/SOFTFLOAT-LICENSE.txt": "145ea96b4a4a04a1a7738d2a2bf9e830f861971e69606187b018d9e8fc0b95c7",
+            "cores/cpu06/verification/vectors/fp/TESTFLOAT-LICENSE.txt": "862c7f1238c07addea5e7af00ae4a9b6e59150029091c4261c896bcdce02a059",
+            "cores/cpu06/verification/vectors/fp/f32_add.hex": "63dab1e461a1b2f51120c68a8b6e62f0203525248d2cddac7ef15e4df282979d",
+            "cores/cpu06/verification/vectors/fp/f32_div.hex": "0c8a1f0ee86d121fd06351912c370775925944959fb0d55d1fcefa4ea86a84ec",
+            "cores/cpu06/verification/vectors/fp/f32_eq.hex": "f2d96161191515da3a4ec02c162854d4ef93894cb9e3e72aabe6d87faa79bd67",
+            "cores/cpu06/verification/vectors/fp/f32_le.hex": "8d6f47380fc0eb5531924a9d6d4396738b389a996975dd4062c86b150763cf63",
+            "cores/cpu06/verification/vectors/fp/f32_lt.hex": "e18afe4e32f2e3e0c3e6851f7955f99ecdf6be9c28856681c6454e907d7ff80a",
+            "cores/cpu06/verification/vectors/fp/f32_mul.hex": "1e5e254e9220a58a41746630857481dec33b3157dbc5e45624f33c0e114255bb",
+            "cores/cpu06/verification/vectors/fp/f32_mulAdd.hex": "2042da8490d310991bef901700096da2c0132bd7de3fb1e4c18c448cc325e661",
+            "cores/cpu06/verification/vectors/fp/f32_sqrt.hex": "0c458001f5f4b65053817483f5799e7de04e34429823a0ce4c5f4fba13b29098",
+            "cores/cpu06/verification/vectors/fp/f32_sub.hex": "8871b2bb859df522a2b8e170a36092d7fc112102a383f4000847824c822f2933",
+            "cores/cpu06/verification/vectors/fp/f32_to_f64.hex": "f924100e2e9fed14d1eb47d8fe2503ae20b5669d6fc8e8943912b7e3c076542d",
+            "cores/cpu06/verification/vectors/fp/f32_to_i32.hex": "d4d79e10b967f16e4cc34a6128fde01ded6fa1af4c602509097ac2285a7c8633",
+            "cores/cpu06/verification/vectors/fp/f32_to_i64.hex": "58cea4ec3b5bfb4b25722340a94bd11e0a19c4c3ed8cdcfcd373ceae84027e8f",
+            "cores/cpu06/verification/vectors/fp/f32_to_ui32.hex": "e4d0e00379756cb23b8f39a98ff47158514a287a50bb8d786f596d2a19e42d95",
+            "cores/cpu06/verification/vectors/fp/f32_to_ui64.hex": "04705f4c2aebd28e863851fd54ff5ee450fe0a6b979aae25ca43e4623db0d3e3",
+            "cores/cpu06/verification/vectors/fp/f64_add.hex": "f081627d164ce0a60602f2410f8d7896ea69561d5a0f52e7240187159042ff06",
+            "cores/cpu06/verification/vectors/fp/f64_div.hex": "aa6f6b71e4ed08d4f107b40d5316091248cbfe2fd9ee9d5010c2496683f5e689",
+            "cores/cpu06/verification/vectors/fp/f64_eq.hex": "acc475f21df278e9bcda99b212b61bbb8a2ae59df923db1a87efb4ade5021e6b",
+            "cores/cpu06/verification/vectors/fp/f64_le.hex": "8e2c3d8c8a029c375d975d4592b4d45367e3e790fb3c5daf0d4fc990275376bd",
+            "cores/cpu06/verification/vectors/fp/f64_lt.hex": "2de630e96274f43481faea928b36f3b646a71e019621d4719b45f3b25b13697c",
+            "cores/cpu06/verification/vectors/fp/f64_mul.hex": "6e011f494166a618e9c295b3e04f2338c27333476187d56216db9cb0042e44fb",
+            "cores/cpu06/verification/vectors/fp/f64_mulAdd.hex": "128987d293d24d1ef4538a6cf6be280bfca6c885388f3f5787df60a3b006d574",
+            "cores/cpu06/verification/vectors/fp/f64_sqrt.hex": "a2e0158b4744791c47aade42425e63eb031b0b11c0a415a3849c3b823712e0ae",
+            "cores/cpu06/verification/vectors/fp/f64_sub.hex": "859b4132cc6b73466ff7a2bd737efac7a444172db2c8e5b9db53e8d23c8fb1e7",
+            "cores/cpu06/verification/vectors/fp/f64_to_f32.hex": "338b43dd2537ca938a38dff507d087315e46f7f26a5ec52d7fab922b7578dadb",
+            "cores/cpu06/verification/vectors/fp/f64_to_i32.hex": "6212a329aba98693a7ee6ea6d79cc72831aada1d451ee36befc8a24dbfaa0a82",
+            "cores/cpu06/verification/vectors/fp/f64_to_i64.hex": "a0493f6472088ce9da16ad7d52c3ef9ea2af03c03228fb673bee2f01adb26db2",
+            "cores/cpu06/verification/vectors/fp/f64_to_ui32.hex": "bf72b04ed3ffa4f99f75c61d4de242eb83ad5182abd88fa1b4960d2211e33584",
+            "cores/cpu06/verification/vectors/fp/f64_to_ui64.hex": "b07d7be0a3d74390e22fa3db66e1803723b6267b874067cbc5beb34e64d0a76d",
+            "cores/cpu06/verification/vectors/fp/i32_to_f32.hex": "4c7034a21efd64320b38bb7dbd2806046c26b89120bb2493690f9e09ca9437b6",
+            "cores/cpu06/verification/vectors/fp/i32_to_f64.hex": "ac44c278a34014eb12640096558df93014a5aee2be92e594906fec581b3c1982",
+            "cores/cpu06/verification/vectors/fp/i64_to_f32.hex": "c93b12accf6b491fe34d4afbe9bcb72e0df035f518e4245d53f365400e930772",
+            "cores/cpu06/verification/vectors/fp/i64_to_f64.hex": "ada946e61295b2ce8ac0ec1187ef3e0adfd9e1d2dd7f104efc233320e97cb665",
+            "cores/cpu06/verification/vectors/fp/index.txt": "04cffb335f087ec1b92300e5555ddd2cf5b98ee496b823ef20e999e63209c899",
+            "cores/cpu06/verification/vectors/fp/manifest.json": "69a8ee8befbbfb59c9d27f562dceaae5b92371f08ec95230563e4757addbaefe",
+            "cores/cpu06/verification/vectors/fp/ui32_to_f32.hex": "bcffbcf422684d03fdcc7824327c29965f62ea7f83ac359e73650cfade4a2883",
+            "cores/cpu06/verification/vectors/fp/ui32_to_f64.hex": "eae76e30cf4df90cd0e18d470a44a054a052c5eb4f1b698ccea328891bf4e06e",
+            "cores/cpu06/verification/vectors/fp/ui64_to_f32.hex": "806a7e10c393b864ed62a3e42557875d1067561b368960f1021e8ba16dc34c93",
+            "cores/cpu06/verification/vectors/fp/ui64_to_f64.hex": "cc3798db8b98afa4a43bcee0bea5965366eb59736a7b89fcda5f213534a8c0d7",
+            "tools/advanced.mk": "fc2a1bf3313920d3d4cf85fe7020356a57d5d135e8f98aca216f6176720d2e29",
+            "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1"
+          },
+          "tier": "uvm",
+          "tool": {
+            "path": ".tools/python/verilator/bin/verilator",
+            "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+            "version": "Verilator 5.054 2026-11-01 rev v5.054"
+          },
+          "uvm_home": ".tools/uvm"
+        },
+        "kind": "build",
+        "schema_version": 1
+      },
+      "manifest_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/uvm-build.json.gz",
+        "raw_sha256": "ad04eabd77c0d2af7b5a9f682a3ad061697c6f2c8cf33fe2b5019619f0ff8fbb",
+        "sha256": "3a03ef568c22822214aa121082563825704271c4a003e4fdc6ff57da9c5ecff6"
+      }
+    }
+  },
+  "canonical_command": [
+    "python3",
+    "tools/advanced.py",
+    "regress",
+    "--cpu",
+    "6",
+    "--jobs",
+    "1"
+  ],
+  "cpu": 6,
+  "kind": "complete-original-manifest-regression",
+  "manifest_sha256": "5d84544653f29c502802f65a43c0b61c0471eb6b86a8011e19f54b9bdbd74be1",
+  "runner_hashes": {
+    "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+    "tools/cpu06-backlog4-regression.py": "ada4eb3a10301ae7d0f3c340273431f3611efd9502c834ab22d8a3ae7db3a383",
+    "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+  },
+  "runs": [
+    {
+      "contract": {
+        "args": [
+          "+SEED=1"
+        ],
+        "name": "fast-seed-1",
+        "tier": "fast"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/fast-seed-1.log.gz",
+        "raw_sha256": "2c5abdab499ea7ea6b01e0944d61979e7c493c4ef960783cf88f90d96a014eb4",
+        "sha256": "dd695d1e399b6ca92fd3e1729480b27aebd136d437cad2e2f343b9848890f3ec"
+      },
+      "observations": {
+        "atomics": 64,
+        "checks": 7742532,
+        "coherence_events": 693,
+        "cycles": 14213,
+        "dirty_quiesces": 2,
+        "events": 741,
+        "external_requests": 382,
+        "hart0": 366,
+        "hart1": 375,
+        "ifences": 8,
+        "interrupts": 6,
+        "interventions": 21,
+        "invalidations": 20,
+        "memory_events": 174,
+        "peer_progress": 2,
+        "programs": 3,
+        "ptw_requests": 108,
+        "sfences": 8,
+        "user_ecalls": 6,
+        "warm_resets": 2
+      },
+      "provenance": {
+        "binary": "build/cpu06/fast/cpu06_tb",
+        "binary_sha256": "471f573482fbe531cef5c08f3140a3f9b4b49cdce7648a0bb01f8ac2337b7919",
+        "build_fingerprint": "052c5481c2afa6994ee4d0708edeb44f8d4b7b622c756ec45c1edacb4e10f4ee",
+        "build_manifest": "build/cpu06/fast/cpu06_tb.build.json",
+        "command": [
+          "build/cpu06/fast/cpu06_tb",
+          "+SEED=1"
+        ],
+        "coverage": null,
+        "coverage_sha256": null,
+        "cpu": 6,
+        "input_fingerprint": "0229f0815b2d51cf92eb5c5043393b264aa501276c9c263041bc8317982a0159",
+        "kind": "run",
+        "log": "build/cpu06/results/fast-seed-1.log",
+        "log_sha256": "2c5abdab499ea7ea6b01e0944d61979e7c493c4ef960783cf88f90d96a014eb4",
+        "recorded_at": "2026-12-14T11:55:34Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "fast"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/fast-seed-1-run.json.gz",
+        "raw_sha256": "8d65c2b7f7465b2c4347f6e150ca4eeb5be90384001b50edff971c33478c10df",
+        "sha256": "83e09b82ea5d9e7597d1caf60e6e763a57c3fa1c3871040196b9f799e0a3211d"
+      }
+    },
+    {
+      "contract": {
+        "args": [
+          "+SEED=42"
+        ],
+        "name": "fast-seed-42",
+        "tier": "fast"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/fast-seed-42.log.gz",
+        "raw_sha256": "d58213460e0cdef3fff68e49cfc029752428cb931f742e244aff5c03b6202150",
+        "sha256": "b3006ced46079d1848866446db63cd468886c84babd5d881f5e04fb8b851d575"
+      },
+      "observations": {
+        "atomics": 64,
+        "checks": 7743068,
+        "coherence_events": 693,
+        "cycles": 14214,
+        "dirty_quiesces": 2,
+        "events": 741,
+        "external_requests": 382,
+        "hart0": 366,
+        "hart1": 375,
+        "ifences": 8,
+        "interrupts": 6,
+        "interventions": 21,
+        "invalidations": 20,
+        "memory_events": 174,
+        "peer_progress": 2,
+        "programs": 3,
+        "ptw_requests": 108,
+        "sfences": 8,
+        "user_ecalls": 6,
+        "warm_resets": 2
+      },
+      "provenance": {
+        "binary": "build/cpu06/fast/cpu06_tb",
+        "binary_sha256": "471f573482fbe531cef5c08f3140a3f9b4b49cdce7648a0bb01f8ac2337b7919",
+        "build_fingerprint": "052c5481c2afa6994ee4d0708edeb44f8d4b7b622c756ec45c1edacb4e10f4ee",
+        "build_manifest": "build/cpu06/fast/cpu06_tb.build.json",
+        "command": [
+          "build/cpu06/fast/cpu06_tb",
+          "+SEED=42"
+        ],
+        "coverage": null,
+        "coverage_sha256": null,
+        "cpu": 6,
+        "input_fingerprint": "0229f0815b2d51cf92eb5c5043393b264aa501276c9c263041bc8317982a0159",
+        "kind": "run",
+        "log": "build/cpu06/results/fast-seed-42.log",
+        "log_sha256": "d58213460e0cdef3fff68e49cfc029752428cb931f742e244aff5c03b6202150",
+        "recorded_at": "2026-12-14T11:55:35Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "fast"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/fast-seed-42-run.json.gz",
+        "raw_sha256": "c68e0e9e9374e668d795265aa0287f3212b0c32b0c8972102e1fab86d7dbb042",
+        "sha256": "eb3b84f6b222f2fdc580416fd9308bd09ee2e2e5299e4528e5cd1920063c141c"
+      }
+    },
+    {
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+NO_STALLS"
+        ],
+        "name": "fast-no-stalls",
+        "tier": "fast"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/fast-no-stalls.log.gz",
+        "raw_sha256": "aed014606bb5abe4f68c4dcadf204efce8883f3ccae1a1f6f1908e2efd9f8502",
+        "sha256": "9f51b210c9217cdee317f11fd070261e1b3d165a21ec7ef04114e4be968c73ac"
+      },
+      "observations": {
+        "atomics": 64,
+        "checks": 6824940,
+        "coherence_events": 693,
+        "cycles": 12528,
+        "dirty_quiesces": 2,
+        "events": 741,
+        "external_requests": 382,
+        "hart0": 366,
+        "hart1": 375,
+        "ifences": 8,
+        "interrupts": 6,
+        "interventions": 21,
+        "invalidations": 20,
+        "memory_events": 174,
+        "peer_progress": 2,
+        "programs": 3,
+        "ptw_requests": 108,
+        "sfences": 8,
+        "user_ecalls": 6,
+        "warm_resets": 2
+      },
+      "provenance": {
+        "binary": "build/cpu06/fast/cpu06_tb",
+        "binary_sha256": "471f573482fbe531cef5c08f3140a3f9b4b49cdce7648a0bb01f8ac2337b7919",
+        "build_fingerprint": "052c5481c2afa6994ee4d0708edeb44f8d4b7b622c756ec45c1edacb4e10f4ee",
+        "build_manifest": "build/cpu06/fast/cpu06_tb.build.json",
+        "command": [
+          "build/cpu06/fast/cpu06_tb",
+          "+SEED=1",
+          "+NO_STALLS"
+        ],
+        "coverage": null,
+        "coverage_sha256": null,
+        "cpu": 6,
+        "input_fingerprint": "0229f0815b2d51cf92eb5c5043393b264aa501276c9c263041bc8317982a0159",
+        "kind": "run",
+        "log": "build/cpu06/results/fast-no-stalls.log",
+        "log_sha256": "aed014606bb5abe4f68c4dcadf204efce8883f3ccae1a1f6f1908e2efd9f8502",
+        "recorded_at": "2026-12-14T11:55:36Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "fast"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/fast-no-stalls-run.json.gz",
+        "raw_sha256": "178ce205d1a4d27b934ce7057f933956d822d8c3a4778ba8d21ca6884104ded3",
+        "sha256": "d50e57d6c7bcb893023fdc6ad1ea88a4224b53af9ec5d2d8a4aaa12fda9f4fcb"
+      }
+    },
+    {
+      "contract": {
+        "args": [
+          "+SEED=20261205",
+          "+MAX_DELAY=31"
+        ],
+        "name": "fast-long-delay",
+        "tier": "fast"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/fast-long-delay.log.gz",
+        "raw_sha256": "dfaf60661669e985571ecee9dbfc97bc44df9d28520d162abcdba0eec192a9ca",
+        "sha256": "92ef66d1693e07ca0efedaa5b93bc7f16e29eaa893b0271eb334db751996d7bb"
+      },
+      "observations": {
+        "atomics": 64,
+        "checks": 10362924,
+        "coherence_events": 693,
+        "cycles": 19025,
+        "dirty_quiesces": 2,
+        "events": 741,
+        "external_requests": 382,
+        "hart0": 366,
+        "hart1": 375,
+        "ifences": 8,
+        "interrupts": 6,
+        "interventions": 21,
+        "invalidations": 20,
+        "memory_events": 174,
+        "peer_progress": 2,
+        "programs": 3,
+        "ptw_requests": 108,
+        "sfences": 8,
+        "user_ecalls": 6,
+        "warm_resets": 2
+      },
+      "provenance": {
+        "binary": "build/cpu06/fast/cpu06_tb",
+        "binary_sha256": "471f573482fbe531cef5c08f3140a3f9b4b49cdce7648a0bb01f8ac2337b7919",
+        "build_fingerprint": "052c5481c2afa6994ee4d0708edeb44f8d4b7b622c756ec45c1edacb4e10f4ee",
+        "build_manifest": "build/cpu06/fast/cpu06_tb.build.json",
+        "command": [
+          "build/cpu06/fast/cpu06_tb",
+          "+SEED=20261205",
+          "+MAX_DELAY=31"
+        ],
+        "coverage": null,
+        "coverage_sha256": null,
+        "cpu": 6,
+        "input_fingerprint": "0229f0815b2d51cf92eb5c5043393b264aa501276c9c263041bc8317982a0159",
+        "kind": "run",
+        "log": "build/cpu06/results/fast-long-delay.log",
+        "log_sha256": "dfaf60661669e985571ecee9dbfc97bc44df9d28520d162abcdba0eec192a9ca",
+        "recorded_at": "2026-12-14T11:55:37Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "fast"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/fast-long-delay-run.json.gz",
+        "raw_sha256": "d67030f123d60a5290eae16aa5a491e0c7a01e629c4e455ce57969a72dd73365",
+        "sha256": "e48adc65e25b555748da1ec17853678e5d3fda72cf0c13f45ba144719c633bdb"
+      }
+    },
+    {
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=7"
+        ],
+        "name": "unit-seed-1-delay-7",
+        "tier": "unit"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/unit-seed-1-delay-7.log.gz",
+        "raw_sha256": "416d2909a041ff0babe4f5cfb4ea9d9fb4756fc280f30a6aeaed3aaef2086b35",
+        "sha256": "d619a03f4f595e584631327549ae642c979d67e8c927a50be07b19e72e7ccc3e"
+      },
+      "observations": {
+        "amo32": 511,
+        "amo64": 511,
+        "checks": 66612,
+        "errors": 5,
+        "interventions": 266,
+        "invalidations": 267,
+        "litmus": 25,
+        "lr": 125,
+        "lrsc_cross_cells": 60,
+        "lrsc_retry_successes": 60,
+        "memory_transactions": 122,
+        "reads": 367,
+        "sc_failure": 45,
+        "sc_success": 80,
+        "transactions": 694,
+        "writes": 320
+      },
+      "provenance": {
+        "binary": "build/cpu06/unit/cpu06_unit_tb",
+        "binary_sha256": "00ad4fd090054f29c0a5670e8d3f92ef3217a1dc23b02149b9c6a387a66e1f8f",
+        "build_fingerprint": "906ba72712ab3c831a25c55a3656e310104e420b20835b1661b987eaf8513ef6",
+        "build_manifest": "build/cpu06/unit/cpu06_unit_tb.build.json",
+        "command": [
+          "build/cpu06/unit/cpu06_unit_tb",
+          "+SEED=1",
+          "+MAX_DELAY=7"
+        ],
+        "coverage": null,
+        "coverage_sha256": null,
+        "cpu": 6,
+        "input_fingerprint": "76037d082659fc544b669519aec5faa218e2f42ac245542a6c6827ef2509d495",
+        "kind": "run",
+        "log": "build/cpu06/results/unit-seed-1-delay-7.log",
+        "log_sha256": "416d2909a041ff0babe4f5cfb4ea9d9fb4756fc280f30a6aeaed3aaef2086b35",
+        "recorded_at": "2026-12-14T11:56:11Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "unit"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/unit-seed-1-delay-7-run.json.gz",
+        "raw_sha256": "b47d5793acc69358ec64f3f7c2c1a2ab999d541904bcd08f0c05fdd92d6794b3",
+        "sha256": "7af7fb102d44d56cfbf8d99228852f2825f1808068121887ce81d18665198fbf"
+      }
+    },
+    {
+      "contract": {
+        "args": [
+          "+SEED=42",
+          "+MAX_DELAY=31"
+        ],
+        "name": "unit-seed-42-delay-31",
+        "tier": "unit"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/unit-seed-42-delay-31.log.gz",
+        "raw_sha256": "15d3099e07a9ffea841c6076e8e350dec4da6334a283008f1cf007c7fea7e763",
+        "sha256": "920c688bf95e4dedc430cf543e47f5725d615e0e91ec045a7f4784f479793883"
+      },
+      "observations": {
+        "amo32": 511,
+        "amo64": 511,
+        "checks": 73253,
+        "errors": 5,
+        "interventions": 266,
+        "invalidations": 267,
+        "litmus": 25,
+        "lr": 125,
+        "lrsc_cross_cells": 60,
+        "lrsc_retry_successes": 60,
+        "memory_transactions": 122,
+        "reads": 367,
+        "sc_failure": 45,
+        "sc_success": 80,
+        "transactions": 694,
+        "writes": 320
+      },
+      "provenance": {
+        "binary": "build/cpu06/unit/cpu06_unit_tb",
+        "binary_sha256": "00ad4fd090054f29c0a5670e8d3f92ef3217a1dc23b02149b9c6a387a66e1f8f",
+        "build_fingerprint": "906ba72712ab3c831a25c55a3656e310104e420b20835b1661b987eaf8513ef6",
+        "build_manifest": "build/cpu06/unit/cpu06_unit_tb.build.json",
+        "command": [
+          "build/cpu06/unit/cpu06_unit_tb",
+          "+SEED=42",
+          "+MAX_DELAY=31"
+        ],
+        "coverage": null,
+        "coverage_sha256": null,
+        "cpu": 6,
+        "input_fingerprint": "76037d082659fc544b669519aec5faa218e2f42ac245542a6c6827ef2509d495",
+        "kind": "run",
+        "log": "build/cpu06/results/unit-seed-42-delay-31.log",
+        "log_sha256": "15d3099e07a9ffea841c6076e8e350dec4da6334a283008f1cf007c7fea7e763",
+        "recorded_at": "2026-12-14T11:56:11Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "unit"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/unit-seed-42-delay-31-run.json.gz",
+        "raw_sha256": "6baf20223a2e3badabf755027243c36e05a5bc5b0bf96d85ec692e23fc57a356",
+        "sha256": "6fd98e2c7df1d5c82ee2fc8d60916b0f07e4bfb828bedaa5cd87d90c21ecef3f"
+      }
+    },
+    {
+      "contract": {
+        "args": [
+          "+SEED=257",
+          "+MAX_DELAY=0"
+        ],
+        "name": "unit-seed-257-delay-0",
+        "tier": "unit"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/unit-seed-257-delay-0.log.gz",
+        "raw_sha256": "6adb6f6b50edb2017fe559c414020eca96cb2c609b336baa225adb75fd1e7e92",
+        "sha256": "fbab8518b6e1bc6a35a71ac4af01ba57004f3673ebd53ee8bff98001b252360a"
+      },
+      "observations": {
+        "amo32": 511,
+        "amo64": 511,
+        "checks": 59147,
+        "errors": 5,
+        "interventions": 266,
+        "invalidations": 267,
+        "litmus": 25,
+        "lr": 125,
+        "lrsc_cross_cells": 60,
+        "lrsc_retry_successes": 60,
+        "memory_transactions": 122,
+        "reads": 367,
+        "sc_failure": 45,
+        "sc_success": 80,
+        "transactions": 694,
+        "writes": 320
+      },
+      "provenance": {
+        "binary": "build/cpu06/unit/cpu06_unit_tb",
+        "binary_sha256": "00ad4fd090054f29c0a5670e8d3f92ef3217a1dc23b02149b9c6a387a66e1f8f",
+        "build_fingerprint": "906ba72712ab3c831a25c55a3656e310104e420b20835b1661b987eaf8513ef6",
+        "build_manifest": "build/cpu06/unit/cpu06_unit_tb.build.json",
+        "command": [
+          "build/cpu06/unit/cpu06_unit_tb",
+          "+SEED=257",
+          "+MAX_DELAY=0"
+        ],
+        "coverage": null,
+        "coverage_sha256": null,
+        "cpu": 6,
+        "input_fingerprint": "76037d082659fc544b669519aec5faa218e2f42ac245542a6c6827ef2509d495",
+        "kind": "run",
+        "log": "build/cpu06/results/unit-seed-257-delay-0.log",
+        "log_sha256": "6adb6f6b50edb2017fe559c414020eca96cb2c609b336baa225adb75fd1e7e92",
+        "recorded_at": "2026-12-14T11:56:11Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "unit"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/unit-seed-257-delay-0-run.json.gz",
+        "raw_sha256": "2eb5f0989574d8840a32b568ae739b1b0faa287966c9fa4cb607e54ac26caaf7",
+        "sha256": "8b2f2c1376a77883b85b5f3f1b5488028a1987fa5a193475fd5316e76cdaf5fd"
+      }
+    },
+    {
+      "contract": {
+        "minimum": {
+          "architectural_programs": 1,
+          "compared_events": 100
+        },
+        "name": "cpu06_smoke_test-seed-1",
+        "seed": 1,
+        "test": "cpu06_smoke_test",
+        "tier": "uvm"
+      },
+      "coverage": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_smoke_test-seed-1.dat.gz",
+        "raw_sha256": "9e600478ae5e902567cda3de543db7989e5aa22b392468bff19d1bccbe333eac",
+        "sha256": "4cf511c2b8fd41ae828c1f750149e5dbdc08a9568f227717fcef28ae7819affe"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_smoke_test-seed-1.log.gz",
+        "raw_sha256": "f93aa15982bf6fbc4ecc27c040764d810d2bd331a56b0c4c8d3adf2c452f1347",
+        "sha256": "81db5def71f0554f6199d6b79c7281c5c5eddea9dae4eebc313f21c0b99c9e82"
+      },
+      "observations": {
+        "architectural_programs": 1,
+        "checks": 2009,
+        "coherence_transactions": 284,
+        "compared_events": 329,
+        "completed_cases": 1,
+        "epochs": 1,
+        "reset_aborts": 0
+      },
+      "provenance": {
+        "binary": "build/cpu06/uvm/cpu06_uvm",
+        "binary_sha256": "eff6298f97d2d68c60f56120b6bad665397031437918eb923333a4514f1d4900",
+        "build_fingerprint": "8a85c8fb9ddd388c9b98b32a9c06df19248fb3d5c1dbe8d1c36552f1c57773d1",
+        "build_manifest": "build/cpu06/uvm/cpu06_uvm.build.json",
+        "command": [
+          "build/cpu06/uvm/cpu06_uvm",
+          "+UVM_TESTNAME=cpu06_smoke_test",
+          "+UVM_NO_RELNOTES",
+          "+verilator+seed+1",
+          "+verilator+coverage+file+build/cpu06/coverage/cpu06_smoke_test-seed-1.dat"
+        ],
+        "coverage": "build/cpu06/coverage/cpu06_smoke_test-seed-1.dat",
+        "coverage_sha256": "9e600478ae5e902567cda3de543db7989e5aa22b392468bff19d1bccbe333eac",
+        "cpu": 6,
+        "input_fingerprint": "e75f798b2a76b40da469dc1ad09721fe8de8bcc0976f91a96fbe330a6085fd45",
+        "kind": "run",
+        "log": "build/cpu06/results/cpu06_smoke_test-seed-1.log",
+        "log_sha256": "f93aa15982bf6fbc4ecc27c040764d810d2bd331a56b0c4c8d3adf2c452f1347",
+        "recorded_at": "2026-12-14T12:13:58Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "uvm"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_smoke_test-seed-1-run.json.gz",
+        "raw_sha256": "cb0c7b0aa74d0d02f466a98cd0a7bf7484c3413b0cb97f0a62402d1d00fc1c60",
+        "sha256": "b924685b3bb1d322ff0cb0282556d3ba81d8534b2d90465fc4a05f65f4dc08fd"
+      }
+    },
+    {
+      "contract": {
+        "minimum": {
+          "architectural_programs": 1,
+          "compared_events": 100
+        },
+        "name": "cpu06_smoke_test-seed-42",
+        "seed": 42,
+        "test": "cpu06_smoke_test",
+        "tier": "uvm"
+      },
+      "coverage": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_smoke_test-seed-42.dat.gz",
+        "raw_sha256": "d99fd50140331cff7aaee3178940f819cd6bfd784d91b9da438a57ff49f44a0b",
+        "sha256": "748c32767afcfd913feeb327a92f2cc123de36de6c9a6f1ea18760eeb7cfea19"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_smoke_test-seed-42.log.gz",
+        "raw_sha256": "1721d5cb1d2010244a1abedefa3ba593fab56221cc06987c036eab31fe3a2f23",
+        "sha256": "acc1201486f39d719d5adeed808df6094c82a2058b2d28064fa3877e7d8a45af"
+      },
+      "observations": {
+        "architectural_programs": 1,
+        "checks": 2019,
+        "coherence_transactions": 285,
+        "compared_events": 331,
+        "completed_cases": 1,
+        "epochs": 1,
+        "reset_aborts": 0
+      },
+      "provenance": {
+        "binary": "build/cpu06/uvm/cpu06_uvm",
+        "binary_sha256": "eff6298f97d2d68c60f56120b6bad665397031437918eb923333a4514f1d4900",
+        "build_fingerprint": "8a85c8fb9ddd388c9b98b32a9c06df19248fb3d5c1dbe8d1c36552f1c57773d1",
+        "build_manifest": "build/cpu06/uvm/cpu06_uvm.build.json",
+        "command": [
+          "build/cpu06/uvm/cpu06_uvm",
+          "+UVM_TESTNAME=cpu06_smoke_test",
+          "+UVM_NO_RELNOTES",
+          "+verilator+seed+42",
+          "+verilator+coverage+file+build/cpu06/coverage/cpu06_smoke_test-seed-42.dat"
+        ],
+        "coverage": "build/cpu06/coverage/cpu06_smoke_test-seed-42.dat",
+        "coverage_sha256": "d99fd50140331cff7aaee3178940f819cd6bfd784d91b9da438a57ff49f44a0b",
+        "cpu": 6,
+        "input_fingerprint": "e75f798b2a76b40da469dc1ad09721fe8de8bcc0976f91a96fbe330a6085fd45",
+        "kind": "run",
+        "log": "build/cpu06/results/cpu06_smoke_test-seed-42.log",
+        "log_sha256": "1721d5cb1d2010244a1abedefa3ba593fab56221cc06987c036eab31fe3a2f23",
+        "recorded_at": "2026-12-14T12:14:32Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "uvm"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_smoke_test-seed-42-run.json.gz",
+        "raw_sha256": "93448df4a889e69fe5359bffb5a908afe7f1e45d07e9050b0f5bc3c0108630d1",
+        "sha256": "757e2ecae384c2d92fb4057983c62e0600af51d99703ebd1ea95119d1615b70c"
+      }
+    },
+    {
+      "contract": {
+        "name": "cpu06_coherence_test-seed-1",
+        "seed": 1,
+        "test": "cpu06_coherence_test",
+        "tier": "uvm"
+      },
+      "coverage": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_coherence_test-seed-1.dat.gz",
+        "raw_sha256": "422eeecd72e4bd721a76a13152eaa3f9772e3c5bd347d82c030dde8108e85705",
+        "sha256": "8cee4a81c3f15bf37c6a66864df83c02bb15ba049546e6e575e4cd2ccac0fde2"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_coherence_test-seed-1.log.gz",
+        "raw_sha256": "5fbcb67a2295ed5fcd1abf489088f4cc44eec70ff9995aa91c2c85d41df7cc09",
+        "sha256": "61361034e2511903ff9e37fceb56594f32a0b59aab97cefb904129d37394429f"
+      },
+      "observations": {
+        "architectural_programs": 0,
+        "checks": 266,
+        "coherence_transactions": 49,
+        "compared_events": 0,
+        "completed_cases": 1,
+        "epochs": 1,
+        "reset_aborts": 0
+      },
+      "provenance": {
+        "binary": "build/cpu06/uvm/cpu06_uvm",
+        "binary_sha256": "eff6298f97d2d68c60f56120b6bad665397031437918eb923333a4514f1d4900",
+        "build_fingerprint": "8a85c8fb9ddd388c9b98b32a9c06df19248fb3d5c1dbe8d1c36552f1c57773d1",
+        "build_manifest": "build/cpu06/uvm/cpu06_uvm.build.json",
+        "command": [
+          "build/cpu06/uvm/cpu06_uvm",
+          "+UVM_TESTNAME=cpu06_coherence_test",
+          "+UVM_NO_RELNOTES",
+          "+verilator+seed+1",
+          "+verilator+coverage+file+build/cpu06/coverage/cpu06_coherence_test-seed-1.dat"
+        ],
+        "coverage": "build/cpu06/coverage/cpu06_coherence_test-seed-1.dat",
+        "coverage_sha256": "422eeecd72e4bd721a76a13152eaa3f9772e3c5bd347d82c030dde8108e85705",
+        "cpu": 6,
+        "input_fingerprint": "e75f798b2a76b40da469dc1ad09721fe8de8bcc0976f91a96fbe330a6085fd45",
+        "kind": "run",
+        "log": "build/cpu06/results/cpu06_coherence_test-seed-1.log",
+        "log_sha256": "5fbcb67a2295ed5fcd1abf489088f4cc44eec70ff9995aa91c2c85d41df7cc09",
+        "recorded_at": "2026-12-14T12:14:38Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "uvm"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_coherence_test-seed-1-run.json.gz",
+        "raw_sha256": "76dec261b273798af790bdaab53a65d982e02749df52f52cf7384406ef61e437",
+        "sha256": "2691127469f1245128413beb97a0ab64bc6e8da0c40b09979641f602591057f6"
+      }
+    },
+    {
+      "contract": {
+        "name": "cpu06_coherence_test-seed-42",
+        "seed": 42,
+        "test": "cpu06_coherence_test",
+        "tier": "uvm"
+      },
+      "coverage": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_coherence_test-seed-42.dat.gz",
+        "raw_sha256": "fec550d1fbf200334b11f135b9d057deaaf3a12cdfadb72188b651f405f775df",
+        "sha256": "a1d72373c627bfd9f35a9a2a4ee00c8edca02d07892c2a63b87f4b9129e960a5"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_coherence_test-seed-42.log.gz",
+        "raw_sha256": "090e118bd6512729e56fd546bef04daad167dde7eac8bc390a289c35b5f9c299",
+        "sha256": "3460d600ca00293d290aaa2001e41100afff87734be16e624b086aa2d7b80460"
+      },
+      "observations": {
+        "architectural_programs": 0,
+        "checks": 266,
+        "coherence_transactions": 49,
+        "compared_events": 0,
+        "completed_cases": 1,
+        "epochs": 1,
+        "reset_aborts": 0
+      },
+      "provenance": {
+        "binary": "build/cpu06/uvm/cpu06_uvm",
+        "binary_sha256": "eff6298f97d2d68c60f56120b6bad665397031437918eb923333a4514f1d4900",
+        "build_fingerprint": "8a85c8fb9ddd388c9b98b32a9c06df19248fb3d5c1dbe8d1c36552f1c57773d1",
+        "build_manifest": "build/cpu06/uvm/cpu06_uvm.build.json",
+        "command": [
+          "build/cpu06/uvm/cpu06_uvm",
+          "+UVM_TESTNAME=cpu06_coherence_test",
+          "+UVM_NO_RELNOTES",
+          "+verilator+seed+42",
+          "+verilator+coverage+file+build/cpu06/coverage/cpu06_coherence_test-seed-42.dat"
+        ],
+        "coverage": "build/cpu06/coverage/cpu06_coherence_test-seed-42.dat",
+        "coverage_sha256": "fec550d1fbf200334b11f135b9d057deaaf3a12cdfadb72188b651f405f775df",
+        "cpu": 6,
+        "input_fingerprint": "e75f798b2a76b40da469dc1ad09721fe8de8bcc0976f91a96fbe330a6085fd45",
+        "kind": "run",
+        "log": "build/cpu06/results/cpu06_coherence_test-seed-42.log",
+        "log_sha256": "090e118bd6512729e56fd546bef04daad167dde7eac8bc390a289c35b5f9c299",
+        "recorded_at": "2026-12-14T12:14:46Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "uvm"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_coherence_test-seed-42-run.json.gz",
+        "raw_sha256": "c1b70a015d06bc45cc2526913ede9ff719fb2f889ea593c32f31561ad5a45927",
+        "sha256": "c3fca47cf29ab857ef90c1aaf066129b75e7c96b10316b3462fa3b9c4223d91d"
+      }
+    },
+    {
+      "contract": {
+        "name": "cpu06_atomic_test-seed-1",
+        "seed": 1,
+        "test": "cpu06_atomic_test",
+        "tier": "uvm"
+      },
+      "coverage": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_atomic_test-seed-1.dat.gz",
+        "raw_sha256": "b5c42dc5222f2c44be77868b01f3b5cd4eda9d1ad05af3cc3649282970514fa6",
+        "sha256": "61c375cb4e6aba96f347d49fd4fcc94ae5a7960cbdde8918c248cbccd19057bb"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_atomic_test-seed-1.log.gz",
+        "raw_sha256": "0ebc68209b16ea4a1b2bd3a5ba3f3e1c9732ce92503c50881b2949645c57cf83",
+        "sha256": "5abe057428d4fced719706078b383386e898aa473b37246bda195b3dfe511cce"
+      },
+      "observations": {
+        "architectural_programs": 0,
+        "checks": 580,
+        "coherence_transactions": 115,
+        "compared_events": 0,
+        "completed_cases": 1,
+        "epochs": 1,
+        "reset_aborts": 0
+      },
+      "provenance": {
+        "binary": "build/cpu06/uvm/cpu06_uvm",
+        "binary_sha256": "eff6298f97d2d68c60f56120b6bad665397031437918eb923333a4514f1d4900",
+        "build_fingerprint": "8a85c8fb9ddd388c9b98b32a9c06df19248fb3d5c1dbe8d1c36552f1c57773d1",
+        "build_manifest": "build/cpu06/uvm/cpu06_uvm.build.json",
+        "command": [
+          "build/cpu06/uvm/cpu06_uvm",
+          "+UVM_TESTNAME=cpu06_atomic_test",
+          "+UVM_NO_RELNOTES",
+          "+verilator+seed+1",
+          "+verilator+coverage+file+build/cpu06/coverage/cpu06_atomic_test-seed-1.dat"
+        ],
+        "coverage": "build/cpu06/coverage/cpu06_atomic_test-seed-1.dat",
+        "coverage_sha256": "b5c42dc5222f2c44be77868b01f3b5cd4eda9d1ad05af3cc3649282970514fa6",
+        "cpu": 6,
+        "input_fingerprint": "e75f798b2a76b40da469dc1ad09721fe8de8bcc0976f91a96fbe330a6085fd45",
+        "kind": "run",
+        "log": "build/cpu06/results/cpu06_atomic_test-seed-1.log",
+        "log_sha256": "0ebc68209b16ea4a1b2bd3a5ba3f3e1c9732ce92503c50881b2949645c57cf83",
+        "recorded_at": "2026-12-14T12:14:59Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "uvm"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_atomic_test-seed-1-run.json.gz",
+        "raw_sha256": "2077715c9f35cf1bca861e706df4eec11c8218c0b113a4781e7acf747231a0c4",
+        "sha256": "6f9e063e20a604bebf53d79d4af75e6b85c7ffeac7d9908e6dd433da43b2cd68"
+      }
+    },
+    {
+      "contract": {
+        "name": "cpu06_atomic_test-seed-42",
+        "seed": 42,
+        "test": "cpu06_atomic_test",
+        "tier": "uvm"
+      },
+      "coverage": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_atomic_test-seed-42.dat.gz",
+        "raw_sha256": "3b632b9e05572b35e8d5a584ebee0c1772e65904499543f1791e28103f753e2a",
+        "sha256": "fb435c9b13b39b1aac1838223e7adcdd90bb2029b26037666fc5728ea101e90e"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_atomic_test-seed-42.log.gz",
+        "raw_sha256": "2ba70abf735aaab1d148f1676c9ac57a823b56377e378cc5df75f1d5ec838b3d",
+        "sha256": "0a34b0c690bdfd10b07ddceac09e1ca6a0c7a29c1024030c6d51b162750ed656"
+      },
+      "observations": {
+        "architectural_programs": 0,
+        "checks": 580,
+        "coherence_transactions": 115,
+        "compared_events": 0,
+        "completed_cases": 1,
+        "epochs": 1,
+        "reset_aborts": 0
+      },
+      "provenance": {
+        "binary": "build/cpu06/uvm/cpu06_uvm",
+        "binary_sha256": "eff6298f97d2d68c60f56120b6bad665397031437918eb923333a4514f1d4900",
+        "build_fingerprint": "8a85c8fb9ddd388c9b98b32a9c06df19248fb3d5c1dbe8d1c36552f1c57773d1",
+        "build_manifest": "build/cpu06/uvm/cpu06_uvm.build.json",
+        "command": [
+          "build/cpu06/uvm/cpu06_uvm",
+          "+UVM_TESTNAME=cpu06_atomic_test",
+          "+UVM_NO_RELNOTES",
+          "+verilator+seed+42",
+          "+verilator+coverage+file+build/cpu06/coverage/cpu06_atomic_test-seed-42.dat"
+        ],
+        "coverage": "build/cpu06/coverage/cpu06_atomic_test-seed-42.dat",
+        "coverage_sha256": "3b632b9e05572b35e8d5a584ebee0c1772e65904499543f1791e28103f753e2a",
+        "cpu": 6,
+        "input_fingerprint": "e75f798b2a76b40da469dc1ad09721fe8de8bcc0976f91a96fbe330a6085fd45",
+        "kind": "run",
+        "log": "build/cpu06/results/cpu06_atomic_test-seed-42.log",
+        "log_sha256": "2ba70abf735aaab1d148f1676c9ac57a823b56377e378cc5df75f1d5ec838b3d",
+        "recorded_at": "2026-12-14T12:15:18Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "uvm"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_atomic_test-seed-42-run.json.gz",
+        "raw_sha256": "b5b80d42d3aa3e6f09bbb571edc0885dafd1639d9fd22ab028068f61dc4624fa",
+        "sha256": "9c6e440b896902e3f16a167a8157b140cc7c490af4b922f836c40d450df6b1f7"
+      }
+    },
+    {
+      "contract": {
+        "name": "cpu06_latency_test-seed-1",
+        "seed": 1,
+        "test": "cpu06_latency_test",
+        "tier": "uvm"
+      },
+      "coverage": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_latency_test-seed-1.dat.gz",
+        "raw_sha256": "692d6744a186bb6636eb1aff3ae8ef07bfc690b24a1ba87495b878cc175c815f",
+        "sha256": "a06bd5d998f0efe0538f74ba31ea55255bd81f98c73d3c3fd177488eab67cb15"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_latency_test-seed-1.log.gz",
+        "raw_sha256": "f41ce91a55ca6f96544e5d9994ef83541cd63e41013c3bb38b484fe9752f3910",
+        "sha256": "b3da110f142b1665276491ae7a628ef15d59fe057cd32636a0fbddcdd069a4a9"
+      },
+      "observations": {
+        "architectural_programs": 2,
+        "checks": 3859,
+        "coherence_transactions": 545,
+        "compared_events": 636,
+        "completed_cases": 2,
+        "epochs": 2,
+        "reset_aborts": 0
+      },
+      "provenance": {
+        "binary": "build/cpu06/uvm/cpu06_uvm",
+        "binary_sha256": "eff6298f97d2d68c60f56120b6bad665397031437918eb923333a4514f1d4900",
+        "build_fingerprint": "8a85c8fb9ddd388c9b98b32a9c06df19248fb3d5c1dbe8d1c36552f1c57773d1",
+        "build_manifest": "build/cpu06/uvm/cpu06_uvm.build.json",
+        "command": [
+          "build/cpu06/uvm/cpu06_uvm",
+          "+UVM_TESTNAME=cpu06_latency_test",
+          "+UVM_NO_RELNOTES",
+          "+verilator+seed+1",
+          "+verilator+coverage+file+build/cpu06/coverage/cpu06_latency_test-seed-1.dat"
+        ],
+        "coverage": "build/cpu06/coverage/cpu06_latency_test-seed-1.dat",
+        "coverage_sha256": "692d6744a186bb6636eb1aff3ae8ef07bfc690b24a1ba87495b878cc175c815f",
+        "cpu": 6,
+        "input_fingerprint": "e75f798b2a76b40da469dc1ad09721fe8de8bcc0976f91a96fbe330a6085fd45",
+        "kind": "run",
+        "log": "build/cpu06/results/cpu06_latency_test-seed-1.log",
+        "log_sha256": "f41ce91a55ca6f96544e5d9994ef83541cd63e41013c3bb38b484fe9752f3910",
+        "recorded_at": "2026-12-14T12:16:06Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "uvm"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_latency_test-seed-1-run.json.gz",
+        "raw_sha256": "84187bebd1cade8a9afd17fb926076cd3fa3e0642456b1d009f53d8d37f489f5",
+        "sha256": "3a72c98c971f10c67aba43df6fe796d3315564f4866a33f7452e09b040c08eec"
+      }
+    },
+    {
+      "contract": {
+        "name": "cpu06_latency_test-seed-42",
+        "seed": 42,
+        "test": "cpu06_latency_test",
+        "tier": "uvm"
+      },
+      "coverage": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_latency_test-seed-42.dat.gz",
+        "raw_sha256": "a720b5a67e1499d0688ecb1fc641d1bbed343807854bae00facaabdc81568528",
+        "sha256": "9b8f0f6f4801ae87b3001f2dbe2039478cd256c4b38cda6eff4f0720036c6c5d"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_latency_test-seed-42.log.gz",
+        "raw_sha256": "29f498e079e6e7fe314f0301205eb56204831d4e65691336604eec110e5b2f26",
+        "sha256": "b36099f7c15708665dde3a24739a25972942e6b0929036367dd86f8d2833f0a3"
+      },
+      "observations": {
+        "architectural_programs": 2,
+        "checks": 3859,
+        "coherence_transactions": 545,
+        "compared_events": 636,
+        "completed_cases": 2,
+        "epochs": 2,
+        "reset_aborts": 0
+      },
+      "provenance": {
+        "binary": "build/cpu06/uvm/cpu06_uvm",
+        "binary_sha256": "eff6298f97d2d68c60f56120b6bad665397031437918eb923333a4514f1d4900",
+        "build_fingerprint": "8a85c8fb9ddd388c9b98b32a9c06df19248fb3d5c1dbe8d1c36552f1c57773d1",
+        "build_manifest": "build/cpu06/uvm/cpu06_uvm.build.json",
+        "command": [
+          "build/cpu06/uvm/cpu06_uvm",
+          "+UVM_TESTNAME=cpu06_latency_test",
+          "+UVM_NO_RELNOTES",
+          "+verilator+seed+42",
+          "+verilator+coverage+file+build/cpu06/coverage/cpu06_latency_test-seed-42.dat"
+        ],
+        "coverage": "build/cpu06/coverage/cpu06_latency_test-seed-42.dat",
+        "coverage_sha256": "a720b5a67e1499d0688ecb1fc641d1bbed343807854bae00facaabdc81568528",
+        "cpu": 6,
+        "input_fingerprint": "e75f798b2a76b40da469dc1ad09721fe8de8bcc0976f91a96fbe330a6085fd45",
+        "kind": "run",
+        "log": "build/cpu06/results/cpu06_latency_test-seed-42.log",
+        "log_sha256": "29f498e079e6e7fe314f0301205eb56204831d4e65691336604eec110e5b2f26",
+        "recorded_at": "2026-12-14T12:16:51Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "uvm"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_latency_test-seed-42-run.json.gz",
+        "raw_sha256": "40def1ebfc9519a781bf856672d59b6005cff1f07c486afd4341679a839f7a0c",
+        "sha256": "d75404b34f68b47776a35a14ddcd5bab2cbeb618c30cf28ff9e641c73ea0e884"
+      }
+    },
+    {
+      "contract": {
+        "minimum": {
+          "reset_aborts": 1
+        },
+        "name": "cpu06_reset_test-seed-1",
+        "seed": 1,
+        "test": "cpu06_reset_test",
+        "tier": "uvm"
+      },
+      "coverage": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_reset_test-seed-1.dat.gz",
+        "raw_sha256": "26e52873dc5fb8b8620237e534b2f42c0a3215256c980130a3d299bec75c82c6",
+        "sha256": "b92d05d718bb6e27c9207abda75f8082d498198f9ec110aa67192ca05132ea8e"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_reset_test-seed-1.log.gz",
+        "raw_sha256": "13efacb0b74119505787569728b925d9127a240d93ae9032cd6922684ae673b7",
+        "sha256": "625113509bc5ef37363dccb166be33ce2008f95b52df2825afefc34a232dac4c"
+      },
+      "observations": {
+        "architectural_programs": 1,
+        "checks": 1842,
+        "coherence_transactions": 260,
+        "compared_events": 305,
+        "completed_cases": 1,
+        "epochs": 2,
+        "reset_aborts": 1
+      },
+      "provenance": {
+        "binary": "build/cpu06/uvm/cpu06_uvm",
+        "binary_sha256": "eff6298f97d2d68c60f56120b6bad665397031437918eb923333a4514f1d4900",
+        "build_fingerprint": "8a85c8fb9ddd388c9b98b32a9c06df19248fb3d5c1dbe8d1c36552f1c57773d1",
+        "build_manifest": "build/cpu06/uvm/cpu06_uvm.build.json",
+        "command": [
+          "build/cpu06/uvm/cpu06_uvm",
+          "+UVM_TESTNAME=cpu06_reset_test",
+          "+UVM_NO_RELNOTES",
+          "+verilator+seed+1",
+          "+verilator+coverage+file+build/cpu06/coverage/cpu06_reset_test-seed-1.dat"
+        ],
+        "coverage": "build/cpu06/coverage/cpu06_reset_test-seed-1.dat",
+        "coverage_sha256": "26e52873dc5fb8b8620237e534b2f42c0a3215256c980130a3d299bec75c82c6",
+        "cpu": 6,
+        "input_fingerprint": "e75f798b2a76b40da469dc1ad09721fe8de8bcc0976f91a96fbe330a6085fd45",
+        "kind": "run",
+        "log": "build/cpu06/results/cpu06_reset_test-seed-1.log",
+        "log_sha256": "13efacb0b74119505787569728b925d9127a240d93ae9032cd6922684ae673b7",
+        "recorded_at": "2026-12-14T12:17:33Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "uvm"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_reset_test-seed-1-run.json.gz",
+        "raw_sha256": "16a12f76c8a5861707f847e014310d162a2bd07b50c2c9c5b22a81fab74e8f86",
+        "sha256": "b4e727066463aa5173af165b1eb9f2302aaaf0723f72aea510539e1151054452"
+      }
+    },
+    {
+      "contract": {
+        "minimum": {
+          "reset_aborts": 1
+        },
+        "name": "cpu06_reset_test-seed-42",
+        "seed": 42,
+        "test": "cpu06_reset_test",
+        "tier": "uvm"
+      },
+      "coverage": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_reset_test-seed-42.dat.gz",
+        "raw_sha256": "14c9d01bb99c6c9544984c2d18d00e75a22463fb63188d67d6cb17eef7a19d39",
+        "sha256": "84a827c029908dbbe88af0d6fde65e2677a5cc98b0f0397f44672bcc7be5bea5"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_reset_test-seed-42.log.gz",
+        "raw_sha256": "792ac6bed0ebf6d1559caf33b31be5843509673a68c638389db3d287999f7025",
+        "sha256": "9235159c38cb0ec45c5699d312b2e3fa530c56c89349ea12f686a3765baf6709"
+      },
+      "observations": {
+        "architectural_programs": 1,
+        "checks": 1852,
+        "coherence_transactions": 261,
+        "compared_events": 307,
+        "completed_cases": 1,
+        "epochs": 2,
+        "reset_aborts": 1
+      },
+      "provenance": {
+        "binary": "build/cpu06/uvm/cpu06_uvm",
+        "binary_sha256": "eff6298f97d2d68c60f56120b6bad665397031437918eb923333a4514f1d4900",
+        "build_fingerprint": "8a85c8fb9ddd388c9b98b32a9c06df19248fb3d5c1dbe8d1c36552f1c57773d1",
+        "build_manifest": "build/cpu06/uvm/cpu06_uvm.build.json",
+        "command": [
+          "build/cpu06/uvm/cpu06_uvm",
+          "+UVM_TESTNAME=cpu06_reset_test",
+          "+UVM_NO_RELNOTES",
+          "+verilator+seed+42",
+          "+verilator+coverage+file+build/cpu06/coverage/cpu06_reset_test-seed-42.dat"
+        ],
+        "coverage": "build/cpu06/coverage/cpu06_reset_test-seed-42.dat",
+        "coverage_sha256": "14c9d01bb99c6c9544984c2d18d00e75a22463fb63188d67d6cb17eef7a19d39",
+        "cpu": 6,
+        "input_fingerprint": "e75f798b2a76b40da469dc1ad09721fe8de8bcc0976f91a96fbe330a6085fd45",
+        "kind": "run",
+        "log": "build/cpu06/results/cpu06_reset_test-seed-42.log",
+        "log_sha256": "792ac6bed0ebf6d1559caf33b31be5843509673a68c638389db3d287999f7025",
+        "recorded_at": "2026-12-14T12:18:15Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "uvm"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_reset_test-seed-42-run.json.gz",
+        "raw_sha256": "8301336903f8ade3f352b4728980b03ad08eb45fbc12c07e7536d57e640f7ada",
+        "sha256": "44f4d9d83ea1f8fc435a623f3f906432b98de3b25c05efd18d6d33bbe1df2cdc"
+      }
+    },
+    {
+      "contract": {
+        "fatal_id": "CPU06_DIRTY_VALUE",
+        "name": "cpu06_dirty_data_mutation_test-seed-1",
+        "seed": 1,
+        "test": "cpu06_dirty_data_mutation_test",
+        "tier": "uvm"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_dirty_data_mutation_test-seed-1.log.gz",
+        "raw_sha256": "87386cbe9e720b641de1e045ac6c2675d2d64743d0806fdb7c82e3e31eb08f90",
+        "sha256": "56ce923114b29ac72bfd5a4104c7cf0d8b90024573dc1166c0eb2334bc24c79f"
+      },
+      "observations": {
+        "expected_fatal": "CPU06_DIRTY_VALUE",
+        "fatal_records": 1
+      },
+      "provenance": {
+        "binary": "build/cpu06/uvm/cpu06_uvm",
+        "binary_sha256": "eff6298f97d2d68c60f56120b6bad665397031437918eb923333a4514f1d4900",
+        "build_fingerprint": "8a85c8fb9ddd388c9b98b32a9c06df19248fb3d5c1dbe8d1c36552f1c57773d1",
+        "build_manifest": "build/cpu06/uvm/cpu06_uvm.build.json",
+        "command": [
+          "build/cpu06/uvm/cpu06_uvm",
+          "+UVM_TESTNAME=cpu06_dirty_data_mutation_test",
+          "+UVM_NO_RELNOTES",
+          "+verilator+seed+1"
+        ],
+        "coverage": null,
+        "coverage_sha256": null,
+        "cpu": 6,
+        "input_fingerprint": "e75f798b2a76b40da469dc1ad09721fe8de8bcc0976f91a96fbe330a6085fd45",
+        "kind": "run",
+        "log": "build/cpu06/results/cpu06_dirty_data_mutation_test-seed-1.log",
+        "log_sha256": "87386cbe9e720b641de1e045ac6c2675d2d64743d0806fdb7c82e3e31eb08f90",
+        "recorded_at": "2026-12-14T12:18:20Z",
+        "result": "expected_failure",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "uvm"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_dirty_data_mutation_test-seed-1-run.json.gz",
+        "raw_sha256": "b889126187491b89cee7442f6be227621102cbcb0eef96460526fd0566ec87c8",
+        "sha256": "fc518365f3eb6309c62c602a6f080e2e1f8e728394979e3d20eb6d2f31e9e4ad"
+      }
+    },
+    {
+      "contract": {
+        "fatal_id": "CPU06_PERMISSION",
+        "name": "cpu06_permission_mutation_test-seed-1",
+        "seed": 1,
+        "test": "cpu06_permission_mutation_test",
+        "tier": "uvm"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_permission_mutation_test-seed-1.log.gz",
+        "raw_sha256": "06dddd588ecab7e5799fed7bd3a28e27a643e74ceb457090968ce8b1661c7c99",
+        "sha256": "1adf28c430f4c79a4170b120c095b15d12e03d8b42fa7046f93d27aca2682b57"
+      },
+      "observations": {
+        "expected_fatal": "CPU06_PERMISSION",
+        "fatal_records": 1
+      },
+      "provenance": {
+        "binary": "build/cpu06/uvm/cpu06_uvm",
+        "binary_sha256": "eff6298f97d2d68c60f56120b6bad665397031437918eb923333a4514f1d4900",
+        "build_fingerprint": "8a85c8fb9ddd388c9b98b32a9c06df19248fb3d5c1dbe8d1c36552f1c57773d1",
+        "build_manifest": "build/cpu06/uvm/cpu06_uvm.build.json",
+        "command": [
+          "build/cpu06/uvm/cpu06_uvm",
+          "+UVM_TESTNAME=cpu06_permission_mutation_test",
+          "+UVM_NO_RELNOTES",
+          "+verilator+seed+1"
+        ],
+        "coverage": null,
+        "coverage_sha256": null,
+        "cpu": 6,
+        "input_fingerprint": "e75f798b2a76b40da469dc1ad09721fe8de8bcc0976f91a96fbe330a6085fd45",
+        "kind": "run",
+        "log": "build/cpu06/results/cpu06_permission_mutation_test-seed-1.log",
+        "log_sha256": "06dddd588ecab7e5799fed7bd3a28e27a643e74ceb457090968ce8b1661c7c99",
+        "recorded_at": "2026-12-14T12:18:25Z",
+        "result": "expected_failure",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "uvm"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_permission_mutation_test-seed-1-run.json.gz",
+        "raw_sha256": "ee9085c2ee5dd0298a4eda86571b70dfa1d4bb400d7081d85c56bace88789bf7",
+        "sha256": "91d530a2a9f7b7d6d5ee93af45ca9350a8316de5d0e65bf056b47bbc1a5220fc"
+      }
+    },
+    {
+      "contract": {
+        "fatal_id": "CPU06_PROTOCOL",
+        "name": "cpu06_duplicate_response_mutation_test-seed-1",
+        "seed": 1,
+        "test": "cpu06_duplicate_response_mutation_test",
+        "tier": "uvm"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_duplicate_response_mutation_test-seed-1.log.gz",
+        "raw_sha256": "de86d7960d6e1f88f5ed4198d49d045a2142b558328922c2c6c096852da759d1",
+        "sha256": "9800d72d968039478d3ac8f0ae78890008ad0d1a1c2ab4deade0a37a0f793422"
+      },
+      "observations": {
+        "expected_fatal": "CPU06_PROTOCOL",
+        "fatal_records": 1
+      },
+      "provenance": {
+        "binary": "build/cpu06/uvm/cpu06_uvm",
+        "binary_sha256": "eff6298f97d2d68c60f56120b6bad665397031437918eb923333a4514f1d4900",
+        "build_fingerprint": "8a85c8fb9ddd388c9b98b32a9c06df19248fb3d5c1dbe8d1c36552f1c57773d1",
+        "build_manifest": "build/cpu06/uvm/cpu06_uvm.build.json",
+        "command": [
+          "build/cpu06/uvm/cpu06_uvm",
+          "+UVM_TESTNAME=cpu06_duplicate_response_mutation_test",
+          "+UVM_NO_RELNOTES",
+          "+verilator+seed+1"
+        ],
+        "coverage": null,
+        "coverage_sha256": null,
+        "cpu": 6,
+        "input_fingerprint": "e75f798b2a76b40da469dc1ad09721fe8de8bcc0976f91a96fbe330a6085fd45",
+        "kind": "run",
+        "log": "build/cpu06/results/cpu06_duplicate_response_mutation_test-seed-1.log",
+        "log_sha256": "de86d7960d6e1f88f5ed4198d49d045a2142b558328922c2c6c096852da759d1",
+        "recorded_at": "2026-12-14T12:18:30Z",
+        "result": "expected_failure",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "uvm"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/cpu06_duplicate_response_mutation_test-seed-1-run.json.gz",
+        "raw_sha256": "7ddec87527e6cc51e1f92b210709f25812d030209a35103b9a19a4384fc1edff",
+        "sha256": "4f1b0ff4c638c7a50f2d36eea73be28117819b03b442c214cd47870b56da5e0d"
+      }
+    },
+    {
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=7"
+        ],
+        "name": "inherited-seed-1",
+        "tier": "inherited"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/inherited-seed-1.log.gz",
+        "raw_sha256": "de1db0b7448de76125d73dc96c99c3d0d0ae67e9b503900d4dd80908b5576492",
+        "sha256": "b03815b34fe5bd5566cbc4f7671cdec9506621b56d6e9fffa3f975dd22929263"
+      },
+      "observations": {
+        "atomics": 72,
+        "bus_checks": 5884,
+        "cache_checks": 6830464,
+        "case_mask0": 8388607,
+        "case_mask1": 8388607,
+        "checks": 7303649,
+        "coherence_events": 6442,
+        "compressed_epochs": 4,
+        "compressed_events": 88,
+        "epochs": 46,
+        "events": 6114,
+        "fault_epochs": 12,
+        "fault_mask0": 63,
+        "fault_mask1": 63,
+        "final_byte_checks": 84232,
+        "fp_epochs": 10,
+        "fp_events": 1682,
+        "hart0_epochs": 23,
+        "hart0_events": 3057,
+        "hart1_epochs": 23,
+        "hart1_events": 3057,
+        "hartid_reads": 4,
+        "held_hart_checks": 151228,
+        "max_delay": 7,
+        "memory_events": 2894,
+        "rounding_mask0": 31,
+        "rounding_mask1": 31,
+        "sc_failures": 48,
+        "sc_successes": 8,
+        "seed": 1,
+        "trap_events": 46,
+        "writeback_checks": 56
+      },
+      "provenance": {
+        "binary": "build/cpu06/inherited/cpu06_inherited",
+        "binary_sha256": "f5be19a170f795c234da1d92fb270230bd495f535dc6c08a864c382aaf1d4aa6",
+        "build_fingerprint": "24f56b05a988a0d736a9dccb860e463e5513051571b3ccce4b11df930c6fc578",
+        "build_manifest": "build/cpu06/inherited/cpu06_inherited.build.json",
+        "command": [
+          "build/cpu06/inherited/cpu06_inherited",
+          "+SEED=1",
+          "+MAX_DELAY=7"
+        ],
+        "coverage": null,
+        "coverage_sha256": null,
+        "cpu": 6,
+        "input_fingerprint": "0d7b5b38162736793118f9ad860f3a78b84036eb42ffbc8df700c974edba802f",
+        "kind": "run",
+        "log": "build/cpu06/results/inherited-seed-1.log",
+        "log_sha256": "de1db0b7448de76125d73dc96c99c3d0d0ae67e9b503900d4dd80908b5576492",
+        "recorded_at": "2026-12-14T12:20:29Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "inherited"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/inherited-seed-1-run.json.gz",
+        "raw_sha256": "62e58158482550739ad2aa868455414b472172a43fce2a7aaf34a3480d49e4a5",
+        "sha256": "47031174a87a266f873b3d9abbd149dd02e4588c6db0a63fd596c3a0f875d976"
+      }
+    },
+    {
+      "contract": {
+        "args": [
+          "+SEED=42",
+          "+MAX_DELAY=7"
+        ],
+        "name": "inherited-seed-42",
+        "tier": "inherited"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/inherited-seed-42.log.gz",
+        "raw_sha256": "6535682e5059a24067e9cbbf013e5b10cccd4e539b2d4f31183dd7bc2a18f63b",
+        "sha256": "6b374a6b326c899cad5365e8793188ea63e02241fab405c591b8ae2cdc63574e"
+      },
+      "observations": {
+        "atomics": 72,
+        "bus_checks": 5884,
+        "cache_checks": 6830464,
+        "case_mask0": 8388607,
+        "case_mask1": 8388607,
+        "checks": 7303764,
+        "coherence_events": 6442,
+        "compressed_epochs": 4,
+        "compressed_events": 88,
+        "epochs": 46,
+        "events": 6114,
+        "fault_epochs": 12,
+        "fault_mask0": 63,
+        "fault_mask1": 63,
+        "final_byte_checks": 84232,
+        "fp_epochs": 10,
+        "fp_events": 1682,
+        "hart0_epochs": 23,
+        "hart0_events": 3057,
+        "hart1_epochs": 23,
+        "hart1_events": 3057,
+        "hartid_reads": 4,
+        "held_hart_checks": 151343,
+        "max_delay": 7,
+        "memory_events": 2894,
+        "rounding_mask0": 31,
+        "rounding_mask1": 31,
+        "sc_failures": 48,
+        "sc_successes": 8,
+        "seed": 42,
+        "trap_events": 46,
+        "writeback_checks": 56
+      },
+      "provenance": {
+        "binary": "build/cpu06/inherited/cpu06_inherited",
+        "binary_sha256": "f5be19a170f795c234da1d92fb270230bd495f535dc6c08a864c382aaf1d4aa6",
+        "build_fingerprint": "24f56b05a988a0d736a9dccb860e463e5513051571b3ccce4b11df930c6fc578",
+        "build_manifest": "build/cpu06/inherited/cpu06_inherited.build.json",
+        "command": [
+          "build/cpu06/inherited/cpu06_inherited",
+          "+SEED=42",
+          "+MAX_DELAY=7"
+        ],
+        "coverage": null,
+        "coverage_sha256": null,
+        "cpu": 6,
+        "input_fingerprint": "0d7b5b38162736793118f9ad860f3a78b84036eb42ffbc8df700c974edba802f",
+        "kind": "run",
+        "log": "build/cpu06/results/inherited-seed-42.log",
+        "log_sha256": "6535682e5059a24067e9cbbf013e5b10cccd4e539b2d4f31183dd7bc2a18f63b",
+        "recorded_at": "2026-12-14T12:20:33Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "inherited"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/inherited-seed-42-run.json.gz",
+        "raw_sha256": "1768649ddd539bcddf3c822f61e0a5e70f1f15cfe8b5005d92125539aefc042a",
+        "sha256": "10b4501287c0f15371a173f08cc330021f8569fa44bd3438ec32982e2dab1ab4"
+      }
+    },
+    {
+      "contract": {
+        "args": [
+          "+SEED=1",
+          "+MAX_DELAY=0"
+        ],
+        "name": "inherited-no-stalls",
+        "tier": "inherited"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/inherited-no-stalls.log.gz",
+        "raw_sha256": "7c6bb7a455fad0320b3fe6792e9e87f388d8aecf9f8b435f6cfc1b2cefaa26e8",
+        "sha256": "ad4cc763910727c6bccdea6d0a594adfe6ebf9832dceb43b3795ebd44e4f4576"
+      },
+      "observations": {
+        "atomics": 72,
+        "bus_checks": 5884,
+        "cache_checks": 6830464,
+        "case_mask0": 8388607,
+        "case_mask1": 8388607,
+        "checks": 7284645,
+        "coherence_events": 6442,
+        "compressed_epochs": 4,
+        "compressed_events": 88,
+        "epochs": 46,
+        "events": 6114,
+        "fault_epochs": 12,
+        "fault_mask0": 63,
+        "fault_mask1": 63,
+        "final_byte_checks": 84232,
+        "fp_epochs": 10,
+        "fp_events": 1682,
+        "hart0_epochs": 23,
+        "hart0_events": 3057,
+        "hart1_epochs": 23,
+        "hart1_events": 3057,
+        "hartid_reads": 4,
+        "held_hart_checks": 132224,
+        "max_delay": 0,
+        "memory_events": 2894,
+        "rounding_mask0": 31,
+        "rounding_mask1": 31,
+        "sc_failures": 48,
+        "sc_successes": 8,
+        "seed": 1,
+        "trap_events": 46,
+        "writeback_checks": 56
+      },
+      "provenance": {
+        "binary": "build/cpu06/inherited/cpu06_inherited",
+        "binary_sha256": "f5be19a170f795c234da1d92fb270230bd495f535dc6c08a864c382aaf1d4aa6",
+        "build_fingerprint": "24f56b05a988a0d736a9dccb860e463e5513051571b3ccce4b11df930c6fc578",
+        "build_manifest": "build/cpu06/inherited/cpu06_inherited.build.json",
+        "command": [
+          "build/cpu06/inherited/cpu06_inherited",
+          "+SEED=1",
+          "+MAX_DELAY=0"
+        ],
+        "coverage": null,
+        "coverage_sha256": null,
+        "cpu": 6,
+        "input_fingerprint": "0d7b5b38162736793118f9ad860f3a78b84036eb42ffbc8df700c974edba802f",
+        "kind": "run",
+        "log": "build/cpu06/results/inherited-no-stalls.log",
+        "log_sha256": "7c6bb7a455fad0320b3fe6792e9e87f388d8aecf9f8b435f6cfc1b2cefaa26e8",
+        "recorded_at": "2026-12-14T12:20:37Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "inherited"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/inherited-no-stalls-run.json.gz",
+        "raw_sha256": "a6f6c79e08ec09c0682f13a3290a6588383591503031bed10be50a57ba81a3f9",
+        "sha256": "2625008bcd9c34661e2ea5600e468be10ed52ac570f9f44d89e3d311d1e9e82b"
+      }
+    },
+    {
+      "contract": {
+        "args": [
+          "+SEED=20261206",
+          "+MAX_DELAY=31"
+        ],
+        "name": "inherited-long-delay",
+        "tier": "inherited"
+      },
+      "log": {
+        "path": "cores/cpu06/verification/backlog4/regression/inherited-long-delay.log.gz",
+        "raw_sha256": "b7d30242c73f59e93cdf543f9f966702a2e6805ca724de14eca73fb58b6457f0",
+        "sha256": "0a1b09693afafeb7e64349c1a6c84e0ae4805b869e26954abafec136bf12f93a"
+      },
+      "observations": {
+        "atomics": 72,
+        "bus_checks": 5884,
+        "cache_checks": 6830464,
+        "case_mask0": 8388607,
+        "case_mask1": 8388607,
+        "checks": 7372628,
+        "coherence_events": 6442,
+        "compressed_epochs": 4,
+        "compressed_events": 88,
+        "epochs": 46,
+        "events": 6114,
+        "fault_epochs": 12,
+        "fault_mask0": 63,
+        "fault_mask1": 63,
+        "final_byte_checks": 84232,
+        "fp_epochs": 10,
+        "fp_events": 1682,
+        "hart0_epochs": 23,
+        "hart0_events": 3057,
+        "hart1_epochs": 23,
+        "hart1_events": 3057,
+        "hartid_reads": 4,
+        "held_hart_checks": 220207,
+        "max_delay": 31,
+        "memory_events": 2894,
+        "rounding_mask0": 31,
+        "rounding_mask1": 31,
+        "sc_failures": 48,
+        "sc_successes": 8,
+        "seed": 20261206,
+        "trap_events": 46,
+        "writeback_checks": 56
+      },
+      "provenance": {
+        "binary": "build/cpu06/inherited/cpu06_inherited",
+        "binary_sha256": "f5be19a170f795c234da1d92fb270230bd495f535dc6c08a864c382aaf1d4aa6",
+        "build_fingerprint": "24f56b05a988a0d736a9dccb860e463e5513051571b3ccce4b11df930c6fc578",
+        "build_manifest": "build/cpu06/inherited/cpu06_inherited.build.json",
+        "command": [
+          "build/cpu06/inherited/cpu06_inherited",
+          "+SEED=20261206",
+          "+MAX_DELAY=31"
+        ],
+        "coverage": null,
+        "coverage_sha256": null,
+        "cpu": 6,
+        "input_fingerprint": "0d7b5b38162736793118f9ad860f3a78b84036eb42ffbc8df700c974edba802f",
+        "kind": "run",
+        "log": "build/cpu06/results/inherited-long-delay.log",
+        "log_sha256": "b7d30242c73f59e93cdf543f9f966702a2e6805ca724de14eca73fb58b6457f0",
+        "recorded_at": "2026-12-14T12:20:42Z",
+        "result": "pass",
+        "runner_fingerprint": "bea2e123ed2a7bf6696b5716b9a34d777b77edcecd4cc0c28f95ffffbeec3cfb",
+        "runner_hashes": {
+          "tools/advanced.py": "8a727794f90905fb77f1cd3b3b4d1cd86780d1296f93167b1c2bd327677522c1",
+          "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff"
+        },
+        "schema_version": 1,
+        "tier": "inherited"
+      },
+      "provenance_archive": {
+        "path": "cores/cpu06/verification/backlog4/regression/inherited-long-delay-run.json.gz",
+        "raw_sha256": "f5b70555f4eee0de371a4fd09b7a4847d3caa286e7c624d4eb40d292f7fbb050",
+        "sha256": "5d4dc55c5e03a5182f44c92ef16e83275b044e6f0f070e56da20004d5a33152b"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "status": "pass",
+  "summary": {
+    "path": "cores/cpu06/verification/backlog4/regression/summary.json.gz",
+    "raw_sha256": "2be069d33795de37801d6b9f3679c20e09f2ee2828902e574da15e63c8e181dc",
+    "sha256": "fbde991fa0f06ea610487e8f046a94834ba7dca8164e2a15ee1e798a41e932c3"
+  }
+}

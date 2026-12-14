@@ -1,0 +1,52 @@
+{
+  "binary_sha256": "70d42360b31d2d243b7b7e7ab834654a091044d4b2269887787df6a1fba9a820",
+  "build_log": "cores/cpu05/verification/backlog4/backlog4-mmu-build.log",
+  "build_log_sha256": "248476d90dd37062123a6a4dc45dad0338c30fec3a2f5def41bbfee45c138608",
+  "compilation": [
+    "make",
+    "-C",
+    "/workspace/scratch/36840c8e271c/cpu/build/cpu05/backlog/backlog4-mmu",
+    "-f",
+    "Vcpu05_backlog4_mmu_tb.mk",
+    "-j",
+    "1",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=-std=c++20"
+  ],
+  "generation": [
+    "/workspace/scratch/36840c8e271c/cpu/.tools/python/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--timing",
+    "--assert",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "--output-split-cfuncs",
+    "500",
+    "--output-groups",
+    "16",
+    "--top-module",
+    "cpu05_backlog4_mmu_tb",
+    "cores/cpu05/rtl/cpu05_pkg.sv",
+    "cores/cpu05/rtl/cpu05_pmp.sv",
+    "cores/cpu05/rtl/cpu05_mmu.sv",
+    "cores/cpu05/verification/backlog4/cpu05_backlog4_mmu_tb.sv",
+    "--Mdir",
+    "/workspace/scratch/36840c8e271c/cpu/build/cpu05/backlog/backlog4-mmu",
+    "-o",
+    "sim"
+  ],
+  "link_log": "cores/cpu05/verification/backlog4/backlog4-mmu-link.log",
+  "link_log_sha256": "62f06ee1a16e3c6a68a089ac5b9faa0f329c0e6ca7c3b231dfad277c1ad13c22",
+  "source_hashes": {
+    "cores/cpu05/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+    "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu05/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+    "cores/cpu05/verification/backlog4/cpu05_backlog4_mmu_tb.sv": "86dd6a5e11e8f059573d41873fd2c6a92c0c5335feffc45f32b3869125e1d4fb"
+  },
+  "verilator_version": "Verilator 5.054 2026-11-01 rev v5.054"
+}

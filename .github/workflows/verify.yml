@@ -16,6 +16,15 @@ jobs:
       - name: Check all 28 lessons and suite specifications
         run: make curriculum-check coverage-audit
 
+  backlog-archives:
+    name: CPU1–10 archived requirement evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate original requirement closures and damaged-evidence controls
+        run: make backlog-check
+
   cpu:
     name: CPU${{ matrix.cpu }} executable verification
     runs-on: ubuntu-24.04

@@ -1,0 +1,3 @@
+read_verilog -formal -sv cores/cpu01/rtl/cpu01_pkg.sv cores/cpu01/verification/backlog3/rv32i_alu-formal.sv cores/cpu01/verification/backlog3/rv32i_decode-formal.sv cores/cpu01/verification/backlog3/cpu01_core-formal.sv;
+prep -top cpu01_core -flatten; async2sync; dffunmap; opt;
+sat -seq 2 -tempinduct -maxsteps 8 -set-init-zero -set-at 1 rst_ni 0 -prove proof_bad[1:0] 0 -show proof_bad -verify;

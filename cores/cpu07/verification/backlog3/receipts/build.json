@@ -1,0 +1,62 @@
+{
+  "binary": "/workspace/scratch/052d9490bc38/cpu/build/cpu07/backlog3predictor/obj/sim",
+  "binary_sha256": "637da038c60a66c1031da614d5c0b5f32edf1802b466d6fe84253b72b7194e6c",
+  "build_fingerprint": "ec8d606b8d793eb5983dc72013b6a28ce1fd22777458acdad5658135f01b5979",
+  "build_log_sha256": "6870554d8d365f8cf1fb2787dbf79d0bacda3c9c011404dc63df71255cc59752",
+  "exit_code": 0,
+  "input_fingerprint": "3988a7783849acf84faec0352048804f7af8bfa02ff946e27c2d2ad7494a4bb8",
+  "inputs": {
+    "command": [
+      "/workspace/scratch/3dfd0a6a6108/cpu/.tools/python/verilator/bin/verilator",
+      "--binary",
+      "--timing",
+      "--assert",
+      "-Wall",
+      "-Wno-UNUSEDSIGNAL",
+      "-Wno-UNUSEDPARAM",
+      "-Wno-PINCONNECTEMPTY",
+      "-Wno-BLKSEQ",
+      "-Wno-DECLFILENAME",
+      "-CFLAGS",
+      "-std=c++20",
+      "-MAKEFLAGS",
+      "OPT_FAST=-O1 OPT_SLOW=-O0",
+      "-j",
+      "2",
+      "--top-module",
+      "cpu07_backlog3_predictor_tb",
+      "--Mdir",
+      "/workspace/scratch/052d9490bc38/cpu/build/cpu07/backlog3predictor/obj",
+      "-o",
+      "sim",
+      "-I/workspace/scratch/052d9490bc38/cpu/cores/cpu07/verification/backlog3",
+      "/workspace/scratch/052d9490bc38/cpu/cores/cpu07/rtl/cpu07_pkg.sv",
+      "/workspace/scratch/052d9490bc38/cpu/cores/cpu07/rtl/cpu07_pairing.sv",
+      "/workspace/scratch/052d9490bc38/cpu/cores/cpu07/rtl/cpu07_predictor.sv",
+      "/workspace/scratch/052d9490bc38/cpu/cores/cpu07/rtl/rv64c_decode.sv",
+      "/workspace/scratch/052d9490bc38/cpu/cores/cpu07/verification/backlog3/cpu07_backlog3_predictor_tb.sv"
+    ],
+    "cpu": 7,
+    "environment": {
+      "cxxflags": "-std=c++20",
+      "jobs": 2,
+      "optimization": "OPT_FAST=-O1 OPT_SLOW=-O0",
+      "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)",
+      "verilator_path": "/workspace/scratch/3dfd0a6a6108/cpu/.tools/python/verilator/bin/verilator"
+    },
+    "sources": {
+      "cores/cpu07/rtl/cpu07_pairing.sv": "1085959e74bf2f18f3b33a4150e6b0b60e1ebf0370f4ddf09c40c58595c00b30",
+      "cores/cpu07/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+      "cores/cpu07/rtl/cpu07_predictor.sv": "3a7a4a092126e52d1e018ccab28673eba40bbd529eaab2509520f36c5392d2c2",
+      "cores/cpu07/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+      "cores/cpu07/verification.md": "a7eff8c856babcdc9e0a6b218298e30e49eedd64b996dfe851ce074d54c58012",
+      "cores/cpu07/verification/backlog3/README.md": "74762ef7202c8d578b543aa881ab05086b7fc28027eac61602a57a10a1e93a5c",
+      "cores/cpu07/verification/backlog3/cpu07_backlog3_predictor_tb.sv": "c5fd0797ac4a3c079a8bde0a838c13196416f54786ae0f299c4d18539a813127",
+      "cores/cpu07/verification/contract.md": "8f1d4f2a8271178124d8f6dabdba566a8b2c83b510d852e361cadff3b08f9b44",
+      "tools/cpu07-backlog3-predictor.py": "8d860a79178012b1756c1a80d54a68dce744483fbde78ad82abdf811181a6a88",
+      "tools/cpu07-test-backlog3-predictor.py": "a0270a49e911ffa331a067ad40f7444a4501ebd0aac73167c7719b4003acb4c0"
+    }
+  },
+  "kind": "build",
+  "schema_version": 2
+}

@@ -24484,41 +24484,65 @@
     {
       "id": "CPU03-V010",
       "title": "Modify executable bytes, synchronize with FENCE.I, then execute; race fence against outstanding old refill.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/cpu03/results/fast-seed-1.log.run.json",
-          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/unit.log.run.json",
-          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_selfmod_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_selfmod_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "source",
-          "path": "cores/cpu03/tb/cpu03_tb.sv",
-          "detail": "cores/cpu03/verification/tests.md: Execute a cached function, replace its instruction through D-cache, execute FENCE.I, and call it again; the result changes from 1 to 99. Maintenance state and outstanding response checks."
-        },
-        {
-          "kind": "source",
-          "path": "cores/cpu03/verification.md",
-          "detail": "Independent checker/formal obligation: Code-version monitor and ISA model prohibit old executable bytes after synchronization completes."
+          "kind": "coverage",
+          "path": "cores/cpu03/verification/backlog3/results.json",
+          "detail": "Full-core self-modifying code: compressed halfword, upper-halfword replacement and whole-word replacement against cached, buffered and in-flight old representations at two fence timings; independent retirement and backing-memory checks; live nonvacuity witnesses; missing-invalidation RTL and observation negatives, then unmodified repair replay."
         }
       ],
       "required_interactions": [
         "Modified halfword/word \u00d7 cached/buffered/in-flight representation \u00d7 fence timing."
       ],
-      "open": [
-        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Modified halfword/word \u00d7 cached/buffered/in-flight representation \u00d7 fence timing."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Modified halfword/word \u00d7 cached/buffered/in-flight representation \u00d7 fence timing.",
+          "path": "cores/cpu03/verification/backlog3/results.json",
+          "required_cells": [
+            "kind=0 representation=0 timing=0",
+            "kind=0 representation=0 timing=1",
+            "kind=0 representation=1 timing=0",
+            "kind=0 representation=1 timing=1",
+            "kind=0 representation=2 timing=0",
+            "kind=0 representation=2 timing=1",
+            "kind=1 representation=0 timing=0",
+            "kind=1 representation=0 timing=1",
+            "kind=1 representation=1 timing=0",
+            "kind=1 representation=1 timing=1",
+            "kind=1 representation=2 timing=0",
+            "kind=1 representation=2 timing=1",
+            "kind=2 representation=0 timing=0",
+            "kind=2 representation=0 timing=1",
+            "kind=2 representation=1 timing=0",
+            "kind=2 representation=1 timing=1",
+            "kind=2 representation=2 timing=0",
+            "kind=2 representation=2 timing=1"
+          ],
+          "hit_cells": [
+            "kind=0 representation=0 timing=0",
+            "kind=0 representation=0 timing=1",
+            "kind=0 representation=1 timing=0",
+            "kind=0 representation=1 timing=1",
+            "kind=0 representation=2 timing=0",
+            "kind=0 representation=2 timing=1",
+            "kind=1 representation=0 timing=0",
+            "kind=1 representation=0 timing=1",
+            "kind=1 representation=1 timing=0",
+            "kind=1 representation=1 timing=1",
+            "kind=1 representation=2 timing=0",
+            "kind=1 representation=2 timing=1",
+            "kind=2 representation=0 timing=0",
+            "kind=2 representation=0 timing=1",
+            "kind=2 representation=1 timing=0",
+            "kind=2 representation=1 timing=1",
+            "kind=2 representation=2 timing=0",
+            "kind=2 representation=2 timing=1"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU03-V011",
@@ -25049,71 +25073,58 @@
     {
       "id": "CPU03-G004",
       "title": "Mandatory scenario and interaction closure",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/cpu03/results/fast-seed-1.log.run.json",
-          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "kind": "coverage",
+          "path": "cores/cpu03/verification/backlog3/mandatory/results.json",
+          "detail": "All twelve unchanged mandatory V rows pass their exact portable raw-evidence validators and the common strict interaction audit. No open V row or documentary substitute is accepted. All other stage gates retain their independent status."
         },
         {
-          "kind": "run",
-          "path": "build/cpu03/results/unit.log.run.json",
-          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_smoke_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_random_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_random_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_muldiv_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_muldiv_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_compressed_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_compressed_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_cache_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_cache_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_selfmod_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_selfmod_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_fault_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_fault_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_reset_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_latency_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "kind": "source",
+          "path": "cores/cpu03/verification/backlog3/mandatory/README.md",
+          "detail": "Original contract inventory, complete interaction binding, finite exclusions and reproduction commands."
         }
       ],
       "required_interactions": [
         "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
       ],
-      "open": [
-        "All Vxxx required interactions must be enumerated and either executed with independent checking or reviewed as impossible under the supported contract."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer.",
+          "path": "cores/cpu03/verification/backlog3/mandatory/results.json",
+          "required_cells": [
+            "CPU03-V001",
+            "CPU03-V002",
+            "CPU03-V003",
+            "CPU03-V004",
+            "CPU03-V005",
+            "CPU03-V006",
+            "CPU03-V007",
+            "CPU03-V008",
+            "CPU03-V009",
+            "CPU03-V010",
+            "CPU03-V011",
+            "CPU03-V012"
+          ],
+          "hit_cells": [
+            "CPU03-V001",
+            "CPU03-V002",
+            "CPU03-V003",
+            "CPU03-V004",
+            "CPU03-V005",
+            "CPU03-V006",
+            "CPU03-V007",
+            "CPU03-V008",
+            "CPU03-V009",
+            "CPU03-V010",
+            "CPU03-V011",
+            "CPU03-V012"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU03-G005",

@@ -1,0 +1,11 @@
+COMMAND ["python3", "cores/cpu01/verification/backlog/run.py", "check"]
+PASS CPU1 backlog: 2331 exact cells, two schedules, three intended checker rejections
+
+COMMAND ["python3", "cores/cpu01/verification/backlog2/run.py", "check"]
+PASS CPU1 backlog2: 920 exact cells, two schedules, two exact checker controls
+
+COMMAND ["python3", "cores/cpu01/verification/backlog3/run.py", "check"]
+PASS CPU01 backlog3: 8112 measured cells per schedule; ISA/protocol/progress induction, 32 nonvacuity witnesses, 3 formal RTL counterexamples and repaired simulation replay
+
+COMMAND ["python3", "tools/cpu01-backlog3-inherited.py", "check"]
+PASS CPU1 inherited archive: 620 observed cells, four existing rows refreshed, zero new closures

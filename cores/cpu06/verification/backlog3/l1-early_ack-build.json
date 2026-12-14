@@ -1,0 +1,62 @@
+{
+  "generation": [
+    "/workspace/scratch/b3db3fa5249b/toolsync/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--timing",
+    "--assert",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "--output-split-cfuncs",
+    "500",
+    "--output-groups",
+    "16",
+    "--top-module",
+    "cpu06_backlog3_l1_tb",
+    "cores/cpu06/rtl/cpu05_pkg.sv",
+    "cores/cpu06/rtl/cpu06_pkg.sv",
+    "cores/cpu06/verification/backlog3/mutants/early_ack/cpu06_l1.sv",
+    "cores/cpu06/verification/backlog3/cpu06_backlog3_l1_tb.sv",
+    "--Mdir",
+    "/workspace/scratch/052d9490bc38/cpu/build/cpu06/backlog/backlog3-l1-early_ack",
+    "-o",
+    "sim"
+  ],
+  "compilation": [
+    "make",
+    "-C",
+    "/workspace/scratch/052d9490bc38/cpu/build/cpu06/backlog/backlog3-l1-early_ack",
+    "-f",
+    "Vcpu06_backlog3_l1_tb.mk",
+    "-j",
+    "1",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=-std=c++20"
+  ],
+  "build_log": "cores/cpu06/verification/backlog3/backlog3-l1-early_ack-build.log",
+  "build_log_sha256": "8713faaf8b2138c7212bb61b664d5eecfa4f77d3e7065152f71f15f4c1c9df50",
+  "link_log": "cores/cpu06/verification/backlog3/backlog3-l1-early_ack-link.log",
+  "link_log_sha256": "d624a654ca8ab721b679c3233706cb1033a0f01e776f0197d2ea3575f1e8a8a8",
+  "binary_sha256": "73c9708671259608bb7fa59c82d8e98a45104050db7853af1ac4ca92b9ea2962",
+  "sources": {
+    "cores/cpu06/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu06/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+    "cores/cpu06/verification/backlog3/mutants/early_ack/cpu06_l1.sv": "6c2a520b346d5365d8e1465ef09d231808bd48d5b85688d60110f6e00cfd1d5e",
+    "cores/cpu06/verification/backlog3/cpu06_backlog3_l1_tb.sv": "d23f60bf012a00bf6ef12b5e5a2a6dbdbe402b40edc52ad3a4afbe28df648470"
+  },
+  "compiled_sources": [
+    "cores/cpu06/rtl/cpu05_pkg.sv",
+    "cores/cpu06/rtl/cpu06_pkg.sv",
+    "cores/cpu06/verification/backlog3/mutants/early_ack/cpu06_l1.sv",
+    "cores/cpu06/verification/backlog3/cpu06_backlog3_l1_tb.sv"
+  ],
+  "top": "cpu06_backlog3_l1_tb",
+  "input_receipt": "cores/cpu06/verification/backlog3/l1-early_ack-inputs.json",
+  "input_receipt_sha256": "429b32a3b11fe507ac685f460ff918955227143fc38c8c87e8bfddf01b482622",
+  "generation_exit_code": 0,
+  "compilation_exit_code": 0
+}

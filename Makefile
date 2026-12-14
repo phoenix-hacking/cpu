@@ -705,4 +705,4 @@ endif
 
 .PHONY: backlog-check
 backlog-check:
-	python3 tools/early-backlog2.py check
+	python3 tools/early-backlog3.py check

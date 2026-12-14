@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "c65d31e5dd808f1744baeabf698baafdb55064f8",
+  "scope": "Verbatim pre-closure open-work descriptions for the same 50 original requirement IDs. Supplemental publication evidence discharges gaps found during review; this file creates no new closures.",
+  "requirements": [
+    {
+      "id": "CPU01-V001",
+      "title": "Generate every register/immediate ALU class with zero, all ones, signed extrema, carry/borrow, and shift amounts 0/1/31. Results wrap at XLEN with correct signed comparisons.",
+      "required_interactions": [
+        "Opcode \u00d7 operand-sign class \u00d7 destination-zero; shift kind \u00d7 boundary amount."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Opcode \u00d7 operand-sign class \u00d7 destination-zero; shift kind \u00d7 boundary amount.",
+        "Provide a reproducible proof harness, assumptions, nonvacuity covers and passing formal results for the stated obligation; simulation assertions are not a formal proof."
+      ],
+      "baseline_ledger": "cores/cpu01/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "9fcfb91d69a5952c40c2856d9e7bbc39622f709a"
+    },
+    {
+      "id": "CPU01-V003",
+      "title": "Generate every branch condition with equal, adjacent, signed-extreme, and unsigned-extreme operands; alternate taken/untaken.",
+      "required_interactions": [
+        "Branch kind \u00d7 outcome \u00d7 signed/unsigned disagreement."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Branch kind \u00d7 outcome \u00d7 signed/unsigned disagreement.",
+        "Provide a reproducible proof harness, assumptions, nonvacuity covers and passing formal results for the stated obligation; simulation assertions are not a formal proof."
+      ],
+      "baseline_ledger": "cores/cpu01/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "9fcfb91d69a5952c40c2856d9e7bbc39622f709a"
+    },
+    {
+      "id": "CPU01-V009",
+      "title": "Independently stall request acceptance and responses, including long accepted-store waits and immediate completion.",
+      "required_interactions": [
+        "Fetch/data \u00d7 read/write \u00d7 accept-delay bin \u00d7 response-delay bin."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Fetch/data \u00d7 read/write \u00d7 accept-delay bin \u00d7 response-delay bin.",
+        "Provide a reproducible proof harness, assumptions, nonvacuity covers and passing formal results for the stated obligation; simulation assertions are not a formal proof."
+      ],
+      "baseline_ledger": "cores/cpu01/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "9fcfb91d69a5952c40c2856d9e7bbc39622f709a"
+    },
+    {
+      "id": "CPU01-G004",
+      "title": "Mandatory scenario and interaction closure",
+      "required_interactions": [
+        "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
+      ],
+      "original_open_work": [
+        "All Vxxx required interactions must be enumerated and either executed with independent checking or reviewed as impossible under the supported contract."
+      ],
+      "baseline_ledger": "cores/cpu01/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "9fcfb91d69a5952c40c2856d9e7bbc39622f709a"
+    },
+    {
+      "id": "CPU01-G005",
+      "title": "Reproduce failure and repair",
+      "required_interactions": [
+        "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+      ],
+      "original_open_work": [
+        "Confirm the complete final source-bound failure/repair artifacts, including exact checker signatures and current source fingerprints."
+      ],
+      "baseline_ledger": "cores/cpu01/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "9fcfb91d69a5952c40c2856d9e7bbc39622f709a"
+    },
+    {
+      "id": "CPU01-G008",
+      "title": "Reduced formal safety, nonvacuity and progress qualification",
+      "required_interactions": [
+        "Use reduced formal proofs for request ownership, `x0`, legal controller transitions, and no duplicate retirement. State assumptions about memory response uniqueness and fairness; cover the antecedent of each implication to detect vacuous proofs. Seed and opcode coverage alone do not establish ISA coverage."
+      ],
+      "original_open_work": [
+        "No executed formal proof harness/results are present for these obligations. Simulation assertions and finite randomized delays remain simulation evidence."
+      ],
+      "baseline_ledger": "cores/cpu01/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "9fcfb91d69a5952c40c2856d9e7bbc39622f709a"
+    },
+    {
+      "id": "CPU02-V005",
+      "title": "Resolve taken branches with younger register writes, stores, illegal words, and faulting fetches in every reachable pipeline position.",
+      "required_interactions": [
+        "Killed class \u00d7 stage \u00d7 branch condition \u00d7 memory acceptance state."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Killed class \u00d7 stage \u00d7 branch condition \u00d7 memory acceptance state."
+      ],
+      "baseline_ledger": "cores/cpu02/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "49cb1c9b4a2fc7311f678d5a761a243c5e5e4ac0"
+    },
+    {
+      "id": "CPU02-V006",
+      "title": "Cause a load fault with older completions and younger valid instructions; vary fault response timing.",
+      "required_interactions": [
+        "Fault type \u00d7 older writeback coincidence \u00d7 younger instruction class."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Fault type \u00d7 older writeback coincidence \u00d7 younger instruction class."
+      ],
+      "baseline_ledger": "cores/cpu02/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "49cb1c9b4a2fc7311f678d5a761a243c5e5e4ac0"
+    },
+    {
+      "id": "CPU02-V008",
+      "title": "Return an accepted wrong-path instruction response after a redirect; reuse the fetch buffer and accept a replacement request on the old response's completion edge.",
+      "required_interactions": [
+        "Old/discarded/current ownership \u00d7 buffer reuse \u00d7 held request \u00d7 response/replacement coincidence."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Old/discarded/current ownership \u00d7 buffer reuse \u00d7 held request \u00d7 response/replacement coincidence."
+      ],
+      "baseline_ledger": "cores/cpu02/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "49cb1c9b4a2fc7311f678d5a761a243c5e5e4ac0"
+    },
+    {
+      "id": "CPU02-V009",
+      "title": "Stress shared stage/ALU resources and independently stalled instruction/data ports with alternating loads, stores, jumps, and arithmetic.",
+      "required_interactions": [
+        "Contending classes \u00d7 resource owner \u00d7 grant loser \u00d7 WB drain during EX stall."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Contending classes \u00d7 resource owner \u00d7 grant loser \u00d7 WB drain during EX stall."
+      ],
+      "baseline_ledger": "cores/cpu02/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "49cb1c9b4a2fc7311f678d5a761a243c5e5e4ac0"
+    },
+    {
+      "id": "CPU02-V011",
+      "title": "Run the same generated program with randomized bubble/stall patterns and compare retirement streams.",
+      "required_interactions": [
+        "Empty/full pipeline \u00d7 stall location \u00d7 instruction mix \u00d7 signature."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Empty/full pipeline \u00d7 stall location \u00d7 instruction mix \u00d7 signature."
+      ],
+      "baseline_ledger": "cores/cpu02/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "49cb1c9b4a2fc7311f678d5a761a243c5e5e4ac0"
+    },
+    {
+      "id": "CPU02-G006",
+      "title": "Controlled mechanism and resource-limit experiment",
+      "required_interactions": [
+        "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+      ],
+      "original_open_work": [
+        "Review the raw controlled-baseline and stress-limit evidence for this CPU; cycle counts from differently delayed streams are not a controlled speedup."
+      ],
+      "baseline_ledger": "cores/cpu02/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "49cb1c9b4a2fc7311f678d5a761a243c5e5e4ac0"
+    },
+    {
+      "id": "CPU03-V010",
+      "title": "Modify executable bytes, synchronize with FENCE.I, then execute; race fence against outstanding old refill.",
+      "required_interactions": [
+        "Modified halfword/word \u00d7 cached/buffered/in-flight representation \u00d7 fence timing."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Modified halfword/word \u00d7 cached/buffered/in-flight representation \u00d7 fence timing."
+      ],
+      "baseline_ledger": "cores/cpu03/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "e8e0680a597e14a249d31ea66c17027627384146"
+    },
+    {
+      "id": "CPU03-G004",
+      "title": "Mandatory scenario and interaction closure",
+      "required_interactions": [
+        "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
+      ],
+      "original_open_work": [
+        "All Vxxx required interactions must be enumerated and either executed with independent checking or reviewed as impossible under the supported contract."
+      ],
+      "baseline_ledger": "cores/cpu03/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "e8e0680a597e14a249d31ea66c17027627384146"
+    },
+    {
+      "id": "CPU04-V002",
+      "title": "Cause synchronous exceptions from M and U modes with older writes and younger stores.",
+      "required_interactions": [
+        "Cause \u00d7 origin mode \u00d7 mtvec mode \u00d7 pipeline occupancy."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Cause \u00d7 origin mode \u00d7 mtvec mode \u00d7 pipeline occupancy."
+      ],
+      "baseline_ledger": "cores/cpu04/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "56a02163118e1683e72f2536a2890f3abf007a86"
+    },
+    {
+      "id": "CPU04-V008",
+      "title": "Poll and interrupt-drive UART/GPIO with delayed bus responses, FIFO boundaries, and read-clear/write-one-clear fields.",
+      "required_interactions": [
+        "Device operation \u00d7 empty/full/normal \u00d7 wait/error \u00d7 interrupt transition."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Device operation \u00d7 empty/full/normal \u00d7 wait/error \u00d7 interrupt transition."
+      ],
+      "baseline_ledger": "cores/cpu04/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "56a02163118e1683e72f2536a2890f3abf007a86"
+    },
+    {
+      "id": "CPU04-V009",
+      "title": "DMA reads/writes cached and uncached shared buffers while CPU changes ownership according to the chosen policy.",
+      "required_interactions": [
+        "Direction \u00d7 cache residency/dirty \u00d7 maintenance/order sequence."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Direction \u00d7 cache residency/dirty \u00d7 maintenance/order sequence."
+      ],
+      "baseline_ledger": "cores/cpu04/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "56a02163118e1683e72f2536a2890f3abf007a86"
+    },
+    {
+      "id": "CPU04-V010",
+      "title": "Have DMA target a CPU-PMP-protected range and bus-error region.",
+      "required_interactions": [
+        "Master \u00d7 region \u00d7 allowed/denied \u00d7 error response."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Master \u00d7 region \u00d7 allowed/denied \u00d7 error response."
+      ],
+      "baseline_ledger": "cores/cpu04/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "56a02163118e1683e72f2536a2890f3abf007a86"
+    },
+    {
+      "id": "CPU04-V011",
+      "title": "Halt/resume or single-step at supported boundaries, including pending interrupts and outstanding memory.",
+      "required_interactions": [
+        "Halt entry cause \u00d7 instruction class \u00d7 outstanding transaction \u00d7 resume."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Halt entry cause \u00d7 instruction class \u00d7 outstanding transaction \u00d7 resume."
+      ],
+      "baseline_ledger": "cores/cpu04/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "56a02163118e1683e72f2536a2890f3abf007a86"
+    },
+    {
+      "id": "CPU04-V012",
+      "title": "Reset individual supported domains during timer/DMA/bus activity and cold-reset the SoC.",
+      "required_interactions": [
+        "Reset domain \u00d7 active master \u00d7 accepted/pending \u00d7 interrupt state."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Reset domain \u00d7 active master \u00d7 accepted/pending \u00d7 interrupt state."
+      ],
+      "baseline_ledger": "cores/cpu04/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "56a02163118e1683e72f2536a2890f3abf007a86"
+    },
+    {
+      "id": "CPU04-G005",
+      "title": "Reproduce failure and repair",
+      "required_interactions": [
+        "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+      ],
+      "original_open_work": [
+        "Confirm the complete final source-bound failure/repair artifacts, including exact checker signatures and current source fingerprints."
+      ],
+      "baseline_ledger": "cores/cpu04/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "56a02163118e1683e72f2536a2890f3abf007a86"
+    },
+    {
+      "id": "CPU04-G006",
+      "title": "Controlled mechanism and resource-limit experiment",
+      "required_interactions": [
+        "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+      ],
+      "original_open_work": [
+        "Review the raw controlled-baseline and stress-limit evidence for this CPU; cycle counts from differently delayed streams are not a controlled speedup."
+      ],
+      "baseline_ledger": "cores/cpu04/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "56a02163118e1683e72f2536a2890f3abf007a86"
+    },
+    {
+      "id": "CPU05-V008",
+      "title": "Change FP state enable/dirty status and `fcsr` around FP operations, traps, and context switches.",
+      "required_interactions": [
+        "FS state \u00d7 operation \u00d7 trap/return \u00d7 CSR ordering."
+      ],
+      "original_open_work": [
+        "Add FP enable/dirty/context-save/restore transitions crossed with trap/return and ordered fcsr changes.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): FS state \u00d7 operation \u00d7 trap/return \u00d7 CSR ordering."
+      ],
+      "baseline_ledger": "cores/cpu05/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "9adf924e82c50b1c5fa8507addf2ae494d33f275"
+    },
+    {
+      "id": "CPU05-V009",
+      "title": "Delegate synchronous exceptions and interrupts between M/S/U; exercise MRET/SRET and privilege-sensitive CSRs.",
+      "required_interactions": [
+        "Origin/target mode \u00d7 delegation \u00d7 cause \u00d7 interrupt-enable state."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Origin/target mode \u00d7 delegation \u00d7 cause \u00d7 interrupt-enable state."
+      ],
+      "baseline_ledger": "cores/cpu05/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "9adf924e82c50b1c5fa8507addf2ae494d33f275"
+    },
+    {
+      "id": "CPU05-G003",
+      "title": "Required checker-negative experiments",
+      "required_interactions": [
+        "Demonstrate each deliberate checker failure at its exact expected fatal, with no positive marker or negative-run coverage."
+      ],
+      "original_open_work": [
+        "Confirm every negative experiment specified in this stage plan, not only the tests currently declared in the run manifest."
+      ],
+      "baseline_ledger": "cores/cpu05/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "9adf924e82c50b1c5fa8507addf2ae494d33f275"
+    },
+    {
+      "id": "CPU06-V003",
+      "title": "Simultaneous ownership requests, upgrades, and dirty evictions for one line.",
+      "required_interactions": [
+        "Request-pair type \u00d7 transient state \u00d7 arbitration winner \u00d7 retry."
+      ],
+      "original_open_work": [
+        "Add directed read/write/upgrade/eviction races with measured arbitration winner and reachable transient-state bins.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Request-pair type \u00d7 transient state \u00d7 arbitration winner \u00d7 retry."
+      ],
+      "baseline_ledger": "cores/cpu06/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "eeef966e6521e3bf67747fbf1f9538630059615c"
+    },
+    {
+      "id": "CPU06-V004",
+      "title": "Probe a line during refill, eviction, pending store, and replacement-tag installation.",
+      "required_interactions": [
+        "Probe kind \u00d7 transient phase \u00d7 dirty/clean \u00d7 channel blockage."
+      ],
+      "original_open_work": [
+        "Add explicit phase-targeted probes during refill, eviction, pending store and tag installation; periodic snoop pauses alone do not establish all these cases.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Probe kind \u00d7 transient phase \u00d7 dirty/clean \u00d7 channel blockage."
+      ],
+      "baseline_ledger": "cores/cpu06/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "eeef966e6521e3bf67747fbf1f9538630059615c"
+    },
+    {
+      "id": "CPU06-V005",
+      "title": "Send duplicate/late responses in negative-agent tests; wrap IDs during legal delayed traffic.",
+      "required_interactions": [
+        "Channel \u00d7 ID generation \u00d7 reuse distance \u00d7 expected rejection."
+      ],
+      "original_open_work": [
+        "Execute the added duplicate-response negative; add late response identity/reuse negatives at every implemented response channel.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Channel \u00d7 ID generation \u00d7 reuse distance \u00d7 expected rejection."
+      ],
+      "baseline_ledger": "cores/cpu06/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "eeef966e6521e3bf67747fbf1f9538630059615c"
+    },
+    {
+      "id": "CPU06-V010",
+      "title": "Stream coherent DMA, or exercise the documented noncoherent maintenance protocol, against CPU-shared buffers.",
+      "required_interactions": [
+        "Master \u00d7 buffer state \u00d7 direction \u00d7 maintenance/ownership transfer."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Master \u00d7 buffer state \u00d7 direction \u00d7 maintenance/ownership transfer."
+      ],
+      "baseline_ledger": "cores/cpu06/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "eeef966e6521e3bf67747fbf1f9538630059615c"
+    },
+    {
+      "id": "CPU06-V011",
+      "title": "Quiesce/reset a supported individual core while it owns dirty lines; cold-reset the system separately.",
+      "required_interactions": [
+        "Reset type \u00d7 ownership state \u00d7 pending probe \u00d7 quiesce phase."
+      ],
+      "original_open_work": [
+        "Both dirty-owner quiesce/reset/restart directions passed in four canonical timing/seed configurations, with real peer loads checking preserved changed values during reset. Failed-quiesce retry and the complete pending-probe/reset-phase/ownership-state cross remain open.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Reset type \u00d7 ownership state \u00d7 pending probe \u00d7 quiesce phase."
+      ],
+      "baseline_ledger": "cores/cpu06/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "eeef966e6521e3bf67747fbf1f9538630059615c"
+    },
+    {
+      "id": "CPU06-G005",
+      "title": "Reproduce failure and repair",
+      "required_interactions": [
+        "Archive the revision, command, seed, configuration, expected failure and repaired passing result."
+      ],
+      "original_open_work": [
+        "Confirm the complete final source-bound failure/repair artifacts, including exact checker signatures and current source fingerprints."
+      ],
+      "baseline_ledger": "cores/cpu06/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "eeef966e6521e3bf67747fbf1f9538630059615c"
+    },
+    {
+      "id": "CPU06-G006",
+      "title": "Controlled mechanism and resource-limit experiment",
+      "required_interactions": [
+        "Compare the same architectural work with a controlled baseline and demonstrate the intended resource limit."
+      ],
+      "original_open_work": [
+        "Review the raw controlled-baseline and stress-limit evidence for this CPU; cycle counts from differently delayed streams are not a controlled speedup."
+      ],
+      "baseline_ledger": "cores/cpu06/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "eeef966e6521e3bf67747fbf1f9538630059615c"
+    },
+    {
+      "id": "CPU07-V009",
+      "title": "Exercise BTB misses, tag aliases, wrong types/targets, and branch positions inside mixed-length fetch groups.",
+      "required_interactions": [
+        "BTB hit/miss \u00d7 tag/type \u00d7 branch offset \u00d7 C/32-bit length."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): BTB hit/miss \u00d7 tag/type \u00d7 branch offset \u00d7 C/32-bit length."
+      ],
+      "baseline_ledger": "cores/cpu07/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "3089159c123f776b1fe63ecf59c4050b95c1b7b1"
+    },
+    {
+      "id": "CPU07-V010",
+      "title": "Nested calls/returns, alternate link register, RAS overflow/underflow, and wrong-path calls.",
+      "required_interactions": [
+        "Push/pop/pop-plus-push \u00d7 depth boundary \u00d7 redirect \u00d7 link register."
+      ],
+      "original_open_work": [
+        "New nested architectural calls target all eight RAS depths and overflow; execute them and retain push/pop/pop-plus-push by redirect/link-register observations.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Push/pop/pop-plus-push \u00d7 depth boundary \u00d7 redirect \u00d7 link register."
+      ],
+      "baseline_ledger": "cores/cpu07/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "3089159c123f776b1fe63ecf59c4050b95c1b7b1"
+    },
+    {
+      "id": "CPU08-V005",
+      "title": "Oldest long instruction, younger completed add, later fault, then younger completed write/store.",
+      "required_interactions": [
+        "Fault position \u00d7 completed-entry pattern \u00d7 store presence \u00d7 mode."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Fault position \u00d7 completed-entry pattern \u00d7 store presence \u00d7 mode."
+      ],
+      "baseline_ledger": "cores/cpu08/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "c7407f933b636fc9cde4ab9b712d71cccf61ecd5"
+    },
+    {
+      "id": "CPU08-V006",
+      "title": "Fill completion queue with holes; wrap pointers with simultaneous allocate, finish, and retire.",
+      "required_interactions": [
+        "Occupancy 0/1/full \u00d7 wrap \u00d7 completion position \u00d7 dual events."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Occupancy 0/1/full \u00d7 wrap \u00d7 completion position \u00d7 dual events.",
+        "Provide a reproducible proof harness, assumptions, nonvacuity covers and passing formal results for the stated obligation; simulation assertions are not a formal proof."
+      ],
+      "baseline_ledger": "cores/cpu08/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "c7407f933b636fc9cde4ab9b712d71cccf61ecd5"
+    },
+    {
+      "id": "CPU08-V009",
+      "title": "Late result arrives for a squashed operation after completion/FU slot reuse.",
+      "required_interactions": [
+        "Unit kind \u00d7 generation mismatch \u00d7 reuse distance \u00d7 output backpressure."
+      ],
+      "original_open_work": [
+        "Both exact stale-completion and early-write observer negatives passed, and both positive unit seeds observed real killed-response reuse of the same circular slot. The full unit/generation/reuse-distance/output-backpressure cross and the distinct missing-generation RTL mutant experiment remain open.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Unit kind \u00d7 generation mismatch \u00d7 reuse distance \u00d7 output backpressure."
+      ],
+      "baseline_ledger": "cores/cpu08/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "c7407f933b636fc9cde4ab9b712d71cccf61ecd5"
+    },
+    {
+      "id": "CPU08-V010",
+      "title": "Ready operations compete for asymmetric unit capabilities under sustained younger traffic.",
+      "required_interactions": [
+        "Ready mask \u00d7 eligible ports \u00d7 age \u00d7 grant history."
+      ],
+      "original_open_work": [
+        "Formal fair-service liveness and complete ready-mask/port/age contention crosses remain open.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Ready mask \u00d7 eligible ports \u00d7 age \u00d7 grant history."
+      ],
+      "baseline_ledger": "cores/cpu08/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "c7407f933b636fc9cde4ab9b712d71cccf61ecd5"
+    },
+    {
+      "id": "CPU08-V012",
+      "title": "Reset during operand capture, FU execution, result arbitration, and retirement with dirty caches handled by platform contract.",
+      "required_interactions": [
+        "Scheduler phase \u00d7 outstanding response \u00d7 reset type \u00d7 reuse."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Scheduler phase \u00d7 outstanding response \u00d7 reset type \u00d7 reuse."
+      ],
+      "baseline_ledger": "cores/cpu08/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "c7407f933b636fc9cde4ab9b712d71cccf61ecd5"
+    },
+    {
+      "id": "CPU09-V006",
+      "title": "Fill and wrap ROB while allocation, writeback, exception recording, and multi-retire coincide.",
+      "required_interactions": [
+        "Occupancy \u00d7 wrap \u00d7 completion-hole pattern \u00d7 concurrent events."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Occupancy \u00d7 wrap \u00d7 completion-hole pattern \u00d7 concurrent events."
+      ],
+      "baseline_ledger": "cores/cpu09/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "b4ac9971ba7846014d87631127bf15d9c99c387f"
+    },
+    {
+      "id": "CPU09-V008",
+      "title": "Resolve nested branches out of order; test retirement-delayed recovery, committed-boundary restart, or surviving-map recovery.",
+      "required_interactions": [
+        "Nested depth \u00d7 resolving age \u00d7 surviving writers \u00d7 recovery mode."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Nested depth \u00d7 resolving age \u00d7 surviving writers \u00d7 recovery mode."
+      ],
+      "baseline_ledger": "cores/cpu09/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "b4ac9971ba7846014d87631127bf15d9c99c387f"
+    },
+    {
+      "id": "CPU09-V009",
+      "title": "Return late FU result after its ROB slot has been squashed and reused.",
+      "required_interactions": [
+        "FU type \u00d7 reuse wrap \u00d7 old/new generation \u00d7 broadcast timing."
+      ],
+      "original_open_work": [
+        "The executed stale-value observation negative demonstrates checker sensitivity; a missing-generation RTL mutant and formal arbitrary-latency safety remain open.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): FU type \u00d7 reuse wrap \u00d7 old/new generation \u00d7 broadcast timing."
+      ],
+      "baseline_ledger": "cores/cpu09/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "b4ac9971ba7846014d87631127bf15d9c99c387f"
+    },
+    {
+      "id": "CPU09-V010",
+      "title": "Record a younger exception while older instructions and stores are unresolved.",
+      "required_interactions": [
+        "Fault kind \u00d7 ROB position \u00d7 older memory state \u00d7 FP flags."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Fault kind \u00d7 ROB position \u00d7 older memory state \u00d7 FP flags."
+      ],
+      "baseline_ledger": "cores/cpu09/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "b4ac9971ba7846014d87631127bf15d9c99c387f"
+    },
+    {
+      "id": "CPU09-V012",
+      "title": "Reset with multiple versions of one register, captured values, unbroadcast results, and pending memory.",
+      "required_interactions": [
+        "Version count \u00d7 station state \u00d7 result arbitration \u00d7 reset phase."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Version count \u00d7 station state \u00d7 result arbitration \u00d7 reset phase."
+      ],
+      "baseline_ledger": "cores/cpu09/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "b4ac9971ba7846014d87631127bf15d9c99c387f"
+    },
+    {
+      "id": "CPU10-V005",
+      "title": "Recover a branch after older instructions commit and younger allocations occur.",
+      "required_interactions": [
+        "Commit/allocation/redirect coincidence \u00d7 checkpoint depth \u00d7 namespace."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Commit/allocation/redirect coincidence \u00d7 checkpoint depth \u00d7 namespace."
+      ],
+      "baseline_ledger": "cores/cpu10/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "696738e0f1074554cd0d89a130d58d662cdc1360"
+    },
+    {
+      "id": "CPU10-V006",
+      "title": "Allocate a register before a branch, free it by older commit, reallocate it after the branch, then mispredict.",
+      "required_interactions": [
+        "Reused register lineage \u00d7 branch age \u00d7 reclaim event order."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Reused register lineage \u00d7 branch age \u00d7 reclaim event order."
+      ],
+      "baseline_ledger": "cores/cpu10/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "696738e0f1074554cd0d89a130d58d662cdc1360"
+    },
+    {
+      "id": "CPU10-V007",
+      "title": "Nest branch checkpoints, resolve them out of order, and reuse checkpoint slots.",
+      "required_interactions": [
+        "Depth \u00d7 resolution order \u00d7 checkpoint wrap \u00d7 live allocation count."
+      ],
+      "original_open_work": [
+        "Recovery rebuilds the surviving prefix and has no checkpoint slots. Checkpoint-slot wrap is inapplicable; nested branch/ROB/token reuse still requires its own explicit measured cross.",
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Depth \u00d7 resolution order \u00d7 checkpoint wrap \u00d7 live allocation count."
+      ],
+      "baseline_ledger": "cores/cpu10/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "696738e0f1074554cd0d89a130d58d662cdc1360"
+    },
+    {
+      "id": "CPU10-V008",
+      "title": "Fault at ROB head after many younger integer/FP writes and pending store-data operands.",
+      "required_interactions": [
+        "Fault cause \u00d7 live namespace \u00d7 pending store state \u00d7 map divergence."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Fault cause \u00d7 live namespace \u00d7 pending store state \u00d7 map divergence."
+      ],
+      "baseline_ledger": "cores/cpu10/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "696738e0f1074554cd0d89a130d58d662cdc1360"
+    },
+    {
+      "id": "CPU10-V009",
+      "title": "Deliver a squashed producer's late result after its physical index is allocated again.",
+      "required_interactions": [
+        "Unit \u00d7 reuse distance \u00d7 generation wrap policy \u00d7 response delay."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Unit \u00d7 reuse distance \u00d7 generation wrap policy \u00d7 response delay."
+      ],
+      "baseline_ledger": "cores/cpu10/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "696738e0f1074554cd0d89a130d58d662cdc1360"
+    },
+    {
+      "id": "CPU10-V012",
+      "title": "Reset during rename/commit/writeback and under exhausted free-list conditions.",
+      "required_interactions": [
+        "Phase \u00d7 namespace \u00d7 occupancy \u00d7 accepted old response."
+      ],
+      "original_open_work": [
+        "Enumerate, measure and close every reachable cell of this mandatory cross (the existing ordinary covergroup totals do not enumerate it): Phase \u00d7 namespace \u00d7 occupancy \u00d7 accepted old response."
+      ],
+      "baseline_ledger": "cores/cpu10/verification/requirements.json",
+      "baseline_ledger_blob_sha1": "696738e0f1074554cd0d89a130d58d662cdc1360"
+    }
+  ]
+}

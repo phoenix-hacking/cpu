@@ -1,0 +1,62 @@
+{
+  "generation": [
+    "/workspace/scratch/b3db3fa5249b/toolsync/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--timing",
+    "--assert",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "--output-split-cfuncs",
+    "500",
+    "--output-groups",
+    "16",
+    "--top-module",
+    "cpu06_backlog3_l1_tb",
+    "cores/cpu06/rtl/cpu05_pkg.sv",
+    "cores/cpu06/rtl/cpu06_pkg.sv",
+    "cores/cpu06/rtl/cpu06_l1.sv",
+    "cores/cpu06/verification/backlog3/cpu06_backlog3_l1_tb.sv",
+    "--Mdir",
+    "/workspace/scratch/052d9490bc38/cpu/build/cpu06/backlog/backlog3-l1",
+    "-o",
+    "sim"
+  ],
+  "compilation": [
+    "make",
+    "-C",
+    "/workspace/scratch/052d9490bc38/cpu/build/cpu06/backlog/backlog3-l1",
+    "-f",
+    "Vcpu06_backlog3_l1_tb.mk",
+    "-j",
+    "1",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=-std=c++20"
+  ],
+  "build_log": "cores/cpu06/verification/backlog3/backlog3-l1-build.log",
+  "build_log_sha256": "a552c15dbcceb7e609aee98ed36c1340b2f3d021e876152ce1670dda628fa580",
+  "link_log": "cores/cpu06/verification/backlog3/backlog3-l1-link.log",
+  "link_log_sha256": "58959e58e7836dba056c1660965f0a4e67b5eae2f7666142ba090a093614a700",
+  "binary_sha256": "edad0d9be90d76d447c1c9622556cd3e31b157c6857f571e9f11b900710c8b55",
+  "sources": {
+    "cores/cpu06/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu06/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+    "cores/cpu06/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+    "cores/cpu06/verification/backlog3/cpu06_backlog3_l1_tb.sv": "d23f60bf012a00bf6ef12b5e5a2a6dbdbe402b40edc52ad3a4afbe28df648470"
+  },
+  "compiled_sources": [
+    "cores/cpu06/rtl/cpu05_pkg.sv",
+    "cores/cpu06/rtl/cpu06_pkg.sv",
+    "cores/cpu06/rtl/cpu06_l1.sv",
+    "cores/cpu06/verification/backlog3/cpu06_backlog3_l1_tb.sv"
+  ],
+  "top": "cpu06_backlog3_l1_tb",
+  "input_receipt": "cores/cpu06/verification/backlog3/l1-inputs.json",
+  "input_receipt_sha256": "5ea8b937d1dac0bf363db8c8e8e43a0792d260f848b16b883b89e4b351fd46d2",
+  "generation_exit_code": 0,
+  "compilation_exit_code": 0
+}

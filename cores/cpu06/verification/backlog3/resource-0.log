@@ -1,0 +1,15 @@
+COMMAND ["/workspace/scratch/052d9490bc38/cpu/build/cpu06/backlog/backlog3-resource/sim", "+MAX_DELAY=0", "+SEED=1"]
+BINARY_SHA256 e23fc72e916448650bfc6ad1893a4d0f4b8e6104b5f90e491574cf242d19b042
+B3_METRIC experiment=private_cache ablate=0 operations=64 signature=2688 read_cycles=640 total_cycles=640 own_hits=64
+B3_CELL group=cache_resource key=0
+B3_METRIC experiment=private_cache ablate=1 operations=64 signature=2688 read_cycles=768 total_cycles=1984 own_hits=0
+B3_CELL group=cache_resource key=1
+B3_METRIC experiment=saturation schedule=0 operations=24 cycles=264 maximum_owned=1 maximum_offered=1
+B3_CELL group=saturation key=0
+B3_METRIC experiment=saturation schedule=1 operations=24 cycles=241 maximum_owned=1 maximum_offered=3
+B3_CELL group=saturation key=1
+B3_PASS cells=4 checks=11624
+- cores/cpu06/verification/backlog3/cpu06_backlog3_resource_tb.sv:377: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 38us; walltime 0.027 s; speed 1.375 ms/s
+- Verilator: cpu 0.027 s on 1 threads; allocated 2 MB

@@ -1,0 +1,198 @@
+{
+  "cells": {
+    "CPU01-V001": 1,
+    "CPU01-V002": 1,
+    "CPU01-V003": 1,
+    "CPU01-V004": 1,
+    "CPU01-V005": 1,
+    "CPU01-V006": 1,
+    "CPU01-V007": 1,
+    "CPU01-V008": 1,
+    "CPU01-V009": 1,
+    "CPU01-V010": 1,
+    "CPU01-V011": 1,
+    "CPU01-V012": 1
+  },
+  "checks_log_sha256": "872a72f58dd844cc78f7ca4cd40ac705326f0d3928e291121d530d84e4d0af2c",
+  "commands": [
+    [
+      "python3",
+      "cores/cpu01/verification/backlog/run.py",
+      "check"
+    ],
+    [
+      "python3",
+      "cores/cpu01/verification/backlog2/run.py",
+      "check"
+    ],
+    [
+      "python3",
+      "cores/cpu01/verification/backlog3/run.py",
+      "check"
+    ],
+    [
+      "python3",
+      "tools/cpu01-backlog3-inherited.py",
+      "check"
+    ]
+  ],
+  "cpu": 1,
+  "defined": 12,
+  "mandatory_rows_sha256": "1d6f05e6831a894da8921c7177fa47c062936008020a2c6b9315b80da9e5d80f",
+  "requirements": [
+    {
+      "id": "CPU01-V001",
+      "interactions": [
+        {
+          "hit_cells": 8068,
+          "interaction": "Opcode \u00d7 operand-sign class \u00d7 destination-zero; shift kind \u00d7 boundary amount.",
+          "path": "cores/cpu01/verification/backlog3/results.json",
+          "required_cells": 8068
+        }
+      ]
+    },
+    {
+      "id": "CPU01-V002",
+      "interactions": [
+        {
+          "hit_cells": 816,
+          "interaction": "Format \u00d7 sign \u00d7 bit-boundary pattern; PC carry/no-carry.",
+          "path": "cores/cpu01/verification/backlog2/results.json",
+          "required_cells": 816
+        }
+      ]
+    },
+    {
+      "id": "CPU01-V003",
+      "interactions": [
+        {
+          "hit_cells": 3461,
+          "interaction": "Branch kind \u00d7 outcome \u00d7 signed/unsigned disagreement.",
+          "path": "cores/cpu01/verification/backlog3/results.json",
+          "required_cells": 3461
+        }
+      ]
+    },
+    {
+      "id": "CPU01-V004",
+      "interactions": [
+        {
+          "hit_cells": 32,
+          "interaction": "Jump kind \u00d7 destination alias \u00d7 target alignment \u00d7 trap.",
+          "path": "cores/cpu01/verification/backlog3/inherited/results.json",
+          "required_cells": 32
+        }
+      ]
+    },
+    {
+      "id": "CPU01-V005",
+      "interactions": [
+        {
+          "hit_cells": 156,
+          "interaction": "Width \u00d7 signedness \u00d7 lane \u00d7 extension class.",
+          "path": "cores/cpu01/verification/backlog3/inherited/results.json",
+          "required_cells": 156
+        }
+      ]
+    },
+    {
+      "id": "CPU01-V006",
+      "interactions": [
+        {
+          "hit_cells": 364,
+          "interaction": "Width \u00d7 lane \u00d7 strobe mask \u00d7 subsequent load width.",
+          "path": "cores/cpu01/verification/backlog3/inherited/results.json",
+          "required_cells": 364
+        }
+      ]
+    },
+    {
+      "id": "CPU01-V007",
+      "interactions": [
+        {
+          "hit_cells": 169,
+          "interaction": "Instruction class \u00d7 zero role \u00d7 access success/error.",
+          "path": "cores/cpu01/verification/backlog/results.json",
+          "required_cells": 169
+        }
+      ]
+    },
+    {
+      "id": "CPU01-V008",
+      "interactions": [
+        {
+          "hit_cells": 99,
+          "interaction": "Illegal field \u00d7 instruction class \u00d7 preceding successful class; ECALL/EBREAK separately.",
+          "path": "cores/cpu01/verification/backlog/results.json",
+          "required_cells": 99
+        }
+      ]
+    },
+    {
+      "id": "CPU01-V009",
+      "interactions": [
+        {
+          "hit_cells": 86,
+          "interaction": "Fetch/data \u00d7 read/write \u00d7 accept-delay bin \u00d7 response-delay bin.",
+          "path": "cores/cpu01/verification/backlog3/results.json",
+          "required_cells": 86
+        }
+      ]
+    },
+    {
+      "id": "CPU01-V010",
+      "interactions": [
+        {
+          "hit_cells": 104,
+          "interaction": "Fault kind \u00d7 width \u00d7 PC/address boundary \u00d7 latency.",
+          "path": "cores/cpu01/verification/backlog2/results.json",
+          "required_cells": 104
+        }
+      ]
+    },
+    {
+      "id": "CPU01-V011",
+      "interactions": [
+        {
+          "hit_cells": 2063,
+          "interaction": "Fence predecessor/successor classes \u00d7 outstanding transaction state.",
+          "path": "cores/cpu01/verification/backlog/results.json",
+          "required_cells": 2063
+        }
+      ]
+    },
+    {
+      "id": "CPU01-V012",
+      "interactions": [
+        {
+          "hit_cells": 68,
+          "interaction": "Controller phase \u00d7 transaction accepted/pending \u00d7 response coincidence \u00d7 reset duration.",
+          "path": "cores/cpu01/verification/backlog3/inherited/results.json",
+          "required_cells": 68
+        }
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "scope": "All twelve original mandatory scenarios are source-bound, executable and interaction-complete under their finite supported contracts. G004 does not imply all separate graduation, performance, formal or firmware gates are closed.",
+  "source_hashes": {
+    "cores/cpu01/verification.md": "2ed64748076399f42d8d0bbef9413673a9a29fc938908c5b28c0b9b4d8785ffe",
+    "cores/cpu01/verification/backlog/results.json": "09e633ab3dbe8d99f450b9157e4f2ce30b906c85f9b59e08fb30e7ff0f9b7ab8",
+    "cores/cpu01/verification/backlog/run.py": "884223c6ea2ec4d1fafdc8a8b2944bf5a6a916df0cef6f12ce26a36391c36e4a",
+    "cores/cpu01/verification/backlog2/results.json": "38be552ba9357eaa00d419e615673323f8728626d74e49b1d1dd282c7e151cba",
+    "cores/cpu01/verification/backlog2/run.py": "fb7f40a9b7a069c1a70e1712e8da718b774417552985a848bd743566f718ec1c",
+    "cores/cpu01/verification/backlog3/inherited/README.md": "768eef1c61acc3450c6b20380e303a7a99b477ecb21b692546a335ec02db28f1",
+    "cores/cpu01/verification/backlog3/inherited/results.json": "59d7e4cdd7eb6ade15a3f8449dcbb75e806bbccc9fb16c6a8348a7a722d82677",
+    "cores/cpu01/verification/backlog3/mandatory/README.md": "1f17b4d2431545d50647880a0479914f55de81877a0aa2ffcc645e6894c7f716",
+    "cores/cpu01/verification/backlog3/results.json": "f37c829904cb34de6598b40c6a0f65210a2a51649d97ba5285af7223327bf8f8",
+    "cores/cpu01/verification/backlog3/run.py": "5dadb31ef38bc65e2d82e1f73324a4cbfc22e1972de6ef2b56a83ce6c8cbe74b",
+    "tools/coverage-audit.py": "ef8248499105d57a493cb8b9d8a9ffbd9e05c27ac6bad75c5985f92051565b91",
+    "tools/cpu01-03-backlog3-mandatory.py": "f915f3ae642069fe80ea0db4e458d28921b3184c7622e6e0e8d509fe52636da9",
+    "tools/cpu01-backlog3-inherited.py": "9f88e4357d33f51691aad0ae60a113b959a5ba4d385d7e9a2b1302a9dc857f5c",
+    "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff",
+    "verification/backlog3/baseline.json": "c81ddeff4cfd69c0fd7384f1df6ecd38782f39b400faa5cd382e6f2df5e9263e"
+  },
+  "status": "pass",
+  "unhit": [],
+  "verification_closure": "not_claimed"
+}

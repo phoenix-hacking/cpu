@@ -1,0 +1,62 @@
+{
+  "binary": "/workspace/scratch/052d9490bc38/cpu/build/cpu08/backlog3/obj/sim",
+  "binary_sha256": "7915cdc429b4d6142a817805fc55e123fa2e754a58b45d11e77d2dd78d7bdd06",
+  "build_fingerprint": "94b7c5f14d26adfd4bed32518335eb79b109c8f2d813aac1db094fc0739d452f",
+  "build_log_sha256": "eb6a577c53ce26c1338b9125fe86fabb9f969cd42874a7b9ab956da638ab0ea6",
+  "exit_code": 0,
+  "input_fingerprint": "763ab4372151fd6e80b87183dfbf07b2b6fc9445bd7467642620a90f5c8bfe09",
+  "inputs": {
+    "command": [
+      "/workspace/scratch/3dfd0a6a6108/cpu/.tools/python/verilator/bin/verilator",
+      "--binary",
+      "--timing",
+      "--assert",
+      "-Wall",
+      "-Wno-UNUSEDSIGNAL",
+      "-Wno-UNUSEDPARAM",
+      "-Wno-PINCONNECTEMPTY",
+      "-Wno-BLKSEQ",
+      "-Wno-DECLFILENAME",
+      "-CFLAGS",
+      "-std=c++20",
+      "-MAKEFLAGS",
+      "OPT_FAST=-O1 OPT_SLOW=-O0",
+      "-j",
+      "1",
+      "--top-module",
+      "cpu08_backlog3_tb",
+      "--Mdir",
+      "/workspace/scratch/052d9490bc38/cpu/build/cpu08/backlog3/obj",
+      "-o",
+      "sim",
+      "-I/workspace/scratch/052d9490bc38/cpu/cores/cpu08/verification/backlog3",
+      "/workspace/scratch/052d9490bc38/cpu/cores/cpu08/rtl/cpu05_pkg.sv",
+      "/workspace/scratch/052d9490bc38/cpu/cores/cpu08/rtl/cpu08_pkg.sv",
+      "/workspace/scratch/052d9490bc38/cpu/cores/cpu08/rtl/cpu08_backend.sv",
+      "/workspace/scratch/052d9490bc38/cpu/cores/cpu08/verification/backlog3/cpu08_backlog3_tb.sv"
+    ],
+    "cpu": 8,
+    "environment": {
+      "cxxflags": "-std=c++20",
+      "jobs": 1,
+      "optimization": "OPT_FAST=-O1 OPT_SLOW=-O0",
+      "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)",
+      "verilator_path": "/workspace/scratch/3dfd0a6a6108/cpu/.tools/python/verilator/bin/verilator"
+    },
+    "sources": {
+      "cores/cpu08/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+      "cores/cpu08/rtl/cpu08_backend.sv": "bc66764c9d0d2e3ca4bffcca139836797e79c8a63770c5f049850a2c5f5eaf66",
+      "cores/cpu08/rtl/cpu08_pkg.sv": "2c0b24149051554fcedfd3ed8e7f31c6ca0fc8704ee0d7d966816dc6054fa71e",
+      "cores/cpu08/verification.md": "e571fe1456a7436b16bd1cca0da6d703edc1daff1d2aaca68cfa5e988933315a",
+      "cores/cpu08/verification/backlog3/README.md": "d10750e934083172645019ac23af0573ce09b15b5b0f033c9ee4e44d5b494966",
+      "cores/cpu08/verification/backlog3/backend_shared.svh": "f26b68f2a405253cf12aeb01bc0f54237a7d3b049e49d9e242a0cfdd8586ef7e",
+      "cores/cpu08/verification/backlog3/cpu08_backlog3_tb.sv": "75063c11095f3754796de30462ece12e03659a0cf2a8560f407a06ba3e9f9988",
+      "cores/cpu08/verification/contract.md": "f3e65fd5f8b5f8a1324881864901cc6cf42c5dcdb22491f4c62f5623677d810a",
+      "tools/cpu08-10-backlog3-bench.py": "3c2f9af008dcf2d2fced1b6de09bf1d24ec202869aa57862245744f7149d1d00",
+      "tools/cpu08-10-backlog3.py": "b422833ad071c4756e187cc0be34407522d80b4c2d9abebe1a3dcb1790397272",
+      "tools/cpu08-10-test-backlog3.py": "3d9b42dee71fe4032d5369ec48a20bc1d5c876c1539a32d4bb92940978baaa27"
+    }
+  },
+  "kind": "build",
+  "schema_version": 2
+}

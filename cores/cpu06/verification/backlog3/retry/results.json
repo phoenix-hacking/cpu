@@ -1,0 +1,264 @@
+{
+  "artifact_hashes": {
+    "cores/cpu06/verification/backlog3/retry/baseline-build.json": "eef775d973570f4f32783ec5722286a080c59ba7af45d41c40e7f4c1e2030fbd",
+    "cores/cpu06/verification/backlog3/retry/baseline-compile.log": "3a9b3e68ccd5e76779d883cbd33670f39c4dac53806f0ce7cfceaa480a6313fe",
+    "cores/cpu06/verification/backlog3/retry/baseline-generate.log": "06e8bbce9a822a7a7f9a0398855736078c0312f682c5c3528a613f7f78d269d6",
+    "cores/cpu06/verification/backlog3/retry/baseline-seed1-delay0.log": "cce6bed380bb32f1e9c111292e33a9fec52710acc32fc3f83851c3dad5d34c30",
+    "cores/cpu06/verification/backlog3/retry/baseline-seed257-delay31.log": "e5cdb538ed7840dc2b542f0ace02e90ff1ab121a29a20fddd1ea2e1446f2175d",
+    "cores/cpu06/verification/backlog3/retry/baseline-seed42-delay7.log": "ad497f83c573023a9a2d6afa4c606164d947940644c564e16b79445aab860d1e",
+    "cores/cpu06/verification/backlog3/retry/false_complete-build.json": "45f88996e82349aebc01757edc6f86c0a55648a0d4028e70b8544a8c259712db",
+    "cores/cpu06/verification/backlog3/retry/false_complete-compile.log": "b494af5037afe20409ec286c2b6f2fc55b9b7a726f1b97c6a3fd42083253dae5",
+    "cores/cpu06/verification/backlog3/retry/false_complete-generate.log": "e8ffee1af4e3d8d5b42da1e5bb7abbf384bafbad28f48fb9691019b9a6f83b23",
+    "cores/cpu06/verification/backlog3/retry/false_complete-seed42-delay7.log": "ff46c09a13b2fd2f32a8926763afed76cc15db14ff47309dfffa348d77df8f71",
+    "cores/cpu06/verification/backlog3/retry/mutant/cpu06_fabric.sv": "a9eb8bb843ee23c6ac8ccaca6b935305121865065fb0e15aeb3d9640d414d873"
+  },
+  "builds": {
+    "baseline": {
+      "binary_sha256": "723deedbfaa3cfe51e842419618e925042644d14be2290cce7add7c7bdac5991",
+      "compilation": [
+        "make",
+        "-C",
+        "/workspace/scratch/beba34ba6157/cpu/build/cpu06/backlog3-retry/baseline",
+        "-f",
+        "Vcpu06_quiesce_retry_tb.mk",
+        "-j",
+        "2",
+        "OPT_FAST=-O0",
+        "OPT_SLOW=-O0",
+        "CXXFLAGS=-std=c++20"
+      ],
+      "compilation_exit_code": 0,
+      "compilation_log": "cores/cpu06/verification/backlog3/retry/baseline-compile.log",
+      "compilation_log_sha256": "3a9b3e68ccd5e76779d883cbd33670f39c4dac53806f0ce7cfceaa480a6313fe",
+      "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+      "generation": [
+        "/workspace/scratch/b3db3fa5249b/toolsync/verilator/bin/verilator",
+        "--cc",
+        "--exe",
+        "--main",
+        "--timing",
+        "--assert",
+        "-Wall",
+        "-Wno-PINMISSING",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-PINCONNECTEMPTY",
+        "-Wno-DECLFILENAME",
+        "--output-split-cfuncs",
+        "500",
+        "--output-groups",
+        "16",
+        "--top-module",
+        "cpu06_quiesce_retry_tb",
+        "cores/cpu06/rtl/cpu05_pkg.sv",
+        "cores/cpu06/rtl/cpu05_l2.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/rtl/cpu06_fabric.sv",
+        "cores/cpu06/tb/cpu06_quiesce_retry_tb.sv",
+        "--Mdir",
+        "/workspace/scratch/beba34ba6157/cpu/build/cpu06/backlog3-retry/baseline",
+        "-o",
+        "sim"
+      ],
+      "generation_exit_code": 0,
+      "generation_log": "cores/cpu06/verification/backlog3/retry/baseline-generate.log",
+      "generation_log_sha256": "06e8bbce9a822a7a7f9a0398855736078c0312f682c5c3528a613f7f78d269d6",
+      "source_hashes": {
+        "cores/cpu06/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+        "cores/cpu06/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu06/rtl/cpu06_fabric.sv": "2155c0f2bef82f0e7b5fd92a548b4ab2e301f471009a32648d2ca87df3b60feb",
+        "cores/cpu06/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+        "cores/cpu06/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+        "cores/cpu06/tb/cpu06_quiesce_retry_tb.sv": "cf25c9090f2fe6ad6bbcc80a3a242449466f78637dd763232d2fa3a802e94592"
+      },
+      "top": "cpu06_quiesce_retry_tb",
+      "variant": "baseline",
+      "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)"
+    },
+    "false_complete": {
+      "binary_sha256": "45e60827bf6913a16018941da317eeb95020ccd77afbc30f3037ba268c2b9a77",
+      "compilation": [
+        "make",
+        "-C",
+        "/workspace/scratch/beba34ba6157/cpu/build/cpu06/backlog3-retry/false_complete",
+        "-f",
+        "Vcpu06_quiesce_retry_tb.mk",
+        "-j",
+        "2",
+        "OPT_FAST=-O0",
+        "OPT_SLOW=-O0",
+        "CXXFLAGS=-std=c++20"
+      ],
+      "compilation_exit_code": 0,
+      "compilation_log": "cores/cpu06/verification/backlog3/retry/false_complete-compile.log",
+      "compilation_log_sha256": "b494af5037afe20409ec286c2b6f2fc55b9b7a726f1b97c6a3fd42083253dae5",
+      "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+      "generation": [
+        "/workspace/scratch/b3db3fa5249b/toolsync/verilator/bin/verilator",
+        "--cc",
+        "--exe",
+        "--main",
+        "--timing",
+        "--assert",
+        "-Wall",
+        "-Wno-PINMISSING",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNUSEDPARAM",
+        "-Wno-PINCONNECTEMPTY",
+        "-Wno-DECLFILENAME",
+        "--output-split-cfuncs",
+        "500",
+        "--output-groups",
+        "16",
+        "--top-module",
+        "cpu06_quiesce_retry_tb",
+        "cores/cpu06/rtl/cpu05_pkg.sv",
+        "cores/cpu06/rtl/cpu05_l2.sv",
+        "cores/cpu06/rtl/cpu06_pkg.sv",
+        "cores/cpu06/rtl/cpu06_l1.sv",
+        "cores/cpu06/verification/backlog3/retry/mutant/cpu06_fabric.sv",
+        "cores/cpu06/tb/cpu06_quiesce_retry_tb.sv",
+        "--Mdir",
+        "/workspace/scratch/beba34ba6157/cpu/build/cpu06/backlog3-retry/false_complete",
+        "-o",
+        "sim"
+      ],
+      "generation_exit_code": 0,
+      "generation_log": "cores/cpu06/verification/backlog3/retry/false_complete-generate.log",
+      "generation_log_sha256": "e8ffee1af4e3d8d5b42da1e5bb7abbf384bafbad28f48fb9691019b9a6f83b23",
+      "source_hashes": {
+        "cores/cpu06/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+        "cores/cpu06/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+        "cores/cpu06/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+        "cores/cpu06/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+        "cores/cpu06/tb/cpu06_quiesce_retry_tb.sv": "cf25c9090f2fe6ad6bbcc80a3a242449466f78637dd763232d2fa3a802e94592",
+        "cores/cpu06/verification/backlog3/retry/mutant/cpu06_fabric.sv": "a9eb8bb843ee23c6ac8ccaca6b935305121865065fb0e15aeb3d9640d414d873"
+      },
+      "top": "cpu06_quiesce_retry_tb",
+      "variant": "false_complete",
+      "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)"
+    }
+  },
+  "cells": {
+    "baseline-seed1-delay0/hart0/failed_beat0": 1,
+    "baseline-seed1-delay0/hart0/failed_beat1": 1,
+    "baseline-seed1-delay0/hart1/failed_beat0": 1,
+    "baseline-seed1-delay0/hart1/failed_beat1": 1,
+    "baseline-seed257-delay31/hart0/failed_beat0": 1,
+    "baseline-seed257-delay31/hart0/failed_beat1": 1,
+    "baseline-seed257-delay31/hart1/failed_beat0": 1,
+    "baseline-seed257-delay31/hart1/failed_beat1": 1,
+    "baseline-seed42-delay7/hart0/failed_beat0": 1,
+    "baseline-seed42-delay7/hart0/failed_beat1": 1,
+    "baseline-seed42-delay7/hart1/failed_beat0": 1,
+    "baseline-seed42-delay7/hart1/failed_beat1": 1
+  },
+  "cpu": 6,
+  "defined": 12,
+  "functional_coverage_from_negatives": false,
+  "mutation": {
+    "fatal": "CPU06_QUIESCE_FALSE_COMPLETE",
+    "new": "quiesce_done_o[hart_q]<=1; quiescing_q<=0; state_q<=IDLE;",
+    "old": "quiesce_error_o[hart_q]<=1; quiescing_q<=0; state_q<=IDLE;",
+    "path": "cores/cpu06/verification/backlog3/retry/mutant/cpu06_fabric.sv",
+    "sha256": "a9eb8bb843ee23c6ac8ccaca6b935305121865065fb0e15aeb3d9640d414d873",
+    "source": "cores/cpu06/rtl/cpu06_fabric.sv"
+  },
+  "requirement": "CPU06-V011",
+  "runs": [
+    {
+      "binary_sha256": "723deedbfaa3cfe51e842419618e925042644d14be2290cce7add7c7bdac5991",
+      "cells": {
+        "hart0/failed_beat0": 1,
+        "hart0/failed_beat1": 1,
+        "hart1/failed_beat0": 1,
+        "hart1/failed_beat1": 1
+      },
+      "command": [
+        "/workspace/scratch/beba34ba6157/cpu/build/cpu06/backlog3-retry/baseline/sim",
+        "+SEED=1",
+        "+MAX_DELAY=0"
+      ],
+      "delay": 0,
+      "exit_code": 0,
+      "log": "cores/cpu06/verification/backlog3/retry/baseline-seed1-delay0.log",
+      "log_sha256": "cce6bed380bb32f1e9c111292e33a9fec52710acc32fc3f83851c3dad5d34c30",
+      "name": "baseline-seed1-delay0",
+      "seed": 1,
+      "variant": "baseline"
+    },
+    {
+      "binary_sha256": "723deedbfaa3cfe51e842419618e925042644d14be2290cce7add7c7bdac5991",
+      "cells": {
+        "hart0/failed_beat0": 1,
+        "hart0/failed_beat1": 1,
+        "hart1/failed_beat0": 1,
+        "hart1/failed_beat1": 1
+      },
+      "command": [
+        "/workspace/scratch/beba34ba6157/cpu/build/cpu06/backlog3-retry/baseline/sim",
+        "+SEED=42",
+        "+MAX_DELAY=7"
+      ],
+      "delay": 7,
+      "exit_code": 0,
+      "log": "cores/cpu06/verification/backlog3/retry/baseline-seed42-delay7.log",
+      "log_sha256": "ad497f83c573023a9a2d6afa4c606164d947940644c564e16b79445aab860d1e",
+      "name": "baseline-seed42-delay7",
+      "seed": 42,
+      "variant": "baseline"
+    },
+    {
+      "binary_sha256": "723deedbfaa3cfe51e842419618e925042644d14be2290cce7add7c7bdac5991",
+      "cells": {
+        "hart0/failed_beat0": 1,
+        "hart0/failed_beat1": 1,
+        "hart1/failed_beat0": 1,
+        "hart1/failed_beat1": 1
+      },
+      "command": [
+        "/workspace/scratch/beba34ba6157/cpu/build/cpu06/backlog3-retry/baseline/sim",
+        "+SEED=257",
+        "+MAX_DELAY=31"
+      ],
+      "delay": 31,
+      "exit_code": 0,
+      "log": "cores/cpu06/verification/backlog3/retry/baseline-seed257-delay31.log",
+      "log_sha256": "e5cdb538ed7840dc2b542f0ace02e90ff1ab121a29a20fddd1ea2e1446f2175d",
+      "name": "baseline-seed257-delay31",
+      "seed": 257,
+      "variant": "baseline"
+    },
+    {
+      "binary_sha256": "45e60827bf6913a16018941da317eeb95020ccd77afbc30f3037ba268c2b9a77",
+      "cells": null,
+      "command": [
+        "/workspace/scratch/beba34ba6157/cpu/build/cpu06/backlog3-retry/false_complete/sim",
+        "+SEED=42",
+        "+MAX_DELAY=7"
+      ],
+      "delay": 7,
+      "exit_code": 1,
+      "log": "cores/cpu06/verification/backlog3/retry/false_complete-seed42-delay7.log",
+      "log_sha256": "ff46c09a13b2fd2f32a8926763afed76cc15db14ff47309dfffa348d77df8f71",
+      "name": "false_complete-seed42-delay7",
+      "seed": 42,
+      "variant": "false_complete"
+    }
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "cores/cpu06/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+    "cores/cpu06/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu06/rtl/cpu06_fabric.sv": "2155c0f2bef82f0e7b5fd92a548b4ab2e301f471009a32648d2ca87df3b60feb",
+    "cores/cpu06/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+    "cores/cpu06/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+    "cores/cpu06/tb/cpu06_quiesce_retry_tb.sv": "cf25c9090f2fe6ad6bbcc80a3a242449466f78637dd763232d2fa3a802e94592",
+    "cores/cpu06/verification/backlog3/retry/README.md": "0e4442fea6fa49e62e24604b1c348530a4dd2e6c2cc735e7c5228a10b7f50d3b",
+    "cores/cpu06/verification/contract.md": "79afce244056d92274d4bab482c4efb3b88f7acb14632c9a12dce70a304ae81f",
+    "tools/cpu06-backlog3-retry.py": "ce6901ed2f5bd26a063edcc9f8aea6c36224a8b8da9dc1369fac2dc8717133fe"
+  },
+  "status": "pass",
+  "unhit": []
+}

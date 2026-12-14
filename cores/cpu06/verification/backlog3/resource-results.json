@@ -1,0 +1,113 @@
+{
+  "cpu": 6,
+  "stage": "resource",
+  "build": {
+    "generation": [
+      "/workspace/scratch/b3db3fa5249b/toolsync/verilator/bin/verilator",
+      "--cc",
+      "--exe",
+      "--main",
+      "--timing",
+      "--assert",
+      "-Wall",
+      "-Wno-UNUSEDSIGNAL",
+      "-Wno-UNUSEDPARAM",
+      "-Wno-PINCONNECTEMPTY",
+      "--output-split-cfuncs",
+      "500",
+      "--output-groups",
+      "16",
+      "--top-module",
+      "cpu06_backlog3_resource_tb",
+      "cores/cpu06/rtl/cpu05_pkg.sv",
+      "cores/cpu06/rtl/cpu05_l2.sv",
+      "cores/cpu06/rtl/cpu06_pkg.sv",
+      "cores/cpu06/rtl/cpu06_l1.sv",
+      "cores/cpu06/rtl/cpu06_fabric.sv",
+      "cores/cpu06/tb/cpu06_litmus_pkg.sv",
+      "cores/cpu06/verification/backlog3/cpu06_backlog3_resource_tb.sv",
+      "--Mdir",
+      "/workspace/scratch/052d9490bc38/cpu/build/cpu06/backlog/backlog3-resource",
+      "-o",
+      "sim"
+    ],
+    "compilation": [
+      "make",
+      "-C",
+      "/workspace/scratch/052d9490bc38/cpu/build/cpu06/backlog/backlog3-resource",
+      "-f",
+      "Vcpu06_backlog3_resource_tb.mk",
+      "-j",
+      "1",
+      "OPT_FAST=-O0",
+      "OPT_SLOW=-O0",
+      "CXXFLAGS=-std=c++20"
+    ],
+    "build_log": "cores/cpu06/verification/backlog3/backlog3-resource-build.log",
+    "build_log_sha256": "fef4faefd732fa8727ec2ba7b0dfec0927f38aa79ff5f4b2d325f6c416cce010",
+    "link_log": "cores/cpu06/verification/backlog3/backlog3-resource-link.log",
+    "link_log_sha256": "601913ed7dd6aad33662a8dab5030679290f8fdfe71d6e559b58a175b419ac07",
+    "binary_sha256": "e23fc72e916448650bfc6ad1893a4d0f4b8e6104b5f90e491574cf242d19b042",
+    "sources": {
+      "cores/cpu06/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+      "cores/cpu06/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+      "cores/cpu06/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+      "cores/cpu06/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+      "cores/cpu06/rtl/cpu06_fabric.sv": "2155c0f2bef82f0e7b5fd92a548b4ab2e301f471009a32648d2ca87df3b60feb",
+      "cores/cpu06/tb/cpu06_litmus_pkg.sv": "a40e071fac8f923bfccaa7fcd24c685918393559aec4e2c57c42be53cb436677",
+      "cores/cpu06/verification/backlog3/cpu06_backlog3_resource_tb.sv": "93c2f76691ab4d6e22cb45ce1c85953e960102898ce9edb216893215bc144584"
+    },
+    "compiled_sources": [
+      "cores/cpu06/rtl/cpu05_pkg.sv",
+      "cores/cpu06/rtl/cpu05_l2.sv",
+      "cores/cpu06/rtl/cpu06_pkg.sv",
+      "cores/cpu06/rtl/cpu06_l1.sv",
+      "cores/cpu06/rtl/cpu06_fabric.sv",
+      "cores/cpu06/tb/cpu06_litmus_pkg.sv",
+      "cores/cpu06/verification/backlog3/cpu06_backlog3_resource_tb.sv"
+    ],
+    "top": "cpu06_backlog3_resource_tb",
+    "input_receipt": "cores/cpu06/verification/backlog3/resource-inputs.json",
+    "input_receipt_sha256": "c6fcaf457a6d5244f4f365d55d1557ebb2ef26ea7055bc8650f134faeaa3383e",
+    "generation_exit_code": 0,
+    "compilation_exit_code": 0
+  },
+  "runs": [
+    {
+      "command": [
+        "/workspace/scratch/052d9490bc38/cpu/build/cpu06/backlog/backlog3-resource/sim",
+        "+MAX_DELAY=0",
+        "+SEED=1"
+      ],
+      "exit_code": 0,
+      "binary_sha256": "e23fc72e916448650bfc6ad1893a4d0f4b8e6104b5f90e491574cf242d19b042",
+      "log": "cores/cpu06/verification/backlog3/resource-0.log",
+      "log_sha256": "212c1489a54eed0e309c7dc20c7a3abfbd8770e2325a790349e6774c150dd43c",
+      "cells": {
+        "cache_resource/0": 1,
+        "cache_resource/1": 1,
+        "saturation/0": 1,
+        "saturation/1": 1
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/052d9490bc38/cpu/build/cpu06/backlog/backlog3-resource/sim",
+        "+MAX_DELAY=7",
+        "+SEED=42"
+      ],
+      "exit_code": 0,
+      "binary_sha256": "e23fc72e916448650bfc6ad1893a4d0f4b8e6104b5f90e491574cf242d19b042",
+      "log": "cores/cpu06/verification/backlog3/resource-7.log",
+      "log_sha256": "f1f282e5b96f84e926b96f64d293c9f5020f5ec39d174b7d43a9988e32e7c965",
+      "cells": {
+        "cache_resource/0": 1,
+        "cache_resource/1": 1,
+        "saturation/0": 1,
+        "saturation/1": 1
+      }
+    }
+  ],
+  "controls": [],
+  "runner_sha256": "cf2d0b09cf8ca43e64d477a54848f8abcbabe4a7924f6cbe876b95ce4e4a7858"
+}

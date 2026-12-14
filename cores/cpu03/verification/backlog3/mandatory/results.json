@@ -1,0 +1,190 @@
+{
+  "cells": {
+    "CPU03-V001": 1,
+    "CPU03-V002": 1,
+    "CPU03-V003": 1,
+    "CPU03-V004": 1,
+    "CPU03-V005": 1,
+    "CPU03-V006": 1,
+    "CPU03-V007": 1,
+    "CPU03-V008": 1,
+    "CPU03-V009": 1,
+    "CPU03-V010": 1,
+    "CPU03-V011": 1,
+    "CPU03-V012": 1
+  },
+  "checks_log_sha256": "7a0d7f13d46d72d313867ffff7a04f4ca7f42f121448b72d4d8d2f75a9c4367d",
+  "commands": [
+    [
+      "python3",
+      "cores/cpu03/verification/backlog/run.py",
+      "check"
+    ],
+    [
+      "python3",
+      "cores/cpu03/verification/backlog2/run.py",
+      "check"
+    ],
+    [
+      "python3",
+      "cores/cpu03/verification/backlog3/run.py",
+      "check"
+    ]
+  ],
+  "cpu": 3,
+  "defined": 12,
+  "mandatory_rows_sha256": "3ed7f3933a72b88068fd0b2ca829c1a272f3c68e1b8e2b595e3c4c618e0693fe",
+  "requirements": [
+    {
+      "id": "CPU03-V001",
+      "interactions": [
+        {
+          "hit_cells": 30,
+          "interaction": "MUL/MULH/MULHSU/MULHU \u00d7 operand-sign pair \u00d7 high-half nonzero.",
+          "path": "cores/cpu03/verification/backlog/results.json",
+          "required_cells": 30
+        }
+      ]
+    },
+    {
+      "id": "CPU03-V002",
+      "interactions": [
+        {
+          "hit_cells": 16,
+          "interaction": "DIV/DIVU/REM/REMU \u00d7 zero/overflow/ordinary \u00d7 result sign.",
+          "path": "cores/cpu03/verification/backlog/results.json",
+          "required_cells": 16
+        }
+      ]
+    },
+    {
+      "id": "CPU03-V003",
+      "interactions": [
+        {
+          "hit_cells": 1280,
+          "interaction": "Operation \u00d7 execution age \u00d7 kill/reset \u00d7 output backpressure.",
+          "path": "cores/cpu03/verification/backlog/results.json",
+          "required_cells": 1280
+        }
+      ]
+    },
+    {
+      "id": "CPU03-V004",
+      "interactions": [
+        {
+          "hit_cells": 10256,
+          "interaction": "Compressed family \u00d7 legal/reserved \u00d7 register restrictions \u00d7 offset.",
+          "path": "cores/cpu03/verification/backlog2/results.json",
+          "required_cells": 10256
+        }
+      ]
+    },
+    {
+      "id": "CPU03-V005",
+      "interactions": [
+        {
+          "hit_cells": 66,
+          "interaction": "First-half offset \u00d7 second response order/delay/error \u00d7 redirect.",
+          "path": "cores/cpu03/verification/backlog2/results.json",
+          "required_cells": 66
+        }
+      ]
+    },
+    {
+      "id": "CPU03-V006",
+      "interactions": [
+        {
+          "hit_cells": 12,
+          "interaction": "I/D cache \u00d7 tag conflict \u00d7 clean/dirty \u00d7 replacement choice.",
+          "path": "cores/cpu03/verification/backlog2/results.json",
+          "required_cells": 12
+        }
+      ]
+    },
+    {
+      "id": "CPU03-V007",
+      "interactions": [
+        {
+          "hit_cells": 270,
+          "interaction": "Writeback delay \u00d7 refill delay \u00d7 subsequent hit/miss \u00d7 dirty mask.",
+          "path": "cores/cpu03/verification/backlog2/results.json",
+          "required_cells": 270
+        }
+      ]
+    },
+    {
+      "id": "CPU03-V008",
+      "interactions": [
+        {
+          "hit_cells": 140,
+          "interaction": "Store width/lane \u00d7 load width \u00d7 line boundary \u00d7 hit/miss.",
+          "path": "cores/cpu03/verification/backlog2/results.json",
+          "required_cells": 140
+        }
+      ]
+    },
+    {
+      "id": "CPU03-V009",
+      "interactions": [
+        {
+          "hit_cells": 48,
+          "interaction": "Error beat \u00d7 I/D \u00d7 victim dirty \u00d7 trap/retry outcome.",
+          "path": "cores/cpu03/verification/backlog2/results.json",
+          "required_cells": 48
+        }
+      ]
+    },
+    {
+      "id": "CPU03-V010",
+      "interactions": [
+        {
+          "hit_cells": 18,
+          "interaction": "Modified halfword/word \u00d7 cached/buffered/in-flight representation \u00d7 fence timing.",
+          "path": "cores/cpu03/verification/backlog3/results.json",
+          "required_cells": 18
+        }
+      ]
+    },
+    {
+      "id": "CPU03-V011",
+      "interactions": [
+        {
+          "hit_cells": 16,
+          "interaction": "Read/write \u00d7 region boundary \u00d7 wait/error \u00d7 neighboring cache hit.",
+          "path": "cores/cpu03/verification/backlog2/results.json",
+          "required_cells": 16
+        }
+      ]
+    },
+    {
+      "id": "CPU03-V012",
+      "interactions": [
+        {
+          "hit_cells": 152,
+          "interaction": "Cache state \u00d7 outstanding channel \u00d7 reset duration \u00d7 post-reset address reuse.",
+          "path": "cores/cpu03/verification/backlog2/results.json",
+          "required_cells": 152
+        }
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "scope": "All twelve original mandatory scenarios are source-bound, executable and interaction-complete under their finite supported contracts. G004 does not imply all separate graduation, performance, formal or firmware gates are closed.",
+  "source_hashes": {
+    "cores/cpu03/verification.md": "23a959cddd3359d9a384bc431b87c13f6733c5c7d3fab07dbe8578be38c3e100",
+    "cores/cpu03/verification/backlog/results.json": "308afc0ca4cd630bf02a34f7d8230e94993636613fcc59553b59e0ed90442def",
+    "cores/cpu03/verification/backlog/run.py": "8744483dc95d774a57745a3b484f685a0fc75ea3ef2c2244093695d89af7536a",
+    "cores/cpu03/verification/backlog2/results.json": "301f34f644917da5f75f539afe2395b644b5f885e6d436e3b8f4ccdce56b9ca3",
+    "cores/cpu03/verification/backlog2/run.py": "5923be4dccc4d099135ef50e70949be511a70cd551a7f65c26425f11002f1c94",
+    "cores/cpu03/verification/backlog3/mandatory/README.md": "fea6365591150f66b7601d98a65c50c0fa157f8a8d37cc5747d3492a3dd2ccbb",
+    "cores/cpu03/verification/backlog3/results.json": "e2503897cfca38820ed9e2eee78b9fe8886faf5ea7d161605f2f4fa324fcd6c6",
+    "cores/cpu03/verification/backlog3/run.py": "9769ed6fa9157968e802b0e5637bd7fcb46247296edd3d6230cbb4be2d4748ed",
+    "tools/coverage-audit.py": "ef8248499105d57a493cb8b9d8a9ffbd9e05c27ac6bad75c5985f92051565b91",
+    "tools/cpu01-03-backlog3-mandatory.py": "f915f3ae642069fe80ea0db4e458d28921b3184c7622e6e0e8d509fe52636da9",
+    "tools/evidence.py": "a4d18c2b014767ca7c155bfb1e0a23e166ed1209805b751e3bbe69d3ed4ccdff",
+    "verification/backlog3/baseline.json": "c81ddeff4cfd69c0fd7384f1df6ecd38782f39b400faa5cd382e6f2df5e9263e"
+  },
+  "status": "pass",
+  "unhit": [],
+  "verification_closure": "not_claimed"
+}

@@ -1,0 +1,1602 @@
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "cores/cpu01/verification/backlog3/run.py", "formal-worker", "--script", "cores/cpu01/verification/backlog3/proof-bad-branch.ys"]
+FORMAL_INPUTS {"cores/cpu01/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764", "cores/cpu01/verification/backlog3/bad-branch-formal.sv": "7a9480490ac84a5ac9468dbcd1ec56b2543e3fccd65b7d92e16d99233b0cfb50", "cores/cpu01/verification/backlog3/observer.sv.inc": "4380e53f4dd9f2fa3589ad4b5d0df7fc227db0de36316930424f9e138b94b544", "cores/cpu01/verification/backlog3/proof-bad-branch.ys": "636c7cf88779dcd106849b088772c67506e5e7b0a28e53c797d3fade7439d0f7", "cores/cpu01/verification/backlog3/run.py": "5dadb31ef38bc65e2d82e1f73324a4cbfc22e1972de6ef2b56a83ce6c8cbe74b", "cores/cpu01/verification/backlog3/rv32i_alu-formal.sv": "9f345d90c7c530c35a80a3dfb172e205e6f656f62d1520afcc8b41cf2c0f3bb8", "cores/cpu01/verification/backlog3/rv32i_decode-formal.sv": "7809545de4e52184118abe60c16e1e50f2b086fe9ae9d2c7ee51f634866d7777"}
+ENV {"PYTHONPATH": "/workspace/scratch/b3db3fa5249b/toolsync"}
+PYOSYS Yosys 0.71+40 (git sha1 83320dc12, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1) [github.com/YosysHQ/yosys at mmicko/fix_ci]
+
+-- Running command `read_verilog -formal -sv cores/cpu01/rtl/cpu01_pkg.sv cores/cpu01/verification/backlog3/rv32i_alu-formal.sv cores/cpu01/verification/backlog3/rv32i_decode-formal.sv cores/cpu01/verification/backlog3/bad-branch-formal.sv;
+prep -top cpu01_core -flatten; async2sync; dffunmap; opt;
+sat -seq 8 -set-init-zero -set-at 1 rst_ni 0 -prove proof_bad[1:0] 0 -show proof_bad -show proof_witness -falsify;
+' --
+
+1. Executing Verilog-2005 frontend: cores/cpu01/rtl/cpu01_pkg.sv
+Parsing formal SystemVerilog input from `cores/cpu01/rtl/cpu01_pkg.sv' to AST representation.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: cores/cpu01/verification/backlog3/rv32i_alu-formal.sv
+Parsing formal SystemVerilog input from `cores/cpu01/verification/backlog3/rv32i_alu-formal.sv' to AST representation.
+Generating RTLIL representation for module `\rv32i_alu'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: cores/cpu01/verification/backlog3/rv32i_decode-formal.sv
+Parsing formal SystemVerilog input from `cores/cpu01/verification/backlog3/rv32i_decode-formal.sv' to AST representation.
+Generating RTLIL representation for module `\rv32i_decode'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: cores/cpu01/verification/backlog3/bad-branch-formal.sv
+Parsing formal SystemVerilog input from `cores/cpu01/verification/backlog3/bad-branch-formal.sv' to AST representation.
+Generating RTLIL representation for module `\cpu01_core'.
+Warning: Replacing memory \gpr_q with list of registers. See cores/cpu01/verification/backlog3/bad-branch-formal.sv:193
+Successfully finished Verilog frontend.
+
+5. Executing PREP pass.
+
+5.1. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1.1. Analyzing design hierarchy..
+Top module:  \cpu01_core
+Used module:     \rv32i_alu
+Used module:     \rv32i_decode
+
+5.1.2. Analyzing design hierarchy..
+Top module:  \cpu01_core
+Used module:     \rv32i_alu
+Used module:     \rv32i_decode
+Removed 0 unused modules.
+
+5.2. Executing PROC pass (convert processes to netlists).
+
+5.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 7 empty switches in `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+Cleaned up 7 empty switches.
+
+5.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $cores/cpu01/verification/backlog3/bad-branch-formal.sv:52$proc$762 in module cpu01_core.
+Marked 1 switch rules as full_case in process $cores/cpu01/verification/backlog3/bad-branch-formal.sv:52$proc$762 in module cpu01_core.
+Removed 1 dead cases from process $cores/cpu01/verification/backlog3/bad-branch-formal.sv:51$proc$759 in module cpu01_core.
+Marked 1 switch rules as full_case in process $cores/cpu01/verification/backlog3/bad-branch-formal.sv:51$proc$759 in module cpu01_core.
+Removed 1 dead cases from process $cores/cpu01/verification/backlog3/bad-branch-formal.sv:335$proc$521 in module cpu01_core.
+Marked 1 switch rules as full_case in process $cores/cpu01/verification/backlog3/bad-branch-formal.sv:335$proc$521 in module cpu01_core.
+Marked 4 switch rules as full_case in process $cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492 in module cpu01_core.
+Marked 1 switch rules as full_case in process $cores/cpu01/verification/backlog3/bad-branch-formal.sv:300$proc$467 in module cpu01_core.
+Removed 2 dead cases from process $cores/cpu01/verification/backlog3/bad-branch-formal.sv:268$proc$400 in module cpu01_core.
+Marked 5 switch rules as full_case in process $cores/cpu01/verification/backlog3/bad-branch-formal.sv:268$proc$400 in module cpu01_core.
+Marked 18 switch rules as full_case in process $cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98 in module cpu01_core.
+Marked 3 switch rules as full_case in process $cores/cpu01/verification/backlog3/bad-branch-formal.sv:75$proc$68 in module cpu01_core.
+Marked 1 switch rules as full_case in process $cores/cpu01/verification/backlog3/bad-branch-formal.sv:55$proc$64 in module cpu01_core.
+Removed 2 dead cases from process $cores/cpu01/verification/backlog3/rv32i_decode-formal.sv:9$proc$12 in module rv32i_decode.
+Marked 8 switch rules as full_case in process $cores/cpu01/verification/backlog3/rv32i_decode-formal.sv:9$proc$12 in module rv32i_decode.
+Marked 1 switch rules as full_case in process $cores/cpu01/verification/backlog3/rv32i_alu-formal.sv:9$proc$1 in module rv32i_alu.
+Removed a total of 7 dead cases.
+
+5.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 15 redundant assignments.
+Promoted 124 assignments to connections.
+
+5.2.4. Executing PROC_INIT pass (extract init attributes).
+
+5.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_ni in `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+Found async reset \rst_ni in `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+
+5.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~50 debug messages>
+
+5.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:52$proc$762'.
+     1/1: $1$mem2reg_rd$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:52$53_DATA[31:0]$764
+Creating decoders for process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:51$proc$759'.
+     1/1: $1$mem2reg_rd$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:51$52_DATA[31:0]$761
+Creating decoders for process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:335$proc$521'.
+     1/1: $1$mem2reg_rd$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:340$59_DATA[31:0]$531
+Creating decoders for process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+     1/18: $0\response_wait[2:0]
+     2/18: $0\request_wait[2:0]
+     3/18: $0\age[5:0]
+     4/18: $0\held_payload[69:0]
+     5/18: $0\was_held[0:0]
+     6/18: $0\exp_rd[4:0]
+     7/18: $0\exp_word[31:0]
+     8/18: $0\exp_value[31:0]
+     9/18: $0\exp_next[31:0]
+    10/18: $0\exp_pc[31:0]
+    11/18: $0\exp_trap[0:0]
+    12/18: $0\exp_branch[0:0]
+    13/18: $0\exp_valid[0:0]
+    14/18: $0\previous_valid[0:0]
+    15/18: $0\previous_state[2:0]
+    16/18: $0\data_sent[0:0]
+    17/18: $0\instruction_owner[0:0]
+    18/18: $0\owner[0:0]
+Creating decoders for process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:300$proc$467'.
+     1/1: $1\legal_edge[0:0]
+Creating decoders for process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:268$proc$400'.
+     1/5: $1\ref_condition[0:0]
+     2/5: $2\ref_result[31:0]
+     3/5: $1\ref_result[31:0]
+     4/5: $1$mem2reg_rd$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:271$58_DATA[31:0]$408
+     5/5: $1$mem2reg_rd$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:269$57_DATA[31:0]$405
+Creating decoders for process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+     1/382: $0\retire_o[367:0] [367]
+     2/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:250$51.event_data[367:0]$232 [173:142]
+     3/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:250$51.event_data[367:0]$232 [206]
+     4/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:250$51.event_data[367:0]$232 [238:207]
+     5/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:250$51.event_data[367:0]$232 [270:239]
+     6/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:250$51.event_data[367:0]$232 [302:271]
+     7/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:250$51.event_data[367:0]$232 [366:303]
+     8/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:250$51.event_data[367:0]$232 [367]
+     9/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:250$51.event_data[367:0]$232 [141:0]
+    10/382: $5$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$56_DATA[31:0]$398
+    11/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[103:0]$390 [31:0]
+    12/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[103:0]$390 [63:32]
+    13/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[103:0]$390 [67:64]
+    14/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[103:0]$390 [71:68]
+    15/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[103:0]$390 [103:72]
+    16/382: $0\retire_o[367:0] [366:0]
+    17/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[367:0]$376 [103:0]
+    18/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[367:0]$376 [140:136]
+    19/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[367:0]$376 [141]
+    20/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[367:0]$376 [238:207]
+    21/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[367:0]$376 [302:271]
+    22/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[367:0]$376 [366:303]
+    23/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[367:0]$376 [367]
+    24/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[367:0]$376 [206:142]
+    25/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[367:0]$376 [270:239]
+    26/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.event_data[367:0]$371 [173:142]
+    27/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.event_data[367:0]$371 [205:174]
+    28/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.event_data[367:0]$371 [206]
+    29/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.event_data[367:0]$371 [238:207]
+    30/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.event_data[367:0]$371 [270:239]
+    31/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.event_data[367:0]$371 [302:271]
+    32/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.event_data[367:0]$371 [366:303]
+    33/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:250$51.event_data[367:0]$232 [205:174]
+    34/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.value[31:0]$370
+    35/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.cause[31:0]$369
+    36/382: $4$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$56_DATA[31:0]$378
+    37/382: $4$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$56_ADDR[4:0]$377
+    38/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.event_data[367:0]$371 [367]
+    39/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.value[31:0]$375
+    40/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.rd[4:0]$374
+    41/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.write_rd[0:0]$373
+    42/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.next_pc[31:0]$372
+    43/382: $3$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$56_DATA[31:0]$368
+    44/382: $3$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$56_ADDR[4:0]$367
+    45/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[367:0]$366
+    46/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.value[31:0]$365
+    47/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.rd[4:0]$364
+    48/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.write_rd[0:0]$363
+    49/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.next_pc[31:0]$362
+    50/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.event_data[367:0]$361
+    51/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.value[31:0]$360
+    52/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.cause[31:0]$359
+    53/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[367:0]$376 [135:104]
+    54/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.event_data[367:0]$299 [173:142]
+    55/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.event_data[367:0]$299 [206]
+    56/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.event_data[367:0]$299 [238:207]
+    57/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.event_data[367:0]$299 [270:239]
+    58/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.event_data[367:0]$299 [302:271]
+    59/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.event_data[367:0]$299 [366:303]
+    60/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.event_data[367:0]$299 [367]
+    61/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.event_data[367:0]$299 [141:0]
+    62/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.event_data[367:0]$297 [141:0]
+    63/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.event_data[367:0]$297 [205:174]
+    64/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.event_data[367:0]$297 [206]
+    65/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.event_data[367:0]$297 [238:207]
+    66/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.event_data[367:0]$297 [270:239]
+    67/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.event_data[367:0]$297 [302:271]
+    68/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.event_data[367:0]$297 [366:303]
+    69/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:236$46.event_data[367:0]$295 [367]
+    70/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.event_data[367:0]$294 [367]
+    71/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:236$46.event_data[367:0]$295 [173:142]
+    72/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:236$46.event_data[367:0]$295 [205:174]
+    73/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:236$46.event_data[367:0]$295 [206]
+    74/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:236$46.event_data[367:0]$295 [238:207]
+    75/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:236$46.event_data[367:0]$295 [270:239]
+    76/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:236$46.event_data[367:0]$295 [302:271]
+    77/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.event_data[367:0]$294 [366:303]
+    78/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.event_data[367:0]$279 [366:303]
+    79/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.event_data[367:0]$294 [103:0]
+    80/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.event_data[367:0]$294 [140:136]
+    81/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.event_data[367:0]$294 [206:142]
+    82/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.event_data[367:0]$294 [238:207]
+    83/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.event_data[367:0]$294 [270:239]
+    84/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.event_data[367:0]$294 [135:104]
+    85/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.event_data[367:0]$294 [141]
+    86/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.event_data[367:0]$279 [302:271]
+    87/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.event_data[367:0]$352 [173:142]
+    88/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.event_data[367:0]$352 [205:174]
+    89/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.event_data[367:0]$352 [206]
+    90/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.event_data[367:0]$352 [238:207]
+    91/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.event_data[367:0]$352 [270:239]
+    92/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.event_data[367:0]$352 [302:271]
+    93/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.event_data[367:0]$352 [366:303]
+    94/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:236$46.event_data[367:0]$295 [141:0]
+    95/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.value[31:0]$351
+    96/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.cause[31:0]$350
+    97/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.event_data[367:0]$279 [238:207]
+    98/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.event_data[367:0]$346 [135:104]
+    99/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.event_data[367:0]$346 [141]
+   100/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.event_data[367:0]$346 [238:207]
+   101/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.event_data[367:0]$346 [302:271]
+   102/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.event_data[367:0]$346 [366:303]
+   103/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.event_data[367:0]$346 [367]
+   104/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.event_data[367:0]$346 [206:142]
+   105/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.event_data[367:0]$346 [270:239]
+   106/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.event_data[367:0]$346 [103:0]
+   107/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.event_data[367:0]$344 [173:142]
+   108/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.event_data[367:0]$344 [205:174]
+   109/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.event_data[367:0]$344 [206]
+   110/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.event_data[367:0]$344 [238:207]
+   111/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.event_data[367:0]$344 [270:239]
+   112/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.event_data[367:0]$344 [302:271]
+   113/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.event_data[367:0]$344 [366:303]
+   114/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.event_data[367:0]$352 [141:0]
+   115/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.value[31:0]$343
+   116/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.event_data[367:0]$344 [367]
+   117/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.next_pc[31:0]$345
+   118/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.event_data[367:0]$279 [206:142]
+   119/382: $6$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$55_DATA[31:0]$339
+   120/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.event_data[367:0]$346 [140:136]
+   121/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.event_data[367:0]$324 [135:104]
+   122/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.event_data[367:0]$324 [141]
+   123/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.event_data[367:0]$324 [238:207]
+   124/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.event_data[367:0]$324 [302:271]
+   125/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.event_data[367:0]$324 [366:303]
+   126/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.event_data[367:0]$324 [367]
+   127/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.event_data[367:0]$324 [206:142]
+   128/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.event_data[367:0]$324 [270:239]
+   129/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.event_data[367:0]$324 [103:0]
+   130/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.event_data[367:0]$320 [173:142]
+   131/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.event_data[367:0]$320 [205:174]
+   132/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.event_data[367:0]$320 [206]
+   133/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.event_data[367:0]$320 [238:207]
+   134/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.event_data[367:0]$320 [270:239]
+   135/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.event_data[367:0]$320 [302:271]
+   136/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.event_data[367:0]$320 [366:303]
+   137/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.event_data[367:0]$344 [141:0]
+   138/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.value[31:0]$319
+   139/382: $5$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$55_DATA[31:0]$326
+   140/382: $5$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$55_ADDR[4:0]$325
+   141/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.event_data[367:0]$320 [367]
+   142/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.value[31:0]$323
+   143/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.rd[4:0]$322
+   144/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.next_pc[31:0]$321
+   145/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.event_data[367:0]$279 [141]
+   146/382: $6$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$55_ADDR[4:0]$338
+   147/382: $5$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$54_DATA[31:0]$316
+   148/382: $4$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$54_DATA[31:0]$301
+   149/382: $4$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$54_ADDR[4:0]$300
+   150/382: $5\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.event_data[367:0]$324 [140:136]
+   151/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.event_data[367:0]$279 [367]
+   152/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.event_data[367:0]$352 [367]
+   153/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.event_data[367:0]$299 [205:174]
+   154/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.event_data[367:0]$371 [141:0]
+   155/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.event_data[367:0]$279 [103:0]
+   156/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.event_data[367:0]$279 [135:104]
+   157/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.event_data[367:0]$279 [140:136]
+   158/382: $5$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$54_ADDR[4:0]$315
+   159/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.value[31:0]$278
+   160/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.rd[4:0]$277
+   161/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.next_pc[31:0]$276
+   162/382: $4$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$55_DATA[31:0]$303
+   163/382: $4$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$55_ADDR[4:0]$302
+   164/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.event_data[367:0]$297 [367]
+   165/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.value[31:0]$298
+   166/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:236$46.event_data[367:0]$295 [366:303]
+   167/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.value[31:0]$296
+   168/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.event_data[367:0]$294 [302:271]
+   169/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.event_data[367:0]$279 [270:239]
+   170/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.next_pc[31:0]$293
+   171/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.event_data[367:0]$292
+   172/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.value[31:0]$291
+   173/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.cause[31:0]$290
+   174/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.event_data[367:0]$289
+   175/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.next_pc[31:0]$288
+   176/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.event_data[367:0]$287
+   177/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.value[31:0]$286
+   178/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.event_data[367:0]$285
+   179/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.value[31:0]$284
+   180/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.rd[4:0]$283
+   181/382: $4\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.next_pc[31:0]$282
+   182/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.event_data[367:0]$281
+   183/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.value[31:0]$280
+   184/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.event_data[367:0]$247 [367]
+   185/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.event_data[367:0]$247 [173:142]
+   186/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.event_data[367:0]$247 [205:174]
+   187/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.event_data[367:0]$247 [206]
+   188/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.event_data[367:0]$247 [238:207]
+   189/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.event_data[367:0]$247 [270:239]
+   190/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.event_data[367:0]$247 [302:271]
+   191/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.event_data[367:0]$247 [366:303]
+   192/382: $5\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.event_data[367:0]$320 [141:0]
+   193/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.value[31:0]$246
+   194/382: $3$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$55_DATA[31:0]$275
+   195/382: $3$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$55_ADDR[4:0]$274
+   196/382: $3$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$54_DATA[31:0]$273
+   197/382: $3$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$54_ADDR[4:0]$272
+   198/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.event_data[367:0]$271
+   199/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.value[31:0]$270
+   200/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.event_data[367:0]$269
+   201/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.value[31:0]$268
+   202/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:236$46.event_data[367:0]$267
+   203/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.event_data[367:0]$266
+   204/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.next_pc[31:0]$265
+   205/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.event_data[367:0]$264
+   206/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.value[31:0]$263
+   207/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.cause[31:0]$262
+   208/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.event_data[367:0]$261
+   209/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.next_pc[31:0]$260
+   210/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.event_data[367:0]$259
+   211/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.value[31:0]$258
+   212/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.event_data[367:0]$257
+   213/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.value[31:0]$256
+   214/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.rd[4:0]$255
+   215/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.next_pc[31:0]$254
+   216/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.event_data[367:0]$253
+   217/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.value[31:0]$252
+   218/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.event_data[367:0]$251
+   219/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.value[31:0]$250
+   220/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.rd[4:0]$249
+   221/382: $3\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.next_pc[31:0]$248
+   222/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.event_data[367:0]$245 [367]
+   223/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.event_data[367:0]$245 [173:142]
+   224/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.event_data[367:0]$245 [205:174]
+   225/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.event_data[367:0]$245 [206]
+   226/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.event_data[367:0]$245 [238:207]
+   227/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.event_data[367:0]$245 [270:239]
+   228/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.event_data[367:0]$245 [302:271]
+   229/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.event_data[367:0]$245 [366:303]
+   230/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.event_data[367:0]$297 [173:142]
+   231/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.value[31:0]$244
+   232/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.event_data[367:0]$243
+   233/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.value[31:0]$242
+   234/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.event_data[367:0]$241 [367]
+   235/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.event_data[367:0]$241 [173:142]
+   236/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.event_data[367:0]$241 [205:174]
+   237/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.event_data[367:0]$241 [206]
+   238/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.event_data[367:0]$241 [238:207]
+   239/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.event_data[367:0]$241 [270:239]
+   240/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.event_data[367:0]$241 [302:271]
+   241/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.event_data[367:0]$241 [366:303]
+   242/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.event_data[367:0]$247 [141:0]
+   243/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.value[31:0]$240
+   244/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.event_data[367:0]$195
+   245/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.value[31:0]$194
+   246/382: $2$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$56_DATA[31:0]$238
+   247/382: $2$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$56_ADDR[4:0]$237
+   248/382: $2$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$55_DATA[31:0]$236
+   249/382: $2$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$55_ADDR[4:0]$235
+   250/382: $2$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$54_DATA[31:0]$234
+   251/382: $2$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$54_ADDR[4:0]$233
+   252/382: $5$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$56_ADDR[4:0]$397
+   253/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[367:0]$231
+   254/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.value[31:0]$230
+   255/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.rd[4:0]$229
+   256/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.write_rd[0:0]$228
+   257/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.next_pc[31:0]$227
+   258/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.event_data[367:0]$226
+   259/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.value[31:0]$225
+   260/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.cause[31:0]$224
+   261/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.event_data[367:0]$223
+   262/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.value[31:0]$222
+   263/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.event_data[367:0]$221
+   264/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.value[31:0]$220
+   265/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:236$46.event_data[367:0]$219
+   266/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.event_data[367:0]$218
+   267/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.next_pc[31:0]$217
+   268/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.event_data[367:0]$216
+   269/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.value[31:0]$215
+   270/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.cause[31:0]$214
+   271/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.event_data[367:0]$213
+   272/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.next_pc[31:0]$212
+   273/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.event_data[367:0]$211
+   274/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.value[31:0]$210
+   275/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.event_data[367:0]$209
+   276/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.value[31:0]$208
+   277/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.rd[4:0]$207
+   278/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.next_pc[31:0]$206
+   279/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.event_data[367:0]$205
+   280/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.value[31:0]$204
+   281/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.event_data[367:0]$203
+   282/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.value[31:0]$202
+   283/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.rd[4:0]$201
+   284/382: $2\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.next_pc[31:0]$200
+   285/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.event_data[367:0]$199
+   286/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.value[31:0]$198
+   287/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.event_data[367:0]$197
+   288/382: $2\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.value[31:0]$196
+   289/382: $1$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$56_DATA[31:0]$191
+   290/382: $1$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$56_ADDR[4:0]$190
+   291/382: $1$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$55_DATA[31:0]$189
+   292/382: $1$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$55_ADDR[4:0]$188
+   293/382: $1$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$54_DATA[31:0]$187
+   294/382: $1$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$54_ADDR[4:0]$186
+   295/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:250$51.event_data[367:0]$185
+   296/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data[367:0]$184
+   297/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.value[31:0]$183
+   298/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.rd[4:0]$182
+   299/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.write_rd[0:0]$181
+   300/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.next_pc[31:0]$180
+   301/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.event_data[367:0]$179
+   302/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.value[31:0]$178
+   303/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.cause[31:0]$177
+   304/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.event_data[367:0]$176
+   305/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.value[31:0]$175
+   306/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.event_data[367:0]$174
+   307/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.value[31:0]$173
+   308/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:236$46.event_data[367:0]$172
+   309/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.event_data[367:0]$171
+   310/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.next_pc[31:0]$170
+   311/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.event_data[367:0]$169
+   312/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.value[31:0]$168
+   313/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.cause[31:0]$167
+   314/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.event_data[367:0]$166
+   315/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.next_pc[31:0]$165
+   316/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.event_data[367:0]$164
+   317/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.value[31:0]$163
+   318/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.event_data[367:0]$162
+   319/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.value[31:0]$161
+   320/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.rd[4:0]$160
+   321/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.next_pc[31:0]$159
+   322/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.event_data[367:0]$158
+   323/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.value[31:0]$157
+   324/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.event_data[367:0]$156
+   325/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.value[31:0]$155
+   326/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.rd[4:0]$154
+   327/382: $1\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.next_pc[31:0]$153
+   328/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.event_data[367:0]$152
+   329/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.value[31:0]$151
+   330/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.event_data[367:0]$150
+   331/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.value[31:0]$149
+   332/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.event_data[367:0]$148
+   333/382: $1\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.value[31:0]$147
+   334/382: $4\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.event_data[367:0]$245 [141:0]
+   335/382: $1$fordecl_block$32.r[31:0]$146
+   336/382: $0\gpr_q[31][31:0]
+   337/382: $0\gpr_q[30][31:0]
+   338/382: $0\gpr_q[29][31:0]
+   339/382: $0\gpr_q[28][31:0]
+   340/382: $0\gpr_q[27][31:0]
+   341/382: $0\gpr_q[26][31:0]
+   342/382: $0\gpr_q[25][31:0]
+   343/382: $0\gpr_q[24][31:0]
+   344/382: $0\gpr_q[23][31:0]
+   345/382: $0\gpr_q[22][31:0]
+   346/382: $0\gpr_q[21][31:0]
+   347/382: $0\gpr_q[20][31:0]
+   348/382: $0\gpr_q[19][31:0]
+   349/382: $0\gpr_q[18][31:0]
+   350/382: $0\gpr_q[17][31:0]
+   351/382: $0\gpr_q[16][31:0]
+   352/382: $0\gpr_q[15][31:0]
+   353/382: $0\gpr_q[14][31:0]
+   354/382: $0\gpr_q[13][31:0]
+   355/382: $0\gpr_q[12][31:0]
+   356/382: $0\gpr_q[11][31:0]
+   357/382: $0\gpr_q[10][31:0]
+   358/382: $0\gpr_q[9][31:0]
+   359/382: $0\gpr_q[8][31:0]
+   360/382: $0\gpr_q[7][31:0]
+   361/382: $0\gpr_q[6][31:0]
+   362/382: $0\gpr_q[5][31:0]
+   363/382: $0\gpr_q[4][31:0]
+   364/382: $0\gpr_q[3][31:0]
+   365/382: $0\gpr_q[2][31:0]
+   366/382: $0\gpr_q[1][31:0]
+   367/382: $0\gpr_q[0][31:0]
+   368/382: $0\mem_rd_q[4:0]
+   369/382: $0\mem_funct3_q[2:0]
+   370/382: $0\mem_mask_q[3:0]
+   371/382: $0\mem_wdata_q[31:0]
+   372/382: $0\mem_addr_q[31:0]
+   373/382: $0\mem_write_q[0:0]
+   374/382: $0\insn_q[31:0]
+   375/382: $0\pc_q[31:0]
+   376/382: $0\state_q[2:0]
+   377/382: $3\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.event_data[367:0]$241 [141:0]
+   378/382: $0\instret_o[63:0]
+   379/382: $0\cycle_o[63:0]
+   380/382: $0\trap_value_o[31:0]
+   381/382: $0\trap_cause_o[31:0]
+   382/382: $0\trap_pc_o[31:0]
+Creating decoders for process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:110$proc$79'.
+Creating decoders for process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:75$proc$68'.
+     1/4: $1\load_result[31:0]
+     2/4: $1\access_mask[3:0]
+     3/4: $1\access_misaligned[0:0]
+     4/4: $1\branch_taken[0:0]
+Creating decoders for process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:55$proc$64'.
+     1/3: $1\alu_rhs[31:0]
+     2/3: $1\alu_op[3:0]
+     3/3: $1\alu_lhs[31:0]
+Creating decoders for process `\rv32i_decode.$cores/cpu01/verification/backlog3/rv32i_decode-formal.sv:9$proc$12'.
+     1/16: $2\dec_o[59:50] [8:5]
+     2/16: $11\dec_o[59:55] [4]
+     3/16: $10\dec_o[59:55] [4]
+     4/16: $10\dec_o[59:55] [3:0]
+     5/16: $2\dec_o[59:50] [9]
+     6/16: $9\dec_o[59:59]
+     7/16: $2\dec_o[59:50] [0]
+     8/16: $7\dec_o[59:59]
+     9/16: $11\dec_o[59:55] [3:0]
+    10/16: $6\dec_o[54:51]
+    11/16: $4\dec_o[59:59]
+    12/16: $3\dec_o[59:59]
+    13/16: $2\dec_o[59:50] [4:1]
+    14/16: $5\dec_o[59:59]
+    15/16: $8\dec_o[54:51]
+    16/16: $1\dec_o[31:0]
+Creating decoders for process `\rv32i_alu.$cores/cpu01/verification/backlog3/rv32i_alu-formal.sv:9$proc$1'.
+     1/1: $1\result_o[31:0]
+
+5.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\cpu01_core.$mem2reg_rd$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:52$53_DATA' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:52$proc$762'.
+No latch inferred for signal `\cpu01_core.$mem2reg_rd$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:51$52_DATA' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:51$proc$759'.
+No latch inferred for signal `\cpu01_core.\proof_bad' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:335$proc$521'.
+No latch inferred for signal `\cpu01_core.\proof_witness' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:335$proc$521'.
+No latch inferred for signal `\cpu01_core.\legal_edge' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:300$proc$467'.
+No latch inferred for signal `\cpu01_core.\ref_a' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:268$proc$400'.
+No latch inferred for signal `\cpu01_core.\ref_b' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:268$proc$400'.
+No latch inferred for signal `\cpu01_core.\ref_result' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:268$proc$400'.
+No latch inferred for signal `\cpu01_core.\ref_delta' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:268$proc$400'.
+No latch inferred for signal `\cpu01_core.\ref_target' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:268$proc$400'.
+No latch inferred for signal `\cpu01_core.\ref_alu' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:268$proc$400'.
+No latch inferred for signal `\cpu01_core.\ref_branch' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:268$proc$400'.
+No latch inferred for signal `\cpu01_core.\ref_condition' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:268$proc$400'.
+No latch inferred for signal `\cpu01_core.\ref_trap' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:268$proc$400'.
+No latch inferred for signal `\cpu01_core.\mem_req_valid_o' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:110$proc$79'.
+No latch inferred for signal `\cpu01_core.\mem_req_addr_o' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:110$proc$79'.
+No latch inferred for signal `\cpu01_core.\mem_req_write_o' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:110$proc$79'.
+No latch inferred for signal `\cpu01_core.\mem_req_wdata_o' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:110$proc$79'.
+No latch inferred for signal `\cpu01_core.\mem_req_wstrb_o' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:110$proc$79'.
+No latch inferred for signal `\cpu01_core.\mem_req_instr_o' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:110$proc$79'.
+No latch inferred for signal `\cpu01_core.\mem_rsp_ready_o' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:110$proc$79'.
+No latch inferred for signal `\cpu01_core.\halted_o' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:110$proc$79'.
+No latch inferred for signal `\cpu01_core.\branch_taken' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:75$proc$68'.
+No latch inferred for signal `\cpu01_core.\shifted_load' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:75$proc$68'.
+No latch inferred for signal `\cpu01_core.\load_result' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:75$proc$68'.
+No latch inferred for signal `\cpu01_core.\access_mask' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:75$proc$68'.
+No latch inferred for signal `\cpu01_core.\access_misaligned' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:75$proc$68'.
+No latch inferred for signal `\cpu01_core.\alu_lhs' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:55$proc$64'.
+No latch inferred for signal `\cpu01_core.\alu_rhs' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:55$proc$64'.
+No latch inferred for signal `\cpu01_core.\alu_op' from process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:55$proc$64'.
+No latch inferred for signal `\rv32i_decode.\dec_o' from process `\rv32i_decode.$cores/cpu01/verification/backlog3/rv32i_decode-formal.sv:9$proc$12'.
+No latch inferred for signal `\rv32i_alu.\result_o' from process `\rv32i_alu.$cores/cpu01/verification/backlog3/rv32i_alu-formal.sv:9$proc$1'.
+
+5.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\cpu01_core.\exp_valid' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8056' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\exp_branch' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8061' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\exp_trap' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8066' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\exp_pc' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8071' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\exp_next' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8076' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\exp_value' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8081' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\exp_word' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8086' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\exp_rd' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8091' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\owner' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8096' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\instruction_owner' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8101' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\data_sent' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8106' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\was_held' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8111' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\held_payload' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8116' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\age' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8121' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\previous_state' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8126' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\previous_valid' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8131' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\request_wait' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8136' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\response_wait' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+  created $adff cell `$procdff$8141' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\trap_pc_o' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8146' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\trap_cause_o' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8151' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\trap_value_o' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8156' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\cycle_o' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8161' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\instret_o' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8166' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\retire_o' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8171' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\state_q' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8176' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\pc_q' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8181' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\insn_q' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8186' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\mem_write_q' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8191' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\mem_addr_q' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8196' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\mem_wdata_q' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8201' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\mem_mask_q' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8206' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\mem_funct3_q' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8211' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\mem_rd_q' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8216' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.$fordecl_block$32.r' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8221' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.value' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8226' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:199$36.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8231' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.value' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8236' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:203$37.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8241' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.value' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8246' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:207$38.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8251' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.next_pc' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8256' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.rd' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8261' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.value' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8266' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:210$39.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8271' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.value' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8276' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:212$40.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8281' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.next_pc' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8286' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.rd' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8291' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.value' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8296' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:213$41.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8301' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.value' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8306' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:217$42.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8311' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.next_pc' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8316' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:218$43.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8321' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.cause' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8326' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.value' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8331' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$44.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8336' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.next_pc' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8341' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:235$45.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8346' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:236$46.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8351' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.value' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8356' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:237$47.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8361' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.value' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8366' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:238$48.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8371' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.cause' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8376' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.value' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8381' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$49.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8386' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.next_pc' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8391' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.write_rd' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8396' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.rd' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8401' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.value' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8406' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\finish_instruction$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:246$50.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8411' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\take_trap$func$cores/cpu01/verification/backlog3/bad-branch-formal.sv:250$51.event_data' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8416' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[0]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8421' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[1]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8426' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[2]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8431' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[3]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8436' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[4]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8441' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[5]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8446' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[6]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8451' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[7]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8456' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[8]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8461' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[9]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8466' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[10]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8471' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[11]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8476' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[12]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8481' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[13]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8486' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[14]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8491' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[15]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8496' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[16]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8501' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[17]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8506' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[18]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8511' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[19]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8516' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[20]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8521' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[21]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8526' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[22]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8531' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[23]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8536' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[24]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8541' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[25]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8546' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[26]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8551' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[27]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8556' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[28]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8561' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[29]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8566' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[30]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8571' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.\gpr_q[31]' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8576' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$54_ADDR' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8581' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$54_DATA' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8586' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$55_ADDR' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8591' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$55_DATA' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8596' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$56_ADDR' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8601' with positive edge clock and positive level reset.
+Creating register for signal `\cpu01_core.$mem2reg_wr$\gpr_q$cores/cpu01/verification/backlog3/bad-branch-formal.sv:148$56_DATA' using process `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+  created $adff cell `$procdff$8606' with positive edge clock and positive level reset.
+
+5.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:52$proc$762'.
+Removing empty process `cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:52$proc$762'.
+Found and cleaned up 1 empty switch in `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:51$proc$759'.
+Removing empty process `cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:51$proc$759'.
+Found and cleaned up 1 empty switch in `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:335$proc$521'.
+Removing empty process `cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:335$proc$521'.
+Found and cleaned up 8 empty switches in `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+Removing empty process `cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:312$proc$492'.
+Found and cleaned up 1 empty switch in `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:300$proc$467'.
+Removing empty process `cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:300$proc$467'.
+Found and cleaned up 5 empty switches in `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:268$proc$400'.
+Removing empty process `cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:268$proc$400'.
+Found and cleaned up 20 empty switches in `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+Removing empty process `cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:176$proc$98'.
+Removing empty process `cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:110$proc$79'.
+Found and cleaned up 3 empty switches in `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:75$proc$68'.
+Removing empty process `cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:75$proc$68'.
+Found and cleaned up 1 empty switch in `\cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:55$proc$64'.
+Removing empty process `cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:55$proc$64'.
+Found and cleaned up 8 empty switches in `\rv32i_decode.$cores/cpu01/verification/backlog3/rv32i_decode-formal.sv:9$proc$12'.
+Removing empty process `rv32i_decode.$cores/cpu01/verification/backlog3/rv32i_decode-formal.sv:9$proc$12'.
+Found and cleaned up 1 empty switch in `\rv32i_alu.$cores/cpu01/verification/backlog3/rv32i_alu-formal.sv:9$proc$1'.
+Removing empty process `rv32i_alu.$cores/cpu01/verification/backlog3/rv32i_alu-formal.sv:9$proc$1'.
+Cleaned up 50 empty switches.
+
+5.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu01_core.
+<suppressed ~383 debug messages>
+Optimizing module rv32i_decode.
+<suppressed ~13 debug messages>
+Optimizing module rv32i_alu.
+<suppressed ~1 debug messages>
+
+5.3. Executing CHECK pass (checking for obvious problems).
+Checking module cpu01_core...
+Checking module rv32i_decode...
+Checking module rv32i_alu...
+Found and reported 0 problems.
+
+5.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module rv32i_decode.
+Deleting now unused module rv32i_alu.
+<suppressed ~2 debug messages>
+
+5.5. Executing FUTURE pass.
+
+5.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu01_core.
+
+5.7. Executing CHECK pass (checking for obvious problems).
+Checking module cpu01_core...
+Found and reported 0 problems.
+
+5.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu01_core..
+Removed 1656 unused cells and 2777 unused wires.
+<suppressed ~1696 debug messages>
+
+5.9. Executing OPT pass (performing simple optimizations).
+
+5.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu01_core.
+
+5.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu01_core'.
+Computing hashes of 1931 cells of `\cpu01_core'.
+Finding duplicate cells in `\cpu01_core'.
+Computing hashes of 1243 cells of `\cpu01_core'.
+Finding duplicate cells in `\cpu01_core'.
+Computing hashes of 1134 cells of `\cpu01_core'.
+Finding duplicate cells in `\cpu01_core'.
+Computing hashes of 1133 cells of `\cpu01_core'.
+Finding duplicate cells in `\cpu01_core'.
+<suppressed ~2394 debug messages>
+Removed a total of 798 cells.
+
+5.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu01_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\decoder.$procmux$8026.
+    dead port 2/2 on $mux $flatten\decoder.$procmux$8012.
+    dead port 2/2 on $mux $flatten\decoder.$procmux$7996.
+    dead port 2/2 on $mux $flatten\decoder.$procmux$7984.
+    dead port 2/2 on $mux $flatten\decoder.$procmux$7973.
+    dead port 2/2 on $mux $flatten\decoder.$procmux$7958.
+    dead port 1/2 on $mux $flatten\decoder.$procmux$7956.
+    dead port 2/2 on $mux $flatten\decoder.$procmux$7949.
+    dead port 2/2 on $mux $procmux$1146.
+    dead port 2/2 on $mux $procmux$1144.
+    dead port 1/2 on $mux $procmux$1142.
+    dead port 2/2 on $mux $procmux$1136.
+    dead port 2/2 on $mux $procmux$1134.
+    dead port 1/2 on $mux $procmux$1132.
+    dead port 2/2 on $mux $procmux$1126.
+    dead port 2/2 on $mux $procmux$1124.
+    dead port 1/2 on $mux $procmux$1122.
+    dead port 2/2 on $mux $procmux$1116.
+    dead port 2/2 on $mux $procmux$1114.
+    dead port 1/2 on $mux $procmux$1112.
+    dead port 2/2 on $mux $procmux$1106.
+    dead port 2/2 on $mux $procmux$1104.
+    dead port 1/2 on $mux $procmux$1102.
+    dead port 2/2 on $mux $flatten\decoder.$procmux$7901.
+    dead port 2/2 on $mux $flatten\decoder.$procmux$7895.
+    dead port 2/2 on $mux $flatten\decoder.$procmux$7889.
+    dead port 1/2 on $mux $flatten\decoder.$procmux$7887.
+    dead port 32/33 on $pmux $procmux$950.
+    dead port 32/33 on $pmux $procmux$917.
+    dead port 2/2 on $mux $procmux$906.
+    dead port 32/33 on $pmux $procmux$798.
+    dead port 32/33 on $pmux $procmux$765.
+Removed 32 multiplexer ports.
+<suppressed ~717 debug messages>
+
+5.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu01_core.
+    New ctrl vector for $pmux cell $procmux$7858: $auto$opt_reduce.cc:137:opt_pmux$8610
+    New ctrl vector for $pmux cell $procmux$7863: { $auto$opt_reduce.cc:137:opt_pmux$8612 $procmux$5072_CMP [1] }
+    New ctrl vector for $pmux cell $procmux$7686: { $auto$opt_reduce.cc:137:opt_pmux$8614 $procmux$7604_CMP $procmux$5743_CTRL }
+    New ctrl vector for $pmux cell $procmux$7704: { $auto$opt_reduce.cc:137:opt_pmux$8616 $procmux$5036_CMP $procmux$5076_CMP $procmux$7585_CMP $procmux$7661_CMP }
+    New ctrl vector for $pmux cell $flatten\decoder.$procmux$8033: { $flatten\decoder.$procmux$8034_CMP $flatten\decoder.$procmux$8035_CMP $flatten\decoder.$procmux$8036_CMP $auto$opt_reduce.cc:137:opt_pmux$8618 }
+    New ctrl vector for $pmux cell $procmux$7715: { $procmux$7716_CMP $procmux$7717_CMP $auto$opt_reduce.cc:137:opt_pmux$8620 $procmux$7722_CTRL $procmux$7604_CMP $procmux$5743_CTRL }
+    New ctrl vector for $pmux cell $flatten\decoder.$procmux$7940: { $procmux$7853_CMP $procmux$7855_CMP $auto$opt_reduce.cc:137:opt_pmux$8622 }
+    New ctrl vector for $pmux cell $procmux$1149: { $auto$opt_reduce.cc:137:opt_pmux$8624 $procmux$5036_CMP $procmux$5076_CMP $procmux$7585_CMP $procmux$7661_CMP }
+    New ctrl vector for $pmux cell $flatten\decoder.$procmux$7904: { $flatten\decoder.$procmux$7959_CMP $auto$opt_reduce.cc:137:opt_pmux$8628 $flatten\decoder.$procmux$8027_CMP $flatten\decoder.$procmux$8003_CMP $flatten\decoder.$procmux$8034_CMP $flatten\decoder.$procmux$7985_CMP $flatten\decoder.$procmux$8035_CMP $auto$opt_reduce.cc:137:opt_pmux$8626 }
+    New ctrl vector for $pmux cell $procmux$7850: { $procmux$7851_CMP $auto$opt_reduce.cc:137:opt_pmux$8630 $procmux$7853_CMP $procmux$7855_CMP $procmux$7856_CMP }
+    New ctrl vector for $pmux cell $procmux$984: { $auto$opt_reduce.cc:137:opt_pmux$8632 $procmux$5036_CMP $procmux$5076_CMP $procmux$7585_CMP $procmux$7661_CMP }
+    New ctrl vector for $pmux cell $procmux$7748: { $auto$opt_reduce.cc:137:opt_pmux$8634 $procmux$5036_CMP $procmux$5076_CMP $procmux$7585_CMP $procmux$7661_CMP }
+    New ctrl vector for $pmux cell $procmux$7759: { $procmux$7716_CMP $procmux$7717_CMP $auto$opt_reduce.cc:137:opt_pmux$8636 $procmux$7722_CTRL $procmux$7604_CMP $procmux$5743_CTRL }
+    New ctrl vector for $pmux cell $procmux$7792: { $auto$opt_reduce.cc:137:opt_pmux$8638 $procmux$5036_CMP $procmux$5076_CMP $procmux$7585_CMP $procmux$7661_CMP }
+    New ctrl vector for $pmux cell $procmux$7599: { $auto$opt_reduce.cc:137:opt_pmux$8640 $procmux$7604_CMP $procmux$5743_CTRL }
+    New ctrl vector for $pmux cell $procmux$7805: { $auto$opt_reduce.cc:137:opt_pmux$8642 $procmux$7722_CTRL $procmux$7604_CMP $procmux$5743_CTRL }
+    New ctrl vector for $pmux cell $procmux$7630: { $auto$opt_reduce.cc:137:opt_pmux$8644 $procmux$7722_CTRL $procmux$7604_CMP $procmux$5743_CTRL }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$8609: { $procmux$7604_CMP $procmux$7477_CMP $procmux$5072_CMP [2:1] $procmux$5059_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$8611: { $procmux$7604_CMP $procmux$7477_CMP $procmux$5072_CMP [2] $procmux$5059_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$8613: { $procmux$7600_CMP $procmux$5072_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$8619: { $procmux$7600_CMP $procmux$5072_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$8635: { $procmux$7600_CMP $procmux$5072_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$8639: { $procmux$7600_CMP $procmux$5072_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$8641: { $procmux$7600_CMP $procmux$5072_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$8643: { $procmux$7600_CMP $procmux$5072_CMP }
+  Optimizing cells in module \cpu01_core.
+Performed a total of 25 changes.
+
+5.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu01_core'.
+Computing hashes of 1123 cells of `\cpu01_core'.
+Finding duplicate cells in `\cpu01_core'.
+Computing hashes of 1108 cells of `\cpu01_core'.
+Finding duplicate cells in `\cpu01_core'.
+Computing hashes of 1105 cells of `\cpu01_core'.
+Finding duplicate cells in `\cpu01_core'.
+<suppressed ~54 debug messages>
+Removed a total of 18 cells.
+
+5.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu01_core..
+Removed 1 unused cells and 695 unused wires.
+<suppressed ~2 debug messages>
+
+5.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu01_core.
+
+5.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu01_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~691 debug messages>
+
+5.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu01_core.
+    New ctrl vector for $pmux cell $procmux$7792: { \mem_req_instr_o $auto$opt_reduce.cc:137:opt_pmux$8646 $cores/cpu01/verification/backlog3/bad-branch-formal.sv:304$eq$474_Y $auto$opt_reduce.cc:137:opt_pmux$8616 }
+  Optimizing cells in module \cpu01_core.
+Performed a total of 1 changes.
+
+5.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu01_core'.
+Computing hashes of 1105 cells of `\cpu01_core'.
+Finding duplicate cells in `\cpu01_core'.
+Removed a total of 0 cells.
+
+5.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu01_core..
+
+5.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu01_core.
+
+5.9.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.9.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu01_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~686 debug messages>
+
+5.9.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu01_core.
+Performed a total of 0 changes.
+
+5.9.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu01_core'.
+Computing hashes of 1105 cells of `\cpu01_core'.
+Finding duplicate cells in `\cpu01_core'.
+Removed a total of 0 cells.
+
+5.9.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu01_core..
+
+5.9.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu01_core.
+
+5.9.20. Finished fast OPT passes. (There is nothing left to do.)
+
+5.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 bits (of 32) from mux cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:73$ternary$67 ($mux).
+Removed top 3 bits (of 4) from port A of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:87$shl$75 ($shl).
+Removed top 2 bits (of 4) from port A of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:89$shl$76 ($shl).
+Removed top 63 bits (of 64) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:196$add$193 ($add).
+Removed top 30 bits (of 32) from mux cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$ternary$354 ($mux).
+Removed top 30 bits (of 32) from mux cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$ternary$379 ($mux).
+Removed top 63 bits (of 64) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:150$add$399 ($add).
+Removed top 2 bits (of 3) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:274$ne$423 ($ne).
+Removed top 30 bits (of 32) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:286$lt$450 ($lt).
+Removed top 29 bits (of 32) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:321$add$501 ($add).
+Removed top 31 bits (of 32) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:330$add$514 ($add).
+Removed top 26 bits (of 32) from port Y of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:330$add$514 ($add).
+Removed top 31 bits (of 32) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:331$add$517 ($add).
+Removed top 29 bits (of 32) from port Y of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:331$add$517 ($add).
+Removed top 2 bits (of 3) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:342$ge$567 ($ge).
+Removed top 30 bits (of 32) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:347$gt$604 ($gt).
+Removed top 30 bits (of 32) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:347$gt$605 ($gt).
+Removed top 27 bits (of 32) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:348$gt$609 ($gt).
+Removed top 31 bits (of 32) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:349$add$611 ($add).
+Removed top 28 bits (of 32) from port Y of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:349$add$611 ($add).
+Removed top 28 bits (of 32) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:349$gt$612 ($gt).
+Removed top 29 bits (of 32) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:350$gt$616 ($gt).
+Removed top 29 bits (of 32) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:351$add$620 ($add).
+Removed top 28 bits (of 32) from port Y of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:351$add$620 ($add).
+Removed top 28 bits (of 32) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:351$gt$621 ($gt).
+Removed top 28 bits (of 32) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:352$add$625 ($add).
+Removed top 27 bits (of 32) from port Y of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:352$add$625 ($add).
+Removed top 27 bits (of 32) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:352$gt$626 ($gt).
+Removed top 29 bits (of 32) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:358$add$663 ($add).
+Removed top 1 bits (of 3) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:379$eq$753 ($eq).
+Removed top 1 bits (of 3) from port B of cell cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:380$eq$756 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$848_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$849_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$850_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$851_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$852_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$853_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$854_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$855_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$856_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$857_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$858_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$859_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell cpu01_core.$procmux$860_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell cpu01_core.$procmux$861_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell cpu01_core.$procmux$862_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cpu01_core.$procmux$889_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cpu01_core.$procmux$890_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell cpu01_core.$procmux$891_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$934_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$935_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$936_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$937_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$938_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$939_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$940_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$941_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$942_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$943_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$944_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$945_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell cpu01_core.$procmux$946_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell cpu01_core.$procmux$947_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell cpu01_core.$procmux$948_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$967_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$968_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$969_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$970_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$971_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$972_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$973_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$974_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$975_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$976_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$977_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$978_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell cpu01_core.$procmux$979_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell cpu01_core.$procmux$980_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell cpu01_core.$procmux$981_CMP0 ($eq).
+Removed top 96 bits (of 367) from mux cell cpu01_core.$procmux$1153 ($mux).
+Removed top 96 bits (of 367) from mux cell cpu01_core.$procmux$1169 ($mux).
+Removed top 96 bits (of 367) from mux cell cpu01_core.$procmux$1173 ($mux).
+Removed top 2 bits (of 4) from port B of cell cpu01_core.$procmux$5059_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu01_core.$procmux$5059_CMP1 ($eq).
+Removed top 3 bits (of 4) from port B of cell cpu01_core.$procmux$5072_CMP1 ($eq).
+Removed top 2 bits (of 4) from port B of cell cpu01_core.$procmux$5072_CMP2 ($eq).
+Removed top 1 bits (of 3) from port B of cell cpu01_core.$procmux$5076_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$5702_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$5736_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$5792_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$5827_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$5885_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$5921_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$5981_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$6018_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$6080_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$6118_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$6182_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$6221_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$6287_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$6327_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$6395_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu01_core.$procmux$6436_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$6506_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$6548_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$6620_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$6663_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$6737_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$6781_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$6857_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu01_core.$procmux$6902_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell cpu01_core.$procmux$6980_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell cpu01_core.$procmux$7026_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell cpu01_core.$procmux$7106_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell cpu01_core.$procmux$7153_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell cpu01_core.$procmux$7235_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell cpu01_core.$procmux$7283_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu01_core.$procmux$7477_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu01_core.$procmux$7477_CMP1 ($eq).
+Removed top 2 bits (of 3) from port B of cell cpu01_core.$procmux$7585_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu01_core.$procmux$7604_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cpu01_core.$procmux$7626_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell cpu01_core.$procmux$7839_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu01_core.$procmux$7843_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell cpu01_core.$procmux$7855_CMP0 ($eq).
+Removed top 11 bits (of 32) from port B of cell cpu01_core.$flatten\decoder.$cores/cpu01/verification/backlog3/rv32i_decode-formal.sv:105$eq$31 ($eq).
+Removed top 25 bits (of 32) from port B of cell cpu01_core.$flatten\decoder.$cores/cpu01/verification/backlog3/rv32i_decode-formal.sv:104$eq$30 ($eq).
+Removed top 1 bits (of 7) from port B of cell cpu01_core.$flatten\decoder.$cores/cpu01/verification/backlog3/rv32i_decode-formal.sv:95$eq$22 ($eq).
+Removed top 1 bits (of 7) from port B of cell cpu01_core.$flatten\decoder.$cores/cpu01/verification/backlog3/rv32i_decode-formal.sv:77$ne$17 ($ne).
+Removed top 1 bits (of 7) from port B of cell cpu01_core.$flatten\decoder.$procmux$8038_CMP0 ($eq).
+Removed top 2 bits (of 7) from port B of cell cpu01_core.$flatten\decoder.$procmux$8037_CMP0 ($eq).
+Removed top 1 bits (of 32) from mux cell cpu01_core.$flatten\decoder.$procmux$8033 ($pmux).
+Removed top 1 bits (of 7) from port B of cell cpu01_core.$flatten\decoder.$procmux$8034_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell cpu01_core.$flatten\decoder.$procmux$8027_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cpu01_core.$flatten\decoder.$procmux$8023_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cpu01_core.$flatten\decoder.$procmux$8022_CMP0 ($eq).
+Removed top 2 bits (of 7) from port B of cell cpu01_core.$flatten\decoder.$procmux$8003_CMP0 ($eq).
+Removed top 5 bits (of 7) from port B of cell cpu01_core.$flatten\decoder.$procmux$7985_CMP0 ($eq).
+Removed top 3 bits (of 7) from port B of cell cpu01_core.$flatten\decoder.$procmux$7906_CMP0 ($eq).
+Removed top 3 bits (of 4) from mux cell cpu01_core.$flatten\decoder.$cores/cpu01/verification/backlog3/rv32i_decode-formal.sv:89$ternary$20 ($mux).
+Removed top 3 bits (of 4) from mux cell cpu01_core.$flatten\decoder.$cores/cpu01/verification/backlog3/rv32i_decode-formal.sv:84$ternary$19 ($mux).
+Removed top 3 bits (of 4) from port B of cell cpu01_core.$flatten\alu.$procmux$8050_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell cpu01_core.$flatten\alu.$procmux$8049_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell cpu01_core.$flatten\alu.$procmux$8048_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu01_core.$flatten\alu.$procmux$8047_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu01_core.$flatten\alu.$procmux$8046_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu01_core.$flatten\alu.$procmux$8045_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu01_core.$flatten\alu.$procmux$8044_CMP0 ($eq).
+Removed top 27 bits (of 32) from wire cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:352$add$625_Y.
+Removed top 28 bits (of 32) from wire cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:351$add$620_Y.
+Removed top 28 bits (of 32) from wire cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:332$add$520_Y.
+Removed top 29 bits (of 32) from wire cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:331$add$517_Y.
+Removed top 26 bits (of 32) from wire cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:330$add$514_Y.
+Removed top 30 bits (of 32) from wire cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:244$ternary$379_Y.
+Removed top 30 bits (of 32) from wire cpu01_core.$cores/cpu01/verification/backlog3/bad-branch-formal.sv:223$ternary$354_Y.
+Removed top 3 bits (of 4) from wire cpu01_core.$flatten\decoder.$cores/cpu01/verification/backlog3/rv32i_decode-formal.sv:84$ternary$19_Y.
+Removed top 3 bits (of 4) from wire cpu01_core.$flatten\decoder.$cores/cpu01/verification/backlog3/rv32i_decode-formal.sv:75$ternary$15_Y.
+
+5.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu01_core..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+5.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.13. Executing OPT pass (performing simple optimizations).
+
+5.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu01_core.
+
+5.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu01_core'.
+Computing hashes of 1105 cells of `\cpu01_core'.
+Finding duplicate cells in `\cpu01_core'.
+Computing hashes of 1104 cells of `\cpu01_core'.
+Finding duplicate cells in `\cpu01_core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu01_core..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+5.13.4. Finished fast OPT passes.
+
+5.14. Executing SORT pass.
+
+5.15. Printing statistics.
+
+=== cpu01_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1072 wires
+    23305 wire bits
+      112 public wires
+     2848 public wire bits
+       22 ports
+      738 port bits
+     1104 cells
+       12   $add
+       65   $adff
+        2   $and
+      215   $eq
+        4   $ge
+        8   $gt
+        1   $le
+       94   $logic_and
+       27   $logic_not
+       50   $logic_or
+        5   $lt
+      457   $mux
+       19   $ne
+        2   $or
+       98   $pmux
+       11   $reduce_bool
+       18   $reduce_or
+        2   $scopeinfo
+        5   $shl
+        3   $shr
+        2   $sshr
+        2   $sub
+        2   $xor
+
+5.16. Executing CHECK pass (checking for obvious problems).
+Checking module cpu01_core...
+Found and reported 0 problems.
+
+6. Executing ASYNC2SYNC pass.
+Replacing cpu01_core.$procdff$8056 ($adff): ARST=\rst_ni, D=$0\exp_valid[0:0], Q=\exp_valid
+Replacing cpu01_core.$procdff$8061 ($adff): ARST=\rst_ni, D=\ref_branch, Q=\exp_branch
+Replacing cpu01_core.$procdff$8066 ($adff): ARST=\rst_ni, D=$0\exp_trap[0:0], Q=\exp_trap
+Replacing cpu01_core.$procdff$8071 ($adff): ARST=\rst_ni, D=\pc_q, Q=\exp_pc
+Replacing cpu01_core.$procdff$8076 ($adff): ARST=\rst_ni, D=$0\exp_next[31:0], Q=\exp_next
+Replacing cpu01_core.$procdff$8081 ($adff): ARST=\rst_ni, D=\ref_result, Q=\exp_value
+Replacing cpu01_core.$procdff$8086 ($adff): ARST=\rst_ni, D=\insn_q, Q=\exp_word
+Replacing cpu01_core.$procdff$8091 ($adff): ARST=\rst_ni, D=\insn_q [11:7], Q=\exp_rd
+Replacing cpu01_core.$procdff$8096 ($adff): ARST=\rst_ni, D=$0\owner[0:0], Q=\owner
+Replacing cpu01_core.$procdff$8101 ($adff): ARST=\rst_ni, D=$0\instruction_owner[0:0], Q=\instruction_owner
+Replacing cpu01_core.$procdff$8106 ($adff): ARST=\rst_ni, D=$0\data_sent[0:0], Q=\data_sent
+Replacing cpu01_core.$procdff$8111 ($adff): ARST=\rst_ni, D=$0\was_held[0:0], Q=\was_held
+Replacing cpu01_core.$procdff$8116 ($adff): ARST=\rst_ni, D={ \mem_req_instr_o \mem_req_write_o \mem_req_wstrb_o \mem_req_addr_o \mem_req_wdata_o }, Q=\held_payload
+Replacing cpu01_core.$procdff$8121 ($adff): ARST=\rst_ni, D=$0\age[5:0], Q=\age
+Replacing cpu01_core.$procdff$8126 ($adff): ARST=\rst_ni, D=\state_q, Q=\previous_state
+Replacing cpu01_core.$procdff$8131 ($adff): ARST=\rst_ni, D=1'1, Q=\previous_valid
+Replacing cpu01_core.$procdff$8136 ($adff): ARST=\rst_ni, D=$0\request_wait[2:0], Q=\request_wait
+Replacing cpu01_core.$procdff$8141 ($adff): ARST=\rst_ni, D=$0\response_wait[2:0], Q=\response_wait
+Replacing cpu01_core.$procdff$8146 ($adff): ARST=\rst_ni, D=$0\trap_pc_o[31:0], Q=\trap_pc_o
+Replacing cpu01_core.$procdff$8151 ($adff): ARST=\rst_ni, D=$0\trap_cause_o[31:0], Q=\trap_cause_o
+Replacing cpu01_core.$procdff$8156 ($adff): ARST=\rst_ni, D=$0\trap_value_o[31:0], Q=\trap_value_o
+Replacing cpu01_core.$procdff$8161 ($adff): ARST=\rst_ni, D=$0\cycle_o[63:0], Q=\cycle_o
+Replacing cpu01_core.$procdff$8166 ($adff): ARST=\rst_ni, D=$0\instret_o[63:0], Q=\instret_o
+Replacing cpu01_core.$procdff$8171 ($adff): ARST=\rst_ni, D=$0\retire_o[367:0], Q=\retire_o
+Replacing cpu01_core.$procdff$8176 ($adff): ARST=\rst_ni, D=$0\state_q[2:0], Q=\state_q
+Replacing cpu01_core.$procdff$8181 ($adff): ARST=\rst_ni, D=$0\pc_q[31:0], Q=\pc_q
+Replacing cpu01_core.$procdff$8186 ($adff): ARST=\rst_ni, D=$0\insn_q[31:0], Q=\insn_q
+Replacing cpu01_core.$procdff$8191 ($adff): ARST=\rst_ni, D=$0\mem_write_q[0:0], Q=\mem_write_q
+Replacing cpu01_core.$procdff$8196 ($adff): ARST=\rst_ni, D=$0\mem_addr_q[31:0], Q=\mem_addr_q
+Replacing cpu01_core.$procdff$8201 ($adff): ARST=\rst_ni, D=$0\mem_wdata_q[31:0], Q=\mem_wdata_q
+Replacing cpu01_core.$procdff$8206 ($adff): ARST=\rst_ni, D=$0\mem_mask_q[3:0], Q=\mem_mask_q
+Replacing cpu01_core.$procdff$8211 ($adff): ARST=\rst_ni, D=$0\mem_funct3_q[2:0], Q=\mem_funct3_q
+Replacing cpu01_core.$procdff$8216 ($adff): ARST=\rst_ni, D=$0\mem_rd_q[4:0], Q=\mem_rd_q
+Replacing cpu01_core.$procdff$8421 ($adff): ARST=\rst_ni, D=$0\gpr_q[0][31:0], Q=\gpr_q[0]
+Replacing cpu01_core.$procdff$8426 ($adff): ARST=\rst_ni, D=$0\gpr_q[1][31:0], Q=\gpr_q[1]
+Replacing cpu01_core.$procdff$8431 ($adff): ARST=\rst_ni, D=$0\gpr_q[2][31:0], Q=\gpr_q[2]
+Replacing cpu01_core.$procdff$8436 ($adff): ARST=\rst_ni, D=$0\gpr_q[3][31:0], Q=\gpr_q[3]
+Replacing cpu01_core.$procdff$8441 ($adff): ARST=\rst_ni, D=$0\gpr_q[4][31:0], Q=\gpr_q[4]
+Replacing cpu01_core.$procdff$8446 ($adff): ARST=\rst_ni, D=$0\gpr_q[5][31:0], Q=\gpr_q[5]
+Replacing cpu01_core.$procdff$8451 ($adff): ARST=\rst_ni, D=$0\gpr_q[6][31:0], Q=\gpr_q[6]
+Replacing cpu01_core.$procdff$8456 ($adff): ARST=\rst_ni, D=$0\gpr_q[7][31:0], Q=\gpr_q[7]
+Replacing cpu01_core.$procdff$8461 ($adff): ARST=\rst_ni, D=$0\gpr_q[8][31:0], Q=\gpr_q[8]
+Replacing cpu01_core.$procdff$8466 ($adff): ARST=\rst_ni, D=$0\gpr_q[9][31:0], Q=\gpr_q[9]
+Replacing cpu01_core.$procdff$8471 ($adff): ARST=\rst_ni, D=$0\gpr_q[10][31:0], Q=\gpr_q[10]
+Replacing cpu01_core.$procdff$8476 ($adff): ARST=\rst_ni, D=$0\gpr_q[11][31:0], Q=\gpr_q[11]
+Replacing cpu01_core.$procdff$8481 ($adff): ARST=\rst_ni, D=$0\gpr_q[12][31:0], Q=\gpr_q[12]
+Replacing cpu01_core.$procdff$8486 ($adff): ARST=\rst_ni, D=$0\gpr_q[13][31:0], Q=\gpr_q[13]
+Replacing cpu01_core.$procdff$8491 ($adff): ARST=\rst_ni, D=$0\gpr_q[14][31:0], Q=\gpr_q[14]
+Replacing cpu01_core.$procdff$8496 ($adff): ARST=\rst_ni, D=$0\gpr_q[15][31:0], Q=\gpr_q[15]
+Replacing cpu01_core.$procdff$8501 ($adff): ARST=\rst_ni, D=$0\gpr_q[16][31:0], Q=\gpr_q[16]
+Replacing cpu01_core.$procdff$8506 ($adff): ARST=\rst_ni, D=$0\gpr_q[17][31:0], Q=\gpr_q[17]
+Replacing cpu01_core.$procdff$8511 ($adff): ARST=\rst_ni, D=$0\gpr_q[18][31:0], Q=\gpr_q[18]
+Replacing cpu01_core.$procdff$8516 ($adff): ARST=\rst_ni, D=$0\gpr_q[19][31:0], Q=\gpr_q[19]
+Replacing cpu01_core.$procdff$8521 ($adff): ARST=\rst_ni, D=$0\gpr_q[20][31:0], Q=\gpr_q[20]
+Replacing cpu01_core.$procdff$8526 ($adff): ARST=\rst_ni, D=$0\gpr_q[21][31:0], Q=\gpr_q[21]
+Replacing cpu01_core.$procdff$8531 ($adff): ARST=\rst_ni, D=$0\gpr_q[22][31:0], Q=\gpr_q[22]
+Replacing cpu01_core.$procdff$8536 ($adff): ARST=\rst_ni, D=$0\gpr_q[23][31:0], Q=\gpr_q[23]
+Replacing cpu01_core.$procdff$8541 ($adff): ARST=\rst_ni, D=$0\gpr_q[24][31:0], Q=\gpr_q[24]
+Replacing cpu01_core.$procdff$8546 ($adff): ARST=\rst_ni, D=$0\gpr_q[25][31:0], Q=\gpr_q[25]
+Replacing cpu01_core.$procdff$8551 ($adff): ARST=\rst_ni, D=$0\gpr_q[26][31:0], Q=\gpr_q[26]
+Replacing cpu01_core.$procdff$8556 ($adff): ARST=\rst_ni, D=$0\gpr_q[27][31:0], Q=\gpr_q[27]
+Replacing cpu01_core.$procdff$8561 ($adff): ARST=\rst_ni, D=$0\gpr_q[28][31:0], Q=\gpr_q[28]
+Replacing cpu01_core.$procdff$8566 ($adff): ARST=\rst_ni, D=$0\gpr_q[29][31:0], Q=\gpr_q[29]
+Replacing cpu01_core.$procdff$8571 ($adff): ARST=\rst_ni, D=$0\gpr_q[30][31:0], Q=\gpr_q[30]
+Replacing cpu01_core.$procdff$8576 ($adff): ARST=\rst_ni, D=$0\gpr_q[31][31:0], Q=\gpr_q[31]
+
+7. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu01_core.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu01_core'.
+Computing hashes of 1234 cells of `\cpu01_core'.
+Finding duplicate cells in `\cpu01_core'.
+Removed a total of 0 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu01_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1368 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu01_core.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu01_core'.
+Computing hashes of 1234 cells of `\cpu01_core'.
+Finding duplicate cells in `\cpu01_core'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$8576 ($dff) from module cpu01_core (D = $0\gpr_q[31][31:0], Q = $auto$async2sync.cc:253:execute$8784, rval = 0).
+Adding SRST signal on $procdff$8571 ($dff) from module cpu01_core (D = $0\gpr_q[30][31:0], Q = $auto$async2sync.cc:253:execute$8782, rval = 0).
+Adding SRST signal on $procdff$8566 ($dff) from module cpu01_core (D = $0\gpr_q[29][31:0], Q = $auto$async2sync.cc:253:execute$8780, rval = 0).
+Adding SRST signal on $procdff$8561 ($dff) from module cpu01_core (D = $0\gpr_q[28][31:0], Q = $auto$async2sync.cc:253:execute$8778, rval = 0).
+Adding SRST signal on $procdff$8556 ($dff) from module cpu01_core (D = $0\gpr_q[27][31:0], Q = $auto$async2sync.cc:253:execute$8776, rval = 0).
+Adding SRST signal on $procdff$8551 ($dff) from module cpu01_core (D = $0\gpr_q[26][31:0], Q = $auto$async2sync.cc:253:execute$8774, rval = 0).
+Adding SRST signal on $procdff$8546 ($dff) from module cpu01_core (D = $0\gpr_q[25][31:0], Q = $auto$async2sync.cc:253:execute$8772, rval = 0).
+Adding SRST signal on $procdff$8541 ($dff) from module cpu01_core (D = $0\gpr_q[24][31:0], Q = $auto$async2sync.cc:253:execute$8770, rval = 0).
+Adding SRST signal on $procdff$8536 ($dff) from module cpu01_core (D = $0\gpr_q[23][31:0], Q = $auto$async2sync.cc:253:execute$8768, rval = 0).
+Adding SRST signal on $procdff$8531 ($dff) from module cpu01_core (D = $0\gpr_q[22][31:0], Q = $auto$async2sync.cc:253:execute$8766, rval = 0).
+Adding SRST signal on $procdff$8526 ($dff) from module cpu01_core (D = $0\gpr_q[21][31:0], Q = $auto$async2sync.cc:253:execute$8764, rval = 0).
+Adding SRST signal on $procdff$8521 ($dff) from module cpu01_core (D = $0\gpr_q[20][31:0], Q = $auto$async2sync.cc:253:execute$8762, rval = 0).
+Adding SRST signal on $procdff$8516 ($dff) from module cpu01_core (D = $0\gpr_q[19][31:0], Q = $auto$async2sync.cc:253:execute$8760, rval = 0).
+Adding SRST signal on $procdff$8511 ($dff) from module cpu01_core (D = $0\gpr_q[18][31:0], Q = $auto$async2sync.cc:253:execute$8758, rval = 0).
+Adding SRST signal on $procdff$8506 ($dff) from module cpu01_core (D = $0\gpr_q[17][31:0], Q = $auto$async2sync.cc:253:execute$8756, rval = 0).
+Adding SRST signal on $procdff$8501 ($dff) from module cpu01_core (D = $0\gpr_q[16][31:0], Q = $auto$async2sync.cc:253:execute$8754, rval = 0).
+Adding SRST signal on $procdff$8496 ($dff) from module cpu01_core (D = $0\gpr_q[15][31:0], Q = $auto$async2sync.cc:253:execute$8752, rval = 0).
+Adding SRST signal on $procdff$8491 ($dff) from module cpu01_core (D = $0\gpr_q[14][31:0], Q = $auto$async2sync.cc:253:execute$8750, rval = 0).
+Adding SRST signal on $procdff$8486 ($dff) from module cpu01_core (D = $0\gpr_q[13][31:0], Q = $auto$async2sync.cc:253:execute$8748, rval = 0).
+Adding SRST signal on $procdff$8481 ($dff) from module cpu01_core (D = $0\gpr_q[12][31:0], Q = $auto$async2sync.cc:253:execute$8746, rval = 0).
+Adding SRST signal on $procdff$8476 ($dff) from module cpu01_core (D = $0\gpr_q[11][31:0], Q = $auto$async2sync.cc:253:execute$8744, rval = 0).
+Adding SRST signal on $procdff$8471 ($dff) from module cpu01_core (D = $0\gpr_q[10][31:0], Q = $auto$async2sync.cc:253:execute$8742, rval = 0).
+Adding SRST signal on $procdff$8466 ($dff) from module cpu01_core (D = $0\gpr_q[9][31:0], Q = $auto$async2sync.cc:253:execute$8740, rval = 0).
+Adding SRST signal on $procdff$8461 ($dff) from module cpu01_core (D = $0\gpr_q[8][31:0], Q = $auto$async2sync.cc:253:execute$8738, rval = 0).
+Adding SRST signal on $procdff$8456 ($dff) from module cpu01_core (D = $0\gpr_q[7][31:0], Q = $auto$async2sync.cc:253:execute$8736, rval = 0).
+Adding SRST signal on $procdff$8451 ($dff) from module cpu01_core (D = $0\gpr_q[6][31:0], Q = $auto$async2sync.cc:253:execute$8734, rval = 0).
+Adding SRST signal on $procdff$8446 ($dff) from module cpu01_core (D = $0\gpr_q[5][31:0], Q = $auto$async2sync.cc:253:execute$8732, rval = 0).
+Adding SRST signal on $procdff$8441 ($dff) from module cpu01_core (D = $0\gpr_q[4][31:0], Q = $auto$async2sync.cc:253:execute$8730, rval = 0).
+Adding SRST signal on $procdff$8436 ($dff) from module cpu01_core (D = $0\gpr_q[3][31:0], Q = $auto$async2sync.cc:253:execute$8728, rval = 0).
+Adding SRST signal on $procdff$8431 ($dff) from module cpu01_core (D = $0\gpr_q[2][31:0], Q = $auto$async2sync.cc:253:execute$8726, rval = 0).
+Adding SRST signal on $procdff$8426 ($dff) from module cpu01_core (D = $0\gpr_q[1][31:0], Q = $auto$async2sync.cc:253:execute$8724, rval = 0).
+Adding SRST signal on $procdff$8421 ($dff) from module cpu01_core (D = $0\gpr_q[0][31:0], Q = $auto$async2sync.cc:253:execute$8722, rval = 0).
+Adding SRST signal on $procdff$8216 ($dff) from module cpu01_core (D = $0\mem_rd_q[4:0], Q = $auto$async2sync.cc:253:execute$8720, rval = 5'00000).
+Adding SRST signal on $procdff$8211 ($dff) from module cpu01_core (D = $0\mem_funct3_q[2:0], Q = $auto$async2sync.cc:253:execute$8718, rval = 3'000).
+Adding SRST signal on $procdff$8206 ($dff) from module cpu01_core (D = $0\mem_mask_q[3:0], Q = $auto$async2sync.cc:253:execute$8716, rval = 4'0000).
+Adding SRST signal on $procdff$8201 ($dff) from module cpu01_core (D = $0\mem_wdata_q[31:0], Q = $auto$async2sync.cc:253:execute$8714, rval = 0).
+Adding SRST signal on $procdff$8196 ($dff) from module cpu01_core (D = $0\mem_addr_q[31:0], Q = $auto$async2sync.cc:253:execute$8712, rval = 0).
+Adding SRST signal on $procdff$8191 ($dff) from module cpu01_core (D = $0\mem_write_q[0:0], Q = $auto$async2sync.cc:253:execute$8710, rval = 1'0).
+Adding SRST signal on $procdff$8186 ($dff) from module cpu01_core (D = $0\insn_q[31:0], Q = $auto$async2sync.cc:253:execute$8708, rval = 0).
+Adding SRST signal on $procdff$8181 ($dff) from module cpu01_core (D = $0\pc_q[31:0], Q = $auto$async2sync.cc:253:execute$8706, rval = 0).
+Adding SRST signal on $procdff$8176 ($dff) from module cpu01_core (D = $0\state_q[2:0], Q = $auto$async2sync.cc:253:execute$8704, rval = 3'000).
+Adding SRST signal on $procdff$8171 ($dff) from module cpu01_core (D = $0\retire_o[367:0], Q = $auto$async2sync.cc:253:execute$8702, rval = 368'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$8166 ($dff) from module cpu01_core (D = $0\instret_o[63:0], Q = $auto$async2sync.cc:253:execute$8700, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$8161 ($dff) from module cpu01_core (D = $0\cycle_o[63:0], Q = $auto$async2sync.cc:253:execute$8698, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$8156 ($dff) from module cpu01_core (D = $0\trap_value_o[31:0], Q = $auto$async2sync.cc:253:execute$8696, rval = 0).
+Adding SRST signal on $procdff$8151 ($dff) from module cpu01_core (D = $0\trap_cause_o[31:0], Q = $auto$async2sync.cc:253:execute$8694, rval = 0).
+Adding SRST signal on $procdff$8146 ($dff) from module cpu01_core (D = $0\trap_pc_o[31:0], Q = $auto$async2sync.cc:253:execute$8692, rval = 0).
+Adding SRST signal on $procdff$8141 ($dff) from module cpu01_core (D = $auto$wreduce.cc:514:run$8649 [2:0], Q = $auto$async2sync.cc:253:execute$8690, rval = 3'000).
+Adding SRST signal on $procdff$8136 ($dff) from module cpu01_core (D = $auto$wreduce.cc:514:run$8650 [2:0], Q = $auto$async2sync.cc:253:execute$8688, rval = 3'000).
+Adding SRST signal on $procdff$8126 ($dff) from module cpu01_core (D = \state_q, Q = $auto$async2sync.cc:253:execute$8684, rval = 3'000).
+Adding SRST signal on $procdff$8121 ($dff) from module cpu01_core (D = $auto$wreduce.cc:514:run$8651 [5:0], Q = $auto$async2sync.cc:253:execute$8682, rval = 6'000000).
+Adding SRST signal on $procdff$8116 ($dff) from module cpu01_core (D = { \mem_req_instr_o \mem_req_write_o \mem_req_wstrb_o \mem_req_addr_o \mem_req_wdata_o }, Q = $auto$async2sync.cc:253:execute$8680, rval = 70'0000000000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$8111 ($dff) from module cpu01_core (D = $0\was_held[0:0], Q = $auto$async2sync.cc:253:execute$8678, rval = 1'0).
+Adding SRST signal on $procdff$8106 ($dff) from module cpu01_core (D = $0\data_sent[0:0], Q = $auto$async2sync.cc:253:execute$8676, rval = 1'0).
+Adding SRST signal on $procdff$8101 ($dff) from module cpu01_core (D = $0\instruction_owner[0:0], Q = $auto$async2sync.cc:253:execute$8674, rval = 1'0).
+Adding SRST signal on $procdff$8096 ($dff) from module cpu01_core (D = $0\owner[0:0], Q = $auto$async2sync.cc:253:execute$8672, rval = 1'0).
+Adding SRST signal on $procdff$8091 ($dff) from module cpu01_core (D = \insn_q [11:7], Q = $auto$async2sync.cc:253:execute$8670, rval = 5'00000).
+Adding SRST signal on $procdff$8086 ($dff) from module cpu01_core (D = \insn_q, Q = $auto$async2sync.cc:253:execute$8668, rval = 0).
+Adding SRST signal on $procdff$8081 ($dff) from module cpu01_core (D = \ref_result, Q = $auto$async2sync.cc:253:execute$8666, rval = 0).
+Adding SRST signal on $procdff$8076 ($dff) from module cpu01_core (D = $0\exp_next[31:0], Q = $auto$async2sync.cc:253:execute$8664, rval = 0).
+Adding SRST signal on $procdff$8071 ($dff) from module cpu01_core (D = \pc_q, Q = $auto$async2sync.cc:253:execute$8662, rval = 0).
+Adding SRST signal on $procdff$8066 ($dff) from module cpu01_core (D = $0\exp_trap[0:0], Q = $auto$async2sync.cc:253:execute$8660, rval = 1'0).
+Adding SRST signal on $procdff$8061 ($dff) from module cpu01_core (D = \ref_branch, Q = $auto$async2sync.cc:253:execute$8658, rval = 1'0).
+Adding SRST signal on $procdff$8056 ($dff) from module cpu01_core (D = $0\exp_valid[0:0], Q = $auto$async2sync.cc:253:execute$8656, rval = 1'0).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu01_core..
+Removed 67 unused cells and 67 unused wires.
+<suppressed ~68 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu01_core.
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu01_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1290 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu01_core.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu01_core'.
+Computing hashes of 1171 cells of `\cpu01_core'.
+Finding duplicate cells in `\cpu01_core'.
+Removed a total of 0 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu01_core..
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu01_core.
+
+8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint for this timestep: \rst_ni = 1'0
+Final constraint equation: \rst_ni = 1'0
+Imported 1171 cells to SAT database.
+Final init constraint equation: { $auto$async2sync.cc:253:execute$8780 $auto$async2sync.cc:253:execute$8778 $auto$async2sync.cc:253:execute$8776 $auto$async2sync.cc:253:execute$8774 $auto$async2sync.cc:253:execute$8772 $auto$async2sync.cc:253:execute$8770 $auto$async2sync.cc:253:execute$8768 $auto$async2sync.cc:253:execute$8766 $auto$async2sync.cc:253:execute$8764 $auto$async2sync.cc:253:execute$8762 $auto$async2sync.cc:253:execute$8760 $auto$async2sync.cc:253:execute$8758 $auto$async2sync.cc:253:execute$8756 $auto$async2sync.cc:253:execute$8754 $auto$async2sync.cc:253:execute$8752 $auto$async2sync.cc:253:execute$8750 $auto$async2sync.cc:253:execute$8748 $auto$async2sync.cc:253:execute$8746 $auto$async2sync.cc:253:execute$8744 $auto$async2sync.cc:253:execute$8742 $auto$async2sync.cc:253:execute$8740 $auto$async2sync.cc:253:execute$8738 $auto$async2sync.cc:253:execute$8736 $auto$async2sync.cc:253:execute$8734 $auto$async2sync.cc:253:execute$8732 $auto$async2sync.cc:253:execute$8730 $auto$async2sync.cc:253:execute$8728 $auto$async2sync.cc:253:execute$8726 $auto$async2sync.cc:253:execute$8724 $auto$async2sync.cc:253:execute$8722 $auto$async2sync.cc:253:execute$8720 $auto$async2sync.cc:253:execute$8718 $auto$async2sync.cc:253:execute$8716 $auto$async2sync.cc:253:execute$8714 $auto$async2sync.cc:253:execute$8712 $auto$async2sync.cc:253:execute$8710 $auto$async2sync.cc:253:execute$8708 $auto$async2sync.cc:253:execute$8706 $auto$async2sync.cc:253:execute$8704 $auto$async2sync.cc:253:execute$8702 $auto$async2sync.cc:253:execute$8700 $auto$async2sync.cc:253:execute$8698 $auto$async2sync.cc:253:execute$8696 $auto$async2sync.cc:253:execute$8694 $auto$async2sync.cc:253:execute$8692 $auto$async2sync.cc:253:execute$8690 $auto$async2sync.cc:253:execute$8688 $auto$async2sync.cc:253:execute$8686 $auto$async2sync.cc:253:execute$8684 $auto$async2sync.cc:253:execute$8682 $auto$async2sync.cc:253:execute$8680 $auto$async2sync.cc:253:execute$8678 $auto$async2sync.cc:253:execute$8676 $auto$async2sync.cc:253:execute$8674 $auto$async2sync.cc:253:execute$8672 $auto$async2sync.cc:253:execute$8670 $auto$async2sync.cc:253:execute$8668 $auto$async2sync.cc:253:execute$8666 $auto$async2sync.cc:253:execute$8664 $auto$async2sync.cc:253:execute$8662 $auto$async2sync.cc:253:execute$8660 $auto$async2sync.cc:253:execute$8658 $auto$async2sync.cc:253:execute$8656 $auto$async2sync.cc:253:execute$8784 $auto$async2sync.cc:253:execute$8782 } = 1986'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+Import proof-constraint: \proof_bad [1:0] = 2'00
+Final proof equation: \proof_bad [1:0] = 2'00
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 1171 cells to SAT database.
+Import proof-constraint: \proof_bad [1:0] = 2'00
+Final proof equation: \proof_bad [1:0] = 2'00
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 1171 cells to SAT database.
+Import proof-constraint: \proof_bad [1:0] = 2'00
+Final proof equation: \proof_bad [1:0] = 2'00
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 1171 cells to SAT database.
+Import proof-constraint: \proof_bad [1:0] = 2'00
+Final proof equation: \proof_bad [1:0] = 2'00
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 1171 cells to SAT database.
+Import proof-constraint: \proof_bad [1:0] = 2'00
+Final proof equation: \proof_bad [1:0] = 2'00
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 1171 cells to SAT database.
+Import proof-constraint: \proof_bad [1:0] = 2'00
+Final proof equation: \proof_bad [1:0] = 2'00
+
+Setting up time step 7:
+Final constraint equation: { } = { }
+Imported 1171 cells to SAT database.
+Import proof-constraint: \proof_bad [1:0] = 2'00
+Final proof equation: \proof_bad [1:0] = 2'00
+
+Setting up time step 8:
+Final constraint equation: { } = { }
+Imported 1171 cells to SAT database.
+Import proof-constraint: \proof_bad [1:0] = 2'00
+Final proof equation: \proof_bad [1:0] = 2'00
+Import show expression: \proof_bad
+Import show expression: \proof_witness
+
+Solving problem with 1532258 variables and 4214345 clauses..
+SAT proof finished - model found: FAIL!
+
+   ______                   ___       ___       _ _            _ _ 
+  (_____ \                 / __)     / __)     (_) |          | | |
+   _____) )___ ___   ___ _| |__    _| |__ _____ _| | _____  __| | |
+  |  ____/ ___) _ \ / _ (_   __)  (_   __|____ | | || ___ |/ _  |_|
+  | |   | |  | |_| | |_| || |       | |  / ___ | | || ____( (_| |_ 
+  |_|   |_|   \___/ \___/ |_|       |_|  \_____|_|\_)_____)\____|_|
+
+
+  Time Signal Name                                       Dec       Hex                                                                                                                                                                                                                                                                                                                                                                                 Bin
+  ---- ----------------------------------------- ----------- ---------                                                                           ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  init $auto$async2sync.cc:253:execute$8656                0         0                                                                                                                                                                                                                                                                                                                                                                                   0
+  init $auto$async2sync.cc:253:execute$8658                0         0                                                                                                                                                                                                                                                                                                                                                                                   0
+  init $auto$async2sync.cc:253:execute$8660                0         0                                                                                                                                                                                                                                                                                                                                                                                   0
+  init $auto$async2sync.cc:253:execute$8662                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8664                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8666                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8668                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8670                0         0                                                                                                                                                                                                                                                                                                                                                                               00000
+  init $auto$async2sync.cc:253:execute$8672                0         0                                                                                                                                                                                                                                                                                                                                                                                   0
+  init $auto$async2sync.cc:253:execute$8674                0         0                                                                                                                                                                                                                                                                                                                                                                                   0
+  init $auto$async2sync.cc:253:execute$8676                0         0                                                                                                                                                                                                                                                                                                                                                                                   0
+  init $auto$async2sync.cc:253:execute$8678                0         0                                                                                                                                                                                                                                                                                                                                                                                   0
+  init $auto$async2sync.cc:253:execute$8680               --        --                                                                                                                                                                                                                                                                                                              0000000000000000000000000000000000000000000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8682                0         0                                                                                                                                                                                                                                                                                                                                                                              000000
+  init $auto$async2sync.cc:253:execute$8684                0         0                                                                                                                                                                                                                                                                                                                                                                                 000
+  init $auto$async2sync.cc:253:execute$8686                0         0                                                                                                                                                                                                                                                                                                                                                                                   0
+  init $auto$async2sync.cc:253:execute$8688                0         0                                                                                                                                                                                                                                                                                                                                                                                 000
+  init $auto$async2sync.cc:253:execute$8690                0         0                                                                                                                                                                                                                                                                                                                                                                                 000
+  init $auto$async2sync.cc:253:execute$8692                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8694                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8696                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8698               --        --                                                                                                                                                                                                                                                                                                                    0000000000000000000000000000000000000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8700               --        --                                                                                                                                                                                                                                                                                                                    0000000000000000000000000000000000000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8702               --        --    00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8704                0         0                                                                                                                                                                                                                                                                                                                                                                                 000
+  init $auto$async2sync.cc:253:execute$8706                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8708                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8710                0         0                                                                                                                                                                                                                                                                                                                                                                                   0
+  init $auto$async2sync.cc:253:execute$8712                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8714                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8716                0         0                                                                                                                                                                                                                                                                                                                                                                                0000
+  init $auto$async2sync.cc:253:execute$8718                0         0                                                                                                                                                                                                                                                                                                                                                                                 000
+  init $auto$async2sync.cc:253:execute$8720                0         0                                                                                                                                                                                                                                                                                                                                                                               00000
+  init $auto$async2sync.cc:253:execute$8722                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8724                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8726                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8728                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8730                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8732                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8734                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8736                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8738                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8740                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8742                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8744                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8746                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8748                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8750                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8752                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8754                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8756                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8758                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8760                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8762                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8764                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8766                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8768                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8770                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8772                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8774                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8776                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8778                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8780                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8782                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:253:execute$8784                0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  ---- ----------------------------------------- ----------- ---------                                                                           ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     1 \proof_bad                                          0         0                                                                                                                                                                                                                                                                                                                                                                                0000
+     1 \proof_witness                                      0         0                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000000
+  ---- ----------------------------------------- ----------- ---------                                                                           ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     2 \proof_bad                                          0         0                                                                                                                                                                                                                                                                                                                                                                                0000
+     2 \proof_witness                                      1         1                                                                                                                                                                                                                                                                                                                                                    00000000000000000000000000000001
+  ---- ----------------------------------------- ----------- ---------                                                                           ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     3 \proof_bad                                          0         0                                                                                                                                                                                                                                                                                                                                                                                0000
+     3 \proof_witness                                 131074     20002                                                                                                                                                                                                                                                                                                                                                    00000000000000100000000000000010
+  ---- ----------------------------------------- ----------- ---------                                                                           ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     4 \proof_bad                                          0         0                                                                                                                                                                                                                                                                                                                                                                                0000
+     4 \proof_witness                                 524292     80004                                                                                                                                                                                                                                                                                                                                                    00000000000010000000000000000100
+  ---- ----------------------------------------- ----------- ---------                                                                           ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     5 \proof_bad                                          0         0                                                                                                                                                                                                                                                                                                                                                                                0000
+     5 \proof_witness                                2129985    208041                                                                                                                                                                                                                                                                                                                                                    00000000001000001000000001000001
+  ---- ----------------------------------------- ----------- ---------                                                                           ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     6 \proof_bad                                          0         0                                                                                                                                                                                                                                                                                                                                                                                0000
+     6 \proof_witness                                 131074     20002                                                                                                                                                                                                                                                                                                                                                    00000000000000100000000000000010
+  ---- ----------------------------------------- ----------- ---------                                                                           ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     7 \proof_bad                                          0         0                                                                                                                                                                                                                                                                                                                                                                                0000
+     7 \proof_witness                                 524292     80004                                                                                                                                                                                                                                                                                                                                                    00000000000010000000000000000100
+  ---- ----------------------------------------- ----------- ---------                                                                           ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     8 \proof_bad                                          2         2                                                                                                                                                                                                                                                                                                                                                                                0010
+     8 \proof_witness                                2130177    208101                                                                                                                                                                                                                                                                                                                                                    00000000001000001000000100000001

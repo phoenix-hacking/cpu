@@ -1,0 +1,49 @@
+{
+  "generation": [
+    "/workspace/scratch/052d9490bc38/cpu/.tools/python/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--timing",
+    "--assert",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "--output-split-cfuncs",
+    "500",
+    "--output-groups",
+    "16",
+    "--top-module",
+    "cpu05_fp_tb",
+    "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+    "cores/cpu05/verification/backlog3/controls/mutant/cpu05_fp_execute.sv",
+    "cores/cpu05/tb/cpu05_fp_tb.sv",
+    "--Mdir",
+    "/workspace/scratch/052d9490bc38/cpu/build/cpu05/backlog/backlog3-fp-rounding",
+    "-o",
+    "sim"
+  ],
+  "compilation": [
+    "make",
+    "-C",
+    "/workspace/scratch/052d9490bc38/cpu/build/cpu05/backlog/backlog3-fp-rounding",
+    "-f",
+    "Vcpu05_fp_tb.mk",
+    "-j",
+    "1",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=-std=c++20"
+  ],
+  "build_log": "cores/cpu05/verification/backlog3/controls/backlog3-fp-rounding-build.log",
+  "build_log_sha256": "67acd3a0bd472f0f18261166d400dd0f6e5810d1115bcdf60decfdf34513217e",
+  "link_log": "cores/cpu05/verification/backlog3/controls/backlog3-fp-rounding-link.log",
+  "link_log_sha256": "e37078b0ecaa0e34b69832a0deb6222b355551b466e20a81bf01e7283f5b2fee",
+  "binary_sha256": "9af69793d3f6f26ed80c45fe8a70b69dbd610069a9c31204ec9840710e519a0f",
+  "source_hashes": {
+    "cores/cpu05/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+    "cores/cpu05/verification/backlog3/controls/mutant/cpu05_fp_execute.sv": "f824f7f46df9a8290b2bbb5d48298d7bc48b5fdbd1a4c5a1183e87ee9eefe283",
+    "cores/cpu05/tb/cpu05_fp_tb.sv": "9da72321db1b919d6d946082a0976328a85d2177a3539f8891ad67c2cec26198"
+  }
+}

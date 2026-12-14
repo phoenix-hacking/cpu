@@ -1,0 +1,50 @@
+{
+  "generation": [
+    "/workspace/scratch/052d9490bc38/cpu/.tools/python/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--timing",
+    "--assert",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "--output-split-cfuncs",
+    "500",
+    "--output-groups",
+    "16",
+    "--top-module",
+    "cpu05_backlog3_privilege_tb",
+    "cores/cpu05/rtl/cpu05_pkg.sv",
+    "cores/cpu05/rtl/cpu05_csr.sv",
+    "cores/cpu05/verification/backlog3/cpu05_backlog3_privilege_tb.sv",
+    "--Mdir",
+    "/workspace/scratch/052d9490bc38/cpu/build/cpu05/backlog/backlog3-privilege",
+    "-o",
+    "sim"
+  ],
+  "compilation": [
+    "make",
+    "-C",
+    "/workspace/scratch/052d9490bc38/cpu/build/cpu05/backlog/backlog3-privilege",
+    "-f",
+    "Vcpu05_backlog3_privilege_tb.mk",
+    "-j",
+    "1",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=-std=c++20"
+  ],
+  "build_log": "cores/cpu05/verification/backlog3/privilege/backlog3-privilege-build.log",
+  "build_log_sha256": "f1723a52ae9a9ed94855394faa773b98693fde442bb006340b5abe5c86e34b83",
+  "link_log": "cores/cpu05/verification/backlog3/privilege/backlog3-privilege-link.log",
+  "link_log_sha256": "6e9f462618054e38d8231a65b7c0ee884195cf13363f04f48cdba4922a521c66",
+  "binary_sha256": "b2f1454413bb62134491db2f4c7ca10d9abc74331950a2915ee11e9678089406",
+  "source_hashes": {
+    "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu05/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+    "cores/cpu05/verification/backlog3/cpu05_backlog3_privilege_tb.sv": "3a47842b6167bec0d55669843ae4471f1273d6cdfa5945cd03ea233f04c7fd21"
+  },
+  "verilator_version": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)"
+}

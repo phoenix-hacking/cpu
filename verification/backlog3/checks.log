@@ -1,0 +1,329 @@
+COMMAND ["python3", "cores/cpu01/verification/backlog/run.py", "check"]
+PASS CPU1 backlog: 2331 exact cells, two schedules, three intended checker rejections
+
+COMMAND ["python3", "cores/cpu02/verification/backlog/run.py", "check"]
+PASS CPU02 backlog: 32/32 live forwarding cells; 384 retirements; 2 RTL mutations; arbitrary-value cone proof; 16 non-vacuity witnesses; 3 proof counterexamples
+
+COMMAND ["python3", "cores/cpu03/verification/backlog/run.py", "check"]
+PASS CPU3 backlog: 46 arithmetic +1280 lifetime cells; seven canonical runs; two intended RTL mutant rejections
+
+COMMAND ["python3", "tools/cpu04-07-backlog.py", "check", "--cpu", "4"]
+PASS CPU04 backlog: 3024 cell groups, 1928496 checked subcells; expected negative rejected
+
+COMMAND ["python3", "tools/cpu04-07-backlog.py", "check", "--cpu", "5"]
+PASS CPU05 backlog: 1350 cell groups, 1350 checked subcells; expected negative rejected
+
+COMMAND ["python3", "tools/cpu04-07-backlog.py", "check", "--cpu", "6"]
+PASS CPU06 backlog: 180 cell groups, 180 checked subcells; expected negative rejected
+
+COMMAND ["python3", "tools/cpu04-07-backlog.py", "check", "--cpu", "7"]
+PASS CPU07 backlog: 2752 cell groups, 263872 checked subcells; expected negative rejected
+
+COMMAND ["python3", "tools/cpu04-backlog-integration.py", "check"]
+PASS CPU04 integration: 12 UVM positives, 3 checker rejections, 102/102 bins; 8112 PMP unit cells
+
+COMMAND ["python3", "tools/cpu06-backlog-uvm.py", "check"]
+PASS CPU06 UVM backlog: 10 positives, 3 exact checker rejections, 57/57 positive-only bins
+
+COMMAND ["python3", "tools/cpu07-backlog-uvm.py", "check"]
+PASS CPU07 UVM backlog: 12 positives, 2 exact checker rejections, 95/95 positive-only bins
+
+COMMAND ["python3", "tools/cpu08-10-backlog.py", "check"]
+PASS CPU8 archived backlog evidence: 6 outcomes, 3833 cells
+PASS CPU9 archived backlog evidence: 13 outcomes, 384 cells
+PASS CPU10 archived backlog evidence: 8 outcomes, 2 cells
+
+COMMAND ["python3", "cores/cpu01/verification/backlog/test_archive.py"]
+PASS CPU1 archive parser: 14 adversarial evidence variants rejected
+
+COMMAND ["python3", "cores/cpu03/verification/backlog/test_archive.py"]
+PASS CPU3 archive parser: 14 adversarial evidence variants rejected
+
+COMMAND ["python3", "cores/cpu02/verification/backlog/test_evidence.py"]
+PASS CPU02 evidence controls: 14 malformed, incomplete, stale, or unrelated-failure records rejected
+
+COMMAND ["python3", "tools/cpu04-07-backlog.py", "self-test"]
+PASS backlog parser rejection checks=38
+
+COMMAND ["python3", "tools/cpu04-07-test-integration.py"]
+test_cpu04_accepts_unmodified_archive (__main__.ArchiveControls.test_cpu04_accepts_unmodified_archive) ... ok
+test_cpu04_rejects_changed_summary_cpu (__main__.ArchiveControls.test_cpu04_rejects_changed_summary_cpu) ... ok
+test_cpu04_rejects_changed_summary_full_core (__main__.ArchiveControls.test_cpu04_rejects_changed_summary_full_core) ... ok
+test_cpu04_rejects_changed_summary_top (__main__.ArchiveControls.test_cpu04_rejects_changed_summary_top) ... ok
+test_cpu04_rejects_changed_top_selection (__main__.ArchiveControls.test_cpu04_rejects_changed_top_selection) ... ok
+test_cpu04_rejects_conflicting_binary_identity (__main__.ArchiveControls.test_cpu04_rejects_conflicting_binary_identity) ... ok
+test_cpu04_rejects_timestamped_unit_error (__main__.ArchiveControls.test_cpu04_rejects_timestamped_unit_error) ... ok
+test_cpu04_rejects_timestamped_unit_fatal (__main__.ArchiveControls.test_cpu04_rejects_timestamped_unit_fatal) ... ok
+test_cpu06_accepts_unmodified_archive (__main__.ArchiveControls.test_cpu06_accepts_unmodified_archive) ... ok
+test_cpu06_rejects_changed_summary_cpu (__main__.ArchiveControls.test_cpu06_rejects_changed_summary_cpu) ... ok
+test_cpu06_rejects_changed_summary_full_core (__main__.ArchiveControls.test_cpu06_rejects_changed_summary_full_core) ... ok
+test_cpu06_rejects_changed_summary_top (__main__.ArchiveControls.test_cpu06_rejects_changed_summary_top) ... ok
+test_cpu06_rejects_changed_top_selection (__main__.ArchiveControls.test_cpu06_rejects_changed_top_selection) ... ok
+test_cpu06_rejects_conflicting_binary_identity (__main__.ArchiveControls.test_cpu06_rejects_conflicting_binary_identity) ... ok
+test_cpu07_accepts_unmodified_archive (__main__.ArchiveControls.test_cpu07_accepts_unmodified_archive) ... ok
+test_cpu07_rejects_changed_summary_cpu (__main__.ArchiveControls.test_cpu07_rejects_changed_summary_cpu) ... ok
+test_cpu07_rejects_changed_summary_full_core (__main__.ArchiveControls.test_cpu07_rejects_changed_summary_full_core) ... ok
+test_cpu07_rejects_changed_summary_top (__main__.ArchiveControls.test_cpu07_rejects_changed_summary_top) ... ok
+test_cpu07_rejects_changed_top_selection (__main__.ArchiveControls.test_cpu07_rejects_changed_top_selection) ... ok
+test_cpu07_rejects_conflicting_binary_identity (__main__.ArchiveControls.test_cpu07_rejects_conflicting_binary_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.224s
+
+OK
+
+COMMAND ["python3", "tools/cpu08-10-test-backlog.py"]
+test_different_run_binary_rejected (__main__.EvidenceRejections.test_different_run_binary_rejected) ... ok
+test_missing_artifact_hash_rejected (__main__.EvidenceRejections.test_missing_artifact_hash_rejected) ... ok
+test_missing_receipt_field_rejected (__main__.EvidenceRejections.test_missing_receipt_field_rejected) ... ok
+test_negative_cannot_carry_positive_banner (__main__.EvidenceRejections.test_negative_cannot_carry_positive_banner) ... ok
+test_rehashed_wrong_build_sources_rejected (__main__.EvidenceRejections.test_rehashed_wrong_build_sources_rejected) ... ok
+test_unmodified_archives (__main__.EvidenceRejections.test_unmodified_archives) ... ok
+test_unrelated_failure_does_not_count (__main__.EvidenceRejections.test_unrelated_failure_does_not_count) ... ok
+test_wrong_matrix_transformation_rejected (__main__.EvidenceRejections.test_wrong_matrix_transformation_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.100s
+
+OK
+
+COMMAND ["python3", "cores/cpu01/verification/backlog2/run.py", "check"]
+PASS CPU1 backlog2: 920 exact cells, two schedules, two exact checker controls
+
+COMMAND ["python3", "cores/cpu02/verification/backlog2/run.py", "check"]
+PASS CPU02 backlog: 32/32 live forwarding cells; 384 retirements; 2 RTL mutations; arbitrary-value cone proof; 16 non-vacuity witnesses; 3 proof counterexamples
+PASS CPU02 backlog2: 4696 complete-core cells; 88182 retirement comparisons; exact negative controls and current RTL repair witnesses
+
+COMMAND ["python3", "cores/cpu03/verification/backlog2/run.py", "check"]
+PASS CPU3 backlog2: 10966 exact cells; eight scenario and two experiment/failure requirements
+
+COMMAND ["python3", "tools/cpu04-07-backlog2.py", "check", "--cpu", "4"]
+PASS CPU04 backlog2 3632 observed cell groups / 3632 checked subcells
+
+COMMAND ["python3", "tools/cpu04-07-backlog2.py", "check", "--cpu", "5"]
+PASS CPU05 backlog2 6957 observed cell groups / 6957 checked subcells
+
+COMMAND ["python3", "tools/cpu04-07-backlog2.py", "check", "--cpu", "6"]
+PASS CPU06 backlog2 2388 observed cell groups / 2388 checked subcells
+
+COMMAND ["python3", "tools/cpu04-07-backlog2.py", "check", "--cpu", "7"]
+PASS CPU07 backlog2 10964 observed cell groups / 460784 checked subcells
+
+COMMAND ["python3", "tools/cpu07-backlog2-prediction.py", "check"]
+PASS CPU07 UVM backlog: 12 positives, 2 exact checker rejections, 95/95 positive-only bins
+PASS CPU07 backlog2 wrong predictor: 72 identical hart streams,36 coherent snapshots,32 additional-recovery cases, exact saved-history UVM rejection
+
+COMMAND ["python3", "tools/cpu08-10-backlog2.py", "check", "--cpu", "8"]
+PASS CPU8 archived backlog2: 5 requirements, 1976 measured cells
+
+COMMAND ["python3", "tools/cpu08-10-backlog2.py", "check", "--cpu", "9"]
+PASS CPU9 archived backlog2: 5 requirements, 2126 measured cells
+
+COMMAND ["python3", "tools/cpu08-10-backlog2.py", "check", "--cpu", "10"]
+PASS CPU10 archived backlog2: 6 requirements, 2700 measured cells
+
+COMMAND ["python3", "cores/cpu01/verification/backlog2/test_archive.py"]
+PASS CPU1 backlog2 archive: 17 adversarial variants rejected
+
+COMMAND ["python3", "cores/cpu02/verification/backlog2/test_archive.py"]
+PASS CPU02 backlog2 archive controls: 26 damaged witnesses rejected
+
+COMMAND ["python3", "cores/cpu03/verification/backlog2/test_archive.py"]
+PASS CPU3 backlog2 archive: 29 adversarial variants rejected
+
+COMMAND ["python3", "tools/cpu04-07-backlog2.py", "self-test"]
+PASS CPU04 backlog2 3632 observed cell groups / 3632 checked subcells
+PASS CPU05 backlog2 6957 observed cell groups / 6957 checked subcells
+PASS CPU06 backlog2 2388 observed cell groups / 2388 checked subcells
+PASS CPU07 backlog2 10964 observed cell groups / 460784 checked subcells
+PASS CPU4-7 backlog2 damaged-evidence controls=116
+
+COMMAND ["python3", "tools/cpu07-backlog2-prediction.py", "self-test"]
+PASS CPU07 UVM backlog: 12 positives, 2 exact checker rejections, 95/95 positive-only bins
+PASS CPU07 backlog2 wrong predictor: 72 identical hart streams,36 coherent snapshots,32 additional-recovery cases, exact saved-history UVM rejection
+PASS CPU07 wrong-predictor damaged-evidence controls=7
+
+COMMAND ["python3", "tools/cpu04-07-backlog2-test-archives.py"]
+PASS CPU04 backlog2 3632 observed cell groups / 3632 checked subcells
+PASS CPU05 backlog2 6957 observed cell groups / 6957 checked subcells
+PASS CPU06 backlog2 2388 observed cell groups / 2388 checked subcells
+PASS CPU07 backlog2 10964 observed cell groups / 460784 checked subcells
+PASS CPU07 UVM backlog: 12 positives, 2 exact checker rejections, 95/95 positive-only bins
+PASS CPU07 backlog2 wrong predictor: 72 identical hart streams,36 coherent snapshots,32 additional-recovery cases, exact saved-history UVM rejection
+PASS CPU4-7 additional archive corruption controls=44
+
+COMMAND ["python3", "tools/cpu08-10-test-backlog2.py"]
+test_extra_requirement_rejected (__main__.ArchiveRejections.test_extra_requirement_rejected) ... ok
+test_extra_timestamped_error_rejected (__main__.ArchiveRejections.test_extra_timestamped_error_rejected) ... ok
+test_fabricated_cell_rejected (__main__.ArchiveRejections.test_fabricated_cell_rejected) ... ok
+test_misleading_diagnostic_mention_rejected (__main__.ArchiveRejections.test_misleading_diagnostic_mention_rejected) ... ok
+test_missing_actual_unit_cell_rejected (__main__.ArchiveRejections.test_missing_actual_unit_cell_rejected) ... ok
+test_missing_artifact_rejected (__main__.ArchiveRejections.test_missing_artifact_rejected) ... ok
+test_missing_build_receipt_rejected (__main__.ArchiveRejections.test_missing_build_receipt_rejected) ... ok
+test_missing_raw_cell_rejected (__main__.ArchiveRejections.test_missing_raw_cell_rejected) ... ok
+test_missing_run_receipt_rejected (__main__.ArchiveRejections.test_missing_run_receipt_rejected) ... ok
+test_missing_source_rejected (__main__.ArchiveRejections.test_missing_source_rejected) ... ok
+test_negative_cannot_supply_coverage (__main__.ArchiveRejections.test_negative_cannot_supply_coverage) ... ok
+test_rehashed_wrong_build_sources_rejected (__main__.ArchiveRejections.test_rehashed_wrong_build_sources_rejected) ... ok
+test_rehashed_wrong_compiler_source_argument_rejected (__main__.ArchiveRejections.test_rehashed_wrong_compiler_source_argument_rejected) ... ok
+test_rehashed_wrong_top_rejected (__main__.ArchiveRejections.test_rehashed_wrong_top_rejected) ... ok
+test_relocated_archive_without_build_tree (__main__.ArchiveRejections.test_relocated_archive_without_build_tree) ... ok
+test_unchanged_archives (__main__.ArchiveRejections.test_unchanged_archives) ... ok
+test_unrelated_failure_rejected (__main__.ArchiveRejections.test_unrelated_failure_rejected) ... ok
+test_wrong_run_build_rejected (__main__.ArchiveRejections.test_wrong_run_build_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.354s
+
+OK
+
+COMMAND ["python3", "tools/cpu08-10-backlog2-coverage.py", "check"]
+PASS CPU8 flat index: 1976 observed cells, 5 strict requirement bindings
+PASS CPU9 flat index: 2126 observed cells, 5 strict requirement bindings
+PASS CPU10 flat index: 2700 observed cells, 6 strict requirement bindings
+
+COMMAND ["python3", "tools/cpu08-10-backlog2-coverage.py", "negative-tests"]
+PASS CPU8 flat index: 1976 observed cells, 5 strict requirement bindings
+PASS CPU9 flat index: 2126 observed cells, 5 strict requirement bindings
+PASS CPU10 flat index: 2700 observed cells, 6 strict requirement bindings
+PASS 27 flat-index rejection controls; all 16 bindings passed strict validate_checked
+
+COMMAND ["python3", "cores/cpu01/verification/backlog3/run.py", "check"]
+PASS CPU01 backlog3: 8112 measured cells per schedule; ISA/protocol/progress induction, 32 nonvacuity witnesses, 3 formal RTL counterexamples and repaired simulation replay
+
+COMMAND ["python3", "cores/cpu02/verification/backlog3/run.py", "check"]
+PASS CPU02 backlog3: 444 measured cells, 3 identical-trace controlled experiments, exact checker/RTL negatives and repair
+
+COMMAND ["python3", "cores/cpu03/verification/backlog3/run.py", "check"]
+PASS CPU03 backlog3: 18 FENCE.I interactions, 414 comparisons, actual stale-invalidation rejection and repaired replay
+
+COMMAND ["python3", "cores/cpu01/verification/backlog3/test_archive.py"]
+PASS CPU01 backlog3: 8112 measured cells per schedule; ISA/protocol/progress induction, 32 nonvacuity witnesses, 3 formal RTL counterexamples and repaired simulation replay
+PASS CPU01 backlog3: 45 damaged archive/formal/control variants rejected
+
+COMMAND ["python3", "cores/cpu02/verification/backlog3/test_archive.py"]
+PASS CPU02 backlog3: 444 measured cells, 3 identical-trace controlled experiments, exact checker/RTL negatives and repair
+PASS CPU02 backlog3: 27 damaged archive/negative-control variants rejected
+
+COMMAND ["python3", "cores/cpu03/verification/backlog3/test_archive.py"]
+PASS CPU03 backlog3: 18 FENCE.I interactions, 414 comparisons, actual stale-invalidation rejection and repaired replay
+PASS CPU03 backlog3: 21 damaged archive/control variants rejected
+
+COMMAND ["python3", "cores/cpu02/verification/backlog3/timing/run.py", "check"]
+PASS CPU02 timing supplement: 88 observed occupancy/stall/mix/seed cells; 56 identical-image runs and 11200 checked retirements per positive/repair campaign
+
+COMMAND ["python3", "cores/cpu02/verification/backlog3/timing/run.py", "self-test"]
+PASS CPU02 timing supplement: 88 observed occupancy/stall/mix/seed cells; 56 identical-image runs and 11200 checked retirements per positive/repair campaign
+PASS CPU02 timing supplement damaged-evidence controls=27
+
+COMMAND ["python3", "tools/cpu01-backlog3-inherited.py", "check"]
+PASS CPU1 inherited archive: 620 observed cells, four existing rows refreshed, zero new closures
+
+COMMAND ["python3", "tools/cpu01-backlog3-inherited.py", "self-test"]
+PASS CPU1 inherited archive: 620 observed cells, four existing rows refreshed, zero new closures
+PASS CPU1 inherited damaged-evidence controls=22
+
+COMMAND ["python3", "tools/cpu01-03-backlog3-mandatory.py", "check"]
+PASS CPU1 mandatory gate: all 12 original scenarios with independently checked interactions
+PASS CPU3 mandatory gate: all 12 original scenarios with independently checked interactions
+
+COMMAND ["python3", "tools/cpu01-03-backlog3-mandatory.py", "self-test"]
+PASS CPU1 mandatory gate damaged-evidence controls=36
+PASS CPU3 mandatory gate damaged-evidence controls=36
+
+COMMAND ["python3", "tools/cpu04-06-backlog3.py", "check", "--cpu", "4"]
+PASS CPU04 backlog3: 8 original rows; 1475 measured cells/controls
+
+COMMAND ["python3", "tools/cpu04-06-backlog3.py", "check", "--cpu", "6"]
+PASS CPU06 backlog3: 7 original rows; 2242 measured cells/controls
+
+COMMAND ["python3", "tools/cpu04-06-backlog3.py", "self-test"]
+PASS CPU4/6 backlog3 damaged-evidence controls=104
+
+COMMAND ["python3", "tools/cpu06-backlog3-retry.py", "check"]
+PASS CPU06 failed-quiesce retry archive: 12 checked cases, 1 exact RTL defect rejection
+
+COMMAND ["python3", "tools/cpu06-backlog3-retry.py", "self-test"]
+PASS CPU06 failed-quiesce retry archive: 12 checked cases, 1 exact RTL defect rejection
+PASS CPU06 retry damaged-evidence controls=37
+
+COMMAND ["python3", "tools/cpu06-backlog3-responses.py", "check"]
+PASS CPU06 response archive: 48 functional cells, 24 passive negative executions, 4 production-wire assertion rejections
+
+COMMAND ["python3", "tools/cpu06-backlog3-responses.py", "self-test"]
+PASS CPU06 response archive: 48 functional cells, 24 passive negative executions, 4 production-wire assertion rejections
+PASS CPU06 response archive: 48 functional cells, 24 passive negative executions, 4 production-wire assertion rejections
+PASS CPU06 response damaged-evidence controls=64; portable relocation passed without simulator/build tree
+
+COMMAND ["python3", "tools/cpu05-backlog3.py", "check"]
+PASS CPU5 backlog3 archive: 1008 independently checked full-core cells, 2 exact rejections
+
+COMMAND ["python3", "tools/cpu05-backlog3.py", "self-test"]
+PASS CPU5 backlog3 archive: 1008 independently checked full-core cells, 2 exact rejections
+PASS CPU5 backlog3 damaged-evidence controls=21
+
+COMMAND ["python3", "tools/cpu05-backlog3-privilege.py", "check"]
+PASS CPU5 backlog3 archive: 848 independently checked CSR trap cells, 2 exact rejections
+
+COMMAND ["python3", "tools/cpu05-backlog3-privilege.py", "self-test"]
+PASS CPU5 backlog3 archive: 848 independently checked CSR trap cells, 2 exact rejections
+PASS CPU5 backlog3 damaged-evidence controls=21
+
+COMMAND ["python3", "tools/cpu05-backlog3-controls.py", "check"]
+PASS CPU05 backlog2 6957 observed cell groups / 6957 checked subcells
+PASS CPU5 original checker obligations: word sign, stale TLB permission, FP rounding bit
+
+COMMAND ["python3", "tools/cpu05-backlog3-controls.py", "self-test"]
+PASS CPU05 backlog2 6957 observed cell groups / 6957 checked subcells
+PASS CPU5 original checker obligations: word sign, stale TLB permission, FP rounding bit
+PASS CPU05 backlog2 6957 observed cell groups / 6957 checked subcells
+PASS CPU05 backlog2 6957 observed cell groups / 6957 checked subcells
+PASS CPU05 backlog2 6957 observed cell groups / 6957 checked subcells
+PASS CPU05 backlog2 6957 observed cell groups / 6957 checked subcells
+PASS CPU05 backlog2 6957 observed cell groups / 6957 checked subcells
+PASS CPU05 backlog2 6957 observed cell groups / 6957 checked subcells
+PASS CPU05 backlog2 6957 observed cell groups / 6957 checked subcells
+PASS CPU05 backlog2 6957 observed cell groups / 6957 checked subcells
+PASS CPU05 backlog2 6957 observed cell groups / 6957 checked subcells
+PASS CPU05 backlog2 6957 observed cell groups / 6957 checked subcells
+PASS CPU5 control-evidence negative tests=12
+
+COMMAND ["python3", "tools/cpu08-10-backlog3.py", "check"]
+PASS CPU8 archived backlog3: 5 requirements, 62578 measured cells
+PASS CPU9 archived backlog3: 5 requirements, 61246 measured cells
+PASS CPU10 archived backlog3: 6 requirements, 36814 measured cells
+
+COMMAND ["python3", "tools/cpu08-10-test-backlog3.py"]
+PASS CPU8-10 backlog3 adversarial archive checks=54
+
+COMMAND ["python3", "tools/cpu08-10-backlog3-core.py", "check"]
+PASS CPU8 archived backlog3: 2 requirements, 24 measured cells
+PASS CPU9 archived backlog3: 2 requirements, 24 measured cells
+PASS CPU10 archived backlog3: 2 requirements, 24 measured cells
+
+COMMAND ["python3", "tools/cpu08-10-test-backlog3-core.py"]
+PASS CPU8-10 backlog3 core adversarial archive checks=54
+
+COMMAND ["python3", "tools/cpu07-backlog3-predictor.py", "check", "--cpu", "7"]
+PASS CPU7 archived backlog3: 2 requirements, 3492 measured cells
+
+COMMAND ["python3", "tools/cpu07-test-backlog3-predictor.py"]
+PASS CPU7 backlog3 predictor adversarial archive checks=18
+
+COMMAND ["python3", "tools/cpu07-10-backlog3-review.py", "check"]
+PASS CPU7-10 backlog3 publication review campaigns=7 runs=22 existing_cells=164202; no new simulation or coverage
+
+COMMAND ["python3", "tools/cpu07-10-test-backlog3-review.py"]
+PASS CPU7-10 publication adversarial checks=91 demonstrated_previous_acceptance_holes=61; canonical execution evidence unchanged
+
+COMMAND ["python3", "tools/cpu07-10-backlog3-bind.py", "check"]
+PASS CPU7 strict backlog3 bindings=2 cells=3492
+PASS CPU8 strict backlog3 bindings=5 cells=62602
+PASS CPU9 strict backlog3 bindings=5 cells=61270
+PASS CPU10 strict backlog3 bindings=6 cells=36838
+
+COMMAND ["python3", "tools/cpu07-10-backlog3-bind.py", "negative-tests"]
+PASS CPU7 backlog3 strict binding corruption controls=5
+PASS CPU8 backlog3 strict binding corruption controls=5
+PASS CPU9 backlog3 strict binding corruption controls=5
+PASS CPU10 backlog3 strict binding corruption controls=5

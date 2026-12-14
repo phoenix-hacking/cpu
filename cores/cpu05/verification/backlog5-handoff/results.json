@@ -1,0 +1,4434 @@
+{
+  "build": {
+    "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+    "build_log": "cores/cpu05/verification/backlog5-handoff/backlog5-handoff-build.log",
+    "build_log_sha256": "b33fcade35b49eab8f183210c00215d23b0a8208a00c9709022237c7bc9a3c43",
+    "compilation": [
+      "make",
+      "-C",
+      "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff",
+      "-f",
+      "Vcpu05_backlog5_handoff_tb.mk",
+      "-j",
+      "2",
+      "OPT_FAST=-O0",
+      "OPT_SLOW=-O0",
+      "CXXFLAGS=-std=c++20"
+    ],
+    "generation": [
+      "verilator",
+      "--cc",
+      "--exe",
+      "--main",
+      "--timing",
+      "--assert",
+      "-Wall",
+      "-Wno-UNUSEDSIGNAL",
+      "-Wno-UNUSEDPARAM",
+      "-Wno-PINCONNECTEMPTY",
+      "--output-split-cfuncs",
+      "500",
+      "--output-groups",
+      "16",
+      "--top-module",
+      "cpu05_backlog5_handoff_tb",
+      "cores/cpu05/rtl/cpu05_pkg.sv",
+      "cores/cpu05/rtl/cpu05_fp_pkg.sv",
+      "cores/cpu05/rtl/cpu05_fp_execute.sv",
+      "cores/cpu05/rtl/rv64c_decode.sv",
+      "cores/cpu05/rtl/rv64_execute.sv",
+      "cores/cpu05/rtl/cpu05_pmp.sv",
+      "cores/cpu05/rtl/cpu05_csr.sv",
+      "cores/cpu05/rtl/cpu05_mmu.sv",
+      "cores/cpu05/rtl/cpu05_engine.sv",
+      "cores/cpu05/rtl/cpu05_core.sv",
+      "cores/cpu05/rtl/cpu05_l2.sv",
+      "cores/cpu05/rtl/cpu05_soc.sv",
+      "cores/cpu05/verification/backlog5-handoff/tb.sv",
+      "--Mdir",
+      "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff",
+      "-o",
+      "sim"
+    ],
+    "link_log": "cores/cpu05/verification/backlog5-handoff/backlog5-handoff-link.log",
+    "link_log_sha256": "9f292b928728345bcbc9a700f4aae3962a35ee5d8a5f1da6924f9d9b05c2dd09",
+    "source_hashes": {
+      "cores/cpu05/rtl/cpu05_core.sv": "9cfff6668ed17ac2172d3e4ff9b9690057e93fe70f8e8620646b41fd0ae9a166",
+      "cores/cpu05/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+      "cores/cpu05/rtl/cpu05_engine.sv": "a5b95379d6cb5166f6bf73193f4caf7f92b6db5dda00baed3f073ba90f18c008",
+      "cores/cpu05/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+      "cores/cpu05/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+      "cores/cpu05/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+      "cores/cpu05/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+      "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+      "cores/cpu05/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+      "cores/cpu05/rtl/cpu05_soc.sv": "ea8cbd998622c523aecd6f24a509ed36b727c5bbcb5e0a20ec0b15cf3ace8aad",
+      "cores/cpu05/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+      "cores/cpu05/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+      "cores/cpu05/verification/backlog5-handoff/tb.sv": "47da3864e373f39ee444569dccedcd4c50e50787307e625dd237a67768358510"
+    },
+    "verilator_version": "Verilator 5.054 2026-11-01 rev v5.054"
+  },
+  "cells": {
+    "supervisor-entry/dtb/valid/plic": 5,
+    "supervisor-entry/dtb/valid/ram": 5,
+    "supervisor-entry/dtb/valid/timer": 5,
+    "supervisor-entry/dtb/valid/uart": 5,
+    "supervisor-entry/dtb/wrong/plic": 1,
+    "supervisor-entry/dtb/wrong/ram": 1,
+    "supervisor-entry/dtb/wrong/timer": 1,
+    "supervisor-entry/dtb/wrong/uart": 1,
+    "supervisor-entry/hart/valid/plic": 5,
+    "supervisor-entry/hart/valid/ram": 5,
+    "supervisor-entry/hart/valid/timer": 5,
+    "supervisor-entry/hart/valid/uart": 5,
+    "supervisor-entry/hart/wrong/plic": 1,
+    "supervisor-entry/hart/wrong/ram": 1,
+    "supervisor-entry/hart/wrong/timer": 1,
+    "supervisor-entry/hart/wrong/uart": 1,
+    "supervisor-entry/satp/valid/plic": 4,
+    "supervisor-entry/satp/valid/ram": 4,
+    "supervisor-entry/satp/valid/timer": 4,
+    "supervisor-entry/satp/valid/uart": 4,
+    "supervisor-entry/satp/wrong/plic": 2,
+    "supervisor-entry/satp/wrong/ram": 2,
+    "supervisor-entry/satp/wrong/timer": 2,
+    "supervisor-entry/satp/wrong/uart": 2,
+    "supervisor-sv39/dtb/valid/plic": 5,
+    "supervisor-sv39/dtb/valid/ram": 5,
+    "supervisor-sv39/dtb/valid/timer": 5,
+    "supervisor-sv39/dtb/valid/uart": 5,
+    "supervisor-sv39/dtb/wrong/plic": 1,
+    "supervisor-sv39/dtb/wrong/ram": 1,
+    "supervisor-sv39/dtb/wrong/timer": 1,
+    "supervisor-sv39/dtb/wrong/uart": 1,
+    "supervisor-sv39/hart/valid/plic": 5,
+    "supervisor-sv39/hart/valid/ram": 5,
+    "supervisor-sv39/hart/valid/timer": 5,
+    "supervisor-sv39/hart/valid/uart": 5,
+    "supervisor-sv39/hart/wrong/plic": 1,
+    "supervisor-sv39/hart/wrong/ram": 1,
+    "supervisor-sv39/hart/wrong/timer": 1,
+    "supervisor-sv39/hart/wrong/uart": 1,
+    "supervisor-sv39/satp/valid/plic": 4,
+    "supervisor-sv39/satp/valid/ram": 4,
+    "supervisor-sv39/satp/valid/timer": 4,
+    "supervisor-sv39/satp/valid/uart": 4,
+    "supervisor-sv39/satp/wrong/plic": 2,
+    "supervisor-sv39/satp/wrong/ram": 2,
+    "supervisor-sv39/satp/wrong/timer": 2,
+    "supervisor-sv39/satp/wrong/uart": 2,
+    "user-sv39/dtb/valid/plic": 5,
+    "user-sv39/dtb/valid/ram": 5,
+    "user-sv39/dtb/valid/timer": 5,
+    "user-sv39/dtb/valid/uart": 5,
+    "user-sv39/dtb/wrong/plic": 1,
+    "user-sv39/dtb/wrong/ram": 1,
+    "user-sv39/dtb/wrong/timer": 1,
+    "user-sv39/dtb/wrong/uart": 1,
+    "user-sv39/hart/valid/plic": 5,
+    "user-sv39/hart/valid/ram": 5,
+    "user-sv39/hart/valid/timer": 5,
+    "user-sv39/hart/valid/uart": 5,
+    "user-sv39/hart/wrong/plic": 1,
+    "user-sv39/hart/wrong/ram": 1,
+    "user-sv39/hart/wrong/timer": 1,
+    "user-sv39/hart/wrong/uart": 1,
+    "user-sv39/satp/valid/plic": 4,
+    "user-sv39/satp/valid/ram": 4,
+    "user-sv39/satp/valid/timer": 4,
+    "user-sv39/satp/valid/uart": 4,
+    "user-sv39/satp/wrong/plic": 2,
+    "user-sv39/satp/wrong/ram": 2,
+    "user-sv39/satp/wrong/timer": 2,
+    "user-sv39/satp/wrong/uart": 2
+  },
+  "cpu": 5,
+  "defined": 72,
+  "external_boot_sha256": "7323e258fd33877c8ef216b0404f165458ebf94d275a86634639b65ccba18a4e",
+  "requirements_closed": [
+    "CPU05-V018"
+  ],
+  "runs": [
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=0",
+        "+REGION=0",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c0-r0.log",
+      "log_sha256": "447bd658386e886ec358e7ca469f7c3dbd50f224420eb7a2ff077268625d75f5",
+      "name": "matrix-c0-r0",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/ram": 1,
+          "supervisor-entry/hart/valid/ram": 1,
+          "supervisor-entry/satp/valid/ram": 1,
+          "supervisor-sv39/dtb/valid/ram": 1,
+          "supervisor-sv39/hart/valid/ram": 1,
+          "supervisor-sv39/satp/valid/ram": 1,
+          "user-sv39/dtb/valid/ram": 1,
+          "user-sv39/hart/valid/ram": 1,
+          "user-sv39/satp/valid/ram": 1
+        },
+        "counts": [
+          0,
+          0,
+          3,
+          0,
+          24,
+          61,
+          21,
+          33,
+          7,
+          316
+        ],
+        "observations": [
+          [
+            0,
+            0,
+            0,
+            0,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            1234605616436508552,
+            0,
+            1,
+            31
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            0,
+            1,
+            48
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            0,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=0",
+        "+REGION=1",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c0-r1.log",
+      "log_sha256": "9e8027d139ef6bb13842194f4c6ef261a9fd1b35e4f6f722250ca8a78b607df5",
+      "name": "matrix-c0-r1",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/uart": 1,
+          "supervisor-entry/hart/valid/uart": 1,
+          "supervisor-entry/satp/valid/uart": 1,
+          "supervisor-sv39/dtb/valid/uart": 1,
+          "supervisor-sv39/hart/valid/uart": 1,
+          "supervisor-sv39/satp/valid/uart": 1,
+          "user-sv39/dtb/valid/uart": 1,
+          "user-sv39/hart/valid/uart": 1,
+          "user-sv39/satp/valid/uart": 1
+        },
+        "counts": [
+          0,
+          1,
+          3,
+          3,
+          24,
+          55,
+          21,
+          29,
+          5,
+          301
+        ],
+        "observations": [
+          [
+            0,
+            1,
+            0,
+            0,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            96,
+            0,
+            1,
+            29
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            96,
+            0,
+            1,
+            44
+          ],
+          [
+            2,
+            1,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            96,
+            0,
+            0,
+            54
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=0",
+        "+REGION=2",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c0-r2.log",
+      "log_sha256": "36016776839b89022bec4cfc1264ec650494092e760014c15e2d44c66d5ae93d",
+      "name": "matrix-c0-r2",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/timer": 1,
+          "supervisor-entry/hart/valid/timer": 1,
+          "supervisor-entry/satp/valid/timer": 1,
+          "supervisor-sv39/dtb/valid/timer": 1,
+          "supervisor-sv39/hart/valid/timer": 1,
+          "supervisor-sv39/satp/valid/timer": 1,
+          "user-sv39/dtb/valid/timer": 1,
+          "user-sv39/hart/valid/timer": 1,
+          "user-sv39/satp/valid/timer": 1
+        },
+        "counts": [
+          0,
+          2,
+          3,
+          3,
+          24,
+          61,
+          21,
+          33,
+          7,
+          313
+        ],
+        "observations": [
+          [
+            0,
+            2,
+            0,
+            0,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            18446744073709551615,
+            0,
+            1,
+            31
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            0,
+            1,
+            48
+          ],
+          [
+            2,
+            2,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            0,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=0",
+        "+REGION=3",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c0-r3.log",
+      "log_sha256": "e709e367e33fb8173a790323ca8f82713db19345b233843e8f9da0e26ce1ec5c",
+      "name": "matrix-c0-r3",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/plic": 1,
+          "supervisor-entry/hart/valid/plic": 1,
+          "supervisor-entry/satp/valid/plic": 1,
+          "supervisor-sv39/dtb/valid/plic": 1,
+          "supervisor-sv39/hart/valid/plic": 1,
+          "supervisor-sv39/satp/valid/plic": 1,
+          "user-sv39/dtb/valid/plic": 1,
+          "user-sv39/hart/valid/plic": 1,
+          "user-sv39/satp/valid/plic": 1
+        },
+        "counts": [
+          0,
+          3,
+          3,
+          3,
+          24,
+          58,
+          21,
+          31,
+          6,
+          295
+        ],
+        "observations": [
+          [
+            0,
+            3,
+            0,
+            0,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            0,
+            0,
+            1,
+            30
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            0,
+            0,
+            1,
+            46
+          ],
+          [
+            2,
+            3,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            0,
+            0,
+            0,
+            57
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=0",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c1-r0.log",
+      "log_sha256": "8b8cce627e808ea6ce10a470fa864ada605a020d744540db205e40c46e36b4e1",
+      "name": "matrix-c1-r0",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/ram": 1,
+          "supervisor-entry/hart/wrong/ram": 1,
+          "supervisor-entry/satp/valid/ram": 1,
+          "supervisor-sv39/dtb/valid/ram": 1,
+          "supervisor-sv39/hart/wrong/ram": 1,
+          "supervisor-sv39/satp/valid/ram": 1,
+          "user-sv39/dtb/valid/ram": 1,
+          "user-sv39/hart/wrong/ram": 1,
+          "user-sv39/satp/valid/ram": 1
+        },
+        "counts": [
+          1,
+          0,
+          3,
+          0,
+          24,
+          61,
+          21,
+          33,
+          7,
+          316
+        ],
+        "observations": [
+          [
+            0,
+            0,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            1234605616436508552,
+            1,
+            1,
+            31
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            1,
+            1,
+            48
+          ],
+          [
+            2,
+            0,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            1,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=1",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c1-r1.log",
+      "log_sha256": "fd18216aa3da0368a07c19673114507072e6c2870179a25f5d74a49ac47d2ddc",
+      "name": "matrix-c1-r1",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/uart": 1,
+          "supervisor-entry/hart/wrong/uart": 1,
+          "supervisor-entry/satp/valid/uart": 1,
+          "supervisor-sv39/dtb/valid/uart": 1,
+          "supervisor-sv39/hart/wrong/uart": 1,
+          "supervisor-sv39/satp/valid/uart": 1,
+          "user-sv39/dtb/valid/uart": 1,
+          "user-sv39/hart/wrong/uart": 1,
+          "user-sv39/satp/valid/uart": 1
+        },
+        "counts": [
+          1,
+          1,
+          3,
+          3,
+          24,
+          55,
+          21,
+          29,
+          5,
+          301
+        ],
+        "observations": [
+          [
+            0,
+            1,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            96,
+            1,
+            1,
+            29
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            96,
+            1,
+            1,
+            44
+          ],
+          [
+            2,
+            1,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            96,
+            1,
+            0,
+            54
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=2",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c1-r2.log",
+      "log_sha256": "31b20ec3a6616ecba2dd9d2c9a8b0e3b55cd2fcc7f67e933b9646c85beb756bf",
+      "name": "matrix-c1-r2",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/timer": 1,
+          "supervisor-entry/hart/wrong/timer": 1,
+          "supervisor-entry/satp/valid/timer": 1,
+          "supervisor-sv39/dtb/valid/timer": 1,
+          "supervisor-sv39/hart/wrong/timer": 1,
+          "supervisor-sv39/satp/valid/timer": 1,
+          "user-sv39/dtb/valid/timer": 1,
+          "user-sv39/hart/wrong/timer": 1,
+          "user-sv39/satp/valid/timer": 1
+        },
+        "counts": [
+          1,
+          2,
+          3,
+          3,
+          24,
+          61,
+          21,
+          33,
+          7,
+          313
+        ],
+        "observations": [
+          [
+            0,
+            2,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            18446744073709551615,
+            1,
+            1,
+            31
+          ],
+          [
+            1,
+            2,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            1,
+            1,
+            48
+          ],
+          [
+            2,
+            2,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            1,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=3",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c1-r3.log",
+      "log_sha256": "844823cfd03048a853d6b63f32032430acff8b2cb2694a259dd6acb55c58346b",
+      "name": "matrix-c1-r3",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/plic": 1,
+          "supervisor-entry/hart/wrong/plic": 1,
+          "supervisor-entry/satp/valid/plic": 1,
+          "supervisor-sv39/dtb/valid/plic": 1,
+          "supervisor-sv39/hart/wrong/plic": 1,
+          "supervisor-sv39/satp/valid/plic": 1,
+          "user-sv39/dtb/valid/plic": 1,
+          "user-sv39/hart/wrong/plic": 1,
+          "user-sv39/satp/valid/plic": 1
+        },
+        "counts": [
+          1,
+          3,
+          3,
+          3,
+          24,
+          58,
+          21,
+          31,
+          6,
+          295
+        ],
+        "observations": [
+          [
+            0,
+            3,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            0,
+            1,
+            1,
+            30
+          ],
+          [
+            1,
+            3,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            0,
+            1,
+            1,
+            46
+          ],
+          [
+            2,
+            3,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            0,
+            1,
+            0,
+            57
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=0",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c2-r0.log",
+      "log_sha256": "3f7a8b4d3cb18ca68d0235f036212874bd8135fc4cc65e3b0da5150e5825d946",
+      "name": "matrix-c2-r0",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/wrong/ram": 1,
+          "supervisor-entry/hart/valid/ram": 1,
+          "supervisor-entry/satp/valid/ram": 1,
+          "supervisor-sv39/dtb/wrong/ram": 1,
+          "supervisor-sv39/hart/valid/ram": 1,
+          "supervisor-sv39/satp/valid/ram": 1,
+          "user-sv39/dtb/wrong/ram": 1,
+          "user-sv39/hart/valid/ram": 1,
+          "user-sv39/satp/valid/ram": 1
+        },
+        "counts": [
+          2,
+          0,
+          3,
+          0,
+          24,
+          61,
+          21,
+          33,
+          7,
+          316
+        ],
+        "observations": [
+          [
+            0,
+            0,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            1234605616436508552,
+            2,
+            1,
+            31
+          ],
+          [
+            1,
+            0,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            1234605616436508552,
+            2,
+            1,
+            48
+          ],
+          [
+            2,
+            0,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            1234605616436508552,
+            2,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=1",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c2-r1.log",
+      "log_sha256": "b31f063f9b8cd72f60a9c71013c106400f08cfde8b6bdaf89b5ce6d0bae43ae4",
+      "name": "matrix-c2-r1",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/wrong/uart": 1,
+          "supervisor-entry/hart/valid/uart": 1,
+          "supervisor-entry/satp/valid/uart": 1,
+          "supervisor-sv39/dtb/wrong/uart": 1,
+          "supervisor-sv39/hart/valid/uart": 1,
+          "supervisor-sv39/satp/valid/uart": 1,
+          "user-sv39/dtb/wrong/uart": 1,
+          "user-sv39/hart/valid/uart": 1,
+          "user-sv39/satp/valid/uart": 1
+        },
+        "counts": [
+          2,
+          1,
+          3,
+          3,
+          24,
+          55,
+          21,
+          29,
+          5,
+          301
+        ],
+        "observations": [
+          [
+            0,
+            1,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            96,
+            2,
+            1,
+            29
+          ],
+          [
+            1,
+            1,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            96,
+            2,
+            1,
+            44
+          ],
+          [
+            2,
+            1,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            96,
+            2,
+            0,
+            54
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=2",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c2-r2.log",
+      "log_sha256": "1af6532f4b43df5feb63852610b78938407895235ea46a8b1fab4d7a4a9e9c52",
+      "name": "matrix-c2-r2",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/wrong/timer": 1,
+          "supervisor-entry/hart/valid/timer": 1,
+          "supervisor-entry/satp/valid/timer": 1,
+          "supervisor-sv39/dtb/wrong/timer": 1,
+          "supervisor-sv39/hart/valid/timer": 1,
+          "supervisor-sv39/satp/valid/timer": 1,
+          "user-sv39/dtb/wrong/timer": 1,
+          "user-sv39/hart/valid/timer": 1,
+          "user-sv39/satp/valid/timer": 1
+        },
+        "counts": [
+          2,
+          2,
+          3,
+          3,
+          24,
+          61,
+          21,
+          33,
+          7,
+          313
+        ],
+        "observations": [
+          [
+            0,
+            2,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            18446744073709551615,
+            2,
+            1,
+            31
+          ],
+          [
+            1,
+            2,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            18446744073709551615,
+            2,
+            1,
+            48
+          ],
+          [
+            2,
+            2,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            18446744073709551615,
+            2,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=3",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c2-r3.log",
+      "log_sha256": "c65bb1e1d2c09b56891bdb47bb34adb4f55fc26adde57661a8afa6529dfec9e7",
+      "name": "matrix-c2-r3",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/wrong/plic": 1,
+          "supervisor-entry/hart/valid/plic": 1,
+          "supervisor-entry/satp/valid/plic": 1,
+          "supervisor-sv39/dtb/wrong/plic": 1,
+          "supervisor-sv39/hart/valid/plic": 1,
+          "supervisor-sv39/satp/valid/plic": 1,
+          "user-sv39/dtb/wrong/plic": 1,
+          "user-sv39/hart/valid/plic": 1,
+          "user-sv39/satp/valid/plic": 1
+        },
+        "counts": [
+          2,
+          3,
+          3,
+          3,
+          24,
+          58,
+          21,
+          31,
+          6,
+          295
+        ],
+        "observations": [
+          [
+            0,
+            3,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            0,
+            2,
+            1,
+            30
+          ],
+          [
+            1,
+            3,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            0,
+            2,
+            1,
+            46
+          ],
+          [
+            2,
+            3,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            0,
+            2,
+            0,
+            57
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=0",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c3-r0.log",
+      "log_sha256": "462728b3c0242263bf056a3e6fa5a9eb4326561b5c7925445bcfb9fc39476f8c",
+      "name": "matrix-c3-r0",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/ram": 1,
+          "supervisor-entry/hart/valid/ram": 1,
+          "supervisor-entry/satp/wrong/ram": 1,
+          "supervisor-sv39/dtb/valid/ram": 1,
+          "supervisor-sv39/hart/valid/ram": 1,
+          "supervisor-sv39/satp/wrong/ram": 1,
+          "user-sv39/dtb/valid/ram": 1,
+          "user-sv39/hart/valid/ram": 1,
+          "user-sv39/satp/wrong/ram": 1
+        },
+        "counts": [
+          3,
+          0,
+          3,
+          0,
+          24,
+          61,
+          21,
+          33,
+          7,
+          316
+        ],
+        "observations": [
+          [
+            0,
+            0,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            1234605616436508552,
+            4,
+            1,
+            31
+          ],
+          [
+            1,
+            0,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            4,
+            1,
+            48
+          ],
+          [
+            2,
+            0,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            4,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=1",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c3-r1.log",
+      "log_sha256": "494c21627a724902f0e948e59aaad33d68c5b093839178c9fb4e3665b1e43ba9",
+      "name": "matrix-c3-r1",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/uart": 1,
+          "supervisor-entry/hart/valid/uart": 1,
+          "supervisor-entry/satp/wrong/uart": 1,
+          "supervisor-sv39/dtb/valid/uart": 1,
+          "supervisor-sv39/hart/valid/uart": 1,
+          "supervisor-sv39/satp/wrong/uart": 1,
+          "user-sv39/dtb/valid/uart": 1,
+          "user-sv39/hart/valid/uart": 1,
+          "user-sv39/satp/wrong/uart": 1
+        },
+        "counts": [
+          3,
+          1,
+          3,
+          3,
+          24,
+          55,
+          21,
+          29,
+          5,
+          301
+        ],
+        "observations": [
+          [
+            0,
+            1,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            96,
+            4,
+            1,
+            29
+          ],
+          [
+            1,
+            1,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            96,
+            4,
+            1,
+            44
+          ],
+          [
+            2,
+            1,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            96,
+            4,
+            0,
+            54
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=2",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c3-r2.log",
+      "log_sha256": "7ffe434bdc6e2d9a14b20bce7934d0b05f8a20937f5f6bbf8575b84a04c72cf4",
+      "name": "matrix-c3-r2",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/timer": 1,
+          "supervisor-entry/hart/valid/timer": 1,
+          "supervisor-entry/satp/wrong/timer": 1,
+          "supervisor-sv39/dtb/valid/timer": 1,
+          "supervisor-sv39/hart/valid/timer": 1,
+          "supervisor-sv39/satp/wrong/timer": 1,
+          "user-sv39/dtb/valid/timer": 1,
+          "user-sv39/hart/valid/timer": 1,
+          "user-sv39/satp/wrong/timer": 1
+        },
+        "counts": [
+          3,
+          2,
+          3,
+          3,
+          24,
+          61,
+          21,
+          33,
+          7,
+          313
+        ],
+        "observations": [
+          [
+            0,
+            2,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            18446744073709551615,
+            4,
+            1,
+            31
+          ],
+          [
+            1,
+            2,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            4,
+            1,
+            48
+          ],
+          [
+            2,
+            2,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            4,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=3",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c3-r3.log",
+      "log_sha256": "40f27919b8e7d8076dd6b68c63e530a2a80bb06085c2276a0c00b07da3776a7a",
+      "name": "matrix-c3-r3",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/plic": 1,
+          "supervisor-entry/hart/valid/plic": 1,
+          "supervisor-entry/satp/wrong/plic": 1,
+          "supervisor-sv39/dtb/valid/plic": 1,
+          "supervisor-sv39/hart/valid/plic": 1,
+          "supervisor-sv39/satp/wrong/plic": 1,
+          "user-sv39/dtb/valid/plic": 1,
+          "user-sv39/hart/valid/plic": 1,
+          "user-sv39/satp/wrong/plic": 1
+        },
+        "counts": [
+          3,
+          3,
+          3,
+          3,
+          24,
+          58,
+          21,
+          31,
+          6,
+          295
+        ],
+        "observations": [
+          [
+            0,
+            3,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            0,
+            4,
+            1,
+            30
+          ],
+          [
+            1,
+            3,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            0,
+            4,
+            1,
+            46
+          ],
+          [
+            2,
+            3,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            0,
+            4,
+            0,
+            57
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=0",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c4-r0.log",
+      "log_sha256": "70477aeadc323777b8ac5144ee5ff281ecc1334c27e923f569b31c0b38028136",
+      "name": "matrix-c4-r0",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/ram": 1,
+          "supervisor-entry/hart/valid/ram": 1,
+          "supervisor-entry/satp/wrong/ram": 1,
+          "supervisor-sv39/dtb/valid/ram": 1,
+          "supervisor-sv39/hart/valid/ram": 1,
+          "supervisor-sv39/satp/wrong/ram": 1,
+          "user-sv39/dtb/valid/ram": 1,
+          "user-sv39/hart/valid/ram": 1,
+          "user-sv39/satp/wrong/ram": 1
+        },
+        "counts": [
+          4,
+          0,
+          3,
+          0,
+          32,
+          61,
+          21,
+          33,
+          7,
+          336
+        ],
+        "observations": [
+          [
+            0,
+            0,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            4,
+            1,
+            31
+          ],
+          [
+            1,
+            0,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            4,
+            1,
+            48
+          ],
+          [
+            2,
+            0,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            4,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=1",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c4-r1.log",
+      "log_sha256": "e3ac1efaf1ae44d5fab4c42fbb900c098992caa9b923226353de0ce554b1837f",
+      "name": "matrix-c4-r1",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/uart": 1,
+          "supervisor-entry/hart/valid/uart": 1,
+          "supervisor-entry/satp/wrong/uart": 1,
+          "supervisor-sv39/dtb/valid/uart": 1,
+          "supervisor-sv39/hart/valid/uart": 1,
+          "supervisor-sv39/satp/wrong/uart": 1,
+          "user-sv39/dtb/valid/uart": 1,
+          "user-sv39/hart/valid/uart": 1,
+          "user-sv39/satp/wrong/uart": 1
+        },
+        "counts": [
+          4,
+          1,
+          3,
+          3,
+          34,
+          55,
+          21,
+          29,
+          5,
+          325
+        ],
+        "observations": [
+          [
+            0,
+            1,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            96,
+            4,
+            1,
+            29
+          ],
+          [
+            1,
+            1,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            96,
+            4,
+            1,
+            44
+          ],
+          [
+            2,
+            1,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            96,
+            4,
+            0,
+            54
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=2",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c4-r2.log",
+      "log_sha256": "59af8875271b6102de521df131a88e30823291bc1bc5c17962b1e732019a0d53",
+      "name": "matrix-c4-r2",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/timer": 1,
+          "supervisor-entry/hart/valid/timer": 1,
+          "supervisor-entry/satp/wrong/timer": 1,
+          "supervisor-sv39/dtb/valid/timer": 1,
+          "supervisor-sv39/hart/valid/timer": 1,
+          "supervisor-sv39/satp/wrong/timer": 1,
+          "user-sv39/dtb/valid/timer": 1,
+          "user-sv39/hart/valid/timer": 1,
+          "user-sv39/satp/wrong/timer": 1
+        },
+        "counts": [
+          4,
+          2,
+          3,
+          3,
+          34,
+          61,
+          21,
+          33,
+          7,
+          337
+        ],
+        "observations": [
+          [
+            0,
+            2,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            4,
+            1,
+            31
+          ],
+          [
+            1,
+            2,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            4,
+            1,
+            48
+          ],
+          [
+            2,
+            2,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            4,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=3",
+        "+STRICT_STAGE=-1",
+        "+DELAY=3"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/matrix-c4-r3.log",
+      "log_sha256": "7ff0645e7f4c534c38f833878c0cbc2041bc07321e21a9f6b72e29ecc8b9d2d3",
+      "name": "matrix-c4-r3",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/plic": 1,
+          "supervisor-entry/hart/valid/plic": 1,
+          "supervisor-entry/satp/wrong/plic": 1,
+          "supervisor-sv39/dtb/valid/plic": 1,
+          "supervisor-sv39/hart/valid/plic": 1,
+          "supervisor-sv39/satp/wrong/plic": 1,
+          "user-sv39/dtb/valid/plic": 1,
+          "user-sv39/hart/valid/plic": 1,
+          "user-sv39/satp/wrong/plic": 1
+        },
+        "counts": [
+          4,
+          3,
+          3,
+          3,
+          34,
+          58,
+          21,
+          31,
+          6,
+          319
+        ],
+        "observations": [
+          [
+            0,
+            3,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            0,
+            4,
+            1,
+            30
+          ],
+          [
+            1,
+            3,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            0,
+            4,
+            1,
+            46
+          ],
+          [
+            2,
+            3,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            0,
+            4,
+            0,
+            57
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=0",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c1-r0-s0.log",
+      "log_sha256": "3dfa29a660e9a4f6dbe833c15878c3865d4b708409cd82ccd8ac59db5c7c4016",
+      "name": "negative-c1-r0-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            0,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            1234605616436508552,
+            1,
+            1,
+            31
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=0",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c1-r0-s1.log",
+      "log_sha256": "6b041018658f9be337c1342a25af073a6dfa6dc34eca1fd14c8e1573ef33a9d7",
+      "name": "negative-c1-r0-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            0,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            1234605616436508552,
+            1,
+            1,
+            31
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            1,
+            1,
+            48
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=0",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c1-r0-s2.log",
+      "log_sha256": "0221d8f0e082f8c768f1cb8d8bd28c2e5d1b57d08d4797f9be5af5c62f48a8df",
+      "name": "negative-c1-r0-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            0,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            1234605616436508552,
+            1,
+            1,
+            31
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            1,
+            1,
+            48
+          ],
+          [
+            2,
+            0,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            1,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=1",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c1-r1-s0.log",
+      "log_sha256": "b8d73002aa4bb6f5ffd8500da59ae969956424c1a70fbf52ca9e2ae0146cfa72",
+      "name": "negative-c1-r1-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            1,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            96,
+            1,
+            1,
+            29
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=1",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c1-r1-s1.log",
+      "log_sha256": "13f8f86e94e92b8ed72e67ea797297a832065b88447db9ceadb16407f3e777fb",
+      "name": "negative-c1-r1-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            1,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            96,
+            1,
+            1,
+            29
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            96,
+            1,
+            1,
+            44
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=1",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c1-r1-s2.log",
+      "log_sha256": "9188002c1ff4204dcac0a37f694a18dfb2abe104b426208292ce2e01a14f3137",
+      "name": "negative-c1-r1-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            1,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            96,
+            1,
+            1,
+            29
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            96,
+            1,
+            1,
+            44
+          ],
+          [
+            2,
+            1,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            96,
+            1,
+            0,
+            54
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=2",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c1-r2-s0.log",
+      "log_sha256": "ccf8d98cd9a94bd6b3c3db5a4479deb3631d5ec9118222bb5f13e769591226a3",
+      "name": "negative-c1-r2-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            2,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            18446744073709551615,
+            1,
+            1,
+            31
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=2",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c1-r2-s1.log",
+      "log_sha256": "9ce4ce7037658f8cfec160eaf55ac7f39bb5a8f0b0c0cf36d764a4f54074c39b",
+      "name": "negative-c1-r2-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            2,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            18446744073709551615,
+            1,
+            1,
+            31
+          ],
+          [
+            1,
+            2,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            1,
+            1,
+            48
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=2",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c1-r2-s2.log",
+      "log_sha256": "5437ce8fae857154af2af9975bb09546fbef07fb1f0824335c736a0f856d9404",
+      "name": "negative-c1-r2-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            2,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            18446744073709551615,
+            1,
+            1,
+            31
+          ],
+          [
+            1,
+            2,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            1,
+            1,
+            48
+          ],
+          [
+            2,
+            2,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            1,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=3",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c1-r3-s0.log",
+      "log_sha256": "643bd695418ca167603a1c04d13c0bc3c05f222a590679b8ddc1dc87d8eb0f92",
+      "name": "negative-c1-r3-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            3,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            0,
+            1,
+            1,
+            30
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=3",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c1-r3-s1.log",
+      "log_sha256": "ea78175f7a6a9722371ed9425265212a7ae1332751cb7f04f500223aac10b070",
+      "name": "negative-c1-r3-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            3,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            0,
+            1,
+            1,
+            30
+          ],
+          [
+            1,
+            3,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            0,
+            1,
+            1,
+            46
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=1",
+        "+REGION=3",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c1-r3-s2.log",
+      "log_sha256": "92c3c5df8b7d9f5de38b1b8ed16fcb4b2caddab74e9f1f67e626e06d49980bf9",
+      "name": "negative-c1-r3-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            3,
+            1,
+            1,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            0,
+            1,
+            1,
+            30
+          ],
+          [
+            1,
+            3,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            0,
+            1,
+            1,
+            46
+          ],
+          [
+            2,
+            3,
+            1,
+            1,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            0,
+            1,
+            0,
+            57
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=0",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c2-r0-s0.log",
+      "log_sha256": "9cdaba4afeaf5d4dca67028493bf624bb8de51496fa27a3d4cd5469a7a552be1",
+      "name": "negative-c2-r0-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            0,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            1234605616436508552,
+            2,
+            1,
+            31
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=0",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c2-r0-s1.log",
+      "log_sha256": "e0ef9529307d7eaa5467acb7ec9dfcb67b5538c57e6dcd91ed15853d4cdfd543",
+      "name": "negative-c2-r0-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            0,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            1234605616436508552,
+            2,
+            1,
+            31
+          ],
+          [
+            1,
+            0,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            1234605616436508552,
+            2,
+            1,
+            48
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=0",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c2-r0-s2.log",
+      "log_sha256": "a48f0d3b92da4f45bd8c79e024e92289f3294d15c881f88d88eeef510c28dacc",
+      "name": "negative-c2-r0-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            0,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            1234605616436508552,
+            2,
+            1,
+            31
+          ],
+          [
+            1,
+            0,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            1234605616436508552,
+            2,
+            1,
+            48
+          ],
+          [
+            2,
+            0,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            1234605616436508552,
+            2,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=1",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c2-r1-s0.log",
+      "log_sha256": "e5a56351c3648b13b03874db7368f66aced8f3333b873a691a6c1ee706fb7f93",
+      "name": "negative-c2-r1-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            1,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            96,
+            2,
+            1,
+            29
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=1",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c2-r1-s1.log",
+      "log_sha256": "ce6b3aab860931d9996342cb695f86247a9e0aed723d10fbde387eb892b58b49",
+      "name": "negative-c2-r1-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            1,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            96,
+            2,
+            1,
+            29
+          ],
+          [
+            1,
+            1,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            96,
+            2,
+            1,
+            44
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=1",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c2-r1-s2.log",
+      "log_sha256": "b831c66c054bea448a6ffe0c02802efde7aceb9479c5a5023ff4cc807a1bdccd",
+      "name": "negative-c2-r1-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            1,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            96,
+            2,
+            1,
+            29
+          ],
+          [
+            1,
+            1,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            96,
+            2,
+            1,
+            44
+          ],
+          [
+            2,
+            1,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            96,
+            2,
+            0,
+            54
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=2",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c2-r2-s0.log",
+      "log_sha256": "ecc4d621799524d439475acb7232778658cadfd0e2032b20c9e83e89aa649636",
+      "name": "negative-c2-r2-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            2,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            18446744073709551615,
+            2,
+            1,
+            31
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=2",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c2-r2-s1.log",
+      "log_sha256": "927be73c54dbc8a9d4a4a08c240e38b955f1b3770eea05737a217b9dedce66b8",
+      "name": "negative-c2-r2-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            2,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            18446744073709551615,
+            2,
+            1,
+            31
+          ],
+          [
+            1,
+            2,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            18446744073709551615,
+            2,
+            1,
+            48
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=2",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c2-r2-s2.log",
+      "log_sha256": "7ec9750f107fa07c17c122d778d6e9172297b3be15dbfd57d943cded5c4cf58c",
+      "name": "negative-c2-r2-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            2,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            18446744073709551615,
+            2,
+            1,
+            31
+          ],
+          [
+            1,
+            2,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            18446744073709551615,
+            2,
+            1,
+            48
+          ],
+          [
+            2,
+            2,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            18446744073709551615,
+            2,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=3",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c2-r3-s0.log",
+      "log_sha256": "5d4a262119c3129fc808e7aae37acc112670de7b9e225a3156d0b9a4f67eb88a",
+      "name": "negative-c2-r3-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            3,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            0,
+            2,
+            1,
+            30
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=3",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c2-r3-s1.log",
+      "log_sha256": "f453b1cadd9ac87f6ca37eee6d3bd65173e7c82676b36241d7b4fdab654c3701",
+      "name": "negative-c2-r3-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            3,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            0,
+            2,
+            1,
+            30
+          ],
+          [
+            1,
+            3,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            0,
+            2,
+            1,
+            46
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=2",
+        "+REGION=3",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c2-r3-s2.log",
+      "log_sha256": "d1615a4c50dfdaf98d3a86f38ece3cb6b5b92281db44247958c5e34cdbca91f3",
+      "name": "negative-c2-r3-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            3,
+            2,
+            0,
+            2147549192,
+            0,
+            0,
+            1207959552,
+            0,
+            2,
+            1,
+            30
+          ],
+          [
+            1,
+            3,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            0,
+            2,
+            1,
+            46
+          ],
+          [
+            2,
+            3,
+            2,
+            0,
+            2147549192,
+            0,
+            9223372036855300100,
+            1207959552,
+            0,
+            2,
+            0,
+            57
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=0",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c3-r0-s0.log",
+      "log_sha256": "240eb9b1a33d559ebc31b335a83a7d813cccb02817b56d0e1b07646f59cee4fd",
+      "name": "negative-c3-r0-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            0,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            1234605616436508552,
+            4,
+            1,
+            31
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=0",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c3-r0-s1.log",
+      "log_sha256": "679758559c6ef7707a22208dcff95da0307923050e5dd24939866904a0cf7103",
+      "name": "negative-c3-r0-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            0,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            1234605616436508552,
+            4,
+            1,
+            31
+          ],
+          [
+            1,
+            0,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            4,
+            1,
+            48
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=0",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c3-r0-s2.log",
+      "log_sha256": "1d700cb3adfedf621d30de82b1569e36faef5e2754f0221e9bc8f3d7610e0b26",
+      "name": "negative-c3-r0-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            0,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            1234605616436508552,
+            4,
+            1,
+            31
+          ],
+          [
+            1,
+            0,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            4,
+            1,
+            48
+          ],
+          [
+            2,
+            0,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            4,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=1",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c3-r1-s0.log",
+      "log_sha256": "182a32eac381b821c7b224de3ffeb24573f55da5e7916434c4a5e18e762dff40",
+      "name": "negative-c3-r1-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            1,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            96,
+            4,
+            1,
+            29
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=1",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c3-r1-s1.log",
+      "log_sha256": "d7a02f5696cdb656c94234e2e91e888a265d8ae8603a285b9a9dc58f16fa287f",
+      "name": "negative-c3-r1-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            1,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            96,
+            4,
+            1,
+            29
+          ],
+          [
+            1,
+            1,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            96,
+            4,
+            1,
+            44
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=1",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c3-r1-s2.log",
+      "log_sha256": "432fbc8ae882a47c7928ed8449bd98804777628cfff101b7a08764abb53e5ec0",
+      "name": "negative-c3-r1-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            1,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            96,
+            4,
+            1,
+            29
+          ],
+          [
+            1,
+            1,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            96,
+            4,
+            1,
+            44
+          ],
+          [
+            2,
+            1,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            96,
+            4,
+            0,
+            54
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=2",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c3-r2-s0.log",
+      "log_sha256": "9ebea9048f3a8f7d2d07935ab0691fc56803354e609ead2af4ca7d420c69524e",
+      "name": "negative-c3-r2-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            2,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            18446744073709551615,
+            4,
+            1,
+            31
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=2",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c3-r2-s1.log",
+      "log_sha256": "c5ef792e407a9198fa41023583999af37fc0c55f8c2acef88029fb415369c54e",
+      "name": "negative-c3-r2-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            2,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            18446744073709551615,
+            4,
+            1,
+            31
+          ],
+          [
+            1,
+            2,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            4,
+            1,
+            48
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=2",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c3-r2-s2.log",
+      "log_sha256": "fbdaf05f9ea67844fbaf3e77e9732525acb3b491c241f07e40d6e413c43a7fa9",
+      "name": "negative-c3-r2-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            2,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            18446744073709551615,
+            4,
+            1,
+            31
+          ],
+          [
+            1,
+            2,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            4,
+            1,
+            48
+          ],
+          [
+            2,
+            2,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            4,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=3",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c3-r3-s0.log",
+      "log_sha256": "f6ebdc0db5cfea94e4ef7d22175f038616a523d9a2c38094423b92f57a7e8c3a",
+      "name": "negative-c3-r3-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            3,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            0,
+            4,
+            1,
+            30
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=3",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c3-r3-s1.log",
+      "log_sha256": "aa2030b7bd5475d1f5ba36f2b5eb4aa98873665047344499eedd6c9695c6b3d8",
+      "name": "negative-c3-r3-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            3,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            0,
+            4,
+            1,
+            30
+          ],
+          [
+            1,
+            3,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            0,
+            4,
+            1,
+            46
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=3",
+        "+REGION=3",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c3-r3-s2.log",
+      "log_sha256": "db0db65f13774c0287a3b24c67de9854c5c126e04ef2688d91b149d888566e43",
+      "name": "negative-c3-r3-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            3,
+            3,
+            0,
+            2147549184,
+            1,
+            1,
+            3992849872,
+            0,
+            4,
+            1,
+            30
+          ],
+          [
+            1,
+            3,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            0,
+            4,
+            1,
+            46
+          ],
+          [
+            2,
+            3,
+            3,
+            0,
+            2147549184,
+            1,
+            9223372036855300100,
+            3992849872,
+            0,
+            4,
+            0,
+            57
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=0",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c4-r0-s0.log",
+      "log_sha256": "2b8939da0cf80cb3dcb55d5daa7cef72d0f12e13e388b15d735e778237f35d0c",
+      "name": "negative-c4-r0-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            0,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            4,
+            1,
+            31
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=0",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c4-r0-s1.log",
+      "log_sha256": "20a7330593f7eee61034e9435bf61d4be0e01cd9010352987f284c90843e499f",
+      "name": "negative-c4-r0-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            0,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            4,
+            1,
+            31
+          ],
+          [
+            1,
+            0,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            4,
+            1,
+            48
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=0",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c4-r0-s2.log",
+      "log_sha256": "b2502f9fe02bab301b6ea7bb4dcbf47956dac675d2e24090f0977d480022ec20",
+      "name": "negative-c4-r0-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            0,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            4,
+            1,
+            31
+          ],
+          [
+            1,
+            0,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            4,
+            1,
+            48
+          ],
+          [
+            2,
+            0,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            4,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=1",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c4-r1-s0.log",
+      "log_sha256": "1f8719fe517426151fc67bc7a6862a46cd7c47a0d7d60130ab42f27fb57b3df7",
+      "name": "negative-c4-r1-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            1,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            96,
+            4,
+            1,
+            29
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=1",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c4-r1-s1.log",
+      "log_sha256": "91168c373e1611ae5387f00d6ac0d17ccdd38d30ab892e843bde13307ff811ec",
+      "name": "negative-c4-r1-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            1,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            96,
+            4,
+            1,
+            29
+          ],
+          [
+            1,
+            1,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            96,
+            4,
+            1,
+            44
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=1",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c4-r1-s2.log",
+      "log_sha256": "660cf015c0f66858c65643fe89e0e91316b0a75833cfdc980b669bb769f96cb4",
+      "name": "negative-c4-r1-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            1,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            96,
+            4,
+            1,
+            29
+          ],
+          [
+            1,
+            1,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            96,
+            4,
+            1,
+            44
+          ],
+          [
+            2,
+            1,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            96,
+            4,
+            0,
+            54
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=2",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c4-r2-s0.log",
+      "log_sha256": "8939c551d3f81b8da29dfcded884f866b1d52ac6616723b0bcd8005a414e5cbc",
+      "name": "negative-c4-r2-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            2,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            4,
+            1,
+            31
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=2",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c4-r2-s1.log",
+      "log_sha256": "8de0830ddb61a50e3cff329fa5b76cadd30234970b12f9934160bbb9833a5b1b",
+      "name": "negative-c4-r2-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            2,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            4,
+            1,
+            31
+          ],
+          [
+            1,
+            2,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            4,
+            1,
+            48
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=2",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c4-r2-s2.log",
+      "log_sha256": "676812efbd8f7c735caeee7c1b290a658b3708a05becc6c2a57ee79d53cba1c2",
+      "name": "negative-c4-r2-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            2,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            4,
+            1,
+            31
+          ],
+          [
+            1,
+            2,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            4,
+            1,
+            48
+          ],
+          [
+            2,
+            2,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            4,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=3",
+        "+STRICT_STAGE=0",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c4-r3-s0.log",
+      "log_sha256": "96d6ea8a8c3108147549d85b2e9f65d44b564b987cbf76670464cd89ae430357",
+      "name": "negative-c4-r3-s0",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            3,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            0,
+            4,
+            1,
+            30
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=3",
+        "+STRICT_STAGE=1",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c4-r3-s1.log",
+      "log_sha256": "b7d4f7f7d2c8b510b3f7b8a5b6328f0a23f89cf8ecc35026e5c3777cfed20cb5",
+      "name": "negative-c4-r3-s1",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            3,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            0,
+            4,
+            1,
+            30
+          ],
+          [
+            1,
+            3,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            0,
+            4,
+            1,
+            46
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=4",
+        "+REGION=3",
+        "+STRICT_STAGE=2",
+        "+DELAY=3"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu05/verification/backlog5-handoff/negative-c4-r3-s2.log",
+      "log_sha256": "50542916e3f4fa5e6967585a40b1fb524500bce6ed0eed2a40265a49075ce673",
+      "name": "negative-c4-r3-s2",
+      "observed": {
+        "cells": {},
+        "observations": [
+          [
+            0,
+            3,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            0,
+            4,
+            1,
+            30
+          ],
+          [
+            1,
+            3,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            0,
+            4,
+            1,
+            46
+          ],
+          [
+            2,
+            3,
+            4,
+            0,
+            2147549184,
+            9223372036855300100,
+            9223372036855300100,
+            3992849872,
+            0,
+            4,
+            0,
+            57
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=0",
+        "+REGION=0",
+        "+STRICT_STAGE=-1",
+        "+DELAY=7"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/repaired-r0.log",
+      "log_sha256": "4c8422ab7de19ce101a77066f5183aec2a654b1944fe6c19efa10c6fba4614c2",
+      "name": "repaired-r0",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/ram": 1,
+          "supervisor-entry/hart/valid/ram": 1,
+          "supervisor-entry/satp/valid/ram": 1,
+          "supervisor-sv39/dtb/valid/ram": 1,
+          "supervisor-sv39/hart/valid/ram": 1,
+          "supervisor-sv39/satp/valid/ram": 1,
+          "user-sv39/dtb/valid/ram": 1,
+          "user-sv39/hart/valid/ram": 1,
+          "user-sv39/satp/valid/ram": 1
+        },
+        "counts": [
+          0,
+          0,
+          3,
+          0,
+          24,
+          61,
+          21,
+          33,
+          7,
+          316
+        ],
+        "observations": [
+          [
+            0,
+            0,
+            0,
+            0,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            1234605616436508552,
+            0,
+            1,
+            31
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            0,
+            1,
+            48
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            1234605616436508552,
+            0,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=0",
+        "+REGION=1",
+        "+STRICT_STAGE=-1",
+        "+DELAY=7"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/repaired-r1.log",
+      "log_sha256": "3dad63e4f55af8cefaa91b4376b1641bf6eacb534238b9259e9631ef7bb4c6cb",
+      "name": "repaired-r1",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/uart": 1,
+          "supervisor-entry/hart/valid/uart": 1,
+          "supervisor-entry/satp/valid/uart": 1,
+          "supervisor-sv39/dtb/valid/uart": 1,
+          "supervisor-sv39/hart/valid/uart": 1,
+          "supervisor-sv39/satp/valid/uart": 1,
+          "user-sv39/dtb/valid/uart": 1,
+          "user-sv39/hart/valid/uart": 1,
+          "user-sv39/satp/valid/uart": 1
+        },
+        "counts": [
+          0,
+          1,
+          3,
+          3,
+          24,
+          55,
+          21,
+          29,
+          5,
+          301
+        ],
+        "observations": [
+          [
+            0,
+            1,
+            0,
+            0,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            96,
+            0,
+            1,
+            29
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            96,
+            0,
+            1,
+            44
+          ],
+          [
+            2,
+            1,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            96,
+            0,
+            0,
+            54
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=0",
+        "+REGION=2",
+        "+STRICT_STAGE=-1",
+        "+DELAY=7"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/repaired-r2.log",
+      "log_sha256": "d1b85e4bf7c7ccf5fbfec3d7246fca838ecdcb7b5bece4387366aedde64929f7",
+      "name": "repaired-r2",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/timer": 1,
+          "supervisor-entry/hart/valid/timer": 1,
+          "supervisor-entry/satp/valid/timer": 1,
+          "supervisor-sv39/dtb/valid/timer": 1,
+          "supervisor-sv39/hart/valid/timer": 1,
+          "supervisor-sv39/satp/valid/timer": 1,
+          "user-sv39/dtb/valid/timer": 1,
+          "user-sv39/hart/valid/timer": 1,
+          "user-sv39/satp/valid/timer": 1
+        },
+        "counts": [
+          0,
+          2,
+          3,
+          3,
+          24,
+          61,
+          21,
+          33,
+          7,
+          313
+        ],
+        "observations": [
+          [
+            0,
+            2,
+            0,
+            0,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            18446744073709551615,
+            0,
+            1,
+            31
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            0,
+            1,
+            48
+          ],
+          [
+            2,
+            2,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            18446744073709551615,
+            0,
+            0,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "binary_sha256": "14990cc113d9d5150d9262863eac03c3bc1aaa4f3cfe284254d472caca6268e2",
+      "command": [
+        "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-handoff/sim",
+        "+CONDITION=0",
+        "+REGION=3",
+        "+STRICT_STAGE=-1",
+        "+DELAY=7"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/repaired-r3.log",
+      "log_sha256": "82fc3d5c76cf9a6430f97088480b339bdb21fdb5a66d2052b20ce181568a5636",
+      "name": "repaired-r3",
+      "observed": {
+        "cells": {
+          "supervisor-entry/dtb/valid/plic": 1,
+          "supervisor-entry/hart/valid/plic": 1,
+          "supervisor-entry/satp/valid/plic": 1,
+          "supervisor-sv39/dtb/valid/plic": 1,
+          "supervisor-sv39/hart/valid/plic": 1,
+          "supervisor-sv39/satp/valid/plic": 1,
+          "user-sv39/dtb/valid/plic": 1,
+          "user-sv39/hart/valid/plic": 1,
+          "user-sv39/satp/valid/plic": 1
+        },
+        "counts": [
+          0,
+          3,
+          3,
+          3,
+          24,
+          58,
+          21,
+          31,
+          6,
+          295
+        ],
+        "observations": [
+          [
+            0,
+            3,
+            0,
+            0,
+            2147549184,
+            0,
+            0,
+            3992849872,
+            0,
+            0,
+            1,
+            30
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            0,
+            0,
+            1,
+            46
+          ],
+          [
+            2,
+            3,
+            0,
+            0,
+            2147549184,
+            0,
+            9223372036855300100,
+            3992849872,
+            0,
+            0,
+            0,
+            57
+          ]
+        ]
+      }
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Actual CPU5 SoC 72-cell boot milestone x valid/wrong initial handoff field x physical RAM/device region. Incoming tuple is snapshotted on supervisor entry and retained through Sv39 and user execution; 48 strict refusals and four repaired runs. External OpenSBI/Linux through checked userspace is separately required. Finite contract values and milestones, no general firmware or ISA proof.",
+  "source_hashes": {
+    "cores/cpu05/firmware/cpu05.dtb": "6cdec67b5f284344419248bb485f995d63d4ed2d9ad582cbd2043439eb68e619",
+    "cores/cpu05/rtl.f": "767d990316a0e0f7acd4d61084dbe9426d98fe6e8cea1eb60f6b358fac35372a",
+    "cores/cpu05/rtl/cpu05_core.sv": "9cfff6668ed17ac2172d3e4ff9b9690057e93fe70f8e8620646b41fd0ae9a166",
+    "cores/cpu05/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+    "cores/cpu05/rtl/cpu05_engine.sv": "a5b95379d6cb5166f6bf73193f4caf7f92b6db5dda00baed3f073ba90f18c008",
+    "cores/cpu05/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+    "cores/cpu05/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+    "cores/cpu05/rtl/cpu05_l2.sv": "06c7911cff17d3950f066f7a2eaf6cc1fe3ed4726064860c2ebe04845d0a6716",
+    "cores/cpu05/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+    "cores/cpu05/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu05/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+    "cores/cpu05/rtl/cpu05_soc.sv": "ea8cbd998622c523aecd6f24a509ed36b727c5bbcb5e0a20ec0b15cf3ace8aad",
+    "cores/cpu05/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+    "cores/cpu05/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+    "cores/cpu05/verification/backlog5-boot/results.json": "7323e258fd33877c8ef216b0404f165458ebf94d275a86634639b65ccba18a4e",
+    "cores/cpu05/verification/backlog5-handoff/firmware-build.json": "d1caf1fe90c4088ad9bf598ba1ebc5ea7d5d68a3cf9afe458a31cf3ae86658d3",
+    "cores/cpu05/verification/backlog5-handoff/payload.S": "cf5dc89d159f8fb7a8571d2725b0426f33ed9da189d26a7209ba4d3f0f861b00",
+    "cores/cpu05/verification/backlog5-handoff/payload.bin": "577caa69641a219e92613668086b51686a096dadab73661e628a15c5b7893c6f",
+    "cores/cpu05/verification/backlog5-handoff/payload.disasm": "7541b80dc5b15e27ae93fa6282a117c5809aa14ad5cb2179e44f6e1eb3a7b2d0",
+    "cores/cpu05/verification/backlog5-handoff/payload.elf": "ec6fb96a6af8a3b68136ed2e6103c85c2ed03bac685c1eb911e6a83fe4b64ee5",
+    "cores/cpu05/verification/backlog5-handoff/payload.hex": "ee829bee4403843a3b8838d6cbc809935d287a989e9f89493c5ba02b332e3262",
+    "cores/cpu05/verification/backlog5-handoff/payload.ld": "8ae62ff6dc3cd0a0e33bf3de34aac47c4945f1abd631d1b4933e9514bc70c58a",
+    "cores/cpu05/verification/backlog5-handoff/tb.sv": "47da3864e373f39ee444569dccedcd4c50e50787307e625dd237a67768358510",
+    "tools/cpu04-07-backlog.py": "2bcebdf737915bd41a020cf814a28fba8ca5aa51a41a2f29d69a6f0d95828709",
+    "tools/cpu05-10-backlog5-boot-archive.py": "a5f80c1ebd863e2e86194de3e454e9356ac814ddb69080692c67eafc24bde71f",
+    "tools/cpu05-backlog5-handoff.py": "afa88eaf66f3241341d5ac77315b5393422e5c1f9dedff7c05ba53fefe83c329"
+  },
+  "status": "pass",
+  "unhit": []
+}

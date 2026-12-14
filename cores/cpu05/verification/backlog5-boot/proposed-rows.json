@@ -1,0 +1,45 @@
+[
+  {
+    "evidence": [
+      {
+        "detail": "Cold boot of the actual stage RTL using OpenSBI1.6 and Linux6.12.60 through checked userspace. CPUs6-10 additionally require affinity/getcpu and shared atomics on both harts. No general ISA, formal, physical timing or whole-stage graduation claim.",
+        "kind": "coverage",
+        "path": "cores/cpu05/verification/backlog5-boot/results.json"
+      }
+    ],
+    "id": "CPU05-G009",
+    "inapplicability_reason": null,
+    "interaction_evidence": [
+      {
+        "hit_cells": [
+          "external/opensbi-linux-image",
+          "guest/checked-result",
+          "hart0/supervisor-retirement",
+          "hart0/sv39",
+          "hart0/user-retirement",
+          "kernel/banner",
+          "kernel/init-entry",
+          "userspace/uname-result-checked"
+        ],
+        "interaction": "Reproducible configured SBI/Linux boot through userspace; for CPU6 and later include secondary-hart startup and synchronization.",
+        "path": "cores/cpu05/verification/backlog5-boot/results.json",
+        "required_cells": [
+          "external/opensbi-linux-image",
+          "guest/checked-result",
+          "hart0/supervisor-retirement",
+          "hart0/sv39",
+          "hart0/user-retirement",
+          "kernel/banner",
+          "kernel/init-entry",
+          "userspace/uname-result-checked"
+        ]
+      }
+    ],
+    "open": [],
+    "required_interactions": [
+      "Reproducible configured SBI/Linux boot through userspace; for CPU6 and later include secondary-hart startup and synchronization."
+    ],
+    "status": "checked",
+    "title": "External firmware and OS qualification"
+  }
+]

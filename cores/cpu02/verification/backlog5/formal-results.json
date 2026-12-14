@@ -1,0 +1,1435 @@
+{
+  "baseline_commit": "6b68a6361edf2c9122401f149e591aa8a2ee30f5",
+  "cells": {
+    "formal/pipeline/cover-blocked-load-over-wb": 1,
+    "formal/pipeline/cover-fault-with-younger": 1,
+    "formal/pipeline/cover-held-data": 1,
+    "formal/pipeline/cover-held-fetch": 1,
+    "formal/pipeline/cover-kill-versus-stall": 1,
+    "formal/pipeline/cover-mem-over-wb": 1,
+    "formal/pipeline/cover-pipeline-backpressure": 1,
+    "formal/pipeline/cover-redirect": 1,
+    "formal/pipeline/cover-request-fairness-premise": 1,
+    "formal/pipeline/cover-reset-exit": 1,
+    "formal/pipeline/cover-response-fairness-premise": 1,
+    "formal/pipeline/cover-successful-retirement": 1,
+    "formal/pipeline/cover-terminal-trap": 1,
+    "formal/pipeline/cover-wb-operand2": 1,
+    "formal/pipeline/negative-bad-forward": 1,
+    "formal/pipeline/negative-bad-kill": 1,
+    "formal/pipeline/prove-fault-kill": 1,
+    "formal/pipeline/prove-forward-priority": 1,
+    "formal/pipeline/prove-ownership": 1,
+    "formal/pipeline/prove-progress": 1,
+    "formal/pipeline/prove-retirement-conservation": 1,
+    "formal/pipeline/prove-stable-requests": 1,
+    "formal/pipeline/prove-stall-preservation": 1,
+    "formal/pipeline/repaired-retirement-conservation": 1
+  },
+  "cpu": 2,
+  "defined": 24,
+  "runs": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "safety",
+        "--steps",
+        "8",
+        "--bit",
+        "5"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/prove-ownership.log",
+      "log_sha256": "ab63baf1fc5d0267cb6407e9ca92ee39f4625da2585a75a07e5089ae324c2adc",
+      "plan": {
+        "bit": 5,
+        "lemmas": [],
+        "mode": "safety",
+        "name": "prove-ownership",
+        "steps": 8,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "safety",
+        "--steps",
+        "8",
+        "--bit",
+        "3"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/prove-fault-kill.log",
+      "log_sha256": "baf6017b5d2ee9c18fe007fcf0290dd2f064c80ecec6635be97e8259fd77ed7c",
+      "plan": {
+        "bit": 3,
+        "lemmas": [],
+        "mode": "safety",
+        "name": "prove-fault-kill",
+        "steps": 8,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "safety",
+        "--steps",
+        "8",
+        "--bit",
+        "0"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/prove-forward-priority.log",
+      "log_sha256": "3a628a4c1907367d9e0f3df6d93b7982c403ce24f582b9bbe74fe5229ced68b5",
+      "plan": {
+        "bit": 0,
+        "lemmas": [],
+        "mode": "safety",
+        "name": "prove-forward-priority",
+        "steps": 8,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "safety",
+        "--steps",
+        "8",
+        "--bit",
+        "1"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/prove-stall-preservation.log",
+      "log_sha256": "ad0bd87e22a364125d1be18089dad02239226b1af2f0f0e8b896fe058ad513d9",
+      "plan": {
+        "bit": 1,
+        "lemmas": [],
+        "mode": "safety",
+        "name": "prove-stall-preservation",
+        "steps": 8,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "safety",
+        "--steps",
+        "8",
+        "--bit",
+        "2",
+        "--lemmas",
+        "3,5"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/prove-stable-requests.log",
+      "log_sha256": "cb56d481315f316dd1b63dd1fd39cf7e0f3c6ff27bf73d4935c0f4a887b0d7fe",
+      "plan": {
+        "bit": 2,
+        "lemmas": [
+          3,
+          5
+        ],
+        "mode": "safety",
+        "name": "prove-stable-requests",
+        "steps": 8,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "safety",
+        "--steps",
+        "8",
+        "--bit",
+        "4",
+        "--lemmas",
+        "3,5"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/prove-retirement-conservation.log",
+      "log_sha256": "50a19dac1da3a7e9171986ec6612bcb809a4152758e9a2dcefac4bfbb79603b8",
+      "plan": {
+        "bit": 4,
+        "lemmas": [
+          3,
+          5
+        ],
+        "mode": "safety",
+        "name": "prove-retirement-conservation",
+        "steps": 8,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "progress",
+        "--steps",
+        "8",
+        "--lemmas",
+        "3,5"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/prove-progress.log",
+      "log_sha256": "03499c4f81961567c8bfb0b284d3b3477aa3a002ec3a1a3866cd8cb0277448af",
+      "plan": {
+        "bit": null,
+        "lemmas": [
+          3,
+          5
+        ],
+        "mode": "progress",
+        "name": "prove-progress",
+        "steps": 8,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "3",
+        "--bit",
+        "0"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/cover-reset-exit.log",
+      "log_sha256": "23447eb94059d886319139263df80067e003dfcf131c1f1e671cc2338f793bf4",
+      "plan": {
+        "bit": 0,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-reset-exit",
+        "steps": 3,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "4",
+        "--bit",
+        "1"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/cover-held-fetch.log",
+      "log_sha256": "df9d585d083a985841fd3af7500658c4beb1c3780f3a92803304826bf3aaa431",
+      "plan": {
+        "bit": 1,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-held-fetch",
+        "steps": 4,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "12",
+        "--bit",
+        "2"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/cover-held-data.log",
+      "log_sha256": "0d6bb700d14b1888bfb4b5e5ceec5bd712a449fa767ae11c08669e5519728a50",
+      "plan": {
+        "bit": 2,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-held-data",
+        "steps": 12,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "16",
+        "--bit",
+        "3"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/cover-mem-over-wb.log",
+      "log_sha256": "ce50d67c276194c22990a73946f7fe09d41a4b8ac3c63698ee3bfa7ef1e5b096",
+      "plan": {
+        "bit": 3,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-mem-over-wb",
+        "steps": 16,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "16",
+        "--bit",
+        "4"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/cover-blocked-load-over-wb.log",
+      "log_sha256": "c31101e37713ba3fbe4ae2b3321f40a2d0958346ac85f1f0fed92ec277e2ebaa",
+      "plan": {
+        "bit": 4,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-blocked-load-over-wb",
+        "steps": 16,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "16",
+        "--bit",
+        "5"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/cover-wb-operand2.log",
+      "log_sha256": "9154c23f3c4ad094a6f67e0640595356084542e7f2790d84126b9d77d4e0dc93",
+      "plan": {
+        "bit": 5,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-wb-operand2",
+        "steps": 16,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "12",
+        "--bit",
+        "6"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/cover-kill-versus-stall.log",
+      "log_sha256": "dd20e1ef31b699dbbabf2cf5559288ffdcdb54a8940c45656726e841d3eae538",
+      "plan": {
+        "bit": 6,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-kill-versus-stall",
+        "steps": 12,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "14",
+        "--bit",
+        "7"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/cover-fault-with-younger.log",
+      "log_sha256": "c102521671150ae3d36472de96af596097eb329e013e8f9c319014e3a39691de",
+      "plan": {
+        "bit": 7,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-fault-with-younger",
+        "steps": 14,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "12",
+        "--bit",
+        "8"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/cover-redirect.log",
+      "log_sha256": "71a9267c19a0c42aa1764562f0aea07529db182dcf5e8f33e940c01aa7fb0865",
+      "plan": {
+        "bit": 8,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-redirect",
+        "steps": 12,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "14",
+        "--bit",
+        "9"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/cover-terminal-trap.log",
+      "log_sha256": "7bf70515ed7783d28cda9c3bf87a6e20fdaea650dcf2cb5124f5b13b9e9f1b3d",
+      "plan": {
+        "bit": 9,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-terminal-trap",
+        "steps": 14,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "16",
+        "--bit",
+        "10"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/cover-pipeline-backpressure.log",
+      "log_sha256": "5bb0be6a9690ff469bfb7136d0b809a13ad264a0873844228cffc027a42abcc4",
+      "plan": {
+        "bit": 10,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-pipeline-backpressure",
+        "steps": 16,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "14",
+        "--bit",
+        "11"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/cover-request-fairness-premise.log",
+      "log_sha256": "e02153eb7d6616af8acf6132acbb9b7cac55697c3429e83ac6589719a33874e2",
+      "plan": {
+        "bit": 11,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-request-fairness-premise",
+        "steps": 14,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "15",
+        "--bit",
+        "12"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/cover-response-fairness-premise.log",
+      "log_sha256": "bbbf81c86f8883c1e09b8759d4962c482aa1b957814dce789af4761dfd0ebab2",
+      "plan": {
+        "bit": 12,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-response-fairness-premise",
+        "steps": 15,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "12",
+        "--bit",
+        "13"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/cover-successful-retirement.log",
+      "log_sha256": "3f952fd58d9c91450bc246fe07811ea20f30bb38ff9092f9604221f926a95bbd",
+      "plan": {
+        "bit": 13,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-successful-retirement",
+        "steps": 12,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "bad-forward",
+        "--mode",
+        "negative",
+        "--steps",
+        "14",
+        "--bit",
+        "0"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/negative-bad-forward.log",
+      "log_sha256": "02ff960e20b1a64b7fae82e061d55e2077ce15fade78e8b899553fcca87ad630",
+      "plan": {
+        "bit": 0,
+        "lemmas": [],
+        "mode": "negative",
+        "name": "negative-bad-forward",
+        "steps": 14,
+        "target": "pipeline",
+        "variant": "bad-forward"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "bad-kill",
+        "--mode",
+        "negative",
+        "--steps",
+        "14",
+        "--bit",
+        "3"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/negative-bad-kill.log",
+      "log_sha256": "03ea0e5fced966b67fc95f50bd34c1af4a11570ea7077bfaa7e6f81b5b8761b4",
+      "plan": {
+        "bit": 3,
+        "lemmas": [],
+        "mode": "negative",
+        "name": "negative-bad-kill",
+        "steps": 14,
+        "target": "pipeline",
+        "variant": "bad-kill"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pipeline",
+        "--variant",
+        "base",
+        "--mode",
+        "safety",
+        "--steps",
+        "8",
+        "--bit",
+        "4",
+        "--lemmas",
+        "3,5"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu02/verification/backlog5/formal/pipeline/repaired-retirement-conservation.log",
+      "log_sha256": "50a19dac1da3a7e9171986ec6612bcb809a4152758e9a2dcefac4bfbb79603b8",
+      "plan": {
+        "bit": 4,
+        "lemmas": [
+          3,
+          5
+        ],
+        "mode": "safety",
+        "name": "repaired-retirement-conservation",
+        "steps": 8,
+        "target": "pipeline",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+        "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+        "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+        "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+        "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Actual-source reduced formal component/control theorems with explicit overapproximations, reset-reachable antecedent witnesses, isolated production RTL counterexamples and repaired-source proofs. Temporal induction is distinguished from finite covers/counterexamples. No physical timing or unrestricted platform/liveness claim.",
+  "source_hashes": {
+    "cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+    "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54",
+    "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+    "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+    "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+    "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0",
+    "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e",
+    "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4",
+    "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457",
+    "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+  },
+  "status": "pass",
+  "unhit": []
+}

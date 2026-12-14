@@ -1,0 +1,1337 @@
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "tools/cpu01-04-backlog5-formal.py", "worker", "--target", "pipeline", "--variant", "base", "--mode", "cover", "--steps", "16", "--bit", "5"]
+SOURCE_HASHES {"cores/cpu02/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764", "cores/cpu02/rtl/cpu02_core.sv": "14827452c5dc00a89cca700d85806efb11f19f8ef5d6ced310968df47bb91d54", "cores/cpu02/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a", "cores/cpu02/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e", "cores/cpu02/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616", "cores/cpu02/verification/backlog5/core-observer.sv.inc": "038e737918802647ad82be477dbce37b671c0ebd5f121166cd212e04bd185fd0", "cores/cpu02/verification/backlog5/pipeline-bad-forward.sv": "4eb50cb3960447035ccda9aec4c6e36ae986f45e3e81c8d6bfac21f637f0083e", "cores/cpu02/verification/backlog5/pipeline-bad-kill.sv": "e8e1e887ad86f420d8230599d8ca6b9a894d97d285be3e563f27093bb0e2a0f4", "cores/cpu02/verification/backlog5/pipeline-base.sv": "2da99b5f6033ebae11b10e072524c9c0c3eb3e4e005952769c6d5372f36d8457", "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"}
+ENV {"PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"}
+FORMAL_TOOL Yosys 0.71+40 (git sha1 83320dc12, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1) [github.com/YosysHQ/yosys at mmicko/fix_ci]
+FRONTEND read_slang -D SYNTHESIS --top cpu02_core  cores/cpu02/rtl/cpu01_pkg.sv cores/cpu02/rtl/cpu02_pkg.sv cores/cpu02/rtl/rv32i_alu.sv cores/cpu02/rtl/rv32i_decode.sv cores/cpu02/verification/backlog5/pipeline-base.sv
+
+-- Running command `read_slang -D SYNTHESIS --top cpu02_core  cores/cpu02/rtl/cpu01_pkg.sv cores/cpu02/rtl/cpu02_pkg.sv cores/cpu02/rtl/rv32i_alu.sv cores/cpu02/rtl/rv32i_decode.sv cores/cpu02/verification/backlog5/pipeline-base.sv' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    cpu02_core
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `cpu02_core.$648'.
+Found and cleaned up 1 empty switch in `\cpu02_core.$571'.
+Found and cleaned up 1 empty switch in `\cpu02_core.$516'.
+Found and cleaned up 1 empty switch in `\cpu02_core.$371'.
+Removing empty process `cpu02_core.$346'.
+Found and cleaned up 1 empty switch in `\cpu02_core.$223'.
+Found and cleaned up 1 empty switch in `\cpu02_core.$152'.
+Found and cleaned up 1 empty switch in `\cpu02_core.$132'.
+Found and cleaned up 1 empty switch in `\cpu02_core.$126'.
+Found and cleaned up 1 empty switch in `\cpu02_core.$75'.
+Found and cleaned up 1 empty switch in `\cpu02_core.$49'.
+Found and cleaned up 1 empty switch in `\cpu02_core.$0'.
+Cleaned up 10 empty switches.
+<suppressed ~149 debug messages>
+
+1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 24 switch rules as full_case in process $516 in module cpu02_core.
+Marked 32 switch rules as full_case in process $371 in module cpu02_core.
+Marked 1 switch rules as full_case in process $223 in module cpu02_core.
+Marked 16 switch rules as full_case in process $152 in module cpu02_core.
+Marked 1 switch rules as full_case in process $132 in module cpu02_core.
+Marked 11 switch rules as full_case in process $75 in module cpu02_core.
+Marked 1 switch rules as full_case in process $49 in module cpu02_core.
+Removed 2 dead cases from process $0 in module cpu02_core.
+Marked 15 switch rules as full_case in process $0 in module cpu02_core.
+Removed a total of 2 dead cases.
+
+1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 16 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.4. Executing PROC_INIT pass (extract init attributes).
+
+1.5. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~144 debug messages>
+
+1.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cpu02_core.$516'.
+     1/25: $f_rank$569 [4:1]
+     2/25: $f_rank$567 [2]
+     3/25: $f_rank$566 [1:0]
+     4/25: $f_rank$565 [1]
+     5/25: $f_rank$565 [3:2]
+     6/25: $f_rank$564
+     7/25: $f_rank$565 [0]
+     8/25: $f_rank$566 [3:2]
+     9/25: $f_rank$565 [4]
+    10/25: $f_rank$567 [3]
+    11/25: $f_rank$566 [4]
+    12/25: $f_rank$567 [1:0]
+    13/25: $f_rank$568
+    14/25: $f_rank$562 [4:2]
+    15/25: $f_rank$562 [0]
+    16/25: $f_rank$562 [1]
+    17/25: $f_rank$561
+    18/25: $f_rank$567 [4]
+    19/25: $f_rank$569 [0]
+    20/25: $f_forward_bad$549
+    21/25: $f_forward_bad$550
+    22/25: $f_forward_bad$543
+    23/25: $f_forward_bad$532
+    24/25: $f_forward_bad$533
+    25/25: $f_forward_bad$526
+Creating decoders for process `\cpu02_core.$371'.
+     1/66: $halted_q$485
+     2/66: $stop_q$480
+     3/66: $wb_q[432]$477
+     4/66: $mem_q[439]$476
+     5/66: $ex_q[317]$475
+     6/66: $fetch_req_killed_q$470
+     7/66: $fetch_req_pc_q$469
+     8/66: $fetch_req_killed_q$473
+     9/66: $fetch_resume_pc_q$472
+    10/66: $fetch_req_pc_q$471
+    11/66: $fetch_req_killed_q$461
+    12/66: $fetch_pending_killed_q$458
+    13/66: $fetch_pending_killed_q$465
+    14/66: $fetch_req_killed_q$464
+    15/66: $id_q[193]$463
+    16/66: $if_q[193]$462
+    17/66: $fetch_sequence_q$455
+    18/66: $fetch_pending_seq_q$454
+    19/66: $fetch_pending_pc_q$453
+    20/66: $fetch_pending_killed_q$452
+    21/66: $fetch_pending_q$451
+    22/66: $fetch_req_killed_q$450
+    23/66: $fetch_req_pc_q$449
+    24/66: $if_q$440
+    25/66: $fetch_pending_q$442
+    26/66: $if_q$441
+    27/66: $id_q$435
+    28/66: $if_q[193]$434
+    29/66: $ex_q$433
+    30/66: $id_q[193]$432
+    31/66: $ex_q[128:65]$428
+    32/66: $mem_q$431
+    33/66: $ex_q[317]$430
+    34/66: $ex_q[128:65]$429
+    35/66: $mem_q[142:111]$424
+    36/66: $mem_q[70:39]$423
+    37/66: $mem_q[374:7]$425 [367:136]
+    38/66: $mem_q[374:7]$425 [135:104]
+    39/66: $mem_q[374:7]$425 [103:64]
+    40/66: $mem_q[374:7]$425 [63:32]
+    41/66: $mem_q[374:7]$425 [31:0]
+    42/66: $mem_q[374:7]$427
+    43/66: $mem_q[0]$426
+    44/66: $mem_q[1]$421
+    45/66: $wb_q$420
+    46/66: $mem_q[439]$419
+    47/66: $gpr_q$405
+    48/66: $terminal_retired_q$411
+    49/66: $gpr_q$410
+    50/66: $instret_o$409
+    51/66: $trap_value_o$408
+    52/66: $trap_cause_o$407
+    53/66: $trap_pc_o$406
+    54/66: $terminal_retired_q$418
+    55/66: $gpr_q$417
+    56/66: $retire_o$416
+    57/66: $instret_o$415
+    58/66: $trap_value_o$414
+    59/66: $trap_cause_o$413
+    60/66: $trap_pc_o$412
+    61/66: $fetch_discards_q$394
+    62/66: $redirects_q$392
+    63/66: $wb_forwards_q$390
+    64/66: $mem_forwards_q$384
+    65/66: $load_stalls_q$378
+    66/66: $cycle_o$376
+Creating decoders for process `\cpu02_core.$571'.
+     1/1: $f_terminal_seen$602
+Creating decoders for process `\cpu02_core.$223'.
+     1/1: $load_result$225
+Creating decoders for process `\cpu02_core.$152'.
+     1/56: $ex_trace[206:64]$217 [142:78]
+     2/56: $ex_trace[206:64]$211 [110]
+     3/56: $ex_trace[206:64]$211 [77:0]
+     4/56: $ex_trace[206:64]$205 [110]
+     5/56: $ex_trace[206:64]$205 [113]
+     6/56: $ex_trace[206:64]$205 [112]
+     7/56: $ex_trace[206:64]$205 [109:78]
+     8/56: $ex_trace[206:64]$205 [71:40]
+     9/56: $ex_trace[206:136]$200 [5:0]
+    10/56: $ex_is_load$202
+    11/56: $ex_trace[270:239]$201
+    12/56: $ex_is_store$203
+    13/56: $ex_trace[103:64]$199
+    14/56: $ex_trace[31:0]$198
+    15/56: $ex_trace[270:239]$181
+    16/56: $ex_redirect$182
+    17/56: $ex_trace[206]$180
+    18/56: $ex_trace[173:142]$179
+    19/56: $ex_redirect$186
+    20/56: $ex_trace[270:239]$185
+    21/56: $ex_trace[206]$184
+    22/56: $ex_trace[173:142]$183
+    23/56: $ex_trace[206:64]$205 [142]
+    24/56: $ex_trace[206:64]$205 [141:114]
+    25/56: $ex_trace[206:64]$205 [77:72]
+    26/56: $ex_trace[173:104]$174 [69:38]
+    27/56: $ex_trace[173:104]$174 [37:0]
+    28/56: $ex_trace[206]$175
+    29/56: $ex_redirect$177
+    30/56: $ex_trace[206:136]$200 [70:6]
+    31/56: $ex_trace[270:239]$176
+    32/56: $ex_trace[206:64]$205 [39:0]
+    33/56: $ex_is_store$208
+    34/56: $ex_is_load$207
+    35/56: $ex_trace[270:239]$206
+    36/56: $ex_redirect$209
+    37/56: $ex_trace[31:0]$204
+    38/56: $ex_trace[270:239]$212
+    39/56: $ex_trace[206:64]$211 [141:112]
+    40/56: $ex_trace[206:64]$211 [111]
+    41/56: $ex_trace[206:64]$211 [109:78]
+    42/56: $ex_redirect$215
+    43/56: $ex_is_store$214
+    44/56: $ex_is_load$213
+    45/56: $ex_trace[206:64]$205 [111]
+    46/56: $ex_trace[31:0]$210
+    47/56: $ex_trace[270:239]$218
+    48/56: $ex_trace[206:64]$217 [77:0]
+    49/56: $ex_redirect$221
+    50/56: $ex_is_store$220
+    51/56: $ex_is_load$219
+    52/56: $ex_trace[206:64]$211 [142]
+    53/56: $ex_trace[31:0]$216
+    54/56: $access_mask$164
+    55/56: $access_misaligned$163
+    56/56: $branch_taken$159
+Creating decoders for process `\cpu02_core.$132'.
+     1/1: $alu.result_o$143
+Creating decoders for process `\cpu02_core.$126'.
+     1/3: $alu_op$130
+     2/3: $alu_rhs$129
+     3/3: $alu_lhs$128
+Creating decoders for process `\cpu02_core.$75'.
+     1/28: $forward_rs2$115 [1]
+     2/28: $ex_rs2$113
+     3/28: $forward_rs2$115 [0]
+     4/28: $rs2_blocked$114
+     5/28: $forward_rs2$118
+     6/28: $rs2_blocked$117
+     7/28: $ex_rs2$116
+     8/28: $forward_rs2[0]$109
+     9/28: $ex_rs2$108
+    10/28: $forward_rs2$121
+    11/28: $rs2_blocked$120
+    12/28: $ex_rs2$119
+    13/28: $forward_rs1$96 [1]
+    14/28: $ex_rs1$94
+    15/28: $forward_rs1$96 [0]
+    16/28: $rs1_blocked$95
+    17/28: $forward_rs1$99
+    18/28: $rs1_blocked$98
+    19/28: $ex_rs1$97
+    20/28: $forward_rs1[0]$90
+    21/28: $ex_rs1$89
+    22/28: $forward_rs1$102
+    23/28: $rs1_blocked$101
+    24/28: $ex_rs1$100
+    25/28: $ex_uses_rs2$81
+    26/28: $ex_uses_rs1$80
+    27/28: $ex_uses_rs2$83
+    28/28: $ex_uses_rs1$82
+Creating decoders for process `\cpu02_core.$49'.
+     1/2: $id_rs2$73
+     2/2: $id_rs1$68
+Creating decoders for process `\cpu02_core.$0'.
+     1/33: $decoder.dec_o[59:50]$32 [9]
+     2/33: $decoder.dec_o[59:58]$28 [0]
+     3/33: $decoder.dec_o[56]$27
+     4/33: $decoder.dec_o[59:58]$28 [1]
+     5/33: $decoder.dec_o[56:55]$29 [1]
+     6/33: $decoder.dec_o[56:55]$29 [0]
+     7/33: $decoder.dec_o[59:58]$30 [0]
+     8/33: $decoder.dec_o[59:50]$32 [8]
+     9/33: $decoder.dec_o[59:50]$32 [0]
+    10/33: $decoder.dec_o[54:51]$14 [1]
+    11/33: $decoder.dec_o[54:51]$14 [2]
+    12/33: $decoder.dec_o[54:51]$14 [0]
+    13/33: $decoder.dec_o[59]$15
+    14/33: $decoder.dec_o[54:51]$10 [3]
+    15/33: $decoder.dec_o[54:51]$10 [0]
+    16/33: $decoder.dec_o[54:51]$10 [1]
+    17/33: $decoder.dec_o[54:51]$10 [2]
+    18/33: $decoder.dec_o[59]$11
+    19/33: $decoder.dec_o[59:50]$32 [7]
+    20/33: $decoder.dec_o[59:50]$32 [5]
+    21/33: $decoder.dec_o[30:0]$31 [19:12]
+    22/33: $decoder.dec_o[30:0]$31 [11]
+    23/33: $decoder.dec_o[30:0]$31 [0]
+    24/33: $decoder.dec_o[59:50]$32 [6]
+    25/33: $decoder.dec_o[59:50]$32 [4:1]
+    26/33: $decoder.dec_o[59:58]$30 [1]
+    27/33: $decoder.dec_o[30:0]$31 [10:5]
+    28/33: $decoder.dec_o[59]$4
+    29/33: $decoder.dec_o[59]$2
+    30/33: $decoder.dec_o[30:0]$31 [4:1]
+    31/33: $decoder.dec_o[30:0]$31 [30:20]
+    32/33: $decoder.dec_o[54:51]$14 [3]
+    33/33: $decoder.dec_o[59]$3
+
+1.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 27 empty switches in `\cpu02_core.$516'.
+Removing empty process `cpu02_core.$516'.
+Found and cleaned up 59 empty switches in `\cpu02_core.$371'.
+Removing empty process `cpu02_core.$371'.
+Found and cleaned up 1 empty switch in `\cpu02_core.$571'.
+Removing empty process `cpu02_core.$571'.
+Found and cleaned up 1 empty switch in `\cpu02_core.$223'.
+Removing empty process `cpu02_core.$223'.
+Found and cleaned up 17 empty switches in `\cpu02_core.$152'.
+Removing empty process `cpu02_core.$152'.
+Found and cleaned up 1 empty switch in `\cpu02_core.$132'.
+Removing empty process `cpu02_core.$132'.
+Found and cleaned up 1 empty switch in `\cpu02_core.$126'.
+Removing empty process `cpu02_core.$126'.
+Found and cleaned up 19 empty switches in `\cpu02_core.$75'.
+Removing empty process `cpu02_core.$75'.
+Found and cleaned up 3 empty switches in `\cpu02_core.$49'.
+Removing empty process `cpu02_core.$49'.
+Found and cleaned up 15 empty switches in `\cpu02_core.$0'.
+Removing empty process `cpu02_core.$0'.
+Cleaned up 144 empty switches.
+
+1.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_core.
+<suppressed ~59 debug messages>
+FORMAL_INPUT_PORTS {"\\clk_i": 1, "\\dmem_req_ready_i": 1, "\\dmem_rsp_error_i": 1, "\\dmem_rsp_rdata_i": 32, "\\dmem_rsp_valid_i": 1, "\\imem_req_ready_i": 1, "\\imem_rsp_error_i": 1, "\\imem_rsp_rdata_i": 32, "\\imem_rsp_valid_i": 1, "\\rst_ni": 1}
+
+-- Running command `cutpoint w:id_rs1 w:id_rs2 w:alu_result w:branch_taken w:load_result' --
+
+2. Executing CUTPOINT pass.
+FORMAL_SYMBOLIC_CUTPOINT_CELLS 5
+FORMAL_OVERAPPROXIMATION ["id_rs1", "id_rs2", "alu_result", "branch_taken", "load_result"]
+Making wire cpu02_core.load_result a cutpoint.
+Making wire cpu02_core.branch_taken a cutpoint.
+Making wire cpu02_core.alu_result a cutpoint.
+Making wire cpu02_core.id_rs2 a cutpoint.
+Making wire cpu02_core.id_rs1 a cutpoint.
+
+-- Running command `prep -top cpu02_core; async2sync; dffunmap; memory_map; opt_clean; opt' --
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \cpu02_core
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \cpu02_core
+Removed 0 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_core.
+
+3.3. Executing FUTURE pass.
+
+3.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_core.
+
+3.5. Executing CHECK pass (checking for obvious problems).
+Checking module cpu02_core...
+Found and reported 0 problems.
+
+3.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_core..
+Removed 706 unused cells and 1217 unused wires.
+<suppressed ~818 debug messages>
+
+3.7. Executing OPT pass (performing simple optimizations).
+
+3.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_core.
+
+3.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_core'.
+Computing hashes of 893 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+Computing hashes of 655 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+Computing hashes of 613 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+Computing hashes of 612 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+Computing hashes of 611 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+<suppressed ~846 debug messages>
+Removed a total of 282 cells.
+
+3.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu02_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$669.
+    dead port 1/2 on $mux $procmux$672.
+    dead port 1/2 on $mux $procmux$565.
+    dead port 2/2 on $mux $procmux$681.
+    dead port 1/2 on $mux $procmux$684.
+    dead port 1/2 on $mux $procmux$1133.
+    dead port 1/2 on $mux $procmux$1136.
+    dead port 1/2 on $mux $procmux$1143.
+    dead port 1/2 on $mux $procmux$1174.
+    dead port 1/2 on $mux $procmux$687.
+    dead port 1/2 on $mux $procmux$360.
+    dead port 1/2 on $mux $procmux$378.
+    dead port 2/2 on $mux $procmux$380.
+    dead port 1/2 on $mux $procmux$385.
+    dead port 2/2 on $mux $procmux$387.
+    dead port 2/2 on $mux $procmux$392.
+    dead port 2/2 on $mux $procmux$398.
+    dead port 2/2 on $mux $procmux$403.
+    dead port 2/2 on $mux $procmux$409.
+    dead port 2/2 on $mux $procmux$414.
+    dead port 2/2 on $mux $procmux$335.
+    dead port 2/2 on $mux $procmux$443.
+    dead port 2/2 on $mux $procmux$294.
+    dead port 2/2 on $mux $procmux$290.
+    dead port 2/2 on $mux $procmux$1232.
+    dead port 2/2 on $mux $procmux$1234.
+    dead port 2/2 on $mux $procmux$1245.
+    dead port 2/2 on $mux $procmux$1247.
+    dead port 2/2 on $mux $procmux$273.
+    dead port 2/2 on $mux $procmux$1259.
+    dead port 2/2 on $mux $procmux$1265.
+    dead port 2/2 on $mux $procmux$269.
+    dead port 2/2 on $mux $procmux$1273.
+    dead port 2/2 on $mux $procmux$1297.
+    dead port 2/2 on $mux $procmux$1299.
+    dead port 2/2 on $mux $procmux$1310.
+    dead port 2/2 on $mux $procmux$1312.
+    dead port 2/2 on $mux $procmux$1324.
+    dead port 2/2 on $mux $procmux$1330.
+    dead port 2/2 on $mux $procmux$1338.
+    dead port 1/2 on $mux $procmux$1024.
+    dead port 2/2 on $mux $procmux$696.
+    dead port 1/2 on $mux $procmux$699.
+    dead port 2/2 on $mux $procmux$1355.
+    dead port 1/2 on $mux $procmux$702.
+    dead port 2/2 on $mux $procmux$651.
+    dead port 2/2 on $mux $procmux$712.
+    dead port 2/2 on $mux $procmux$714.
+    dead port 2/2 on $mux $procmux$1361.
+    dead port 1/2 on $mux $procmux$717.
+    dead port 1/2 on $mux $procmux$1398.
+    dead port 1/2 on $mux $procmux$720.
+    dead port 2/2 on $mux $procmux$1400.
+    dead port 1/2 on $mux $procmux$1407.
+    dead port 2/2 on $mux $procmux$1409.
+    dead port 1/2 on $mux $procmux$1416.
+    dead port 2/2 on $mux $procmux$730.
+    dead port 2/2 on $mux $procmux$1418.
+    dead port 2/2 on $mux $procmux$1425.
+    dead port 2/2 on $mux $procmux$732.
+    dead port 2/2 on $mux $procmux$1431.
+    dead port 1/2 on $mux $procmux$735.
+    dead port 2/2 on $mux $procmux$1438.
+    dead port 1/2 on $mux $procmux$738.
+    dead port 1/2 on $mux $procmux$654.
+    dead port 2/2 on $mux $procmux$748.
+    dead port 1/2 on $mux $procmux$1039.
+    dead port 2/2 on $mux $procmux$750.
+    dead port 1/2 on $mux $procmux$753.
+    dead port 1/2 on $mux $procmux$756.
+    dead port 2/2 on $mux $procmux$1462.
+    dead port 2/2 on $mux $procmux$766.
+    dead port 2/2 on $mux $procmux$768.
+    dead port 2/2 on $mux $procmux$1474.
+    dead port 1/2 on $mux $procmux$771.
+    dead port 1/2 on $mux $procmux$774.
+    dead port 1/2 on $mux $procmux$575.
+    dead port 2/2 on $mux $procmux$784.
+    dead port 2/2 on $mux $procmux$1485.
+    dead port 2/2 on $mux $procmux$1708.
+    dead port 1/2 on $mux $procmux$787.
+    dead port 1/2 on $mux $procmux$790.
+    dead port 1/2 on $mux $procmux$578.
+    dead port 2/2 on $mux $procmux$1500.
+    dead port 2/2 on $mux $procmux$800.
+    dead port 1/2 on $mux $procmux$803.
+    dead port 1/2 on $mux $procmux$806.
+    dead port 1/2 on $mux $procmux$534.
+    dead port 2/2 on $mux $procmux$1511.
+    dead port 2/2 on $mux $procmux$816.
+    dead port 1/2 on $mux $procmux$819.
+    dead port 1/2 on $mux $procmux$822.
+    dead port 2/2 on $mux $procmux$1521.
+    dead port 2/2 on $mux $procmux$832.
+    dead port 1/2 on $mux $procmux$835.
+    dead port 1/2 on $mux $procmux$838.
+    dead port 2/2 on $mux $procmux$1697.
+    dead port 1/2 on $mux $procmux$541.
+    dead port 1/2 on $mux $procmux$1042.
+    dead port 1/2 on $mux $procmux$657.
+    dead port 2/2 on $mux $procmux$636.
+    dead port 1/2 on $mux $procmux$853.
+    dead port 1/2 on $mux $procmux$856.
+    dead port 2/2 on $mux $procmux$666.
+    dead port 1/2 on $mux $procmux$1120.
+    dead port 1/2 on $mux $procmux$1055.
+    dead port 1/2 on $mux $procmux$1058.
+    dead port 1/2 on $mux $procmux$866.
+    dead port 2/2 on $mux $procmux$1662.
+    dead port 1/2 on $mux $procmux$869.
+    dead port 1/2 on $mux $procmux$562.
+    dead port 1/2 on $mux $procmux$639.
+    dead port 1/2 on $mux $procmux$593.
+    dead port 1/2 on $mux $procmux$596.
+    dead port 1/2 on $mux $procmux$642.
+    dead port 1/2 on $mux $procmux$1068.
+    dead port 1/2 on $mux $procmux$882.
+    dead port 1/2 on $mux $procmux$885.
+    dead port 2/2 on $mux $procmux$1650.
+    dead port 2/2 on $mux $procmux$1531.
+    dead port 1/2 on $mux $procmux$1071.
+    dead port 2/2 on $mux $procmux$896.
+    dead port 1/2 on $mux $procmux$899.
+    dead port 1/2 on $mux $procmux$902.
+    dead port 1/2 on $mux $procmux$1078.
+    dead port 2/2 on $mux $procmux$913.
+    dead port 1/2 on $mux $procmux$916.
+    dead port 1/2 on $mux $procmux$919.
+    dead port 1/2 on $mux $procmux$609.
+    dead port 2/2 on $mux $procmux$1540.
+    dead port 1/2 on $mux $procmux$1085.
+    dead port 2/2 on $mux $procmux$930.
+    dead port 1/2 on $mux $procmux$933.
+    dead port 1/2 on $mux $procmux$936.
+    dead port 2/2 on $mux $procmux$1627.
+    dead port 1/2 on $mux $procmux$612.
+    dead port 1/2 on $mux $procmux$1092.
+    dead port 2/2 on $mux $procmux$947.
+    dead port 1/2 on $mux $procmux$950.
+    dead port 1/2 on $mux $procmux$953.
+    dead port 1/2 on $mux $procmux$550.
+    dead port 1/2 on $mux $procmux$553.
+    dead port 2/2 on $mux $procmux$962.
+    dead port 1/2 on $mux $procmux$965.
+    dead port 1/2 on $mux $procmux$968.
+    dead port 1/2 on $mux $procmux$1099.
+    dead port 2/2 on $mux $procmux$621.
+    dead port 2/2 on $mux $procmux$979.
+    dead port 1/2 on $mux $procmux$982.
+    dead port 1/2 on $mux $procmux$985.
+    dead port 1/2 on $mux $procmux$624.
+    dead port 1/2 on $mux $procmux$627.
+    dead port 1/2 on $mux $procmux$1106.
+    dead port 1/2 on $mux $procmux$995.
+    dead port 1/2 on $mux $procmux$998.
+    dead port 1/2 on $mux $procmux$1008.
+    dead port 1/2 on $mux $procmux$1011.
+    dead port 1/2 on $mux $procmux$1113.
+    dead port 1/2 on $mux $procmux$1021.
+Removed 159 multiplexer ports.
+<suppressed ~525 debug messages>
+
+3.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu02_core.
+    New ctrl vector for $pmux cell $procmux$1357: $auto$opt_reduce.cc:137:opt_pmux$1725
+    New ctrl vector for $pmux cell $procmux$1125: { $auto$opt_reduce.cc:137:opt_pmux$1727 $procmux$1032_CTRL }
+    New ctrl vector for $pmux cell $procmux$1376: { $procmux$1377_CMP $auto$opt_reduce.cc:137:opt_pmux$1731 $procmux$1380_CMP $procmux$1382_CMP $procmux$1384_CMP $procmux$1709_CMP $procmux$1388_CMP $auto$opt_reduce.cc:137:opt_pmux$1729 }
+    New ctrl vector for $pmux cell $procmux$1457: { $procmux$1707_CMP [4] $auto$opt_reduce.cc:137:opt_pmux$1733 $procmux$1461_CMP }
+    New ctrl vector for $pmux cell $procmux$1469: { $procmux$1707_CMP [4] $auto$opt_reduce.cc:137:opt_pmux$1735 $procmux$1461_CMP }
+    New ctrl vector for $pmux cell $procmux$1479: { $auto$opt_reduce.cc:137:opt_pmux$1737 $procmux$1707_CMP [4] $procmux$1461_CMP }
+    New ctrl vector for $pmux cell $procmux$1496: { $procmux$1707_CMP [4] $auto$opt_reduce.cc:137:opt_pmux$1739 }
+    New ctrl vector for $pmux cell $procmux$1506: { $procmux$1707_CMP [4] $auto$opt_reduce.cc:137:opt_pmux$1741 }
+    New ctrl vector for $pmux cell $procmux$1517: { $procmux$1707_CMP [4] $auto$opt_reduce.cc:137:opt_pmux$1743 }
+    New ctrl vector for $pmux cell $procmux$581: { $procmux$545_CMP $auto$opt_reduce.cc:137:opt_pmux$1745 $procmux$1032_CTRL $procmux$588_CMP $procmux$1036_CTRL }
+    New ctrl vector for $pmux cell $procmux$1527: { $procmux$1707_CMP [4] $auto$opt_reduce.cc:137:opt_pmux$1747 }
+    New ctrl vector for $pmux cell $procmux$843: { $auto$opt_reduce.cc:137:opt_pmux$1749 $procmux$1032_CTRL $procmux$588_CMP $procmux$1036_CTRL }
+    New ctrl vector for $pmux cell $procmux$1692: { $auto$opt_reduce.cc:137:opt_pmux$1751 $procmux$1707_CMP [4] $procmux$1461_CMP }
+    New ctrl vector for $pmux cell $procmux$1686: $auto$opt_reduce.cc:137:opt_pmux$1753
+    New ctrl vector for $pmux cell $procmux$1029: { $auto$opt_reduce.cc:137:opt_pmux$1755 $procmux$1032_CTRL $procmux$588_CMP $procmux$1036_CTRL }
+    New ctrl vector for $pmux cell $procmux$1670: { $auto$opt_reduce.cc:137:opt_pmux$1759 $auto$opt_reduce.cc:137:opt_pmux$1757 }
+    New ctrl vector for $pmux cell $procmux$544: { $auto$opt_reduce.cc:137:opt_pmux$1761 $procmux$1032_CTRL }
+    New ctrl vector for $pmux cell $procmux$1639: $auto$opt_reduce.cc:137:opt_pmux$1763
+    New ctrl vector for $pmux cell $procmux$1548: $auto$opt_reduce.cc:137:opt_pmux$1765
+    New ctrl vector for $pmux cell $procmux$1557: { $procmux$1377_CMP $auto$opt_reduce.cc:137:opt_pmux$1767 }
+    New ctrl vector for $pmux cell $procmux$1574: $auto$opt_reduce.cc:137:opt_pmux$1769
+    New ctrl vector for $pmux cell $procmux$1586: { $procmux$1388_CMP $procmux$1390_CMP $auto$opt_reduce.cc:137:opt_pmux$1771 }
+    New ctrl vector for $pmux cell $procmux$1597: { $procmux$1384_CMP $auto$opt_reduce.cc:137:opt_pmux$1773 }
+    New ctrl vector for $pmux cell $procmux$1606: { $procmux$1377_CMP $auto$opt_reduce.cc:137:opt_pmux$1775 }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$1724: { $procmux$591_CMP [0] $procmux$590_CMP [1] $procmux$588_CMP $procmux$548_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$1726: { $procmux$591_CMP $procmux$590_CMP $procmux$588_CMP $procmux$584_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$1744: { $procmux$591_CMP $procmux$584_CMP $procmux$546_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$1748: { $procmux$591_CMP $procmux$584_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$1754: { $procmux$591_CMP $procmux$584_CMP }
+  Optimizing cells in module \cpu02_core.
+Performed a total of 29 changes.
+
+3.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_core'.
+Computing hashes of 478 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+Computing hashes of 461 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+<suppressed ~51 debug messages>
+Removed a total of 17 cells.
+
+3.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_core..
+Removed 1 unused cells and 402 unused wires.
+<suppressed ~2 debug messages>
+
+3.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_core.
+
+3.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu02_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~301 debug messages>
+
+3.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu02_core.
+Performed a total of 0 changes.
+
+3.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_core'.
+Computing hashes of 460 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+Removed a total of 0 cells.
+
+3.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_core..
+
+3.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_core.
+
+3.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+3.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 7) from port B of cell cpu02_core.$8 ($ne).
+Removed top 3 bits (of 4) from mux cell cpu02_core.$12 ($mux).
+Removed top 3 bits (of 4) from mux cell cpu02_core.$13 ($mux).
+Removed top 1 bits (of 7) from port B of cell cpu02_core.$17 ($eq).
+Removed top 25 bits (of 32) from port B of cell cpu02_core.$25 ($eq).
+Removed top 11 bits (of 32) from port B of cell cpu02_core.$26 ($eq).
+Removed top 31 bits (of 32) from mux cell cpu02_core.$150 ($mux).
+Removed top 3 bits (of 4) from port A of cell cpu02_core.$160 ($shl).
+Removed top 2 bits (of 4) from port A of cell cpu02_core.$161 ($shl).
+Removed top 29 bits (of 32) from port B of cell cpu02_core.$172 ($add).
+Removed top 30 bits (of 32) from mux cell cpu02_core.$188 ($mux).
+Removed top 30 bits (of 32) from mux cell cpu02_core.$226 ($mux).
+Removed top 31 bits (of 32) from mux cell cpu02_core.$438 ($mux).
+Removed top 63 bits (of 64) from port B of cell cpu02_core.$446 ($add).
+Removed top 29 bits (of 32) from port B of cell cpu02_core.$447 ($add).
+Removed top 1 bits (of 4) from port B of cell cpu02_core.$procmux$548_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu02_core.$procmux$548_CMP1 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu02_core.$procmux$588_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell cpu02_core.$procmux$590_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu02_core.$procmux$590_CMP1 ($eq).
+Removed top 3 bits (of 4) from port B of cell cpu02_core.$procmux$591_CMP1 ($eq).
+Removed top 2 bits (of 4) from port B of cell cpu02_core.$procmux$591_CMP2 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu02_core.$procmux$1183_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell cpu02_core.$procmux$1196_CMP0 ($eq).
+Removed top 3 bits (of 7) from port B of cell cpu02_core.$procmux$1378_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell cpu02_core.$procmux$1380_CMP0 ($eq).
+Removed top 2 bits (of 7) from port B of cell cpu02_core.$procmux$1382_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell cpu02_core.$procmux$1384_CMP0 ($eq).
+Removed top 2 bits (of 7) from port B of cell cpu02_core.$procmux$1391_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell cpu02_core.$procmux$1392_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cpu02_core.$procmux$1459_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell cpu02_core.$procmux$1460_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell cpu02_core.$procmux$1472_CMP0 ($eq).
+Removed top 5 bits (of 7) from port B of cell cpu02_core.$procmux$1709_CMP0 ($eq).
+Removed top 30 bits (of 32) from wire cpu02_core.$188y.
+Removed top 31 bits (of 32) from wire cpu02_core.$438y.
+Removed top 3 bits (of 4) from wire cpu02_core.$13y.
+Removed top 3 bits (of 4) from wire cpu02_core.$12y.
+
+3.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_core..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+3.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.11. Executing OPT pass (performing simple optimizations).
+
+3.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_core.
+
+3.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_core'.
+Computing hashes of 460 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+Computing hashes of 459 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+3.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_core..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+3.11.4. Finished fast OPT passes.
+
+3.12. Executing SORT pass.
+
+3.13. Printing statistics.
+
+=== cpu02_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      373 wires
+     9585 wire bits
+       93 public wires
+     5002 public wire bits
+       11 ports
+       73 port bits
+      459 cells
+        3   $add
+       85   $aldff
+        4   $anyseq
+       42   $eq
+        2   $ge
+       70   $logic_and
+       30   $logic_not
+       21   $logic_or
+        2   $lt
+      134   $mux
+        2   $ne
+       30   $pmux
+        6   $reduce_bool
+       25   $reduce_or
+        3   $shl
+
+3.14. Executing CHECK pass (checking for obvious problems).
+Checking module cpu02_core...
+Found and reported 0 problems.
+
+4. Executing ASYNC2SYNC pass.
+Replacing cpu02_core.$driver$ex_q.cause ($aldff): ALOAD=\rst_ni, AD=0, D=$ex_q$433 [63:32], Q=\ex_q [63:32]
+Replacing cpu02_core.$driver$ex_q.dec.alu_op ($aldff): ALOAD=\rst_ni, AD=4'0000, D=$ex_q$433 [183:180], Q=\ex_q [183:180]
+Replacing cpu02_core.$driver$ex_q.dec.funct3 ($aldff): ALOAD=\rst_ni, AD=3'000, D=$ex_q$433 [163:161], Q=\ex_q [163:161]
+Replacing cpu02_core.$driver$ex_q.dec.illegal ($aldff): ALOAD=\rst_ni, AD=1'0, D=$ex_q$433 [188], Q=\ex_q [188]
+Replacing cpu02_core.$driver$ex_q.dec.imm ($aldff): ALOAD=\rst_ni, AD=0, D=$ex_q$433 [160:129], Q=\ex_q [160:129]
+Replacing cpu02_core.$driver$ex_q.dec.kind ($aldff): ALOAD=\rst_ni, AD=4'0000, D=$ex_q$433 [187:184], Q=\ex_q [187:184]
+Replacing cpu02_core.$driver$ex_q.dec.rd ($aldff): ALOAD=\rst_ni, AD=5'00000, D=$ex_q$433 [168:164], Q=\ex_q [168:164]
+Replacing cpu02_core.$driver$ex_q.dec.rs1 ($aldff): ALOAD=\rst_ni, AD=5'00000, D=$ex_q$433 [178:174], Q=\ex_q [178:174]
+Replacing cpu02_core.$driver$ex_q.dec.rs2 ($aldff): ALOAD=\rst_ni, AD=5'00000, D=$ex_q$433 [173:169], Q=\ex_q [173:169]
+Replacing cpu02_core.$driver$ex_q.dec.use_imm ($aldff): ALOAD=\rst_ni, AD=1'0, D=$ex_q$433 [179], Q=\ex_q [179]
+Replacing cpu02_core.$driver$ex_q.insn ($aldff): ALOAD=\rst_ni, AD=0, D=$ex_q$433 [284:253], Q=\ex_q [284:253]
+Replacing cpu02_core.$driver$ex_q.pc ($aldff): ALOAD=\rst_ni, AD=0, D=$ex_q$433 [316:285], Q=\ex_q [316:285]
+Replacing cpu02_core.$driver$ex_q.rs1_value ($aldff): ALOAD=\rst_ni, AD=0, D=$ex_q$433 [128:97], Q=\ex_q [128:97]
+Replacing cpu02_core.$driver$ex_q.rs2_value ($aldff): ALOAD=\rst_ni, AD=0, D=$ex_q$433 [96:65], Q=\ex_q [96:65]
+Replacing cpu02_core.$driver$ex_q.seq ($aldff): ALOAD=\rst_ni, AD=64'0000000000000000000000000000000000000000000000000000000000000000, D=$ex_q$433 [252:189], Q=\ex_q [252:189]
+Replacing cpu02_core.$driver$ex_q.trap ($aldff): ALOAD=\rst_ni, AD=1'0, D=$ex_q$433 [64], Q=\ex_q [64]
+Replacing cpu02_core.$driver$ex_q.tval ($aldff): ALOAD=\rst_ni, AD=0, D=$ex_q$433 [31:0], Q=\ex_q [31:0]
+Replacing cpu02_core.$driver$ex_q.valid ($aldff): ALOAD=\rst_ni, AD=1'0, D=$ex_q[317]$475, Q=\ex_q [317]
+Replacing cpu02_core.$driver$fetch_pending_killed_q ($aldff): ALOAD=\rst_ni, AD=1'0, D=$fetch_pending_killed_q$465, Q=\fetch_pending_killed_q
+Replacing cpu02_core.$driver$fetch_pending_pc_q ($aldff): ALOAD=\rst_ni, AD=0, D=$fetch_pending_pc_q$453, Q=\fetch_pending_pc_q
+Replacing cpu02_core.$driver$fetch_pending_q ($aldff): ALOAD=\rst_ni, AD=1'0, D=$fetch_pending_q$451, Q=\fetch_pending_q
+Replacing cpu02_core.$driver$fetch_pending_seq_q ($aldff): ALOAD=\rst_ni, AD=64'0000000000000000000000000000000000000000000000000000000000000000, D=$fetch_pending_seq_q$454, Q=\fetch_pending_seq_q
+Replacing cpu02_core.$driver$fetch_req_held_q ($aldff): ALOAD=\rst_ni, AD=1'0, D=$444y, Q=\fetch_req_held_q
+Replacing cpu02_core.$driver$fetch_req_killed_q ($aldff): ALOAD=\rst_ni, AD=1'0, D=$fetch_req_killed_q$473, Q=\fetch_req_killed_q
+Replacing cpu02_core.$driver$fetch_req_pc_q ($aldff): ALOAD=\rst_ni, AD=0, D=$fetch_req_pc_q$471, Q=\fetch_req_pc_q
+Replacing cpu02_core.$driver$fetch_resume_pc_q ($aldff): ALOAD=\rst_ni, AD=0, D=$fetch_resume_pc_q$472, Q=\fetch_resume_pc_q
+Replacing cpu02_core.$driver$fetch_sequence_q ($aldff): ALOAD=\rst_ni, AD=64'0000000000000000000000000000000000000000000000000000000000000000, D=$fetch_sequence_q$455, Q=\fetch_sequence_q
+Replacing cpu02_core.$driver$halted_q ($aldff): ALOAD=\rst_ni, AD=1'0, D=$halted_q$485, Q=\halted_q
+Replacing cpu02_core.$driver$id_q.cause ($aldff): ALOAD=\rst_ni, AD=0, D=$id_q$435 [63:32], Q=\id_q [63:32]
+Replacing cpu02_core.$driver$id_q.insn ($aldff): ALOAD=\rst_ni, AD=0, D=$id_q$435 [160:129], Q=\id_q [160:129]
+Replacing cpu02_core.$driver$id_q.pc ($aldff): ALOAD=\rst_ni, AD=0, D=$id_q$435 [192:161], Q=\id_q [192:161]
+Replacing cpu02_core.$driver$id_q.seq ($aldff): ALOAD=\rst_ni, AD=64'0000000000000000000000000000000000000000000000000000000000000000, D=$id_q$435 [128:65], Q=\id_q [128:65]
+Replacing cpu02_core.$driver$id_q.trap ($aldff): ALOAD=\rst_ni, AD=1'0, D=$id_q$435 [64], Q=\id_q [64]
+Replacing cpu02_core.$driver$id_q.tval ($aldff): ALOAD=\rst_ni, AD=0, D=$id_q$435 [31:0], Q=\id_q [31:0]
+Replacing cpu02_core.$driver$id_q.valid ($aldff): ALOAD=\rst_ni, AD=1'0, D=$id_q[193]$463, Q=\id_q [193]
+Replacing cpu02_core.$driver$if_q.cause ($aldff): ALOAD=\rst_ni, AD=0, D=$if_q$441 [63:32], Q=\if_q [63:32]
+Replacing cpu02_core.$driver$if_q.insn ($aldff): ALOAD=\rst_ni, AD=0, D=$if_q$441 [160:129], Q=\if_q [160:129]
+Replacing cpu02_core.$driver$if_q.pc ($aldff): ALOAD=\rst_ni, AD=0, D=$if_q$441 [192:161], Q=\if_q [192:161]
+Replacing cpu02_core.$driver$if_q.seq ($aldff): ALOAD=\rst_ni, AD=64'0000000000000000000000000000000000000000000000000000000000000000, D=$if_q$441 [128:65], Q=\if_q [128:65]
+Replacing cpu02_core.$driver$if_q.trap ($aldff): ALOAD=\rst_ni, AD=1'0, D=$if_q$441 [64], Q=\if_q [64]
+Replacing cpu02_core.$driver$if_q.tval ($aldff): ALOAD=\rst_ni, AD=0, D=$if_q$441 [31:0], Q=\if_q [31:0]
+Replacing cpu02_core.$driver$if_q.valid ($aldff): ALOAD=\rst_ni, AD=1'0, D=$if_q[193]$462, Q=\if_q [193]
+Replacing cpu02_core.$driver$mem_q.done ($aldff): ALOAD=\rst_ni, AD=1'0, D=$mem_q$431 [0], Q=\mem_q [0]
+Replacing cpu02_core.$driver$mem_q.funct3 ($aldff): ALOAD=\rst_ni, AD=3'000, D=$mem_q$431 [4:2], Q=\mem_q [4:2]
+Replacing cpu02_core.$driver$mem_q.is_load ($aldff): ALOAD=\rst_ni, AD=1'0, D=$mem_q$431 [6], Q=\mem_q [6]
+Replacing cpu02_core.$driver$mem_q.is_store ($aldff): ALOAD=\rst_ni, AD=1'0, D=$mem_q$431 [5], Q=\mem_q [5]
+Replacing cpu02_core.$driver$mem_q.sent ($aldff): ALOAD=\rst_ni, AD=1'0, D=$mem_q$431 [1], Q=\mem_q [1]
+Replacing cpu02_core.$driver$mem_q.seq ($aldff): ALOAD=\rst_ni, AD=64'0000000000000000000000000000000000000000000000000000000000000000, D=$mem_q$431 [438:375], Q=\mem_q [438:375]
+Replacing cpu02_core.$driver$mem_q.trace.cause ($aldff): ALOAD=\rst_ni, AD=0, D=$mem_q$431 [212:181], Q=\mem_q [212:181]
+Replacing cpu02_core.$driver$mem_q.trace.insn ($aldff): ALOAD=\rst_ni, AD=0, D=$mem_q$431 [245:214], Q=\mem_q [245:214]
+Replacing cpu02_core.$driver$mem_q.trace.mem_addr ($aldff): ALOAD=\rst_ni, AD=0, D=$mem_q$431 [110:79], Q=\mem_q [110:79]
+Replacing cpu02_core.$driver$mem_q.trace.mem_rdata ($aldff): ALOAD=\rst_ni, AD=0, D=$mem_q$431 [70:39], Q=\mem_q [70:39]
+Replacing cpu02_core.$driver$mem_q.trace.mem_rmask ($aldff): ALOAD=\rst_ni, AD=4'0000, D=$mem_q$431 [78:75], Q=\mem_q [78:75]
+Replacing cpu02_core.$driver$mem_q.trace.mem_wdata ($aldff): ALOAD=\rst_ni, AD=0, D=$mem_q$431 [38:7], Q=\mem_q [38:7]
+Replacing cpu02_core.$driver$mem_q.trace.mem_wmask ($aldff): ALOAD=\rst_ni, AD=4'0000, D=$mem_q$431 [74:71], Q=\mem_q [74:71]
+Replacing cpu02_core.$driver$mem_q.trace.next_pc ($aldff): ALOAD=\rst_ni, AD=0, D=$mem_q$431 [277:246], Q=\mem_q [277:246]
+Replacing cpu02_core.$driver$mem_q.trace.order ($aldff): ALOAD=\rst_ni, AD=64'0000000000000000000000000000000000000000000000000000000000000000, D=$mem_q$431 [373:310], Q=\mem_q [373:310]
+Replacing cpu02_core.$driver$mem_q.trace.pc ($aldff): ALOAD=\rst_ni, AD=0, D=$mem_q$431 [309:278], Q=\mem_q [309:278]
+Replacing cpu02_core.$driver$mem_q.trace.rd_addr ($aldff): ALOAD=\rst_ni, AD=5'00000, D=$mem_q$431 [147:143], Q=\mem_q [147:143]
+Replacing cpu02_core.$driver$mem_q.trace.rd_wdata ($aldff): ALOAD=\rst_ni, AD=0, D=$mem_q$431 [142:111], Q=\mem_q [142:111]
+Replacing cpu02_core.$driver$mem_q.trace.rd_we ($aldff): ALOAD=\rst_ni, AD=1'0, D=$mem_q$431 [148], Q=\mem_q [148]
+Replacing cpu02_core.$driver$mem_q.trace.trap ($aldff): ALOAD=\rst_ni, AD=1'0, D=$mem_q$431 [213], Q=\mem_q [213]
+Replacing cpu02_core.$driver$mem_q.trace.tval ($aldff): ALOAD=\rst_ni, AD=0, D=$mem_q$431 [180:149], Q=\mem_q [180:149]
+Replacing cpu02_core.$driver$mem_q.trace.valid ($aldff): ALOAD=\rst_ni, AD=1'0, D=$mem_q$431 [374], Q=\mem_q [374]
+Replacing cpu02_core.$driver$mem_q.valid ($aldff): ALOAD=\rst_ni, AD=1'0, D=$mem_q[439]$476, Q=\mem_q [439]
+Replacing cpu02_core.$driver$stop_q ($aldff): ALOAD=\rst_ni, AD=1'0, D=$procmux$256_Y, Q=\stop_q
+Replacing cpu02_core.$driver$terminal_retired_q ($aldff): ALOAD=\rst_ni, AD=1'0, D=$procmux$474_Y, Q=\terminal_retired_q
+Replacing cpu02_core.$driver$wb_q.seq ($aldff): ALOAD=\rst_ni, AD=64'0000000000000000000000000000000000000000000000000000000000000000, D=$procmux$428_Y [431:368], Q=\wb_q [431:368]
+Replacing cpu02_core.$driver$wb_q.trace.cause ($aldff): ALOAD=\rst_ni, AD=0, D=$procmux$428_Y [205:174], Q=\wb_q [205:174]
+Replacing cpu02_core.$driver$wb_q.trace.insn ($aldff): ALOAD=\rst_ni, AD=0, D=$procmux$428_Y [238:207], Q=\wb_q [238:207]
+Replacing cpu02_core.$driver$wb_q.trace.mem_addr ($aldff): ALOAD=\rst_ni, AD=0, D=$procmux$428_Y [103:72], Q=\wb_q [103:72]
+Replacing cpu02_core.$driver$wb_q.trace.mem_rdata ($aldff): ALOAD=\rst_ni, AD=0, D=$procmux$428_Y [63:32], Q=\wb_q [63:32]
+Replacing cpu02_core.$driver$wb_q.trace.mem_rmask ($aldff): ALOAD=\rst_ni, AD=4'0000, D=$procmux$428_Y [71:68], Q=\wb_q [71:68]
+Replacing cpu02_core.$driver$wb_q.trace.mem_wdata ($aldff): ALOAD=\rst_ni, AD=0, D=$procmux$428_Y [31:0], Q=\wb_q [31:0]
+Replacing cpu02_core.$driver$wb_q.trace.mem_wmask ($aldff): ALOAD=\rst_ni, AD=4'0000, D=$procmux$428_Y [67:64], Q=\wb_q [67:64]
+Replacing cpu02_core.$driver$wb_q.trace.next_pc ($aldff): ALOAD=\rst_ni, AD=0, D=$procmux$428_Y [270:239], Q=\wb_q [270:239]
+Replacing cpu02_core.$driver$wb_q.trace.order ($aldff): ALOAD=\rst_ni, AD=64'0000000000000000000000000000000000000000000000000000000000000000, D=$procmux$428_Y [366:303], Q=\wb_q [366:303]
+Replacing cpu02_core.$driver$wb_q.trace.pc ($aldff): ALOAD=\rst_ni, AD=0, D=$procmux$428_Y [302:271], Q=\wb_q [302:271]
+Replacing cpu02_core.$driver$wb_q.trace.rd_addr ($aldff): ALOAD=\rst_ni, AD=5'00000, D=$procmux$428_Y [140:136], Q=\wb_q [140:136]
+Replacing cpu02_core.$driver$wb_q.trace.rd_wdata ($aldff): ALOAD=\rst_ni, AD=0, D=$procmux$428_Y [135:104], Q=\wb_q [135:104]
+Replacing cpu02_core.$driver$wb_q.trace.rd_we ($aldff): ALOAD=\rst_ni, AD=1'0, D=$procmux$428_Y [141], Q=\wb_q [141]
+Replacing cpu02_core.$driver$wb_q.trace.trap ($aldff): ALOAD=\rst_ni, AD=1'0, D=$procmux$428_Y [206], Q=\wb_q [206]
+Replacing cpu02_core.$driver$wb_q.trace.tval ($aldff): ALOAD=\rst_ni, AD=0, D=$procmux$428_Y [173:142], Q=\wb_q [173:142]
+Replacing cpu02_core.$driver$wb_q.trace.valid ($aldff): ALOAD=\rst_ni, AD=1'0, D=$procmux$428_Y [367], Q=\wb_q [367]
+Replacing cpu02_core.$driver$wb_q.valid ($aldff): ALOAD=\rst_ni, AD=1'0, D=$procmux$259_Y, Q=\wb_q [432]
+
+5. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+6. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_core..
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_core.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_core'.
+Computing hashes of 629 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+Removed a total of 0 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu02_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2114.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2110.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2090.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2086.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2082.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2078.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2074.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2070.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2066.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2062.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2058.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2054.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2050.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2034.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2030.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2010.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2006.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$2002.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1998.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1994.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1990.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1986.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1982.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1978.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1974.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1970.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1954.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1942.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1938.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1934.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1930.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1926.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1922.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1914.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1910.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1906.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1902.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1894.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1882.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1866.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1858.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1838.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1798.
+    dead port 2/2 on $mux $auto$async2sync.cc:233:execute$1786.
+Removed 44 multiplexer ports.
+<suppressed ~4436 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu02_core.
+    New ctrl vector for $pmux cell $procmux$1457: $auto$opt_reduce.cc:137:opt_pmux$2121
+    New ctrl vector for $pmux cell $procmux$1469: $auto$opt_reduce.cc:137:opt_pmux$2123
+    New ctrl vector for $pmux cell $procmux$1479: { $auto$opt_reduce.cc:137:opt_pmux$2125 $auto$opt_reduce.cc:137:opt_pmux$1737 }
+    New ctrl vector for $pmux cell $procmux$1496: $auto$opt_reduce.cc:137:opt_pmux$1739
+    New ctrl vector for $pmux cell $procmux$1517: $auto$opt_reduce.cc:137:opt_pmux$2127
+    New ctrl vector for $pmux cell $procmux$1527: $auto$opt_reduce.cc:137:opt_pmux$2129
+    New ctrl vector for $pmux cell $procmux$1692: $auto$opt_reduce.cc:137:opt_pmux$1739
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2120: { $procmux$1460_CMP $procmux$1459_CMP $19y }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2122: { $procmux$1472_CMP $procmux$1471_CMP $19y }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2126: { $procmux$1460_CMP $procmux$1459_CMP $19y }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2128: { $procmux$1472_CMP $procmux$1471_CMP $19y }
+  Optimizing cells in module \cpu02_core.
+Performed a total of 11 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_core'.
+Computing hashes of 590 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+Computing hashes of 587 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+Computing hashes of 585 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $driver$ex_q.cause ($dff) from module cpu02_core (D = $ex_q$433 [63:32], Q = $auto$async2sync.cc:221:execute$1781, rval = 0).
+Adding SRST signal on $driver$ex_q.dec.alu_op ($dff) from module cpu02_core (D = $ex_q$433 [183:180], Q = $auto$async2sync.cc:221:execute$1785, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$2131 ($sdff) from module cpu02_core (D = $ex_q$433 [183:180], Q = $auto$async2sync.cc:221:execute$1785).
+Adding SRST signal on $driver$ex_q.dec.funct3 ($dff) from module cpu02_core (D = $ex_q$433 [163:161], Q = $auto$async2sync.cc:221:execute$1789, rval = 3'000).
+Adding SRST signal on $driver$ex_q.dec.illegal ($dff) from module cpu02_core (D = $ex_q$433 [188], Q = $auto$async2sync.cc:221:execute$1793, rval = 1'0).
+Adding SRST signal on $driver$mem_q.trace.valid ($dff) from module cpu02_core (D = $mem_q$431 [374], Q = $auto$async2sync.cc:221:execute$2033, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2137 ($sdff) from module cpu02_core (D = $mem_q$431 [374], Q = $auto$async2sync.cc:221:execute$2033).
+Adding SRST signal on $driver$ex_q.dec.imm ($dff) from module cpu02_core (D = $ex_q$433 [160:129], Q = $auto$async2sync.cc:221:execute$1797, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2145 ($sdff) from module cpu02_core (D = $ex_q$433 [160:129], Q = $auto$async2sync.cc:221:execute$1797).
+Adding SRST signal on $driver$ex_q.dec.kind ($dff) from module cpu02_core (D = $ex_q$433 [187:184], Q = $auto$async2sync.cc:221:execute$1801, rval = 4'0000).
+Adding SRST signal on $driver$ex_q.dec.rd ($dff) from module cpu02_core (D = $ex_q$433 [168:164], Q = $auto$async2sync.cc:221:execute$1805, rval = 5'00000).
+Adding SRST signal on $driver$ex_q.dec.rs1 ($dff) from module cpu02_core (D = $ex_q$433 [178:174], Q = $auto$async2sync.cc:221:execute$1809, rval = 5'00000).
+Adding SRST signal on $driver$ex_q.dec.rs2 ($dff) from module cpu02_core (D = $ex_q$433 [173:169], Q = $auto$async2sync.cc:221:execute$1813, rval = 5'00000).
+Adding SRST signal on $driver$ex_q.dec.use_imm ($dff) from module cpu02_core (D = $ex_q$433 [179], Q = $auto$async2sync.cc:221:execute$1817, rval = 1'0).
+Adding SRST signal on $driver$ex_q.insn ($dff) from module cpu02_core (D = $ex_q$433 [284:253], Q = $auto$async2sync.cc:221:execute$1821, rval = 0).
+Adding SRST signal on $driver$ex_q.pc ($dff) from module cpu02_core (D = $ex_q$433 [316:285], Q = $auto$async2sync.cc:221:execute$1825, rval = 0).
+Adding SRST signal on $driver$ex_q.rs1_value ($dff) from module cpu02_core (D = $ex_q$433 [128:97], Q = $auto$async2sync.cc:221:execute$1829, rval = 0).
+Adding SRST signal on $driver$ex_q.rs2_value ($dff) from module cpu02_core (D = $ex_q$433 [96:65], Q = $auto$async2sync.cc:221:execute$1833, rval = 0).
+Adding SRST signal on $driver$ex_q.seq ($dff) from module cpu02_core (D = $ex_q$433 [252:189], Q = $auto$async2sync.cc:221:execute$1837, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2158 ($sdff) from module cpu02_core (D = $ex_q$433 [252:189], Q = $auto$async2sync.cc:221:execute$1837).
+Adding SRST signal on $driver$ex_q.trap ($dff) from module cpu02_core (D = $ex_q$433 [64], Q = $auto$async2sync.cc:221:execute$1841, rval = 1'0).
+Adding SRST signal on $driver$ex_q.tval ($dff) from module cpu02_core (D = $ex_q$433 [31:0], Q = $auto$async2sync.cc:221:execute$1845, rval = 0).
+Adding SRST signal on $driver$ex_q.valid ($dff) from module cpu02_core (D = $ex_q$433 [317], Q = $auto$async2sync.cc:221:execute$1849, rval = 1'0).
+Adding SRST signal on $driver$fetch_pending_killed_q ($dff) from module cpu02_core (D = $fetch_pending_killed_q$465, Q = $auto$async2sync.cc:221:execute$1853, rval = 1'0).
+Adding SRST signal on $driver$mem_q.valid ($dff) from module cpu02_core (D = $mem_q$431 [439], Q = $auto$async2sync.cc:221:execute$2037, rval = 1'0).
+Adding SRST signal on $driver$fetch_pending_pc_q ($dff) from module cpu02_core (D = $fetch_pending_pc_q$453, Q = $auto$async2sync.cc:221:execute$1857, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2175 ($sdff) from module cpu02_core (D = $fetch_pending_pc_q$453, Q = $auto$async2sync.cc:221:execute$1857).
+Adding SRST signal on $driver$fetch_pending_q ($dff) from module cpu02_core (D = $fetch_pending_q$451, Q = $auto$async2sync.cc:221:execute$1861, rval = 1'0).
+Adding SRST signal on $driver$fetch_pending_seq_q ($dff) from module cpu02_core (D = $fetch_pending_seq_q$454, Q = $auto$async2sync.cc:221:execute$1865, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2180 ($sdff) from module cpu02_core (D = $fetch_pending_seq_q$454, Q = $auto$async2sync.cc:221:execute$1865).
+Adding SRST signal on $driver$fetch_req_held_q ($dff) from module cpu02_core (D = $444y, Q = $auto$async2sync.cc:221:execute$1869, rval = 1'0).
+Adding SRST signal on $driver$fetch_req_killed_q ($dff) from module cpu02_core (D = $fetch_req_killed_q$473, Q = $auto$async2sync.cc:221:execute$1873, rval = 1'0).
+Adding SRST signal on $driver$fetch_req_pc_q ($dff) from module cpu02_core (D = $fetch_req_pc_q$471, Q = $auto$async2sync.cc:221:execute$1877, rval = 0).
+Adding SRST signal on $driver$stop_q ($dff) from module cpu02_core (D = $procmux$256_Y, Q = $auto$async2sync.cc:221:execute$2041, rval = 1'0).
+Adding SRST signal on $driver$fetch_resume_pc_q ($dff) from module cpu02_core (D = $fetch_resume_pc_q$472, Q = $auto$async2sync.cc:221:execute$1881, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2188 ($sdff) from module cpu02_core (D = $fetch_resume_pc_q$472, Q = $auto$async2sync.cc:221:execute$1881).
+Adding SRST signal on $driver$fetch_sequence_q ($dff) from module cpu02_core (D = $fetch_sequence_q$455, Q = $auto$async2sync.cc:221:execute$1885, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $driver$halted_q ($dff) from module cpu02_core (D = $halted_q$485, Q = $auto$async2sync.cc:221:execute$1889, rval = 1'0).
+Adding SRST signal on $driver$id_q.cause ($dff) from module cpu02_core (D = $id_q$435 [63:32], Q = $auto$async2sync.cc:221:execute$1893, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2194 ($sdff) from module cpu02_core (D = $id_q$435 [63:32], Q = $auto$async2sync.cc:221:execute$1893).
+Adding SRST signal on $driver$id_q.insn ($dff) from module cpu02_core (D = $id_q$435 [160:129], Q = $auto$async2sync.cc:221:execute$1897, rval = 0).
+Adding SRST signal on $driver$terminal_retired_q ($dff) from module cpu02_core (D = $procmux$474_Y, Q = $auto$async2sync.cc:221:execute$2045, rval = 1'0).
+Adding SRST signal on $driver$id_q.pc ($dff) from module cpu02_core (D = $id_q$435 [192:161], Q = $auto$async2sync.cc:221:execute$1901, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2200 ($sdff) from module cpu02_core (D = $id_q$435 [192:161], Q = $auto$async2sync.cc:221:execute$1901).
+Adding SRST signal on $driver$wb_q.trace.rd_addr ($dff) from module cpu02_core (D = $procmux$428_Y [140:136], Q = $auto$async2sync.cc:221:execute$2093, rval = 5'00000).
+Adding SRST signal on $driver$id_q.seq ($dff) from module cpu02_core (D = $id_q$435 [128:65], Q = $auto$async2sync.cc:221:execute$1905, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2205 ($sdff) from module cpu02_core (D = $id_q$435 [128:65], Q = $auto$async2sync.cc:221:execute$1905).
+Adding SRST signal on $driver$wb_q.seq ($dff) from module cpu02_core (D = $procmux$428_Y [431:368], Q = $auto$async2sync.cc:221:execute$2049, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2209 ($sdff) from module cpu02_core (D = $procmux$428_Y [431:368], Q = $auto$async2sync.cc:221:execute$2049).
+Adding SRST signal on $driver$id_q.trap ($dff) from module cpu02_core (D = $id_q$435 [64], Q = $auto$async2sync.cc:221:execute$1909, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2213 ($sdff) from module cpu02_core (D = $id_q$435 [64], Q = $auto$async2sync.cc:221:execute$1909).
+Adding SRST signal on $driver$id_q.tval ($dff) from module cpu02_core (D = $id_q$435 [31:0], Q = $auto$async2sync.cc:221:execute$1913, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2217 ($sdff) from module cpu02_core (D = $id_q$435 [31:0], Q = $auto$async2sync.cc:221:execute$1913).
+Adding SRST signal on $driver$id_q.valid ($dff) from module cpu02_core (D = $id_q$435 [193], Q = $auto$async2sync.cc:221:execute$1917, rval = 1'0).
+Adding SRST signal on $driver$wb_q.trace.cause ($dff) from module cpu02_core (D = $procmux$428_Y [205:174], Q = $auto$async2sync.cc:221:execute$2053, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2226 ($sdff) from module cpu02_core (D = $procmux$428_Y [205:174], Q = $auto$async2sync.cc:221:execute$2053).
+Adding SRST signal on $driver$if_q.cause ($dff) from module cpu02_core (D = $if_q$441 [63:32], Q = $auto$async2sync.cc:221:execute$1921, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2230 ($sdff) from module cpu02_core (D = $if_q$441 [63:32], Q = $auto$async2sync.cc:221:execute$1921).
+Adding SRST signal on $driver$wb_q.trace.rd_wdata ($dff) from module cpu02_core (D = $procmux$428_Y [135:104], Q = $auto$async2sync.cc:221:execute$2097, rval = 0).
+Adding SRST signal on $driver$if_q.insn ($dff) from module cpu02_core (D = $if_q$441 [160:129], Q = $auto$async2sync.cc:221:execute$1925, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2239 ($sdff) from module cpu02_core (D = $if_q$441 [160:129], Q = $auto$async2sync.cc:221:execute$1925).
+Adding SRST signal on $driver$wb_q.trace.insn ($dff) from module cpu02_core (D = $procmux$428_Y [238:207], Q = $auto$async2sync.cc:221:execute$2057, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2247 ($sdff) from module cpu02_core (D = $procmux$428_Y [238:207], Q = $auto$async2sync.cc:221:execute$2057).
+Adding SRST signal on $driver$if_q.pc ($dff) from module cpu02_core (D = $if_q$441 [192:161], Q = $auto$async2sync.cc:221:execute$1929, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2251 ($sdff) from module cpu02_core (D = $if_q$441 [192:161], Q = $auto$async2sync.cc:221:execute$1929).
+Adding SRST signal on $driver$if_q.seq ($dff) from module cpu02_core (D = $if_q$441 [128:65], Q = $auto$async2sync.cc:221:execute$1933, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2259 ($sdff) from module cpu02_core (D = $if_q$441 [128:65], Q = $auto$async2sync.cc:221:execute$1933).
+Adding SRST signal on $driver$wb_q.trace.mem_addr ($dff) from module cpu02_core (D = $procmux$428_Y [103:72], Q = $auto$async2sync.cc:221:execute$2061, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2267 ($sdff) from module cpu02_core (D = $procmux$428_Y [103:72], Q = $auto$async2sync.cc:221:execute$2061).
+Adding SRST signal on $driver$if_q.trap ($dff) from module cpu02_core (D = $if_q$441 [64], Q = $auto$async2sync.cc:221:execute$1937, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2271 ($sdff) from module cpu02_core (D = $if_q$441 [64], Q = $auto$async2sync.cc:221:execute$1937).
+Adding SRST signal on $driver$wb_q.trace.rd_we ($dff) from module cpu02_core (D = $procmux$428_Y [141], Q = $auto$async2sync.cc:221:execute$2101, rval = 1'0).
+Adding SRST signal on $driver$if_q.tval ($dff) from module cpu02_core (D = $if_q$441 [31:0], Q = $auto$async2sync.cc:221:execute$1941, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2280 ($sdff) from module cpu02_core (D = $if_q$441 [31:0], Q = $auto$async2sync.cc:221:execute$1941).
+Adding SRST signal on $driver$if_q.valid ($dff) from module cpu02_core (D = $if_q$441 [193], Q = $auto$async2sync.cc:221:execute$1945, rval = 1'0).
+Adding SRST signal on $driver$mem_q.done ($dff) from module cpu02_core (D = $mem_q[0]$426, Q = $auto$async2sync.cc:221:execute$1949, rval = 1'0).
+Adding SRST signal on $driver$wb_q.trace.mem_rdata ($dff) from module cpu02_core (D = $procmux$428_Y [63:32], Q = $auto$async2sync.cc:221:execute$2065, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2298 ($sdff) from module cpu02_core (D = $procmux$428_Y [63:32], Q = $auto$async2sync.cc:221:execute$2065).
+Adding SRST signal on $driver$mem_q.funct3 ($dff) from module cpu02_core (D = $mem_q$431 [4:2], Q = $auto$async2sync.cc:221:execute$1953, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2302 ($sdff) from module cpu02_core (D = $mem_q$431 [4:2], Q = $auto$async2sync.cc:221:execute$1953).
+Adding SRST signal on $driver$mem_q.is_load ($dff) from module cpu02_core (D = $mem_q$431 [6], Q = $auto$async2sync.cc:221:execute$1957, rval = 1'0).
+Adding SRST signal on $driver$mem_q.is_store ($dff) from module cpu02_core (D = $mem_q$431 [5], Q = $auto$async2sync.cc:221:execute$1961, rval = 1'0).
+Adding SRST signal on $driver$mem_q.sent ($dff) from module cpu02_core (D = $mem_q[1]$421, Q = $auto$async2sync.cc:221:execute$1965, rval = 1'0).
+Adding SRST signal on $driver$mem_q.seq ($dff) from module cpu02_core (D = $mem_q$431 [438:375], Q = $auto$async2sync.cc:221:execute$1969, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2313 ($sdff) from module cpu02_core (D = $mem_q$431 [438:375], Q = $auto$async2sync.cc:221:execute$1969).
+Adding SRST signal on $driver$wb_q.trace.mem_rmask ($dff) from module cpu02_core (D = $procmux$428_Y [71:68], Q = $auto$async2sync.cc:221:execute$2069, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$2317 ($sdff) from module cpu02_core (D = $procmux$428_Y [71:68], Q = $auto$async2sync.cc:221:execute$2069).
+Adding SRST signal on $driver$mem_q.trace.cause ($dff) from module cpu02_core (D = $mem_q$431 [212:181], Q = $auto$async2sync.cc:221:execute$1973, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2321 ($sdff) from module cpu02_core (D = $mem_q$431 [212:181], Q = $auto$async2sync.cc:221:execute$1973).
+Adding SRST signal on $driver$wb_q.trace.trap ($dff) from module cpu02_core (D = $procmux$428_Y [206], Q = $auto$async2sync.cc:221:execute$2105, rval = 1'0).
+Adding SRST signal on $driver$mem_q.trace.insn ($dff) from module cpu02_core (D = $mem_q$431 [245:214], Q = $auto$async2sync.cc:221:execute$1977, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2330 ($sdff) from module cpu02_core (D = $mem_q$431 [245:214], Q = $auto$async2sync.cc:221:execute$1977).
+Adding SRST signal on $driver$wb_q.trace.mem_wdata ($dff) from module cpu02_core (D = $procmux$428_Y [31:0], Q = $auto$async2sync.cc:221:execute$2073, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2334 ($sdff) from module cpu02_core (D = $procmux$428_Y [31:0], Q = $auto$async2sync.cc:221:execute$2073).
+Adding SRST signal on $driver$mem_q.trace.mem_addr ($dff) from module cpu02_core (D = $mem_q$431 [110:79], Q = $auto$async2sync.cc:221:execute$1981, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2338 ($sdff) from module cpu02_core (D = $mem_q$431 [110:79], Q = $auto$async2sync.cc:221:execute$1981).
+Adding SRST signal on $driver$mem_q.trace.mem_rdata ($dff) from module cpu02_core (D = $mem_q[374:7]$427 [63:32], Q = $auto$async2sync.cc:221:execute$1985, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2346 ($sdff) from module cpu02_core (D = $mem_q[374:7]$427 [63:32], Q = $auto$async2sync.cc:221:execute$1985).
+Adding SRST signal on $driver$wb_q.trace.mem_wmask ($dff) from module cpu02_core (D = $procmux$428_Y [67:64], Q = $auto$async2sync.cc:221:execute$2077, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$2358 ($sdff) from module cpu02_core (D = $procmux$428_Y [67:64], Q = $auto$async2sync.cc:221:execute$2077).
+Adding SRST signal on $driver$mem_q.trace.mem_rmask ($dff) from module cpu02_core (D = $mem_q$431 [78:75], Q = $auto$async2sync.cc:221:execute$1989, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$2362 ($sdff) from module cpu02_core (D = $mem_q$431 [78:75], Q = $auto$async2sync.cc:221:execute$1989).
+Adding SRST signal on $driver$wb_q.trace.tval ($dff) from module cpu02_core (D = $procmux$428_Y [173:142], Q = $auto$async2sync.cc:221:execute$2109, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2370 ($sdff) from module cpu02_core (D = $procmux$428_Y [173:142], Q = $auto$async2sync.cc:221:execute$2109).
+Adding SRST signal on $driver$mem_q.trace.mem_wdata ($dff) from module cpu02_core (D = $mem_q$431 [38:7], Q = $auto$async2sync.cc:221:execute$1993, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2374 ($sdff) from module cpu02_core (D = $mem_q$431 [38:7], Q = $auto$async2sync.cc:221:execute$1993).
+Adding SRST signal on $driver$wb_q.trace.next_pc ($dff) from module cpu02_core (D = $procmux$428_Y [270:239], Q = $auto$async2sync.cc:221:execute$2081, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2382 ($sdff) from module cpu02_core (D = $procmux$428_Y [270:239], Q = $auto$async2sync.cc:221:execute$2081).
+Adding SRST signal on $driver$mem_q.trace.mem_wmask ($dff) from module cpu02_core (D = $mem_q$431 [74:71], Q = $auto$async2sync.cc:221:execute$1997, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$2386 ($sdff) from module cpu02_core (D = $mem_q$431 [74:71], Q = $auto$async2sync.cc:221:execute$1997).
+Adding SRST signal on $driver$wb_q.valid ($dff) from module cpu02_core (D = $procmux$428_Y [432], Q = $auto$async2sync.cc:221:execute$2117, rval = 1'0).
+Adding SRST signal on $driver$mem_q.trace.next_pc ($dff) from module cpu02_core (D = $mem_q$431 [277:246], Q = $auto$async2sync.cc:221:execute$2001, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2399 ($sdff) from module cpu02_core (D = $mem_q$431 [277:246], Q = $auto$async2sync.cc:221:execute$2001).
+Adding SRST signal on $driver$wb_q.trace.order ($dff) from module cpu02_core (D = $procmux$428_Y [366:303], Q = $auto$async2sync.cc:221:execute$2085, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2407 ($sdff) from module cpu02_core (D = $procmux$428_Y [366:303], Q = $auto$async2sync.cc:221:execute$2085).
+Adding SRST signal on $driver$mem_q.trace.order ($dff) from module cpu02_core (D = $mem_q[374:7]$427 [366:303], Q = $auto$async2sync.cc:221:execute$2005, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2411 ($sdff) from module cpu02_core (D = $mem_q[374:7]$427 [366:303], Q = $auto$async2sync.cc:221:execute$2005).
+Adding SRST signal on $driver$wb_q.trace.valid ($dff) from module cpu02_core (D = $procmux$428_Y [367], Q = $auto$async2sync.cc:221:execute$2113, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2423 ($sdff) from module cpu02_core (D = $procmux$428_Y [367], Q = $auto$async2sync.cc:221:execute$2113).
+Adding SRST signal on $driver$mem_q.trace.pc ($dff) from module cpu02_core (D = $mem_q$431 [309:278], Q = $auto$async2sync.cc:221:execute$2009, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2427 ($sdff) from module cpu02_core (D = $mem_q$431 [309:278], Q = $auto$async2sync.cc:221:execute$2009).
+Adding SRST signal on $driver$mem_q.trace.rd_addr ($dff) from module cpu02_core (D = $mem_q$431 [147:143], Q = $auto$async2sync.cc:221:execute$2013, rval = 5'00000).
+Adding SRST signal on $driver$mem_q.trace.rd_wdata ($dff) from module cpu02_core (D = $mem_q$431 [142:111], Q = $auto$async2sync.cc:221:execute$2017, rval = 0).
+Adding SRST signal on $driver$mem_q.trace.rd_we ($dff) from module cpu02_core (D = $mem_q$431 [148], Q = $auto$async2sync.cc:221:execute$2021, rval = 1'0).
+Adding SRST signal on $driver$mem_q.trace.trap ($dff) from module cpu02_core (D = $mem_q$431 [213], Q = $auto$async2sync.cc:221:execute$2025, rval = 1'0).
+Adding SRST signal on $driver$wb_q.trace.pc ($dff) from module cpu02_core (D = $procmux$428_Y [302:271], Q = $auto$async2sync.cc:221:execute$2089, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2435 ($sdff) from module cpu02_core (D = $procmux$428_Y [302:271], Q = $auto$async2sync.cc:221:execute$2089).
+Adding SRST signal on $driver$mem_q.trace.tval ($dff) from module cpu02_core (D = $mem_q$431 [180:149], Q = $auto$async2sync.cc:221:execute$2029, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2439 ($sdff) from module cpu02_core (D = $mem_q$431 [180:149], Q = $auto$async2sync.cc:221:execute$2029).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_core..
+Removed 124 unused cells and 154 unused wires.
+<suppressed ~125 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_core.
+<suppressed ~44 debug messages>
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu02_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~396 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu02_core.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_core'.
+Computing hashes of 534 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+Computing hashes of 507 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+Computing hashes of 490 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+<suppressed ~132 debug messages>
+Removed a total of 44 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_core..
+Removed 0 unused cells and 65 unused wires.
+<suppressed ~1 debug messages>
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_core.
+
+8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu02_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~396 debug messages>
+
+8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu02_core.
+Performed a total of 0 changes.
+
+8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu02_core'.
+Computing hashes of 490 cells of `\cpu02_core'.
+Finding duplicate cells in `\cpu02_core'.
+Removed a total of 0 cells.
+
+8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu02_core..
+
+8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu02_core.
+
+8.23. Finished fast OPT passes. (There is nothing left to do.)
+FORMAL_PROPERTY 5
+FORMAL_LEMMAS []
+FORMAL_QUERY sat -seq 16  -set-at 1 rst_ni 0 -set-at 2 rst_ni 1 -set-at 3 rst_ni 1 -set-at 4 rst_ni 1 -set-at 5 rst_ni 1 -set-at 6 rst_ni 1 -set-at 7 rst_ni 1 -set-at 8 rst_ni 1 -set-at 9 rst_ni 1 -set-at 10 rst_ni 1 -set-at 11 rst_ni 1 -set-at 12 rst_ni 1 -set-at 13 rst_ni 1 -set-at 14 rst_ni 1 -set-at 15 rst_ni 1 -set-at 16 rst_ni 1 -set-at 16 formal_query 1 -show formal_query -timeout 300
+
+-- Running command `sat -seq 16  -set-at 1 rst_ni 0 -set-at 2 rst_ni 1 -set-at 3 rst_ni 1 -set-at 4 rst_ni 1 -set-at 5 rst_ni 1 -set-at 6 rst_ni 1 -set-at 7 rst_ni 1 -set-at 8 rst_ni 1 -set-at 9 rst_ni 1 -set-at 10 rst_ni 1 -set-at 11 rst_ni 1 -set-at 12 rst_ni 1 -set-at 13 rst_ni 1 -set-at 14 rst_ni 1 -set-at 15 rst_ni 1 -set-at 16 rst_ni 1 -set-at 16 formal_query 1 -show formal_query -timeout 300' --
+
+9. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint for this timestep: \rst_ni = 1'0
+Final constraint equation: \rst_ni = 1'0
+Imported 490 cells to SAT database.
+No constraints for initial state found.
+
+
+Setting up time step 2:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 490 cells to SAT database.
+
+Setting up time step 3:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 490 cells to SAT database.
+
+Setting up time step 4:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 490 cells to SAT database.
+
+Setting up time step 5:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 490 cells to SAT database.
+
+Setting up time step 6:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 490 cells to SAT database.
+
+Setting up time step 7:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 490 cells to SAT database.
+
+Setting up time step 8:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 490 cells to SAT database.
+
+Setting up time step 9:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 490 cells to SAT database.
+
+Setting up time step 10:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 490 cells to SAT database.
+
+Setting up time step 11:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 490 cells to SAT database.
+
+Setting up time step 12:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 490 cells to SAT database.
+
+Setting up time step 13:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 490 cells to SAT database.
+
+Setting up time step 14:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 490 cells to SAT database.
+
+Setting up time step 15:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 490 cells to SAT database.
+
+Setting up time step 16:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Import set-constraint for this timestep: \formal_query = 1'1
+Final constraint equation: { \formal_query \rst_ni } = 2'11
+Imported 490 cells to SAT database.
+Import show expression: \formal_query
+
+Solving problem with 729702 variables and 1965773 clauses..
+SAT solving finished - model found:
+
+  Time Signal Name                                       Dec       Hex                                                                 Bin
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+  init $auto$async2sync.cc:221:execute$1781                0         0                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$1789                0         0                                                                 000
+  init $auto$async2sync.cc:221:execute$1793                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$1801                0         0                                                                0000
+  init $auto$async2sync.cc:221:execute$1805                0         0                                                               00000
+  init $auto$async2sync.cc:221:execute$1809                0         0                                                               00000
+  init $auto$async2sync.cc:221:execute$1813                0         0                                                               00000
+  init $auto$async2sync.cc:221:execute$1817                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$1821                0         0                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$1825                0         0                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$1829                0         0                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$1833                0         0                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$1841                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$1845                0         0                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$1849                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$1853                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$1861                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$1869                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$1873                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$1877                0         0                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$1885               --        --    0000000000000000000000000000000000000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$1889                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$1897                0         0                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$1917                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$1945                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$1949                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$1957                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$1961                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$1965                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$2013                0         0                                                               00000
+  init $auto$async2sync.cc:221:execute$2017                0         0                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$2021                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$2025                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$2037                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$2041                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$2045                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$2093                0         0                                                               00000
+  init $auto$async2sync.cc:221:execute$2097                0         0                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$2101                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$2105                0         0                                                                   0
+  init $auto$async2sync.cc:221:execute$2117                0         0                                                                   0
+  init \ex_q [252:189]                                    --        --    0000000000000000000000000000000000000000000000000000000000000000
+  init \fetch_pending_pc_q                                 0         0                                    00000000000000000000000000000000
+  init \fetch_pending_seq_q                               --        --    0000000000000000000000000000000000000000000000000000000000000000
+  init \fetch_resume_pc_q                                  0         0                                    00000000000000000000000000000000
+  init \id_q [128:65]                                     --        --    0000000000000000000000000000000000000000000000000000000000000000
+  init \id_q [192:161]                                     0         0                                    00000000000000000000000000000000
+  init \id_q [31:0]                                        0         0                                    00000000000000000000000000000000
+  init \id_q [63:32]                                       0         0                                    00000000000000000000000000000000
+  init \id_q [64]                                          0         0                                                                   0
+  init \if_q [128:65]                                     --        --    0000000000000000000000000000000000000000000000000000000000000000
+  init \if_q [160:129]                                     0         0                                    00000000000000000000000000000000
+  init \if_q [192:161]                                     0         0                                    00000000000000000000000000000000
+  init \if_q [31:0]                                        0         0                                    00000000000000000000000000000000
+  init \if_q [63:32]                                       0         0                                    00000000000000000000000000000000
+  init \if_q [64]                                          0         0                                                                   0
+  init \mem_q [110:79]                                     0         0                                    00000000000000000000000000000000
+  init \mem_q [180:149]                                    0         0                                    00000000000000000000000000000000
+  init \mem_q [212:181]                                    0         0                                    00000000000000000000000000000000
+  init \mem_q [245:214]                                    0         0                                    00000000000000000000000000000000
+  init \mem_q [277:246]                                    0         0                                    00000000000000000000000000000000
+  init \mem_q [309:278]                                    0         0                                    00000000000000000000000000000000
+  init \mem_q [373:310]                                   --        --    0000000000000000000000000000000000000000000000000000000000000000
+  init \mem_q [374]                                        0         0                                                                   0
+  init \mem_q [38:7]                                       0         0                                    00000000000000000000000000000000
+  init \mem_q [438:375]                                   --        --    0000000000000000000000000000000000000000000000000000000000000000
+  init \mem_q [70:39]                                      0         0                                    00000000000000000000000000000000
+  init \mem_q [74:71]                                      0         0                                                                0000
+  init \mem_q [78:75]                                      0         0                                                                0000
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+     1 \formal_query                                       0         0                                                                   0
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+     2 \formal_query                                       0         0                                                                   0
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+     3 \formal_query                                       0         0                                                                   0
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+     4 \formal_query                                       0         0                                                                   0
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+     5 \formal_query                                       0         0                                                                   0
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+     6 \formal_query                                       0         0                                                                   0
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+     7 \formal_query                                       0         0                                                                   0
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+     8 \formal_query                                       0         0                                                                   0
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+     9 \formal_querFORMAL_COMPLETED {"field": "5", "lemmas": [], "mode": "cover", "target": "pipeline", "variant": "base"}
+y                                       0         0                                                                   0
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+    10 \formal_query                                       0         0                                                                   0
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+    11 \formal_query                                       0         0                                                                   0
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+    12 \formal_query                                       0         0                                                                   0
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+    13 \formal_query                                       0         0                                                                   0
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+    14 \formal_query                                       0         0                                                                   0
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+    15 \formal_query                                       0         0                                                                   0
+  ---- ----------------------------------------- ----------- --------- -------------------------------------------------------------------
+    16 \formal_query                                       1         1                                                                   1

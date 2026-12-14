@@ -1,0 +1,256 @@
+{
+  "baseline_commit": "6b68a6361edf2c9122401f149e591aa8a2ee30f5",
+  "cells": {
+    "formal/pipeline/cover-blocked-load-over-wb": 1,
+    "formal/pipeline/cover-fault-with-younger": 1,
+    "formal/pipeline/cover-held-data": 1,
+    "formal/pipeline/cover-held-fetch": 1,
+    "formal/pipeline/cover-kill-versus-stall": 1,
+    "formal/pipeline/cover-mem-over-wb": 1,
+    "formal/pipeline/cover-pipeline-backpressure": 1,
+    "formal/pipeline/cover-redirect": 1,
+    "formal/pipeline/cover-request-fairness-premise": 1,
+    "formal/pipeline/cover-reset-exit": 1,
+    "formal/pipeline/cover-response-fairness-premise": 1,
+    "formal/pipeline/cover-successful-retirement": 1,
+    "formal/pipeline/cover-terminal-trap": 1,
+    "formal/pipeline/cover-wb-operand2": 1,
+    "formal/pipeline/negative-bad-forward": 1,
+    "formal/pipeline/negative-bad-kill": 1,
+    "formal/pipeline/prove-fault-kill": 1,
+    "formal/pipeline/prove-forward-priority": 1,
+    "formal/pipeline/prove-ownership": 1,
+    "formal/pipeline/prove-progress": 1,
+    "formal/pipeline/prove-retirement-conservation": 1,
+    "formal/pipeline/prove-stable-requests": 1,
+    "formal/pipeline/prove-stall-preservation": 1,
+    "formal/pipeline/repaired-retirement-conservation": 1,
+    "physical/characterized-slew-capacitance": 1,
+    "physical/explicit-clock-and-io-budget": 1,
+    "physical/full-production-top-synthesis": 1,
+    "physical/hold-all-endpoints": 1,
+    "physical/legal-detailed-placement": 1,
+    "physical/missing-io-negative": 1,
+    "physical/repaired-replay": 1,
+    "physical/reviewed-constant-output-exclusions": 1,
+    "physical/setup-all-endpoints": 1,
+    "physical/tight-clock-negative": 1,
+    "physical/wire-rc-sensitivity": 1,
+    "prerequisite/CPU02-G001": 1,
+    "prerequisite/CPU02-G002": 20,
+    "prerequisite/CPU02-G003": 2,
+    "prerequisite/CPU02-G004": 12,
+    "prerequisite/CPU02-G005": 2,
+    "prerequisite/CPU02-G006": 3,
+    "prerequisite/CPU02-V001": 4200,
+    "prerequisite/CPU02-V002": 32,
+    "prerequisite/CPU02-V003": 64,
+    "prerequisite/CPU02-V004": 252,
+    "prerequisite/CPU02-V005": 288,
+    "prerequisite/CPU02-V006": 20,
+    "prerequisite/CPU02-V007": 76,
+    "prerequisite/CPU02-V008": 16,
+    "prerequisite/CPU02-V009": 80,
+    "prerequisite/CPU02-V010": 180,
+    "prerequisite/CPU02-V011": 128,
+    "prerequisite/CPU02-V012": 216
+  },
+  "closure_ids": [
+    "CPU02-G007",
+    "CPU02-G008"
+  ],
+  "cpu": 2,
+  "defined": 53,
+  "original_contracts": {
+    "CPU02-G007": {
+      "id": "CPU02-G007",
+      "required_interactions": [
+        "## Recovery, formal, and coverage closure\n\nCross each hazard class with a redirect or fault at a reachable nearby age. Independently delay instruction and data channels so that tests do not accidentally assume lockstep progress. Use very small queues and distinct instruction identities to make reuse frequent. A progress assertion requires a stated bound or fairness assumption for external memory; it cannot assume an arbitrarily stalled bus will finish.\n\nReduced formal targets include no double retirement, no younger effect after a fault, forwarding priority, and preservation of stalled state. Cover valid antecedents and reset exit. Deliberately mutate one forwarding priority and one kill-versus-stall rule in controlled checker-validation experiments; both must be detected.\n\nGraduate only when inherited ISA cases and all mandatory stage bins pass with archived configuration, seed, command, and trace evidence. Explain unreachable crosses, review coverage exclusions, and report gate status according to [assessment](../../docs/assessment.md). A throughput increase is accepted only with the same committed program result. See [sources](../../docs/sources.md) for architectural and historical authority."
+      ],
+      "title": "Stage-specific graduation and adversarial obligations"
+    },
+    "CPU02-G008": {
+      "id": "CPU02-G008",
+      "required_interactions": [
+        "The stage still owes per-bin functional-cross closure, reviewed unreachable combinations, formal evidence and physical timing evidence before graduation. An observed instruction sequence, a passing assertion on that sequence, and a proof over all allowed sequences are different evidence. The [PDF audit](../../docs/source-pdf-update.md) confirms these CPU2 obligations against the actual canonical and revised recovery PDFs.",
+        "Reduced formal targets include no double retirement, no younger effect after a fault, forwarding priority, and preservation of stalled state. Cover valid antecedents and reset exit. Deliberately mutate one forwarding priority and one kill-versus-stall rule in controlled checker-validation experiments; both must be detected."
+      ],
+      "title": "Reduced formal safety, nonvacuity and progress qualification"
+    }
+  },
+  "physical_report": "cores/cpu02/verification/backlog5/physical/results.json",
+  "physical_report_sha256": "0b74698bae8b02c9564a6c8643b4523d45ce77ab2dfb6373cb572386c11ade2e",
+  "prerequisites": {
+    "CPU02-G001": {
+      "contract_fingerprint": "ffe3a7d17f4744db407f63e9fb92a248d83858e4f30323af49f5e01d2cda59d2",
+      "documentary": true,
+      "evidence": [
+        "cores/cpu02/verification/contract.md"
+      ],
+      "measured_cells": 0
+    },
+    "CPU02-G002": {
+      "contract_fingerprint": "0b998718fb280c2a39d33c04b3c61fed784cdd8a4dcd001a7fc07d478918b3c4",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog4/qualification.json"
+      ],
+      "measured_cells": 20
+    },
+    "CPU02-G003": {
+      "contract_fingerprint": "b089065322de1ee376a4ed6567e3951ae0130947e4181e22caa4354438855dab",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog4/qualification.json"
+      ],
+      "measured_cells": 2
+    },
+    "CPU02-G004": {
+      "contract_fingerprint": "ac3943c739bc6525428e2671037e57af15ca720ea0136ec9a9ebf9f840b270a3",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog4/qualification.json"
+      ],
+      "measured_cells": 12
+    },
+    "CPU02-G005": {
+      "contract_fingerprint": "c377951d49d6a2383fb293c0175a2c92fef43795903840fed7f8a9a41e046991",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog2/results.json"
+      ],
+      "measured_cells": 2
+    },
+    "CPU02-G006": {
+      "contract_fingerprint": "e6b98f5bede5b9ebfe8187f77d23c3eafadd79e0a38bc8c469fac246453e5542",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog3/results.json"
+      ],
+      "measured_cells": 3
+    },
+    "CPU02-V001": {
+      "contract_fingerprint": "598748d5c990ef3644a8a42a41e29d9975a95607b49a576570bef46a00f71feb",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog2/results.json"
+      ],
+      "measured_cells": 4200
+    },
+    "CPU02-V002": {
+      "contract_fingerprint": "909ac1fd7e24b20494b3c0c3680d9d6d08bce2f729e69b0faabd1ff9e05b6103",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog/results.json"
+      ],
+      "measured_cells": 32
+    },
+    "CPU02-V003": {
+      "contract_fingerprint": "da44bc6678cbbc5c4e98c6c0ee1fe32ab3c96b1067d3d168289fa9157639ade7",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog2/results.json"
+      ],
+      "measured_cells": 64
+    },
+    "CPU02-V004": {
+      "contract_fingerprint": "b54722aae9ea512588ae03d4214c5ae93d1f4df9198164c4a723bbd25b1fb515",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog2/results.json"
+      ],
+      "measured_cells": 252
+    },
+    "CPU02-V005": {
+      "contract_fingerprint": "231fc64c9fd06563f6906737549820bde5d069337731cc4070611be9d6320ba8",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog3/results.json"
+      ],
+      "measured_cells": 288
+    },
+    "CPU02-V006": {
+      "contract_fingerprint": "a10ba6943efd058f20b62815c9c9251aa0c9e4a1306b657f30aadc6b42aba4cb",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog3/results.json"
+      ],
+      "measured_cells": 20
+    },
+    "CPU02-V007": {
+      "contract_fingerprint": "aa5d9e1ef94658893f1739d4fd57d75d806d0ad07b4302dafdbb5660b070c572",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog4/matrix-results.json"
+      ],
+      "measured_cells": 76
+    },
+    "CPU02-V008": {
+      "contract_fingerprint": "3054554bf666b692912638d6840a838fd8b8c89c660d6ea2159e9971535e23d5",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog3/results.json"
+      ],
+      "measured_cells": 16
+    },
+    "CPU02-V009": {
+      "contract_fingerprint": "c29a84f2a09a64125c21daea9c8b0b21022ca76defbd0c2405cae1d798a72afc",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog3/results.json"
+      ],
+      "measured_cells": 80
+    },
+    "CPU02-V010": {
+      "contract_fingerprint": "7e00a0b3cc7a650e97195d2dc7846c9b459836c9d7910de8e0fe2aff4512ee4e",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog2/results.json"
+      ],
+      "measured_cells": 180
+    },
+    "CPU02-V011": {
+      "contract_fingerprint": "85a30f8da26dba847a1f047431e4d73fdff94dbcd6b995d725fb32e132fc3232",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog3/results.json",
+        "cores/cpu02/verification/backlog3/timing/results.json"
+      ],
+      "measured_cells": 128
+    },
+    "CPU02-V012": {
+      "contract_fingerprint": "c9755bc340a3153e4a126347221511b875e2de6ce72373a6b413784d4564cf50",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu02/verification/backlog4/matrix-results.json"
+      ],
+      "measured_cells": 216
+    }
+  },
+  "schema_version": 2,
+  "scope": "Original CPU02-G007 and CPU02-G008 requirements, including the original physical timing clause. All twelve V scenarios and G001-G006 retain their original source-bound evidence, interaction maps and reviewed exclusions. Twenty-four actual-source formal proof/cover/mutation/repair records establish the stated reduced safety and bounded-fairness progress scope. Full production CPU2 synthesis, legal detailed placement and all-endpoint setup/hold analysis meet a declared 20 ns ideal clock and explicit I/O budgets in Nangate45 typical research technology. Tight-clock and missing-I/O negatives, wire-RC sensitivity and repaired replay validate that evidence. The physical report states its single-corner, pre-CTS, estimated-parasitic and reset exclusions; no fabrication signoff or unrestricted formal ISA/liveness claim is made.",
+  "source_hashes": {
+    "cores/cpu02/verification.md": "d7bd9b6dd3088c02346ce4861868a6accc06096f9217290a92ff1df388911e4d",
+    "cores/cpu02/verification/backlog/results.json": "824b3492693c5819533e8ea87d19d23ffc31240ad0440f9765e2738dad33e274",
+    "cores/cpu02/verification/backlog2/results.json": "97e848edf846fabd72a23fffcc93fd162a3c170357e8ab07bf1b9eb69fb9210a",
+    "cores/cpu02/verification/backlog3/results.json": "214c926cb78e1e9ec3010df734211c60389f2a09dba6870c48fb141cc172b787",
+    "cores/cpu02/verification/backlog3/timing/results.json": "168a45c8a63b3d33fdcde64c07d0dda8f6cfa1ede4300165f2314e9a95c9ec87",
+    "cores/cpu02/verification/backlog4/matrix-results.json": "31ec80f62a155aa1b84f85528eb6bbcf74d255816af46d2ee57a9e3b540b0a95",
+    "cores/cpu02/verification/backlog4/qualification.json": "2e17b3866fcf87814257ee78459506a64dd1ee0498cf84579a461b95d7878db2",
+    "cores/cpu02/verification/backlog5/README.md": "c0189e7a2831065275434af8641c103b490ce3bd04bada36a8c72a1c31c848dd",
+    "cores/cpu02/verification/backlog5/formal-results.json": "d6948855042cfe582bf1d20f3ea554796b5d80fc1e5b7ad559a7e5ea8514760d",
+    "cores/cpu02/verification/backlog5/original-contracts.json": "889f65cb1e95769cc8899bcb484d40e2fd8d9d81ca46849f96d8fa97b4fee494",
+    "cores/cpu02/verification/backlog5/physical/NANGATE_LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "cores/cpu02/verification/backlog5/physical/README.md": "1b1d763a544ef1a1ab8a2ecde970738f16385cfee7f9e779e5fda9467229e321",
+    "cores/cpu02/verification/backlog5/physical/results.json": "0b74698bae8b02c9564a6c8643b4523d45ce77ab2dfb6373cb572386c11ade2e",
+    "cores/cpu02/verification/contract.md": "63632480153e91dc121933fce1a68947293a32c42dd4ad1b8bd8e581aeb4e16a",
+    "docs/assessment.md": "15866f38704a05421f1721a6c948ced36d7d0c6ef341b1cc9910357868e8a583",
+    "tools/coverage-audit.py": "ef8248499105d57a493cb8b9d8a9ffbd9e05c27ac6bad75c5985f92051565b91",
+    "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16",
+    "tools/cpu01-04-backlog5.py": "1f27ab94007f7dde7135c8f0f468e865c62bcc5f443638b80ed27e0f7f09fde4",
+    "tools/cpu02-backlog6-physical.py": "dd648f659ea04cddf4420cd32a6dc302c7ed95db96c7f436e0b248c762d54345",
+    "tools/cpu02-backlog6-qualification.py": "7bbb906a7c8f02787d65b0d8a529ca7cb436790026a9b184a102c26f19c56372"
+  },
+  "status": "pass",
+  "unhit": []
+}

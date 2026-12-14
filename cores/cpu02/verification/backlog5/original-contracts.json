@@ -1,0 +1,17 @@
+{
+  "CPU02-G007": {
+    "id": "CPU02-G007",
+    "required_interactions": [
+      "## Recovery, formal, and coverage closure\n\nCross each hazard class with a redirect or fault at a reachable nearby age. Independently delay instruction and data channels so that tests do not accidentally assume lockstep progress. Use very small queues and distinct instruction identities to make reuse frequent. A progress assertion requires a stated bound or fairness assumption for external memory; it cannot assume an arbitrarily stalled bus will finish.\n\nReduced formal targets include no double retirement, no younger effect after a fault, forwarding priority, and preservation of stalled state. Cover valid antecedents and reset exit. Deliberately mutate one forwarding priority and one kill-versus-stall rule in controlled checker-validation experiments; both must be detected.\n\nGraduate only when inherited ISA cases and all mandatory stage bins pass with archived configuration, seed, command, and trace evidence. Explain unreachable crosses, review coverage exclusions, and report gate status according to [assessment](../../docs/assessment.md). A throughput increase is accepted only with the same committed program result. See [sources](../../docs/sources.md) for architectural and historical authority."
+    ],
+    "title": "Stage-specific graduation and adversarial obligations"
+  },
+  "CPU02-G008": {
+    "id": "CPU02-G008",
+    "required_interactions": [
+      "The stage still owes per-bin functional-cross closure, reviewed unreachable combinations, formal evidence and physical timing evidence before graduation. An observed instruction sequence, a passing assertion on that sequence, and a proof over all allowed sequences are different evidence. The [PDF audit](../../docs/source-pdf-update.md) confirms these CPU2 obligations against the actual canonical and revised recovery PDFs.",
+      "Reduced formal targets include no double retirement, no younger effect after a fault, forwarding priority, and preservation of stalled state. Cover valid antecedents and reset exit. Deliberately mutate one forwarding priority and one kill-versus-stall rule in controlled checker-validation experiments; both must be detected."
+    ],
+    "title": "Reduced formal safety, nonvacuity and progress qualification"
+  }
+}

@@ -47869,53 +47869,137 @@
       ]
     },
     {
-      "id": "CPU06-G007",
-      "title": "Stage-specific graduation and adversarial obligations",
-      "status": "open",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/cpu06/results/fast-seed-1.log.run.json",
-          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/unit-seed-1-delay-7.log.run.json",
-          "detail": "Canonical unit run: unit-seed-1-delay-7. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_smoke_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_smoke_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_coherence_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_coherence_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_atomic_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_atomic_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_latency_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_latency_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_reset_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_reset_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "detail": "All twelve original CPU6 scenarios and eight other gates remain required, unchanged and independently source-bound. Reuses executed inherited per-hart checks, stable/transient protocol coverage, real encoded litmus programs, remote TLB/instruction synchronization, reset/quiesce/pressure campaigns, early-ownership/stale-data checker negatives and failure/repair records. The immutable G008 archive adds actual reduced two-cache/two-line MSI induction, reachability and bounded-fair progress proofs. The separately validated external OpenSBI/Linux userspace SMP workload is mandatory integration evidence. Reused counts are prerequisite obligations, not new test executions; no general weak-memory, coherent-DMA, unbounded-environment liveness or physical implementation signoff claim.",
+          "kind": "coverage",
+          "path": "cores/cpu06/verification/backlog6/qualification.json"
         }
       ],
+      "id": "CPU06-G007",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "external-integration/execution/checkpoint-chain",
+            "external-integration/execution/cold-reset-once",
+            "external-integration/external/opensbi-linux-image",
+            "external-integration/guest/checked-result",
+            "external-integration/hart0/supervisor-retirement",
+            "external-integration/hart0/sv39",
+            "external-integration/hart0/user-retirement",
+            "external-integration/hart1/supervisor-retirement",
+            "external-integration/hart1/sv39",
+            "external-integration/hart1/user-retirement",
+            "external-integration/kernel/banner",
+            "external-integration/kernel/init-entry",
+            "external-integration/negative/malformed-dtb-magic",
+            "external-integration/smp/affinity-getcpu-checked",
+            "external-integration/smp/secondary-hart-started",
+            "external-integration/smp/shared-atomic-1024",
+            "prerequisite/CPU06-G001",
+            "prerequisite/CPU06-G002",
+            "prerequisite/CPU06-G003",
+            "prerequisite/CPU06-G004",
+            "prerequisite/CPU06-G005",
+            "prerequisite/CPU06-G006",
+            "prerequisite/CPU06-G008",
+            "prerequisite/CPU06-G009",
+            "prerequisite/CPU06-V001",
+            "prerequisite/CPU06-V002",
+            "prerequisite/CPU06-V003",
+            "prerequisite/CPU06-V004",
+            "prerequisite/CPU06-V005",
+            "prerequisite/CPU06-V006",
+            "prerequisite/CPU06-V007",
+            "prerequisite/CPU06-V008",
+            "prerequisite/CPU06-V009",
+            "prerequisite/CPU06-V010",
+            "prerequisite/CPU06-V011",
+            "prerequisite/CPU06-V012",
+            "reduced-formal/actual-msi/inductive-safety",
+            "reduced-formal/actual-msi/repaired-source-proof",
+            "reduced-formal/actual-msi/reset-base",
+            "reduced-formal/actual-msi/strict-ranking-progress",
+            "reduced-formal/antecedent/dirty-intervention",
+            "reduced-formal/antecedent/hart0",
+            "reduced-formal/antecedent/hart1",
+            "reduced-formal/antecedent/invalidation",
+            "reduced-formal/antecedent/masked-store",
+            "reduced-formal/antecedent/own-hit",
+            "reduced-formal/antecedent/peer-hit",
+            "reduced-formal/antecedent/response-backpressure",
+            "reduced-formal/antecedent/serialization",
+            "reduced-formal/antecedent/snoop-pause",
+            "reduced-formal/negative/bad-early-owner",
+            "reduced-formal/negative/bad-stale-data",
+            "reduced-formal/negative/bad-stuck-snoop"
+          ],
+          "interaction": "## Closure and stress\n\nRandomize data and response channels independently, including dirty-data arrival before and after acknowledgments. Concentrate addresses in a small set to exercise true sharing and same-index replacement, then add disjoint lines to reveal unnecessary serialization. Cross each stable transition with reachable transient probes and backpressure, not just sequential cache accesses.\n\nProve single-writer/multiple-reader permissions and newest-value transfer on a reduced two-cache/two-line model. Add progress proofs only with explicit fair interconnect/memory assumptions and a clear bound or ranking argument. Checking stable-state letters alone misses lost dirty data and transient deadlocks.\n\nGraduation requires inherited per-hart suites, protocol transition coverage, required litmus checks, remote TLB/instruction synchronization evidence, and [assessment](../../docs/assessment.md). Demonstrate negative-checker detection of early ownership grant and stale dirty-data response. Report SMP Linux as integration evidence separately from coherence/order coverage. Reference [sources](../../docs/sources.md) for the selected ISA and protocol history.",
+          "path": "cores/cpu06/verification/backlog6/qualification.json",
+          "required_cells": [
+            "external-integration/execution/checkpoint-chain",
+            "external-integration/execution/cold-reset-once",
+            "external-integration/external/opensbi-linux-image",
+            "external-integration/guest/checked-result",
+            "external-integration/hart0/supervisor-retirement",
+            "external-integration/hart0/sv39",
+            "external-integration/hart0/user-retirement",
+            "external-integration/hart1/supervisor-retirement",
+            "external-integration/hart1/sv39",
+            "external-integration/hart1/user-retirement",
+            "external-integration/kernel/banner",
+            "external-integration/kernel/init-entry",
+            "external-integration/negative/malformed-dtb-magic",
+            "external-integration/smp/affinity-getcpu-checked",
+            "external-integration/smp/secondary-hart-started",
+            "external-integration/smp/shared-atomic-1024",
+            "prerequisite/CPU06-G001",
+            "prerequisite/CPU06-G002",
+            "prerequisite/CPU06-G003",
+            "prerequisite/CPU06-G004",
+            "prerequisite/CPU06-G005",
+            "prerequisite/CPU06-G006",
+            "prerequisite/CPU06-G008",
+            "prerequisite/CPU06-G009",
+            "prerequisite/CPU06-V001",
+            "prerequisite/CPU06-V002",
+            "prerequisite/CPU06-V003",
+            "prerequisite/CPU06-V004",
+            "prerequisite/CPU06-V005",
+            "prerequisite/CPU06-V006",
+            "prerequisite/CPU06-V007",
+            "prerequisite/CPU06-V008",
+            "prerequisite/CPU06-V009",
+            "prerequisite/CPU06-V010",
+            "prerequisite/CPU06-V011",
+            "prerequisite/CPU06-V012",
+            "reduced-formal/actual-msi/inductive-safety",
+            "reduced-formal/actual-msi/repaired-source-proof",
+            "reduced-formal/actual-msi/reset-base",
+            "reduced-formal/actual-msi/strict-ranking-progress",
+            "reduced-formal/antecedent/dirty-intervention",
+            "reduced-formal/antecedent/hart0",
+            "reduced-formal/antecedent/hart1",
+            "reduced-formal/antecedent/invalidation",
+            "reduced-formal/antecedent/masked-store",
+            "reduced-formal/antecedent/own-hit",
+            "reduced-formal/antecedent/peer-hit",
+            "reduced-formal/antecedent/response-backpressure",
+            "reduced-formal/antecedent/serialization",
+            "reduced-formal/antecedent/snoop-pause",
+            "reduced-formal/negative/bad-early-owner",
+            "reduced-formal/negative/bad-stale-data",
+            "reduced-formal/negative/bad-stuck-snoop"
+          ]
+        }
+      ],
+      "open": [],
       "required_interactions": [
         "## Closure and stress\n\nRandomize data and response channels independently, including dirty-data arrival before and after acknowledgments. Concentrate addresses in a small set to exercise true sharing and same-index replacement, then add disjoint lines to reveal unnecessary serialization. Cross each stable transition with reachable transient probes and backpressure, not just sequential cache accesses.\n\nProve single-writer/multiple-reader permissions and newest-value transfer on a reduced two-cache/two-line model. Add progress proofs only with explicit fair interconnect/memory assumptions and a clear bound or ranking argument. Checking stable-state letters alone misses lost dirty data and transient deadlocks.\n\nGraduation requires inherited per-hart suites, protocol transition coverage, required litmus checks, remote TLB/instruction synchronization evidence, and [assessment](../../docs/assessment.md). Demonstrate negative-checker detection of early ownership grant and stale dirty-data response. Report SMP Linux as integration evidence separately from coherence/order coverage. Reference [sources](../../docs/sources.md) for the selected ISA and protocol history."
       ],
-      "open": [
-        "Every obligation in the original stage closure section remains in scope. The Vxxx mapping and successful defined covergroups do not by themselves discharge this text."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "Stage-specific graduation and adversarial obligations"
     },
     {
       "evidence": [
@@ -48022,53 +48106,63 @@
       "title": "Reduced formal safety, nonvacuity and progress qualification"
     },
     {
-      "id": "CPU06-G009",
-      "title": "External firmware and OS qualification",
-      "status": "open",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/cpu06/results/fast-seed-1.log.run.json",
-          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/unit-seed-1-delay-7.log.run.json",
-          "detail": "Canonical unit run: unit-seed-1-delay-7. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_smoke_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_smoke_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_coherence_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_coherence_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_atomic_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_atomic_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_latency_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_latency_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_reset_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_reset_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "detail": "One cold boot of unchanged production RTL through OpenSBI 1.6 and Linux 6.12.60 to checked userspace. The exact clock-only simulator resumes an unbroken checkpoint chain; no CPU model or warm guest is substituted. SMP guests pin processes to both harts, independently check getcpu, and verify the shared atomic sum of 1024. Per-hart S/U retirement, Sv39, traps, normal simulator exit and a named malformed-DTB input negative are required. This is external integration evidence, separate from protocol/order coverage, formal proof, graduation and physical signoff.",
+          "kind": "coverage",
+          "path": "cores/cpu06/verification/backlog6/boot/results.json"
         }
       ],
+      "id": "CPU06-G009",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "execution/checkpoint-chain",
+            "execution/cold-reset-once",
+            "external/opensbi-linux-image",
+            "guest/checked-result",
+            "hart0/supervisor-retirement",
+            "hart0/sv39",
+            "hart0/user-retirement",
+            "hart1/supervisor-retirement",
+            "hart1/sv39",
+            "hart1/user-retirement",
+            "kernel/banner",
+            "kernel/init-entry",
+            "negative/malformed-dtb-magic",
+            "smp/affinity-getcpu-checked",
+            "smp/secondary-hart-started",
+            "smp/shared-atomic-1024"
+          ],
+          "interaction": "Reproducible configured SBI/Linux boot through userspace; for CPU6 and later include secondary-hart startup and synchronization.",
+          "path": "cores/cpu06/verification/backlog6/boot/results.json",
+          "required_cells": [
+            "execution/checkpoint-chain",
+            "execution/cold-reset-once",
+            "external/opensbi-linux-image",
+            "guest/checked-result",
+            "hart0/supervisor-retirement",
+            "hart0/sv39",
+            "hart0/user-retirement",
+            "hart1/supervisor-retirement",
+            "hart1/sv39",
+            "hart1/user-retirement",
+            "kernel/banner",
+            "kernel/init-entry",
+            "negative/malformed-dtb-magic",
+            "smp/affinity-getcpu-checked",
+            "smp/secondary-hart-started",
+            "smp/shared-atomic-1024"
+          ]
+        }
+      ],
+      "open": [],
       "required_interactions": [
         "Reproducible configured SBI/Linux boot through userspace; for CPU6 and later include secondary-hart startup and synchronization."
       ],
-      "open": [
-        "Only the bounded source-driven M/S/U teaching firmware has executed. Complete SBI/Linux/userspace qualification remains open and separate from hardware simulation coverage."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "External firmware and OS qualification"
     }
   ]
 }

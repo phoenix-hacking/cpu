@@ -1,0 +1,60 @@
+{
+  "dtb_address": "0x80010000",
+  "entry": "0x80000000",
+  "executions": [
+    {
+      "command": [
+        "riscv64-linux-gnu-gcc",
+        "-march=rv64im_zicsr_zifencei",
+        "-mabi=lp64",
+        "-nostdlib",
+        "-nostartfiles",
+        "-static",
+        "-Wl,--build-id=none",
+        "-T",
+        "/workspace/scratch/c502e46d8cb3/cpu/cores/cpu05/verification/backlog5-handoff/payload.ld",
+        "/workspace/scratch/c502e46d8cb3/cpu/cores/cpu05/verification/backlog5-handoff/payload.S",
+        "-o",
+        "/workspace/scratch/c502e46d8cb3/cpu/cores/cpu05/verification/backlog5-handoff/payload.elf"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/firmware-build-0.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "riscv64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "/workspace/scratch/c502e46d8cb3/cpu/cores/cpu05/verification/backlog5-handoff/payload.elf",
+        "/workspace/scratch/c502e46d8cb3/cpu/cores/cpu05/verification/backlog5-handoff/payload.bin"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/firmware-build-1.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "riscv64-linux-gnu-objdump",
+        "-d",
+        "/workspace/scratch/c502e46d8cb3/cpu/cores/cpu05/verification/backlog5-handoff/payload.elf"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu05/verification/backlog5-handoff/payload.disasm",
+      "log_sha256": "7541b80dc5b15e27ae93fa6282a117c5809aa14ad5cb2179e44f6e1eb3a7b2d0"
+    }
+  ],
+  "gcc_version": "riscv64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0",
+  "image_bytes": 66970,
+  "output_hashes": {
+    "cores/cpu05/verification/backlog5-handoff/payload.bin": "577caa69641a219e92613668086b51686a096dadab73661e628a15c5b7893c6f",
+    "cores/cpu05/verification/backlog5-handoff/payload.disasm": "7541b80dc5b15e27ae93fa6282a117c5809aa14ad5cb2179e44f6e1eb3a7b2d0",
+    "cores/cpu05/verification/backlog5-handoff/payload.elf": "ec6fb96a6af8a3b68136ed2e6103c85c2ed03bac685c1eb911e6a83fe4b64ee5",
+    "cores/cpu05/verification/backlog5-handoff/payload.hex": "ee829bee4403843a3b8838d6cbc809935d287a989e9f89493c5ba02b332e3262"
+  },
+  "source_hashes": {
+    "cores/cpu05/firmware/cpu05.dtb": "6cdec67b5f284344419248bb485f995d63d4ed2d9ad582cbd2043439eb68e619",
+    "cores/cpu05/verification/backlog5-handoff/payload.S": "cf5dc89d159f8fb7a8571d2725b0426f33ed9da189d26a7209ba4d3f0f861b00",
+    "cores/cpu05/verification/backlog5-handoff/payload.ld": "8ae62ff6dc3cd0a0e33bf3de34aac47c4945f1abd631d1b4933e9514bc70c58a"
+  }
+}

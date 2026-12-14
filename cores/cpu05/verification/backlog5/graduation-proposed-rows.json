@@ -1,0 +1,192 @@
+{
+  "requirements": [
+    {
+      "evidence": [
+        {
+          "detail": "Executable aggregation of every unchanged mandatory scenario and original stage/assessment clause; source/record/prerequisite-row digests and exact required qualification cells are revalidated. All five milestones, kernel/userspace handoff, original checker controls and formal fair progress pass.",
+          "kind": "coverage",
+          "path": "cores/cpu05/verification/backlog5/graduation-results.json"
+        },
+        {
+          "detail": "Named coverage-exclusion review with contract reasons, original five-milestone mapping, legal PTE synchronization and independent semantic/formal/platform evidence boundaries.",
+          "kind": "source",
+          "path": "cores/cpu05/verification/backlog5/GRADUATION.md"
+        }
+      ],
+      "id": "CPU05-G004",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "review/exclusions",
+            "scenario/CPU05-V001",
+            "scenario/CPU05-V002",
+            "scenario/CPU05-V003",
+            "scenario/CPU05-V004",
+            "scenario/CPU05-V005",
+            "scenario/CPU05-V006",
+            "scenario/CPU05-V007",
+            "scenario/CPU05-V008",
+            "scenario/CPU05-V009",
+            "scenario/CPU05-V010",
+            "scenario/CPU05-V011",
+            "scenario/CPU05-V012",
+            "scenario/CPU05-V013",
+            "scenario/CPU05-V014",
+            "scenario/CPU05-V015",
+            "scenario/CPU05-V016",
+            "scenario/CPU05-V017",
+            "scenario/CPU05-V018",
+            "scenario/CPU05-V019"
+          ],
+          "interaction": "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer.",
+          "path": "cores/cpu05/verification/backlog5/graduation-results.json",
+          "required_cells": [
+            "review/exclusions",
+            "scenario/CPU05-V001",
+            "scenario/CPU05-V002",
+            "scenario/CPU05-V003",
+            "scenario/CPU05-V004",
+            "scenario/CPU05-V005",
+            "scenario/CPU05-V006",
+            "scenario/CPU05-V007",
+            "scenario/CPU05-V008",
+            "scenario/CPU05-V009",
+            "scenario/CPU05-V010",
+            "scenario/CPU05-V011",
+            "scenario/CPU05-V012",
+            "scenario/CPU05-V013",
+            "scenario/CPU05-V014",
+            "scenario/CPU05-V015",
+            "scenario/CPU05-V016",
+            "scenario/CPU05-V017",
+            "scenario/CPU05-V018",
+            "scenario/CPU05-V019"
+          ]
+        }
+      ],
+      "open": [],
+      "required_interactions": [
+        "Explain each uncovered mandatory scenario; a coverage exclusion needs an explicit reason and reviewer."
+      ],
+      "status": "checked",
+      "title": "Mandatory scenario and interaction closure"
+    },
+    {
+      "evidence": [
+        {
+          "detail": "Executable aggregation of every unchanged mandatory scenario and original stage/assessment clause; source/record/prerequisite-row digests and exact required qualification cells are revalidated. All five milestones, kernel/userspace handoff, original checker controls and formal fair progress pass.",
+          "kind": "coverage",
+          "path": "cores/cpu05/verification/backlog5/graduation-results.json"
+        },
+        {
+          "detail": "Named coverage-exclusion review with contract reasons, original five-milestone mapping, legal PTE synchronization and independent semantic/formal/platform evidence boundaries.",
+          "kind": "source",
+          "path": "cores/cpu05/verification/backlog5/GRADUATION.md"
+        }
+      ],
+      "id": "CPU05-G007",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "adversarial/architectural_pte_writes_and_synchronization",
+            "adversarial/numerical_boundaries",
+            "adversarial/precise_alignment_traps",
+            "adversarial/reduced_formal_and_fairness",
+            "adversarial/sign_permission_rounding_checker_controls",
+            "adversarial/translation_fault_hit_and_walk",
+            "assessment/controlled_mechanism_measurement",
+            "assessment/inherited_and_stage_regression",
+            "assessment/reproducible_failure_and_repair",
+            "assessment/trace_and_design_review",
+            "milestone/atomics_order",
+            "milestone/floating_point",
+            "milestone/integer",
+            "milestone/platform",
+            "milestone/privilege_translation",
+            "prerequisite/CPU05-G001",
+            "prerequisite/CPU05-G002",
+            "prerequisite/CPU05-G003",
+            "prerequisite/CPU05-G005",
+            "prerequisite/CPU05-G006",
+            "prerequisite/CPU05-G008",
+            "prerequisite/CPU05-G009",
+            "review/exclusions",
+            "scenario/CPU05-V001",
+            "scenario/CPU05-V002",
+            "scenario/CPU05-V003",
+            "scenario/CPU05-V004",
+            "scenario/CPU05-V005",
+            "scenario/CPU05-V006",
+            "scenario/CPU05-V007",
+            "scenario/CPU05-V008",
+            "scenario/CPU05-V009",
+            "scenario/CPU05-V010",
+            "scenario/CPU05-V011",
+            "scenario/CPU05-V012",
+            "scenario/CPU05-V013",
+            "scenario/CPU05-V014",
+            "scenario/CPU05-V015",
+            "scenario/CPU05-V016",
+            "scenario/CPU05-V017",
+            "scenario/CPU05-V018",
+            "scenario/CPU05-V019"
+          ],
+          "interaction": "## Adversarial closure\n\nPair every translation fault class with both a cache hit and delayed walk path. Schedule PTE changes through legal architectural stores and synchronization, so the test does not require behavior the ISA leaves unspecified. For unsupported misaligned memory operations, verify the documented precise trap rather than demanding emulation. Avoid random FP distributions that almost never exercise subnormals, ties, or NaN boxes.\n\nReduced formal proofs target reservation success, atomic serialization, permission enforcement, TLB/walker epoch consistency, CSR privilege transitions, and oldest fault delivery. Liveness needs bounded/fair memory and documented LR/SC conditions. Deliberately corrupt a word sign extension, stale TLB permission, and FP rounding bit in checker-validation experiments.\n\nGraduate only with all five milestones closed, mandatory bins and reviewed exclusions, reproducible integration tests, and the [common assessment evidence](../../docs/assessment.md). Linux boot is an integration observation; it does not establish FP correctness, ISA completeness, all Sv39 permissions, or memory-model compliance by itself.",
+          "path": "cores/cpu05/verification/backlog5/graduation-results.json",
+          "required_cells": [
+            "adversarial/architectural_pte_writes_and_synchronization",
+            "adversarial/numerical_boundaries",
+            "adversarial/precise_alignment_traps",
+            "adversarial/reduced_formal_and_fairness",
+            "adversarial/sign_permission_rounding_checker_controls",
+            "adversarial/translation_fault_hit_and_walk",
+            "assessment/controlled_mechanism_measurement",
+            "assessment/inherited_and_stage_regression",
+            "assessment/reproducible_failure_and_repair",
+            "assessment/trace_and_design_review",
+            "milestone/atomics_order",
+            "milestone/floating_point",
+            "milestone/integer",
+            "milestone/platform",
+            "milestone/privilege_translation",
+            "prerequisite/CPU05-G001",
+            "prerequisite/CPU05-G002",
+            "prerequisite/CPU05-G003",
+            "prerequisite/CPU05-G005",
+            "prerequisite/CPU05-G006",
+            "prerequisite/CPU05-G008",
+            "prerequisite/CPU05-G009",
+            "review/exclusions",
+            "scenario/CPU05-V001",
+            "scenario/CPU05-V002",
+            "scenario/CPU05-V003",
+            "scenario/CPU05-V004",
+            "scenario/CPU05-V005",
+            "scenario/CPU05-V006",
+            "scenario/CPU05-V007",
+            "scenario/CPU05-V008",
+            "scenario/CPU05-V009",
+            "scenario/CPU05-V010",
+            "scenario/CPU05-V011",
+            "scenario/CPU05-V012",
+            "scenario/CPU05-V013",
+            "scenario/CPU05-V014",
+            "scenario/CPU05-V015",
+            "scenario/CPU05-V016",
+            "scenario/CPU05-V017",
+            "scenario/CPU05-V018",
+            "scenario/CPU05-V019"
+          ]
+        }
+      ],
+      "open": [],
+      "required_interactions": [
+        "## Adversarial closure\n\nPair every translation fault class with both a cache hit and delayed walk path. Schedule PTE changes through legal architectural stores and synchronization, so the test does not require behavior the ISA leaves unspecified. For unsupported misaligned memory operations, verify the documented precise trap rather than demanding emulation. Avoid random FP distributions that almost never exercise subnormals, ties, or NaN boxes.\n\nReduced formal proofs target reservation success, atomic serialization, permission enforcement, TLB/walker epoch consistency, CSR privilege transitions, and oldest fault delivery. Liveness needs bounded/fair memory and documented LR/SC conditions. Deliberately corrupt a word sign extension, stale TLB permission, and FP rounding bit in checker-validation experiments.\n\nGraduate only with all five milestones closed, mandatory bins and reviewed exclusions, reproducible integration tests, and the [common assessment evidence](../../docs/assessment.md). Linux boot is an integration observation; it does not establish FP correctness, ISA completeness, all Sv39 permissions, or memory-model compliance by itself."
+      ],
+      "status": "checked",
+      "title": "Stage-specific graduation and adversarial obligations"
+    }
+  ]
+}

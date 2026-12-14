@@ -1,0 +1,285 @@
+{
+  "baseline_commit": "a0ab21965a275f0f7c52c412d30eff3dbf0d109b",
+  "cells": {
+    "external-integration/execution/checkpoint-chain": 1,
+    "external-integration/execution/cold-reset-once": 1,
+    "external-integration/external/opensbi-linux-image": 1,
+    "external-integration/guest/checked-result": 1,
+    "external-integration/hart0/supervisor-retirement": 1,
+    "external-integration/hart0/sv39": 1,
+    "external-integration/hart0/user-retirement": 1,
+    "external-integration/hart1/supervisor-retirement": 1,
+    "external-integration/hart1/sv39": 1,
+    "external-integration/hart1/user-retirement": 1,
+    "external-integration/kernel/banner": 1,
+    "external-integration/kernel/init-entry": 1,
+    "external-integration/negative/malformed-dtb-magic": 1,
+    "external-integration/smp/affinity-getcpu-checked": 1,
+    "external-integration/smp/secondary-hart-started": 1,
+    "external-integration/smp/shared-atomic-1024": 1,
+    "prerequisite/CPU06-G001": 1,
+    "prerequisite/CPU06-G002": 45,
+    "prerequisite/CPU06-G003": 3,
+    "prerequisite/CPU06-G004": 12,
+    "prerequisite/CPU06-G005": 289,
+    "prerequisite/CPU06-G006": 8,
+    "prerequisite/CPU06-G008": 34,
+    "prerequisite/CPU06-G009": 16,
+    "prerequisite/CPU06-V001": 540,
+    "prerequisite/CPU06-V002": 66,
+    "prerequisite/CPU06-V003": 1080,
+    "prerequisite/CPU06-V004": 648,
+    "prerequisite/CPU06-V005": 436,
+    "prerequisite/CPU06-V006": 1782,
+    "prerequisite/CPU06-V007": 8100,
+    "prerequisite/CPU06-V008": 8208,
+    "prerequisite/CPU06-V009": 1350,
+    "prerequisite/CPU06-V010": 288,
+    "prerequisite/CPU06-V011": 140,
+    "prerequisite/CPU06-V012": 608,
+    "reduced-formal/actual-msi/inductive-safety": 1,
+    "reduced-formal/actual-msi/repaired-source-proof": 1,
+    "reduced-formal/actual-msi/reset-base": 1,
+    "reduced-formal/actual-msi/strict-ranking-progress": 1,
+    "reduced-formal/antecedent/dirty-intervention": 1,
+    "reduced-formal/antecedent/hart0": 1,
+    "reduced-formal/antecedent/hart1": 1,
+    "reduced-formal/antecedent/invalidation": 1,
+    "reduced-formal/antecedent/masked-store": 1,
+    "reduced-formal/antecedent/own-hit": 1,
+    "reduced-formal/antecedent/peer-hit": 1,
+    "reduced-formal/antecedent/response-backpressure": 1,
+    "reduced-formal/antecedent/serialization": 1,
+    "reduced-formal/antecedent/snoop-pause": 1,
+    "reduced-formal/negative/bad-early-owner": 1,
+    "reduced-formal/negative/bad-stale-data": 1,
+    "reduced-formal/negative/bad-stuck-snoop": 1
+  },
+  "cpu": 6,
+  "defined": 53,
+  "original_contracts": {
+    "CPU06-G007": {
+      "id": "CPU06-G007",
+      "required_interactions": [
+        "## Closure and stress\n\nRandomize data and response channels independently, including dirty-data arrival before and after acknowledgments. Concentrate addresses in a small set to exercise true sharing and same-index replacement, then add disjoint lines to reveal unnecessary serialization. Cross each stable transition with reachable transient probes and backpressure, not just sequential cache accesses.\n\nProve single-writer/multiple-reader permissions and newest-value transfer on a reduced two-cache/two-line model. Add progress proofs only with explicit fair interconnect/memory assumptions and a clear bound or ranking argument. Checking stable-state letters alone misses lost dirty data and transient deadlocks.\n\nGraduation requires inherited per-hart suites, protocol transition coverage, required litmus checks, remote TLB/instruction synchronization evidence, and [assessment](../../docs/assessment.md). Demonstrate negative-checker detection of early ownership grant and stale dirty-data response. Report SMP Linux as integration evidence separately from coherence/order coverage. Reference [sources](../../docs/sources.md) for the selected ISA and protocol history."
+      ],
+      "title": "Stage-specific graduation and adversarial obligations"
+    },
+    "CPU06-G008": {
+      "id": "CPU06-G008",
+      "required_interactions": [
+        "No SMP Linux boot, SBI HSM, MESI exclusive state, coherent DMA, general weak\nmemory closure or formal liveness/permission proof is claimed. The controller\ndeliberately excludes overlapping transactions, so some concurrent transient\ncrosses in the plan become future design work rather than reachable bins in\nthis implementation. Duplicate/late-response adversarial injection and a full\nper-hart reset/restart campaign also remain open.",
+        "Prove single-writer/multiple-reader permissions and newest-value transfer on a reduced two-cache/two-line model. Add progress proofs only with explicit fair interconnect/memory assumptions and a clear bound or ranking argument. Checking stable-state letters alone misses lost dirty data and transient deadlocks."
+      ],
+      "title": "Reduced formal safety, nonvacuity and progress qualification"
+    },
+    "CPU06-G009": {
+      "id": "CPU06-G009",
+      "required_interactions": [
+        "Reproducible configured SBI/Linux boot through userspace; for CPU6 and later include secondary-hart startup and synchronization."
+      ],
+      "title": "External firmware and OS qualification"
+    }
+  },
+  "prerequisites": {
+    "CPU06-G001": {
+      "contract_fingerprint": "7723e445413deb3a203e39981a8c5b9bec158c4833afa2c22cf5d3ea5c1ab2da",
+      "documentary": true,
+      "evidence": [
+        "cores/cpu06/verification/contract.md"
+      ],
+      "measured_cells": 0
+    },
+    "CPU06-G002": {
+      "contract_fingerprint": "33331ec42409937747d4729fcdd0347b8715299e1ed25675c6c9a45ef1a8f158",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog4/README.md",
+        "cores/cpu06/verification/backlog4/results.json"
+      ],
+      "measured_cells": 45
+    },
+    "CPU06-G003": {
+      "contract_fingerprint": "7262a34b9dc9fb74ac971af29cde26372f0e4623d3e907e0a8dc69469cb80752",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog/uvm/results.json"
+      ],
+      "measured_cells": 3
+    },
+    "CPU06-G004": {
+      "contract_fingerprint": "ea08a59396041cb72eaf8a7933a26d717285556cdf41616a0f70f42ccbd8b0cc",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog4/README.md",
+        "cores/cpu06/verification/backlog4/results.json"
+      ],
+      "measured_cells": 12
+    },
+    "CPU06-G005": {
+      "contract_fingerprint": "4fcb136093f8607fa7e9755d98df08f2efdb79980eaab81d9cca44b9519120e8",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog3/results.json"
+      ],
+      "measured_cells": 289
+    },
+    "CPU06-G006": {
+      "contract_fingerprint": "99c145f913d308f298640823478ab9c64adb736607097014e2d0bc4966391a90",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog3/results.json"
+      ],
+      "measured_cells": 8
+    },
+    "CPU06-G008": {
+      "contract_fingerprint": "9189ed92db575421832b4114dc98518246077502a227ff3d58ef9802d63e3766",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog5/formal-results.json"
+      ],
+      "measured_cells": 34
+    },
+    "CPU06-G009": {
+      "contract_fingerprint": "9547e1b10a4d1cec3f0f04860a4e1709875d74a28ec51482f3cd4e91f17b8c5e",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog6/boot/results.json"
+      ],
+      "measured_cells": 16
+    },
+    "CPU06-V001": {
+      "contract_fingerprint": "795bf76005ccb36353a81733ad06875a9ca2862aa21b64abd0b56258f5199214",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog2/README.md",
+        "cores/cpu06/verification/backlog2/results.json"
+      ],
+      "measured_cells": 540
+    },
+    "CPU06-V002": {
+      "contract_fingerprint": "abfc2b6c60e38fd2fcefd653e42e5e08fdfa2001196910c7d15320929136b772",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog2/README.md",
+        "cores/cpu06/verification/backlog2/results.json"
+      ],
+      "measured_cells": 66
+    },
+    "CPU06-V003": {
+      "contract_fingerprint": "e3a5297721e55bb931028d5e195941821e0dbe570d2477bfc08250e67d9b5eb5",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog3/results.json"
+      ],
+      "measured_cells": 1080
+    },
+    "CPU06-V004": {
+      "contract_fingerprint": "b1e03157d6e8c8d35ddab5e813cff026c96da524e014ab1e6eec60f4b7095882",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog3/results.json"
+      ],
+      "measured_cells": 648
+    },
+    "CPU06-V005": {
+      "contract_fingerprint": "5ddb8b55c0cbc632920214f9f2a6cc71c146fa6a189f46eddbb79fad2eecb8d1",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog3/responses/results.json",
+        "cores/cpu06/verification/backlog3/results.json"
+      ],
+      "measured_cells": 436
+    },
+    "CPU06-V006": {
+      "contract_fingerprint": "fcae9b43acf9e89d05f24e3c1e2de201a8dd0d5b10fa244b0fb317dfb9e48f09",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog2/README.md",
+        "cores/cpu06/verification/backlog2/results.json"
+      ],
+      "measured_cells": 1782
+    },
+    "CPU06-V007": {
+      "contract_fingerprint": "47d62cddb1cb7bc46fc38fdad6a9ca47a707233b21013285b016c349eabe4940",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog4/README.md",
+        "cores/cpu06/verification/backlog4/results.json"
+      ],
+      "measured_cells": 8100
+    },
+    "CPU06-V008": {
+      "contract_fingerprint": "8fe18b57887e990cf6daad713020395c3c0e78600872b9a725d0a70f3f989a9b",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog4/README.md",
+        "cores/cpu06/verification/backlog4/results.json"
+      ],
+      "measured_cells": 8208
+    },
+    "CPU06-V009": {
+      "contract_fingerprint": "fb6603a58d927b461b9bcb0fc0ed194d73c4b5d3dcf95f79ab9070acee34237d",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog4/README.md",
+        "cores/cpu06/verification/backlog4/results.json"
+      ],
+      "measured_cells": 1350
+    },
+    "CPU06-V010": {
+      "contract_fingerprint": "b3d4132cc0b5896ad9ac5a917b5a9272e2d1d62ec2a7a74f13b87bb989aed5c7",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog3/results.json"
+      ],
+      "measured_cells": 288
+    },
+    "CPU06-V011": {
+      "contract_fingerprint": "f54dc2ce5bdffd19ce1e62797dada8907fc9f54acf937a39b7436b7b2839fc80",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog3/results.json",
+        "cores/cpu06/verification/backlog3/retry/results.json"
+      ],
+      "measured_cells": 140
+    },
+    "CPU06-V012": {
+      "contract_fingerprint": "cfeab901c201d83d3b2cc619be5480dd39d9579331c4528eebce1a0f8f3796f8",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu06/verification/backlog4/README.md",
+        "cores/cpu06/verification/backlog4/results.json"
+      ],
+      "measured_cells": 608
+    }
+  },
+  "requirements_closed": [
+    "CPU06-G007"
+  ],
+  "schema_version": 1,
+  "scope": "All twelve original CPU6 scenarios and eight other gates remain required, unchanged and independently source-bound. Reuses executed inherited per-hart checks, stable/transient protocol coverage, real encoded litmus programs, remote TLB/instruction synchronization, reset/quiesce/pressure campaigns, early-ownership/stale-data checker negatives and failure/repair records. The immutable G008 archive adds actual reduced two-cache/two-line MSI induction, reachability and bounded-fair progress proofs. The separately validated external OpenSBI/Linux userspace SMP workload is mandatory integration evidence. Reused counts are prerequisite obligations, not new test executions; no general weak-memory, coherent-DMA, unbounded-environment liveness or physical implementation signoff claim.",
+  "source_hashes": {
+    "cores/cpu06/verification.md": "44506e823f233ca1bcd2401e66f23767da0b06b23e6b382251be7b0b8892c53e",
+    "cores/cpu06/verification/backlog/uvm/results.json": "24d2041946d10182a1a05dc282fecb7ee4a286c9084e208cf92103c62e747f86",
+    "cores/cpu06/verification/backlog2/README.md": "924d331f0e754070d7f552a8d876da21f73148715065803009b6e3b6e4fd0215",
+    "cores/cpu06/verification/backlog2/results.json": "29edb9f0adb29d00cc3d408dd5aa2f129ffd16d8795064db29b1872cb109adab",
+    "cores/cpu06/verification/backlog3/responses/results.json": "d1afc834380a913512114c8c7f4692d801d89f8101f5f6cacd77bce913cb2547",
+    "cores/cpu06/verification/backlog3/results.json": "06d2b42278e60eb91365fe62b9a30def88f67f615fbc354161c954dbaf0acd19",
+    "cores/cpu06/verification/backlog3/retry/results.json": "a0a05e5a174b66ca45a9cb380db7523ed509a0e60c530c87440ba7a0c975a83c",
+    "cores/cpu06/verification/backlog4/README.md": "6c8aee8d996d6809aa0b5ee7b3a6e8eba1935aa2aba163d67784019f8cd7380d",
+    "cores/cpu06/verification/backlog4/results.json": "3133fe05650e24195eb9dc40f76a2f3cd41ee55358ec839befbd98719d2d6fde",
+    "cores/cpu06/verification/backlog5/formal-results.json": "48557f6cdf31b50938409ed337afa67bc052946a331efcd1e3adc85db7efa370",
+    "cores/cpu06/verification/backlog6/README.md": "24f7bc426e374f00512c74d262cc44f4a8e5388bb97d306e8f93f35cba2ebee8",
+    "cores/cpu06/verification/backlog6/boot/proposed-rows.json": "2891da1e444e6b4b2a3877809d658330004d86e9cc4d2037b405a16343f2f910",
+    "cores/cpu06/verification/backlog6/boot/results.json": "68bb2ba587dc92afd5c77cba763be1866d03cf5d93b378312348c13c38ca1adc",
+    "cores/cpu06/verification/contract.md": "79afce244056d92274d4bab482c4efb3b88f7acb14632c9a12dce70a304ae81f",
+    "docs/assessment.md": "15866f38704a05421f1721a6c948ced36d7d0c6ef341b1cc9910357868e8a583",
+    "tools/coverage-audit.py": "ef8248499105d57a493cb8b9d8a9ffbd9e05c27ac6bad75c5985f92051565b91",
+    "tools/cpu05-10-backlog6-boot.py": "eb1ac1a0494ccade2e19231c86c62d2d3037b1391602eea906c185ef7a5720bc",
+    "tools/cpu06-backlog5-formal.py": "f11c29ae622d57819b6465f2297197d325876d62bd13823d9b9cfd4f4ba26dcf",
+    "tools/cpu06-backlog6.py": "0b369543d7a16cb37fcc6c2155d4de5d64b8e1cdf676dd61f26b1b605a8bd8da"
+  },
+  "status": "pass",
+  "unhit": []
+}

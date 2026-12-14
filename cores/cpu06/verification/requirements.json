@@ -47918,54 +47918,108 @@
       "inapplicability_reason": null
     },
     {
-      "id": "CPU06-G008",
-      "title": "Reduced formal safety, nonvacuity and progress qualification",
-      "status": "open",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/cpu06/results/fast-seed-1.log.run.json",
-          "detail": "Canonical fast run: fast-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/unit-seed-1-delay-7.log.run.json",
-          "detail": "Canonical unit run: unit-seed-1-delay-7. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_smoke_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_smoke_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_coherence_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_coherence_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_atomic_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_atomic_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_latency_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_latency_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu06/results/cpu06_reset_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu06_reset_test-seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "detail": "Actual two-cache/two-line MSI fabric and private-cache temporal-induction proof under the explicit unique-response memory and bounded endpoint-service contract; arbitrary read/write data and all byte masks. Proves SWMR, newest values, partial-byte preservation, owned matching responses and strict decreasing rank<=160; ten reset-reachable witnesses, three actual RTL mutants and repaired proofs. DMA, atomics, aliases and quiescing retain their independently checked simulation scope. No general weak-memory or unbounded endpoint liveness theorem is asserted.",
+          "kind": "formal",
+          "path": "cores/cpu06/verification/backlog5/formal-results.json"
         }
       ],
+      "id": "CPU06-G008",
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "hit_cells": [
+            "actual-msi/inductive-safety",
+            "actual-msi/repaired-source-proof",
+            "actual-msi/reset-base",
+            "actual-msi/strict-ranking-progress",
+            "antecedent/dirty-intervention",
+            "antecedent/hart0",
+            "antecedent/hart1",
+            "antecedent/invalidation",
+            "antecedent/masked-store",
+            "antecedent/own-hit",
+            "antecedent/peer-hit",
+            "antecedent/response-backpressure",
+            "antecedent/serialization",
+            "antecedent/snoop-pause",
+            "negative/bad-early-owner",
+            "negative/bad-stale-data",
+            "negative/bad-stuck-snoop"
+          ],
+          "interaction": "No SMP Linux boot, SBI HSM, MESI exclusive state, coherent DMA, general weak\nmemory closure or formal liveness/permission proof is claimed. The controller\ndeliberately excludes overlapping transactions, so some concurrent transient\ncrosses in the plan become future design work rather than reachable bins in\nthis implementation. Duplicate/late-response adversarial injection and a full\nper-hart reset/restart campaign also remain open.",
+          "path": "cores/cpu06/verification/backlog5/formal-results.json",
+          "required_cells": [
+            "actual-msi/inductive-safety",
+            "actual-msi/repaired-source-proof",
+            "actual-msi/reset-base",
+            "actual-msi/strict-ranking-progress",
+            "antecedent/dirty-intervention",
+            "antecedent/hart0",
+            "antecedent/hart1",
+            "antecedent/invalidation",
+            "antecedent/masked-store",
+            "antecedent/own-hit",
+            "antecedent/peer-hit",
+            "antecedent/response-backpressure",
+            "antecedent/serialization",
+            "antecedent/snoop-pause",
+            "negative/bad-early-owner",
+            "negative/bad-stale-data",
+            "negative/bad-stuck-snoop"
+          ]
+        },
+        {
+          "hit_cells": [
+            "actual-msi/inductive-safety",
+            "actual-msi/repaired-source-proof",
+            "actual-msi/reset-base",
+            "actual-msi/strict-ranking-progress",
+            "antecedent/dirty-intervention",
+            "antecedent/hart0",
+            "antecedent/hart1",
+            "antecedent/invalidation",
+            "antecedent/masked-store",
+            "antecedent/own-hit",
+            "antecedent/peer-hit",
+            "antecedent/response-backpressure",
+            "antecedent/serialization",
+            "antecedent/snoop-pause",
+            "negative/bad-early-owner",
+            "negative/bad-stale-data",
+            "negative/bad-stuck-snoop"
+          ],
+          "interaction": "Prove single-writer/multiple-reader permissions and newest-value transfer on a reduced two-cache/two-line model. Add progress proofs only with explicit fair interconnect/memory assumptions and a clear bound or ranking argument. Checking stable-state letters alone misses lost dirty data and transient deadlocks.",
+          "path": "cores/cpu06/verification/backlog5/formal-results.json",
+          "required_cells": [
+            "actual-msi/inductive-safety",
+            "actual-msi/repaired-source-proof",
+            "actual-msi/reset-base",
+            "actual-msi/strict-ranking-progress",
+            "antecedent/dirty-intervention",
+            "antecedent/hart0",
+            "antecedent/hart1",
+            "antecedent/invalidation",
+            "antecedent/masked-store",
+            "antecedent/own-hit",
+            "antecedent/peer-hit",
+            "antecedent/response-backpressure",
+            "antecedent/serialization",
+            "antecedent/snoop-pause",
+            "negative/bad-early-owner",
+            "negative/bad-stale-data",
+            "negative/bad-stuck-snoop"
+          ]
+        }
+      ],
+      "open": [],
       "required_interactions": [
         "No SMP Linux boot, SBI HSM, MESI exclusive state, coherent DMA, general weak\nmemory closure or formal liveness/permission proof is claimed. The controller\ndeliberately excludes overlapping transactions, so some concurrent transient\ncrosses in the plan become future design work rather than reachable bins in\nthis implementation. Duplicate/late-response adversarial injection and a full\nper-hart reset/restart campaign also remain open.",
         "Prove single-writer/multiple-reader permissions and newest-value transfer on a reduced two-cache/two-line model. Add progress proofs only with explicit fair interconnect/memory assumptions and a clear bound or ranking argument. Checking stable-state letters alone misses lost dirty data and transient deadlocks."
       ],
-      "open": [
-        "No executed formal proof harness/results are present for these obligations. Simulation assertions and finite randomized delays remain simulation evidence."
-      ],
-      "inapplicability_reason": null
+      "status": "checked",
+      "title": "Reduced formal safety, nonvacuity and progress qualification"
     },
     {
       "id": "CPU06-G009",

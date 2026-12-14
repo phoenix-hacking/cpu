@@ -1,0 +1,256 @@
+{
+  "baseline_commit": "6b68a6361edf2c9122401f149e591aa8a2ee30f5",
+  "cells": {
+    "prerequisite/CPU01-G001": 1,
+    "prerequisite/CPU01-G002": 16,
+    "prerequisite/CPU01-G003": 2,
+    "prerequisite/CPU01-G004": 12,
+    "prerequisite/CPU01-G005": 8150,
+    "prerequisite/CPU01-G006": 6,
+    "prerequisite/CPU01-G008": 8150,
+    "prerequisite/CPU01-V001": 8068,
+    "prerequisite/CPU01-V002": 816,
+    "prerequisite/CPU01-V003": 3461,
+    "prerequisite/CPU01-V004": 32,
+    "prerequisite/CPU01-V005": 156,
+    "prerequisite/CPU01-V006": 364,
+    "prerequisite/CPU01-V007": 169,
+    "prerequisite/CPU01-V008": 99,
+    "prerequisite/CPU01-V009": 86,
+    "prerequisite/CPU01-V010": 104,
+    "prerequisite/CPU01-V011": 2063,
+    "prerequisite/CPU01-V012": 68,
+    "retained/formal=counterexample-bad-add": 1,
+    "retained/formal=counterexample-bad-branch": 1,
+    "retained/formal=counterexample-bad-edge": 1,
+    "retained/formal=cover-alu-nonzero-destination": 1,
+    "retained/formal=cover-alu-zero-destination": 1,
+    "retained/formal=cover-branch-misalignment": 1,
+    "retained/formal=cover-branch-taken": 1,
+    "retained/formal=cover-branch-untaken": 1,
+    "retained/formal=cover-delayed-owned-response": 1,
+    "retained/formal=cover-edge-0-0": 1,
+    "retained/formal=cover-edge-0-1": 1,
+    "retained/formal=cover-edge-1-1": 1,
+    "retained/formal=cover-edge-1-2": 1,
+    "retained/formal=cover-edge-1-5": 1,
+    "retained/formal=cover-edge-2-0": 1,
+    "retained/formal=cover-edge-2-3": 1,
+    "retained/formal=cover-edge-2-5": 1,
+    "retained/formal=cover-edge-3-3": 1,
+    "retained/formal=cover-edge-3-4": 1,
+    "retained/formal=cover-edge-4-0": 1,
+    "retained/formal=cover-edge-4-4": 1,
+    "retained/formal=cover-edge-4-5": 1,
+    "retained/formal=cover-edge-5-5": 1,
+    "retained/formal=cover-held-request": 1,
+    "retained/formal=cover-load-request": 1,
+    "retained/formal=cover-owned-retirement": 1,
+    "retained/formal=cover-request-fairness-antecedent": 1,
+    "retained/formal=cover-response-fairness-antecedent": 1,
+    "retained/formal=cover-state-data-req": 1,
+    "retained/formal=cover-state-data-rsp": 1,
+    "retained/formal=cover-state-execute": 1,
+    "retained/formal=cover-state-fetch-req": 1,
+    "retained/formal=cover-state-fetch-rsp": 1,
+    "retained/formal=cover-state-halted": 1,
+    "retained/formal=cover-store-request": 1,
+    "retained/formal=induction-isa": 1,
+    "retained/formal=induction-progress": 1,
+    "retained/formal=induction-protocol": 1
+  },
+  "closure_ids": [
+    "CPU01-G007"
+  ],
+  "cpu": 1,
+  "defined": 57,
+  "original_contracts": {
+    "CPU01-G007": {
+      "id": "CPU01-G007",
+      "required_interactions": [
+        "## Closure and adversarial method\n\nBias random generation toward dependencies, small aliasing address pools, boundary values, and repeated accesses. Uniform random addresses rarely test byte overlap. Pair every semantic scenario with multiple memory delays and with reset at a meaningful transaction boundary. Do not invent reset cancellation: if memory reset cancels requests, reset both endpoints; if it does not, quarantine/drain responses as specified.\n\nUse reduced formal proofs for request ownership, `x0`, legal controller transitions, and no duplicate retirement. State assumptions about memory response uniqueness and fairness; cover the antecedent of each implication to detect vacuous proofs. Seed and opcode coverage alone do not establish ISA coverage.\n\nThe graduation gate is all mandatory scenario bins exercised, zero unexplained model/protocol mismatches, reviewed unsupported encodings/EEI behavior, and reproducible evidence under the [common assessment](../../docs/assessment.md). Include deliberate checker-negative experiments such as a corrupted load result and a duplicated retirement, and show that they fail. Full architecture compliance requires the complete supported-opcode matrix, not merely a successful sample program. Architectural authority and project-source context are linked from [sources](../../docs/sources.md)."
+      ],
+      "title": "Stage-specific graduation and adversarial obligations"
+    }
+  },
+  "prerequisites": {
+    "CPU01-G001": {
+      "contract_fingerprint": "5e3a85763b1cfb9aafacfbfee2b2785740d788a7489841efeab6f7fae16e214f",
+      "documentary": true,
+      "evidence": [
+        "cores/cpu01/verification/contract.md"
+      ],
+      "measured_cells": 0
+    },
+    "CPU01-G002": {
+      "contract_fingerprint": "1a10622992bc27d2105b7332e13412204d257557d0ac18e202e7de5ebfaa2059",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog4/qualification.json"
+      ],
+      "measured_cells": 16
+    },
+    "CPU01-G003": {
+      "contract_fingerprint": "d8db88982030ca8c62791095dc3aeef04eb2d40140f82308255f728dc4d572a9",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog4/qualification.json"
+      ],
+      "measured_cells": 2
+    },
+    "CPU01-G004": {
+      "contract_fingerprint": "ef1b643536bb5911f201575fa4f171ee16b73cdbf22f385db508583d626f1039",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog3/mandatory/README.md",
+        "cores/cpu01/verification/backlog3/mandatory/results.json"
+      ],
+      "measured_cells": 12
+    },
+    "CPU01-G005": {
+      "contract_fingerprint": "c5d92bf4b47399de6cfa670fac97a64e81775ff4cb9e0c0553ed34670aea65a6",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog3/results.json"
+      ],
+      "measured_cells": 8150
+    },
+    "CPU01-G006": {
+      "contract_fingerprint": "ca57aac31bd7094d1dff1c7c4901edaf493f00fe1a319cd687eca3e43d11a98e",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog4/resource-results.json"
+      ],
+      "measured_cells": 6
+    },
+    "CPU01-G008": {
+      "contract_fingerprint": "b2bcd0e694d5b4724465c909c9bd778db91aeea622bda85b867d955d30911a83",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog3/results.json"
+      ],
+      "measured_cells": 8150
+    },
+    "CPU01-V001": {
+      "contract_fingerprint": "976211b630a8d2050647c6d276177ea16564ce8e66f77803c6a00042acff870a",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog3/results.json"
+      ],
+      "measured_cells": 8068
+    },
+    "CPU01-V002": {
+      "contract_fingerprint": "cf65e6c8382b71c61c5d9630bf81277196539889d658021d82210eb3670b225d",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog2/results.json"
+      ],
+      "measured_cells": 816
+    },
+    "CPU01-V003": {
+      "contract_fingerprint": "e842ea6d3c988f59250b145387815c3fee5c51e3cc8c5d92f352730fe280b26c",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog3/results.json"
+      ],
+      "measured_cells": 3461
+    },
+    "CPU01-V004": {
+      "contract_fingerprint": "28e7ddb8c118bfa905137614bc8bc7a93874870c6050025066a20c6335ec419c",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog3/inherited/README.md",
+        "cores/cpu01/verification/backlog3/inherited/results.json"
+      ],
+      "measured_cells": 32
+    },
+    "CPU01-V005": {
+      "contract_fingerprint": "a9beed0aeb89f84451471f3cc503526dc25a111e8681de336accf5dc3bac928a",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog3/inherited/README.md",
+        "cores/cpu01/verification/backlog3/inherited/results.json"
+      ],
+      "measured_cells": 156
+    },
+    "CPU01-V006": {
+      "contract_fingerprint": "ee8ccc075464f6c58e53aa75dc3dcff3267d1b9733e4270ea40e33aec0c4ac9b",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog3/inherited/README.md",
+        "cores/cpu01/verification/backlog3/inherited/results.json"
+      ],
+      "measured_cells": 364
+    },
+    "CPU01-V007": {
+      "contract_fingerprint": "81df6e75f3f7e1124e6d38be2f9fd2328fa0b738d86d5834ef922b152d1e9074",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog/results.json"
+      ],
+      "measured_cells": 169
+    },
+    "CPU01-V008": {
+      "contract_fingerprint": "412fb63c66f2ccf5082abfa672848434094e86b85ca0ce24be3ee0811cb82d48",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog/results.json"
+      ],
+      "measured_cells": 99
+    },
+    "CPU01-V009": {
+      "contract_fingerprint": "e37f378d06ea3ada7377fad7dab9b35b8e6171c2b90320f5847f9aea9bed1d0f",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog3/results.json"
+      ],
+      "measured_cells": 86
+    },
+    "CPU01-V010": {
+      "contract_fingerprint": "90575c6ba2278df4694eda812eefa1a436fe1d66961a27256fc13d44d62b2012",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog2/results.json"
+      ],
+      "measured_cells": 104
+    },
+    "CPU01-V011": {
+      "contract_fingerprint": "3a917a637f0a955b3cf0f2bbfbeb5a7a5569b8371c48ea063f5c140c1d02d1d2",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog/results.json"
+      ],
+      "measured_cells": 2063
+    },
+    "CPU01-V012": {
+      "contract_fingerprint": "6735a43aa6647ee75ad70cff42e7b24bf794a7591eec07c9c3e47e9a51d8c88d",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu01/verification/backlog3/inherited/README.md",
+        "cores/cpu01/verification/backlog3/inherited/results.json"
+      ],
+      "measured_cells": 68
+    }
+  },
+  "schema_version": 1,
+  "scope": "Original RTL-stage adversarial/graduation obligations with all twelve original mandatory scenarios, inherited regressions, independent checking, reset/fault matrices, checker negatives, failure/repair and mechanism/resource evidence retained. Reduced formal safety/nonvacuity/progress is separately identified. Physical implementation/timing signoff is outside the user-authorized RTL verification task and is not claimed.",
+  "source_hashes": {
+    "cores/cpu01/verification.md": "2ed64748076399f42d8d0bbef9413673a9a29fc938908c5b28c0b9b4d8785ffe",
+    "cores/cpu01/verification/backlog/results.json": "09e633ab3dbe8d99f450b9157e4f2ce30b906c85f9b59e08fb30e7ff0f9b7ab8",
+    "cores/cpu01/verification/backlog2/results.json": "38be552ba9357eaa00d419e615673323f8728626d74e49b1d1dd282c7e151cba",
+    "cores/cpu01/verification/backlog3/inherited/README.md": "768eef1c61acc3450c6b20380e303a7a99b477ecb21b692546a335ec02db28f1",
+    "cores/cpu01/verification/backlog3/inherited/results.json": "59d7e4cdd7eb6ade15a3f8449dcbb75e806bbccc9fb16c6a8348a7a722d82677",
+    "cores/cpu01/verification/backlog3/mandatory/README.md": "1f17b4d2431545d50647880a0479914f55de81877a0aa2ffcc645e6894c7f716",
+    "cores/cpu01/verification/backlog3/mandatory/results.json": "1bc403df5819858b2505268a4a7976aeb8caf090409ed65fa9a5e2b04cc8969c",
+    "cores/cpu01/verification/backlog3/results.json": "f37c829904cb34de6598b40c6a0f65210a2a51649d97ba5285af7223327bf8f8",
+    "cores/cpu01/verification/backlog3/run.py": "5dadb31ef38bc65e2d82e1f73324a4cbfc22e1972de6ef2b56a83ce6c8cbe74b",
+    "cores/cpu01/verification/backlog4/qualification.json": "3b2df5d4551b3e8d306278a8e0ffb55790665a55e9f7d10a49dee9243ec89c39",
+    "cores/cpu01/verification/backlog4/resource-results.json": "3c48b33cbcf8dcfdf6cecd73314ffc63a51e3dfd8401fd1596387e816720fdd8",
+    "cores/cpu01/verification/contract.md": "67acaf57e234ae64bdb16080bead493312020d3fca541c4df579368b1a0822d7",
+    "docs/assessment.md": "15866f38704a05421f1721a6c948ced36d7d0c6ef341b1cc9910357868e8a583",
+    "tools/coverage-audit.py": "ef8248499105d57a493cb8b9d8a9ffbd9e05c27ac6bad75c5985f92051565b91",
+    "tools/cpu01-04-backlog5.py": "1f27ab94007f7dde7135c8f0f468e865c62bcc5f443638b80ed27e0f7f09fde4"
+  },
+  "status": "pass",
+  "unhit": []
+}

@@ -1,0 +1,633 @@
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "tools/cpu01-04-backlog5-formal.py", "worker", "--target", "pmp", "--variant", "bad-lock", "--mode", "negative", "--steps", "1", "--bit", "0"]
+SOURCE_HASHES {"cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7", "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d", "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190", "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3", "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe", "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065", "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"}
+ENV {"PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"}
+FORMAL_TOOL Yosys 0.71+40 (git sha1 83320dc12, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1) [github.com/YosysHQ/yosys at mmicko/fix_ci]
+FRONTEND read_slang -D SYNTHESIS --top cpu04_pmp  cores/cpu04/verification/backlog5/pmp-package.sv cores/cpu04/verification/backlog5/pmp-bad-lock.sv
+
+-- Running command `read_slang -D SYNTHESIS --top cpu04_pmp  cores/cpu04/verification/backlog5/pmp-package.sv cores/cpu04/verification/backlog5/pmp-bad-lock.sv' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    cpu04_pmp
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\cpu04_pmp.$331'.
+Found and cleaned up 1 empty switch in `\cpu04_pmp.$0'.
+Cleaned up 2 empty switches.
+<suppressed ~30 debug messages>
+
+1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 9 switch rules as full_case in process $331 in module cpu04_pmp.
+Marked 132 switch rules as full_case in process $0 in module cpu04_pmp.
+Removed a total of 0 dead cases.
+
+1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.4. Executing PROC_INIT pass (extract init attributes).
+
+1.5. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~155 debug messages>
+
+1.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cpu04_pmp.$331'.
+     1/26: $f_expected$435
+     2/26: $430
+     3/26: $f_selected$428
+     4/26: $f_denied_permission$427
+     5/26: $f_partial$426
+     6/26: $f_expected$425
+     7/26: $f_found$424
+     8/26: $f_mask$400
+     9/26: $f_hi$399
+    10/26: $f_lo$398
+    11/26: $f_hi$388
+    12/26: $f_lo[33:2]$387
+    13/26: $f_hi[33:2]$384
+    14/26: $f_lo[33:2]$383
+    15/26: $380
+    16/26: $f_selected$378
+    17/26: $f_denied_permission$377
+    18/26: $f_partial$376
+    19/26: $f_expected$375
+    20/26: $f_found$374
+    21/26: $f_mask$351
+    22/26: $f_hi$350
+    23/26: $f_lo$349
+    24/26: $f_hi$339
+    25/26: $f_lo[33:2]$338
+    26/26: $f_hi[33:2]$335
+Creating decoders for process `\cpu04_pmp.$0'.
+     1/149: $allow_o$329
+     2/149: $permission$325
+     3/149: $matched$324
+     4/149: $allow_o$323
+     5/149: $high_bound$302 [33:2]
+     6/149: $trailing$290
+     7/149: $counting$287
+     8/149: $trailing$286
+     9/149: $counting$283
+    10/149: $trailing$282
+    11/149: $counting$279
+    12/149: $trailing$278
+    13/149: $counting$275
+    14/149: $trailing$274
+    15/149: $counting$271
+    16/149: $trailing$270
+    17/149: $counting$267
+    18/149: $trailing$266
+    19/149: $counting$263
+    20/149: $trailing$262
+    21/149: $counting$259
+    22/149: $trailing$258
+    23/149: $counting$255
+    24/149: $trailing$254
+    25/149: $counting$251
+    26/149: $trailing$250
+    27/149: $counting$247
+    28/149: $trailing$246
+    29/149: $counting$243
+    30/149: $trailing$242
+    31/149: $counting$239
+    32/149: $trailing$238
+    33/149: $counting$235
+    34/149: $trailing$234
+    35/149: $counting$231
+    36/149: $trailing$230
+    37/149: $counting$227
+    38/149: $trailing$226
+    39/149: $counting$223
+    40/149: $trailing$222
+    41/149: $counting$219
+    42/149: $trailing$218
+    43/149: $counting$215
+    44/149: $trailing$214
+    45/149: $counting$211
+    46/149: $trailing$210
+    47/149: $counting$207
+    48/149: $trailing$206
+    49/149: $counting$203
+    50/149: $trailing$202
+    51/149: $counting$199
+    52/149: $trailing$198
+    53/149: $counting$195
+    54/149: $trailing$194
+    55/149: $counting$191
+    56/149: $trailing$190
+    57/149: $counting$187
+    58/149: $trailing$186
+    59/149: $counting$183
+    60/149: $trailing$182
+    61/149: $counting$179
+    62/149: $trailing$178
+    63/149: $counting$175
+    64/149: $trailing$174
+    65/149: $counting$171
+    66/149: $trailing$170
+    67/149: $counting$167
+    68/149: $trailing[0]$166
+    69/149: $high_bound$302 [1:0]
+    70/149: $low_bound$301 [33:2]
+    71/149: $counting$291
+    72/149: $trailing$304
+    73/149: $mask$303
+    74/149: $low_bound$301 [1:0]
+    75/149: $counting$305
+    76/149: $permission$163
+    77/149: $matched$162
+    78/149: $allow_o$161
+    79/149: $high_bound$141 [33:2]
+    80/149: $trailing$129
+    81/149: $counting$126
+    82/149: $trailing$125
+    83/149: $counting$122
+    84/149: $trailing$121
+    85/149: $counting$118
+    86/149: $trailing$117
+    87/149: $counting$114
+    88/149: $trailing$113
+    89/149: $counting$110
+    90/149: $trailing$109
+    91/149: $counting$106
+    92/149: $trailing$105
+    93/149: $counting$102
+    94/149: $trailing$101
+    95/149: $counting$98
+    96/149: $trailing$97
+    97/149: $counting$94
+    98/149: $trailing$93
+    99/149: $counting$90
+   100/149: $trailing$89
+   101/149: $counting$86
+   102/149: $trailing$85
+   103/149: $counting$82
+   104/149: $trailing$81
+   105/149: $counting$78
+   106/149: $trailing$77
+   107/149: $counting$74
+   108/149: $trailing$73
+   109/149: $counting$70
+   110/149: $trailing$69
+   111/149: $counting$66
+   112/149: $trailing$65
+   113/149: $counting$62
+   114/149: $trailing$61
+   115/149: $counting$58
+   116/149: $trailing$57
+   117/149: $counting$54
+   118/149: $trailing$53
+   119/149: $counting$50
+   120/149: $trailing$49
+   121/149: $counting$46
+   122/149: $trailing$45
+   123/149: $counting$42
+   124/149: $trailing$41
+   125/149: $counting$38
+   126/149: $trailing$37
+   127/149: $counting$34
+   128/149: $trailing$33
+   129/149: $counting$30
+   130/149: $trailing$29
+   131/149: $counting$26
+   132/149: $trailing$25
+   133/149: $counting$22
+   134/149: $trailing$21
+   135/149: $counting$18
+   136/149: $trailing$17
+   137/149: $counting$14
+   138/149: $trailing$13
+   139/149: $counting$10
+   140/149: $trailing$9
+   141/149: $counting$6
+   142/149: $trailing[0]$5
+   143/149: $high_bound$141 [1:0]
+   144/149: $counting$130
+   145/149: $low_bound$140 [1:0]
+   146/149: $trailing$143
+   147/149: $mask$142
+   148/149: $counting$144
+   149/149: $low_bound$140 [33:2]
+
+1.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 18 empty switches in `\cpu04_pmp.$331'.
+Removing empty process `cpu04_pmp.$331'.
+Found and cleaned up 137 empty switches in `\cpu04_pmp.$0'.
+Removing empty process `cpu04_pmp.$0'.
+Cleaned up 155 empty switches.
+
+1.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_pmp.
+<suppressed ~24 debug messages>
+FORMAL_INPUT_PORTS {"\\addr_i": 64, "\\address_i": 32, "\\bytes_i": 5, "\\cfg_i": 16, "\\execute_i": 1, "\\privilege_i": 2, "\\write_i": 1}
+FORMAL_OVERAPPROXIMATION []
+
+-- Running command `prep -top cpu04_pmp; async2sync; dffunmap; memory_map; opt_clean; opt' --
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \cpu04_pmp
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \cpu04_pmp
+Removed 0 unused modules.
+Module cpu04_pmp directly or indirectly contains formal properties -> setting "keep" attribute.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_pmp.
+
+2.3. Executing FUTURE pass.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_pmp.
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module cpu04_pmp...
+Found and reported 0 problems.
+
+2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_pmp..
+Removed 86 unused cells and 449 unused wires.
+<suppressed ~99 debug messages>
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_pmp.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_pmp'.
+Computing hashes of 671 cells of `\cpu04_pmp'.
+Finding duplicate cells in `\cpu04_pmp'.
+Computing hashes of 519 cells of `\cpu04_pmp'.
+Finding duplicate cells in `\cpu04_pmp'.
+Computing hashes of 518 cells of `\cpu04_pmp'.
+Finding duplicate cells in `\cpu04_pmp'.
+Computing hashes of 517 cells of `\cpu04_pmp'.
+Finding duplicate cells in `\cpu04_pmp'.
+<suppressed ~462 debug messages>
+Removed a total of 154 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu04_pmp..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~429 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu04_pmp.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_pmp'.
+Computing hashes of 517 cells of `\cpu04_pmp'.
+Finding duplicate cells in `\cpu04_pmp'.
+Computing hashes of 513 cells of `\cpu04_pmp'.
+Finding duplicate cells in `\cpu04_pmp'.
+Computing hashes of 509 cells of `\cpu04_pmp'.
+Finding duplicate cells in `\cpu04_pmp'.
+<suppressed ~24 debug messages>
+Removed a total of 8 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_pmp..
+Removed 0 unused cells and 161 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_pmp.
+
+2.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu04_pmp..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~417 debug messages>
+
+2.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu04_pmp.
+Performed a total of 0 changes.
+
+2.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_pmp'.
+Computing hashes of 509 cells of `\cpu04_pmp'.
+Finding duplicate cells in `\cpu04_pmp'.
+Removed a total of 0 cells.
+
+2.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_pmp..
+
+2.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_pmp.
+
+2.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 30 bits (of 32) from port A of cell cpu04_pmp.$8 ($add).
+Converting cell cpu04_pmp.$8 ($add) from signed to unsigned.
+Removed top 29 bits (of 32) from port Y of cell cpu04_pmp.$8 ($add).
+Removed top 1 bits (of 2) from port A of cell cpu04_pmp.$8 ($add).
+Removed top 1 bits (of 2) from port B of cell cpu04_pmp.$8 ($add).
+Removed top 1 bits (of 3) from port Y of cell cpu04_pmp.$8 ($add).
+Removed top 30 bits (of 32) from port B of cell cpu04_pmp.$131 ($add).
+Removed top 33 bits (of 34) from port A of cell cpu04_pmp.$132 ($shl).
+Removed top 33 bits (of 34) from port B of cell cpu04_pmp.$133 ($sub).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$135 ($and).
+Removed top 2 bits (of 34) from port Y of cell cpu04_pmp.$135 ($and).
+Removed top 2 bits (of 34) from port B of cell cpu04_pmp.$135 ($and).
+Removed top 29 bits (of 32) from port B of cell cpu04_pmp.$137 ($add).
+Removed top 33 bits (of 34) from port A of cell cpu04_pmp.$138 ($shl).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$149 ($lt).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$157 ($ge).
+Removed top 30 bits (of 32) from port A of cell cpu04_pmp.$169 ($add).
+Converting cell cpu04_pmp.$169 ($add) from signed to unsigned.
+Removed top 29 bits (of 32) from port Y of cell cpu04_pmp.$169 ($add).
+Removed top 1 bits (of 2) from port A of cell cpu04_pmp.$169 ($add).
+Removed top 1 bits (of 2) from port B of cell cpu04_pmp.$169 ($add).
+Removed top 1 bits (of 3) from port Y of cell cpu04_pmp.$169 ($add).
+Removed top 30 bits (of 32) from port B of cell cpu04_pmp.$292 ($add).
+Removed top 33 bits (of 34) from port A of cell cpu04_pmp.$293 ($shl).
+Removed top 33 bits (of 34) from port B of cell cpu04_pmp.$294 ($sub).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$296 ($and).
+Removed top 2 bits (of 34) from port Y of cell cpu04_pmp.$296 ($and).
+Removed top 2 bits (of 34) from port B of cell cpu04_pmp.$296 ($and).
+Removed top 29 bits (of 32) from port B of cell cpu04_pmp.$298 ($add).
+Removed top 33 bits (of 34) from port A of cell cpu04_pmp.$299 ($shl).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$311 ($lt).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$319 ($ge).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$332 ($add).
+Removed top 29 bits (of 34) from port B of cell cpu04_pmp.$332 ($add).
+Removed top 1 bits (of 34) from port Y of cell cpu04_pmp.$332 ($add).
+Removed top 31 bits (of 34) from port B of cell cpu04_pmp.$337 ($add).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$341 ($add).
+Removed top 33 bits (of 34) from port B of cell cpu04_pmp.$341 ($add).
+Removed top 1 bits (of 34) from port Y of cell cpu04_pmp.$341 ($add).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$342 ($xor).
+Removed top 1 bits (of 34) from port B of cell cpu04_pmp.$342 ($xor).
+Removed top 1 bits (of 34) from port Y of cell cpu04_pmp.$342 ($xor).
+Removed top 1 bits (of 34) from port A of cell cpu04_pmp.$343 ($not).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$344 ($and).
+Removed top 2 bits (of 34) from port Y of cell cpu04_pmp.$344 ($and).
+Removed top 2 bits (of 34) from port B of cell cpu04_pmp.$344 ($and).
+Removed top 1 bits (of 34) from port A of cell cpu04_pmp.$346 ($add).
+Removed top 33 bits (of 34) from port B of cell cpu04_pmp.$346 ($add).
+Removed top 2 bits (of 34) from port Y of cell cpu04_pmp.$346 ($add).
+Removed top 1 bits (of 33) from port A of cell cpu04_pmp.$346 ($add).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$356 ($lt).
+Removed top 1 bits (of 34) from port A of cell cpu04_pmp.$358 ($gt).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$360 ($lt).
+Removed top 1 bits (of 34) from port A of cell cpu04_pmp.$361 ($gt).
+Removed top 31 bits (of 34) from port B of cell cpu04_pmp.$386 ($add).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$390 ($add).
+Removed top 33 bits (of 34) from port B of cell cpu04_pmp.$390 ($add).
+Removed top 1 bits (of 34) from port Y of cell cpu04_pmp.$390 ($add).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$391 ($xor).
+Removed top 1 bits (of 34) from port B of cell cpu04_pmp.$391 ($xor).
+Removed top 1 bits (of 34) from port Y of cell cpu04_pmp.$391 ($xor).
+Removed top 1 bits (of 34) from port A of cell cpu04_pmp.$392 ($not).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$393 ($and).
+Removed top 2 bits (of 34) from port Y of cell cpu04_pmp.$393 ($and).
+Removed top 2 bits (of 34) from port B of cell cpu04_pmp.$393 ($and).
+Removed top 1 bits (of 34) from port A of cell cpu04_pmp.$395 ($add).
+Removed top 33 bits (of 34) from port B of cell cpu04_pmp.$395 ($add).
+Removed top 2 bits (of 34) from port Y of cell cpu04_pmp.$395 ($add).
+Removed top 1 bits (of 33) from port A of cell cpu04_pmp.$395 ($add).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$406 ($lt).
+Removed top 1 bits (of 34) from port A of cell cpu04_pmp.$408 ($gt).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$410 ($lt).
+Removed top 1 bits (of 34) from port A of cell cpu04_pmp.$411 ($gt).
+Removed top 1 bits (of 34) from port A of cell cpu04_pmp.$433 ($gt).
+Removed top 1 bits (of 34) from port B of cell cpu04_pmp.$433 ($gt).
+Removed top 30 bits (of 32) from mux cell cpu04_pmp.$procmux$454 ($mux).
+Removed top 1 bits (of 2) from port B of cell cpu04_pmp.$procmux$478_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_pmp.$procmux$514_CMP0 ($eq).
+Removed top 30 bits (of 32) from mux cell cpu04_pmp.$procmux$877 ($mux).
+Removed top 2 bits (of 34) from port Y of cell cpu04_pmp.$134 ($not).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$134 ($not).
+Removed top 2 bits (of 34) from port Y of cell cpu04_pmp.$295 ($not).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$295 ($not).
+Removed top 2 bits (of 34) from port Y of cell cpu04_pmp.$343 ($not).
+Removed top 1 bits (of 33) from port A of cell cpu04_pmp.$343 ($not).
+Removed top 2 bits (of 34) from port Y of cell cpu04_pmp.$392 ($not).
+Removed top 1 bits (of 33) from port A of cell cpu04_pmp.$392 ($not).
+Removed top 2 bits (of 34) from port Y of cell cpu04_pmp.$133 ($sub).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$133 ($sub).
+Removed top 2 bits (of 34) from port Y of cell cpu04_pmp.$294 ($sub).
+Removed top 2 bits (of 34) from port A of cell cpu04_pmp.$294 ($sub).
+Removed top 1 bits (of 33) from port Y of cell cpu04_pmp.$342 ($xor).
+Removed top 1 bits (of 33) from port B of cell cpu04_pmp.$342 ($xor).
+Removed top 1 bits (of 33) from port Y of cell cpu04_pmp.$391 ($xor).
+Removed top 1 bits (of 33) from port B of cell cpu04_pmp.$391 ($xor).
+Removed top 2 bits (of 34) from port Y of cell cpu04_pmp.$132 ($shl).
+Removed top 2 bits (of 34) from port Y of cell cpu04_pmp.$293 ($shl).
+Removed top 1 bits (of 33) from port Y of cell cpu04_pmp.$341 ($add).
+Removed top 1 bits (of 33) from port Y of cell cpu04_pmp.$390 ($add).
+Removed top 30 bits (of 32) from wire cpu04_pmp.$procmux$454_Y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$395y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$393y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$392y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$391y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$390y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$346y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$344y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$343y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$342y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$341y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$296y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$295y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$294y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$293y.
+Removed top 30 bits (of 32) from wire cpu04_pmp.$169y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$135y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$134y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$133y.
+Removed top 2 bits (of 34) from wire cpu04_pmp.$132y.
+Removed top 30 bits (of 32) from wire cpu04_pmp.$procmux$877_Y.
+Removed top 30 bits (of 32) from wire cpu04_pmp.$8y.
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_pmp..
+Removed 0 unused cells and 22 unused wires.
+<suppressed ~1 debug messages>
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_pmp.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_pmp'.
+Computing hashes of 509 cells of `\cpu04_pmp'.
+Finding duplicate cells in `\cpu04_pmp'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_pmp..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Executing SORT pass.
+
+2.13. Printing statistics.
+
+=== cpu04_pmp ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      518 wires
+     7996 wire bits
+       21 public wires
+      494 public wire bits
+        8 ports
+      122 port bits
+      509 cells
+       77   $add
+        4   $and
+        2   $check
+        7   $eq
+        2   $ge
+        7   $gt
+        2   $le
+       86   $logic_and
+       15   $logic_not
+        5   $logic_or
+       10   $lt
+      271   $mux
+        1   $ne
+        4   $not
+        6   $pmux
+        2   $reduce_bool
+        4   $shl
+        2   $sub
+        2   $xor
+
+2.14. Executing CHECK pass (checking for obvious problems).
+Checking module cpu04_pmp...
+Found and reported 0 problems.
+
+3. Executing ASYNC2SYNC pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_pmp..
+Removed 4 unused cells and 4 unused wires.
+<suppressed ~5 debug messages>
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_pmp.
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_pmp'.
+Computing hashes of 509 cells of `\cpu04_pmp'.
+Finding duplicate cells in `\cpu04_pmp'.
+Removed a total of 0 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu04_pmp..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~417 debug messages>
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu04_pmp.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_pmp'.
+Computing hashes of 509 cells of `\cpu04_pmp'.
+Finding duplicate cells in `\cpu04_pmp'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_pmp..
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_pmp.
+
+7.9. Finished fast OPT passes. (There is nothing left to do.)
+FORMAL_PROPERTY 0
+FORMAL_LEMMAS []
+FORMAL_QUERY sat -set-assumes -prove formal_query 0 -show formal_query -falsify -timeout 300
+
+-- Running command `sat -set-assumes -prove formal_query 0 -show formal_query -falsify -timeout 300' --
+
+8. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 509 cells to SAT database.
+Import constraint from assume cell: $381y when 1'1.
+Import constraint from assume cell: $431y when 1'1.
+Import proof-constraint: \formal_query = 1'0
+Final proof equation: \formal_query = 1'0
+Import show expression: \formal_query
+
+Solving problem with 62720 variables and 172690 clauses..
+FORMAL_COMPLETED {"field": "0", "lemmas": [], "mode": "negative", "target": "pmp", "variant": "bad-lock"}
+SAT proof finished - model found: FAIL!
+
+   ______                   ___       ___       _ _            _ _ 
+  (_____ \                 / __)     / __)     (_) |          | | |
+   _____) )___ ___   ___ _| |__    _| |__ _____ _| | _____  __| | |
+  |  ____/ ___) _ \ / _ (_   __)  (_   __|____ | | || ___ |/ _  |_|
+  | |   | |  | |_| | |_| || |       | |  / ___ | | || ____( (_| |_ 
+  |_|   |_|   \___/ \___/ |_|       |_|  \_____|_|\_)_____)\____|_|
+
+
+  Signal Name                Dec       Hex           Bin
+  ------------------ ----------- --------- -------------
+  \formal_query                1         1             1

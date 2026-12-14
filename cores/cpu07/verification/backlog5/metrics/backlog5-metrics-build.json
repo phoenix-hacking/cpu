@@ -1,0 +1,81 @@
+{
+  "binary": "build/cpu07/backlog4/backlog5-metrics/sim",
+  "binary_sha256": "1c186cb4b0a3892f3e79c2dea5f97c117798c63ab51b09e783fe78a3b8310576",
+  "cpu": 7,
+  "generate_command": [
+    "/workspace/scratch/c502e46d8cb3/cpu/.tools/python/verilator/bin/verilator",
+    "--cc",
+    "--exe",
+    "--main",
+    "--timing",
+    "--assert",
+    "--output-split-cfuncs",
+    "500",
+    "--output-groups",
+    "16",
+    "-Wall",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PINCONNECTEMPTY",
+    "-Wno-BLKSEQ",
+    "-Wno-DECLFILENAME",
+    "-Icores/cpu07/verification/backlog2",
+    "cores/cpu07/rtl/cpu07_pkg.sv",
+    "cores/cpu07/rtl/cpu07_pairing.sv",
+    "cores/cpu07/rtl/cpu07_predictor.sv",
+    "cores/cpu07/verification/backlog5/metrics/cpu07_backlog5_metrics_tb.sv",
+    "--top-module",
+    "cpu07_backlog5_metrics_tb",
+    "--Mdir",
+    "build/cpu07/backlog4/backlog5-metrics",
+    "-o",
+    "sim"
+  ],
+  "generate_log": {
+    "path": "cores/cpu07/verification/backlog5/metrics/backlog5-metrics-generate.log.gz",
+    "sha256": "fa13848c7dfa3ea308a9c18922f15903a6aa8e3e32525db5ba2ef6785540297c"
+  },
+  "include": "cores/cpu07/verification/backlog2",
+  "jobs": 1,
+  "link_command": [
+    "make",
+    "-C",
+    "build/cpu07/backlog4/backlog5-metrics",
+    "-f",
+    "Vcpu07_backlog5_metrics_tb.mk",
+    "-j",
+    "1",
+    "OPT_FAST=-O0",
+    "OPT_SLOW=-O0",
+    "CXXFLAGS=-std=c++20"
+  ],
+  "link_log": {
+    "path": "cores/cpu07/verification/backlog5/metrics/backlog5-metrics-link.log.gz",
+    "sha256": "2c5d89dd98238c927b4acf50a20f9d70ddaea3989625a8d7754460a015877e2d"
+  },
+  "name": "backlog5-metrics",
+  "parameters": [],
+  "source_fingerprint": "bf0cd932a3f8383705d1a337e943bb3a69c6a0f1ce65fa4a0417dd987ac1f35b",
+  "source_hashes": {
+    "cores/cpu07/rtl/cpu07_pairing.sv": "1085959e74bf2f18f3b33a4150e6b0b60e1ebf0370f4ddf09c40c58595c00b30",
+    "cores/cpu07/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+    "cores/cpu07/rtl/cpu07_predictor.sv": "3a7a4a092126e52d1e018ccab28673eba40bbd529eaab2509520f36c5392d2c2",
+    "cores/cpu07/verification/backlog2/cpu07_backlog2_unit_tb.sv": "ac0d3ad9ad7597876af33dd734822e8786a5d53dce3be0349873a2b555536766",
+    "cores/cpu07/verification/backlog5/metrics/README.md": "e1514469b1852ccd5eb6d9952866c2955e5a481217599fd204729d31adac7113",
+    "cores/cpu07/verification/backlog5/metrics/cpu07_backlog5_metrics_tb.sv": "142003810c87a057626baffe5e72249575ab4867bdcca56707e088490af9c530",
+    "tools/cpu04-07-backlog.py": "2bcebdf737915bd41a020cf814a28fba8ca5aa51a41a2f29d69a6f0d95828709",
+    "tools/cpu04-07-backlog2.py": "86630aee6bade4bd8a48dec244048c00cbd6d7888d03b024b4fb51069137d2aa",
+    "tools/cpu07-10-backlog4-support.py": "d838f5dff8999dc27820a59927b6354124c3b90d1927b4db992ff224d8ddd604",
+    "tools/cpu07-backlog5-metrics.py": "3820b51117a79f31bd4c933bf3c837359e6411ec154f20aca73d60b92336bd19"
+  },
+  "sources": [
+    "cores/cpu07/rtl/cpu07_pkg.sv",
+    "cores/cpu07/rtl/cpu07_pairing.sv",
+    "cores/cpu07/rtl/cpu07_predictor.sv",
+    "cores/cpu07/verification/backlog5/metrics/cpu07_backlog5_metrics_tb.sv"
+  ],
+  "tool_sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+  "tool_version": "Verilator 5.054 2026-11-01 rev v5.054",
+  "top": "cpu07_backlog5_metrics_tb",
+  "verilator": "/workspace/scratch/c502e46d8cb3/cpu/.tools/python/verilator/bin/verilator"
+}

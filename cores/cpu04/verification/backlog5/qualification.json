@@ -1,0 +1,273 @@
+{
+  "baseline_commit": "6b68a6361edf2c9122401f149e591aa8a2ee30f5",
+  "cells": {
+    "formal/boundary/cover-data-admitted": 1,
+    "formal/boundary/cover-data-denied": 1,
+    "formal/boundary/cover-data-line-refill": 1,
+    "formal/boundary/cover-instruction-admitted": 1,
+    "formal/boundary/cover-instruction-denied": 1,
+    "formal/boundary/cover-instruction-line-refill": 1,
+    "formal/boundary/negative-bad-admission": 1,
+    "formal/boundary/prove-permission-admission": 1,
+    "formal/boundary/repaired-permission-admission": 1,
+    "formal/csr/cover-external-interrupt": 1,
+    "formal/csr/cover-illegal-write": 1,
+    "formal/csr/cover-interrupt-trap-state": 1,
+    "formal/csr/cover-locked-config-write": 1,
+    "formal/csr/cover-locked-tor-predecessor": 1,
+    "formal/csr/cover-machine-trap": 1,
+    "formal/csr/cover-reset-exit": 1,
+    "formal/csr/cover-return-to-machine": 1,
+    "formal/csr/cover-return-to-user": 1,
+    "formal/csr/cover-software-interrupt": 1,
+    "formal/csr/cover-timer-interrupt": 1,
+    "formal/csr/cover-user-trap": 1,
+    "formal/csr/negative-bad-lock": 1,
+    "formal/csr/prove-locks-traps-irqs": 1,
+    "formal/csr/repaired-locks-traps-irqs": 1,
+    "formal/fabric/cover-data-after-two": 1,
+    "formal/fabric/cover-data-master": 1,
+    "formal/fabric/cover-dma-after-two": 1,
+    "formal/fabric/cover-dma-denied": 1,
+    "formal/fabric/cover-dma-shared": 1,
+    "formal/fabric/cover-held-memory-request": 1,
+    "formal/fabric/cover-held-mmio-request": 1,
+    "formal/fabric/cover-instruction-after-two": 1,
+    "formal/fabric/cover-instruction-master": 1,
+    "formal/fabric/cover-request-fairness-premise": 1,
+    "formal/fabric/cover-reset-exit": 1,
+    "formal/fabric/cover-response-fairness-premise": 1,
+    "formal/fabric/negative-bad-firewall": 1,
+    "formal/fabric/prove-ownership-arbitration": 1,
+    "formal/fabric/prove-progress": 1,
+    "formal/fabric/repaired-ownership-arbitration": 1,
+    "formal/pmp/cover-address-wrap-denied": 1,
+    "formal/pmp/cover-first-entry-wins": 1,
+    "formal/pmp/cover-last-entry-match": 1,
+    "formal/pmp/cover-locked-machine-denied": 1,
+    "formal/pmp/cover-na4": 1,
+    "formal/pmp/cover-napot": 1,
+    "formal/pmp/cover-partial-match-denied": 1,
+    "formal/pmp/cover-tor": 1,
+    "formal/pmp/cover-unmatched-machine-allowed": 1,
+    "formal/pmp/cover-unmatched-user-denied": 1,
+    "formal/pmp/cover-zero-size-denied": 1,
+    "formal/pmp/negative-bad-lock": 1,
+    "formal/pmp/prove-interval-equivalence": 1,
+    "formal/pmp/repaired-interval-equivalence": 1,
+    "prerequisite/CPU04-G001": 1,
+    "prerequisite/CPU04-G002": 23,
+    "prerequisite/CPU04-G003": 3,
+    "prerequisite/CPU04-G004": 12,
+    "prerequisite/CPU04-G005": 145,
+    "prerequisite/CPU04-G006": 4,
+    "prerequisite/CPU04-V001": 2880,
+    "prerequisite/CPU04-V002": 192,
+    "prerequisite/CPU04-V003": 34,
+    "prerequisite/CPU04-V004": 2976,
+    "prerequisite/CPU04-V005": 3024,
+    "prerequisite/CPU04-V006": 448,
+    "prerequisite/CPU04-V007": 270,
+    "prerequisite/CPU04-V008": 544,
+    "prerequisite/CPU04-V009": 208,
+    "prerequisite/CPU04-V010": 388,
+    "prerequisite/CPU04-V011": 72,
+    "prerequisite/CPU04-V012": 128
+  },
+  "closure_ids": [
+    "CPU04-G007",
+    "CPU04-G008"
+  ],
+  "cpu": 4,
+  "defined": 72,
+  "original_contracts": {
+    "CPU04-G007": {
+      "id": "CPU04-G007",
+      "required_interactions": [
+        "## Recovery and closure\n\nSchedule interrupts independently of memory response timing and instruction retirement. Cross protection faults with cache hits and misses, and with M-mode versus U-mode execution. Program PMP through real CSR accesses rather than backdoor pokes for end-to-end tests; use backdoor initialization only in explicitly isolated unit tests.\n\nFormal targets include no forbidden CPU access leaving the protection boundary, monotonic lock behavior until reset, precise trap-state transitions, and stable bus requests under backpressure. Progress properties assume fair slave responses and an explicit interrupt service policy. Exercise antecedents and include reset-exit covers.\n\nGraduate after inherited regressions, mandatory access/interrupt/device bins, and a supervisor demonstration of protected user execution and deliberate faults. Demonstrate checker rejection of a denied store that was accidentally issued and a duplicated MMIO access. Follow [assessment](../../docs/assessment.md), with policy/parameter/version evidence and [source provenance](../../docs/sources.md). A serial-console demo alone does not close privilege, protection, or DMA verification."
+      ],
+      "title": "Stage-specific graduation and adversarial obligations"
+    },
+    "CPU04-G008": {
+      "id": "CPU04-G008",
+      "required_interactions": [
+        "Formal targets include no forbidden CPU access leaving the protection boundary, monotonic lock behavior until reset, precise trap-state transitions, and stable bus requests under backpressure. Progress properties assume fair slave responses and an explicit interrupt service policy. Exercise antecedents and include reset-exit covers."
+      ],
+      "title": "Reduced formal safety, nonvacuity and progress qualification"
+    }
+  },
+  "prerequisites": {
+    "CPU04-G001": {
+      "contract_fingerprint": "55b813aa2e4393e9bfae1d7ce9c758b4fb82e53dc7fa711e27c7c8fdeff53bb9",
+      "documentary": true,
+      "evidence": [
+        "cores/cpu04/verification/contract.md"
+      ],
+      "measured_cells": 0
+    },
+    "CPU04-G002": {
+      "contract_fingerprint": "36e15886ef7537869a41565d925346b52626ef272193ac903d03f1b843cdc82d",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog4/qualification.json"
+      ],
+      "measured_cells": 23
+    },
+    "CPU04-G003": {
+      "contract_fingerprint": "b74002ba795f6ad8c62c69010f92aede32e8ef7818dfd79d1804aa27a49d9846",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog/integration/results.json"
+      ],
+      "measured_cells": 3
+    },
+    "CPU04-G004": {
+      "contract_fingerprint": "b61d5b66675faf657a1c791b932c444785c02e9a3f97170e33865146387f4521",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog4/qualification.json"
+      ],
+      "measured_cells": 12
+    },
+    "CPU04-G005": {
+      "contract_fingerprint": "f15268299e553878e4f82f6d6ccb5a6e87ba99284d664891188aedbf503bca33",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog3/results.json"
+      ],
+      "measured_cells": 145
+    },
+    "CPU04-G006": {
+      "contract_fingerprint": "bf9fa4b39c3cea2b0fa3f84f66018c7a36ed97c11a21039a038d2e7ee379ef71",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog3/results.json"
+      ],
+      "measured_cells": 4
+    },
+    "CPU04-V001": {
+      "contract_fingerprint": "dd846eb5eff971ee5d11d063b94e37a54cfea92a2ceab41f656f0ff8c6e53105",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog/integration/results.json",
+        "cores/cpu04/verification/backlog2/README.md",
+        "cores/cpu04/verification/backlog2/results.json"
+      ],
+      "measured_cells": 2880
+    },
+    "CPU04-V002": {
+      "contract_fingerprint": "ed7605b6f591c2805bdfea861e3da166f8ed00c20c69ffee5c8fecdf3427dbe2",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog3/results.json"
+      ],
+      "measured_cells": 192
+    },
+    "CPU04-V003": {
+      "contract_fingerprint": "b0951e859b755abf9c1a0741c2bb48f680a68339caeec0fda01a4c018d4c3373",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog/integration/results.json",
+        "cores/cpu04/verification/backlog2/README.md",
+        "cores/cpu04/verification/backlog2/results.json"
+      ],
+      "measured_cells": 34
+    },
+    "CPU04-V004": {
+      "contract_fingerprint": "3b383981c102e4f0a4d7eab53e6a933f1fe2c4b1b0971fd7d23d1bb1bf506b00",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog/integration/results.json",
+        "cores/cpu04/verification/backlog/results.json"
+      ],
+      "measured_cells": 2976
+    },
+    "CPU04-V005": {
+      "contract_fingerprint": "562910f508f070217ac782521c8a7c71a014166ed3c82a4508ef752bf5368d8f",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog/integration/results.json",
+        "cores/cpu04/verification/backlog/results.json"
+      ],
+      "measured_cells": 3024
+    },
+    "CPU04-V006": {
+      "contract_fingerprint": "34574dc343afa10da3a8ece602d90b0b91a890497b5ecbc170573e6ec24a7a1f",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog/integration/results.json",
+        "cores/cpu04/verification/backlog2/README.md",
+        "cores/cpu04/verification/backlog2/results.json"
+      ],
+      "measured_cells": 448
+    },
+    "CPU04-V007": {
+      "contract_fingerprint": "a44ae6626e43c20b11359d2ce4826102d561700a15d943f56444a6512509f3f0",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog2/README.md",
+        "cores/cpu04/verification/backlog2/results.json"
+      ],
+      "measured_cells": 270
+    },
+    "CPU04-V008": {
+      "contract_fingerprint": "b00a6232836340713c1ffd78b9e66c850125146496966157e23edde8b8b7b5b5",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog3/results.json"
+      ],
+      "measured_cells": 544
+    },
+    "CPU04-V009": {
+      "contract_fingerprint": "daef864a9aacbac80d9240d0ce0477d7ef277656bd0107412f3588f26e54f417",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog3/results.json"
+      ],
+      "measured_cells": 208
+    },
+    "CPU04-V010": {
+      "contract_fingerprint": "975de9ddd2e63cd2d3f46ba3f15ae389bcedf5c31032748450a0e81202fd4eb9",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog3/results.json"
+      ],
+      "measured_cells": 388
+    },
+    "CPU04-V011": {
+      "contract_fingerprint": "27230f347ff3d7a148e7eee0326ccd5e69997d2a1906f1f98c10ce587fee066f",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog3/results.json"
+      ],
+      "measured_cells": 72
+    },
+    "CPU04-V012": {
+      "contract_fingerprint": "187f2a550b857c0313f468c0ed5004a2c7ec2dfc7f128b4c2f11f795969ccbbb",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu04/verification/backlog3/results.json"
+      ],
+      "measured_cells": 128
+    }
+  },
+  "schema_version": 1,
+  "scope": "Original RTL-stage adversarial/graduation obligations with all twelve original mandatory scenarios, inherited regressions, independent checking, reset/fault matrices, checker negatives, failure/repair and mechanism/resource evidence retained. Reduced formal safety/nonvacuity/progress is separately identified. Physical implementation/timing signoff is outside the user-authorized RTL verification task and is not claimed.",
+  "source_hashes": {
+    "cores/cpu04/verification.md": "056fdf2bf533a94e39b914a5fa1a6948966927fa71d02790fe9c9a82861f202b",
+    "cores/cpu04/verification/backlog/integration/results.json": "2333edc6b1c5cdbcea5d05f658f672c5464155b8de249ac7c9cb501c64b6d24b",
+    "cores/cpu04/verification/backlog/results.json": "fce638d2828a85dd311d2c720f846c4f2d78dcaa1de7e0a28394290a6a416f7b",
+    "cores/cpu04/verification/backlog2/README.md": "b4d057467c0a9b7e6573788433bc0d62b05d5a9f1e314da2be514111cafbacdc",
+    "cores/cpu04/verification/backlog2/results.json": "5f036d82202ce6f5b4a6ee429d1b8a42703f1287670b67bf95a4151a4059ef4f",
+    "cores/cpu04/verification/backlog3/results.json": "9f3e7b2634be0957b71018af79a7ed45421af81c3654de11c558e10cfc2e9b05",
+    "cores/cpu04/verification/backlog4/qualification.json": "c49659c267d9f9c19932fe670a3e0204b5a697ce77af50abd2d1a3d46f010ffe",
+    "cores/cpu04/verification/backlog5/formal-results.json": "378ef962312657a43e85615b9d0e00cb9108ff3b9dc42b9137590f2b8a0a0fbd",
+    "cores/cpu04/verification/contract.md": "fc9e44b4ff5a23f9399c2592ef0ebd7cb9eb191e48d53571c9048b52599453db",
+    "docs/assessment.md": "15866f38704a05421f1721a6c948ced36d7d0c6ef341b1cc9910357868e8a583",
+    "tools/coverage-audit.py": "ef8248499105d57a493cb8b9d8a9ffbd9e05c27ac6bad75c5985f92051565b91",
+    "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16",
+    "tools/cpu01-04-backlog5.py": "1f27ab94007f7dde7135c8f0f468e865c62bcc5f443638b80ed27e0f7f09fde4"
+  },
+  "status": "pass",
+  "unhit": []
+}

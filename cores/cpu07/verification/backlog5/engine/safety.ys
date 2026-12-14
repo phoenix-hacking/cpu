@@ -1,0 +1,3 @@
+read_slang --top cpu07_backlog5_engine --blackboxed-module cpu05_fp_execute --blackboxed-module cpu05_mmu --blackboxed-module cpu05_csr --blackboxed-module cpu05_pmp cores/cpu07/rtl/cpu05_pkg.sv cores/cpu07/rtl/cpu05_fp_pkg.sv cores/cpu07/rtl/cpu05_fp_execute.sv cores/cpu07/rtl/rv64c_decode.sv cores/cpu07/rtl/rv64_execute.sv cores/cpu07/rtl/cpu05_csr.sv cores/cpu07/rtl/cpu05_mmu.sv cores/cpu07/rtl/cpu05_pmp.sv cores/cpu07/rtl/cpu05_engine.sv cores/cpu07/rtl/cpu07_pkg.sv cores/cpu07/rtl/cpu07_pairing.sv cores/cpu07/verification/backlog5/engine/formal.sv;
+cutpoint -blackbox; opt; memory_map; opt; wreduce; opt; async2sync; dffunmap; opt_clean;
+write_smt2 -wires build/cpu07/backlog5/qualified-engine/safety.smt2;

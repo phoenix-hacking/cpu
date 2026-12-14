@@ -1,0 +1,236 @@
+{
+  "baseline_commit": "6b68a6361edf2c9122401f149e591aa8a2ee30f5",
+  "cells": {
+    "formal/cache/cover-cache-hit": 1,
+    "formal/cache/cover-cache-miss": 1,
+    "formal/cache/cover-complete-install": 1,
+    "formal/cache/cover-dirty-writeback": 1,
+    "formal/cache/cover-dirty-writeback-error": 1,
+    "formal/cache/cover-held-response": 1,
+    "formal/cache/cover-maintenance-response": 1,
+    "formal/cache/cover-maintenance-scan": 1,
+    "formal/cache/cover-partial-byte-hit": 1,
+    "formal/cache/cover-refill-error": 1,
+    "formal/cache/cover-request-fairness-premise": 1,
+    "formal/cache/cover-reset-exit": 1,
+    "formal/cache/cover-response-fairness-premise": 1,
+    "formal/cache/cover-second-line-maintenance": 1,
+    "formal/cache/cover-uncached-owner": 1,
+    "formal/cache/negative-bad-install": 1,
+    "formal/cache/negative-bad-mask": 1,
+    "formal/cache/prove-bus-ownership": 1,
+    "formal/cache/prove-byte-conservation": 1,
+    "formal/cache/prove-dirty-victim": 1,
+    "formal/cache/prove-progress": 1,
+    "formal/cache/prove-refill-completeness": 1,
+    "formal/cache/prove-tags-owner": 1,
+    "formal/cache/repaired-byte-conservation": 1,
+    "prerequisite/CPU03-G001": 1,
+    "prerequisite/CPU03-G002": 25,
+    "prerequisite/CPU03-G003": 2,
+    "prerequisite/CPU03-G004": 12,
+    "prerequisite/CPU03-G005": 4,
+    "prerequisite/CPU03-G006": 2,
+    "prerequisite/CPU03-V001": 30,
+    "prerequisite/CPU03-V002": 16,
+    "prerequisite/CPU03-V003": 1280,
+    "prerequisite/CPU03-V004": 10256,
+    "prerequisite/CPU03-V005": 66,
+    "prerequisite/CPU03-V006": 12,
+    "prerequisite/CPU03-V007": 270,
+    "prerequisite/CPU03-V008": 140,
+    "prerequisite/CPU03-V009": 48,
+    "prerequisite/CPU03-V010": 18,
+    "prerequisite/CPU03-V011": 16,
+    "prerequisite/CPU03-V012": 152
+  },
+  "closure_ids": [
+    "CPU03-G007",
+    "CPU03-G008"
+  ],
+  "cpu": 3,
+  "defined": 42,
+  "original_contracts": {
+    "CPU03-G007": {
+      "id": "CPU03-G007",
+      "required_interactions": [
+        "## Adversarial campaign and proof targets\n\nThe executable baseline uses direct-mapped 16-byte lines, with the unit suite reducing the line count to force conflicts. Small associative caches remain a further implementation exercise. Do not test caches only with a working set that fits. Independently randomize refill-beat timing and writeback acceptance, while respecting the declared bus protocol. Cross compressed boundary assembly with cache misses and redirects; cross iterative M completion with memory stalls and reset.\n\nProve tag validity, refill completeness, dirty-victim preservation, and byte-mask conservation on reduced line/way configurations. If the implementation does not support burst interleaving, constrain that explicitly rather than presenting unsupported interleaving as a DUT failure. Fairness assumptions belong in proof evidence.\n\nGraduation requires inherited architectural suites, all implemented M/C forms, cache/error/fence mandatory bins, and controlled checker-negative failures for a bad compressed length and stale refill installation. Record functional/code/assertion coverage separately and follow [assessment](../../docs/assessment.md). Performance measurements must use the same memory contents and latency contract. The lesson's official ISA links and [sources](../../docs/sources.md) define scope; these tests are not a claim of third-party compliance certification."
+      ],
+      "title": "Stage-specific graduation and adversarial obligations"
+    },
+    "CPU03-G008": {
+      "id": "CPU03-G008",
+      "required_interactions": [
+        "## Adversarial campaign and proof targets",
+        "Prove tag validity, refill completeness, dirty-victim preservation, and byte-mask conservation on reduced line/way configurations. If the implementation does not support burst interleaving, constrain that explicitly rather than presenting unsupported interleaving as a DUT failure. Fairness assumptions belong in proof evidence."
+      ],
+      "title": "Reduced formal safety, nonvacuity and progress qualification"
+    }
+  },
+  "prerequisites": {
+    "CPU03-G001": {
+      "contract_fingerprint": "d875efb548e3de36822a7f7a955e52210c915f57b4278e341403d9d55dbb63b9",
+      "documentary": true,
+      "evidence": [
+        "cores/cpu03/verification/contract.md"
+      ],
+      "measured_cells": 0
+    },
+    "CPU03-G002": {
+      "contract_fingerprint": "586d4c5e2c8f92d74952e9f4fb2d98491149d5f029bca0392305147729e1b2af",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog4/qualification.json"
+      ],
+      "measured_cells": 25
+    },
+    "CPU03-G003": {
+      "contract_fingerprint": "9a184ead081a3d7a144b5215b525499bac6bb13818997d2eb4c1483197c95536",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog4/qualification.json"
+      ],
+      "measured_cells": 2
+    },
+    "CPU03-G004": {
+      "contract_fingerprint": "dd1239644b410349ca139c1b53e9be7108ce5ab267de64bb482b2f4e8840bdc4",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog3/mandatory/README.md",
+        "cores/cpu03/verification/backlog3/mandatory/results.json"
+      ],
+      "measured_cells": 12
+    },
+    "CPU03-G005": {
+      "contract_fingerprint": "2415fcd36190c22b8a7e65b18f78a033905ecb307d52cfe3c0527c81d05d0633",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog2/results.json"
+      ],
+      "measured_cells": 4
+    },
+    "CPU03-G006": {
+      "contract_fingerprint": "407d56b43d95bfd910547fd48d378712d20c9240a449674ab5d344a641ab99ff",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog2/results.json"
+      ],
+      "measured_cells": 2
+    },
+    "CPU03-V001": {
+      "contract_fingerprint": "8a36343154d79f641a993f72dbd3f299fd43428697aa4d640fb3dfa10e940945",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog/results.json"
+      ],
+      "measured_cells": 30
+    },
+    "CPU03-V002": {
+      "contract_fingerprint": "801083e04e7e7e6d41d93be91141bd4e97c44eb775bfdbea13f76a5713409c04",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog/results.json"
+      ],
+      "measured_cells": 16
+    },
+    "CPU03-V003": {
+      "contract_fingerprint": "16020b51c40cffacd9a3665f9e7ac87b3aaf0354af057171d55a214d358c7c9a",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog/results.json"
+      ],
+      "measured_cells": 1280
+    },
+    "CPU03-V004": {
+      "contract_fingerprint": "32e77909ff94adc2a3fb8482f6ad4a2d2acc07bad4eec26c07c1a6f26ea69821",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog2/results.json"
+      ],
+      "measured_cells": 10256
+    },
+    "CPU03-V005": {
+      "contract_fingerprint": "ed5893689353b6cd48078931d76ae34d0bdd7be7fb3d8bb292a0b148759723a5",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog2/results.json"
+      ],
+      "measured_cells": 66
+    },
+    "CPU03-V006": {
+      "contract_fingerprint": "fa0e2ffc30a4d6c0caa6301f1bc9494da634335dd90e62ef6ffd63de004e2bb8",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog2/results.json"
+      ],
+      "measured_cells": 12
+    },
+    "CPU03-V007": {
+      "contract_fingerprint": "4b8bf58693cf73b1f486a000cbe07eadd6817aa04a2376d21cd9431b6d50825b",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog2/results.json"
+      ],
+      "measured_cells": 270
+    },
+    "CPU03-V008": {
+      "contract_fingerprint": "180658b069b16201edd145d3a96cc606efa164d30f3630898f2f078f1d56815b",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog2/results.json"
+      ],
+      "measured_cells": 140
+    },
+    "CPU03-V009": {
+      "contract_fingerprint": "19821403f271ac2f80378216575e4ea50080473bdf7f6090872e02d58af10860",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog2/results.json"
+      ],
+      "measured_cells": 48
+    },
+    "CPU03-V010": {
+      "contract_fingerprint": "15a9669e03be8732531793032072539a75813cada8aa92b466ddbae88b411bef",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog3/results.json"
+      ],
+      "measured_cells": 18
+    },
+    "CPU03-V011": {
+      "contract_fingerprint": "92f6249a340cde94eb28c77a365df25f2aa4c02463cd5191d9190a2e51584d59",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog2/results.json"
+      ],
+      "measured_cells": 16
+    },
+    "CPU03-V012": {
+      "contract_fingerprint": "1a6d0c5196944f69b386a573a9cc50f4cd657b0a1487e37e7ec37f01824e0c80",
+      "documentary": false,
+      "evidence": [
+        "cores/cpu03/verification/backlog2/results.json"
+      ],
+      "measured_cells": 152
+    }
+  },
+  "schema_version": 1,
+  "scope": "Original RTL-stage adversarial/graduation obligations with all twelve original mandatory scenarios, inherited regressions, independent checking, reset/fault matrices, checker negatives, failure/repair and mechanism/resource evidence retained. Reduced formal safety/nonvacuity/progress is separately identified. Physical implementation/timing signoff is outside the user-authorized RTL verification task and is not claimed.",
+  "source_hashes": {
+    "cores/cpu03/verification.md": "23a959cddd3359d9a384bc431b87c13f6733c5c7d3fab07dbe8578be38c3e100",
+    "cores/cpu03/verification/backlog/results.json": "308afc0ca4cd630bf02a34f7d8230e94993636613fcc59553b59e0ed90442def",
+    "cores/cpu03/verification/backlog2/results.json": "301f34f644917da5f75f539afe2395b644b5f885e6d436e3b8f4ccdce56b9ca3",
+    "cores/cpu03/verification/backlog3/mandatory/README.md": "fea6365591150f66b7601d98a65c50c0fa157f8a8d37cc5747d3492a3dd2ccbb",
+    "cores/cpu03/verification/backlog3/mandatory/results.json": "f88df1dbd6790edbb39eb045239df813375bc1695367083fd5c8907d8824541a",
+    "cores/cpu03/verification/backlog3/results.json": "e2503897cfca38820ed9e2eee78b9fe8886faf5ea7d161605f2f4fa324fcd6c6",
+    "cores/cpu03/verification/backlog4/qualification.json": "86c7dd329acaf47787166536a2ae0a6a62adef80c1195954806d2d0df24f6b63",
+    "cores/cpu03/verification/backlog5/formal-results.json": "01afe71301ee95f1ed57d3a12849ccd94147e98e7cb573c2c237bc3f40ac75f9",
+    "cores/cpu03/verification/contract.md": "0f47db4061fe123f418a5f71ce613f77167bbcd06bc15729cac8a37d52a7e126",
+    "docs/assessment.md": "15866f38704a05421f1721a6c948ced36d7d0c6ef341b1cc9910357868e8a583",
+    "tools/coverage-audit.py": "ef8248499105d57a493cb8b9d8a9ffbd9e05c27ac6bad75c5985f92051565b91",
+    "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16",
+    "tools/cpu01-04-backlog5.py": "1f27ab94007f7dde7135c8f0f468e865c62bcc5f443638b80ed27e0f7f09fde4"
+  },
+  "status": "pass",
+  "unhit": []
+}

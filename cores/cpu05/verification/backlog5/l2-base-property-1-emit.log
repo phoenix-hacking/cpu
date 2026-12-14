@@ -1,0 +1,1551 @@
+FORMAL_TOOL Yosys 0.71+40 (git sha1 83320dc12, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1) [github.com/YosysHQ/yosys at mmicko/fix_ci]
+FRONTEND read_slang -D SYNTHESIS --top cpu05_l2 -G LINES=2 cores/cpu05/rtl/cpu05_pkg.sv cores/cpu05/verification/backlog5/l2-base-property-1.smt.sv
+
+-- Running command `read_slang -D SYNTHESIS --top cpu05_l2 -G LINES=2 cores/cpu05/rtl/cpu05_pkg.sv cores/cpu05/verification/backlog5/l2-base-property-1.smt.sv' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    cpu05_l2
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\cpu05_l2.$766'.
+Found and cleaned up 1 empty switch in `\cpu05_l2.$762'.
+Found and cleaned up 1 empty switch in `\cpu05_l2.$758'.
+Found and cleaned up 1 empty switch in `\cpu05_l2.$754'.
+Found and cleaned up 1 empty switch in `\cpu05_l2.$750'.
+Found and cleaned up 1 empty switch in `\cpu05_l2.$746'.
+Found and cleaned up 1 empty switch in `\cpu05_l2.$742'.
+Found and cleaned up 1 empty switch in `\cpu05_l2.$738'.
+Found and cleaned up 1 empty switch in `\cpu05_l2.$734'.
+Found and cleaned up 1 empty switch in `\cpu05_l2.$730'.
+Found and cleaned up 1 empty switch in `\cpu05_l2.$726'.
+Found and cleaned up 1 empty switch in `\cpu05_l2.$445'.
+Found and cleaned up 1 empty switch in `\cpu05_l2.$400'.
+Found and cleaned up 2 empty switches in `\cpu05_l2.$72'.
+Found and cleaned up 1 empty switch in `\cpu05_l2.$0'.
+Cleaned up 16 empty switches.
+<suppressed ~76 debug messages>
+
+1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 32 switch rules as full_case in process $445 in module cpu05_l2.
+Marked 19 switch rules as full_case in process $400 in module cpu05_l2.
+Marked 53 switch rules as full_case in process $72 in module cpu05_l2.
+Marked 14 switch rules as full_case in process $0 in module cpu05_l2.
+Removed a total of 0 dead cases.
+
+1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 73 redundant assignments.
+Promoted 11 assignments to connections.
+
+1.4. Executing PROC_INIT pass (extract init attributes).
+
+1.5. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~179 debug messages>
+
+1.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cpu05_l2.$766'.
+Creating decoders for process `\cpu05_l2.$762'.
+Creating decoders for process `\cpu05_l2.$758'.
+Creating decoders for process `\cpu05_l2.$754'.
+Creating decoders for process `\cpu05_l2.$750'.
+Creating decoders for process `\cpu05_l2.$746'.
+Creating decoders for process `\cpu05_l2.$742'.
+Creating decoders for process `\cpu05_l2.$738'.
+Creating decoders for process `\cpu05_l2.$734'.
+Creating decoders for process `\cpu05_l2.$730'.
+Creating decoders for process `\cpu05_l2.$726'.
+Creating decoders for process `\cpu05_l2.$722'.
+     1/1: $724
+Creating decoders for process `\cpu05_l2.$717'.
+     1/1: $720
+Creating decoders for process `\cpu05_l2.$445'.
+     1/42: $proof_bad[4]$643
+     2/42: $proof_bad[4]$644
+     3/42: $proof_bad[3]$622
+     4/42: $proof_bad[3]$611
+     5/42: $proof_bad[3]$606
+     6/42: $proof_bad[3]$590
+     7/42: $proof_bad[2]$584
+     8/42: $proof_bad[2]$585
+     9/42: $proof_bad[2]$574
+    10/42: $proof_bad[2]$568
+    11/42: $proof_bad[3]$551
+    12/42: $proof_bad[2]$539
+    13/42: $proof_bad[3:2]$607
+    14/42: $proof_bad[1]$530
+    15/42: $proof_bad[1]$519
+    16/42: $proof_bad[4:1]$645
+    17/42: $proof_bad[4]$504
+    18/42: $proof_bad[4]$505
+    19/42: $proof_bad[0]$489
+    20/42: $proof_bad[0]$487
+    21/42: $proof_bad[0]$482
+    22/42: $proof_bad[0]$475
+    23/42: $proof_bad[0]$470
+    24/42: $proof_bad[0]$466
+    25/42: $proof_bad[0]$459
+    26/42: $client_age$452
+    27/42: $client_age$454
+    28/42: $client_owner$453
+    29/42: $client_age$457
+    30/42: $client_owner$455
+    31/42: $client_id$456
+    32/42: $consumer_wait$710
+    33/42: $response_wait$709
+    34/42: $request_wait$708
+    35/42: $client_age$707
+    36/42: $client_id$706
+    37/42: $client_owner$705
+    38/42: $proof_witness$704 [31:11]
+    39/42: $proof_bad$703
+    40/42: $proof_witness$704 [10:0]
+    41/42: $663
+    42/42: $660
+Creating decoders for process `\cpu05_l2.$400'.
+     1/16: $formal_expected[63:56]$442
+     2/16: $formal_expected[55:48]$441
+     3/16: $formal_expected[47:40]$440
+     4/16: $formal_expected[39:32]$439
+     5/16: $formal_expected[31:24]$438
+     6/16: $formal_expected[23:16]$437
+     7/16: $formal_expected[15:8]$436
+     8/16: $formal_expected[7:0]$435
+     9/16: $formal_expected$443
+    10/16: $formal_expected$434
+    11/16: $formal_expected$433 [63:32]
+    12/16: $formal_expected$433 [31:0]
+    13/16: $formal_atomic$430 [63:32]
+    14/16: $formal_atomic$429
+    15/16: $formal_atomic[31:0]$416
+    16/16: $formal_atomic$430 [31:0]
+Creating decoders for process `\cpu05_l2.$72'.
+     1/208: $flushing_q$355
+     2/208: $flush_index_q$354
+     3/208: $state_q$353
+     4/208: $flush_done_o$352
+     5/208: $state_q$357
+     6/208: $next_id_q$361
+     7/208: $flushing_q$360
+     8/208: $flush_index_q$359
+     9/208: $mem_req_q$358
+    10/208: $flush_done_o$356
+    11/208: $state_q$334
+    12/208: $rsp_q$371 [81:18]
+    13/208: $state_q$331
+    14/208: $state_q$329
+    15/208: $rsp_q$371 [17]
+    16/208: $rsp_q[81:17]$332
+    17/208: $rsp_q$371 [16]
+    18/208: $reservation_size_q$325
+    19/208: $reservation_addr_q$324
+    20/208: $reservation_valid_q$323
+    21/208: $reservation_valid_q$318
+    22/208: $reservation_valid_q$319
+    23/208: $state_q$281
+    24/208: $next_id_q$285
+    25/208: $refill_q$284
+    26/208: $beat_q$283
+    27/208: $mem_req_q$282
+    28/208: $state_q$288
+    29/208: $state_q$264
+    30/208: $flushing_q$265
+    31/208: $flush_error_o$263
+    32/208: $flush_done_o$262
+    33/208: $next_id_q$295
+    34/208: $refill_q$294
+    35/208: $reservation_valid_q$293
+    36/208: $flushing_q$292
+    37/208: $beat_q$291
+    38/208: $rsp_q[81:16]$290
+    39/208: $mem_req_q$289
+    40/208: $flush_error_o$287
+    41/208: $flush_done_o$286
+    42/208: $next_id_q$305
+    43/208: $refill_q$304
+    44/208: $reservation_valid_q$303
+    45/208: $flushing_q$302
+    46/208: $beat_q$301
+    47/208: $rsp_q[81:16]$300
+    48/208: $mem_req_q$299
+    49/208: $state_q$298
+    50/208: $flush_error_o$297
+    51/208: $flush_done_o$296
+    52/208: $state_q$260
+    53/208: $state_q$223
+    54/208: $state_q$218
+    55/208: $flushing_q$220
+    56/208: $flush_index_q$219
+    57/208: $flush_done_o$217
+    58/208: $next_id_q$228
+    59/208: $flushing_q$227
+    60/208: $beat_q$226
+    61/208: $flush_index_q$225
+    62/208: $mem_req_q$224
+    63/208: $flush_done_o$222
+    64/208: $next_id_q$236
+    65/208: $beat_q$234
+    66/208: $mem_req_q$232
+    67/208: $state_q$231
+    68/208: $flushing_q$235
+    69/208: $flush_index_q$233
+    70/208: $writeback_count_o$230
+    71/208: $flush_done_o$229
+    72/208: $flushing_q$245
+    73/208: $state_q$240
+    74/208: $flush_done_o$237
+    75/208: $state_q$203
+    76/208: $flushing_q$204
+    77/208: $flush_error_o$202
+    78/208: $flush_done_o$201
+    79/208: $next_id_q$247
+    80/208: $reservation_valid_q$246
+    81/208: $beat_q$244
+    82/208: $flush_index_q$243
+    83/208: $rsp_q[81:16]$242
+    84/208: $mem_req_q$241
+    85/208: $writeback_count_o$239
+    86/208: $flush_error_o$238
+    87/208: $next_id_q$258
+    88/208: $reservation_valid_q$257
+    89/208: $flushing_q$256
+    90/208: $beat_q$255
+    91/208: $flush_index_q$254
+    92/208: $rsp_q[81:16]$253
+    93/208: $mem_req_q$252
+    94/208: $state_q$251
+    95/208: $writeback_count_o$250
+    96/208: $flush_error_o$249
+    97/208: $flush_done_o$248
+    98/208: $state_q$199
+    99/208: $reservation_valid_q$327
+   100/208: $rsp_q$371 [15:0]
+   101/208: $mem_req_q$158
+   102/208: $state_q$157
+   103/208: $state_q$162
+   104/208: $next_id_q$166
+   105/208: $beat_q$165
+   106/208: $mem_req_q$164
+   107/208: $victim_q$163
+   108/208: $miss_count_o$161
+   109/208: $hit_count_o$160
+   110/208: $next_id_q$173
+   111/208: $mem_req_q$171
+   112/208: $state_q$169
+   113/208: $beat_q$172
+   114/208: $victim_q$170
+   115/208: $miss_count_o$168
+   116/208: $hit_count_o$167
+   117/208: $state_q$176
+   118/208: $cacheable.cacheable$183
+   119/208: $cacheable.address$182
+   120/208: $next_id_q$181
+   121/208: $reservation_valid_q$180
+   122/208: $beat_q$179
+   123/208: $mem_req_q$178
+   124/208: $victim_q$177
+   125/208: $miss_count_o$175
+   126/208: $hit_count_o$174
+   127/208: $reservation_valid_q$194
+   128/208: $state_q$188
+   129/208: $state_q$127
+   130/208: $flushing_q$128
+   131/208: $flush_error_o$126
+   132/208: $flush_done_o$125
+   133/208: $cacheable.cacheable$197
+   134/208: $cacheable.address$196
+   135/208: $next_id_q$195
+   136/208: $flushing_q$193
+   137/208: $beat_q$192
+   138/208: $rsp_q[81:16]$191
+   139/208: $mem_req_q$190
+   140/208: $victim_q$189
+   141/208: $miss_count_o$187
+   142/208: $hit_count_o$186
+   143/208: $flush_error_o$185
+   144/208: $flush_done_o$184
+   145/208: $state_q$367
+   146/208: $index_q$90
+   147/208: $rsp_q$89
+   148/208: $req_q$88
+   149/208: $state_q$87
+   150/208: $state_q$91
+   151/208: $reservation_valid_q$97
+   152/208: $flushing_q$96
+   153/208: $flush_index_q$95
+   154/208: $index_q$94
+   155/208: $rsp_q$93
+   156/208: $req_q$92
+   157/208: $next_id_q$380
+   158/208: $refill_q$379
+   159/208: $reservation_size_q$378
+   160/208: $reservation_addr_q$377
+   161/208: $reservation_valid_q$376
+   162/208: $flushing_q$375
+   163/208: $beat_q$374
+   164/208: $flush_index_q$373
+   165/208: $index_q$372
+   166/208: $next_id_q$159
+   167/208: $mem_req_q$370
+   168/208: $req_q$369
+   169/208: $victim_q$368
+   170/208: $writeback_count_o$366
+   171/208: $miss_count_o$365
+   172/208: $hit_count_o$364
+   173/208: $flush_error_o$363
+   174/208: $flush_done_o$362
+   175/208: $flush_error_o$83
+   176/208: $flush_done_o$82
+   177/208: $reservation_valid_q$80
+   178/208: $next_id_q$399
+   179/208: $refill_q$398
+   180/208: $reservation_size_q$397
+   181/208: $reservation_addr_q$396
+   182/208: $reservation_valid_q$395
+   183/208: $flushing_q$394
+   184/208: $beat_q$393
+   185/208: $flush_index_q$392
+   186/208: $index_q$391
+   187/208: $rsp_q$390
+   188/208: $mem_req_q$389
+   189/208: $req_q$388
+   190/208: $victim_q$387
+   191/208: $state_q$386
+   192/208: $writeback_count_o$385
+   193/208: $miss_count_o$384
+   194/208: $hit_count_o$383
+   195/208: $flush_error_o$382
+   196/208: $flush_done_o$381
+   197/208: $347
+   198/208: $314
+   199/208: $311
+   200/208: $308
+   201/208: $278
+   202/208: $275
+   203/208: $272
+   204/208: $269
+   205/208: $212
+   206/208: $209
+   207/208: $77
+   208/208: $74
+Creating decoders for process `\cpu05_l2.$0'.
+     1/15: $new_word$34 [63:32]
+     2/15: $new_word$34 [31:0]
+     3/15: $new_word$35
+     4/15: $new_word$36
+     5/15: $$root.cpu05_pkg.byte_merge.v[63:56]$31
+     6/15: $$root.cpu05_pkg.byte_merge.v[55:48]$30
+     7/15: $$root.cpu05_pkg.byte_merge.v[47:40]$29
+     8/15: $$root.cpu05_pkg.byte_merge.v[39:32]$28
+     9/15: $$root.cpu05_pkg.byte_merge.v[31:24]$27
+    10/15: $$root.cpu05_pkg.byte_merge.v[23:16]$26
+    11/15: $$root.cpu05_pkg.byte_merge.v[15:8]$25
+    12/15: $$root.cpu05_pkg.byte_merge.v[7:0]$24
+    13/15: $atomic_v$23
+    14/15: $atomic_b$10
+    15/15: $atomic_a$9
+
+1.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `cpu05_l2.$766'.
+Removing empty process `cpu05_l2.$762'.
+Removing empty process `cpu05_l2.$758'.
+Removing empty process `cpu05_l2.$754'.
+Removing empty process `cpu05_l2.$750'.
+Removing empty process `cpu05_l2.$746'.
+Removing empty process `cpu05_l2.$742'.
+Removing empty process `cpu05_l2.$738'.
+Removing empty process `cpu05_l2.$734'.
+Removing empty process `cpu05_l2.$730'.
+Removing empty process `cpu05_l2.$726'.
+Found and cleaned up 1 empty switch in `\cpu05_l2.$722'.
+Removing empty process `cpu05_l2.$722'.
+Found and cleaned up 1 empty switch in `\cpu05_l2.$717'.
+Removing empty process `cpu05_l2.$717'.
+Found and cleaned up 58 empty switches in `\cpu05_l2.$445'.
+Removing empty process `cpu05_l2.$445'.
+Found and cleaned up 27 empty switches in `\cpu05_l2.$400'.
+Removing empty process `cpu05_l2.$400'.
+Found and cleaned up 67 empty switches in `\cpu05_l2.$72'.
+Removing empty process `cpu05_l2.$72'.
+Found and cleaned up 25 empty switches in `\cpu05_l2.$0'.
+Removing empty process `cpu05_l2.$0'.
+Cleaned up 179 empty switches.
+
+1.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu05_l2.
+<suppressed ~336 debug messages>
+
+-- Running command `prep -top cpu05_l2 -flatten; async2sync; memory_map; opt; dffunmap; opt_clean; write_smt2 -wires cores/cpu05/verification/backlog5/l2-base-property-1.smt2' --
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \cpu05_l2
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \cpu05_l2
+Removed 0 unused modules.
+Module cpu05_l2 directly or indirectly contains formal properties -> setting "keep" attribute.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu05_l2.
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module cpu05_l2...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+
+2.5. Executing FUTURE pass.
+
+2.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu05_l2.
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module cpu05_l2...
+Found and reported 0 problems.
+
+2.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu05_l2..
+Removed 170 unused cells and 1205 unused wires.
+<suppressed ~197 debug messages>
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu05_l2.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu05_l2'.
+Computing hashes of 1438 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 1132 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 1126 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 1125 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+<suppressed ~939 debug messages>
+Removed a total of 313 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu05_l2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$834: \flushing_q -> 1'0
+      Replacing known input bits on port A of cell $procmux$1737: \flushing_q -> 1'0
+      Replacing known input bits on port A of cell $procmux$1357: \flushing_q -> 1'0
+      Replacing known input bits on port A of cell $procmux$1252: \flushing_q -> 1'1
+      Replacing known input bits on port A of cell $procmux$2886: \flushing_q -> 1'0
+      Replacing known input bits on port B of cell $procmux$758: \beat_q -> 1'1
+      Replacing known input bits on port B of cell $procmux$1381: \beat_q -> 1'1
+      Replacing known input bits on port B of cell $procmux$437: \flush_index_q -> 1'1
+      Replacing known input bits on port B of cell $procmux$1279: \flush_index_q -> 1'1
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$2113.
+    dead port 2/2 on $mux $procmux$3348.
+    dead port 2/2 on $mux $procmux$3450.
+    dead port 2/2 on $mux $procmux$2068.
+    dead port 2/2 on $mux $procmux$2065.
+    dead port 2/2 on $mux $procmux$3524.
+    dead port 2/2 on $mux $procmux$2052.
+    dead port 2/2 on $mux $procmux$2049.
+    dead port 2/2 on $mux $procmux$2036.
+    dead port 2/2 on $mux $procmux$2033.
+    dead port 2/2 on $mux $procmux$2020.
+    dead port 2/2 on $mux $procmux$2017.
+    dead port 2/2 on $mux $procmux$3087.
+    dead port 2/2 on $mux $procmux$2004.
+    dead port 2/2 on $mux $procmux$2001.
+    dead port 2/2 on $mux $procmux$3084.
+    dead port 2/2 on $mux $procmux$1988.
+    dead port 2/2 on $mux $procmux$1985.
+    dead port 2/2 on $mux $procmux$3332.
+    dead port 2/2 on $mux $procmux$1972.
+    dead port 2/2 on $mux $procmux$1969.
+    dead port 2/2 on $mux $procmux$1956.
+    dead port 2/2 on $mux $procmux$1953.
+    dead port 2/2 on $mux $procmux$3068.
+    dead port 2/2 on $mux $procmux$3065.
+    dead port 2/2 on $mux $procmux$3329.
+    dead port 2/2 on $mux $procmux$1902.
+    dead port 2/2 on $mux $procmux$1899.
+    dead port 2/2 on $mux $procmux$1897.
+    dead port 2/2 on $mux $procmux$1883.
+    dead port 2/2 on $mux $procmux$1880.
+    dead port 2/2 on $mux $procmux$3049.
+    dead port 2/2 on $mux $procmux$1878.
+    dead port 2/2 on $mux $procmux$1864.
+    dead port 2/2 on $mux $procmux$1861.
+    dead port 2/2 on $mux $procmux$3046.
+    dead port 2/2 on $mux $procmux$1859.
+    dead port 2/2 on $mux $procmux$1845.
+    dead port 2/2 on $mux $procmux$1842.
+    dead port 2/2 on $mux $procmux$1840.
+    dead port 2/2 on $mux $procmux$1826.
+    dead port 2/2 on $mux $procmux$1823.
+    dead port 2/2 on $mux $procmux$1821.
+    dead port 2/2 on $mux $procmux$1807.
+    dead port 2/2 on $mux $procmux$1804.
+    dead port 2/2 on $mux $procmux$3030.
+    dead port 2/2 on $mux $procmux$1802.
+    dead port 2/2 on $mux $procmux$1788.
+    dead port 2/2 on $mux $procmux$1785.
+    dead port 2/2 on $mux $procmux$3027.
+    dead port 2/2 on $mux $procmux$1783.
+    dead port 2/2 on $mux $procmux$1781.
+    dead port 2/2 on $mux $procmux$1746.
+    dead port 2/2 on $mux $procmux$1743.
+    dead port 2/2 on $mux $procmux$1741.
+    dead port 2/2 on $mux $procmux$1739.
+    dead port 2/2 on $mux $procmux$1725.
+    dead port 2/2 on $mux $procmux$1722.
+    dead port 2/2 on $mux $procmux$3011.
+    dead port 2/2 on $mux $procmux$1720.
+    dead port 2/2 on $mux $procmux$1718.
+    dead port 2/2 on $mux $procmux$1704.
+    dead port 2/2 on $mux $procmux$1701.
+    dead port 2/2 on $mux $procmux$3008.
+    dead port 2/2 on $mux $procmux$1699.
+    dead port 2/2 on $mux $procmux$1684.
+    dead port 2/2 on $mux $procmux$1681.
+    dead port 2/2 on $mux $procmux$3313.
+    dead port 2/2 on $mux $procmux$1679.
+    dead port 2/2 on $mux $procmux$1664.
+    dead port 2/2 on $mux $procmux$1661.
+    dead port 2/2 on $mux $procmux$1659.
+    dead port 2/2 on $mux $procmux$1644.
+    dead port 2/2 on $mux $procmux$1641.
+    dead port 2/2 on $mux $procmux$2992.
+    dead port 2/2 on $mux $procmux$1639.
+    dead port 1/2 on $mux $procmux$1637.
+    dead port 2/2 on $mux $procmux$2989.
+    dead port 2/2 on $mux $procmux$1600.
+    dead port 2/2 on $mux $procmux$1597.
+    dead port 2/2 on $mux $procmux$3310.
+    dead port 2/2 on $mux $procmux$1595.
+    dead port 1/2 on $mux $procmux$1593.
+    dead port 2/2 on $mux $procmux$1578.
+    dead port 2/2 on $mux $procmux$1575.
+    dead port 2/2 on $mux $procmux$1573.
+    dead port 1/2 on $mux $procmux$1571.
+    dead port 2/2 on $mux $procmux$1556.
+    dead port 2/2 on $mux $procmux$1553.
+    dead port 2/2 on $mux $procmux$1551.
+    dead port 1/2 on $mux $procmux$1549.
+    dead port 2/2 on $mux $procmux$1534.
+    dead port 2/2 on $mux $procmux$1531.
+    dead port 2/2 on $mux $procmux$3534.
+    dead port 2/2 on $mux $procmux$1529.
+    dead port 1/2 on $mux $procmux$1527.
+    dead port 2/2 on $mux $procmux$1512.
+    dead port 2/2 on $mux $procmux$1509.
+    dead port 2/2 on $mux $procmux$1507.
+    dead port 1/2 on $mux $procmux$1505.
+    dead port 2/2 on $mux $procmux$1490.
+    dead port 2/2 on $mux $procmux$1487.
+    dead port 1/2 on $mux $procmux$3550.
+    dead port 2/2 on $mux $procmux$1485.
+    dead port 1/2 on $mux $procmux$1483.
+    dead port 2/2 on $mux $procmux$1468.
+    dead port 2/2 on $mux $procmux$1465.
+    dead port 2/2 on $mux $procmux$3553.
+    dead port 2/2 on $mux $procmux$1463.
+    dead port 1/2 on $mux $procmux$1461.
+    dead port 2/2 on $mux $procmux$1458.
+    dead port 2/2 on $mux $procmux$1443.
+    dead port 2/2 on $mux $procmux$1440.
+    dead port 1/2 on $mux $procmux$3556.
+    dead port 2/2 on $mux $procmux$1438.
+    dead port 1/2 on $mux $procmux$1436.
+    dead port 2/2 on $mux $procmux$1433.
+    dead port 2/2 on $mux $procmux$1419.
+    dead port 2/2 on $mux $procmux$1416.
+    dead port 1/2 on $mux $procmux$3559.
+    dead port 2/2 on $mux $procmux$1414.
+    dead port 1/2 on $mux $procmux$1412.
+    dead port 2/2 on $mux $procmux$1409.
+    dead port 2/2 on $mux $procmux$1394.
+    dead port 2/2 on $mux $procmux$1391.
+    dead port 2/2 on $mux $procmux$1389.
+    dead port 1/2 on $mux $procmux$1387.
+    dead port 2/2 on $mux $procmux$1384.
+    dead port 2/2 on $mux $procmux$1370.
+    dead port 2/2 on $mux $procmux$1367.
+    dead port 2/2 on $mux $procmux$2935.
+    dead port 2/2 on $mux $procmux$1365.
+    dead port 1/2 on $mux $procmux$1363.
+    dead port 2/2 on $mux $procmux$1360.
+    dead port 2/2 on $mux $procmux$1345.
+    dead port 2/2 on $mux $procmux$1342.
+    dead port 2/2 on $mux $procmux$2932.
+    dead port 2/2 on $mux $procmux$1340.
+    dead port 1/2 on $mux $procmux$1338.
+    dead port 2/2 on $mux $procmux$1335.
+    dead port 2/2 on $mux $procmux$1321.
+    dead port 2/2 on $mux $procmux$1318.
+    dead port 2/2 on $mux $procmux$3294.
+    dead port 2/2 on $mux $procmux$1316.
+    dead port 1/2 on $mux $procmux$1314.
+    dead port 2/2 on $mux $procmux$1311.
+    dead port 2/2 on $mux $procmux$1308.
+    dead port 2/2 on $mux $procmux$1294.
+    dead port 2/2 on $mux $procmux$1291.
+    dead port 2/2 on $mux $procmux$2930.
+    dead port 2/2 on $mux $procmux$1289.
+    dead port 1/2 on $mux $procmux$1287.
+    dead port 2/2 on $mux $procmux$1284.
+    dead port 2/2 on $mux $procmux$1281.
+    dead port 2/2 on $mux $procmux$1267.
+    dead port 2/2 on $mux $procmux$1264.
+    dead port 2/2 on $mux $procmux$1262.
+    dead port 1/2 on $mux $procmux$1260.
+    dead port 2/2 on $mux $procmux$1257.
+    dead port 2/2 on $mux $procmux$1254.
+    dead port 2/2 on $mux $procmux$1240.
+    dead port 2/2 on $mux $procmux$1237.
+    dead port 2/2 on $mux $procmux$3561.
+    dead port 2/2 on $mux $procmux$1235.
+    dead port 1/2 on $mux $procmux$1233.
+    dead port 2/2 on $mux $procmux$1230.
+    dead port 2/2 on $mux $procmux$1227.
+    dead port 2/2 on $mux $procmux$1213.
+    dead port 2/2 on $mux $procmux$1210.
+    dead port 2/2 on $mux $procmux$3564.
+    dead port 2/2 on $mux $procmux$1208.
+    dead port 1/2 on $mux $procmux$1206.
+    dead port 2/2 on $mux $procmux$1203.
+    dead port 2/2 on $mux $procmux$1188.
+    dead port 2/2 on $mux $procmux$1185.
+    dead port 2/2 on $mux $procmux$3291.
+    dead port 2/2 on $mux $procmux$1174.
+    dead port 2/2 on $mux $procmux$1171.
+    dead port 2/2 on $mux $procmux$1146.
+    dead port 2/2 on $mux $procmux$1143.
+    dead port 2/2 on $mux $procmux$2893.
+    dead port 2/2 on $mux $procmux$1132.
+    dead port 2/2 on $mux $procmux$1129.
+    dead port 2/2 on $mux $procmux$2890.
+    dead port 2/2 on $mux $procmux$1118.
+    dead port 2/2 on $mux $procmux$1115.
+    dead port 2/2 on $mux $procmux$1104.
+    dead port 2/2 on $mux $procmux$1101.
+    dead port 2/2 on $mux $procmux$2888.
+    dead port 2/2 on $mux $procmux$1090.
+    dead port 2/2 on $mux $procmux$1087.
+    dead port 2/2 on $mux $procmux$1076.
+    dead port 2/2 on $mux $procmux$1073.
+    dead port 2/2 on $mux $procmux$2872.
+    dead port 2/2 on $mux $procmux$1062.
+    dead port 2/2 on $mux $procmux$1059.
+    dead port 2/2 on $mux $procmux$2869.
+    dead port 2/2 on $mux $procmux$1048.
+    dead port 2/2 on $mux $procmux$1045.
+    dead port 2/2 on $mux $procmux$3274.
+    dead port 2/2 on $mux $procmux$1034.
+    dead port 2/2 on $mux $procmux$1031.
+    dead port 2/2 on $mux $procmux$2867.
+    dead port 2/2 on $mux $procmux$1029.
+    dead port 2/2 on $mux $procmux$1000.
+    dead port 2/2 on $mux $procmux$997.
+    dead port 2/2 on $mux $procmux$2851.
+    dead port 2/2 on $mux $procmux$995.
+    dead port 2/2 on $mux $procmux$983.
+    dead port 2/2 on $mux $procmux$980.
+    dead port 2/2 on $mux $procmux$2848.
+    dead port 2/2 on $mux $procmux$978.
+    dead port 2/2 on $mux $procmux$966.
+    dead port 2/2 on $mux $procmux$963.
+    dead port 2/2 on $mux $procmux$3271.
+    dead port 2/2 on $mux $procmux$961.
+    dead port 2/2 on $mux $procmux$949.
+    dead port 2/2 on $mux $procmux$946.
+    dead port 2/2 on $mux $procmux$944.
+    dead port 2/2 on $mux $procmux$932.
+    dead port 2/2 on $mux $procmux$929.
+    dead port 2/2 on $mux $procmux$2831.
+    dead port 2/2 on $mux $procmux$927.
+    dead port 2/2 on $mux $procmux$915.
+    dead port 2/2 on $mux $procmux$912.
+    dead port 2/2 on $mux $procmux$2828.
+    dead port 2/2 on $mux $procmux$910.
+    dead port 2/2 on $mux $procmux$898.
+    dead port 2/2 on $mux $procmux$895.
+    dead port 2/2 on $mux $procmux$893.
+    dead port 2/2 on $mux $procmux$881.
+    dead port 2/2 on $mux $procmux$878.
+    dead port 2/2 on $mux $procmux$876.
+    dead port 2/2 on $mux $procmux$874.
+    dead port 1/2 on $mux $procmux$3269.
+    dead port 2/2 on $mux $procmux$843.
+    dead port 2/2 on $mux $procmux$840.
+    dead port 2/2 on $mux $procmux$838.
+    dead port 2/2 on $mux $procmux$836.
+    dead port 2/2 on $mux $procmux$824.
+    dead port 2/2 on $mux $procmux$821.
+    dead port 2/2 on $mux $procmux$3578.
+    dead port 2/2 on $mux $procmux$819.
+    dead port 2/2 on $mux $procmux$817.
+    dead port 2/2 on $mux $procmux$805.
+    dead port 2/2 on $mux $procmux$802.
+    dead port 2/2 on $mux $procmux$3253.
+    dead port 2/2 on $mux $procmux$800.
+    dead port 2/2 on $mux $procmux$787.
+    dead port 2/2 on $mux $procmux$784.
+    dead port 2/2 on $mux $procmux$782.
+    dead port 1/2 on $mux $procmux$780.
+    dead port 2/2 on $mux $procmux$768.
+    dead port 2/2 on $mux $procmux$765.
+    dead port 2/2 on $mux $procmux$3596.
+    dead port 2/2 on $mux $procmux$763.
+    dead port 1/2 on $mux $procmux$761.
+    dead port 2/2 on $mux $procmux$749.
+    dead port 2/2 on $mux $procmux$746.
+    dead port 2/2 on $mux $procmux$3250.
+    dead port 2/2 on $mux $procmux$744.
+    dead port 1/2 on $mux $procmux$742.
+    dead port 2/2 on $mux $procmux$730.
+    dead port 2/2 on $mux $procmux$727.
+    dead port 2/2 on $mux $procmux$725.
+    dead port 1/2 on $mux $procmux$723.
+    dead port 2/2 on $mux $procmux$711.
+    dead port 2/2 on $mux $procmux$708.
+    dead port 2/2 on $mux $procmux$3411.
+    dead port 2/2 on $mux $procmux$706.
+    dead port 1/2 on $mux $procmux$704.
+    dead port 2/2 on $mux $procmux$692.
+    dead port 2/2 on $mux $procmux$689.
+    dead port 2/2 on $mux $procmux$3606.
+    dead port 2/2 on $mux $procmux$679.
+    dead port 2/2 on $mux $procmux$676.
+    dead port 2/2 on $mux $procmux$2767.
+    dead port 2/2 on $mux $procmux$674.
+    dead port 2/2 on $mux $procmux$664.
+    dead port 2/2 on $mux $procmux$661.
+    dead port 2/2 on $mux $procmux$2764.
+    dead port 2/2 on $mux $procmux$651.
+    dead port 2/2 on $mux $procmux$648.
+    dead port 1/2 on $mux $procmux$3248.
+    dead port 2/2 on $mux $procmux$638.
+    dead port 2/2 on $mux $procmux$635.
+    dead port 1/2 on $mux $procmux$2762.
+    dead port 2/2 on $mux $procmux$625.
+    dead port 2/2 on $mux $procmux$2745.
+    dead port 2/2 on $mux $procmux$2742.
+    dead port 1/2 on $mux $procmux$2740.
+    dead port 2/2 on $mux $procmux$605.
+    dead port 2/2 on $mux $procmux$602.
+    dead port 2/2 on $mux $procmux$595.
+    dead port 2/2 on $mux $procmux$2723.
+    dead port 2/2 on $mux $procmux$2720.
+    dead port 2/2 on $mux $procmux$3232.
+    dead port 1/2 on $mux $procmux$2718.
+    dead port 2/2 on $mux $procmux$577.
+    dead port 2/2 on $mux $procmux$574.
+    dead port 2/2 on $mux $procmux$2701.
+    dead port 2/2 on $mux $procmux$566.
+    dead port 2/2 on $mux $procmux$563.
+    dead port 2/2 on $mux $procmux$2698.
+    dead port 2/2 on $mux $procmux$556.
+    dead port 2/2 on $mux $procmux$3229.
+    dead port 1/2 on $mux $procmux$2696.
+    dead port 2/2 on $mux $procmux$2680.
+    dead port 2/2 on $mux $procmux$2677.
+    dead port 2/2 on $mux $procmux$3408.
+    dead port 2/2 on $mux $procmux$536.
+    dead port 2/2 on $mux $procmux$533.
+    dead port 1/2 on $mux $procmux$2675.
+    dead port 2/2 on $mux $procmux$527.
+    dead port 2/2 on $mux $procmux$524.
+    dead port 2/2 on $mux $procmux$517.
+    dead port 2/2 on $mux $procmux$514.
+    dead port 1/2 on $mux $procmux$3227.
+    dead port 2/2 on $mux $procmux$508.
+    dead port 2/2 on $mux $procmux$505.
+    dead port 2/2 on $mux $procmux$3498.
+    dead port 2/2 on $mux $procmux$498.
+    dead port 2/2 on $mux $procmux$495.
+    dead port 2/2 on $mux $procmux$488.
+    dead port 2/2 on $mux $procmux$485.
+    dead port 2/2 on $mux $procmux$3211.
+    dead port 2/2 on $mux $procmux$479.
+    dead port 2/2 on $mux $procmux$476.
+    dead port 2/2 on $mux $procmux$3208.
+    dead port 2/2 on $mux $procmux$469.
+    dead port 2/2 on $mux $procmux$466.
+    dead port 1/2 on $mux $procmux$464.
+    dead port 2/2 on $mux $procmux$457.
+    dead port 2/2 on $mux $procmux$454.
+    dead port 1/2 on $mux $procmux$452.
+    dead port 2/2 on $mux $procmux$445.
+    dead port 2/2 on $mux $procmux$442.
+    dead port 1/2 on $mux $procmux$3206.
+    dead port 1/2 on $mux $procmux$440.
+    dead port 2/2 on $mux $procmux$433.
+    dead port 2/2 on $mux $procmux$430.
+    dead port 2/2 on $mux $procmux$3482.
+    dead port 1/2 on $mux $procmux$428.
+    dead port 2/2 on $mux $procmux$416.
+    dead port 1/2 on $mux $procmux$402.
+    dead port 2/2 on $mux $procmux$2615.
+    dead port 2/2 on $mux $procmux$2612.
+    dead port 1/2 on $mux $procmux$2610.
+    dead port 2/2 on $mux $procmux$3190.
+    dead port 2/2 on $mux $procmux$3391.
+    dead port 1/2 on $mux $procmux$388.
+    dead port 2/2 on $mux $procmux$384.
+    dead port 2/2 on $mux $procmux$382.
+    dead port 2/2 on $mux $procmux$375.
+    dead port 2/2 on $mux $procmux$373.
+    dead port 2/2 on $mux $procmux$366.
+    dead port 1/2 on $mux $procmux$354.
+    dead port 1/2 on $mux $procmux$349.
+    dead port 1/2 on $mux $procmux$343.
+    dead port 1/2 on $mux $procmux$337.
+    dead port 1/2 on $mux $procmux$331.
+    dead port 1/2 on $mux $procmux$325.
+    dead port 1/2 on $mux $procmux$319.
+    dead port 1/2 on $mux $procmux$313.
+    dead port 2/2 on $mux $procmux$262.
+    dead port 2/2 on $mux $procmux$256.
+    dead port 2/2 on $mux $procmux$249.
+    dead port 2/2 on $mux $procmux$242.
+    dead port 1/2 on $mux $procmux$239.
+    dead port 2/2 on $mux $procmux$233.
+    dead port 1/2 on $mux $procmux$230.
+    dead port 2/2 on $mux $procmux$223.
+    dead port 1/2 on $mux $procmux$220.
+    dead port 1/2 on $mux $procmux$217.
+    dead port 2/2 on $mux $procmux$212.
+    dead port 2/2 on $mux $procmux$206.
+    dead port 2/2 on $mux $procmux$200.
+    dead port 2/2 on $mux $procmux$194.
+    dead port 2/2 on $mux $procmux$188.
+    dead port 2/2 on $mux $procmux$182.
+    dead port 2/2 on $mux $procmux$176.
+    dead port 2/2 on $mux $procmux$170.
+    dead port 2/2 on $mux $procmux$163.
+    dead port 2/2 on $mux $procmux$160.
+    dead port 2/2 on $mux $procmux$156.
+    dead port 2/2 on $mux $procmux$149.
+    dead port 2/2 on $mux $procmux$146.
+    dead port 2/2 on $mux $procmux$142.
+    dead port 2/2 on $mux $procmux$139.
+    dead port 2/2 on $mux $procmux$134.
+    dead port 2/2 on $mux $procmux$131.
+    dead port 2/2 on $mux $procmux$125.
+    dead port 2/2 on $mux $procmux$122.
+    dead port 2/2 on $mux $procmux$120.
+    dead port 2/2 on $mux $procmux$116.
+    dead port 2/2 on $mux $procmux$113.
+    dead port 2/2 on $mux $procmux$111.
+    dead port 2/2 on $mux $procmux$106.
+    dead port 2/2 on $mux $procmux$103.
+    dead port 2/2 on $mux $procmux$101.
+    dead port 2/2 on $mux $procmux$99.
+    dead port 2/2 on $mux $procmux$94.
+    dead port 2/2 on $mux $procmux$91.
+    dead port 2/2 on $mux $procmux$89.
+    dead port 2/2 on $mux $procmux$87.
+    dead port 2/2 on $mux $procmux$81.
+    dead port 2/2 on $mux $procmux$78.
+    dead port 2/2 on $mux $procmux$76.
+    dead port 2/2 on $mux $procmux$69.
+    dead port 2/2 on $mux $procmux$66.
+    dead port 2/2 on $mux $procmux$64.
+    dead port 1/2 on $mux $procmux$62.
+    dead port 2/2 on $mux $procmux$57.
+    dead port 2/2 on $mux $procmux$54.
+    dead port 2/2 on $mux $procmux$52.
+    dead port 2/2 on $mux $procmux$47.
+    dead port 2/2 on $mux $procmux$44.
+    dead port 2/2 on $mux $procmux$42.
+    dead port 2/2 on $mux $procmux$37.
+    dead port 2/2 on $mux $procmux$34.
+    dead port 2/2 on $mux $procmux$29.
+    dead port 2/2 on $mux $procmux$26.
+    dead port 2/2 on $mux $procmux$21.
+    dead port 2/2 on $mux $procmux$18.
+    dead port 2/2 on $mux $procmux$12.
+    dead port 2/2 on $mux $procmux$9.
+    dead port 2/2 on $mux $procmux$7.
+    dead port 2/2 on $mux $procmux$3388.
+    dead port 2/2 on $mux $procmux$3686.
+    dead port 2/2 on $mux $procmux$2543.
+    dead port 2/2 on $mux $procmux$2540.
+    dead port 2/2 on $mux $procmux$3351.
+    dead port 1/2 on $mux $procmux$2538.
+    dead port 1/2 on $mux $procmux$2535.
+    dead port 2/2 on $mux $procmux$2518.
+    dead port 2/2 on $mux $procmux$2116.
+    dead port 2/2 on $mux $procmux$2515.
+    dead port 1/2 on $mux $procmux$2513.
+    dead port 1/2 on $mux $procmux$2510.
+    dead port 2/2 on $mux $procmux$2493.
+    dead port 2/2 on $mux $procmux$2490.
+    dead port 1/2 on $mux $procmux$2488.
+    dead port 1/2 on $mux $procmux$2485.
+    dead port 2/2 on $mux $procmux$2132.
+    dead port 2/2 on $mux $procmux$2129.
+    dead port 2/2 on $mux $procmux$2468.
+    dead port 2/2 on $mux $procmux$2465.
+    dead port 1/2 on $mux $procmux$2463.
+    dead port 1/2 on $mux $procmux$2460.
+    dead port 2/2 on $mux $procmux$2443.
+    dead port 2/2 on $mux $procmux$2440.
+    dead port 2/2 on $mux $procmux$3163.
+    dead port 1/2 on $mux $procmux$2438.
+    dead port 1/2 on $mux $procmux$2435.
+    dead port 2/2 on $mux $procmux$3462.
+    dead port 2/2 on $mux $procmux$3698.
+    dead port 2/2 on $mux $procmux$3438.
+    dead port 2/2 on $mux $procmux$3963.
+    dead port 2/2 on $mux $procmux$3965.
+    dead port 2/2 on $mux $procmux$3703.
+    dead port 2/2 on $mux $procmux$2363.
+    dead port 2/2 on $mux $procmux$2360.
+    dead port 2/2 on $mux $procmux$3160.
+    dead port 1/2 on $mux $procmux$2358.
+    dead port 1/2 on $mux $procmux$2355.
+    dead port 2/2 on $mux $procmux$2352.
+    dead port 2/2 on $mux $procmux$3970.
+    dead port 2/2 on $mux $procmux$2335.
+    dead port 2/2 on $mux $procmux$3972.
+    dead port 2/2 on $mux $procmux$2332.
+    dead port 2/2 on $mux $procmux$3371.
+    dead port 1/2 on $mux $procmux$2330.
+    dead port 1/2 on $mux $procmux$2327.
+    dead port 2/2 on $mux $procmux$2324.
+    dead port 2/2 on $mux $procmux$2307.
+    dead port 2/2 on $mux $procmux$2304.
+    dead port 2/2 on $mux $procmux$3977.
+    dead port 1/2 on $mux $procmux$2302.
+    dead port 1/2 on $mux $procmux$2299.
+    dead port 2/2 on $mux $procmux$2296.
+    dead port 2/2 on $mux $procmux$2279.
+    dead port 2/2 on $mux $procmux$2276.
+    dead port 1/2 on $mux $procmux$2274.
+    dead port 1/2 on $mux $procmux$2271.
+    dead port 2/2 on $mux $procmux$2268.
+    dead port 2/2 on $mux $procmux$2251.
+    dead port 2/2 on $mux $procmux$2248.
+    dead port 2/2 on $mux $procmux$3368.
+    dead port 1/2 on $mux $procmux$2246.
+    dead port 1/2 on $mux $procmux$2243.
+    dead port 2/2 on $mux $procmux$2240.
+    dead port 2/2 on $mux $procmux$2223.
+    dead port 2/2 on $mux $procmux$2220.
+    dead port 2/2 on $mux $procmux$3425.
+    dead port 1/2 on $mux $procmux$2218.
+    dead port 1/2 on $mux $procmux$2215.
+    dead port 2/2 on $mux $procmux$2212.
+    dead port 1/2 on $mux $procmux$2209.
+    dead port 2/2 on $mux $procmux$2193.
+    dead port 2/2 on $mux $procmux$2190.
+    dead port 1/2 on $mux $procmux$2188.
+    dead port 1/2 on $mux $procmux$2185.
+    dead port 2/2 on $mux $procmux$2182.
+    dead port 1/2 on $mux $procmux$2179.
+    dead port 2/2 on $mux $procmux$2163.
+    dead port 2/2 on $mux $procmux$3512.
+    dead port 2/2 on $mux $procmux$2145.
+    dead port 2/2 on $mux $procmux$2142.
+Removed 508 multiplexer ports.
+<suppressed ~1130 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu05_l2.
+    Consolidated identical input bits for $mux cell $348:
+      Old ports: A=194'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=194'10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$348y
+      New ports: A=1'0, B=1'1, Y=$348y [193]
+      New connections: $348y [192:0] = 193'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $315:
+      Old ports: A=194'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=194'01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$315y
+      New ports: A=1'0, B=1'1, Y=$315y [192]
+      New connections: { $315y [193] $315y [191:0] } = 193'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $312:
+      Old ports: A=194'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=194'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111111111111111111111111111111111111111111111111111111111111111, Y=$312y
+      New ports: A=1'0, B=1'1, Y=$312y [0]
+      New connections: $312y [193:1] = { 130'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] $312y [0] }
+    Consolidated identical input bits for $mux cell $309:
+      Old ports: A=194'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=194'00000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000, Y=$309y
+      New ports: A=1'0, B=1'1, Y=$309y [64]
+      New connections: { $309y [193:65] $309y [63:0] } = { 66'000000000000000000000000000000000000000000000000000000000000000000 $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] $309y [64] 64'0000000000000000000000000000000000000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $279:
+      Old ports: A=194'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=194'00000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, Y=$279y
+      New ports: A=1'0, B=1'1, Y=$279y [0]
+      New connections: $279y [193:1] = { 66'000000000000000000000000000000000000000000000000000000000000000000 $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] $279y [0] }
+    Consolidated identical input bits for $mux cell $276:
+      Old ports: A=194'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=194'00111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$276y
+      New ports: A=1'0, B=1'1, Y=$276y [128]
+      New connections: { $276y [193:129] $276y [127:0] } = { 2'00 $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] $276y [128] 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $273:
+      Old ports: A=194'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=194'01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$273y
+      New ports: A=1'0, B=1'1, Y=$273y [192]
+      New connections: { $273y [193] $273y [191:0] } = 193'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $270:
+      Old ports: A=194'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=194'10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$270y
+      New ports: A=1'0, B=1'1, Y=$270y [193]
+      New connections: $270y [192:0] = 193'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $213:
+      Old ports: A=194'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=194'10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$213y
+      New ports: A=1'0, B=1'1, Y=$213y [193]
+      New connections: $213y [192:0] = 193'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $210:
+      Old ports: A=194'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=194'01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$210y
+      New ports: A=1'0, B=1'1, Y=$210y [192]
+      New connections: { $210y [193] $210y [191:0] } = 193'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $78:
+      Old ports: A=194'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, B=194'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$78y
+      New ports: A=1'1, B=1'0, Y=$78y [0]
+      New connections: $78y [193:1] = { $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] $78y [0] }
+    Consolidated identical input bits for $mux cell $75:
+      Old ports: A=194'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, B=194'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, Y=$75y
+      New ports: A=1'1, B=1'0, Y=$75y [0]
+      New connections: $75y [193:1] = { $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] $75y [0] }
+  Optimizing cells in module \cpu05_l2.
+Performed a total of 17 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu05_l2'.
+Computing hashes of 612 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 587 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 580 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 576 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 573 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 570 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 567 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+<suppressed ~135 debug messages>
+Removed a total of 45 cells.
+
+2.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu05_l2..
+Removed 0 unused cells and 869 unused wires.
+<suppressed ~1 debug messages>
+
+2.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu05_l2.
+
+2.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu05_l2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~481 debug messages>
+
+2.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu05_l2.
+    New ctrl vector for $pmux cell $procmux$614: { $531y $auto$opt_reduce.cc:137:opt_pmux$4023 $612y $54y }
+    New ctrl vector for $pmux cell $procmux$3471: { $531y $auto$opt_reduce.cc:137:opt_pmux$4025 $612y $54y }
+    New ctrl vector for $pmux cell $procmux$584: { $69y $auto$opt_reduce.cc:137:opt_pmux$4027 $612y $54y }
+    New ctrl vector for $pmux cell $procmux$543: { $69y $531y $auto$opt_reduce.cc:137:opt_pmux$4029 $612y $54y }
+  Optimizing cells in module \cpu05_l2.
+Performed a total of 4 changes.
+
+2.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu05_l2'.
+Computing hashes of 571 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 568 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+2.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu05_l2..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+2.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu05_l2.
+
+2.9.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu05_l2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~466 debug messages>
+
+2.9.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu05_l2.
+Performed a total of 0 changes.
+
+2.9.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu05_l2'.
+Computing hashes of 568 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Removed a total of 0 cells.
+
+2.9.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu05_l2..
+
+2.9.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu05_l2.
+
+2.9.20. Finished fast OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 address bits (of 32) from memory init port cpu05_l2.$79 (lines_q).
+Removed top 31 address bits (of 32) from memory init port cpu05_l2.$76 (lines_q).
+Removed top 2 bits (of 3) from port B of cell cpu05_l2.$47 ($eq).
+Removed top 29 bits (of 32) from port A of cell cpu05_l2.$98 ($gt).
+Removed top 30 bits (of 32) from port B of cell cpu05_l2.$98 ($gt).
+Removed top 63 bits (of 64) from port A of cell cpu05_l2.$99 ($shl).
+Removed top 63 bits (of 64) from port B of cell cpu05_l2.$100 ($sub).
+Removed top 29 bits (of 32) from port A of cell cpu05_l2.$104 ($lt).
+Removed top 30 bits (of 32) from port B of cell cpu05_l2.$104 ($lt).
+Removed top 32 bits (of 33) from port B of cell cpu05_l2.$133 ($eq).
+Removed top 60 bits (of 64) from port B of cell cpu05_l2.$206 ($add).
+Removed top 60 bits (of 64) from port B of cell cpu05_l2.$267 ($add).
+Removed top 15 bits (of 16) from port B of cell cpu05_l2.$346 ($add).
+Removed top 24 bits (of 32) from port A of cell cpu05_l2.$449 ($lt).
+Removed top 24 bits (of 32) from port B of cell cpu05_l2.$449 ($lt).
+Removed top 24 bits (of 32) from port A of cell cpu05_l2.$451 ($add).
+Removed top 31 bits (of 32) from port B of cell cpu05_l2.$451 ($add).
+Removed top 24 bits (of 32) from port Y of cell cpu05_l2.$451 ($add).
+Removed top 1 bits (of 3) from port B of cell cpu05_l2.$668 ($eq).
+Removed top 1 bits (of 3) from port B of cell cpu05_l2.$673 ($eq).
+Removed top 1 bits (of 3) from port B of cell cpu05_l2.$685 ($eq).
+Removed top 24 bits (of 32) from port A of cell cpu05_l2.$700 ($ge).
+Removed top 28 bits (of 32) from port B of cell cpu05_l2.$700 ($ge).
+Removed top 27 bits (of 32) from FF cell cpu05_l2.$driver$proof_bad ($dff).
+Removed top 27 bits (of 32) from mux cell cpu05_l2.$procmux$293 ($mux).
+Removed top 1 bits (of 5) from port B of cell cpu05_l2.$procmux$411_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell cpu05_l2.$procmux$412_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell cpu05_l2.$procmux$413_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell cpu05_l2.$procmux$415_CMP0 ($eq).
+Removed top 2 bits (of 4) from mux cell cpu05_l2.$procmux$701 ($mux).
+Removed top 1 bits (of 4) from mux cell cpu05_l2.$procmux$2206 ($mux).
+Removed top 1 bits (of 4) from mux cell cpu05_l2.$procmux$2237 ($mux).
+Removed top 1 bits (of 4) from mux cell cpu05_l2.$procmux$2482 ($mux).
+Removed top 1 bits (of 4) from port B of cell cpu05_l2.$procmux$3174_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu05_l2.$procmux$3176_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu05_l2.$procmux$3180_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell cpu05_l2.$procmux$3184_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell cpu05_l2.$procmux$3421_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell cpu05_l2.$procmux$3423_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu05_l2.$procmux$3436_CMP0 ($eq).
+Removed top 24 bits (of 32) from wire cpu05_l2.$451y.
+Removed top 1 bits (of 194) from wire cpu05_l2.$315y.
+Removed top 130 bits (of 194) from wire cpu05_l2.$312y.
+Removed top 66 bits (of 194) from wire cpu05_l2.$309y.
+Removed top 1 bits (of 4) from wire cpu05_l2.$procmux$2237_Y.
+Removed top 27 bits (of 32) from wire cpu05_l2.$procmux$293_Y.
+Removed top 1 bits (of 4) from wire cpu05_l2.$procmux$2206_Y.
+Removed top 1 bits (of 194) from wire cpu05_l2.$210y.
+Removed top 2 bits (of 4) from wire cpu05_l2.$procmux$701_Y.
+Removed top 1 bits (of 4) from wire cpu05_l2.$procmux$2482_Y.
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu05_l2..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+2.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu05_l2.
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu05_l2'.
+Computing hashes of 549 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu05_l2..
+
+2.13.4. Finished fast OPT passes.
+
+2.14. Executing SORT pass.
+
+2.15. Printing statistics.
+
+=== cpu05_l2 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      538 wires
+    13749 wire bits
+       54 public wires
+     1813 public wire bits
+       10 ports
+      254 port bits
+      549 cells
+        8   $add
+        4   $and
+       15   $check
+       67   $dff
+       29   $eq
+        1   $ge
+        8   $gt
+       62   $logic_and
+       26   $logic_not
+       28   $logic_or
+        8   $lt
+        1   $mem_v2
+      246   $mux
+       13   $ne
+        3   $or
+       16   $pmux
+        2   $reduce_bool
+        7   $reduce_or
+        1   $shl
+        1   $sub
+        3   $xor
+
+2.16. Executing CHECK pass (checking for obvious problems).
+Checking module cpu05_l2...
+Found and reported 0 problems.
+
+3. Executing ASYNC2SYNC pass.
+
+4. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \lines_q in module \cpu05_l2:
+  created 2 $dff cells and 0 static cells of width 194.
+  read interface: 0 $dff and 8 $mux cells.
+  write interface: 54 write mux blocks.
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu05_l2.
+<suppressed ~87 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu05_l2'.
+Computing hashes of 619 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 604 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+<suppressed ~45 debug messages>
+Removed a total of 15 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu05_l2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $78.
+    dead port 2/2 on $mux $78.
+Removed 2 multiplexer ports.
+<suppressed ~638 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu05_l2.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu05_l2'.
+Computing hashes of 603 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 598 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 597 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $driver$victim_q.valid ($dff) from module cpu05_l2 (D = $procmux$3601_Y [193], Q = \victim_q [193], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4371 ($sdff) from module cpu05_l2 (D = $procmux$3601_Y [193], Q = \victim_q [193]).
+Adding SRST signal on $driver$victim_q.dirty ($dff) from module cpu05_l2 (D = $procmux$3601_Y [192], Q = \victim_q [192], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4385 ($sdff) from module cpu05_l2 (D = $procmux$3601_Y [192], Q = \victim_q [192]).
+Adding SRST signal on $driver$victim_q.data ($dff) from module cpu05_l2 (D = $procmux$3601_Y [127:0], Q = \victim_q [127:0], rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4399 ($sdff) from module cpu05_l2 (D = $procmux$3601_Y [127:0], Q = \victim_q [127:0]).
+Adding SRST signal on $driver$victim_q.base ($dff) from module cpu05_l2 (D = $procmux$3601_Y [191:128], Q = \victim_q [191:128], rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4413 ($sdff) from module cpu05_l2 (D = $procmux$3601_Y [191:128], Q = \victim_q [191:128]).
+Adding SRST signal on $driver$state_q ($dff) from module cpu05_l2 (D = $procmux$3167_Y, Q = \state_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$4427 ($sdff) from module cpu05_l2 (D = $procmux$3167_Y, Q = \state_q).
+Adding SRST signal on $driver$rsp_q.sc_success ($dff) from module cpu05_l2 (D = $procmux$614_Y, Q = \rsp_q [16], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4449 ($sdff) from module cpu05_l2 (D = $procmux$614_Y, Q = \rsp_q [16]).
+Adding SRST signal on $driver$rsp_q.rdata ($dff) from module cpu05_l2 (D = $procmux$543_Y, Q = \rsp_q [81:18], rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4465 ($sdff) from module cpu05_l2 (D = $procmux$543_Y, Q = \rsp_q [81:18]).
+Adding SRST signal on $driver$rsp_q.id ($dff) from module cpu05_l2 (D = $procmux$2160_Y, Q = \rsp_q [15:0], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4483 ($sdff) from module cpu05_l2 (D = \req_i [15:0], Q = \rsp_q [15:0]).
+Adding SRST signal on $driver$rsp_q.error ($dff) from module cpu05_l2 (D = $procmux$584_Y, Q = \rsp_q [17], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4489 ($sdff) from module cpu05_l2 (D = $procmux$584_Y, Q = \rsp_q [17]).
+Adding SRST signal on $driver$reservation_valid_q ($dff) from module cpu05_l2 (D = $procmux$3471_Y, Q = \reservation_valid_q, rval = 1'0).
+Adding SRST signal on $driver$reservation_size_q ($dff) from module cpu05_l2 (D = $procmux$3447_Y, Q = \reservation_size_q, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$4508 ($sdff) from module cpu05_l2 (D = \req_q [27:25], Q = \reservation_size_q).
+Adding SRST signal on $driver$reservation_addr_q ($dff) from module cpu05_l2 (D = $procmux$3459_Y, Q = \reservation_addr_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4512 ($sdff) from module cpu05_l2 (D = \req_q [163:100], Q = \reservation_addr_q).
+Adding SRST signal on $driver$req_q.wstrb ($dff) from module cpu05_l2 (D = $procmux$3593_Y [35:28], Q = \req_q [35:28], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$4516 ($sdff) from module cpu05_l2 (D = \req_i [35:28], Q = \req_q [35:28]).
+Adding SRST signal on $driver$req_q.wdata ($dff) from module cpu05_l2 (D = $procmux$3593_Y [99:36], Q = \req_q [99:36], rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4522 ($sdff) from module cpu05_l2 (D = \req_i [99:36], Q = \req_q [99:36]).
+Adding SRST signal on $driver$req_q.size ($dff) from module cpu05_l2 (D = $procmux$3593_Y [27:25], Q = \req_q [27:25], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$4528 ($sdff) from module cpu05_l2 (D = \req_i [27:25], Q = \req_q [27:25]).
+Adding SRST signal on $driver$req_q.kind ($dff) from module cpu05_l2 (D = $procmux$3593_Y [24:22], Q = \req_q [24:22], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$4534 ($sdff) from module cpu05_l2 (D = \req_i [24:22], Q = \req_q [24:22]).
+Adding SRST signal on $driver$req_q.instruction ($dff) from module cpu05_l2 (D = $procmux$3593_Y [16], Q = \req_q [16], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4540 ($sdff) from module cpu05_l2 (D = \req_i [16], Q = \req_q [16]).
+Adding SRST signal on $driver$req_q.id ($dff) from module cpu05_l2 (D = $procmux$3593_Y [15:0], Q = \req_q [15:0], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4546 ($sdff) from module cpu05_l2 (D = \req_i [15:0], Q = \req_q [15:0]).
+Adding SRST signal on $driver$req_q.amo ($dff) from module cpu05_l2 (D = $procmux$3593_Y [21:17], Q = \req_q [21:17], rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$4552 ($sdff) from module cpu05_l2 (D = \req_i [21:17], Q = \req_q [21:17]).
+Adding SRST signal on $driver$req_q.addr ($dff) from module cpu05_l2 (D = $procmux$3593_Y [163:100], Q = \req_q [163:100], rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4558 ($sdff) from module cpu05_l2 (D = \req_i [163:100], Q = \req_q [163:100]).
+Adding SRST signal on $driver$refill_q ($dff) from module cpu05_l2 (D = $procmux$3435_Y, Q = \refill_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4564 ($sdff) from module cpu05_l2 (D = \mem_rsp_i [81:18], Q = \refill_q).
+Adding SRST signal on $driver$proof_witness ($dff) from module cpu05_l2 (D = { $702y $699y $697y $694y $691y $687y $681y $677y $672y $670y $666y }, Q = \proof_witness [10:0], rval = 11'00000000000).
+Adding EN signal on $driver$proof_witness ($dff) from module cpu05_l2 (D = 21'000000000000000000000, Q = \proof_witness [31:11]).
+Adding SRST signal on $driver$proof_bad ($dff) from module cpu05_l2 (D = { $procmux$153_Y [3] $procmux$173_Y }, Q = { \proof_bad [4] \proof_bad [0] }, rval = 2'00).
+Adding SRST signal on $driver$proof_bad ($dff) from module cpu05_l2 (D = { $procmux$24_Y $procmux$137_Y }, Q = { \proof_bad [3] \proof_bad [1] }, rval = 2'00).
+Adding SRST signal on $driver$proof_bad ($dff) from module cpu05_l2 (D = $procmux$74_Y, Q = \proof_bad [2], rval = 1'0).
+Adding SRST signal on $driver$next_id_q ($dff) from module cpu05_l2 (D = $next_id_q$380, Q = \next_id_q, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4582 ($sdff) from module cpu05_l2 (D = $next_id_q$380, Q = \next_id_q).
+Adding SRST signal on $driver$mem_req_q.wstrb ($dff) from module cpu05_l2 (D = $mem_req_q$370 [35:28], Q = \mem_req_q [35:28], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$4608 ($sdff) from module cpu05_l2 (D = $mem_req_q$370 [35:28], Q = \mem_req_q [35:28]).
+Adding SRST signal on $driver$mem_req_q.wdata ($dff) from module cpu05_l2 (D = $mem_req_q$370 [99:36], Q = \mem_req_q [99:36], rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4634 ($sdff) from module cpu05_l2 (D = $mem_req_q$370 [99:36], Q = \mem_req_q [99:36]).
+Adding SRST signal on $driver$mem_req_q.size ($dff) from module cpu05_l2 (D = $mem_req_q$370 [27:25], Q = \mem_req_q [27:25], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$4660 ($sdff) from module cpu05_l2 (D = $mem_req_q$370 [27:25], Q = \mem_req_q [27:25]).
+Adding SRST signal on $driver$mem_req_q.kind ($dff) from module cpu05_l2 (D = $mem_req_q$370 [24:22], Q = \mem_req_q [24:22], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$4686 ($sdff) from module cpu05_l2 (D = $mem_req_q$370 [24:22], Q = \mem_req_q [24:22]).
+Adding SRST signal on $driver$mem_req_q.instruction ($dff) from module cpu05_l2 (D = $mem_req_q$370 [16], Q = \mem_req_q [16], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4712 ($sdff) from module cpu05_l2 (D = $mem_req_q$370 [16], Q = \mem_req_q [16]).
+Adding SRST signal on $driver$mem_req_q.id ($dff) from module cpu05_l2 (D = $mem_req_q$370 [15:0], Q = \mem_req_q [15:0], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4738 ($sdff) from module cpu05_l2 (D = $mem_req_q$370 [15:0], Q = \mem_req_q [15:0]).
+Adding SRST signal on $driver$mem_req_q.amo ($dff) from module cpu05_l2 (D = $mem_req_q$370 [21:17], Q = \mem_req_q [21:17], rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$4764 ($sdff) from module cpu05_l2 (D = $mem_req_q$370 [21:17], Q = \mem_req_q [21:17]).
+Adding SRST signal on $driver$mem_req_q.addr ($dff) from module cpu05_l2 (D = $mem_req_q$370 [163:100], Q = \mem_req_q [163:100], rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4790 ($sdff) from module cpu05_l2 (D = $mem_req_q$370 [163:100], Q = \mem_req_q [163:100]).
+Adding SRST signal on $driver$index_q ($dff) from module cpu05_l2 (D = $index_q$372, Q = \index_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4816 ($sdff) from module cpu05_l2 (D = $index_q$372, Q = \index_q).
+Adding SRST signal on $driver$flushing_q ($dff) from module cpu05_l2 (D = $flushing_q$375, Q = \flushing_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4826 ($sdff) from module cpu05_l2 (D = $flushing_q$375, Q = \flushing_q).
+Adding SRST signal on $driver$flush_index_q ($dff) from module cpu05_l2 (D = $flush_index_q$373, Q = \flush_index_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4848 ($sdff) from module cpu05_l2 (D = $flush_index_q$373, Q = \flush_index_q).
+Adding SRST signal on $driver$flush_done_o ($dff) from module cpu05_l2 (D = $flush_done_o$362, Q = \flush_done_o, rval = 1'0).
+Adding SRST signal on $driver$client_owner ($dff) from module cpu05_l2 (D = $client_owner$455, Q = \client_owner, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4867 ($sdff) from module cpu05_l2 (D = $client_owner$455, Q = \client_owner).
+Adding SRST signal on $driver$client_id ($dff) from module cpu05_l2 (D = $client_id$456, Q = \client_id, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4871 ($sdff) from module cpu05_l2 (D = \req_i [15:0], Q = \client_id).
+Adding SRST signal on $driver$client_age ($dff) from module cpu05_l2 (D = $client_age$452, Q = \client_age, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$4873 ($sdff) from module cpu05_l2 (D = $451y, Q = \client_age).
+Adding SRST signal on $driver$beat_q ($dff) from module cpu05_l2 (D = $beat_q$374, Q = \beat_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4879 ($sdff) from module cpu05_l2 (D = $beat_q$374, Q = \beat_q).
+Adding SRST signal on $auto$async2sync.cc:110:execute$4048 ($dff) from module cpu05_l2 (D = $procmux$299_Y, Q = $auto$async2sync.cc:107:execute$4046, rval = 1'0).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$4574 ($dffe) from module cpu05_l2.
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu05_l2..
+Removed 46 unused cells and 174 unused wires.
+<suppressed ~47 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu05_l2.
+<suppressed ~21 debug messages>
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu05_l2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~586 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu05_l2.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu05_l2'.
+Computing hashes of 777 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 631 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 612 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 611 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 610 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+<suppressed ~501 debug messages>
+Removed a total of 167 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $memory\lines_q[0]$4111 ($dff) from module cpu05_l2 (D = $memory\lines_q$wrmux[0][0][0]$y$4144 [131:128], Q = \lines_q[0] [131:128], rval = 4'0000).
+Adding SRST signal on $memory\lines_q[0]$4111 ($dff) from module cpu05_l2 (D = $memory\lines_q$wrmux[0][5][192]$y$4188, Q = \lines_q[0] [192], rval = 1'1).
+Adding SRST signal on $memory\lines_q[0]$4111 ($dff) from module cpu05_l2 (D = $memory\lines_q$wrmux[0][10][193]$y$4244, Q = \lines_q[0] [193], rval = 1'0).
+Adding EN signal on $memory\lines_q[0]$4111 ($dff) from module cpu05_l2 (D = $memory\lines_q$wrmux[0][10][0]$y$4236 [191:132], Q = \lines_q[0] [191:132]).
+Adding EN signal on $memory\lines_q[0]$4111 ($dff) from module cpu05_l2 (D = $memory\lines_q$wrmux[0][10][0]$y$4236 [127:64], Q = \lines_q[0] [127:64]).
+Adding EN signal on $memory\lines_q[0]$4111 ($dff) from module cpu05_l2 (D = $memory\lines_q$wrmux[0][10][0]$y$4236 [63:0], Q = \lines_q[0] [63:0]).
+Adding EN signal on $auto$ff.cc:337:slice$4905 ($sdff) from module cpu05_l2 (D = $memory\lines_q$wrmux[0][10][193]$y$4244, Q = \lines_q[0] [193]).
+Adding EN signal on $auto$ff.cc:337:slice$4904 ($sdff) from module cpu05_l2 (D = $memory\lines_q$wrmux[0][5][192]$y$4188, Q = \lines_q[0] [192]).
+Adding EN signal on $auto$ff.cc:337:slice$4903 ($sdff) from module cpu05_l2 (D = 4'0000, Q = \lines_q[0] [131:128]).
+Adding SRST signal on $memory\lines_q[1]$4113 ($dff) from module cpu05_l2 (D = $memory\lines_q$wrmux[1][1][0]$y$4266 [131:128], Q = \lines_q[1] [131:128], rval = 4'0000).
+Adding SRST signal on $memory\lines_q[1]$4113 ($dff) from module cpu05_l2 (D = $memory\lines_q$wrmux[1][5][192]$y$4304, Q = \lines_q[1] [192], rval = 1'1).
+Adding SRST signal on $memory\lines_q[1]$4113 ($dff) from module cpu05_l2 (D = $memory\lines_q$wrmux[1][10][193]$y$4360, Q = \lines_q[1] [193], rval = 1'0).
+Adding EN signal on $memory\lines_q[1]$4113 ($dff) from module cpu05_l2 (D = $memory\lines_q$wrmux[1][10][0]$y$4352 [191:132], Q = \lines_q[1] [191:132]).
+Adding EN signal on $memory\lines_q[1]$4113 ($dff) from module cpu05_l2 (D = $memory\lines_q$wrmux[1][10][0]$y$4352 [127:64], Q = \lines_q[1] [127:64]).
+Adding EN signal on $memory\lines_q[1]$4113 ($dff) from module cpu05_l2 (D = $memory\lines_q$wrmux[1][10][0]$y$4352 [63:0], Q = \lines_q[1] [63:0]).
+Adding EN signal on $auto$ff.cc:337:slice$4925 ($sdff) from module cpu05_l2 (D = $memory\lines_q$wrmux[1][10][193]$y$4360, Q = \lines_q[1] [193]).
+Adding EN signal on $auto$ff.cc:337:slice$4924 ($sdff) from module cpu05_l2 (D = $memory\lines_q$wrmux[1][5][192]$y$4304, Q = \lines_q[1] [192]).
+Adding EN signal on $auto$ff.cc:337:slice$4923 ($sdff) from module cpu05_l2 (D = 4'0000, Q = \lines_q[1] [131:128]).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$4942 ($sdffe) from module cpu05_l2.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$4942 ($sdffe) from module cpu05_l2.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$4942 ($sdffe) from module cpu05_l2.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$4942 ($sdffe) from module cpu05_l2.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$4922 ($sdffe) from module cpu05_l2.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$4922 ($sdffe) from module cpu05_l2.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$4922 ($sdffe) from module cpu05_l2.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$4922 ($sdffe) from module cpu05_l2.
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu05_l2..
+Removed 4 unused cells and 170 unused wires.
+<suppressed ~5 debug messages>
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu05_l2.
+<suppressed ~1 debug messages>
+
+5.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu05_l2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~582 debug messages>
+
+5.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu05_l2.
+Performed a total of 0 changes.
+
+5.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu05_l2'.
+Computing hashes of 623 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Computing hashes of 622 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu05_l2..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+5.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu05_l2.
+
+5.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu05_l2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~580 debug messages>
+
+5.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu05_l2.
+Performed a total of 0 changes.
+
+5.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu05_l2'.
+Computing hashes of 622 cells of `\cpu05_l2'.
+Finding duplicate cells in `\cpu05_l2'.
+Removed a total of 0 cells.
+
+5.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu05_l2..
+
+5.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu05_l2.
+
+5.30. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu05_l2..
+
+8. Executing SMT2 backend.
+
+8.1. Executing BMUXMAP pass.
+
+8.2. Executing DEMUXMAP pass.
+SMT_FILE cores/cpu05/verification/backlog5/l2-base-property-1.smt2
+Creating SMT-LIBv2 representation of module cpu05_l2.

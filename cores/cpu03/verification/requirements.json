@@ -25185,141 +25185,245 @@
     {
       "id": "CPU03-G007",
       "title": "Stage-specific graduation and adversarial obligations",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/cpu03/results/fast-seed-1.log.run.json",
-          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/unit.log.run.json",
-          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_smoke_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_random_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_random_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_muldiv_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_muldiv_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_compressed_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_compressed_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_cache_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_cache_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_selfmod_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_selfmod_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_fault_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_fault_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_reset_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_latency_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "kind": "coverage",
+          "path": "cores/cpu03/verification/backlog5/qualification.json",
+          "detail": "Every original V scenario and G001\u2013G006 prerequisite validates with its unchanged interaction maps and source-bound evidence. Formal safety, reset-exit/antecedent witnesses, declared fairness, and actual checker-negative/failure-repair experiments are present. Existing suites are reused through their archived current-source evidence; the historical publication gate independently replays their original validators."
         }
       ],
       "required_interactions": [
         "## Adversarial campaign and proof targets\n\nThe executable baseline uses direct-mapped 16-byte lines, with the unit suite reducing the line count to force conflicts. Small associative caches remain a further implementation exercise. Do not test caches only with a working set that fits. Independently randomize refill-beat timing and writeback acceptance, while respecting the declared bus protocol. Cross compressed boundary assembly with cache misses and redirects; cross iterative M completion with memory stalls and reset.\n\nProve tag validity, refill completeness, dirty-victim preservation, and byte-mask conservation on reduced line/way configurations. If the implementation does not support burst interleaving, constrain that explicitly rather than presenting unsupported interleaving as a DUT failure. Fairness assumptions belong in proof evidence.\n\nGraduation requires inherited architectural suites, all implemented M/C forms, cache/error/fence mandatory bins, and controlled checker-negative failures for a bad compressed length and stale refill installation. Record functional/code/assertion coverage separately and follow [assessment](../../docs/assessment.md). Performance measurements must use the same memory contents and latency contract. The lesson's official ISA links and [sources](../../docs/sources.md) define scope; these tests are not a claim of third-party compliance certification."
       ],
-      "open": [
-        "Every obligation in the original stage closure section remains in scope. The Vxxx mapping and successful defined covergroups do not by themselves discharge this text."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "## Adversarial campaign and proof targets\n\nThe executable baseline uses direct-mapped 16-byte lines, with the unit suite reducing the line count to force conflicts. Small associative caches remain a further implementation exercise. Do not test caches only with a working set that fits. Independently randomize refill-beat timing and writeback acceptance, while respecting the declared bus protocol. Cross compressed boundary assembly with cache misses and redirects; cross iterative M completion with memory stalls and reset.\n\nProve tag validity, refill completeness, dirty-victim preservation, and byte-mask conservation on reduced line/way configurations. If the implementation does not support burst interleaving, constrain that explicitly rather than presenting unsupported interleaving as a DUT failure. Fairness assumptions belong in proof evidence.\n\nGraduation requires inherited architectural suites, all implemented M/C forms, cache/error/fence mandatory bins, and controlled checker-negative failures for a bad compressed length and stale refill installation. Record functional/code/assertion coverage separately and follow [assessment](../../docs/assessment.md). Performance measurements must use the same memory contents and latency contract. The lesson's official ISA links and [sources](../../docs/sources.md) define scope; these tests are not a claim of third-party compliance certification.",
+          "path": "cores/cpu03/verification/backlog5/qualification.json",
+          "required_cells": [
+            "formal/cache/cover-cache-hit",
+            "formal/cache/cover-cache-miss",
+            "formal/cache/cover-complete-install",
+            "formal/cache/cover-dirty-writeback",
+            "formal/cache/cover-dirty-writeback-error",
+            "formal/cache/cover-held-response",
+            "formal/cache/cover-maintenance-response",
+            "formal/cache/cover-maintenance-scan",
+            "formal/cache/cover-partial-byte-hit",
+            "formal/cache/cover-refill-error",
+            "formal/cache/cover-request-fairness-premise",
+            "formal/cache/cover-reset-exit",
+            "formal/cache/cover-response-fairness-premise",
+            "formal/cache/cover-second-line-maintenance",
+            "formal/cache/cover-uncached-owner",
+            "formal/cache/negative-bad-install",
+            "formal/cache/negative-bad-mask",
+            "formal/cache/prove-bus-ownership",
+            "formal/cache/prove-byte-conservation",
+            "formal/cache/prove-dirty-victim",
+            "formal/cache/prove-progress",
+            "formal/cache/prove-refill-completeness",
+            "formal/cache/prove-tags-owner",
+            "formal/cache/repaired-byte-conservation",
+            "prerequisite/CPU03-G001",
+            "prerequisite/CPU03-G002",
+            "prerequisite/CPU03-G003",
+            "prerequisite/CPU03-G004",
+            "prerequisite/CPU03-G005",
+            "prerequisite/CPU03-G006",
+            "prerequisite/CPU03-V001",
+            "prerequisite/CPU03-V002",
+            "prerequisite/CPU03-V003",
+            "prerequisite/CPU03-V004",
+            "prerequisite/CPU03-V005",
+            "prerequisite/CPU03-V006",
+            "prerequisite/CPU03-V007",
+            "prerequisite/CPU03-V008",
+            "prerequisite/CPU03-V009",
+            "prerequisite/CPU03-V010",
+            "prerequisite/CPU03-V011",
+            "prerequisite/CPU03-V012"
+          ],
+          "hit_cells": [
+            "formal/cache/cover-cache-hit",
+            "formal/cache/cover-cache-miss",
+            "formal/cache/cover-complete-install",
+            "formal/cache/cover-dirty-writeback",
+            "formal/cache/cover-dirty-writeback-error",
+            "formal/cache/cover-held-response",
+            "formal/cache/cover-maintenance-response",
+            "formal/cache/cover-maintenance-scan",
+            "formal/cache/cover-partial-byte-hit",
+            "formal/cache/cover-refill-error",
+            "formal/cache/cover-request-fairness-premise",
+            "formal/cache/cover-reset-exit",
+            "formal/cache/cover-response-fairness-premise",
+            "formal/cache/cover-second-line-maintenance",
+            "formal/cache/cover-uncached-owner",
+            "formal/cache/negative-bad-install",
+            "formal/cache/negative-bad-mask",
+            "formal/cache/prove-bus-ownership",
+            "formal/cache/prove-byte-conservation",
+            "formal/cache/prove-dirty-victim",
+            "formal/cache/prove-progress",
+            "formal/cache/prove-refill-completeness",
+            "formal/cache/prove-tags-owner",
+            "formal/cache/repaired-byte-conservation",
+            "prerequisite/CPU03-G001",
+            "prerequisite/CPU03-G002",
+            "prerequisite/CPU03-G003",
+            "prerequisite/CPU03-G004",
+            "prerequisite/CPU03-G005",
+            "prerequisite/CPU03-G006",
+            "prerequisite/CPU03-V001",
+            "prerequisite/CPU03-V002",
+            "prerequisite/CPU03-V003",
+            "prerequisite/CPU03-V004",
+            "prerequisite/CPU03-V005",
+            "prerequisite/CPU03-V006",
+            "prerequisite/CPU03-V007",
+            "prerequisite/CPU03-V008",
+            "prerequisite/CPU03-V009",
+            "prerequisite/CPU03-V010",
+            "prerequisite/CPU03-V011",
+            "prerequisite/CPU03-V012"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU03-G008",
       "title": "Reduced formal safety, nonvacuity and progress qualification",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "run",
-          "path": "build/cpu03/results/fast-seed-1.log.run.json",
-          "detail": "Canonical standalone run: seed-1. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/unit.log.run.json",
-          "detail": "Canonical unit run: unit. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_smoke_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_smoke_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_random_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_random_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_muldiv_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_muldiv_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_compressed_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_compressed_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_cache_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_cache_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_selfmod_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_selfmod_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_fault_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_fault_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_reset_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_reset_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
-        },
-        {
-          "kind": "run",
-          "path": "build/cpu03/results/cpu03_latency_test-seed-1.log.run.json",
-          "detail": "Canonical uvm run: cpu03_latency_test. This run must validate against its current binary/source/log/coverage fingerprint; it provides the executed subset described below, not unmeasured interaction cells."
+          "kind": "formal",
+          "path": "cores/cpu03/verification/backlog5/formal-results.json",
+          "detail": "Actual-source reduced temporal-induction and combinational proofs, explicit admissible component overapproximations, reset-reachable nonvacuity witnesses, strict-rank progress under stated endpoint fairness, actual RTL mutation counterexamples and repaired-source proofs. See backlog5/README.md for exact module/configuration scope and exclusions; no physical timing/signoff claim."
         }
       ],
       "required_interactions": [
         "## Adversarial campaign and proof targets",
         "Prove tag validity, refill completeness, dirty-victim preservation, and byte-mask conservation on reduced line/way configurations. If the implementation does not support burst interleaving, constrain that explicitly rather than presenting unsupported interleaving as a DUT failure. Fairness assumptions belong in proof evidence."
       ],
-      "open": [
-        "No executed formal proof harness/results are present for these obligations. Simulation assertions and finite randomized delays remain simulation evidence."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "## Adversarial campaign and proof targets",
+          "path": "cores/cpu03/verification/backlog5/formal-results.json",
+          "required_cells": [
+            "formal/cache/cover-cache-hit",
+            "formal/cache/cover-cache-miss",
+            "formal/cache/cover-complete-install",
+            "formal/cache/cover-dirty-writeback",
+            "formal/cache/cover-dirty-writeback-error",
+            "formal/cache/cover-held-response",
+            "formal/cache/cover-maintenance-response",
+            "formal/cache/cover-maintenance-scan",
+            "formal/cache/cover-partial-byte-hit",
+            "formal/cache/cover-refill-error",
+            "formal/cache/cover-request-fairness-premise",
+            "formal/cache/cover-reset-exit",
+            "formal/cache/cover-response-fairness-premise",
+            "formal/cache/cover-second-line-maintenance",
+            "formal/cache/cover-uncached-owner",
+            "formal/cache/negative-bad-install",
+            "formal/cache/negative-bad-mask",
+            "formal/cache/prove-bus-ownership",
+            "formal/cache/prove-byte-conservation",
+            "formal/cache/prove-dirty-victim",
+            "formal/cache/prove-progress",
+            "formal/cache/prove-refill-completeness",
+            "formal/cache/prove-tags-owner",
+            "formal/cache/repaired-byte-conservation"
+          ],
+          "hit_cells": [
+            "formal/cache/cover-cache-hit",
+            "formal/cache/cover-cache-miss",
+            "formal/cache/cover-complete-install",
+            "formal/cache/cover-dirty-writeback",
+            "formal/cache/cover-dirty-writeback-error",
+            "formal/cache/cover-held-response",
+            "formal/cache/cover-maintenance-response",
+            "formal/cache/cover-maintenance-scan",
+            "formal/cache/cover-partial-byte-hit",
+            "formal/cache/cover-refill-error",
+            "formal/cache/cover-request-fairness-premise",
+            "formal/cache/cover-reset-exit",
+            "formal/cache/cover-response-fairness-premise",
+            "formal/cache/cover-second-line-maintenance",
+            "formal/cache/cover-uncached-owner",
+            "formal/cache/negative-bad-install",
+            "formal/cache/negative-bad-mask",
+            "formal/cache/prove-bus-ownership",
+            "formal/cache/prove-byte-conservation",
+            "formal/cache/prove-dirty-victim",
+            "formal/cache/prove-progress",
+            "formal/cache/prove-refill-completeness",
+            "formal/cache/prove-tags-owner",
+            "formal/cache/repaired-byte-conservation"
+          ]
+        },
+        {
+          "interaction": "Prove tag validity, refill completeness, dirty-victim preservation, and byte-mask conservation on reduced line/way configurations. If the implementation does not support burst interleaving, constrain that explicitly rather than presenting unsupported interleaving as a DUT failure. Fairness assumptions belong in proof evidence.",
+          "path": "cores/cpu03/verification/backlog5/formal-results.json",
+          "required_cells": [
+            "formal/cache/cover-cache-hit",
+            "formal/cache/cover-cache-miss",
+            "formal/cache/cover-complete-install",
+            "formal/cache/cover-dirty-writeback",
+            "formal/cache/cover-dirty-writeback-error",
+            "formal/cache/cover-held-response",
+            "formal/cache/cover-maintenance-response",
+            "formal/cache/cover-maintenance-scan",
+            "formal/cache/cover-partial-byte-hit",
+            "formal/cache/cover-refill-error",
+            "formal/cache/cover-request-fairness-premise",
+            "formal/cache/cover-reset-exit",
+            "formal/cache/cover-response-fairness-premise",
+            "formal/cache/cover-second-line-maintenance",
+            "formal/cache/cover-uncached-owner",
+            "formal/cache/negative-bad-install",
+            "formal/cache/negative-bad-mask",
+            "formal/cache/prove-bus-ownership",
+            "formal/cache/prove-byte-conservation",
+            "formal/cache/prove-dirty-victim",
+            "formal/cache/prove-progress",
+            "formal/cache/prove-refill-completeness",
+            "formal/cache/prove-tags-owner",
+            "formal/cache/repaired-byte-conservation"
+          ],
+          "hit_cells": [
+            "formal/cache/cover-cache-hit",
+            "formal/cache/cover-cache-miss",
+            "formal/cache/cover-complete-install",
+            "formal/cache/cover-dirty-writeback",
+            "formal/cache/cover-dirty-writeback-error",
+            "formal/cache/cover-held-response",
+            "formal/cache/cover-maintenance-response",
+            "formal/cache/cover-maintenance-scan",
+            "formal/cache/cover-partial-byte-hit",
+            "formal/cache/cover-refill-error",
+            "formal/cache/cover-request-fairness-premise",
+            "formal/cache/cover-reset-exit",
+            "formal/cache/cover-response-fairness-premise",
+            "formal/cache/cover-second-line-maintenance",
+            "formal/cache/cover-uncached-owner",
+            "formal/cache/negative-bad-install",
+            "formal/cache/negative-bad-mask",
+            "formal/cache/prove-bus-ownership",
+            "formal/cache/prove-byte-conservation",
+            "formal/cache/prove-dirty-victim",
+            "formal/cache/prove-progress",
+            "formal/cache/prove-refill-completeness",
+            "formal/cache/prove-tags-owner",
+            "formal/cache/repaired-byte-conservation"
+          ]
+        }
+      ]
     }
   ]
 }

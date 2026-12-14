@@ -1,0 +1,2314 @@
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "tools/cpu01-04-backlog5-formal.py", "worker", "--target", "csr", "--variant", "base", "--mode", "cover", "--steps", "4", "--bit", "11"]
+SOURCE_HASHES {"cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c", "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7", "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db", "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4", "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24", "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"}
+ENV {"PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"}
+FORMAL_TOOL Yosys 0.71+40 (git sha1 83320dc12, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1) [github.com/YosysHQ/yosys at mmicko/fix_ci]
+FRONTEND read_slang -D SYNTHESIS --top cpu04_csr  cores/cpu04/rtl/cpu04_pkg.sv cores/cpu04/verification/backlog5/csr-base.sv
+
+-- Running command `read_slang -D SYNTHESIS --top cpu04_csr  cores/cpu04/rtl/cpu04_pkg.sv cores/cpu04/verification/backlog5/csr-base.sv' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    cpu04_csr
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\cpu04_csr.$376'.
+Found and cleaned up 1 empty switch in `\cpu04_csr.$363'.
+Found and cleaned up 1 empty switch in `\cpu04_csr.$82'.
+Found and cleaned up 1 empty switch in `\cpu04_csr.$27'.
+Cleaned up 4 empty switches.
+<suppressed ~50 debug messages>
+
+1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 30 switch rules as full_case in process $376 in module cpu04_csr.
+Marked 1 switch rules as full_case in process $363 in module cpu04_csr.
+Marked 74 switch rules as full_case in process $82 in module cpu04_csr.
+Marked 12 switch rules as full_case in process $27 in module cpu04_csr.
+Removed a total of 0 dead cases.
+
+1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 9 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.4. Executing PROC_INIT pass (extract init attributes).
+
+1.5. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~216 debug messages>
+
+1.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cpu04_csr.$376'.
+     1/31: $proof_bad[0]$713
+     2/31: $proof_bad[0]$698
+     3/31: $proof_bad[0]$691
+     4/31: $proof_bad[0]$676
+     5/31: $proof_bad[0]$669
+     6/31: $proof_bad[0]$654
+     7/31: $proof_bad[0]$647
+     8/31: $proof_bad[0]$632
+     9/31: $proof_bad[0]$625
+    10/31: $proof_bad[0]$610
+    11/31: $proof_bad[0]$603
+    12/31: $proof_bad[0]$588
+    13/31: $proof_bad[0]$581
+    14/31: $proof_bad[0]$566
+    15/31: $proof_bad[0]$559
+    16/31: $proof_bad[0]$544
+    17/31: $proof_bad[0]$537
+    18/31: $proof_bad[0]$522
+    19/31: $proof_bad[0]$515
+    20/31: $proof_bad[0]$500
+    21/31: $proof_bad[0]$493
+    22/31: $proof_bad[0]$478
+    23/31: $proof_bad[0]$471
+    24/31: $proof_bad[0]$456
+    25/31: $proof_bad[0]$449
+    26/31: $proof_bad[0]$434
+    27/31: $proof_bad[0]$427
+    28/31: $proof_bad[0]$412
+    29/31: $proof_bad[0]$405
+    30/31: $proof_bad[0]$390
+    31/31: $proof_bad[0]$383
+Creating decoders for process `\cpu04_csr.$363'.
+     1/7: $f_previous$375
+     2/7: $f_tval$374
+     3/7: $f_cause$373
+     4/7: $f_pc$372
+     5/7: $f_return$371
+     6/7: $f_trap$370
+     7/7: $f_past$369
+Creating decoders for process `\cpu04_csr.$82'.
+     1/105: $state_q[1089:1024]$361 [65:64]
+     2/105: $state_q[1089:1024]$361 [42:40]
+     3/105: $state_q[1089:1024]$361 [38:36]
+     4/105: $state_q[1089:1024]$361 [34:0]
+     5/105: $state_q[991:0]$360 [831:0]
+     6/105: $state_q[1089:1024]$359 [48:45]
+     7/105: $state_q[1089:1024]$359 [42:40]
+     8/105: $state_q[1089:1024]$359 [38:36]
+     9/105: $state_q[1089:1024]$359 [34:0]
+    10/105: $state_q[633]$347
+    11/105: $state_q[639:632]$348
+    12/105: $state_q[479:448]$340
+    13/105: $state_q[479:448]$341
+    14/105: $state_q[625]$331
+    15/105: $state_q[631:624]$332
+    16/105: $state_q[447:416]$324
+    17/105: $state_q[447:416]$325
+    18/105: $state_q[617]$315
+    19/105: $state_q[623:616]$316
+    20/105: $state_q[415:384]$308
+    21/105: $state_q[415:384]$309
+    22/105: $state_q[609]$299
+    23/105: $state_q[615:608]$300
+    24/105: $state_q[383:352]$292
+    25/105: $state_q[383:352]$293
+    26/105: $state_q[601]$283
+    27/105: $state_q[607:600]$284
+    28/105: $state_q[351:320]$276
+    29/105: $state_q[351:320]$277
+    30/105: $state_q[593]$267
+    31/105: $state_q[599:592]$268
+    32/105: $state_q[319:288]$260
+    33/105: $state_q[319:288]$261
+    34/105: $state_q[585]$251
+    35/105: $state_q[591:584]$252
+    36/105: $state_q[287:256]$244
+    37/105: $state_q[287:256]$245
+    38/105: $state_q[577]$235
+    39/105: $state_q[583:576]$236
+    40/105: $state_q[255:224]$228
+    41/105: $state_q[255:224]$229
+    42/105: $state_q[569]$219
+    43/105: $state_q[575:568]$220
+    44/105: $state_q[223:192]$212
+    45/105: $state_q[223:192]$213
+    46/105: $state_q[561]$203
+    47/105: $state_q[567:560]$204
+    48/105: $state_q[191:160]$196
+    49/105: $state_q[191:160]$197
+    50/105: $state_q[553]$187
+    51/105: $state_q[559:552]$188
+    52/105: $state_q[159:128]$180
+    53/105: $state_q[159:128]$181
+    54/105: $state_q[545]$171
+    55/105: $state_q[551:544]$172
+    56/105: $state_q[127:96]$164
+    57/105: $state_q[127:96]$165
+    58/105: $state_q[537]$155
+    59/105: $state_q[543:536]$156
+    60/105: $state_q[95:64]$148
+    61/105: $state_q[95:64]$149
+    62/105: $state_q[529]$139
+    63/105: $state_q[535:528]$140
+    64/105: $state_q[63:32]$132
+    65/105: $state_q[63:32]$133
+    66/105: $state_q[521]$123
+    67/105: $state_q[527:520]$124
+    68/105: $state_q[31:0]$116
+    69/105: $state_q[31:0]$117
+    70/105: $state_q[513]$107
+    71/105: $state_q[519:512]$108
+    72/105: $state_q[991:0]$354 [703:640]
+    73/105: $state_q[991:0]$354 [639:0]
+    74/105: $state_q[991:0]$354 [767:704]
+    75/105: $state_q[991:0]$354 [863:832]
+    76/105: $state_q[991:0]$354 [927:896]
+    77/105: $state_q[991:0]$354 [959:928]
+    78/105: $state_q[991:0]$354 [895:864]
+    79/105: $state_q[991:0]$354 [831:800]
+    80/105: $state_q[991:0]$354 [799:768]
+    81/105: $state_q[991:0]$354 [991:960]
+    82/105: $state_q[1087:1024]$355 [31:0]
+    83/105: $state_q[1087:1024]$355 [63:32]
+    84/105: $state_q[1087:1024]$357
+    85/105: $state_q[991:0]$356
+    86/105: $state_q[1089:1024]$359 [65:64]
+    87/105: $state_q[511:480]$353
+    88/105: $state_q[1089:1024]$359 [44:43]
+    89/105: $state_q[1089:1024]$359 [39]
+    90/105: $state_q[1089:1024]$359 [35]
+    91/105: $state_q[1073]$94
+    92/105: $state_q[1089:1024]$359 [49]
+    93/105: $state_q[991:0]$358
+    94/105: $state_q[1089:1024]$361 [63:45]
+    95/105: $state_q[1089:1024]$361 [44:43]
+    96/105: $state_q[1089:1024]$361 [39]
+    97/105: $state_q[1089:1024]$361 [35]
+    98/105: $state_q[991:0]$360 [927:832]
+    99/105: $state_q[991:0]$360 [991:928]
+   100/105: $state_q[1089:1024]$359 [63:50]
+   101/105: $state_q[703:640]$90
+   102/105: $state_q[767:704]$86
+   103/105: $state_q$362 [1089:1024]
+   104/105: $state_q$362 [1023:992]
+   105/105: $state_q$362 [991:0]
+Creating decoders for process `\cpu04_csr.$27'.
+     1/22: $write_value$76
+     2/22: $counter_blocked$63
+     3/22: $counter_index[1:0]$56 [1]
+     4/22: $counter_index[1:0]$56 [0]
+     5/22: $counter_index[1:0]$57
+     6/22: $read_value$48 [31]
+     7/22: $read_value$44
+     8/22: $read_value$46
+     9/22: $implemented$47
+    10/22: $read_value$48 [0]
+    11/22: $implemented$45
+    12/22: $read_value$48 [8]
+    13/22: $read_value$48 [7:3]
+    14/22: $read_value$48 [2]
+    15/22: $read_value$48 [1]
+    16/22: $read_value$48 [30]
+    17/22: $read_value$48 [29:21]
+    18/22: $read_value$48 [20]
+    19/22: $read_value$48 [19:13]
+    20/22: $read_value$48 [12]
+    21/22: $read_value$48 [11:9]
+    22/22: $implemented$49
+
+1.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 61 empty switches in `\cpu04_csr.$376'.
+Removing empty process `cpu04_csr.$376'.
+Found and cleaned up 1 empty switch in `\cpu04_csr.$363'.
+Removing empty process `cpu04_csr.$363'.
+Found and cleaned up 141 empty switches in `\cpu04_csr.$82'.
+Removing empty process `cpu04_csr.$82'.
+Found and cleaned up 13 empty switches in `\cpu04_csr.$27'.
+Removing empty process `cpu04_csr.$27'.
+Cleaned up 216 empty switches.
+
+1.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_csr.
+<suppressed ~208 debug messages>
+FORMAL_INPUT_PORTS {"\\clk_i": 1, "\\csr_addr_i": 12, "\\csr_commit_i": 1, "\\csr_op_i": 2, "\\csr_read_i": 1, "\\csr_source_i": 32, "\\csr_valid_i": 1, "\\csr_write_i": 1, "\\irq_external_i": 1, "\\irq_software_i": 1, "\\irq_timer_i": 1, "\\mret_commit_i": 1, "\\retire_success_i": 1, "\\rst_ni": 1, "\\time_i": 64, "\\trap_cause_i": 32, "\\trap_pc_i": 32, "\\trap_tval_i": 32, "\\trap_valid_i": 1}
+FORMAL_OVERAPPROXIMATION []
+
+-- Running command `prep -top cpu04_csr; async2sync; dffunmap; memory_map; opt_clean; opt' --
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \cpu04_csr
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \cpu04_csr
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_csr.
+
+2.3. Executing FUTURE pass.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_csr.
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module cpu04_csr...
+Found and reported 0 problems.
+
+2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_csr..
+Removed 564 unused cells and 1228 unused wires.
+<suppressed ~594 debug messages>
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_csr.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_csr'.
+Computing hashes of 2191 cells of `\cpu04_csr'.
+Finding duplicate cells in `\cpu04_csr'.
+Computing hashes of 882 cells of `\cpu04_csr'.
+Finding duplicate cells in `\cpu04_csr'.
+Computing hashes of 802 cells of `\cpu04_csr'.
+Finding duplicate cells in `\cpu04_csr'.
+<suppressed ~4167 debug messages>
+Removed a total of 1389 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu04_csr..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$2525.
+    dead port 1/2 on $mux $procmux$2531.
+    dead port 1/2 on $mux $procmux$2015.
+    dead port 2/2 on $mux $procmux$1455.
+    dead port 1/14 on $pmux $procmux$948.
+    dead port 2/14 on $pmux $procmux$948.
+    dead port 3/14 on $pmux $procmux$948.
+    dead port 4/14 on $pmux $procmux$948.
+    dead port 5/14 on $pmux $procmux$948.
+    dead port 6/14 on $pmux $procmux$948.
+    dead port 7/14 on $pmux $procmux$948.
+    dead port 8/14 on $pmux $procmux$948.
+    dead port 9/14 on $pmux $procmux$948.
+    dead port 10/14 on $pmux $procmux$948.
+    dead port 11/14 on $pmux $procmux$948.
+    dead port 12/14 on $pmux $procmux$948.
+    dead port 13/14 on $pmux $procmux$948.
+    dead port 2/2 on $mux $procmux$941.
+    dead port 1/2 on $mux $procmux$938.
+    dead port 1/2 on $mux $procmux$935.
+    dead port 2/2 on $mux $procmux$932.
+    dead port 2/2 on $mux $procmux$1451.
+    dead port 1/2 on $mux $procmux$1448.
+    dead port 1/2 on $mux $procmux$1445.
+    dead port 2/2 on $mux $procmux$1442.
+    dead port 1/2 on $mux $procmux$2565.
+    dead port 2/2 on $mux $procmux$2012.
+    dead port 1/21 on $pmux $procmux$2568.
+    dead port 2/21 on $pmux $procmux$2568.
+    dead port 3/21 on $pmux $procmux$2568.
+    dead port 4/21 on $pmux $procmux$2568.
+    dead port 5/21 on $pmux $procmux$2568.
+    dead port 6/21 on $pmux $procmux$2568.
+    dead port 7/21 on $pmux $procmux$2568.
+    dead port 8/21 on $pmux $procmux$2568.
+    dead port 9/21 on $pmux $procmux$2568.
+    dead port 10/21 on $pmux $procmux$2568.
+    dead port 11/21 on $pmux $procmux$2568.
+    dead port 12/21 on $pmux $procmux$2568.
+    dead port 13/21 on $pmux $procmux$2568.
+    dead port 14/21 on $pmux $procmux$2568.
+    dead port 15/21 on $pmux $procmux$2568.
+    dead port 16/21 on $pmux $procmux$2568.
+    dead port 17/21 on $pmux $procmux$2568.
+    dead port 18/21 on $pmux $procmux$2568.
+    dead port 19/21 on $pmux $procmux$2568.
+    dead port 20/21 on $pmux $procmux$2568.
+    dead port 1/2 on $mux $procmux$2275.
+    dead port 2/2 on $mux $procmux$2272.
+    dead port 1/14 on $pmux $procmux$1788.
+    dead port 2/14 on $pmux $procmux$1788.
+    dead port 3/14 on $pmux $procmux$1788.
+    dead port 4/14 on $pmux $procmux$1788.
+    dead port 5/14 on $pmux $procmux$1788.
+    dead port 6/14 on $pmux $procmux$1788.
+    dead port 7/14 on $pmux $procmux$1788.
+    dead port 8/14 on $pmux $procmux$1788.
+    dead port 9/14 on $pmux $procmux$1788.
+    dead port 10/14 on $pmux $procmux$1788.
+    dead port 11/14 on $pmux $procmux$1788.
+    dead port 12/14 on $pmux $procmux$1788.
+    dead port 13/14 on $pmux $procmux$1788.
+    dead port 2/2 on $mux $procmux$212.
+    dead port 2/2 on $mux $procmux$1781.
+    dead port 1/2 on $mux $procmux$1778.
+    dead port 1/14 on $pmux $procmux$918.
+    dead port 2/14 on $pmux $procmux$918.
+    dead port 3/14 on $pmux $procmux$918.
+    dead port 4/14 on $pmux $procmux$918.
+    dead port 5/14 on $pmux $procmux$918.
+    dead port 6/14 on $pmux $procmux$918.
+    dead port 7/14 on $pmux $procmux$918.
+    dead port 8/14 on $pmux $procmux$918.
+    dead port 9/14 on $pmux $procmux$918.
+    dead port 10/14 on $pmux $procmux$918.
+    dead port 11/14 on $pmux $procmux$918.
+    dead port 12/14 on $pmux $procmux$918.
+    dead port 13/14 on $pmux $procmux$918.
+    dead port 2/2 on $mux $procmux$971.
+    dead port 1/2 on $mux $procmux$1775.
+    dead port 2/2 on $mux $procmux$915.
+    dead port 1/2 on $mux $procmux$968.
+    dead port 2/2 on $mux $procmux$911.
+    dead port 1/2 on $mux $procmux$965.
+    dead port 1/2 on $mux $procmux$908.
+    dead port 1/2 on $mux $procmux$905.
+    dead port 2/2 on $mux $procmux$962.
+    dead port 2/2 on $mux $procmux$902.
+    dead port 2/2 on $mux $procmux$1772.
+    dead port 2/2 on $mux $procmux$2370.
+    dead port 2/2 on $mux $procmux$2256.
+    dead port 1/14 on $pmux $procmux$1428.
+    dead port 2/14 on $pmux $procmux$1428.
+    dead port 3/14 on $pmux $procmux$1428.
+    dead port 4/14 on $pmux $procmux$1428.
+    dead port 5/14 on $pmux $procmux$1428.
+    dead port 6/14 on $pmux $procmux$1428.
+    dead port 7/14 on $pmux $procmux$1428.
+    dead port 8/14 on $pmux $procmux$1428.
+    dead port 9/14 on $pmux $procmux$1428.
+    dead port 10/14 on $pmux $procmux$1428.
+    dead port 11/14 on $pmux $procmux$1428.
+    dead port 12/14 on $pmux $procmux$1428.
+    dead port 13/14 on $pmux $procmux$1428.
+    dead port 1/2 on $mux $procmux$2253.
+    dead port 2/2 on $mux $procmux$1421.
+    dead port 1/2 on $mux $procmux$1418.
+    dead port 1/2 on $mux $procmux$1415.
+    dead port 2/2 on $mux $procmux$1412.
+    dead port 1/2 on $mux $procmux$2250.
+    dead port 2/2 on $mux $procmux$2247.
+    dead port 1/21 on $pmux $procmux$2594.
+    dead port 2/21 on $pmux $procmux$2594.
+    dead port 3/21 on $pmux $procmux$2594.
+    dead port 4/21 on $pmux $procmux$2594.
+    dead port 5/21 on $pmux $procmux$2594.
+    dead port 6/21 on $pmux $procmux$2594.
+    dead port 7/21 on $pmux $procmux$2594.
+    dead port 8/21 on $pmux $procmux$2594.
+    dead port 9/21 on $pmux $procmux$2594.
+    dead port 10/21 on $pmux $procmux$2594.
+    dead port 11/21 on $pmux $procmux$2594.
+    dead port 12/21 on $pmux $procmux$2594.
+    dead port 13/21 on $pmux $procmux$2594.
+    dead port 14/21 on $pmux $procmux$2594.
+    dead port 15/21 on $pmux $procmux$2594.
+    dead port 16/21 on $pmux $procmux$2594.
+    dead port 17/21 on $pmux $procmux$2594.
+    dead port 18/21 on $pmux $procmux$2594.
+    dead port 19/21 on $pmux $procmux$2594.
+    dead port 20/21 on $pmux $procmux$2594.
+    dead port 1/14 on $pmux $procmux$888.
+    dead port 2/14 on $pmux $procmux$888.
+    dead port 3/14 on $pmux $procmux$888.
+    dead port 4/14 on $pmux $procmux$888.
+    dead port 5/14 on $pmux $procmux$888.
+    dead port 6/14 on $pmux $procmux$888.
+    dead port 7/14 on $pmux $procmux$888.
+    dead port 8/14 on $pmux $procmux$888.
+    dead port 9/14 on $pmux $procmux$888.
+    dead port 10/14 on $pmux $procmux$888.
+    dead port 11/14 on $pmux $procmux$888.
+    dead port 12/14 on $pmux $procmux$888.
+    dead port 13/14 on $pmux $procmux$888.
+    dead port 2/2 on $mux $procmux$881.
+    dead port 2/2 on $mux $procmux$1802.
+    dead port 1/2 on $mux $procmux$878.
+    dead port 1/2 on $mux $procmux$875.
+    dead port 2/2 on $mux $procmux$872.
+    dead port 1/2 on $mux $procmux$2367.
+    dead port 2/2 on $mux $procmux$2232.
+    dead port 1/2 on $mux $procmux$2229.
+    dead port 1/14 on $pmux $procmux$1998.
+    dead port 2/14 on $pmux $procmux$1998.
+    dead port 3/14 on $pmux $procmux$1998.
+    dead port 4/14 on $pmux $procmux$1998.
+    dead port 5/14 on $pmux $procmux$1998.
+    dead port 6/14 on $pmux $procmux$1998.
+    dead port 7/14 on $pmux $procmux$1998.
+    dead port 8/14 on $pmux $procmux$1998.
+    dead port 9/14 on $pmux $procmux$1998.
+    dead port 10/14 on $pmux $procmux$1998.
+    dead port 11/14 on $pmux $procmux$1998.
+    dead port 12/14 on $pmux $procmux$1998.
+    dead port 13/14 on $pmux $procmux$1998.
+    dead port 1/2 on $mux $procmux$2226.
+    dead port 2/2 on $mux $procmux$2281.
+    dead port 2/2 on $mux $procmux$1995.
+    dead port 1/14 on $pmux $procmux$1758.
+    dead port 2/14 on $pmux $procmux$1758.
+    dead port 3/14 on $pmux $procmux$1758.
+    dead port 4/14 on $pmux $procmux$1758.
+    dead port 5/14 on $pmux $procmux$1758.
+    dead port 6/14 on $pmux $procmux$1758.
+    dead port 7/14 on $pmux $procmux$1758.
+    dead port 8/14 on $pmux $procmux$1758.
+    dead port 9/14 on $pmux $procmux$1758.
+    dead port 10/14 on $pmux $procmux$1758.
+    dead port 11/14 on $pmux $procmux$1758.
+    dead port 12/14 on $pmux $procmux$1758.
+    dead port 13/14 on $pmux $procmux$1758.
+    dead port 1/14 on $pmux $procmux$2027.
+    dead port 2/14 on $pmux $procmux$2027.
+    dead port 3/14 on $pmux $procmux$2027.
+    dead port 4/14 on $pmux $procmux$2027.
+    dead port 5/14 on $pmux $procmux$2027.
+    dead port 6/14 on $pmux $procmux$2027.
+    dead port 7/14 on $pmux $procmux$2027.
+    dead port 8/14 on $pmux $procmux$2027.
+    dead port 9/14 on $pmux $procmux$2027.
+    dead port 10/14 on $pmux $procmux$2027.
+    dead port 11/14 on $pmux $procmux$2027.
+    dead port 12/14 on $pmux $procmux$2027.
+    dead port 13/14 on $pmux $procmux$2027.
+    dead port 2/2 on $mux $procmux$1755.
+    dead port 1/14 on $pmux $procmux$1398.
+    dead port 2/14 on $pmux $procmux$1398.
+    dead port 3/14 on $pmux $procmux$1398.
+    dead port 4/14 on $pmux $procmux$1398.
+    dead port 5/14 on $pmux $procmux$1398.
+    dead port 6/14 on $pmux $procmux$1398.
+    dead port 7/14 on $pmux $procmux$1398.
+    dead port 8/14 on $pmux $procmux$1398.
+    dead port 9/14 on $pmux $procmux$1398.
+    dead port 10/14 on $pmux $procmux$1398.
+    dead port 11/14 on $pmux $procmux$1398.
+    dead port 12/14 on $pmux $procmux$1398.
+    dead port 13/14 on $pmux $procmux$1398.
+    dead port 2/2 on $mux $procmux$1395.
+    dead port 1/14 on $pmux $procmux$858.
+    dead port 2/14 on $pmux $procmux$858.
+    dead port 3/14 on $pmux $procmux$858.
+    dead port 4/14 on $pmux $procmux$858.
+    dead port 5/14 on $pmux $procmux$858.
+    dead port 6/14 on $pmux $procmux$858.
+    dead port 7/14 on $pmux $procmux$858.
+    dead port 8/14 on $pmux $procmux$858.
+    dead port 9/14 on $pmux $procmux$858.
+    dead port 10/14 on $pmux $procmux$858.
+    dead port 11/14 on $pmux $procmux$858.
+    dead port 12/14 on $pmux $procmux$858.
+    dead port 13/14 on $pmux $procmux$858.
+    dead port 2/2 on $mux $procmux$855.
+    dead port 2/2 on $mux $procmux$851.
+    dead port 1/2 on $mux $procmux$848.
+    dead port 1/2 on $mux $procmux$845.
+    dead port 2/2 on $mux $procmux$842.
+    dead port 2/2 on $mux $procmux$1391.
+    dead port 1/21 on $pmux $procmux$2620.
+    dead port 2/21 on $pmux $procmux$2620.
+    dead port 3/21 on $pmux $procmux$2620.
+    dead port 4/21 on $pmux $procmux$2620.
+    dead port 5/21 on $pmux $procmux$2620.
+    dead port 6/21 on $pmux $procmux$2620.
+    dead port 7/21 on $pmux $procmux$2620.
+    dead port 8/21 on $pmux $procmux$2620.
+    dead port 9/21 on $pmux $procmux$2620.
+    dead port 10/21 on $pmux $procmux$2620.
+    dead port 11/21 on $pmux $procmux$2620.
+    dead port 12/21 on $pmux $procmux$2620.
+    dead port 13/21 on $pmux $procmux$2620.
+    dead port 14/21 on $pmux $procmux$2620.
+    dead port 15/21 on $pmux $procmux$2620.
+    dead port 16/21 on $pmux $procmux$2620.
+    dead port 17/21 on $pmux $procmux$2620.
+    dead port 18/21 on $pmux $procmux$2620.
+    dead port 19/21 on $pmux $procmux$2620.
+    dead port 20/21 on $pmux $procmux$2620.
+    dead port 1/2 on $mux $procmux$1388.
+    dead port 1/2 on $mux $procmux$1385.
+    dead port 2/2 on $mux $procmux$1382.
+    dead port 2/2 on $mux $procmux$1751.
+    dead port 1/2 on $mux $procmux$2278.
+    dead port 1/2 on $mux $procmux$1748.
+    dead port 1/2 on $mux $procmux$1745.
+    dead port 2/2 on $mux $procmux$1742.
+    dead port 2/2 on $mux $procmux$1991.
+    dead port 1/2 on $mux $procmux$1988.
+    dead port 1/2 on $mux $procmux$1985.
+    dead port 2/2 on $mux $procmux$2021.
+    dead port 2/2 on $mux $procmux$1982.
+    dead port 1/14 on $pmux $procmux$828.
+    dead port 2/14 on $pmux $procmux$828.
+    dead port 3/14 on $pmux $procmux$828.
+    dead port 4/14 on $pmux $procmux$828.
+    dead port 5/14 on $pmux $procmux$828.
+    dead port 6/14 on $pmux $procmux$828.
+    dead port 7/14 on $pmux $procmux$828.
+    dead port 8/14 on $pmux $procmux$828.
+    dead port 9/14 on $pmux $procmux$828.
+    dead port 10/14 on $pmux $procmux$828.
+    dead port 11/14 on $pmux $procmux$828.
+    dead port 12/14 on $pmux $procmux$828.
+    dead port 13/14 on $pmux $procmux$828.
+    dead port 1/14 on $pmux $procmux$198.
+    dead port 2/14 on $pmux $procmux$198.
+    dead port 3/14 on $pmux $procmux$198.
+    dead port 4/14 on $pmux $procmux$198.
+    dead port 5/14 on $pmux $procmux$198.
+    dead port 6/14 on $pmux $procmux$198.
+    dead port 7/14 on $pmux $procmux$198.
+    dead port 8/14 on $pmux $procmux$198.
+    dead port 9/14 on $pmux $procmux$198.
+    dead port 10/14 on $pmux $procmux$198.
+    dead port 11/14 on $pmux $procmux$198.
+    dead port 12/14 on $pmux $procmux$198.
+    dead port 13/14 on $pmux $procmux$198.
+    dead port 2/2 on $mux $procmux$2223.
+    dead port 1/2 on $mux $procmux$2018.
+    dead port 2/2 on $mux $procmux$821.
+    dead port 1/2 on $mux $procmux$818.
+    dead port 1/2 on $mux $procmux$815.
+    dead port 2/2 on $mux $procmux$812.
+    dead port 1/2 on $mux $procmux$2364.
+    dead port 2/2 on $mux $procmux$2210.
+    dead port 1/14 on $pmux $procmux$1368.
+    dead port 2/14 on $pmux $procmux$1368.
+    dead port 3/14 on $pmux $procmux$1368.
+    dead port 4/14 on $pmux $procmux$1368.
+    dead port 5/14 on $pmux $procmux$1368.
+    dead port 6/14 on $pmux $procmux$1368.
+    dead port 7/14 on $pmux $procmux$1368.
+    dead port 8/14 on $pmux $procmux$1368.
+    dead port 9/14 on $pmux $procmux$1368.
+    dead port 10/14 on $pmux $procmux$1368.
+    dead port 11/14 on $pmux $procmux$1368.
+    dead port 12/14 on $pmux $procmux$1368.
+    dead port 13/14 on $pmux $procmux$1368.
+    dead port 1/2 on $mux $procmux$2207.
+    dead port 2/2 on $mux $procmux$1361.
+    dead port 1/2 on $mux $procmux$1358.
+    dead port 1/2 on $mux $procmux$1355.
+    dead port 2/2 on $mux $procmux$1352.
+    dead port 1/2 on $mux $procmux$2204.
+    dead port 2/2 on $mux $procmux$2201.
+    dead port 1/14 on $pmux $procmux$798.
+    dead port 2/14 on $pmux $procmux$798.
+    dead port 3/14 on $pmux $procmux$798.
+    dead port 4/14 on $pmux $procmux$798.
+    dead port 5/14 on $pmux $procmux$798.
+    dead port 6/14 on $pmux $procmux$798.
+    dead port 7/14 on $pmux $procmux$798.
+    dead port 8/14 on $pmux $procmux$798.
+    dead port 9/14 on $pmux $procmux$798.
+    dead port 10/14 on $pmux $procmux$798.
+    dead port 11/14 on $pmux $procmux$798.
+    dead port 12/14 on $pmux $procmux$798.
+    dead port 13/14 on $pmux $procmux$798.
+    dead port 2/2 on $mux $procmux$195.
+    dead port 2/2 on $mux $procmux$795.
+    dead port 2/2 on $mux $procmux$791.
+    dead port 1/2 on $mux $procmux$788.
+    dead port 1/2 on $mux $procmux$785.
+    dead port 2/2 on $mux $procmux$191.
+    dead port 2/2 on $mux $procmux$782.
+    dead port 1/14 on $pmux $procmux$1728.
+    dead port 2/14 on $pmux $procmux$1728.
+    dead port 3/14 on $pmux $procmux$1728.
+    dead port 4/14 on $pmux $procmux$1728.
+    dead port 5/14 on $pmux $procmux$1728.
+    dead port 6/14 on $pmux $procmux$1728.
+    dead port 7/14 on $pmux $procmux$1728.
+    dead port 8/14 on $pmux $procmux$1728.
+    dead port 9/14 on $pmux $procmux$1728.
+    dead port 10/14 on $pmux $procmux$1728.
+    dead port 11/14 on $pmux $procmux$1728.
+    dead port 12/14 on $pmux $procmux$1728.
+    dead port 13/14 on $pmux $procmux$1728.
+    dead port 1/2 on $mux $procmux$188.
+    dead port 2/2 on $mux $procmux$2361.
+    dead port 2/2 on $mux $procmux$1721.
+    dead port 1/2 on $mux $procmux$1718.
+    dead port 1/2 on $mux $procmux$1715.
+    dead port 2/2 on $mux $procmux$1712.
+    dead port 2/2 on $mux $procmux$2187.
+    dead port 1/2 on $mux $procmux$2184.
+    dead port 1/14 on $pmux $procmux$1338.
+    dead port 2/14 on $pmux $procmux$1338.
+    dead port 3/14 on $pmux $procmux$1338.
+    dead port 4/14 on $pmux $procmux$1338.
+    dead port 5/14 on $pmux $procmux$1338.
+    dead port 6/14 on $pmux $procmux$1338.
+    dead port 7/14 on $pmux $procmux$1338.
+    dead port 8/14 on $pmux $procmux$1338.
+    dead port 9/14 on $pmux $procmux$1338.
+    dead port 10/14 on $pmux $procmux$1338.
+    dead port 11/14 on $pmux $procmux$1338.
+    dead port 12/14 on $pmux $procmux$1338.
+    dead port 13/14 on $pmux $procmux$1338.
+    dead port 1/2 on $mux $procmux$2181.
+    dead port 2/2 on $mux $procmux$1335.
+    dead port 1/14 on $pmux $procmux$768.
+    dead port 2/14 on $pmux $procmux$768.
+    dead port 3/14 on $pmux $procmux$768.
+    dead port 4/14 on $pmux $procmux$768.
+    dead port 5/14 on $pmux $procmux$768.
+    dead port 6/14 on $pmux $procmux$768.
+    dead port 7/14 on $pmux $procmux$768.
+    dead port 8/14 on $pmux $procmux$768.
+    dead port 9/14 on $pmux $procmux$768.
+    dead port 10/14 on $pmux $procmux$768.
+    dead port 11/14 on $pmux $procmux$768.
+    dead port 12/14 on $pmux $procmux$768.
+    dead port 13/14 on $pmux $procmux$768.
+    dead port 1/2 on $mux $procmux$2668.
+    dead port 2/2 on $mux $procmux$761.
+    dead port 1/21 on $pmux $procmux$2671.
+    dead port 2/21 on $pmux $procmux$2671.
+    dead port 3/21 on $pmux $procmux$2671.
+    dead port 4/21 on $pmux $procmux$2671.
+    dead port 5/21 on $pmux $procmux$2671.
+    dead port 6/21 on $pmux $procmux$2671.
+    dead port 7/21 on $pmux $procmux$2671.
+    dead port 8/21 on $pmux $procmux$2671.
+    dead port 9/21 on $pmux $procmux$2671.
+    dead port 10/21 on $pmux $procmux$2671.
+    dead port 11/21 on $pmux $procmux$2671.
+    dead port 12/21 on $pmux $procmux$2671.
+    dead port 13/21 on $pmux $procmux$2671.
+    dead port 14/21 on $pmux $procmux$2671.
+    dead port 15/21 on $pmux $procmux$2671.
+    dead port 16/21 on $pmux $procmux$2671.
+    dead port 17/21 on $pmux $procmux$2671.
+    dead port 18/21 on $pmux $procmux$2671.
+    dead port 19/21 on $pmux $procmux$2671.
+    dead port 20/21 on $pmux $procmux$2671.
+    dead port 1/2 on $mux $procmux$758.
+    dead port 1/2 on $mux $procmux$755.
+    dead port 2/2 on $mux $procmux$752.
+    dead port 2/2 on $mux $procmux$1331.
+    dead port 2/2 on $mux $procmux$181.
+    dead port 1/2 on $mux $procmux$1328.
+    dead port 1/2 on $mux $procmux$1325.
+    dead port 2/2 on $mux $procmux$1322.
+    dead port 1/14 on $pmux $procmux$1968.
+    dead port 2/14 on $pmux $procmux$1968.
+    dead port 3/14 on $pmux $procmux$1968.
+    dead port 4/14 on $pmux $procmux$1968.
+    dead port 5/14 on $pmux $procmux$1968.
+    dead port 6/14 on $pmux $procmux$1968.
+    dead port 7/14 on $pmux $procmux$1968.
+    dead port 8/14 on $pmux $procmux$1968.
+    dead port 9/14 on $pmux $procmux$1968.
+    dead port 10/14 on $pmux $procmux$1968.
+    dead port 11/14 on $pmux $procmux$1968.
+    dead port 12/14 on $pmux $procmux$1968.
+    dead port 13/14 on $pmux $procmux$1968.
+    dead port 1/2 on $mux $procmux$178.
+    dead port 2/2 on $mux $procmux$2178.
+    dead port 2/2 on $mux $procmux$1961.
+    dead port 1/2 on $mux $procmux$1958.
+    dead port 2/2 on $mux $procmux$171.
+    dead port 1/2 on $mux $procmux$1955.
+    dead port 2/2 on $mux $procmux$1952.
+    dead port 1/2 on $mux $procmux$168.
+    dead port 1/14 on $pmux $procmux$738.
+    dead port 2/14 on $pmux $procmux$738.
+    dead port 3/14 on $pmux $procmux$738.
+    dead port 4/14 on $pmux $procmux$738.
+    dead port 5/14 on $pmux $procmux$738.
+    dead port 6/14 on $pmux $procmux$738.
+    dead port 7/14 on $pmux $procmux$738.
+    dead port 8/14 on $pmux $procmux$738.
+    dead port 9/14 on $pmux $procmux$738.
+    dead port 10/14 on $pmux $procmux$738.
+    dead port 11/14 on $pmux $procmux$738.
+    dead port 12/14 on $pmux $procmux$738.
+    dead port 13/14 on $pmux $procmux$738.
+    dead port 2/2 on $mux $procmux$735.
+    dead port 2/2 on $mux $procmux$731.
+    dead port 1/2 on $mux $procmux$728.
+    dead port 1/2 on $mux $procmux$725.
+    dead port 2/2 on $mux $procmux$722.
+    dead port 1/14 on $pmux $procmux$1698.
+    dead port 2/14 on $pmux $procmux$1698.
+    dead port 3/14 on $pmux $procmux$1698.
+    dead port 4/14 on $pmux $procmux$1698.
+    dead port 5/14 on $pmux $procmux$1698.
+    dead port 6/14 on $pmux $procmux$1698.
+    dead port 7/14 on $pmux $procmux$1698.
+    dead port 8/14 on $pmux $procmux$1698.
+    dead port 9/14 on $pmux $procmux$1698.
+    dead port 10/14 on $pmux $procmux$1698.
+    dead port 11/14 on $pmux $procmux$1698.
+    dead port 12/14 on $pmux $procmux$1698.
+    dead port 13/14 on $pmux $procmux$1698.
+    dead port 2/2 on $mux $procmux$2168.
+    dead port 2/2 on $mux $procmux$1695.
+    dead port 1/14 on $pmux $procmux$1308.
+    dead port 2/14 on $pmux $procmux$1308.
+    dead port 3/14 on $pmux $procmux$1308.
+    dead port 4/14 on $pmux $procmux$1308.
+    dead port 5/14 on $pmux $procmux$1308.
+    dead port 6/14 on $pmux $procmux$1308.
+    dead port 7/14 on $pmux $procmux$1308.
+    dead port 8/14 on $pmux $procmux$1308.
+    dead port 9/14 on $pmux $procmux$1308.
+    dead port 10/14 on $pmux $procmux$1308.
+    dead port 11/14 on $pmux $procmux$1308.
+    dead port 12/14 on $pmux $procmux$1308.
+    dead port 13/14 on $pmux $procmux$1308.
+    dead port 2/2 on $mux $procmux$1301.
+    dead port 1/2 on $mux $procmux$1298.
+    dead port 1/2 on $mux $procmux$1295.
+    dead port 2/2 on $mux $procmux$1292.
+    dead port 2/2 on $mux $procmux$1691.
+    dead port 1/2 on $mux $procmux$1688.
+    dead port 2/2 on $mux $procmux$161.
+    dead port 1/14 on $pmux $procmux$708.
+    dead port 2/14 on $pmux $procmux$708.
+    dead port 3/14 on $pmux $procmux$708.
+    dead port 4/14 on $pmux $procmux$708.
+    dead port 5/14 on $pmux $procmux$708.
+    dead port 6/14 on $pmux $procmux$708.
+    dead port 7/14 on $pmux $procmux$708.
+    dead port 8/14 on $pmux $procmux$708.
+    dead port 9/14 on $pmux $procmux$708.
+    dead port 10/14 on $pmux $procmux$708.
+    dead port 11/14 on $pmux $procmux$708.
+    dead port 12/14 on $pmux $procmux$708.
+    dead port 13/14 on $pmux $procmux$708.
+    dead port 1/2 on $mux $procmux$1685.
+    dead port 1/2 on $mux $procmux$158.
+    dead port 2/2 on $mux $procmux$701.
+    dead port 1/2 on $mux $procmux$698.
+    dead port 1/2 on $mux $procmux$695.
+    dead port 2/2 on $mux $procmux$151.
+    dead port 2/2 on $mux $procmux$692.
+    dead port 2/2 on $mux $procmux$1682.
+    dead port 1/2 on $mux $procmux$2165.
+    dead port 1/2 on $mux $procmux$2162.
+    dead port 2/2 on $mux $procmux$2159.
+    dead port 2/2 on $mux $procmux$2147.
+    dead port 1/2 on $mux $procmux$2144.
+    dead port 1/2 on $mux $procmux$2141.
+    dead port 1/14 on $pmux $procmux$1278.
+    dead port 2/14 on $pmux $procmux$1278.
+    dead port 3/14 on $pmux $procmux$1278.
+    dead port 4/14 on $pmux $procmux$1278.
+    dead port 5/14 on $pmux $procmux$1278.
+    dead port 6/14 on $pmux $procmux$1278.
+    dead port 7/14 on $pmux $procmux$1278.
+    dead port 8/14 on $pmux $procmux$1278.
+    dead port 9/14 on $pmux $procmux$1278.
+    dead port 10/14 on $pmux $procmux$1278.
+    dead port 11/14 on $pmux $procmux$1278.
+    dead port 12/14 on $pmux $procmux$1278.
+    dead port 13/14 on $pmux $procmux$1278.
+    dead port 2/2 on $mux $procmux$2138.
+    dead port 2/2 on $mux $procmux$1275.
+    dead port 1/14 on $pmux $procmux$678.
+    dead port 2/14 on $pmux $procmux$678.
+    dead port 3/14 on $pmux $procmux$678.
+    dead port 4/14 on $pmux $procmux$678.
+    dead port 5/14 on $pmux $procmux$678.
+    dead port 6/14 on $pmux $procmux$678.
+    dead port 7/14 on $pmux $procmux$678.
+    dead port 8/14 on $pmux $procmux$678.
+    dead port 9/14 on $pmux $procmux$678.
+    dead port 10/14 on $pmux $procmux$678.
+    dead port 11/14 on $pmux $procmux$678.
+    dead port 12/14 on $pmux $procmux$678.
+    dead port 13/14 on $pmux $procmux$678.
+    dead port 2/2 on $mux $procmux$675.
+    dead port 2/2 on $mux $procmux$671.
+    dead port 1/2 on $mux $procmux$668.
+    dead port 1/2 on $mux $procmux$665.
+    dead port 2/2 on $mux $procmux$662.
+    dead port 2/2 on $mux $procmux$143.
+    dead port 2/2 on $mux $procmux$1271.
+    dead port 1/2 on $mux $procmux$1268.
+    dead port 1/2 on $mux $procmux$1265.
+    dead port 2/2 on $mux $procmux$1262.
+    dead port 2/2 on $mux $procmux$135.
+    dead port 1/14 on $pmux $procmux$1938.
+    dead port 2/14 on $pmux $procmux$1938.
+    dead port 3/14 on $pmux $procmux$1938.
+    dead port 4/14 on $pmux $procmux$1938.
+    dead port 5/14 on $pmux $procmux$1938.
+    dead port 6/14 on $pmux $procmux$1938.
+    dead port 7/14 on $pmux $procmux$1938.
+    dead port 8/14 on $pmux $procmux$1938.
+    dead port 9/14 on $pmux $procmux$1938.
+    dead port 10/14 on $pmux $procmux$1938.
+    dead port 11/14 on $pmux $procmux$1938.
+    dead port 12/14 on $pmux $procmux$1938.
+    dead port 13/14 on $pmux $procmux$1938.
+    dead port 2/2 on $mux $procmux$1935.
+    dead port 1/14 on $pmux $procmux$1668.
+    dead port 2/14 on $pmux $procmux$1668.
+    dead port 3/14 on $pmux $procmux$1668.
+    dead port 4/14 on $pmux $procmux$1668.
+    dead port 5/14 on $pmux $procmux$1668.
+    dead port 6/14 on $pmux $procmux$1668.
+    dead port 7/14 on $pmux $procmux$1668.
+    dead port 8/14 on $pmux $procmux$1668.
+    dead port 9/14 on $pmux $procmux$1668.
+    dead port 10/14 on $pmux $procmux$1668.
+    dead port 11/14 on $pmux $procmux$1668.
+    dead port 12/14 on $pmux $procmux$1668.
+    dead port 13/14 on $pmux $procmux$1668.
+    dead port 2/2 on $mux $procmux$1661.
+    dead port 1/2 on $mux $procmux$1658.
+    dead port 1/14 on $pmux $procmux$648.
+    dead port 2/14 on $pmux $procmux$648.
+    dead port 3/14 on $pmux $procmux$648.
+    dead port 4/14 on $pmux $procmux$648.
+    dead port 5/14 on $pmux $procmux$648.
+    dead port 6/14 on $pmux $procmux$648.
+    dead port 7/14 on $pmux $procmux$648.
+    dead port 8/14 on $pmux $procmux$648.
+    dead port 9/14 on $pmux $procmux$648.
+    dead port 10/14 on $pmux $procmux$648.
+    dead port 11/14 on $pmux $procmux$648.
+    dead port 12/14 on $pmux $procmux$648.
+    dead port 13/14 on $pmux $procmux$648.
+    dead port 1/2 on $mux $procmux$1655.
+    dead port 2/2 on $mux $procmux$641.
+    dead port 1/2 on $mux $procmux$638.
+    dead port 1/2 on $mux $procmux$635.
+    dead port 2/2 on $mux $procmux$632.
+    dead port 2/2 on $mux $procmux$1652.
+    dead port 2/2 on $mux $procmux$1931.
+    dead port 1/2 on $mux $procmux$1928.
+    dead port 1/14 on $pmux $procmux$1248.
+    dead port 2/14 on $pmux $procmux$1248.
+    dead port 3/14 on $pmux $procmux$1248.
+    dead port 4/14 on $pmux $procmux$1248.
+    dead port 5/14 on $pmux $procmux$1248.
+    dead port 6/14 on $pmux $procmux$1248.
+    dead port 7/14 on $pmux $procmux$1248.
+    dead port 8/14 on $pmux $procmux$1248.
+    dead port 9/14 on $pmux $procmux$1248.
+    dead port 10/14 on $pmux $procmux$1248.
+    dead port 11/14 on $pmux $procmux$1248.
+    dead port 12/14 on $pmux $procmux$1248.
+    dead port 13/14 on $pmux $procmux$1248.
+    dead port 2/2 on $mux $procmux$127.
+    dead port 1/2 on $mux $procmux$1925.
+    dead port 2/2 on $mux $procmux$1241.
+    dead port 1/2 on $mux $procmux$1238.
+    dead port 1/2 on $mux $procmux$1235.
+    dead port 2/2 on $mux $procmux$1232.
+    dead port 2/2 on $mux $procmux$119.
+    dead port 2/2 on $mux $procmux$1922.
+    dead port 1/14 on $pmux $procmux$618.
+    dead port 2/14 on $pmux $procmux$618.
+    dead port 3/14 on $pmux $procmux$618.
+    dead port 4/14 on $pmux $procmux$618.
+    dead port 5/14 on $pmux $procmux$618.
+    dead port 6/14 on $pmux $procmux$618.
+    dead port 7/14 on $pmux $procmux$618.
+    dead port 8/14 on $pmux $procmux$618.
+    dead port 9/14 on $pmux $procmux$618.
+    dead port 10/14 on $pmux $procmux$618.
+    dead port 11/14 on $pmux $procmux$618.
+    dead port 12/14 on $pmux $procmux$618.
+    dead port 13/14 on $pmux $procmux$618.
+    dead port 2/2 on $mux $procmux$2127.
+    dead port 2/2 on $mux $procmux$2381.
+    dead port 2/2 on $mux $procmux$615.
+    dead port 2/2 on $mux $procmux$611.
+    dead port 1/2 on $mux $procmux$608.
+    dead port 1/2 on $mux $procmux$605.
+    dead port 2/2 on $mux $procmux$602.
+    dead port 1/2 on $mux $procmux$2124.
+    dead port 1/2 on $mux $procmux$2121.
+    dead port 2/2 on $mux $procmux$2118.
+    dead port 2/2 on $mux $procmux$2109.
+    dead port 1/14 on $pmux $procmux$1638.
+    dead port 2/14 on $pmux $procmux$1638.
+    dead port 3/14 on $pmux $procmux$1638.
+    dead port 4/14 on $pmux $procmux$1638.
+    dead port 5/14 on $pmux $procmux$1638.
+    dead port 6/14 on $pmux $procmux$1638.
+    dead port 7/14 on $pmux $procmux$1638.
+    dead port 8/14 on $pmux $procmux$1638.
+    dead port 9/14 on $pmux $procmux$1638.
+    dead port 10/14 on $pmux $procmux$1638.
+    dead port 11/14 on $pmux $procmux$1638.
+    dead port 12/14 on $pmux $procmux$1638.
+    dead port 13/14 on $pmux $procmux$1638.
+    dead port 1/2 on $mux $procmux$2106.
+    dead port 2/2 on $mux $procmux$1635.
+    dead port 1/14 on $pmux $procmux$1218.
+    dead port 2/14 on $pmux $procmux$1218.
+    dead port 3/14 on $pmux $procmux$1218.
+    dead port 4/14 on $pmux $procmux$1218.
+    dead port 5/14 on $pmux $procmux$1218.
+    dead port 6/14 on $pmux $procmux$1218.
+    dead port 7/14 on $pmux $procmux$1218.
+    dead port 8/14 on $pmux $procmux$1218.
+    dead port 9/14 on $pmux $procmux$1218.
+    dead port 10/14 on $pmux $procmux$1218.
+    dead port 11/14 on $pmux $procmux$1218.
+    dead port 12/14 on $pmux $procmux$1218.
+    dead port 13/14 on $pmux $procmux$1218.
+    dead port 2/2 on $mux $procmux$1215.
+    dead port 1/14 on $pmux $procmux$588.
+    dead port 2/14 on $pmux $procmux$588.
+    dead port 3/14 on $pmux $procmux$588.
+    dead port 4/14 on $pmux $procmux$588.
+    dead port 5/14 on $pmux $procmux$588.
+    dead port 6/14 on $pmux $procmux$588.
+    dead port 7/14 on $pmux $procmux$588.
+    dead port 8/14 on $pmux $procmux$588.
+    dead port 9/14 on $pmux $procmux$588.
+    dead port 10/14 on $pmux $procmux$588.
+    dead port 11/14 on $pmux $procmux$588.
+    dead port 12/14 on $pmux $procmux$588.
+    dead port 13/14 on $pmux $procmux$588.
+    dead port 1/2 on $mux $procmux$2389.
+    dead port 2/2 on $mux $procmux$581.
+    dead port 1/2 on $mux $procmux$578.
+    dead port 2/2 on $mux $procmux$2392.
+    dead port 1/2 on $mux $procmux$575.
+    dead port 2/2 on $mux $procmux$572.
+    dead port 2/2 on $mux $procmux$1211.
+    dead port 1/2 on $mux $procmux$1208.
+    dead port 1/2 on $mux $procmux$2400.
+    dead port 1/2 on $mux $procmux$1205.
+    dead port 2/2 on $mux $procmux$1202.
+    dead port 2/2 on $mux $procmux$1631.
+    dead port 1/2 on $mux $procmux$1628.
+    dead port 1/2 on $mux $procmux$1625.
+    dead port 2/2 on $mux $procmux$1622.
+    dead port 1/2 on $mux $procmux$2103.
+    dead port 2/2 on $mux $procmux$2100.
+    dead port 1/14 on $pmux $procmux$1908.
+    dead port 2/14 on $pmux $procmux$1908.
+    dead port 3/14 on $pmux $procmux$1908.
+    dead port 4/14 on $pmux $procmux$1908.
+    dead port 5/14 on $pmux $procmux$1908.
+    dead port 6/14 on $pmux $procmux$1908.
+    dead port 7/14 on $pmux $procmux$1908.
+    dead port 8/14 on $pmux $procmux$1908.
+    dead port 9/14 on $pmux $procmux$1908.
+    dead port 10/14 on $pmux $procmux$1908.
+    dead port 11/14 on $pmux $procmux$1908.
+    dead port 12/14 on $pmux $procmux$1908.
+    dead port 13/14 on $pmux $procmux$1908.
+    dead port 1/14 on $pmux $procmux$558.
+    dead port 2/14 on $pmux $procmux$558.
+    dead port 3/14 on $pmux $procmux$558.
+    dead port 4/14 on $pmux $procmux$558.
+    dead port 5/14 on $pmux $procmux$558.
+    dead port 6/14 on $pmux $procmux$558.
+    dead port 7/14 on $pmux $procmux$558.
+    dead port 8/14 on $pmux $procmux$558.
+    dead port 9/14 on $pmux $procmux$558.
+    dead port 10/14 on $pmux $procmux$558.
+    dead port 11/14 on $pmux $procmux$558.
+    dead port 12/14 on $pmux $procmux$558.
+    dead port 13/14 on $pmux $procmux$558.
+    dead port 2/2 on $mux $procmux$555.
+    dead port 2/2 on $mux $procmux$551.
+    dead port 1/2 on $mux $procmux$548.
+    dead port 1/2 on $mux $procmux$545.
+    dead port 2/2 on $mux $procmux$2403.
+    dead port 2/2 on $mux $procmux$542.
+    dead port 2/2 on $mux $procmux$1901.
+    dead port 1/2 on $mux $procmux$1898.
+    dead port 1/14 on $pmux $procmux$1188.
+    dead port 2/14 on $pmux $procmux$1188.
+    dead port 3/14 on $pmux $procmux$1188.
+    dead port 4/14 on $pmux $procmux$1188.
+    dead port 5/14 on $pmux $procmux$1188.
+    dead port 6/14 on $pmux $procmux$1188.
+    dead port 7/14 on $pmux $procmux$1188.
+    dead port 8/14 on $pmux $procmux$1188.
+    dead port 9/14 on $pmux $procmux$1188.
+    dead port 10/14 on $pmux $procmux$1188.
+    dead port 11/14 on $pmux $procmux$1188.
+    dead port 12/14 on $pmux $procmux$1188.
+    dead port 13/14 on $pmux $procmux$1188.
+    dead port 1/2 on $mux $procmux$1895.
+    dead port 2/2 on $mux $procmux$2408.
+    dead port 2/2 on $mux $procmux$1181.
+    dead port 1/2 on $mux $procmux$2411.
+    dead port 1/2 on $mux $procmux$1178.
+    dead port 1/2 on $mux $procmux$1175.
+    dead port 2/2 on $mux $procmux$2414.
+    dead port 2/2 on $mux $procmux$1172.
+    dead port 2/2 on $mux $procmux$1892.
+    dead port 1/14 on $pmux $procmux$528.
+    dead port 2/14 on $pmux $procmux$528.
+    dead port 3/14 on $pmux $procmux$528.
+    dead port 4/14 on $pmux $procmux$528.
+    dead port 5/14 on $pmux $procmux$528.
+    dead port 6/14 on $pmux $procmux$528.
+    dead port 7/14 on $pmux $procmux$528.
+    dead port 8/14 on $pmux $procmux$528.
+    dead port 9/14 on $pmux $procmux$528.
+    dead port 10/14 on $pmux $procmux$528.
+    dead port 11/14 on $pmux $procmux$528.
+    dead port 12/14 on $pmux $procmux$528.
+    dead port 13/14 on $pmux $procmux$528.
+    dead port 2/2 on $mux $procmux$2092.
+    dead port 2/2 on $mux $procmux$521.
+    dead port 1/2 on $mux $procmux$518.
+    dead port 1/2 on $mux $procmux$515.
+    dead port 2/2 on $mux $procmux$512.
+    dead port 1/14 on $pmux $procmux$1608.
+    dead port 2/14 on $pmux $procmux$1608.
+    dead port 3/14 on $pmux $procmux$1608.
+    dead port 4/14 on $pmux $procmux$1608.
+    dead port 5/14 on $pmux $procmux$1608.
+    dead port 6/14 on $pmux $procmux$1608.
+    dead port 7/14 on $pmux $procmux$1608.
+    dead port 8/14 on $pmux $procmux$1608.
+    dead port 9/14 on $pmux $procmux$1608.
+    dead port 10/14 on $pmux $procmux$1608.
+    dead port 11/14 on $pmux $procmux$1608.
+    dead port 12/14 on $pmux $procmux$1608.
+    dead port 13/14 on $pmux $procmux$1608.
+    dead port 1/2 on $mux $procmux$2089.
+    dead port 2/2 on $mux $procmux$1601.
+    dead port 1/2 on $mux $procmux$1598.
+    dead port 1/2 on $mux $procmux$1595.
+    dead port 2/2 on $mux $procmux$1592.
+    dead port 1/2 on $mux $procmux$2086.
+    dead port 2/2 on $mux $procmux$2083.
+    dead port 1/14 on $pmux $procmux$1158.
+    dead port 2/14 on $pmux $procmux$1158.
+    dead port 3/14 on $pmux $procmux$1158.
+    dead port 4/14 on $pmux $procmux$1158.
+    dead port 5/14 on $pmux $procmux$1158.
+    dead port 6/14 on $pmux $procmux$1158.
+    dead port 7/14 on $pmux $procmux$1158.
+    dead port 8/14 on $pmux $procmux$1158.
+    dead port 9/14 on $pmux $procmux$1158.
+    dead port 10/14 on $pmux $procmux$1158.
+    dead port 11/14 on $pmux $procmux$1158.
+    dead port 12/14 on $pmux $procmux$1158.
+    dead port 13/14 on $pmux $procmux$1158.
+    dead port 1/2 on $mux $procmux$2422.
+    dead port 2/2 on $mux $procmux$1155.
+    dead port 1/14 on $pmux $procmux$498.
+    dead port 2/14 on $pmux $procmux$498.
+    dead port 3/14 on $pmux $procmux$498.
+    dead port 4/14 on $pmux $procmux$498.
+    dead port 5/14 on $pmux $procmux$498.
+    dead port 6/14 on $pmux $procmux$498.
+    dead port 7/14 on $pmux $procmux$498.
+    dead port 8/14 on $pmux $procmux$498.
+    dead port 9/14 on $pmux $procmux$498.
+    dead port 10/14 on $pmux $procmux$498.
+    dead port 11/14 on $pmux $procmux$498.
+    dead port 12/14 on $pmux $procmux$498.
+    dead port 13/14 on $pmux $procmux$498.
+    dead port 2/2 on $mux $procmux$2425.
+    dead port 2/2 on $mux $procmux$495.
+    dead port 2/2 on $mux $procmux$491.
+    dead port 1/2 on $mux $procmux$2432.
+    dead port 1/2 on $mux $procmux$488.
+    dead port 1/2 on $mux $procmux$485.
+    dead port 2/2 on $mux $procmux$482.
+    dead port 2/2 on $mux $procmux$1151.
+    dead port 1/2 on $mux $procmux$1148.
+    dead port 1/2 on $mux $procmux$1145.
+    dead port 2/2 on $mux $procmux$1142.
+    dead port 1/14 on $pmux $procmux$2347.
+    dead port 2/14 on $pmux $procmux$2347.
+    dead port 3/14 on $pmux $procmux$2347.
+    dead port 4/14 on $pmux $procmux$2347.
+    dead port 5/14 on $pmux $procmux$2347.
+    dead port 6/14 on $pmux $procmux$2347.
+    dead port 7/14 on $pmux $procmux$2347.
+    dead port 8/14 on $pmux $procmux$2347.
+    dead port 9/14 on $pmux $procmux$2347.
+    dead port 10/14 on $pmux $procmux$2347.
+    dead port 11/14 on $pmux $procmux$2347.
+    dead port 12/14 on $pmux $procmux$2347.
+    dead port 13/14 on $pmux $procmux$2347.
+    dead port 1/14 on $pmux $procmux$1878.
+    dead port 2/14 on $pmux $procmux$1878.
+    dead port 3/14 on $pmux $procmux$1878.
+    dead port 4/14 on $pmux $procmux$1878.
+    dead port 5/14 on $pmux $procmux$1878.
+    dead port 6/14 on $pmux $procmux$1878.
+    dead port 7/14 on $pmux $procmux$1878.
+    dead port 8/14 on $pmux $procmux$1878.
+    dead port 9/14 on $pmux $procmux$1878.
+    dead port 10/14 on $pmux $procmux$1878.
+    dead port 11/14 on $pmux $procmux$1878.
+    dead port 12/14 on $pmux $procmux$1878.
+    dead port 13/14 on $pmux $procmux$1878.
+    dead port 1/14 on $pmux $procmux$468.
+    dead port 2/14 on $pmux $procmux$468.
+    dead port 3/14 on $pmux $procmux$468.
+    dead port 4/14 on $pmux $procmux$468.
+    dead port 5/14 on $pmux $procmux$468.
+    dead port 6/14 on $pmux $procmux$468.
+    dead port 7/14 on $pmux $procmux$468.
+    dead port 8/14 on $pmux $procmux$468.
+    dead port 9/14 on $pmux $procmux$468.
+    dead port 10/14 on $pmux $procmux$468.
+    dead port 11/14 on $pmux $procmux$468.
+    dead port 12/14 on $pmux $procmux$468.
+    dead port 13/14 on $pmux $procmux$468.
+    dead port 2/2 on $mux $procmux$1875.
+    dead port 2/2 on $mux $procmux$461.
+    dead port 2/2 on $mux $procmux$2435.
+    dead port 1/2 on $mux $procmux$458.
+    dead port 1/2 on $mux $procmux$455.
+    dead port 2/2 on $mux $procmux$452.
+    dead port 1/14 on $pmux $procmux$1578.
+    dead port 2/14 on $pmux $procmux$1578.
+    dead port 3/14 on $pmux $procmux$1578.
+    dead port 4/14 on $pmux $procmux$1578.
+    dead port 5/14 on $pmux $procmux$1578.
+    dead port 6/14 on $pmux $procmux$1578.
+    dead port 7/14 on $pmux $procmux$1578.
+    dead port 8/14 on $pmux $procmux$1578.
+    dead port 9/14 on $pmux $procmux$1578.
+    dead port 10/14 on $pmux $procmux$1578.
+    dead port 11/14 on $pmux $procmux$1578.
+    dead port 12/14 on $pmux $procmux$1578.
+    dead port 13/14 on $pmux $procmux$1578.
+    dead port 2/2 on $mux $procmux$1575.
+    dead port 2/2 on $mux $procmux$2443.
+    dead port 1/14 on $pmux $procmux$1128.
+    dead port 2/14 on $pmux $procmux$1128.
+    dead port 3/14 on $pmux $procmux$1128.
+    dead port 4/14 on $pmux $procmux$1128.
+    dead port 5/14 on $pmux $procmux$1128.
+    dead port 6/14 on $pmux $procmux$1128.
+    dead port 7/14 on $pmux $procmux$1128.
+    dead port 8/14 on $pmux $procmux$1128.
+    dead port 9/14 on $pmux $procmux$1128.
+    dead port 10/14 on $pmux $procmux$1128.
+    dead port 11/14 on $pmux $procmux$1128.
+    dead port 12/14 on $pmux $procmux$1128.
+    dead port 13/14 on $pmux $procmux$1128.
+    dead port 2/2 on $mux $procmux$1121.
+    dead port 2/2 on $mux $procmux$2450.
+    dead port 1/2 on $mux $procmux$1118.
+    dead port 1/2 on $mux $procmux$1115.
+    dead port 2/2 on $mux $procmux$1112.
+    dead port 2/2 on $mux $procmux$1571.
+    dead port 1/2 on $mux $procmux$1568.
+    dead port 1/14 on $pmux $procmux$438.
+    dead port 2/14 on $pmux $procmux$438.
+    dead port 3/14 on $pmux $procmux$438.
+    dead port 4/14 on $pmux $procmux$438.
+    dead port 5/14 on $pmux $procmux$438.
+    dead port 6/14 on $pmux $procmux$438.
+    dead port 7/14 on $pmux $procmux$438.
+    dead port 8/14 on $pmux $procmux$438.
+    dead port 9/14 on $pmux $procmux$438.
+    dead port 10/14 on $pmux $procmux$438.
+    dead port 11/14 on $pmux $procmux$438.
+    dead port 12/14 on $pmux $procmux$438.
+    dead port 13/14 on $pmux $procmux$438.
+    dead port 1/2 on $mux $procmux$1565.
+    dead port 2/2 on $mux $procmux$435.
+    dead port 2/2 on $mux $procmux$431.
+    dead port 1/2 on $mux $procmux$428.
+    dead port 1/2 on $mux $procmux$425.
+    dead port 2/2 on $mux $procmux$422.
+    dead port 2/2 on $mux $procmux$1562.
+    dead port 2/2 on $mux $procmux$1871.
+    dead port 1/2 on $mux $procmux$1868.
+    dead port 1/2 on $mux $procmux$1865.
+    dead port 2/2 on $mux $procmux$1862.
+    dead port 2/2 on $mux $procmux$2341.
+    dead port 1/2 on $mux $procmux$2338.
+    dead port 2/2 on $mux $procmux$2457.
+    dead port 1/14 on $pmux $procmux$1098.
+    dead port 2/14 on $pmux $procmux$1098.
+    dead port 3/14 on $pmux $procmux$1098.
+    dead port 4/14 on $pmux $procmux$1098.
+    dead port 5/14 on $pmux $procmux$1098.
+    dead port 6/14 on $pmux $procmux$1098.
+    dead port 7/14 on $pmux $procmux$1098.
+    dead port 8/14 on $pmux $procmux$1098.
+    dead port 9/14 on $pmux $procmux$1098.
+    dead port 10/14 on $pmux $procmux$1098.
+    dead port 11/14 on $pmux $procmux$1098.
+    dead port 12/14 on $pmux $procmux$1098.
+    dead port 13/14 on $pmux $procmux$1098.
+    dead port 2/2 on $mux $procmux$1095.
+    dead port 2/2 on $mux $procmux$2464.
+    dead port 1/14 on $pmux $procmux$408.
+    dead port 2/14 on $pmux $procmux$408.
+    dead port 3/14 on $pmux $procmux$408.
+    dead port 4/14 on $pmux $procmux$408.
+    dead port 5/14 on $pmux $procmux$408.
+    dead port 6/14 on $pmux $procmux$408.
+    dead port 7/14 on $pmux $procmux$408.
+    dead port 8/14 on $pmux $procmux$408.
+    dead port 9/14 on $pmux $procmux$408.
+    dead port 10/14 on $pmux $procmux$408.
+    dead port 11/14 on $pmux $procmux$408.
+    dead port 12/14 on $pmux $procmux$408.
+    dead port 13/14 on $pmux $procmux$408.
+    dead port 2/2 on $mux $procmux$401.
+    dead port 1/2 on $mux $procmux$398.
+    dead port 1/2 on $mux $procmux$395.
+    dead port 2/2 on $mux $procmux$392.
+    dead port 2/2 on $mux $procmux$1091.
+    dead port 1/2 on $mux $procmux$1088.
+    dead port 1/2 on $mux $procmux$1085.
+    dead port 2/2 on $mux $procmux$1082.
+    dead port 2/2 on $mux $procmux$2331.
+    dead port 2/2 on $mux $procmux$2065.
+    dead port 1/2 on $mux $procmux$2062.
+    dead port 1/14 on $pmux $procmux$1548.
+    dead port 2/14 on $pmux $procmux$1548.
+    dead port 3/14 on $pmux $procmux$1548.
+    dead port 4/14 on $pmux $procmux$1548.
+    dead port 5/14 on $pmux $procmux$1548.
+    dead port 6/14 on $pmux $procmux$1548.
+    dead port 7/14 on $pmux $procmux$1548.
+    dead port 8/14 on $pmux $procmux$1548.
+    dead port 9/14 on $pmux $procmux$1548.
+    dead port 10/14 on $pmux $procmux$1548.
+    dead port 11/14 on $pmux $procmux$1548.
+    dead port 12/14 on $pmux $procmux$1548.
+    dead port 13/14 on $pmux $procmux$1548.
+    dead port 1/2 on $mux $procmux$2059.
+    dead port 2/2 on $mux $procmux$1541.
+    dead port 1/2 on $mux $procmux$1538.
+    dead port 1/14 on $pmux $procmux$378.
+    dead port 2/14 on $pmux $procmux$378.
+    dead port 3/14 on $pmux $procmux$378.
+    dead port 4/14 on $pmux $procmux$378.
+    dead port 5/14 on $pmux $procmux$378.
+    dead port 6/14 on $pmux $procmux$378.
+    dead port 7/14 on $pmux $procmux$378.
+    dead port 8/14 on $pmux $procmux$378.
+    dead port 9/14 on $pmux $procmux$378.
+    dead port 10/14 on $pmux $procmux$378.
+    dead port 11/14 on $pmux $procmux$378.
+    dead port 12/14 on $pmux $procmux$378.
+    dead port 13/14 on $pmux $procmux$378.
+    dead port 1/2 on $mux $procmux$1535.
+    dead port 2/2 on $mux $procmux$375.
+    dead port 2/2 on $mux $procmux$371.
+    dead port 1/2 on $mux $procmux$368.
+    dead port 1/2 on $mux $procmux$365.
+    dead port 2/2 on $mux $procmux$362.
+    dead port 2/2 on $mux $procmux$1532.
+    dead port 2/2 on $mux $procmux$2056.
+    dead port 1/2 on $mux $procmux$2328.
+    dead port 1/14 on $pmux $procmux$1068.
+    dead port 2/14 on $pmux $procmux$1068.
+    dead port 3/14 on $pmux $procmux$1068.
+    dead port 4/14 on $pmux $procmux$1068.
+    dead port 5/14 on $pmux $procmux$1068.
+    dead port 6/14 on $pmux $procmux$1068.
+    dead port 7/14 on $pmux $procmux$1068.
+    dead port 8/14 on $pmux $procmux$1068.
+    dead port 9/14 on $pmux $procmux$1068.
+    dead port 10/14 on $pmux $procmux$1068.
+    dead port 11/14 on $pmux $procmux$1068.
+    dead port 12/14 on $pmux $procmux$1068.
+    dead port 13/14 on $pmux $procmux$1068.
+    dead port 2/2 on $mux $procmux$1061.
+    dead port 2/2 on $mux $procmux$2471.
+    dead port 1/2 on $mux $procmux$1058.
+    dead port 1/2 on $mux $procmux$1055.
+    dead port 2/2 on $mux $procmux$1052.
+    dead port 1/14 on $pmux $procmux$1848.
+    dead port 2/14 on $pmux $procmux$1848.
+    dead port 3/14 on $pmux $procmux$1848.
+    dead port 4/14 on $pmux $procmux$1848.
+    dead port 5/14 on $pmux $procmux$1848.
+    dead port 6/14 on $pmux $procmux$1848.
+    dead port 7/14 on $pmux $procmux$1848.
+    dead port 8/14 on $pmux $procmux$1848.
+    dead port 9/14 on $pmux $procmux$1848.
+    dead port 10/14 on $pmux $procmux$1848.
+    dead port 11/14 on $pmux $procmux$1848.
+    dead port 12/14 on $pmux $procmux$1848.
+    dead port 13/14 on $pmux $procmux$1848.
+    dead port 1/2 on $mux $procmux$2325.
+    dead port 1/14 on $pmux $procmux$348.
+    dead port 2/14 on $pmux $procmux$348.
+    dead port 3/14 on $pmux $procmux$348.
+    dead port 4/14 on $pmux $procmux$348.
+    dead port 5/14 on $pmux $procmux$348.
+    dead port 6/14 on $pmux $procmux$348.
+    dead port 7/14 on $pmux $procmux$348.
+    dead port 8/14 on $pmux $procmux$348.
+    dead port 9/14 on $pmux $procmux$348.
+    dead port 10/14 on $pmux $procmux$348.
+    dead port 11/14 on $pmux $procmux$348.
+    dead port 12/14 on $pmux $procmux$348.
+    dead port 13/14 on $pmux $procmux$348.
+    dead port 2/2 on $mux $procmux$341.
+    dead port 1/2 on $mux $procmux$338.
+    dead port 1/2 on $mux $procmux$335.
+    dead port 2/2 on $mux $procmux$332.
+    dead port 2/2 on $mux $procmux$1841.
+    dead port 2/2 on $mux $procmux$2479.
+    dead port 1/2 on $mux $procmux$1838.
+    dead port 1/2 on $mux $procmux$1835.
+    dead port 2/2 on $mux $procmux$1832.
+    dead port 2/2 on $mux $procmux$2050.
+    dead port 1/2 on $mux $procmux$2047.
+    dead port 1/14 on $pmux $procmux$1518.
+    dead port 2/14 on $pmux $procmux$1518.
+    dead port 3/14 on $pmux $procmux$1518.
+    dead port 4/14 on $pmux $procmux$1518.
+    dead port 5/14 on $pmux $procmux$1518.
+    dead port 6/14 on $pmux $procmux$1518.
+    dead port 7/14 on $pmux $procmux$1518.
+    dead port 8/14 on $pmux $procmux$1518.
+    dead port 9/14 on $pmux $procmux$1518.
+    dead port 10/14 on $pmux $procmux$1518.
+    dead port 11/14 on $pmux $procmux$1518.
+    dead port 12/14 on $pmux $procmux$1518.
+    dead port 13/14 on $pmux $procmux$1518.
+    dead port 1/2 on $mux $procmux$2486.
+    dead port 2/2 on $mux $procmux$2489.
+    dead port 1/2 on $mux $procmux$2044.
+    dead port 2/2 on $mux $procmux$1515.
+    dead port 1/14 on $pmux $procmux$1038.
+    dead port 2/14 on $pmux $procmux$1038.
+    dead port 3/14 on $pmux $procmux$1038.
+    dead port 4/14 on $pmux $procmux$1038.
+    dead port 5/14 on $pmux $procmux$1038.
+    dead port 6/14 on $pmux $procmux$1038.
+    dead port 7/14 on $pmux $procmux$1038.
+    dead port 8/14 on $pmux $procmux$1038.
+    dead port 9/14 on $pmux $procmux$1038.
+    dead port 10/14 on $pmux $procmux$1038.
+    dead port 11/14 on $pmux $procmux$1038.
+    dead port 12/14 on $pmux $procmux$1038.
+    dead port 13/14 on $pmux $procmux$1038.
+    dead port 2/2 on $mux $procmux$1035.
+    dead port 1/14 on $pmux $procmux$318.
+    dead port 2/14 on $pmux $procmux$318.
+    dead port 3/14 on $pmux $procmux$318.
+    dead port 4/14 on $pmux $procmux$318.
+    dead port 5/14 on $pmux $procmux$318.
+    dead port 6/14 on $pmux $procmux$318.
+    dead port 7/14 on $pmux $procmux$318.
+    dead port 8/14 on $pmux $procmux$318.
+    dead port 9/14 on $pmux $procmux$318.
+    dead port 10/14 on $pmux $procmux$318.
+    dead port 11/14 on $pmux $procmux$318.
+    dead port 12/14 on $pmux $procmux$318.
+    dead port 13/14 on $pmux $procmux$318.
+    dead port 2/2 on $mux $procmux$2495.
+    dead port 2/2 on $mux $procmux$315.
+    dead port 2/2 on $mux $procmux$311.
+    dead port 1/2 on $mux $procmux$308.
+    dead port 1/2 on $mux $procmux$305.
+    dead port 2/2 on $mux $procmux$302.
+    dead port 2/2 on $mux $procmux$2500.
+    dead port 2/2 on $mux $procmux$1031.
+    dead port 1/2 on $mux $procmux$1028.
+    dead port 1/2 on $mux $procmux$1025.
+    dead port 2/2 on $mux $procmux$1022.
+    dead port 2/2 on $mux $procmux$1511.
+    dead port 1/2 on $mux $procmux$1508.
+    dead port 1/2 on $mux $procmux$1505.
+    dead port 2/2 on $mux $procmux$1502.
+    dead port 2/2 on $mux $procmux$2041.
+    dead port 2/2 on $mux $procmux$2319.
+    dead port 1/2 on $mux $procmux$2316.
+    dead port 1/14 on $pmux $procmux$288.
+    dead port 2/14 on $pmux $procmux$288.
+    dead port 3/14 on $pmux $procmux$288.
+    dead port 4/14 on $pmux $procmux$288.
+    dead port 5/14 on $pmux $procmux$288.
+    dead port 6/14 on $pmux $procmux$288.
+    dead port 7/14 on $pmux $procmux$288.
+    dead port 8/14 on $pmux $procmux$288.
+    dead port 9/14 on $pmux $procmux$288.
+    dead port 10/14 on $pmux $procmux$288.
+    dead port 11/14 on $pmux $procmux$288.
+    dead port 12/14 on $pmux $procmux$288.
+    dead port 13/14 on $pmux $procmux$288.
+    dead port 1/2 on $mux $procmux$2313.
+    dead port 2/2 on $mux $procmux$281.
+    dead port 1/2 on $mux $procmux$278.
+    dead port 1/2 on $mux $procmux$275.
+    dead port 2/2 on $mux $procmux$272.
+    dead port 2/2 on $mux $procmux$2307.
+    dead port 1/2 on $mux $procmux$2304.
+    dead port 1/14 on $pmux $procmux$1008.
+    dead port 2/14 on $pmux $procmux$1008.
+    dead port 3/14 on $pmux $procmux$1008.
+    dead port 4/14 on $pmux $procmux$1008.
+    dead port 5/14 on $pmux $procmux$1008.
+    dead port 6/14 on $pmux $procmux$1008.
+    dead port 7/14 on $pmux $procmux$1008.
+    dead port 8/14 on $pmux $procmux$1008.
+    dead port 9/14 on $pmux $procmux$1008.
+    dead port 10/14 on $pmux $procmux$1008.
+    dead port 11/14 on $pmux $procmux$1008.
+    dead port 12/14 on $pmux $procmux$1008.
+    dead port 13/14 on $pmux $procmux$1008.
+    dead port 1/2 on $mux $procmux$2301.
+    dead port 2/2 on $mux $procmux$1001.
+    dead port 1/2 on $mux $procmux$998.
+    dead port 1/2 on $mux $procmux$995.
+    dead port 2/2 on $mux $procmux$992.
+    dead port 1/14 on $pmux $procmux$1818.
+    dead port 2/14 on $pmux $procmux$1818.
+    dead port 3/14 on $pmux $procmux$1818.
+    dead port 4/14 on $pmux $procmux$1818.
+    dead port 5/14 on $pmux $procmux$1818.
+    dead port 6/14 on $pmux $procmux$1818.
+    dead port 7/14 on $pmux $procmux$1818.
+    dead port 8/14 on $pmux $procmux$1818.
+    dead port 9/14 on $pmux $procmux$1818.
+    dead port 10/14 on $pmux $procmux$1818.
+    dead port 11/14 on $pmux $procmux$1818.
+    dead port 12/14 on $pmux $procmux$1818.
+    dead port 13/14 on $pmux $procmux$1818.
+    dead port 2/2 on $mux $procmux$2298.
+    dead port 1/14 on $pmux $procmux$258.
+    dead port 2/14 on $pmux $procmux$258.
+    dead port 3/14 on $pmux $procmux$258.
+    dead port 4/14 on $pmux $procmux$258.
+    dead port 5/14 on $pmux $procmux$258.
+    dead port 6/14 on $pmux $procmux$258.
+    dead port 7/14 on $pmux $procmux$258.
+    dead port 8/14 on $pmux $procmux$258.
+    dead port 9/14 on $pmux $procmux$258.
+    dead port 10/14 on $pmux $procmux$258.
+    dead port 11/14 on $pmux $procmux$258.
+    dead port 12/14 on $pmux $procmux$258.
+    dead port 13/14 on $pmux $procmux$258.
+    dead port 2/2 on $mux $procmux$1815.
+    dead port 2/2 on $mux $procmux$255.
+    dead port 2/2 on $mux $procmux$251.
+    dead port 1/2 on $mux $procmux$248.
+    dead port 1/2 on $mux $procmux$245.
+    dead port 2/2 on $mux $procmux$242.
+    dead port 1/14 on $pmux $procmux$1488.
+    dead port 2/14 on $pmux $procmux$1488.
+    dead port 3/14 on $pmux $procmux$1488.
+    dead port 4/14 on $pmux $procmux$1488.
+    dead port 5/14 on $pmux $procmux$1488.
+    dead port 6/14 on $pmux $procmux$1488.
+    dead port 7/14 on $pmux $procmux$1488.
+    dead port 8/14 on $pmux $procmux$1488.
+    dead port 9/14 on $pmux $procmux$1488.
+    dead port 10/14 on $pmux $procmux$1488.
+    dead port 11/14 on $pmux $procmux$1488.
+    dead port 12/14 on $pmux $procmux$1488.
+    dead port 13/14 on $pmux $procmux$1488.
+    dead port 2/2 on $mux $procmux$1481.
+    dead port 1/2 on $mux $procmux$1478.
+    dead port 1/2 on $mux $procmux$1475.
+    dead port 2/2 on $mux $procmux$1472.
+    dead port 2/2 on $mux $procmux$1811.
+    dead port 1/2 on $mux $procmux$1808.
+    dead port 1/14 on $pmux $procmux$978.
+    dead port 2/14 on $pmux $procmux$978.
+    dead port 3/14 on $pmux $procmux$978.
+    dead port 4/14 on $pmux $procmux$978.
+    dead port 5/14 on $pmux $procmux$978.
+    dead port 6/14 on $pmux $procmux$978.
+    dead port 7/14 on $pmux $procmux$978.
+    dead port 8/14 on $pmux $procmux$978.
+    dead port 9/14 on $pmux $procmux$978.
+    dead port 10/14 on $pmux $procmux$978.
+    dead port 11/14 on $pmux $procmux$978.
+    dead port 12/14 on $pmux $procmux$978.
+    dead port 13/14 on $pmux $procmux$978.
+    dead port 1/2 on $mux $procmux$2378.
+    dead port 1/2 on $mux $procmux$1805.
+    dead port 2/2 on $mux $procmux$975.
+    dead port 1/14 on $pmux $procmux$228.
+    dead port 2/14 on $pmux $procmux$228.
+    dead port 3/14 on $pmux $procmux$228.
+    dead port 4/14 on $pmux $procmux$228.
+    dead port 5/14 on $pmux $procmux$228.
+    dead port 6/14 on $pmux $procmux$228.
+    dead port 7/14 on $pmux $procmux$228.
+    dead port 8/14 on $pmux $procmux$228.
+    dead port 9/14 on $pmux $procmux$228.
+    dead port 10/14 on $pmux $procmux$228.
+    dead port 11/14 on $pmux $procmux$228.
+    dead port 12/14 on $pmux $procmux$228.
+    dead port 13/14 on $pmux $procmux$228.
+    dead port 1/14 on $pmux $procmux$1458.
+    dead port 2/14 on $pmux $procmux$1458.
+    dead port 3/14 on $pmux $procmux$1458.
+    dead port 4/14 on $pmux $procmux$1458.
+    dead port 5/14 on $pmux $procmux$1458.
+    dead port 6/14 on $pmux $procmux$1458.
+    dead port 7/14 on $pmux $procmux$1458.
+    dead port 8/14 on $pmux $procmux$1458.
+    dead port 9/14 on $pmux $procmux$1458.
+    dead port 10/14 on $pmux $procmux$1458.
+    dead port 11/14 on $pmux $procmux$1458.
+    dead port 12/14 on $pmux $procmux$1458.
+    dead port 13/14 on $pmux $procmux$1458.
+    dead port 2/2 on $mux $procmux$221.
+    dead port 1/2 on $mux $procmux$218.
+    dead port 1/2 on $mux $procmux$215.
+Removed 1278 multiplexer ports.
+<suppressed ~2241 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu04_csr.
+    New ctrl vector for $pmux cell $procmux$2855: { $auto$opt_reduce.cc:137:opt_pmux$2946 $procmux$2543_CMP $procmux$2544_CMP $procmux$2545_CTRL $procmux$2546_CTRL $procmux$2547_CTRL $procmux$2548_CTRL $procmux$2352_CMP $procmux$2353_CMP $procmux$2354_CMP $procmux$2355_CMP $procmux$2356_CMP $procmux$2357_CMP $procmux$2358_CMP $procmux$2359_CMP $procmux$2360_CMP }
+    New ctrl vector for $pmux cell $procmux$2069: $auto$opt_reduce.cc:137:opt_pmux$2948
+    New ctrl vector for $pmux cell $procmux$2786: { $auto$opt_reduce.cc:137:opt_pmux$2950 $procmux$2543_CMP $procmux$2544_CMP $procmux$2545_CTRL $procmux$2546_CTRL $procmux$2547_CTRL $procmux$2548_CTRL $procmux$2352_CMP $procmux$2353_CMP $procmux$2354_CMP $procmux$2355_CMP $procmux$2356_CMP $procmux$2357_CMP $procmux$2358_CMP $procmux$2359_CMP $procmux$2559_CMP $procmux$2360_CMP }
+    New ctrl vector for $pmux cell $procmux$2924: $auto$opt_reduce.cc:137:opt_pmux$2952
+    New ctrl vector for $pmux cell $procmux$2878: { $auto$opt_reduce.cc:137:opt_pmux$2954 $procmux$2543_CMP $procmux$2544_CMP $procmux$2545_CTRL $procmux$2546_CTRL $procmux$2547_CTRL $procmux$2548_CTRL $procmux$2352_CMP $procmux$2353_CMP $procmux$2354_CMP $procmux$2355_CMP $procmux$2356_CMP $procmux$2357_CMP $procmux$2358_CMP $procmux$2359_CMP $procmux$2559_CMP $procmux$2360_CMP }
+    New ctrl vector for $pmux cell $procmux$2717: { $auto$opt_reduce.cc:137:opt_pmux$2956 $procmux$2543_CMP $procmux$2544_CMP $procmux$2545_CTRL $procmux$2546_CTRL $procmux$2547_CTRL $procmux$2548_CTRL $procmux$2549_CMP $procmux$2352_CMP $procmux$2353_CMP $procmux$2354_CMP $procmux$2355_CMP $procmux$2356_CMP $procmux$2357_CMP $procmux$2358_CMP $procmux$2359_CMP $procmux$2360_CMP }
+    New ctrl vector for $pmux cell $procmux$2809: { $auto$opt_reduce.cc:137:opt_pmux$2958 $procmux$2543_CMP $procmux$2544_CMP $procmux$2545_CTRL $procmux$2546_CTRL $procmux$2547_CTRL $procmux$2548_CTRL $procmux$2352_CMP $procmux$2353_CMP $procmux$2354_CMP $procmux$2355_CMP $procmux$2356_CMP $procmux$2357_CMP $procmux$2358_CMP $procmux$2359_CMP $procmux$2360_CMP }
+    New ctrl vector for $pmux cell $procmux$2740: { $auto$opt_reduce.cc:137:opt_pmux$2960 $procmux$2543_CMP $procmux$2544_CMP $procmux$2545_CTRL $procmux$2546_CTRL $procmux$2547_CTRL $procmux$2548_CTRL $procmux$2352_CMP $procmux$2353_CMP $procmux$2354_CMP $procmux$2355_CMP $procmux$2356_CMP $procmux$2357_CMP $procmux$2358_CMP $procmux$2359_CMP $procmux$2559_CMP $procmux$2360_CMP }
+    New ctrl vector for $pmux cell $procmux$2540: { $auto$opt_reduce.cc:137:opt_pmux$2962 $procmux$2543_CMP $procmux$2544_CMP $procmux$2545_CTRL $procmux$2546_CTRL $procmux$2547_CTRL $procmux$2548_CTRL $procmux$2352_CMP $procmux$2353_CMP $procmux$2354_CMP $procmux$2355_CMP $procmux$2356_CMP $procmux$2357_CMP $procmux$2358_CMP $procmux$2359_CMP $procmux$2360_CMP }
+    New ctrl vector for $pmux cell $procmux$2832: { $auto$opt_reduce.cc:137:opt_pmux$2964 $procmux$2543_CMP $procmux$2544_CMP $procmux$2545_CTRL $procmux$2546_CTRL $procmux$2547_CTRL $procmux$2548_CTRL $procmux$2352_CMP $procmux$2353_CMP $procmux$2354_CMP $procmux$2355_CMP $procmux$2356_CMP $procmux$2357_CMP $procmux$2358_CMP $procmux$2359_CMP $procmux$2559_CMP $procmux$2360_CMP }
+    New ctrl vector for $bmux cell $61: \counter_index [1:0]
+    New ctrl vector for $pmux cell $procmux$2901: { $auto$opt_reduce.cc:137:opt_pmux$2966 $procmux$2543_CMP $procmux$2544_CMP $procmux$2545_CTRL $procmux$2546_CTRL $procmux$2547_CTRL $procmux$2548_CTRL $procmux$2549_CMP $procmux$2352_CMP $procmux$2353_CMP $procmux$2354_CMP $procmux$2355_CMP $procmux$2356_CMP $procmux$2357_CMP $procmux$2358_CMP $procmux$2359_CMP $procmux$2360_CMP }
+    New ctrl vector for $pmux cell $procmux$2643: { $procmux$2541_CMP $auto$opt_reduce.cc:137:opt_pmux$2968 $procmux$2543_CMP $procmux$2544_CMP $procmux$2545_CTRL $procmux$2546_CTRL $procmux$2547_CTRL $procmux$2548_CTRL $procmux$2352_CMP $procmux$2353_CMP $procmux$2354_CMP $procmux$2355_CMP $procmux$2356_CMP $procmux$2357_CMP $procmux$2358_CMP $procmux$2359_CMP $procmux$2360_CMP }
+    New ctrl vector for $pmux cell $procmux$2694: { $auto$opt_reduce.cc:137:opt_pmux$2970 $procmux$2543_CMP $procmux$2544_CMP $procmux$2545_CTRL $procmux$2546_CTRL $procmux$2547_CTRL $procmux$2548_CTRL $procmux$2352_CMP $procmux$2353_CMP $procmux$2354_CMP $procmux$2355_CMP $procmux$2356_CMP $procmux$2357_CMP $procmux$2358_CMP $procmux$2359_CMP $procmux$2559_CMP $procmux$2360_CMP }
+    New ctrl vector for $pmux cell $procmux$2763: { $auto$opt_reduce.cc:137:opt_pmux$2972 $procmux$2543_CMP $procmux$2544_CMP $procmux$2545_CTRL $procmux$2546_CTRL $procmux$2547_CTRL $procmux$2548_CTRL $procmux$2352_CMP $procmux$2353_CMP $procmux$2354_CMP $procmux$2355_CMP $procmux$2356_CMP $procmux$2357_CMP $procmux$2358_CMP $procmux$2359_CMP $procmux$2360_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2945: { $procmux$2559_CMP $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2949: { $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2951: { $procmux$2559_CMP $procmux$2555_CMP $procmux$2549_CMP $procmux$2548_CMP [1] $procmux$2547_CMP [1] $procmux$2546_CMP [1] $procmux$2545_CMP [1] $procmux$2544_CMP $procmux$2543_CMP $procmux$2542_CMP $procmux$2541_CMP $procmux$2360_CMP $procmux$2359_CMP $procmux$2358_CMP $procmux$2357_CMP $procmux$2356_CMP $procmux$2355_CMP $procmux$2354_CMP $procmux$2353_CMP $procmux$2352_CMP $procmux$2351_CMP $procmux$2350_CMP $procmux$2349_CMP $procmux$2348_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2953: { $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2955: { $procmux$2559_CMP $procmux$2555_CMP $procmux$2542_CMP $procmux$2541_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2957: { $procmux$2559_CMP $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2959: { $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2961: { $procmux$2559_CMP $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2963: { $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2965: { $procmux$2559_CMP $procmux$2555_CMP $procmux$2542_CMP $procmux$2541_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2967: { $procmux$2559_CMP $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2969: { $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2971: { $procmux$2559_CMP $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP }
+  Optimizing cells in module \cpu04_csr.
+Performed a total of 28 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_csr'.
+Computing hashes of 370 cells of `\cpu04_csr'.
+Finding duplicate cells in `\cpu04_csr'.
+Computing hashes of 350 cells of `\cpu04_csr'.
+Finding duplicate cells in `\cpu04_csr'.
+<suppressed ~60 debug messages>
+Removed a total of 20 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_csr..
+Removed 1 unused cells and 1740 unused wires.
+<suppressed ~2 debug messages>
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_csr.
+
+2.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu04_csr..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~469 debug messages>
+
+2.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu04_csr.
+Performed a total of 0 changes.
+
+2.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_csr'.
+Computing hashes of 349 cells of `\cpu04_csr'.
+Finding duplicate cells in `\cpu04_csr'.
+Removed a total of 0 cells.
+
+2.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_csr..
+
+2.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_csr.
+
+2.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$28 ($ge).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$29 ($le).
+Removed top 30 bits (of 32) from port A of cell cpu04_csr.$31 ($mul).
+Removed top 29 bits (of 32) from port B of cell cpu04_csr.$31 ($mul).
+Removed top 27 bits (of 33) from port B of cell cpu04_csr.$32 ($shiftx).
+Removed top 27 bits (of 33) from port B of cell cpu04_csr.$33 ($shiftx).
+Removed top 27 bits (of 33) from port B of cell cpu04_csr.$34 ($shiftx).
+Removed top 27 bits (of 33) from port B of cell cpu04_csr.$35 ($shiftx).
+Removed top 27 bits (of 33) from port B of cell cpu04_csr.$36 ($shiftx).
+Removed top 27 bits (of 33) from port B of cell cpu04_csr.$37 ($shiftx).
+Removed top 27 bits (of 33) from port B of cell cpu04_csr.$38 ($shiftx).
+Removed top 27 bits (of 33) from port B of cell cpu04_csr.$39 ($shiftx).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$40 ($ge).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$41 ($le).
+Removed top 63 bits (of 64) from port B of cell cpu04_csr.$85 ($add).
+Removed top 63 bits (of 64) from port B of cell cpu04_csr.$89 ($add).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$99 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$109 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$112 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$125 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$128 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$141 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$144 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$150 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$157 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$160 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$173 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$176 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$189 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$192 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$205 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$208 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$214 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$221 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$224 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$237 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$240 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$253 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$256 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$269 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$272 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$278 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$285 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$288 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$301 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$304 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$317 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$320 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$333 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$336 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$342 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$349 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$procmux$2352_CMP0 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$procmux$2353_CMP0 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$procmux$2354_CMP0 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$procmux$2355_CMP0 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$procmux$2356_CMP0 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$procmux$2357_CMP0 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$procmux$2358_CMP0 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$procmux$2359_CMP0 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$procmux$2360_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell cpu04_csr.$procmux$2517_CMP0 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$procmux$2549_CMP0 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$procmux$2555_CMP0 ($eq).
+Removed top 2 bits (of 12) from port B of cell cpu04_csr.$procmux$2559_CMP0 ($eq).
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_csr..
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_csr.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_csr'.
+Computing hashes of 349 cells of `\cpu04_csr'.
+Finding duplicate cells in `\cpu04_csr'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_csr..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Executing SORT pass.
+
+2.13. Printing statistics.
+
+=== cpu04_csr ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      317 wires
+     9679 wire bits
+       36 public wires
+     2604 public wire bits
+       20 ports
+      219 port bits
+      349 cells
+        2   $add
+        1   $and
+        2   $bmux
+       44   $dff
+       69   $eq
+        2   $ge
+        2   $le
+       61   $logic_and
+       22   $logic_not
+        5   $logic_or
+        1   $lt
+        1   $mul
+      100   $mux
+        2   $ne
+        1   $not
+        1   $or
+       15   $pmux
+       10   $reduce_or
+        8   $shiftx
+
+2.14. Executing CHECK pass (checking for obvious problems).
+Checking module cpu04_csr...
+Found and reported 0 problems.
+
+3. Executing ASYNC2SYNC pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_csr..
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_csr.
+<suppressed ~2 debug messages>
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_csr'.
+Computing hashes of 348 cells of `\cpu04_csr'.
+Finding duplicate cells in `\cpu04_csr'.
+Removed a total of 0 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu04_csr..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~469 debug messages>
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu04_csr.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_csr'.
+Computing hashes of 348 cells of `\cpu04_csr'.
+Finding duplicate cells in `\cpu04_csr'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $driver$state_q.privilege ($dff) from module cpu04_csr (D = $procmux$2335_Y, Q = \state_q [1089:1088], rval = 2'11).
+Adding EN signal on $auto$ff.cc:337:slice$2973 ($sdff) from module cpu04_csr (D = \state_q [1068:1067], Q = \state_q [1089:1088]).
+Adding SRST signal on $driver$state_q.pmpcfg[9] ($dff) from module cpu04_csr (D = $procmux$148_Y [591:584], Q = \state_q [591:584], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$2979 ($sdff) from module cpu04_csr (D = { \write_value [15] 2'00 \write_value [12:10] $procmux$1393_Y \write_value [8] }, Q = \state_q [591:584]).
+Adding SRST signal on $driver$state_q.pmpcfg[8] ($dff) from module cpu04_csr (D = $procmux$148_Y [583:576], Q = \state_q [583:576], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$2989 ($sdff) from module cpu04_csr (D = { \write_value [7] 2'00 \write_value [4:2] $procmux$1033_Y \write_value [0] }, Q = \state_q [583:576]).
+Adding SRST signal on $driver$state_q.pmpcfg[7] ($dff) from module cpu04_csr (D = $procmux$148_Y [575:568], Q = \state_q [575:568], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$2999 ($sdff) from module cpu04_csr (D = { \write_value [31] 2'00 \write_value [28:26] $procmux$1153_Y \write_value [24] }, Q = \state_q [575:568]).
+Adding SRST signal on $driver$state_q.pmpcfg[6] ($dff) from module cpu04_csr (D = $procmux$148_Y [567:560], Q = \state_q [567:560], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3009 ($sdff) from module cpu04_csr (D = { \write_value [23] 2'00 \write_value [20:18] $procmux$1273_Y \write_value [16] }, Q = \state_q [567:560]).
+Adding SRST signal on $driver$state_q.pmpcfg[5] ($dff) from module cpu04_csr (D = $procmux$148_Y [559:552], Q = \state_q [559:552], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3019 ($sdff) from module cpu04_csr (D = { \write_value [15] 2'00 \write_value [12:10] $procmux$1393_Y \write_value [8] }, Q = \state_q [559:552]).
+Adding SRST signal on $driver$state_q.pmpcfg[4] ($dff) from module cpu04_csr (D = $procmux$148_Y [551:544], Q = \state_q [551:544], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3029 ($sdff) from module cpu04_csr (D = { \write_value [7] 2'00 \write_value [4:2] $procmux$1033_Y \write_value [0] }, Q = \state_q [551:544]).
+Adding SRST signal on $driver$state_q.pmpcfg[3] ($dff) from module cpu04_csr (D = $procmux$148_Y [543:536], Q = \state_q [543:536], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3039 ($sdff) from module cpu04_csr (D = { \write_value [31] 2'00 \write_value [28:26] $procmux$1153_Y \write_value [24] }, Q = \state_q [543:536]).
+Adding SRST signal on $driver$state_q.pmpcfg[2] ($dff) from module cpu04_csr (D = $procmux$148_Y [535:528], Q = \state_q [535:528], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3049 ($sdff) from module cpu04_csr (D = { \write_value [23] 2'00 \write_value [20:18] $procmux$1273_Y \write_value [16] }, Q = \state_q [535:528]).
+Adding SRST signal on $driver$state_q.pmpcfg[1] ($dff) from module cpu04_csr (D = $procmux$148_Y [527:520], Q = \state_q [527:520], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3059 ($sdff) from module cpu04_csr (D = { \write_value [15] 2'00 \write_value [12:10] $procmux$1393_Y \write_value [8] }, Q = \state_q [527:520]).
+Adding SRST signal on $driver$state_q.pmpcfg[15] ($dff) from module cpu04_csr (D = $procmux$148_Y [639:632], Q = \state_q [639:632], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3069 ($sdff) from module cpu04_csr (D = { \write_value [31] 2'00 \write_value [28:26] $procmux$1153_Y \write_value [24] }, Q = \state_q [639:632]).
+Adding SRST signal on $driver$state_q.pmpcfg[14] ($dff) from module cpu04_csr (D = $procmux$148_Y [631:624], Q = \state_q [631:624], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3079 ($sdff) from module cpu04_csr (D = { \write_value [23] 2'00 \write_value [20:18] $procmux$1273_Y \write_value [16] }, Q = \state_q [631:624]).
+Adding SRST signal on $driver$state_q.pmpcfg[13] ($dff) from module cpu04_csr (D = $procmux$148_Y [623:616], Q = \state_q [623:616], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3089 ($sdff) from module cpu04_csr (D = { \write_value [15] 2'00 \write_value [12:10] $procmux$1393_Y \write_value [8] }, Q = \state_q [623:616]).
+Adding SRST signal on $driver$state_q.pmpcfg[12] ($dff) from module cpu04_csr (D = $procmux$148_Y [615:608], Q = \state_q [615:608], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3099 ($sdff) from module cpu04_csr (D = { \write_value [7] 2'00 \write_value [4:2] $procmux$1033_Y \write_value [0] }, Q = \state_q [615:608]).
+Adding SRST signal on $driver$state_q.pmpcfg[11] ($dff) from module cpu04_csr (D = $procmux$148_Y [607:600], Q = \state_q [607:600], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3109 ($sdff) from module cpu04_csr (D = { \write_value [31] 2'00 \write_value [28:26] $procmux$1153_Y \write_value [24] }, Q = \state_q [607:600]).
+Adding SRST signal on $driver$state_q.pmpcfg[10] ($dff) from module cpu04_csr (D = $procmux$148_Y [599:592], Q = \state_q [599:592], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3119 ($sdff) from module cpu04_csr (D = { \write_value [23] 2'00 \write_value [20:18] $procmux$1273_Y \write_value [16] }, Q = \state_q [599:592]).
+Adding SRST signal on $driver$state_q.pmpcfg[0] ($dff) from module cpu04_csr (D = $procmux$148_Y [519:512], Q = \state_q [519:512], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3129 ($sdff) from module cpu04_csr (D = { \write_value [7] 2'00 \write_value [4:2] $procmux$1033_Y \write_value [0] }, Q = \state_q [519:512]).
+Adding SRST signal on $driver$state_q.pmpaddr[9] ($dff) from module cpu04_csr (D = $procmux$148_Y [319:288], Q = \state_q [319:288], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3139 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [319:288]).
+Adding SRST signal on $driver$state_q.pmpaddr[8] ($dff) from module cpu04_csr (D = $procmux$148_Y [287:256], Q = \state_q [287:256], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3151 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [287:256]).
+Adding SRST signal on $driver$state_q.pmpaddr[7] ($dff) from module cpu04_csr (D = $procmux$148_Y [255:224], Q = \state_q [255:224], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3163 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [255:224]).
+Adding SRST signal on $driver$state_q.pmpaddr[6] ($dff) from module cpu04_csr (D = $procmux$148_Y [223:192], Q = \state_q [223:192], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3175 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [223:192]).
+Adding SRST signal on $driver$state_q.pmpaddr[5] ($dff) from module cpu04_csr (D = $procmux$148_Y [191:160], Q = \state_q [191:160], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3187 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [191:160]).
+Adding SRST signal on $driver$state_q.pmpaddr[4] ($dff) from module cpu04_csr (D = $procmux$148_Y [159:128], Q = \state_q [159:128], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3199 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [159:128]).
+Adding SRST signal on $driver$state_q.pmpaddr[3] ($dff) from module cpu04_csr (D = $procmux$148_Y [127:96], Q = \state_q [127:96], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3211 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [127:96]).
+Adding SRST signal on $driver$state_q.pmpaddr[2] ($dff) from module cpu04_csr (D = $procmux$148_Y [95:64], Q = \state_q [95:64], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3223 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [95:64]).
+Adding SRST signal on $driver$state_q.pmpaddr[1] ($dff) from module cpu04_csr (D = $procmux$148_Y [63:32], Q = \state_q [63:32], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3235 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [63:32]).
+Adding SRST signal on $driver$state_q.pmpaddr[15] ($dff) from module cpu04_csr (D = $procmux$148_Y [511:480], Q = \state_q [511:480], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3247 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [511:480]).
+Adding SRST signal on $driver$state_q.pmpaddr[14] ($dff) from module cpu04_csr (D = $procmux$148_Y [479:448], Q = \state_q [479:448], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3257 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [479:448]).
+Adding SRST signal on $driver$state_q.pmpaddr[13] ($dff) from module cpu04_csr (D = $procmux$148_Y [447:416], Q = \state_q [447:416], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3269 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [447:416]).
+Adding SRST signal on $driver$state_q.pmpaddr[12] ($dff) from module cpu04_csr (D = $procmux$148_Y [415:384], Q = \state_q [415:384], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3281 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [415:384]).
+Adding SRST signal on $driver$state_q.pmpaddr[11] ($dff) from module cpu04_csr (D = $procmux$148_Y [383:352], Q = \state_q [383:352], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3293 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [383:352]).
+Adding SRST signal on $driver$state_q.pmpaddr[10] ($dff) from module cpu04_csr (D = $procmux$148_Y [351:320], Q = \state_q [351:320], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3305 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [351:320]).
+Adding SRST signal on $driver$state_q.pmpaddr[0] ($dff) from module cpu04_csr (D = $procmux$148_Y [31:0], Q = \state_q [31:0], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3317 ($sdff) from module cpu04_csr (D = { 2'00 \write_value [29:0] }, Q = \state_q [31:0]).
+Adding SRST signal on $driver$state_q.mtvec ($dff) from module cpu04_csr (D = $procmux$2476_Y [63:32], Q = \state_q [991:960], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3329 ($sdff) from module cpu04_csr (D = { \write_value [31:2] 1'0 $99y }, Q = \state_q [991:960]).
+Adding SRST signal on $driver$state_q.mtval ($dff) from module cpu04_csr (D = $procmux$2468_Y [31:0], Q = \state_q [863:832], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3337 ($sdff) from module cpu04_csr (D = $procmux$2468_Y [31:0], Q = \state_q [863:832]).
+Adding SRST signal on $driver$state_q.mstatus ($dff) from module cpu04_csr (D = { $procmux$2440_Y $procmux$2447_Y $procmux$124_Y $procmux$2454_Y $procmux$132_Y $procmux$140_Y [34:32] }, Q = { \state_q [1087:1060] \state_q [1058:1056] }, rval = 31'0000000000000000000000000000000).
+Adding SRST signal on $driver$state_q.mstatus ($dff) from module cpu04_csr (D = $procmux$2397_Y, Q = \state_q [1059], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3348 ($sdff) from module cpu04_csr (D = $procmux$2397_Y, Q = \state_q [1059]).
+Adding EN signal on $auto$ff.cc:337:slice$3347 ($sdff) from module cpu04_csr (D = { 10'0000000000 \write_value [21] 16'0000000000000000 }, Q = { \state_q [1087:1074] \state_q [1072:1069] \state_q [1066:1064] \state_q [1062:1060] \state_q [1058:1056] }).
+Adding EN signal on $auto$ff.cc:337:slice$3347 ($sdff) from module cpu04_csr (D = { $procmux$2447_Y $procmux$2454_Y }, Q = { \state_q [1068:1067] \state_q [1063] }).
+Adding EN signal on $auto$ff.cc:337:slice$3347 ($sdff) from module cpu04_csr (D = $procmux$2419_Y, Q = \state_q [1073]).
+Adding SRST signal on $driver$state_q.mscratch ($dff) from module cpu04_csr (D = $procmux$2476_Y [31:0], Q = \state_q [959:928], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3385 ($sdff) from module cpu04_csr (D = \write_value, Q = \state_q [959:928]).
+Adding SRST signal on $driver$state_q.minstret ($dff) from module cpu04_csr (D = $procmux$148_Y [703:640], Q = \state_q [703:640], rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3393 ($sdff) from module cpu04_csr (D = $procmux$148_Y [671:640], Q = \state_q [671:640]).
+Adding EN signal on $auto$ff.cc:337:slice$3393 ($sdff) from module cpu04_csr (D = $procmux$148_Y [703:672], Q = \state_q [703:672]).
+Adding SRST signal on $driver$state_q.mie ($dff) from module cpu04_csr (D = $procmux$140_Y [31:0], Q = \state_q [1055:1024], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3400 ($sdff) from module cpu04_csr (D = { 20'00000000000000000000 \write_value [11] 3'000 \write_value [7] 3'000 \write_value [3] 3'000 }, Q = \state_q [1055:1024]).
+Adding SRST signal on $driver$state_q.mepc ($dff) from module cpu04_csr (D = $procmux$2468_Y [95:65], Q = \state_q [927:897], rval = 31'0000000000000000000000000000000).
+Adding SRST signal on $driver$state_q.mepc ($dff) from module cpu04_csr (D = $procmux$2429_Y [896], Q = \state_q [896], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3409 ($sdff) from module cpu04_csr (D = 1'0, Q = \state_q [896]).
+Adding EN signal on $auto$ff.cc:337:slice$3408 ($sdff) from module cpu04_csr (D = $procmux$2468_Y [95:65], Q = \state_q [927:897]).
+Adding SRST signal on $driver$state_q.mcycle ($dff) from module cpu04_csr (D = $procmux$148_Y [767:704], Q = \state_q [767:704], rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3428 ($sdff) from module cpu04_csr (D = $procmux$148_Y [735:704], Q = \state_q [735:704]).
+Adding EN signal on $auto$ff.cc:337:slice$3428 ($sdff) from module cpu04_csr (D = $procmux$148_Y [767:736], Q = \state_q [767:736]).
+Adding SRST signal on $driver$state_q.mcountinhibit ($dff) from module cpu04_csr (D = $procmux$148_Y [799:768], Q = \state_q [799:768], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3435 ($sdff) from module cpu04_csr (D = { 29'00000000000000000000000000000 \write_value [2] 1'0 \write_value [0] }, Q = \state_q [799:768]).
+Adding SRST signal on $driver$state_q.mcounteren ($dff) from module cpu04_csr (D = $procmux$148_Y [831:800], Q = \state_q [831:800], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3443 ($sdff) from module cpu04_csr (D = { 29'00000000000000000000000000000 \write_value [2:0] }, Q = \state_q [831:800]).
+Adding SRST signal on $driver$state_q.mcause ($dff) from module cpu04_csr (D = $procmux$2468_Y [63:32], Q = \state_q [895:864], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3451 ($sdff) from module cpu04_csr (D = $procmux$2468_Y [63:32], Q = \state_q [895:864]).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$3360 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3444 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3436 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3414 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3401 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$3330 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3318 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3318 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3306 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3306 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3294 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3294 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3282 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3282 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3270 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3270 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3258 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3258 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3248 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3248 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3236 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3236 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3224 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3224 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3212 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3212 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3200 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3200 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3188 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3188 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3176 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3176 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3164 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3164 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3152 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3152 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3140 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3140 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3130 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3130 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3120 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3120 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3110 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3110 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3100 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3100 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3090 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3090 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3080 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3080 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3070 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3070 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3060 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3060 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3050 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3050 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3040 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3040 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3030 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3030 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3020 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3020 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3010 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3010 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3000 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3000 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$2990 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$2990 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$2980 ($sdffe) from module cpu04_csr.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$2980 ($sdffe) from module cpu04_csr.
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_csr..
+Removed 19 unused cells and 20 unused wires.
+<suppressed ~20 debug messages>
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_csr.
+<suppressed ~12 debug messages>
+
+7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu04_csr..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~309 debug messages>
+
+7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu04_csr.
+    New ctrl vector for $pmux cell $procmux$2540: { $auto$opt_reduce.cc:137:opt_pmux$3500 $procmux$1019_CMP $procmux$1016_CMP $procmux$1015_CMP $procmux$1014_CMP $procmux$1013_CMP $procmux$2548_CTRL $procmux$2547_CTRL $procmux$2546_CTRL $procmux$2545_CTRL $53y $54y }
+    New ctrl vector for $pmux cell $procmux$2643: { $auto$opt_reduce.cc:137:opt_pmux$3502 $procmux$1019_CMP $procmux$1018_CMP $procmux$1017_CMP $procmux$1016_CMP $procmux$1014_CMP $procmux$1013_CMP $procmux$2548_CTRL $procmux$2547_CTRL $procmux$2546_CTRL $procmux$2545_CTRL $53y $54y $procmux$2541_CMP }
+    New ctrl vector for $pmux cell $procmux$2694: { $auto$opt_reduce.cc:137:opt_pmux$3504 $procmux$2559_CMP $procmux$1019_CMP $procmux$1016_CMP $procmux$1015_CMP $procmux$1014_CMP $procmux$1013_CMP $procmux$2548_CTRL $procmux$2547_CTRL $procmux$2546_CTRL $procmux$2545_CTRL $53y $54y }
+    New ctrl vector for $pmux cell $procmux$2717: { $procmux$1021_CMP $procmux$1020_CMP $procmux$1019_CMP $auto$opt_reduce.cc:137:opt_pmux$3506 $procmux$1016_CMP $procmux$1015_CMP $procmux$1014_CMP $procmux$1013_CMP $procmux$2549_CMP $procmux$2548_CTRL $procmux$2547_CTRL $procmux$2546_CTRL $procmux$2545_CTRL $53y $54y }
+    New ctrl vector for $pmux cell $procmux$2740: { $auto$opt_reduce.cc:137:opt_pmux$3508 $procmux$2559_CMP $procmux$1019_CMP $procmux$1018_CMP $procmux$1017_CMP $procmux$1016_CMP $procmux$1015_CMP $procmux$1014_CMP $procmux$1013_CMP $procmux$2548_CTRL $procmux$2547_CTRL $procmux$2546_CTRL $procmux$2545_CTRL $53y $54y }
+    New ctrl vector for $pmux cell $procmux$2763: { $auto$opt_reduce.cc:137:opt_pmux$3510 $procmux$1018_CMP $procmux$1016_CMP $procmux$1015_CMP $procmux$1014_CMP $procmux$1013_CMP $procmux$2548_CTRL $procmux$2547_CTRL $procmux$2546_CTRL $procmux$2545_CTRL $53y $54y }
+    New ctrl vector for $pmux cell $procmux$2786: { $auto$opt_reduce.cc:137:opt_pmux$3512 $procmux$2559_CMP $procmux$1019_CMP $procmux$1016_CMP $procmux$1015_CMP $procmux$1014_CMP $procmux$1013_CMP $procmux$2548_CTRL $procmux$2547_CTRL $procmux$2546_CTRL $procmux$2545_CTRL $53y $54y }
+    New ctrl vector for $pmux cell $procmux$2809: { $procmux$1021_CMP $auto$opt_reduce.cc:137:opt_pmux$3514 $procmux$1019_CMP $procmux$1016_CMP $procmux$1015_CMP $procmux$1014_CMP $procmux$1013_CMP $procmux$2548_CTRL $procmux$2547_CTRL $procmux$2546_CTRL $procmux$2545_CTRL $53y $54y }
+    New ctrl vector for $pmux cell $procmux$2832: { $auto$opt_reduce.cc:137:opt_pmux$3516 $procmux$2559_CMP $procmux$1019_CMP $procmux$1016_CMP $procmux$1015_CMP $procmux$1014_CMP $procmux$1013_CMP $procmux$2548_CTRL $procmux$2547_CTRL $procmux$2546_CTRL $procmux$2545_CTRL $53y $54y }
+    New ctrl vector for $pmux cell $procmux$2855: { $procmux$1021_CMP $auto$opt_reduce.cc:137:opt_pmux$3518 $procmux$1019_CMP $procmux$1016_CMP $procmux$1015_CMP $procmux$1014_CMP $procmux$1013_CMP $procmux$2548_CTRL $procmux$2547_CTRL $procmux$2546_CTRL $procmux$2545_CTRL $53y $54y }
+    New ctrl vector for $pmux cell $procmux$2878: { $procmux$1021_CMP $procmux$2559_CMP $auto$opt_reduce.cc:137:opt_pmux$3520 $procmux$1019_CMP $procmux$1016_CMP $procmux$1015_CMP $procmux$1014_CMP $procmux$1013_CMP $procmux$2548_CTRL $procmux$2547_CTRL $procmux$2546_CTRL $procmux$2545_CTRL $53y $54y }
+    New ctrl vector for $pmux cell $procmux$2901: { $procmux$1021_CMP $procmux$1020_CMP $procmux$1019_CMP $auto$opt_reduce.cc:137:opt_pmux$3522 $procmux$1016_CMP $procmux$1015_CMP $procmux$1014_CMP $procmux$1013_CMP $procmux$2549_CMP $procmux$2548_CTRL $procmux$2547_CTRL $procmux$2546_CTRL $procmux$2545_CTRL $53y $54y }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3499: { $procmux$2559_CMP $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP $procmux$1021_CMP $procmux$1020_CMP $procmux$1018_CMP $procmux$1017_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3501: { $procmux$2559_CMP $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$1021_CMP $procmux$1020_CMP $procmux$1015_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3503: { $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP $procmux$1021_CMP $procmux$1020_CMP $procmux$1018_CMP $procmux$1017_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3505: { $procmux$2559_CMP $procmux$2555_CMP $procmux$2542_CMP $procmux$2541_CMP $procmux$1018_CMP $procmux$1017_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3507: { $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP $procmux$1021_CMP $procmux$1020_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3509: { $procmux$2559_CMP $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP $procmux$1021_CMP $procmux$1020_CMP $procmux$1019_CMP $procmux$1017_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3511: { $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP $procmux$1021_CMP $procmux$1020_CMP $procmux$1018_CMP $procmux$1017_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3513: { $procmux$2559_CMP $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP $procmux$1020_CMP $procmux$1018_CMP $procmux$1017_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3515: { $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP $procmux$1021_CMP $procmux$1020_CMP $procmux$1018_CMP $procmux$1017_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3517: { $procmux$2559_CMP $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP $procmux$1020_CMP $procmux$1018_CMP $procmux$1017_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3519: { $procmux$2555_CMP $procmux$2549_CMP $procmux$2542_CMP $procmux$2541_CMP $procmux$1020_CMP $procmux$1018_CMP $procmux$1017_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$3521: { $procmux$2559_CMP $procmux$2555_CMP $procmux$2542_CMP $procmux$2541_CMP $procmux$1018_CMP $procmux$1017_CMP }
+  Optimizing cells in module \cpu04_csr.
+Performed a total of 24 changes.
+
+7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_csr'.
+Computing hashes of 542 cells of `\cpu04_csr'.
+Finding duplicate cells in `\cpu04_csr'.
+Computing hashes of 424 cells of `\cpu04_csr'.
+Finding duplicate cells in `\cpu04_csr'.
+Computing hashes of 423 cells of `\cpu04_csr'.
+Finding duplicate cells in `\cpu04_csr'.
+<suppressed ~357 debug messages>
+Removed a total of 119 cells.
+
+7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_csr..
+Removed 4 unused cells and 123 unused wires.
+<suppressed ~5 debug messages>
+
+7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_csr.
+
+7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu04_csr..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~309 debug messages>
+
+7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu04_csr.
+Performed a total of 0 changes.
+
+7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_csr'.
+Computing hashes of 419 cells of `\cpu04_csr'.
+Finding duplicate cells in `\cpu04_csr'.
+Removed a total of 0 cells.
+
+7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_csr..
+
+7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_csr.
+
+7.23. Finished fast OPT passes. (There is nothing left to do.)
+FORMAL_PROPERTY 11
+FORMAL_LEMMAS []
+FORMAL_QUERY sat -seq 4  -set-at 1 rst_ni 0 -set-at 2 rst_ni 1 -set-at 3 rst_ni 1 -set-at 4 rst_ni 1 -set-at 4 formal_query 1 -show formal_query -timeout 300
+
+-- Running command `sat -seq 4  -set-at 1 rst_ni 0 -set-at 2 rst_ni 1 -set-at 3 rst_ni 1 -set-at 4 rst_ni 1 -set-at 4 formal_query 1 -show formal_query -timeout 300' --
+
+8. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint for this timestep: \rst_ni = 1'0
+Final constraint equation: \rst_ni = 1'0
+Imported 419 cells to SAT database.
+No constraints for initial state found.
+
+
+Setting up time step 2:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 419 cells to SAT database.
+
+Setting up time step 3:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Final constraint equation: \rst_ni = 1'1
+Imported 419 cells to SAT database.
+
+Setting up time step 4:
+Import set-constraint for this timestep: \rst_ni = 1'1
+Import set-constraint for this timestep: \formal_query = 1'1
+Final constraint equation: { \formal_query \rst_ni } = 2'11
+Imported 419 cells to SAT database.
+Import show expression: \formal_query
+
+Solving problem with 209088 variables and 567591 clauses..
+SAT solving finished - model found:
+
+  Time Signal Name                       Dec       Hex                                 Bin
+  ---- ------------------------- ----------- --------- -----------------------------------
+  init \state_q [1027]                     0         0                                   0
+  init \state_q [1031]                     0         0                                   0
+  init \state_q [1035]                     0         0                                   0
+  init \state_q [1059]                     0         0                                   0
+  init \state_q [1063]                     0         0                                   0
+  init \state_q [1068:1067]                0         0                                  00
+  init \state_q [1073]                     0         0                                   0
+  init \state_q [1077]                     0         0                                   0
+  init \state_q [1089:1088]                1         1                                  01
+  init \state_q [125:96]                   0         0      000000000000000000000000000000
+  init \state_q [157:128]                  0         0      000000000000000000000000000000
+  init \state_q [189:160]                  0         0      000000000000000000000000000000
+  init \state_q [221:192]                  0         0      000000000000000000000000000000
+  init \state_q [253:224]                  0         0      000000000000000000000000000000
+  init \state_q [285:256]                  0         0      000000000000000000000000000000
+  init \state_q [29:0]                     0         0      000000000000000000000000000000
+  init \state_q [317:288]                  0         0      000000000000000000000000000000
+  init \state_q [349:320]                  0         0      000000000000000000000000000000
+  init \state_q [381:352]                  0         0      000000000000000000000000000000
+  init \state_q [413:384]                  0         0      000000000000000000000000000000
+  init \state_q [445:416]                  0         0      000000000000000000000000000000
+  init \state_q [477:448]                  0         0      000000000000000000000000000000
+  init \state_q [509:480]                  0         0      000000000000000000000000000000
+  init \state_q [516:512]                  0         0                               00000
+  init \state_q [519]                      0         0                                   0
+  init \state_q [524:520]                  0         0                               00000
+  init \state_q [532:527]                  0         0                              000000
+  init \state_q [540:535]                  0         0                              000000
+  init \state_q [548:543]                  0         0                              000000
+  init \state_q [556:551]                  0         0                              000000
+  init \state_q [564:559]                  0         0                              000000
+  init \state_q [572:567]                  0         0                              000000
+  init \state_q [580:575]                  0         0                              000000
+  init \state_q [588:583]                  0         0                              000000
+  init \state_q [591]                      0         0                                   0
+  init \state_q [596:592]                  0         0                               00000
+  init \state_q [604:599]                  0         0                              000000
+  init \state_q [612:607]                  0         0                              000000
+  init \state_q [61:32]                    0         0      000000000000000000000000000000
+  init \state_q [620:615]                  0         0                              000000
+  init \state_q [628:623]                  0         0                              000000
+  init \state_q [636:631]                  0         0                              000000
+  init \state_q [639]                      0         0 FORMAL_COMPLETED {"field": "11", "lemmas": [], "mode": "cover", "target": "csr", "variant": "base"}
+                                  0
+  init \state_q [671:640]                  0         0    00000000000000000000000000000000
+  init \state_q [703:672]                  0         0    00000000000000000000000000000000
+  init \state_q [735:704]                 -1  ffffffff    11111111111111111111111111111111
+  init \state_q [767:736]                 -1  ffffffff    11111111111111111111111111111111
+  init \state_q [768]                      0         0                                   0
+  init \state_q [770]                      0         0                                   0
+  init \state_q [802:800]                  0         0                                 000
+  init \state_q [863:832]                  0         0    00000000000000000000000000000000
+  init \state_q [895:864]                  0         0    00000000000000000000000000000000
+  init \state_q [927:897]                  0         0     0000000000000000000000000000000
+  init \state_q [93:64]                    0         0      000000000000000000000000000000
+  init \state_q [959:928]                  0         0    00000000000000000000000000000000
+  init \state_q [960]                      0         0                                   0
+  init \state_q [991:962]                  0         0      000000000000000000000000000000
+  ---- ------------------------- ----------- --------- -----------------------------------
+     1 \formal_query                       0         0                                   0
+  ---- ------------------------- ----------- --------- -----------------------------------
+     2 \formal_query                       0         0                                   0
+  ---- ------------------------- ----------- --------- -----------------------------------
+     3 \formal_query                       0         0                                   0
+  ---- ------------------------- ----------- --------- -----------------------------------
+     4 \formal_query                       1         1                                   1

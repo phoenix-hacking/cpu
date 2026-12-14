@@ -1,0 +1,3 @@
+read_slang -D BACKLOG5_WITNESS --top cpu06_backlog5_coherence cores/cpu06/rtl/cpu05_pkg.sv cores/cpu06/rtl/cpu06_pkg.sv cores/cpu06/rtl/cpu06_l1.sv cores/cpu06/verification/backlog5/formal/memory_contract.sv cores/cpu06/verification/backlog5/formal/archive/bad-stale-data/cpu06_fabric.sv cores/cpu06/verification/backlog5/formal/coherence.sv;
+cutpoint w:dut.shared_l2.release_response; opt; memory_map; opt; wreduce; opt_clean; async2sync; dffunmap; opt_clean;
+write_smt2 -wires cores/cpu06/verification/backlog5/formal/archive/bad-stale-data/model.smt2;

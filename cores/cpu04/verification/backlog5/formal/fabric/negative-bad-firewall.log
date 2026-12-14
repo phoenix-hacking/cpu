@@ -1,0 +1,613 @@
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "tools/cpu01-04-backlog5-formal.py", "worker", "--target", "fabric", "--variant", "bad-firewall", "--mode", "negative", "--steps", "4", "--bit", "1"]
+SOURCE_HASHES {"cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f", "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7", "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257", "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb", "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597", "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"}
+ENV {"PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"}
+FORMAL_TOOL Yosys 0.71+40 (git sha1 83320dc12, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1) [github.com/YosysHQ/yosys at mmicko/fix_ci]
+FRONTEND read_slang -D SYNTHESIS --top cpu04_fabric  cores/cpu04/rtl/cpu04_pkg.sv cores/cpu04/verification/backlog5/fabric-bad-firewall.sv
+
+-- Running command `read_slang -D SYNTHESIS --top cpu04_fabric  cores/cpu04/rtl/cpu04_pkg.sv cores/cpu04/verification/backlog5/fabric-bad-firewall.sv' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    cpu04_fabric
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `cpu04_fabric.$300'.
+Found and cleaned up 2 empty switches in `\cpu04_fabric.$214'.
+Found and cleaned up 1 empty switch in `\cpu04_fabric.$203'.
+Found and cleaned up 2 empty switches in `\cpu04_fabric.$152'.
+Found and cleaned up 1 empty switch in `\cpu04_fabric.$26'.
+Removing empty process `cpu04_fabric.$4'.
+Cleaned up 6 empty switches.
+<suppressed ~46 debug messages>
+
+1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $203 in module cpu04_fabric.
+Marked 6 switch rules as full_case in process $152 in module cpu04_fabric.
+Marked 17 switch rules as full_case in process $26 in module cpu04_fabric.
+Marked 5 switch rules as full_case in process $214 in module cpu04_fabric.
+Removed a total of 0 dead cases.
+
+1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 20 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.4. Executing PROC_INIT pass (extract init attributes).
+
+1.5. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~48 debug messages>
+
+1.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cpu04_fabric.$203'.
+     1/2: $f_rank$212
+     2/2: $f_rank$207
+Creating decoders for process `\cpu04_fabric.$152'.
+     1/16: $round_robin_q$198
+     2/16: $request_q[69]$197
+     3/16: $state_q$196
+     4/16: $state_q$191
+     5/16: $state_q$192
+     6/16: $owner_q$172
+     7/16: $request_q$171
+     8/16: $state_q$170
+     9/16: $round_robin_q$202
+    10/16: $owner_q$201
+    11/16: $request_q$200
+    12/16: $state_q$199
+    13/16: $176
+    14/16: $160
+    15/16: $157
+    16/16: $154
+Creating decoders for process `\cpu04_fabric.$26'.
+     1/23: $done$135
+     2/23: $master_rsp_o$134
+     3/23: $master_rsp_o$104
+     4/23: $mmio_rsp_ready_o$106
+     5/23: $mem_rsp_ready_o$105
+     6/23: $done$117
+     7/23: $mmio_rsp_ready_o$116
+     8/23: $mem_rsp_ready_o$115
+     9/23: $master_rsp_o$114
+    10/23: $fire$83
+    11/23: $fire$84
+    12/23: $fire$85
+    13/23: $fire$86
+    14/23: $master_req_ready_o$69
+    15/23: $found$64
+    16/23: $chosen$63
+    17/23: $candidate$55
+    18/23: $found$51
+    19/23: $chosen$50
+    20/23: $candidate$42
+    21/23: $found$38
+    22/23: $chosen$37
+    23/23: $candidate$30
+Creating decoders for process `\cpu04_fabric.$214'.
+     1/22: $f_owner$237
+     2/22: $f_request$236
+     3/22: $f_previous_rank$299
+     4/22: $f_response_wait$298
+     5/22: $f_request_wait$297
+     6/22: $f_owner$296
+     7/22: $f_request$295
+     8/22: $f_mmio$294
+     9/22: $f_mem$293
+    10/22: $f_previous_active$292
+    11/22: $f_mmioheld$291
+    12/22: $f_held$290
+    13/22: $f_past$289
+    14/22: $286
+    15/22: $278
+    16/22: $273
+    17/22: $265
+    18/22: $260
+    19/22: $252
+    20/22: $222
+    21/22: $219
+    22/22: $216
+
+1.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\cpu04_fabric.$203'.
+Removing empty process `cpu04_fabric.$203'.
+Found and cleaned up 9 empty switches in `\cpu04_fabric.$152'.
+Removing empty process `cpu04_fabric.$152'.
+Found and cleaned up 27 empty switches in `\cpu04_fabric.$26'.
+Removing empty process `cpu04_fabric.$26'.
+Found and cleaned up 9 empty switches in `\cpu04_fabric.$214'.
+Removing empty process `cpu04_fabric.$214'.
+Cleaned up 48 empty switches.
+
+1.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_fabric.
+<suppressed ~84 debug messages>
+FORMAL_INPUT_PORTS {"\\clk_i": 1, "\\master_req_i": 210, "\\master_rsp_ready_i": 3, "\\mem_req_ready_i": 1, "\\mem_rsp_i": 34, "\\mmio_req_ready_i": 1, "\\mmio_rsp_i": 34, "\\rst_ni": 1}
+FORMAL_OVERAPPROXIMATION []
+
+-- Running command `prep -top cpu04_fabric; async2sync; dffunmap; memory_map; opt_clean; opt' --
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \cpu04_fabric
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \cpu04_fabric
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_fabric.
+
+2.3. Executing FUTURE pass.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_fabric.
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module cpu04_fabric...
+Found and reported 0 problems.
+
+2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_fabric..
+Removed 378 unused cells and 534 unused wires.
+<suppressed ~405 debug messages>
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_fabric.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_fabric'.
+Computing hashes of 176 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+Computing hashes of 160 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+Computing hashes of 155 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+Computing hashes of 153 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+Computing hashes of 152 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+Computing hashes of 151 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+<suppressed ~75 debug messages>
+Removed a total of 25 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu04_fabric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$125.
+    dead port 1/2 on $mux $procmux$128.
+    dead port 2/2 on $mux $procmux$130.
+    dead port 1/2 on $mux $procmux$137.
+    dead port 2/2 on $mux $procmux$139.
+    dead port 2/2 on $mux $procmux$145.
+    dead port 2/2 on $mux $procmux$10.
+    dead port 2/2 on $mux $procmux$16.
+    dead port 2/2 on $mux $procmux$22.
+    dead port 2/2 on $mux $procmux$27.
+    dead port 2/2 on $mux $procmux$30.
+    dead port 2/2 on $mux $procmux$37.
+    dead port 2/2 on $mux $procmux$42.
+    dead port 2/2 on $mux $procmux$47.
+    dead port 2/2 on $mux $procmux$52.
+Removed 15 multiplexer ports.
+<suppressed ~86 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu04_fabric.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_fabric'.
+Computing hashes of 136 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+Computing hashes of 135 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+Computing hashes of 134 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_fabric..
+Removed 0 unused cells and 42 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_fabric.
+
+2.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu04_fabric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~68 debug messages>
+
+2.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu04_fabric.
+Performed a total of 0 changes.
+
+2.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_fabric'.
+Computing hashes of 134 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+Removed a total of 0 cells.
+
+2.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_fabric..
+
+2.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_fabric.
+
+2.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 15 bits (of 32) from port B of cell cpu04_fabric.$0 ($lt).
+Removed top 3 bits (of 32) from port B of cell cpu04_fabric.$7 ($ge).
+Removed top 3 bits (of 32) from port B of cell cpu04_fabric.$8 ($lt).
+Removed top 29 bits (of 32) from port A of cell cpu04_fabric.$27 ($add).
+Removed top 31 bits (of 32) from port B of cell cpu04_fabric.$27 ($add).
+Converting cell cpu04_fabric.$27 ($add) from signed to unsigned.
+Removed top 28 bits (of 32) from port Y of cell cpu04_fabric.$27 ($add).
+Removed top 1 bits (of 3) from port A of cell cpu04_fabric.$27 ($add).
+Removed top 1 bits (of 4) from port Y of cell cpu04_fabric.$27 ($add).
+Removed top 28 bits (of 32) from port A of cell cpu04_fabric.$28 ($ge).
+Removed top 29 bits (of 32) from port B of cell cpu04_fabric.$28 ($ge).
+Converting cell cpu04_fabric.$28 ($ge) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell cpu04_fabric.$28 ($ge).
+Removed top 1 bits (of 3) from port B of cell cpu04_fabric.$28 ($ge).
+Removed top 28 bits (of 32) from port A of cell cpu04_fabric.$29 ($sub).
+Removed top 29 bits (of 32) from port B of cell cpu04_fabric.$29 ($sub).
+Converting cell cpu04_fabric.$29 ($sub) from signed to unsigned.
+Removed top 27 bits (of 32) from port Y of cell cpu04_fabric.$29 ($sub).
+Removed top 1 bits (of 4) from port A of cell cpu04_fabric.$29 ($sub).
+Removed top 1 bits (of 3) from port B of cell cpu04_fabric.$29 ($sub).
+Removed top 1 bits (of 5) from port Y of cell cpu04_fabric.$29 ($sub).
+Removed top 29 bits (of 32) from port A of cell cpu04_fabric.$39 ($add).
+Removed top 30 bits (of 32) from port B of cell cpu04_fabric.$39 ($add).
+Converting cell cpu04_fabric.$39 ($add) from signed to unsigned.
+Removed top 28 bits (of 32) from port Y of cell cpu04_fabric.$39 ($add).
+Removed top 1 bits (of 3) from port A of cell cpu04_fabric.$39 ($add).
+Removed top 1 bits (of 2) from port B of cell cpu04_fabric.$39 ($add).
+Removed top 1 bits (of 4) from port Y of cell cpu04_fabric.$39 ($add).
+Removed top 28 bits (of 32) from port A of cell cpu04_fabric.$40 ($ge).
+Removed top 29 bits (of 32) from port B of cell cpu04_fabric.$40 ($ge).
+Converting cell cpu04_fabric.$40 ($ge) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell cpu04_fabric.$40 ($ge).
+Removed top 1 bits (of 3) from port B of cell cpu04_fabric.$40 ($ge).
+Removed top 28 bits (of 32) from port A of cell cpu04_fabric.$41 ($sub).
+Removed top 29 bits (of 32) from port B of cell cpu04_fabric.$41 ($sub).
+Converting cell cpu04_fabric.$41 ($sub) from signed to unsigned.
+Removed top 27 bits (of 32) from port Y of cell cpu04_fabric.$41 ($sub).
+Removed top 1 bits (of 4) from port A of cell cpu04_fabric.$41 ($sub).
+Removed top 1 bits (of 3) from port B of cell cpu04_fabric.$41 ($sub).
+Removed top 1 bits (of 5) from port Y of cell cpu04_fabric.$41 ($sub).
+Removed top 29 bits (of 32) from port A of cell cpu04_fabric.$52 ($add).
+Removed top 29 bits (of 32) from port B of cell cpu04_fabric.$52 ($add).
+Converting cell cpu04_fabric.$52 ($add) from signed to unsigned.
+Removed top 28 bits (of 32) from port Y of cell cpu04_fabric.$52 ($add).
+Removed top 1 bits (of 3) from port A of cell cpu04_fabric.$52 ($add).
+Removed top 1 bits (of 3) from port B of cell cpu04_fabric.$52 ($add).
+Removed top 1 bits (of 4) from port Y of cell cpu04_fabric.$52 ($add).
+Removed top 28 bits (of 32) from port A of cell cpu04_fabric.$53 ($ge).
+Removed top 29 bits (of 32) from port B of cell cpu04_fabric.$53 ($ge).
+Converting cell cpu04_fabric.$53 ($ge) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell cpu04_fabric.$53 ($ge).
+Removed top 1 bits (of 3) from port B of cell cpu04_fabric.$53 ($ge).
+Removed top 28 bits (of 32) from port A of cell cpu04_fabric.$54 ($sub).
+Removed top 29 bits (of 32) from port B of cell cpu04_fabric.$54 ($sub).
+Converting cell cpu04_fabric.$54 ($sub) from signed to unsigned.
+Removed top 27 bits (of 32) from port Y of cell cpu04_fabric.$54 ($sub).
+Removed top 1 bits (of 4) from port A of cell cpu04_fabric.$54 ($sub).
+Removed top 1 bits (of 3) from port B of cell cpu04_fabric.$54 ($sub).
+Removed top 1 bits (of 5) from port Y of cell cpu04_fabric.$54 ($sub).
+Removed top 1 bits (of 2) from port B of cell cpu04_fabric.$70 ($eq).
+Removed top 1 bits (of 3) from port A of cell cpu04_fabric.$107 ($not).
+Removed top 1 bits (of 3) from port A of cell cpu04_fabric.$165 ($not).
+Removed top 2 bits (of 32) from port B of cell cpu04_fabric.$180 ($ge).
+Removed top 2 bits (of 32) from port B of cell cpu04_fabric.$181 ($lt).
+Removed top 1 bits (of 2) from port B of cell cpu04_fabric.$194 ($add).
+Removed top 2 bits (of 32) from port B of cell cpu04_fabric.$321 ($ge).
+Removed top 2 bits (of 32) from port B of cell cpu04_fabric.$322 ($lt).
+Removed top 1 bits (of 2) from mux cell cpu04_fabric.$procmux$25 ($mux).
+Removed top 1 bits (of 2) from wire cpu04_fabric.$procmux$25_Y.
+Removed top 29 bits (of 32) from wire cpu04_fabric.$52y.
+Removed top 29 bits (of 32) from wire cpu04_fabric.$39y.
+Removed top 29 bits (of 32) from wire cpu04_fabric.$27y.
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_fabric..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_fabric.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_fabric'.
+Computing hashes of 134 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_fabric..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Executing SORT pass.
+
+2.13. Printing statistics.
+
+=== cpu04_fabric ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      141 wires
+     2894 wire bits
+       25 public wires
+      870 public wire bits
+        9 ports
+      286 port bits
+      134 cells
+        4   $add
+        2   $and
+        6   $bmux
+        1   $demux
+        8   $dff
+        4   $eq
+       11   $ge
+       24   $logic_and
+        8   $logic_not
+        6   $logic_or
+        5   $lt
+       43   $mux
+        1   $ne
+        5   $not
+        2   $reduce_bool
+        1   $reduce_or
+        3   $sub
+
+2.14. Executing CHECK pass (checking for obvious problems).
+Checking module cpu04_fabric...
+Found and reported 0 problems.
+
+3. Executing ASYNC2SYNC pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_fabric..
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_fabric.
+<suppressed ~1 debug messages>
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_fabric'.
+Computing hashes of 134 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+Removed a total of 0 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu04_fabric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~68 debug messages>
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu04_fabric.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_fabric'.
+Computing hashes of 134 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $driver$state_q ($dff) from module cpu04_fabric (D = $procmux$34_Y, Q = \state_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$295 ($sdff) from module cpu04_fabric (D = $procmux$34_Y, Q = \state_q).
+Adding SRST signal on $driver$round_robin_q ($dff) from module cpu04_fabric (D = $procmux$10_Y, Q = \round_robin_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$303 ($sdff) from module cpu04_fabric (D = $195y, Q = \round_robin_q).
+Adding SRST signal on $driver$request_q.wstrb ($dff) from module cpu04_fabric (D = $procmux$44_Y [3:0], Q = \request_q [3:0], rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$305 ($sdff) from module cpu04_fabric (D = $169y [3:0], Q = \request_q [3:0]).
+Adding SRST signal on $driver$request_q.write ($dff) from module cpu04_fabric (D = $procmux$44_Y [36], Q = \request_q [36], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$307 ($sdff) from module cpu04_fabric (D = $169y [36], Q = \request_q [36]).
+Adding SRST signal on $driver$request_q.wdata ($dff) from module cpu04_fabric (D = $procmux$44_Y [35:4], Q = \request_q [35:4], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$309 ($sdff) from module cpu04_fabric (D = $169y [35:4], Q = \request_q [35:4]).
+Adding SRST signal on $driver$request_q.valid ($dff) from module cpu04_fabric (D = $procmux$44_Y [69], Q = \request_q [69], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$311 ($sdff) from module cpu04_fabric (D = $169y [69], Q = \request_q [69]).
+Adding SRST signal on $driver$request_q.addr ($dff) from module cpu04_fabric (D = $procmux$44_Y [68:37], Q = \request_q [68:37], rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$317 ($sdff) from module cpu04_fabric (D = $169y [68:37], Q = \request_q [68:37]).
+Adding SRST signal on $driver$owner_q ($dff) from module cpu04_fabric (D = $owner_q$172, Q = \owner_q, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$319 ($sdff) from module cpu04_fabric (D = \chosen, Q = \owner_q).
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_fabric..
+Removed 9 unused cells and 10 unused wires.
+<suppressed ~11 debug messages>
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_fabric.
+<suppressed ~1 debug messages>
+
+7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu04_fabric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~54 debug messages>
+
+7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu04_fabric.
+Performed a total of 0 changes.
+
+7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_fabric'.
+Computing hashes of 129 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+Computing hashes of 128 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+Computing hashes of 127 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_fabric..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_fabric.
+
+7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu04_fabric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~54 debug messages>
+
+7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu04_fabric.
+Performed a total of 0 changes.
+
+7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu04_fabric'.
+Computing hashes of 127 cells of `\cpu04_fabric'.
+Finding duplicate cells in `\cpu04_fabric'.
+Removed a total of 0 cells.
+
+7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu04_fabric..
+
+7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu04_fabric.
+
+7.23. Finished fast OPT passes. (There is nothing left to do.)
+FORMAL_PROPERTY 1
+FORMAL_LEMMAS []
+FORMAL_QUERY sat -seq 4 -set-at 1 rst_ni 0 -prove formal_query 0 -show formal_query -falsify -timeout 300
+
+-- Running command `sat -seq 4 -set-at 1 rst_ni 0 -prove formal_query 0 -show formal_query -falsify -timeout 300' --
+
+8. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint for this timestep: \rst_ni = 1'0
+Final constraint equation: \rst_ni = 1'0
+Imported 127 cells to SAT database.
+No constraints for initial state found.
+
+Import proof-constraint: \formal_query = 1'0
+Final proof equation: \formal_query = 1'0
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 127 cells to SAT database.
+Import proof-constraint: \formal_query = 1'0
+Final proof equation: \formal_query = 1'0
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 127 cells to SAT database.
+Import proof-constraint: \formal_query = 1'0
+Final proof equation: \formal_query = 1'0
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 127 cells to SAT database.
+Import proof-constraint: \formal_query = 1'0
+Final proof equation: \formal_query = 1'0
+Import show expression: \formal_query
+
+Solving problem with 67691 variables and 178216 clauses..
+FORMAL_COMPLETED {"field": "1", "lemmas": [], "mode": "negative", "target": "fabric", "variant": "bad-firewall"}
+SAT proof finished - model found: FAIL!
+
+   ______                   ___       ___       _ _            _ _ 
+  (_____ \                 / __)     / __)     (_) |          | | |
+   _____) )___ ___   ___ _| |__    _| |__ _____ _| | _____  __| | |
+  |  ____/ ___) _ \ / _ (_   __)  (_   __|____ | | || ___ |/ _  |_|
+  | |   | |  | |_| | |_| || |       | |  / ___ | | || ____( (_| |_ 
+  |_|   |_|   \___/ \___/ |_|       |_|  \_____|_|\_)_____)\____|_|
+
+
+  Time Signal Name                     Dec       Hex                                  Bin
+  ---- ----------------------- ----------- --------- ------------------------------------
+  init \owner_q                          2         2                                   10
+  init \request_q [36:4]                --        --    000000000000000000000000000000000
+  init \request_q [3:0]                  0         0                                 0000
+  init \request_q [69:37]               --        --    000100000000000000000000000000000
+  init \round_robin_q                    3         3                                   11
+  init \state_q                          3         3                                   11
+  ---- ----------------------- ----------- --------- ------------------------------------
+     1 \formal_query                     0         0                                    0
+  ---- ----------------------- ----------- --------- ------------------------------------
+     2 \formal_query                     0         0                                    0
+  ---- ----------------------- ----------- --------- ------------------------------------
+     3 \formal_query                     0         0                                    0
+  ---- ----------------------- ----------- --------- ------------------------------------
+     4 \formal_query                     1         1                                    1

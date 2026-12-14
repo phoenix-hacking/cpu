@@ -1,0 +1,507 @@
+{
+  "cells": {
+    "engine/bad-lane-value": 1,
+    "engine/bad-older-squash": 1,
+    "engine/bad-prefix": 1,
+    "engine/cover/dual-retirement": 1,
+    "engine/cover/fourth-memory-request-opportunity": 1,
+    "engine/cover/fourth-memory-response-opportunity": 1,
+    "engine/cover/fourth-translation-request-opportunity": 1,
+    "engine/cover/fourth-translation-result-opportunity": 1,
+    "engine/cover/fourth-wake-opportunity": 1,
+    "engine/cover/precise-trap": 1,
+    "engine/cover/prediction-cancel": 1,
+    "engine/cover/raw-exclusion": 1,
+    "engine/cover/single-retirement": 1,
+    "engine/cover/waw-exclusion": 1,
+    "engine/cover/wrong-next-group-prediction": 1,
+    "engine/cover/wrong-prediction-resolution": 1,
+    "engine/fair-base": 1,
+    "engine/fair-induction": 1,
+    "engine/repair-base": 1,
+    "engine/repair-induction": 1,
+    "engine/safety-base": 1,
+    "engine/safety-induction": 1
+  },
+  "cpu": 7,
+  "defined": 22,
+  "models": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu07-backlog5-engine.py",
+        "worker",
+        "--script",
+        "cores/cpu07/verification/backlog5/engine/safety.ys"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog5/engine/safety-elaborate.log.gz",
+      "log_sha256": "7bff2e37b5fc816eb5110c19046d33e185be0b0cb5262d80de714a67ae26e4d9",
+      "metadata": {
+        "anyseq": 18,
+        "assert": 28,
+        "assume": 0,
+        "cover": 13,
+        "input": 10,
+        "input_widths": {
+          "clk_i": 1,
+          "irq": 12,
+          "pair_enable": 1,
+          "prediction_pc": 64,
+          "prediction_valid": 1,
+          "register_index": 5,
+          "req_ready": 1,
+          "rsp": 82,
+          "rsp_valid": 1,
+          "time_value": 64
+        }
+      },
+      "model": "cores/cpu07/verification/backlog5/engine/safety.smt2.gz",
+      "model_sha256": "a7b001b8184d766ffd984a82a947c6ce117046c468d1e85f6ca489afc8abd00e",
+      "name": "safety"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu07-backlog5-engine.py",
+        "worker",
+        "--script",
+        "cores/cpu07/verification/backlog5/engine/fair.ys"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog5/engine/fair-elaborate.log.gz",
+      "log_sha256": "6fca864900dd97e2d4b79194226ca656a933159af67f3b5a8d1fae3ca965e3f5",
+      "metadata": {
+        "anyseq": 18,
+        "assert": 32,
+        "assume": 5,
+        "cover": 13,
+        "input": 10,
+        "input_widths": {
+          "clk_i": 1,
+          "irq": 12,
+          "pair_enable": 1,
+          "prediction_pc": 64,
+          "prediction_valid": 1,
+          "register_index": 5,
+          "req_ready": 1,
+          "rsp": 82,
+          "rsp_valid": 1,
+          "time_value": 64
+        }
+      },
+      "model": "cores/cpu07/verification/backlog5/engine/fair.smt2.gz",
+      "model_sha256": "8df55c4299a7b8224ed2fb19bbbd730630b2c7500ccb8f7c2f224b6cc808ff65",
+      "name": "fair"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu07-backlog5-engine.py",
+        "worker",
+        "--script",
+        "cores/cpu07/verification/backlog5/engine/bad-prefix.ys"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog5/engine/bad-prefix-elaborate.log.gz",
+      "log_sha256": "76d012d824e47f413d3a11204f47ad04184afe56d15e11c22132167a97d37d0f",
+      "metadata": {
+        "anyseq": 18,
+        "assert": 28,
+        "assume": 0,
+        "cover": 13,
+        "input": 10,
+        "input_widths": {
+          "clk_i": 1,
+          "irq": 12,
+          "pair_enable": 1,
+          "prediction_pc": 64,
+          "prediction_valid": 1,
+          "register_index": 5,
+          "req_ready": 1,
+          "rsp": 82,
+          "rsp_valid": 1,
+          "time_value": 64
+        }
+      },
+      "model": "cores/cpu07/verification/backlog5/engine/bad-prefix.smt2.gz",
+      "model_sha256": "5588bbbc68942361992ed9bcc1488a2736e119ccdffb0b6f30f331426e765d35",
+      "name": "bad-prefix"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu07-backlog5-engine.py",
+        "worker",
+        "--script",
+        "cores/cpu07/verification/backlog5/engine/bad-older-squash.ys"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog5/engine/bad-older-squash-elaborate.log.gz",
+      "log_sha256": "72a442a16eeac3c705e5ca45e84446c7f1688485ce7ce09d333df3f0cd0dfb4b",
+      "metadata": {
+        "anyseq": 18,
+        "assert": 28,
+        "assume": 0,
+        "cover": 13,
+        "input": 10,
+        "input_widths": {
+          "clk_i": 1,
+          "irq": 12,
+          "pair_enable": 1,
+          "prediction_pc": 64,
+          "prediction_valid": 1,
+          "register_index": 5,
+          "req_ready": 1,
+          "rsp": 82,
+          "rsp_valid": 1,
+          "time_value": 64
+        }
+      },
+      "model": "cores/cpu07/verification/backlog5/engine/bad-older-squash.smt2.gz",
+      "model_sha256": "d289f58a9d7dcacc3105e9e2f63ed5d979692ffaec7d86a9c93acbe92966058d",
+      "name": "bad-older-squash"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu07-backlog5-engine.py",
+        "worker",
+        "--script",
+        "cores/cpu07/verification/backlog5/engine/bad-lane-value.ys"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog5/engine/bad-lane-value-elaborate.log.gz",
+      "log_sha256": "bb4c8d03bdec830e52e55ecb0d2e8f024b31c53b1172178d70432f3cc7800e51",
+      "metadata": {
+        "anyseq": 18,
+        "assert": 28,
+        "assume": 0,
+        "cover": 13,
+        "input": 10,
+        "input_widths": {
+          "clk_i": 1,
+          "irq": 12,
+          "pair_enable": 1,
+          "prediction_pc": 64,
+          "prediction_valid": 1,
+          "register_index": 5,
+          "req_ready": 1,
+          "rsp": 82,
+          "rsp_valid": 1,
+          "time_value": 64
+        }
+      },
+      "model": "cores/cpu07/verification/backlog5/engine/bad-lane-value.smt2.gz",
+      "model_sha256": "3447dd0f81995d666299fb6bca6b6b24e853d0bfd87f4ef891edaaf019cda2ad",
+      "name": "bad-lane-value"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu07-backlog5-engine.py",
+        "worker",
+        "--script",
+        "cores/cpu07/verification/backlog5/engine/repair.ys"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog5/engine/repair-elaborate.log.gz",
+      "log_sha256": "b02037bd5f71f5228ce47407abc95b7267fe1f9bd9a3cde5a6cb625bdcae415e",
+      "metadata": {
+        "anyseq": 18,
+        "assert": 28,
+        "assume": 0,
+        "cover": 13,
+        "input": 10,
+        "input_widths": {
+          "clk_i": 1,
+          "irq": 12,
+          "pair_enable": 1,
+          "prediction_pc": 64,
+          "prediction_valid": 1,
+          "register_index": 5,
+          "req_ready": 1,
+          "rsp": 82,
+          "rsp_valid": 1,
+          "time_value": 64
+        }
+      },
+      "model": "cores/cpu07/verification/backlog5/engine/repair.smt2.gz",
+      "model_sha256": "a7b001b8184d766ffd984a82a947c6ce117046c468d1e85f6ca489afc8abd00e",
+      "name": "repair"
+    }
+  ],
+  "requirements_closed": [],
+  "runs": [
+    {
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+        "-s",
+        "yices",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "--timeout",
+        "300",
+        "-t",
+        "8",
+        "build/cpu07/backlog5/qualified-engine/safety.smt2"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog5/engine/safety-base.log",
+      "log_sha256": "5e0debdf37be01625d21261ea888c264217ced4da88ae0e0f2a48ec3571ee881",
+      "model": "safety",
+      "name": "safety-base",
+      "witness_hashes": {}
+    },
+    {
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+        "-s",
+        "yices",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "--timeout",
+        "300",
+        "-i",
+        "-t",
+        "6",
+        "build/cpu07/backlog5/qualified-engine/safety.smt2"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog5/engine/safety-induction.log",
+      "log_sha256": "7f986719899f2ed09f44d1126e58359e8cd42e80f87aa3fa51baec889725bff6",
+      "model": "safety",
+      "name": "safety-induction",
+      "witness_hashes": {}
+    },
+    {
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+        "-s",
+        "yices",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "--timeout",
+        "300",
+        "-t",
+        "8",
+        "build/cpu07/backlog5/qualified-engine/fair.smt2"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog5/engine/fair-base.log",
+      "log_sha256": "0152595a4072a65a92d0075a8d0b907a03eaa3163a492f45a43d746052242e41",
+      "model": "fair",
+      "name": "fair-base",
+      "witness_hashes": {}
+    },
+    {
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+        "-s",
+        "yices",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "--timeout",
+        "300",
+        "-i",
+        "-t",
+        "6",
+        "build/cpu07/backlog5/qualified-engine/fair.smt2"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog5/engine/fair-induction.log",
+      "log_sha256": "41c5563ae52285195c5a5011febe2b11557cf7cada37eced66f342c1785a530a",
+      "model": "fair",
+      "name": "fair-induction",
+      "witness_hashes": {}
+    },
+    {
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+        "-s",
+        "yices",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "--timeout",
+        "300",
+        "-c",
+        "-t",
+        "30",
+        "--dump-vcd",
+        "cores/cpu07/verification/backlog5/engine/nonvacuity-%.vcd",
+        "build/cpu07/backlog5/qualified-engine/fair.smt2"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog5/engine/nonvacuity.log",
+      "log_sha256": "de0cdcd2f58c98a1878652e91f616a9a0b500c87aa7670bd6b5820775bd3c664",
+      "model": "fair",
+      "name": "nonvacuity",
+      "witness_hashes": {
+        "cores/cpu07/verification/backlog5/engine/nonvacuity-0.vcd": "dbf07d65a7eb7bd1a582fe2759fdc3546fe97cc315300f6a9739cde1edf189b9",
+        "cores/cpu07/verification/backlog5/engine/nonvacuity-1.vcd": "3851116cb4b66d84175943480f09b44811ead6ad0722e7019f0e6297312117ab",
+        "cores/cpu07/verification/backlog5/engine/nonvacuity-10.vcd": "6c2866a465f1822ee8ccd9db2faf79377aed038e055d10e48bcabfeee4e7db71",
+        "cores/cpu07/verification/backlog5/engine/nonvacuity-11.vcd": "38e9a005ea02ca65ffe97068a7e7bf27b3c589530676aa77104795c7c720cdca",
+        "cores/cpu07/verification/backlog5/engine/nonvacuity-2.vcd": "9bed6b7d660c346c95444d17927e653aa8d190ee7b5b9c20c1d66791cb8d08b9",
+        "cores/cpu07/verification/backlog5/engine/nonvacuity-3.vcd": "3e003d043cfc19637de7f70adbbd504104048478961afcd6ec41268554b20bbd",
+        "cores/cpu07/verification/backlog5/engine/nonvacuity-4.vcd": "3f695071b4f3350ef846995ddd8bf58d379bdc30fd03c29ceeff3a06ac306cce",
+        "cores/cpu07/verification/backlog5/engine/nonvacuity-5.vcd": "d1c5bc5ce7df6f1e16a3b8988faa1618b64afa4e8eb79011d6dda8cc73893584",
+        "cores/cpu07/verification/backlog5/engine/nonvacuity-6.vcd": "583fd23daeafc7c560b768988f5f667e2ba04198f239844f4eda86db6635a165",
+        "cores/cpu07/verification/backlog5/engine/nonvacuity-7.vcd": "090a2f3477d001cb9fe7d775945233922f7a33c6d8f1ddb3d996d4e5bc950d50",
+        "cores/cpu07/verification/backlog5/engine/nonvacuity-8.vcd": "1cfe3f982e6ec4e57fd505aaf613d5d1412ae0b80a25b86a6dc52bed8d9e1f0e",
+        "cores/cpu07/verification/backlog5/engine/nonvacuity-9.vcd": "f844b41f9e66eb9b67e0217c6c88182db0060d4d310403ab6c351559a8af5633"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+        "-s",
+        "yices",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "--timeout",
+        "300",
+        "-t",
+        "18",
+        "--dump-vcd",
+        "cores/cpu07/verification/backlog5/engine/bad-prefix.vcd",
+        "build/cpu07/backlog5/qualified-engine/bad-prefix.smt2"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu07/verification/backlog5/engine/bad-prefix.log",
+      "log_sha256": "4e3f6f15333d215ba606548ad7ea26aeed8729d424c24785c031ff9afa36ba00",
+      "model": "bad-prefix",
+      "name": "bad-prefix",
+      "witness_hashes": {
+        "cores/cpu07/verification/backlog5/engine/bad-prefix.vcd": "e6e3210524db770b2ca4115296ddb5f5239a3f0deed51874a90e5d730c2d1221"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+        "-s",
+        "yices",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "--timeout",
+        "300",
+        "-t",
+        "18",
+        "--dump-vcd",
+        "cores/cpu07/verification/backlog5/engine/bad-older-squash.vcd",
+        "build/cpu07/backlog5/qualified-engine/bad-older-squash.smt2"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu07/verification/backlog5/engine/bad-older-squash.log",
+      "log_sha256": "f65ba4c66b795f71f5ec646119ba6d78989796b2343756d076737d8a579d5603",
+      "model": "bad-older-squash",
+      "name": "bad-older-squash",
+      "witness_hashes": {
+        "cores/cpu07/verification/backlog5/engine/bad-older-squash.vcd": "dba547f421dc58f03eef593d27ebf35ae51f93c0ac3b62d10ebd0d3d24420fe8"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+        "-s",
+        "yices",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "--timeout",
+        "300",
+        "-t",
+        "18",
+        "--dump-vcd",
+        "cores/cpu07/verification/backlog5/engine/bad-lane-value.vcd",
+        "build/cpu07/backlog5/qualified-engine/bad-lane-value.smt2"
+      ],
+      "exit_code": 1,
+      "log": "cores/cpu07/verification/backlog5/engine/bad-lane-value.log",
+      "log_sha256": "72273e39b4b5a48297108a3f613b0caa38fd7f6e9bcabb9ee9d32c6eb885e19a",
+      "model": "bad-lane-value",
+      "name": "bad-lane-value",
+      "witness_hashes": {
+        "cores/cpu07/verification/backlog5/engine/bad-lane-value.vcd": "79007efe4b36d9faa2f0e51dad3f3a699b7c3b63f97225ec2eca6fc1d74bf09c"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+        "-s",
+        "yices",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "--timeout",
+        "300",
+        "-t",
+        "8",
+        "build/cpu07/backlog5/qualified-engine/repair.smt2"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog5/engine/repair-base.log",
+      "log_sha256": "6e8a40ab6a01b620ac3bb624786b7e90b700a07352511713ce13fbb1eb1a6d5d",
+      "model": "repair",
+      "name": "repair-base",
+      "witness_hashes": {}
+    },
+    {
+      "command": [
+        "/workspace/scratch/36840c8e271c/cpu-toolchain/prefix/usr/bin/yosys-smtbmc",
+        "-s",
+        "yices",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "--timeout",
+        "300",
+        "-i",
+        "-t",
+        "6",
+        "build/cpu07/backlog5/qualified-engine/repair.smt2"
+      ],
+      "exit_code": 0,
+      "log": "cores/cpu07/verification/backlog5/engine/repair-induction.log",
+      "log_sha256": "3bf9bfd2c915f71b9e95ab8f304dec5f73cfae3ae6d80c5afd7eb34b0b491568",
+      "model": "repair",
+      "name": "repair-induction",
+      "witness_hashes": {}
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Actual production engine, pairing policy, compressed decoder and ALUs; conservative arbitrary-output FP/MMU/CSR/PMP abstraction. Safety has no service or prediction assumptions. Separate progress theorem assumes service/wake by each fourth waiting opportunity and uses an inductive rank to bound retirement/trap gaps below 80 clocks. Pair policy proof and inherited semantic/architectural evidence are separate.",
+  "source_hashes": {
+    "cores/cpu07/rtl/cpu05_csr.sv": "e17d0de9e48ca36ed38da3be7542734fa3f5039407fc28c43a20197fcb507cd0",
+    "cores/cpu07/rtl/cpu05_engine.sv": "a5b95379d6cb5166f6bf73193f4caf7f92b6db5dda00baed3f073ba90f18c008",
+    "cores/cpu07/rtl/cpu05_fp_execute.sv": "ed8bc36dfc95c4854234f9fdafa50b51b350922cf0af4b4dd813743f3953a49f",
+    "cores/cpu07/rtl/cpu05_fp_pkg.sv": "69a346ad993181e88a47b1dcbf3e1ae63a17f69b55972f2d535cc00bdb639626",
+    "cores/cpu07/rtl/cpu05_mmu.sv": "60b8fc378cfc31ca8bb8589c371a0ef401f588b4542d540a9ee2548d17c5b36b",
+    "cores/cpu07/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu07/rtl/cpu05_pmp.sv": "12e81179737dd8b838f541befa012b6b8737e0a64765573a9c07d03e47eb7772",
+    "cores/cpu07/rtl/cpu07_pairing.sv": "1085959e74bf2f18f3b33a4150e6b0b60e1ebf0370f4ddf09c40c58595c00b30",
+    "cores/cpu07/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+    "cores/cpu07/rtl/rv64_execute.sv": "27e254af0313cdb71f33da867fb5f88619c879c01acae7c11c74489f2a461806",
+    "cores/cpu07/rtl/rv64c_decode.sv": "cadae2b2c6e2fd5fede352cd2947eac7aee12debecf2c3edb6eb2b325ffae34b",
+    "cores/cpu07/verification/backlog5/engine/README.md": "325df417cd0e3aee910b9b44c99c6dba7d21b444d50578981988f5ab02214e03",
+    "cores/cpu07/verification/backlog5/engine/bad-lane-value.sv": "f57569f26a4fd3969bb4cdabc61860ec8923320394e58ee2016a3427c9ee45e9",
+    "cores/cpu07/verification/backlog5/engine/bad-lane-value.ys": "1c12c1e220e144d310923f595c2c36f5d38b174f1f372ddae81e4ea441e5d91b",
+    "cores/cpu07/verification/backlog5/engine/bad-older-squash.sv": "9d7cf73dff0d281d8e17ca7ca9d59ea147b164e080e37246e8c1a5ebd5e698fe",
+    "cores/cpu07/verification/backlog5/engine/bad-older-squash.ys": "f4529f3605ca80bb24eaf84c6057a25f1f0182c60eed4de09e7e6c80539315c9",
+    "cores/cpu07/verification/backlog5/engine/bad-prefix.sv": "84500bcced266d7eca102ba3760222fbf8d89155067714d7c6fb40d7c36b2c06",
+    "cores/cpu07/verification/backlog5/engine/bad-prefix.ys": "da7c58fd298d78d6580edb675c3a8d9edf3c5989353d4b329ae9a52152a0bf1a",
+    "cores/cpu07/verification/backlog5/engine/fair.ys": "e707bd988c7da9898bd91566f569ff6388bae537ccfb640d5288c674470a573c",
+    "cores/cpu07/verification/backlog5/engine/formal.sv": "b101213db78e872509a2369e9e95463219df30a880c3388bd4f9db31488aa703",
+    "cores/cpu07/verification/backlog5/engine/repair.ys": "518bf858fd940ffb9cb4ef016cb332e15a0e51d7377f6b7d46b977d01a4317e7",
+    "cores/cpu07/verification/backlog5/engine/safety.ys": "5de08bd70d09d18a072e65dd559711c1db60d3f7b3d66b1ff8940a4068c931f3",
+    "tools/cpu07-backlog5-engine.py": "f8ad2a2d3efcd384eebad07bb2032c523d3a9d076b053c281baaaf02b5e82553"
+  },
+  "status": "pass",
+  "unhit": []
+}

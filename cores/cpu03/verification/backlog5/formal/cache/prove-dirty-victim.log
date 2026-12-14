@@ -1,0 +1,1768 @@
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "tools/cpu01-04-backlog5-formal.py", "worker", "--target", "cache", "--variant", "base", "--mode", "safety", "--steps", "8", "--bit", "3"]
+SOURCE_HASHES {"cores/cpu03/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a", "cores/cpu03/rtl/cpu03_cache.sv": "600f78037f98b1fc07158feda2cc571c51d5ed4c6e0cf8cf159d6ece41301ae6", "cores/cpu03/rtl/cpu03_pkg.sv": "bf7748c6616fb89de72a5e951aecb45db72d8bb56b3ac2fa744c00a259a86e95", "cores/cpu03/verification/backlog5/cache-bad-install.sv": "90873599a5b5dd1382d9e9289de5552a696a791b8353961febc182620ee10f2a", "cores/cpu03/verification/backlog5/cache-bad-mask.sv": "84df7e2d06f2ddab1c632deae5c52fb179193763797acc62c8db0d98be39858b", "cores/cpu03/verification/backlog5/cache-base.sv": "fdd3a745627b893df9a1f555e1c9adebf2c0bc21e930a0bfdc41079fa567f0d0", "cores/cpu03/verification/backlog5/cache-observer.sv.inc": "f244fe803d4e26d620ae20ee95339da8d78da298ae51f504c5e1f85068c0afb0", "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"}
+ENV {"PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"}
+FORMAL_TOOL Yosys 0.71+40 (git sha1 83320dc12, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1) [github.com/YosysHQ/yosys at mmicko/fix_ci]
+FRONTEND read_slang -D SYNTHESIS --top cpu03_cache -G LINES=2 cores/cpu03/rtl/cpu02_pkg.sv cores/cpu03/rtl/cpu03_pkg.sv cores/cpu03/verification/backlog5/cache-base.sv
+
+-- Running command `read_slang -D SYNTHESIS --top cpu03_cache -G LINES=2 cores/cpu03/rtl/cpu02_pkg.sv cores/cpu03/rtl/cpu03_pkg.sv cores/cpu03/verification/backlog5/cache-base.sv' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    cpu03_cache
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\cpu03_cache.$681'.
+Found and cleaned up 1 empty switch in `\cpu03_cache.$471'.
+Found and cleaned up 1 empty switch in `\cpu03_cache.$389'.
+Found and cleaned up 1 empty switch in `\cpu03_cache.$135'.
+Found and cleaned up 1 empty switch in `\cpu03_cache.$42'.
+Cleaned up 5 empty switches.
+<suppressed ~101 debug messages>
+
+1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $681 in module cpu03_cache.
+Marked 18 switch rules as full_case in process $471 in module cpu03_cache.
+Marked 5 switch rules as full_case in process $389 in module cpu03_cache.
+Marked 42 switch rules as full_case in process $135 in module cpu03_cache.
+Marked 9 switch rules as full_case in process $42 in module cpu03_cache.
+Removed a total of 0 dead cases.
+
+1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 18 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.4. Executing PROC_INIT pass (extract init attributes).
+
+1.5. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~130 debug messages>
+
+1.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cpu03_cache.$681'.
+     1/4: $proof_bad[2]$758
+     2/4: $proof_bad[1:0]$744
+     3/4: $proof_bad[2]$721
+     4/4: $proof_bad[1:0]$707
+Creating decoders for process `\cpu03_cache.$471'.
+     1/29: $f_valid[1]$672
+     2/29: $f_bytes[127:0]$655
+     3/29: $f_tags[26:0]$654
+     4/29: $f_valid[1]$653
+     5/29: $f_bytes[127:0]$643
+     6/29: $f_bytes[127:0]$634
+     7/29: $f_bytes[127:0]$625
+     8/29: $f_bytes[127:0]$616
+     9/29: $f_bytes[127:0]$644
+    10/29: $f_valid[0]$600
+    11/29: $f_bytes[255:128]$583
+    12/29: $f_tags[53:27]$582
+    13/29: $f_valid[0]$581
+    14/29: $f_bytes[255:128]$571
+    15/29: $f_bytes[255:128]$562
+    16/29: $f_bytes[255:128]$553
+    17/29: $f_bytes[255:128]$544
+    18/29: $f_bytes[255:128]$572
+    19/29: $f_fill$528
+    20/29: $f_received$527
+    21/29: $f_fill$514
+    22/29: $f_received$513
+    23/29: $f_owned$490
+    24/29: $f_owned$489
+    25/29: $f_owner_cacheable$488
+    26/29: $f_owner_write$487
+    27/29: $f_owner_mask$486
+    28/29: $f_owner_data$485
+    29/29: $f_owner_addr$484
+Creating decoders for process `\cpu03_cache.$389'.
+     1/10: $f_rank$469 [9:7]
+     2/10: $f_rank$469 [0]
+     3/10: $f_rank$469 [6]
+     4/10: $f_rank$469 [5:2]
+     5/10: $f_rank$469 [1]
+     6/10: $f_expected_line$432
+     7/10: $f_expected_line$423
+     8/10: $f_expected_line$414
+     9/10: $f_expected_line$405
+    10/10: $f_expected_line$433
+Creating decoders for process `\cpu03_cache.$135'.
+     1/145: $maintenance_q$364
+     2/145: $state_q$363
+     3/145: $scan_q$355
+     4/145: $state_q$354
+     5/145: $valid_q$351
+     6/145: $state_q$356
+     7/145: $writebacks_q$362
+     8/145: $beat_q$361
+     9/145: $scan_q$360
+    10/145: $victim_q$359
+    11/145: $victim_addr_q$358
+    12/145: $valid_q$357
+    13/145: $state_q$339
+    14/145: $response_error_q$338
+    15/145: $response_data_q$337
+    16/145: $state_q$336
+    17/145: $state_q$335
+    18/145: $state_q$314
+    19/145: $response_data_q$318
+    20/145: $beat_q$317
+    21/145: $dirty_q$316
+    22/145: $valid_q$315
+    23/145: $state_q$319
+    24/145: $refill_words_q$326
+    25/145: $response_error_q$325
+    26/145: $response_data_q$324
+    27/145: $beat_q$323
+    28/145: $refill_q$322
+    29/145: $dirty_q$321
+    30/145: $valid_q$320
+    31/145: $refill_words_q$334
+    32/145: $response_error_q$333
+    33/145: $response_data_q$332
+    34/145: $beat_q$331
+    35/145: $refill_q$330
+    36/145: $dirty_q$329
+    37/145: $valid_q$328
+    38/145: $state_q$327
+    39/145: $state_q$289
+    40/145: $beat_q$274
+    41/145: $state_q$270
+    42/145: $dirty_q$267
+    43/145: $state_q$265
+    44/145: $state_q$261
+    45/145: $scan_q$262
+    46/145: $valid_q$258
+    47/145: $scan_q$268
+    48/145: $valid_q$266
+    49/145: $scan_q$273
+    50/145: $dirty_q$272
+    51/145: $valid_q$271
+    52/145: $state_q$275
+    53/145: $response_error_q$281
+    54/145: $error_addr_q$280
+    55/145: $beat_q$279
+    56/145: $scan_q$278
+    57/145: $dirty_q$277
+    58/145: $valid_q$276
+    59/145: $response_error_q$288
+    60/145: $error_addr_q$287
+    61/145: $beat_q$286
+    62/145: $scan_q$285
+    63/145: $dirty_q$284
+    64/145: $valid_q$283
+    65/145: $state_q$282
+    66/145: $state_q$250
+    67/145: $state_q$226
+    68/145: $writebacks_q$229
+    69/145: $victim_q$228
+    70/145: $victim_addr_q$227
+    71/145: $state_q$230
+    72/145: $dirty_q$215
+    73/145: $writebacks_q$239
+    74/145: $misses_q$238
+    75/145: $hits_q$237
+    76/145: $response_data_q$236
+    77/145: $beat_q$235
+    78/145: $refill_q$234
+    79/145: $victim_q$233
+    80/145: $victim_addr_q$232
+    81/145: $dirty_q$231
+    82/145: $state_q$240
+    83/145: $writebacks_q$249
+    84/145: $misses_q$248
+    85/145: $hits_q$247
+    86/145: $response_data_q$246
+    87/145: $beat_q$245
+    88/145: $refill_q$244
+    89/145: $victim_q$243
+    90/145: $victim_addr_q$242
+    91/145: $dirty_q$241
+    92/145: $state_q$365
+    93/145: $owner_generation_q$154
+    94/145: $maintenance_q$153
+    95/145: $owner_cacheable_q$152
+    96/145: $owner_write_q$151
+    97/145: $owner_wstrb_q$150
+    98/145: $owner_wdata_q$149
+    99/145: $owner_addr_q$148
+   100/145: $state_q$147
+   101/145: $maintenance_q$162
+   102/145: $state_q$155
+   103/145: $generation_q$145
+   104/145: $owner_generation_q$165
+   105/145: $generation_q$164
+   106/145: $invalidate_q$163
+   107/145: $scan_q$161
+   108/145: $owner_cacheable_q$160
+   109/145: $owner_write_q$159
+   110/145: $owner_wstrb_q$158
+   111/145: $owner_wdata_q$157
+   112/145: $owner_addr_q$156
+   113/145: $owner_generation_q$388
+   114/145: $generation_q$387
+   115/145: $refill_words_q$386
+   116/145: $writebacks_q$385
+   117/145: $misses_q$384
+   118/145: $hits_q$383
+   119/145: $invalidate_q$382
+   120/145: $maintenance_q$381
+   121/145: $response_error_q$380
+   122/145: $error_addr_q$379
+   123/145: $response_data_q$378
+   124/145: $beat_q$377
+   125/145: $scan_q$376
+   126/145: $refill_q$375
+   127/145: $victim_q$374
+   128/145: $owner_cacheable_q$373
+   129/145: $owner_write_q$372
+   130/145: $owner_wstrb_q$371
+   131/145: $victim_addr_q$370
+   132/145: $owner_wdata_q$369
+   133/145: $owner_addr_q$368
+   134/145: $dirty_q$367
+   135/145: $valid_q$366
+   136/145: $writes_q$141
+   137/145: $reads_q$140
+   138/145: $writes_q$143
+   139/145: $reads_q$142
+   140/145: $302
+   141/145: $298
+   142/145: $209
+   143/145: $199
+   144/145: $189
+   145/145: $179
+Creating decoders for process `\cpu03_cache.$42'.
+     1/18: $completed_line$106
+     2/18: $completed_line$98
+     3/18: $completed_line$90
+     4/18: $completed_line$82
+     5/18: $completed_line$107
+     6/18: $bus_req_wstrb_o$59
+     7/18: $bus_req_wdata_o$58
+     8/18: $bus_req_write_o$57
+     9/18: $bus_req_wstrb_o$63
+    10/18: $bus_req_wdata_o$62
+    11/18: $bus_req_write_o$61
+    12/18: $bus_req_addr_o[3:2]$60
+    13/18: $bus_req_wstrb_o$67
+    14/18: $bus_req_wdata_o$66
+    15/18: $bus_req_write_o$65
+    16/18: $bus_req_addr_o$64 [31:4]
+    17/18: $bus_req_addr_o$64 [3:2]
+    18/18: $bus_req_addr_o$64 [1:0]
+
+1.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 7 empty switches in `\cpu03_cache.$681'.
+Removing empty process `cpu03_cache.$681'.
+Found and cleaned up 37 empty switches in `\cpu03_cache.$471'.
+Removing empty process `cpu03_cache.$471'.
+Found and cleaned up 11 empty switches in `\cpu03_cache.$389'.
+Removing empty process `cpu03_cache.$389'.
+Found and cleaned up 60 empty switches in `\cpu03_cache.$135'.
+Removing empty process `cpu03_cache.$135'.
+Found and cleaned up 15 empty switches in `\cpu03_cache.$42'.
+Removing empty process `cpu03_cache.$42'.
+Cleaned up 130 empty switches.
+
+1.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu03_cache.
+<suppressed ~100 debug messages>
+FORMAL_INPUT_PORTS {"\\bus_req_ready_i": 1, "\\bus_rsp_error_i": 1, "\\bus_rsp_rdata_i": 32, "\\bus_rsp_valid_i": 1, "\\clk_i": 1, "\\maint_invalidate_i": 1, "\\maint_rsp_ready_i": 1, "\\maint_valid_i": 1, "\\req_addr_i": 32, "\\req_cacheable_i": 1, "\\req_valid_i": 1, "\\req_wdata_i": 32, "\\req_write_i": 1, "\\req_wstrb_i": 4, "\\rsp_ready_i": 1, "\\rst_ni": 1}
+FORMAL_OVERAPPROXIMATION []
+
+-- Running command `prep -top cpu03_cache; async2sync; dffunmap; memory_map; opt_clean; opt' --
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \cpu03_cache
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \cpu03_cache
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu03_cache.
+
+2.3. Executing FUTURE pass.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu03_cache.
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module cpu03_cache...
+Found and reported 0 problems.
+
+2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu03_cache..
+Removed 771 unused cells and 1324 unused wires.
+<suppressed ~833 debug messages>
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu03_cache.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu03_cache'.
+Computing hashes of 606 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+Computing hashes of 458 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+Computing hashes of 450 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+Computing hashes of 443 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+Computing hashes of 434 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+<suppressed ~516 debug messages>
+Removed a total of 172 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu03_cache..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$193: \scan_q -> 1'1
+      Replacing known input bits on port B of cell $procmux$720: \scan_q -> 1'1
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$209.
+    dead port 2/2 on $mux $procmux$255.
+    dead port 1/2 on $mux $procmux$216.
+    dead port 2/2 on $mux $procmux$682.
+    dead port 1/2 on $mux $procmux$354.
+    dead port 2/2 on $mux $procmux$356.
+    dead port 2/2 on $mux $procmux$358.
+    dead port 1/2 on $mux $procmux$370.
+    dead port 2/2 on $mux $procmux$372.
+    dead port 2/2 on $mux $procmux$697.
+    dead port 2/2 on $mux $procmux$374.
+    dead port 1/2 on $mux $procmux$386.
+    dead port 2/2 on $mux $procmux$1287.
+    dead port 2/2 on $mux $procmux$699.
+    dead port 2/2 on $mux $procmux$1289.
+    dead port 2/2 on $mux $procmux$1306.
+    dead port 2/2 on $mux $procmux$501.
+    dead port 2/2 on $mux $procmux$1308.
+    dead port 2/2 on $mux $procmux$1325.
+    dead port 1/2 on $mux $procmux$702.
+    dead port 2/2 on $mux $procmux$1327.
+    dead port 2/2 on $mux $procmux$388.
+    dead port 2/2 on $mux $procmux$704.
+    dead port 2/2 on $mux $procmux$390.
+    dead port 2/2 on $mux $procmux$1363.
+    dead port 2/2 on $mux $procmux$1365.
+    dead port 2/2 on $mux $procmux$706.
+    dead port 2/2 on $mux $procmux$1381.
+    dead port 2/2 on $mux $procmux$402.
+    dead port 2/2 on $mux $procmux$404.
+    dead port 2/2 on $mux $procmux$218.
+    dead port 2/2 on $mux $procmux$722.
+    dead port 2/2 on $mux $procmux$226.
+    dead port 2/2 on $mux $procmux$724.
+    dead port 2/2 on $mux $procmux$182.
+    dead port 2/2 on $mux $procmux$499.
+    dead port 1/2 on $mux $procmux$727.
+    dead port 2/2 on $mux $procmux$1461.
+    dead port 2/2 on $mux $procmux$729.
+    dead port 2/2 on $mux $procmux$1477.
+    dead port 2/2 on $mux $procmux$589.
+    dead port 2/2 on $mux $procmux$1493.
+    dead port 2/2 on $mux $procmux$240.
+    dead port 2/2 on $mux $procmux$187.
+    dead port 2/2 on $mux $procmux$731.
+    dead port 2/2 on $mux $procmux$1525.
+    dead port 2/2 on $mux $procmux$745.
+    dead port 2/2 on $mux $procmux$747.
+    dead port 1/2 on $mux $procmux$750.
+    dead port 2/2 on $mux $procmux$752.
+    dead port 2/2 on $mux $procmux$567.
+    dead port 2/2 on $mux $procmux$248.
+    dead port 2/2 on $mux $procmux$754.
+    dead port 2/2 on $mux $procmux$769.
+    dead port 1/2 on $mux $procmux$1583.
+    dead port 1/2 on $mux $procmux$772.
+    dead port 2/2 on $mux $procmux$774.
+    dead port 2/2 on $mux $procmux$1585.
+    dead port 1/2 on $mux $procmux$1601.
+    dead port 2/2 on $mux $procmux$1603.
+    dead port 1/2 on $mux $procmux$1619.
+    dead port 2/2 on $mux $procmux$776.
+    dead port 2/2 on $mux $procmux$1621.
+    dead port 1/2 on $mux $procmux$1637.
+    dead port 2/2 on $mux $procmux$791.
+    dead port 2/2 on $mux $procmux$1639.
+    dead port 1/2 on $mux $procmux$1655.
+    dead port 1/2 on $mux $procmux$794.
+    dead port 2/2 on $mux $procmux$1657.
+    dead port 1/2 on $mux $procmux$1673.
+    dead port 2/2 on $mux $procmux$796.
+    dead port 2/2 on $mux $procmux$1675.
+    dead port 1/2 on $mux $procmux$1691.
+    dead port 2/2 on $mux $procmux$600.
+    dead port 2/2 on $mux $procmux$1693.
+    dead port 2/2 on $mux $procmux$798.
+    dead port 2/2 on $mux $procmux$1711.
+    dead port 2/2 on $mux $procmux$1729.
+    dead port 1/2 on $mux $procmux$813.
+    dead port 2/2 on $mux $procmux$1798.
+    dead port 2/2 on $mux $procmux$815.
+    dead port 2/2 on $mux $procmux$1815.
+    dead port 2/2 on $mux $procmux$1832.
+    dead port 2/2 on $mux $procmux$817.
+    dead port 2/2 on $mux $procmux$1849.
+    dead port 2/2 on $mux $procmux$1866.
+    dead port 1/2 on $mux $procmux$832.
+    dead port 2/2 on $mux $procmux$1883.
+    dead port 2/2 on $mux $procmux$834.
+    dead port 2/2 on $mux $procmux$1900.
+    dead port 1/2 on $mux $procmux$615.
+    dead port 2/2 on $mux $procmux$836.
+    dead port 1/2 on $mux $procmux$851.
+    dead port 2/2 on $mux $procmux$853.
+    dead port 2/2 on $mux $procmux$545.
+    dead port 2/2 on $mux $procmux$301.
+    dead port 2/2 on $mux $procmux$617.
+    dead port 2/2 on $mux $procmux$855.
+    dead port 2/2 on $mux $procmux$869.
+    dead port 2/2 on $mux $procmux$871.
+    dead port 2/2 on $mux $procmux$270.
+    dead port 2/2 on $mux $procmux$277.
+    dead port 1/2 on $mux $procmux$196.
+    dead port 2/2 on $mux $procmux$915.
+    dead port 2/2 on $mux $procmux$619.
+    dead port 2/2 on $mux $procmux$917.
+    dead port 2/2 on $mux $procmux$931.
+    dead port 2/2 on $mux $procmux$933.
+    dead port 2/2 on $mux $procmux$947.
+    dead port 1/2 on $mux $procmux$634.
+    dead port 2/2 on $mux $procmux$949.
+    dead port 2/2 on $mux $procmux$556.
+    dead port 2/2 on $mux $procmux$457.
+    dead port 2/2 on $mux $procmux$963.
+    dead port 2/2 on $mux $procmux$487.
+    dead port 2/2 on $mux $procmux$459.
+    dead port 2/2 on $mux $procmux$636.
+    dead port 2/2 on $mux $procmux$965.
+    dead port 2/2 on $mux $procmux$198.
+    dead port 1/2 on $mux $procmux$207.
+    dead port 2/2 on $mux $procmux$471.
+    dead port 2/2 on $mux $procmux$473.
+    dead port 2/2 on $mux $procmux$485.
+    dead port 2/2 on $mux $procmux$638.
+    dead port 2/2 on $mux $procmux$1132.
+    dead port 2/2 on $mux $procmux$1171.
+    dead port 2/2 on $mux $procmux$1004.
+    dead port 2/2 on $mux $procmux$310.
+    dead port 2/2 on $mux $procmux$680.
+    dead port 1/2 on $mux $procmux$322.
+    dead port 2/2 on $mux $procmux$1173.
+    dead port 2/2 on $mux $procmux$653.
+    dead port 2/2 on $mux $procmux$324.
+    dead port 2/2 on $mux $procmux$1189.
+    dead port 2/2 on $mux $procmux$1017.
+    dead port 2/2 on $mux $procmux$1192.
+    dead port 2/2 on $mux $procmux$675.
+    dead port 1/2 on $mux $procmux$656.
+    dead port 1/2 on $mux $procmux$1127.
+    dead port 2/2 on $mux $procmux$1030.
+    dead port 2/2 on $mux $procmux$1194.
+    dead port 2/2 on $mux $procmux$326.
+    dead port 2/2 on $mux $procmux$1130.
+    dead port 1/2 on $mux $procmux$678.
+    dead port 2/2 on $mux $procmux$658.
+    dead port 2/2 on $mux $procmux$578.
+    dead port 2/2 on $mux $procmux$1043.
+    dead port 2/2 on $mux $procmux$660.
+    dead port 2/2 on $mux $procmux$1056.
+    dead port 2/2 on $mux $procmux$1069.
+    dead port 1/2 on $mux $procmux$1085.
+    dead port 2/2 on $mux $procmux$2330.
+    dead port 2/2 on $mux $procmux$1088.
+    dead port 2/2 on $mux $procmux$1090.
+Removed 154 multiplexer ports.
+<suppressed ~335 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu03_cache.
+    Consolidated identical input bits for $mux cell $304:
+      Old ports: A=27'000000000000000000000000000, B=27'111111111111111111111111111, Y=$304y
+      New ports: A=1'0, B=1'1, Y=$304y [0]
+      New connections: $304y [26:1] = { $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] $304y [0] }
+    Consolidated identical input bits for $mux cell $300:
+      Old ports: A=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B=128'11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111, Y=$300y
+      New ports: A=1'0, B=1'1, Y=$300y [0]
+      New connections: $300y [127:1] = { $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] $300y [0] }
+  Optimizing cells in module \cpu03_cache.
+Performed a total of 12 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu03_cache'.
+Computing hashes of 280 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+Computing hashes of 274 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+Computing hashes of 273 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+Computing hashes of 272 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+Computing hashes of 271 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+Computing hashes of 270 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+Computing hashes of 269 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu03_cache..
+Removed 0 unused cells and 337 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu03_cache.
+
+2.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu03_cache..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~190 debug messages>
+
+2.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu03_cache.
+Performed a total of 0 changes.
+
+2.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu03_cache'.
+Computing hashes of 269 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+Removed a total of 0 cells.
+
+2.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu03_cache..
+
+2.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu03_cache.
+
+2.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 address bits (of 32) from memory init port cpu03_cache.$509 (tags_q).
+Removed top 31 address bits (of 32) from memory init port cpu03_cache.$507 (data_q).
+Removed top 31 address bits (of 32) from memory init port cpu03_cache.$505 (tags_q).
+Removed top 31 address bits (of 32) from memory init port cpu03_cache.$503 (data_q).
+Removed top 31 bits (of 32) from port B of cell cpu03_cache.$174 ($add).
+Removed top 27 bits (of 32) from port B of cell cpu03_cache.$184 ($add).
+Removed top 26 bits (of 32) from port B of cell cpu03_cache.$194 ($add).
+Removed top 25 bits (of 32) from port A of cell cpu03_cache.$203 ($mul).
+Removed top 29 bits (of 32) from port B of cell cpu03_cache.$203 ($mul).
+Converting cell cpu03_cache.$203 ($mul) from signed to unsigned.
+Removed top 22 bits (of 32) from port Y of cell cpu03_cache.$203 ($mul).
+Removed top 1 bits (of 7) from port A of cell cpu03_cache.$203 ($mul).
+Removed top 1 bits (of 3) from port B of cell cpu03_cache.$203 ($mul).
+Removed top 2 bits (of 10) from port Y of cell cpu03_cache.$203 ($mul).
+Removed top 23 bits (of 32) from port A of cell cpu03_cache.$204 ($add).
+Removed top 26 bits (of 32) from port B of cell cpu03_cache.$204 ($add).
+Converting cell cpu03_cache.$204 ($add) from signed to unsigned.
+Removed top 22 bits (of 32) from port Y of cell cpu03_cache.$204 ($add).
+Removed top 1 bits (of 9) from port A of cell cpu03_cache.$204 ($add).
+Removed top 1 bits (of 6) from port B of cell cpu03_cache.$204 ($add).
+Removed top 1 bits (of 10) from port Y of cell cpu03_cache.$204 ($add).
+Removed top 22 bits (of 32) from port A of cell cpu03_cache.$207 ($neg).
+Converting cell cpu03_cache.$207 ($neg) from signed to unsigned.
+Removed top 1 bits (of 10) from port A of cell cpu03_cache.$207 ($neg).
+Removed top 2 bits (of 4) from mux cell cpu03_cache.$252 ($mux).
+Removed top 25 bits (of 32) from port A of cell cpu03_cache.$291 ($mul).
+Removed top 29 bits (of 32) from port B of cell cpu03_cache.$291 ($mul).
+Converting cell cpu03_cache.$291 ($mul) from signed to unsigned.
+Removed top 22 bits (of 32) from port Y of cell cpu03_cache.$291 ($mul).
+Removed top 1 bits (of 7) from port A of cell cpu03_cache.$291 ($mul).
+Removed top 1 bits (of 3) from port B of cell cpu03_cache.$291 ($mul).
+Removed top 2 bits (of 10) from port Y of cell cpu03_cache.$291 ($mul).
+Removed top 23 bits (of 32) from port A of cell cpu03_cache.$294 ($neg).
+Converting cell cpu03_cache.$294 ($neg) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell cpu03_cache.$294 ($neg).
+Removed top 1 bits (of 2) from port B of cell cpu03_cache.$313 ($add).
+Removed top 1 bits (of 2) from port A of cell cpu03_cache.$823 ($not).
+Removed top 1 bits (of 4) from port B of cell cpu03_cache.$procmux$302_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu03_cache.$procmux$311_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu03_cache.$procmux$579_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cpu03_cache.$procmux$601_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell cpu03_cache.$procmux$620_CMP0 ($eq).
+Removed top 2 bits (of 4) from mux cell cpu03_cache.$procmux$695 ($mux).
+Removed top 2 bits (of 4) from port B of cell cpu03_cache.$procmux$1070_CMP0 ($eq).
+Removed top 1 bits (of 4) from mux cell cpu03_cache.$procmux$1082 ($mux).
+Removed top 3 bits (of 4) from port B of cell cpu03_cache.$procmux$1091_CMP0 ($eq).
+Removed top 24 bits (of 32) from wire cpu03_cache.$291y.
+Removed top 24 bits (of 32) from wire cpu03_cache.$173y.
+Removed top 23 bits (of 32) from wire cpu03_cache.$100y.
+Removed top 2 bits (of 4) from wire cpu03_cache.$252y.
+Removed top 1 bits (of 4) from wire cpu03_cache.$procmux$1082_Y.
+Removed top 2 bits (of 4) from wire cpu03_cache.$procmux$695_Y.
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu03_cache..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu03_cache.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu03_cache'.
+Computing hashes of 255 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu03_cache..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Executing SORT pass.
+
+2.13. Printing statistics.
+
+=== cpu03_cache ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      291 wires
+     8960 wire bits
+       55 public wires
+     2120 public wire bits
+       17 ports
+      113 port bits
+      255 cells
+        6   $add
+       20   $aldff
+        3   $and
+        6   $bwmux
+        2   $demux
+       12   $eq
+        1   $ge
+       17   $logic_and
+        5   $logic_not
+       11   $logic_or
+        2   $mem_v2
+        2   $mul
+      137   $mux
+        3   $ne
+        5   $neg
+        3   $not
+        2   $or
+        8   $pmux
+        5   $shift
+        5   $shiftx
+
+2.14. Executing CHECK pass (checking for obvious problems).
+Checking module cpu03_cache...
+Found and reported 0 problems.
+
+3. Executing ASYNC2SYNC pass.
+Replacing cpu03_cache.$driver$beat_q ($aldff): ALOAD=\rst_ni, AD=2'00, D=$beat_q$377, Q=\beat_q
+Replacing cpu03_cache.$driver$dirty_q ($aldff): ALOAD=\rst_ni, AD=2'00, D=$dirty_q$367, Q=\dirty_q
+Replacing cpu03_cache.$driver$f_failed_index ($aldff): ALOAD=\rst_ni, AD=1'0, D=$501y, Q=\f_failed_index
+Replacing cpu03_cache.$driver$f_failwb ($aldff): ALOAD=\rst_ni, AD=1'0, D=$497y, Q=\f_failwb
+Replacing cpu03_cache.$driver$f_olddata[0] ($aldff): ALOAD=\rst_ni, AD=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, D=$502, Q=\f_olddata [255:128]
+Replacing cpu03_cache.$driver$f_olddata[1] ($aldff): ALOAD=\rst_ni, AD=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, D=$506, Q=\f_olddata [127:0]
+Replacing cpu03_cache.$driver$f_oldtags[0] ($aldff): ALOAD=\rst_ni, AD=27'000000000000000000000000000, D=$504, Q=\f_oldtags [53:27]
+Replacing cpu03_cache.$driver$f_oldtags[1] ($aldff): ALOAD=\rst_ni, AD=27'000000000000000000000000000, D=$508, Q=\f_oldtags [26:0]
+Replacing cpu03_cache.$driver$invalidate_q ($aldff): ALOAD=\rst_ni, AD=1'0, D=$invalidate_q$382, Q=\invalidate_q
+Replacing cpu03_cache.$driver$maintenance_q ($aldff): ALOAD=\rst_ni, AD=1'0, D=$maintenance_q$381, Q=\maintenance_q
+Replacing cpu03_cache.$driver$owner_addr_q ($aldff): ALOAD=\rst_ni, AD=0, D=$owner_addr_q$368, Q=\owner_addr_q
+Replacing cpu03_cache.$driver$owner_cacheable_q ($aldff): ALOAD=\rst_ni, AD=1'0, D=$owner_cacheable_q$373, Q=\owner_cacheable_q
+Replacing cpu03_cache.$driver$owner_wdata_q ($aldff): ALOAD=\rst_ni, AD=0, D=$owner_wdata_q$369, Q=\owner_wdata_q
+Replacing cpu03_cache.$driver$owner_write_q ($aldff): ALOAD=\rst_ni, AD=1'0, D=$owner_write_q$372, Q=\owner_write_q
+Replacing cpu03_cache.$driver$owner_wstrb_q ($aldff): ALOAD=\rst_ni, AD=4'0000, D=$owner_wstrb_q$371, Q=\owner_wstrb_q
+Replacing cpu03_cache.$driver$refill_q ($aldff): ALOAD=\rst_ni, AD=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, D=$procmux$2072_Y, Q=\refill_q
+Replacing cpu03_cache.$driver$scan_q ($aldff): ALOAD=\rst_ni, AD=1'0, D=$procmux$2058_Y, Q=\scan_q
+Replacing cpu03_cache.$driver$state_q ($aldff): ALOAD=\rst_ni, AD=4'0000, D=$procmux$1529_Y, Q=\state_q
+Replacing cpu03_cache.$driver$valid_q ($aldff): ALOAD=\rst_ni, AD=2'00, D=$procmux$2185_Y, Q=\valid_q
+Replacing cpu03_cache.$driver$victim_q ($aldff): ALOAD=\rst_ni, AD=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, D=$procmux$2080_Y, Q=\victim_q
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \data_q in module \cpu03_cache:
+  created 2 $dff cells and 0 static cells of width 128.
+  read interface: 0 $dff and 6 $mux cells.
+  write interface: 1026 write mux blocks.
+Mapping memory \tags_q in module \cpu03_cache:
+  created 2 $dff cells and 0 static cells of width 27.
+  read interface: 0 $dff and 4 $mux cells.
+  write interface: 2 write mux blocks.
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu03_cache..
+Removed 0 unused cells and 24 unused wires.
+<suppressed ~1 debug messages>
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu03_cache.
+<suppressed ~11 debug messages>
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu03_cache'.
+Computing hashes of 2358 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+Computing hashes of 2356 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu03_cache..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1298 debug messages>
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu03_cache.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu03_cache'.
+Computing hashes of 2356 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\tags_q[0]$6661 ($dff) from module cpu03_cache (D = \owner_addr_q [31:5], Q = \tags_q[0]).
+Adding SRST signal on $driver$beat_q ($dff) from module cpu03_cache (D = $beat_q$377, Q = $auto$async2sync.cc:221:execute$2452, rval = 2'00).
+Adding SRST signal on $driver$dirty_q ($dff) from module cpu03_cache (D = $dirty_q$367, Q = $auto$async2sync.cc:221:execute$2456, rval = 2'00).
+Adding SRST signal on $driver$f_failed_index ($dff) from module cpu03_cache (D = $501y, Q = $auto$async2sync.cc:221:execute$2460, rval = 1'0).
+Adding SRST signal on $driver$f_failwb ($dff) from module cpu03_cache (D = $497y, Q = $auto$async2sync.cc:221:execute$2464, rval = 1'0).
+Adding SRST signal on $driver$f_olddata[0] ($dff) from module cpu03_cache (D = $502, Q = $auto$async2sync.cc:221:execute$2468, rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $driver$f_olddata[1] ($dff) from module cpu03_cache (D = $506, Q = $auto$async2sync.cc:221:execute$2472, rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $driver$f_oldtags[0] ($dff) from module cpu03_cache (D = $504, Q = $auto$async2sync.cc:221:execute$2476, rval = 27'000000000000000000000000000).
+Adding SRST signal on $driver$f_oldtags[1] ($dff) from module cpu03_cache (D = $508, Q = $auto$async2sync.cc:221:execute$2480, rval = 27'000000000000000000000000000).
+Adding SRST signal on $driver$invalidate_q ($dff) from module cpu03_cache (D = $invalidate_q$382, Q = $auto$async2sync.cc:221:execute$2484, rval = 1'0).
+Adding SRST signal on $driver$maintenance_q ($dff) from module cpu03_cache (D = $maintenance_q$381, Q = $auto$async2sync.cc:221:execute$2488, rval = 1'0).
+Adding SRST signal on $driver$owner_addr_q ($dff) from module cpu03_cache (D = $owner_addr_q$368, Q = $auto$async2sync.cc:221:execute$2492, rval = 0).
+Adding SRST signal on $driver$owner_cacheable_q ($dff) from module cpu03_cache (D = $owner_cacheable_q$373, Q = $auto$async2sync.cc:221:execute$2496, rval = 1'0).
+Adding SRST signal on $driver$owner_wdata_q ($dff) from module cpu03_cache (D = $owner_wdata_q$369, Q = $auto$async2sync.cc:221:execute$2500, rval = 0).
+Adding SRST signal on $driver$owner_write_q ($dff) from module cpu03_cache (D = $owner_write_q$372, Q = $auto$async2sync.cc:221:execute$2504, rval = 1'0).
+Adding SRST signal on $driver$owner_wstrb_q ($dff) from module cpu03_cache (D = $owner_wstrb_q$371, Q = $auto$async2sync.cc:221:execute$2508, rval = 4'0000).
+Adding SRST signal on $driver$refill_q ($dff) from module cpu03_cache (D = $procmux$2072_Y, Q = $auto$async2sync.cc:221:execute$2512, rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $driver$scan_q ($dff) from module cpu03_cache (D = $procmux$2058_Y, Q = $auto$async2sync.cc:221:execute$2516, rval = 1'0).
+Adding SRST signal on $driver$state_q ($dff) from module cpu03_cache (D = $procmux$1529_Y, Q = $auto$async2sync.cc:221:execute$2520, rval = 4'0000).
+Adding SRST signal on $driver$valid_q ($dff) from module cpu03_cache (D = $procmux$2185_Y, Q = $auto$async2sync.cc:221:execute$2524, rval = 2'00).
+Adding SRST signal on $driver$victim_q ($dff) from module cpu03_cache (D = $procmux$2080_Y, Q = $auto$async2sync.cc:221:execute$2528, rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [0], Q = \data_q[0] [0]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [1], Q = \data_q[0] [1]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [2], Q = \data_q[0] [2]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [3], Q = \data_q[0] [3]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [4], Q = \data_q[0] [4]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [5], Q = \data_q[0] [5]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [6], Q = \data_q[0] [6]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [7], Q = \data_q[0] [7]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [8], Q = \data_q[0] [8]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [9], Q = \data_q[0] [9]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [10], Q = \data_q[0] [10]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [11], Q = \data_q[0] [11]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [12], Q = \data_q[0] [12]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [13], Q = \data_q[0] [13]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [14], Q = \data_q[0] [14]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [15], Q = \data_q[0] [15]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [16], Q = \data_q[0] [16]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [17], Q = \data_q[0] [17]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [18], Q = \data_q[0] [18]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [19], Q = \data_q[0] [19]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [20], Q = \data_q[0] [20]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [21], Q = \data_q[0] [21]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [22], Q = \data_q[0] [22]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [23], Q = \data_q[0] [23]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [24], Q = \data_q[0] [24]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [25], Q = \data_q[0] [25]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [26], Q = \data_q[0] [26]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [27], Q = \data_q[0] [27]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [28], Q = \data_q[0] [28]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [29], Q = \data_q[0] [29]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [30], Q = \data_q[0] [30]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [31], Q = \data_q[0] [31]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [32], Q = \data_q[0] [32]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [33], Q = \data_q[0] [33]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [34], Q = \data_q[0] [34]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [35], Q = \data_q[0] [35]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [36], Q = \data_q[0] [36]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [37], Q = \data_q[0] [37]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [38], Q = \data_q[0] [38]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [39], Q = \data_q[0] [39]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [40], Q = \data_q[0] [40]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [41], Q = \data_q[0] [41]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [42], Q = \data_q[0] [42]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [43], Q = \data_q[0] [43]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [44], Q = \data_q[0] [44]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [45], Q = \data_q[0] [45]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [46], Q = \data_q[0] [46]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [47], Q = \data_q[0] [47]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [48], Q = \data_q[0] [48]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [49], Q = \data_q[0] [49]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [50], Q = \data_q[0] [50]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [51], Q = \data_q[0] [51]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [52], Q = \data_q[0] [52]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [53], Q = \data_q[0] [53]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [54], Q = \data_q[0] [54]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [55], Q = \data_q[0] [55]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [56], Q = \data_q[0] [56]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [57], Q = \data_q[0] [57]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [58], Q = \data_q[0] [58]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [59], Q = \data_q[0] [59]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [60], Q = \data_q[0] [60]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [61], Q = \data_q[0] [61]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [62], Q = \data_q[0] [62]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [63], Q = \data_q[0] [63]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [64], Q = \data_q[0] [64]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [65], Q = \data_q[0] [65]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [66], Q = \data_q[0] [66]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [67], Q = \data_q[0] [67]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [68], Q = \data_q[0] [68]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [69], Q = \data_q[0] [69]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [70], Q = \data_q[0] [70]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [71], Q = \data_q[0] [71]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [72], Q = \data_q[0] [72]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [73], Q = \data_q[0] [73]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [74], Q = \data_q[0] [74]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [75], Q = \data_q[0] [75]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [76], Q = \data_q[0] [76]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [77], Q = \data_q[0] [77]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [78], Q = \data_q[0] [78]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [79], Q = \data_q[0] [79]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [80], Q = \data_q[0] [80]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [81], Q = \data_q[0] [81]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [82], Q = \data_q[0] [82]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [83], Q = \data_q[0] [83]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [84], Q = \data_q[0] [84]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [85], Q = \data_q[0] [85]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [86], Q = \data_q[0] [86]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [87], Q = \data_q[0] [87]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [88], Q = \data_q[0] [88]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [89], Q = \data_q[0] [89]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [90], Q = \data_q[0] [90]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [91], Q = \data_q[0] [91]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [92], Q = \data_q[0] [92]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [93], Q = \data_q[0] [93]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [94], Q = \data_q[0] [94]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [95], Q = \data_q[0] [95]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [96], Q = \data_q[0] [96]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [97], Q = \data_q[0] [97]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [98], Q = \data_q[0] [98]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [99], Q = \data_q[0] [99]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [100], Q = \data_q[0] [100]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [101], Q = \data_q[0] [101]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [102], Q = \data_q[0] [102]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [103], Q = \data_q[0] [103]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [104], Q = \data_q[0] [104]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [105], Q = \data_q[0] [105]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [106], Q = \data_q[0] [106]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [107], Q = \data_q[0] [107]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [108], Q = \data_q[0] [108]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [109], Q = \data_q[0] [109]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [110], Q = \data_q[0] [110]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [111], Q = \data_q[0] [111]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [112], Q = \data_q[0] [112]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [113], Q = \data_q[0] [113]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [114], Q = \data_q[0] [114]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [115], Q = \data_q[0] [115]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [116], Q = \data_q[0] [116]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [117], Q = \data_q[0] [117]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [118], Q = \data_q[0] [118]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [119], Q = \data_q[0] [119]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [120], Q = \data_q[0] [120]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [121], Q = \data_q[0] [121]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [122], Q = \data_q[0] [122]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [123], Q = \data_q[0] [123]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [124], Q = \data_q[0] [124]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [125], Q = \data_q[0] [125]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [126], Q = \data_q[0] [126]).
+Adding EN signal on $memory\data_q[0]$2531 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[0][4][0]$y$4606 [127], Q = \data_q[0] [127]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [0], Q = \data_q[1] [0]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [1], Q = \data_q[1] [1]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [2], Q = \data_q[1] [2]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [3], Q = \data_q[1] [3]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [4], Q = \data_q[1] [4]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [5], Q = \data_q[1] [5]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [6], Q = \data_q[1] [6]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [7], Q = \data_q[1] [7]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [8], Q = \data_q[1] [8]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [9], Q = \data_q[1] [9]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [10], Q = \data_q[1] [10]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [11], Q = \data_q[1] [11]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [12], Q = \data_q[1] [12]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [13], Q = \data_q[1] [13]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [14], Q = \data_q[1] [14]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [15], Q = \data_q[1] [15]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [16], Q = \data_q[1] [16]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [17], Q = \data_q[1] [17]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [18], Q = \data_q[1] [18]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [19], Q = \data_q[1] [19]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [20], Q = \data_q[1] [20]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [21], Q = \data_q[1] [21]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [22], Q = \data_q[1] [22]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [23], Q = \data_q[1] [23]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [24], Q = \data_q[1] [24]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [25], Q = \data_q[1] [25]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [26], Q = \data_q[1] [26]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [27], Q = \data_q[1] [27]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [28], Q = \data_q[1] [28]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [29], Q = \data_q[1] [29]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [30], Q = \data_q[1] [30]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [31], Q = \data_q[1] [31]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [32], Q = \data_q[1] [32]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [33], Q = \data_q[1] [33]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [34], Q = \data_q[1] [34]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [35], Q = \data_q[1] [35]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [36], Q = \data_q[1] [36]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [37], Q = \data_q[1] [37]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [38], Q = \data_q[1] [38]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [39], Q = \data_q[1] [39]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [40], Q = \data_q[1] [40]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [41], Q = \data_q[1] [41]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [42], Q = \data_q[1] [42]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [43], Q = \data_q[1] [43]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [44], Q = \data_q[1] [44]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [45], Q = \data_q[1] [45]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [46], Q = \data_q[1] [46]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [47], Q = \data_q[1] [47]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [48], Q = \data_q[1] [48]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [49], Q = \data_q[1] [49]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [50], Q = \data_q[1] [50]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [51], Q = \data_q[1] [51]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [52], Q = \data_q[1] [52]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [53], Q = \data_q[1] [53]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [54], Q = \data_q[1] [54]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [55], Q = \data_q[1] [55]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [56], Q = \data_q[1] [56]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [57], Q = \data_q[1] [57]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [58], Q = \data_q[1] [58]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [59], Q = \data_q[1] [59]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [60], Q = \data_q[1] [60]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [61], Q = \data_q[1] [61]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [62], Q = \data_q[1] [62]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [63], Q = \data_q[1] [63]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [64], Q = \data_q[1] [64]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [65], Q = \data_q[1] [65]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [66], Q = \data_q[1] [66]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [67], Q = \data_q[1] [67]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [68], Q = \data_q[1] [68]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [69], Q = \data_q[1] [69]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [70], Q = \data_q[1] [70]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [71], Q = \data_q[1] [71]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [72], Q = \data_q[1] [72]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [73], Q = \data_q[1] [73]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [74], Q = \data_q[1] [74]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [75], Q = \data_q[1] [75]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [76], Q = \data_q[1] [76]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [77], Q = \data_q[1] [77]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [78], Q = \data_q[1] [78]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [79], Q = \data_q[1] [79]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [80], Q = \data_q[1] [80]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [81], Q = \data_q[1] [81]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [82], Q = \data_q[1] [82]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [83], Q = \data_q[1] [83]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [84], Q = \data_q[1] [84]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [85], Q = \data_q[1] [85]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [86], Q = \data_q[1] [86]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [87], Q = \data_q[1] [87]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [88], Q = \data_q[1] [88]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [89], Q = \data_q[1] [89]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [90], Q = \data_q[1] [90]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [91], Q = \data_q[1] [91]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [92], Q = \data_q[1] [92]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [93], Q = \data_q[1] [93]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [94], Q = \data_q[1] [94]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [95], Q = \data_q[1] [95]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [96], Q = \data_q[1] [96]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [97], Q = \data_q[1] [97]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [98], Q = \data_q[1] [98]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [99], Q = \data_q[1] [99]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [100], Q = \data_q[1] [100]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [101], Q = \data_q[1] [101]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [102], Q = \data_q[1] [102]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [103], Q = \data_q[1] [103]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [104], Q = \data_q[1] [104]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [105], Q = \data_q[1] [105]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [106], Q = \data_q[1] [106]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [107], Q = \data_q[1] [107]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [108], Q = \data_q[1] [108]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [109], Q = \data_q[1] [109]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [110], Q = \data_q[1] [110]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [111], Q = \data_q[1] [111]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [112], Q = \data_q[1] [112]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [113], Q = \data_q[1] [113]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [114], Q = \data_q[1] [114]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [115], Q = \data_q[1] [115]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [116], Q = \data_q[1] [116]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [117], Q = \data_q[1] [117]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [118], Q = \data_q[1] [118]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [119], Q = \data_q[1] [119]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [120], Q = \data_q[1] [120]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [121], Q = \data_q[1] [121]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [122], Q = \data_q[1] [122]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [123], Q = \data_q[1] [123]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [124], Q = \data_q[1] [124]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [125], Q = \data_q[1] [125]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [126], Q = \data_q[1] [126]).
+Adding EN signal on $memory\data_q[1]$2533 ($dff) from module cpu03_cache (D = $memory\data_q$wrmux[1][4][0]$y$6660 [127], Q = \data_q[1] [127]).
+Adding EN signal on $memory\tags_q[1]$6663 ($dff) from module cpu03_cache (D = \owner_addr_q [31:5], Q = \tags_q[1]).
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu03_cache..
+Removed 22 unused cells and 32 unused wires.
+<suppressed ~24 debug messages>
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu03_cache.
+<suppressed ~256 debug messages>
+
+7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu03_cache..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1268 debug messages>
+
+7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu03_cache.
+Performed a total of 0 changes.
+
+7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu03_cache'.
+Computing hashes of 2843 cells of `\cpu03_cache'.
+Finding duplicate cells in `\cpu03_cache'.
+Removed a total of 0 cells.
+
+7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu03_cache..
+
+7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu03_cache.
+
+7.16. Finished fast OPT passes. (There is nothing left to do.)
+FORMAL_PROPERTY 3
+FORMAL_LEMMAS []
+FORMAL_QUERY sat -seq 2 -tempinduct -maxsteps 8 -set-at 1 rst_ni 0 -prove formal_query 0 -show formal_query -verify -timeout 300
+
+-- Running command `sat -seq 2 -tempinduct -maxsteps 8 -set-at 1 rst_ni 0 -prove formal_query 0 -show formal_query -verify -timeout 300' --
+
+8. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint for this timestep: \rst_ni = 1'0
+Final constraint equation: \rst_ni = 1'0
+Imported 2843 cells to SAT database.
+No constraints for initial state found.
+
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 2843 cells to SAT database.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 2843 cells to SAT database.
+Import proof-constraint: \formal_query = 1'0
+Final proof equation: \formal_query = 1'0
+
+** Trying induction with length 1 **
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 2843 cells to SAT database.
+Import proof-constraint: \formal_query = 1'0
+Final proof equation: \formal_query = 1'0
+Import show expression: \formal_query
+
+[base case 1] Solving problem with 235828 variables and 644833 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 2843 cells to SAT database.
+Import proof-constraint: \formal_query = 1'0
+Final proof equation: \formal_query = 1'0
+Import show expression: \formal_query
+
+[induction step 1] Solving problem with 155515 variables and 424457 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                                       Dec       Hex                                                                                                                                 Bin
+  ---- ----------------------------------------- ----------- --------- -----------------------------------------------------------------------------------------------------------------------------------
+  init $auto$async2sync.cc:221:execute$2452                0         0                                                                                                                                  00
+  init $auto$async2sync.cc:221:execute$2456                3         3                                                                                                                                  11
+  init $auto$async2sync.cc:221:execute$2460                0         0                                                                                                                                   0
+  init $auto$async2sync.cc:221:execute$2464                0         0                                                                                                                                   0
+  init $auto$async2sync.cc:221:execute$2468               --        --    11101110011010000100010000000000000000000010000000000000100100000000000000000000000000000000000000000000000000000000000000111111
+  init $auto$async2sync.cc:221:execute$2472               --        --    00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$2476         75853123   4856d43                                                                                                         100100001010110110101000011
+  init $auto$async2sync.cc:221:execute$2480                0         0                                                                                                         000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$2484                0         0                                                                                                                                   0
+  init $auto$async2sync.cc:221:execute$2488                0         0                                                                                                                                   0
+  init $auto$async2sync.cc:221:execute$2492       1867667328  6f525780                                                                                                    01101111010100100101011110000000
+  init $auto$async2sync.cc:221:execute$2496                0         0                                                                                                                                   0
+  init $auto$async2sync.cc:221:execute$2500                0         0                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$2504                0         0                                                                                                                                   0
+  init $auto$async2sync.cc:221:execute$2508                0         0                                                                                                                                0000
+  init $auto$async2sync.cc:221:execute$2512               --        --    00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$2516                1         1                                                                                                                                   1
+  init $auto$async2sync.cc:221:execute$2520                9         9                                                                                                                                1001
+  init $auto$async2sync.cc:221:execute$2524                2         2                                                                                                                                  10
+  init $auto$async2sync.cc:221:execute$2528               --        --    00000001100100000000000000001000000010000000100000000001000000000000010001000100000000000100000000000000000000000000001000000000
+  init \data_q[0] [0]                                      0         0                                                                                                                                   0
+  init \data_q[0] [100]                                    0         0                                                                                                                                   0
+  init \data_q[0] [101]                                    0         0                                                                                                                                   0
+  init \data_q[0] [102]                                    0         0                                                                                                                                   0
+  init \data_q[0] [103]                                    0         0                                                                                                                                   0
+  init \data_q[0] [104]                                    0         0                                                                                                                                   0
+  init \data_q[0] [105]                                    0         0                                                                                                                                   0
+  init \data_q[0] [106]                                    0         0                                                                                                                                   0
+  init \data_q[0] [107]                                    0         0                                                                                                                                   0
+  init \data_q[0] [108]                                    0         0                                                                                                                                   0
+  init \data_q[0] [109]                                    0         0                                                                                                                                   0
+  init \data_q[0] [10]                                     0         0                                                                                                                                   0
+  init \data_q[0] [110]                                    0         0                                                                                                                                   0
+  init \data_q[0] [111]                                    0         0                                                                                                                                   0
+  init \data_q[0] [112]                                    0         0                                                                                                                                   0
+  init \data_q[0] [113]                                    0         0                                                                                                                                   0
+  init \data_q[0] [114]                                    0         0                                                                                                                                   0
+  init \data_q[0] [115]                                    0         0                                                                                                                                   0
+  init \data_q[0] [116]                                    1         1                                                                                                                                   1
+  init \data_q[0] [117]                                    0         0                                                                                                                                   0
+  init \data_q[0] [118]                                    0         0                                                                                                                                   0
+  init \data_q[0] [119]                                    1         1                                                                                                                                   1
+  init \data_q[0] [11]                                     0         0                                                                                                                                   0
+  init \data_q[0] [120]                                    1         1                                                                                                                                   1
+  init \data_q[0] [121]                                    0         0                                                                                                                                   0
+  init \data_q[0] [122]                                    0         0                                                                                                                                   0
+  init \data_q[0] [123]                                    0         0                                                                                                                                   0
+  init \data_q[0] [124]                                    0         0                                                                                                                                   0
+  init \data_q[0] [125]                                    0         0                                                                                                                                   0
+  init \data_q[0] [126]                                    0         0                                                                                                                                   0
+  init \data_q[0] [127]                                    0         0                                                                                                                                   0
+  init \data_q[0] [12]                                     0         0                                                                                                                                   0
+  init \data_q[0] [13]                                     0         0                                                                                                                                   0
+  init \data_q[0] [14]                                     0         0                                                                                                                                   0
+  init \data_q[0] [15]                                     0         0                                                                                                                                   0
+  init \data_q[0] [16]                                     0         0                                                                                                                                   0
+  init \data_q[0] [17]                                     0         0                                                                                                                                   0
+  init \data_q[0] [18]                                     0         0                                                                                                                                   0
+  init \data_q[0] [19]                                     0         0                                                                                                                                   0
+  init \data_q[0] [1]                                      0         0                                                                                                                                   0
+  init \data_q[0] [20]                                     0         0                                                                                                                                   0
+  init \data_q[0] [21]                                     0         0                                                                                                                                   0
+  init \data_q[0] [22]                                     0         0                                                                                                                                   0
+  init \data_q[0] [23]                                     0         0                                                                                                                                   0
+  init \data_q[0] [24]                                     0         0                                                                                                                                   0
+  init \data_q[0] [25]                                     0         0                                                                                                                                   0
+  init \data_q[0] [26]                                     0         0                                                                                                                                   0
+  init \data_q[0] [27]                                     0         0                                                                                                                                   0
+  init \data_q[0] [28]                                     0         0                                                                                                                                   0
+  init \data_q[0] [29]                                     0         0                                                                                                                                   0
+  init \data_q[0] [2]                                      0         0                                                                                                                                   0
+  init \data_q[0] [30]                                     0         0                                                                                                                                   0
+  init \data_q[0] [31]                                     0         0                                                                                                                                   0
+  init \data_q[0] [32]                                     0         0                                                                                                                                   0
+  init \data_q[0] [33]                                     0         0                                                                                                                                   0
+  init \data_q[0] [34]                                     0         0                                                                                                                                   0
+  init \data_q[0] [35]                                     0         0                                                                                                                                   0
+  init \data_q[0] [36]                                     0         0                                                                                                                                   0
+  init \data_q[0] [37]                                     0         0                                                                                                                                   0
+  init \data_q[0] [38]                                     1         1                                                                                                                                   1
+  init \data_q[0] [39]                                     0         0                                                                                                                                   0
+  init \data_q[0] [3]                                      0         0                                                                                                                                   0
+  init \data_q[0] [40]                                     0         0                                                                                                                                   0
+  init \data_q[0] [41]                                     0         0                                                                                                                                   0
+  init \data_q[0] [42]                                     0         0                                                                                                                                   0
+  init \data_q[0] [43]                                     0         0                                                                                                                                   0
+  init \data_q[0] [44]                                     0         0                                                                                                                                   0
+  init \data_q[0] [45]                                     0         0                                                                                                                                   0
+  init \data_q[0] [46]                                     0         0                                                                                                                                   0
+  init \data_q[0] [47]                                     0         0                                                                                                                                   0
+  init \data_q[0] [48]                                     0         0                                                                                                                                   0
+  init \data_q[0] [49]                                     0         0                                                                                                                                   0
+  init \data_q[0] [4]                                      0         0                                                                                                                                   0
+  init \data_q[0] [50]                                     1         1                                                                                                                                   1
+  init \data_q[0] [51]                                     0         0                                                                                                                                   0
+  init \data_q[0] [52]                                     0         0                                                                                                                                   0
+  init \data_q[0] [53]                                     0         0                                                                                                                                   0
+  init \data_q[0] [54]                                     1         1                                                                                                                                   1
+  init \data_q[0] [55]                                     0         0                                                                                                                                   0
+  init \data_q[0] [56]                                     0         0                                                                                                                                   0
+  init \data_q[0] [57]                                     0         0                                                                                                                                   0
+  init \data_q[0] [58]                                     1         1                                                                                                                                   1
+  init \data_q[0] [59]                                     0         0                                                                                                                                   0
+  init \data_q[0] [5]                                      0         0                                                                                                                                   0
+  init \data_q[0] [60]                                     0         0                                                                                                                                   0
+  init \data_q[0] [61]                                     0         0                                                                                                                                   0
+  init \data_q[0] [62]                                     0         0                                                                                                                                   0
+  init \data_q[0] [63]                                     0         0                                                                                                                                   0
+  init \data_q[0] [64]                                     0         0                                                                                                                                   0
+  init \data_q[0] [65]                                     0         0                                                                                                                                   0
+  init \data_q[0] [66]                                     0         0                                                                                                                                   0
+  init \data_q[0] [67]                                     0         0                                                                                                                                   0
+  init \data_q[0] [68]                                     0         0                                                                                                                                   0
+  init \data_q[0] [69]                                     0         0                                                                                                                                   0
+  init \data_q[0] [6]                                      0         0                                                                                                                                   0
+  init \data_q[0] [70]                                     0         0                                                                                                                                   0
+  init \data_q[0] [71]                                     0         0                                                                                                                                   0
+  init \data_q[0] [72]                                     1         1                                                                                                                                   1
+  init \data_q[0] [73]                                     0         0                                                                                                                                   0
+  init \data_q[0] [74]                                     0         0                                                                                                                                   0
+  init \data_q[0] [75]                                     0         0                                                                                                                                   0
+  init \data_q[0] [76]                                     0         0                                                                                                                                   0
+  init \data_q[0] [77]                                     0         0                                                                                                                                   0
+  init \data_q[0] [78]                                     0         0                                                                                                                                   0
+  init \data_q[0] [79]                                     0         0                                                                                                                                   0
+  init \data_q[0] [7]                                      0         0                                                                                                                                   0
+  init \data_q[0] [80]                                     0         0                                                                                                                                   0
+  init \data_q[0] [81]                                     0         0                                                                                                                                   0
+  init \data_q[0] [82]                                     0         0                                                                                                                                   0
+  init \data_q[0] [83]                                     1         1                                                                                                                                   1
+  init \data_q[0] [84]                                     0         0                                                                                                                                   0
+  init \data_q[0] [85]                                     0         0                                                                                                                                   0
+  init \data_q[0] [86]                                     0         0                                                                                                                                   0
+  init \data_q[0] [87]                                     0         0                                                                                                                                   0
+  init \data_q[0] [88]                                     0         0                                                                                                                                   0
+  init \data_q[0] [89]                                     0         0                                                                                                                                   0
+  init \data_q[0] [8]                                      0         0                                                                                                                                   0
+  init \data_q[0] [90]                                     0         0                                                                                                                                   0
+  init \data_q[0] [91]                                     1         1                                                                                                                                   1
+  init \data_q[0] [92]                                     0         0                                                                                                                                   0
+  init \data_q[0] [93]                                     0         0                                                                                                                                   0
+  init \data_q[0] [94]                                     0         0                                                                                                                                   0
+  init \data_q[0] [95]                                     0         0                                                                                                                                   0
+  init \data_q[0] [96]                                     0         0                                                                                                                                   0
+  init \data_q[0] [97]                                     0         0                                                                                                                                   0
+  init \data_q[0] [98]                                     0         0                                                                                                                                   0
+  init \data_q[0] [99]                                     1         1                                                                                                                                   1
+  init \data_q[0] [9]                                      1         1                                                                                                                                   1
+  init \data_q[1] [0]                                      0         0                                                                                                                                   0
+  init \data_q[1] [100]                                    0         0                                                                                                                                   0
+  init \data_q[1] [101]                                    0         0                                                                                                                                   0
+  init \data_q[1] [102]                                    0         0                                                                                                                                   0
+  init \data_q[1] [103]                                    0         0                                                                                                                                   0
+  init \data_q[1] [104]                                    0         0                                                                                                                                   0
+  init \data_q[1] [105]                                    0         0                                                                                                                                   0
+  init \data_q[1] [106]                                    0         0                                                                                                                                   0
+  init \data_q[1] [107]                                    0         0                                                                                                                                   0
+  init \data_q[1] [108]                                    0         0                                                                                                                                   0
+  init \data_q[1] [109]                                    0         0                                                                                                                                   0
+  init \data_q[1] [10]                                     0         0                                                                                                                                   0
+  init \data_q[1] [110]                                    0         0                                                                                                                                   0
+  init \data_q[1] [111]                                    0         0                                                                                                                                   0
+  init \data_q[1] [112]                                    0         0                                                                                                                                   0
+  init \data_q[1] [113]                                    0         0                                                                                                                                   0
+  init \data_q[1] [114]                                    0         0                                                                                                                                   0
+  init \data_q[1] [115]                                    0         0                                                                                                                                   0
+  init \data_q[1] [116]                                    1         1                                                                                                                                   1
+  init \data_q[1] [117]                                    0         0                                                                                                                                   0
+  init \data_q[1] [118]                                    0         0                                                                                                                                   0
+  init \data_q[1] [119]                                    1         1                                                                                                                                   1
+  init \data_q[1] [11]                                     0         0                                                                                                                                   0
+  init \data_q[1] [120]                                    1         1                                                                                                                                   1
+  init \data_q[1] [121]                                    0         0                                                                                                                                   0
+  init \data_q[1] [122]                                    0         0                                                                                                                                   0
+  init \data_q[1] [123]                                    0         0                                                                                                                                   0
+  init \data_q[1] [124]                                    0         0                                                                                                                                   0
+  init \data_q[1] [125]                                    0         0                                                                                                                                   0
+  init \data_q[1] [126]                                    0         0                                                                                                                                   0
+  init \data_q[1] [127]                                    0         0                                                                                                                                   0
+  init \data_q[1] [12]                                     0         0                                                                                                                                   0
+  init \data_q[1] [13]                                     0         0                                                                                                                                   0
+  init \data_q[1] [14]                                     0         0                                                                                                                                   0
+  init \data_q[1] [15]                                     0         0                                                                                                                                   0
+  init \data_q[1] [16]                                     0         0                                                                                                                                   0
+  init \data_q[1] [17]                                     0         0                                                                                                                                   0
+  init \data_q[1] [18]                                     0         0                                                                                                                                   0
+  init \data_q[1] [19]                                     0         0                                                                                                                                   0
+  init \data_q[1] [1]                                      0         0                                                                                                                                   0
+  init \data_q[1] [20]                                     0         0                                                                                                                                   0
+  init \data_q[1] [21]                                     0         0                                                                                                                                   0
+  init \data_q[1] [22]                                     0         0                                                                                                                                   0
+  init \data_q[1] [23]                                     0         0                                                                                                                                   0
+  init \data_q[1] [24]                                     0         0                                                                                                                                   0
+  init \data_q[1] [25]                                     0         0                                                                                                                                   0
+  init \data_q[1] [26]                                     0         0                                                                                                                                   0
+  init \data_q[1] [27]                                     0         0                                                                                                                                   0
+  init \data_q[1] [28]                                     0         0                                                                                                                                   0
+  init \data_q[1] [29]                                     0         0                                                                                                                                   0
+  init \data_q[1] [2]                                      0         0                                                                                                                                   0
+  init \data_q[1] [30]                                     0         0                                                                                                                                   0
+  init \data_q[1] [31]                                     0         0                                                                                                                                   0
+  init \data_q[1] [32]                                     0         0                                                                                                                                   0
+  init \data_q[1] [33]                                     0         0                                                                                                                                   0
+  init \data_q[1] [34]                                     0         0                                                                                                                                   0
+  init \data_q[1] [35]                                     0         0                                                                                                                                   0
+  init \data_q[1] [36]                                     0         0                                                                                                                                   0
+  init \data_q[1] [37]                                     0         0                                                                                                                                   0
+  init \data_q[1] [38]                                     1         1                                                                                                                                   1
+  init \data_q[1] [39]                                     0         0                                                                                                                                   0
+  init \data_q[1] [3]                                      0         0                                                                                                                                   0
+  init \data_q[1] [40]                                     0         0                                                                                                                                   0
+  init \data_q[1] [41]                                     0         0                                                                                                                                   0
+  init \data_q[1] [42]                                     0         0                                                                                                                                   0
+  init \data_q[1] [43]                                     0         0                                                                                                                                   0
+  init \data_q[1] [44]                                     0         0                                                                                                                                   0
+  init \data_q[1] [45]                                     0         0                                                                                                                                   0
+  init \data_q[1] [46]                                     0         0                                                                                                                                   0
+  init \data_q[1] [47]                                     0         0                                                                                                                                   0
+  init \data_q[1] [48]                                     0         0                                                                                                                                   0
+  init \data_q[1] [49]                                     0         0                                                                                                                                   0
+  init \data_q[1] [4]                                      0         0                                                                                                                                   0
+  init \data_q[1] [50]                                     1         1                                                                                                                                   1
+  init \data_q[1] [51]                                     0         0                                                                                                                                   0
+  init \data_q[1] [52]                                     0         0                                                                                                                                   0
+  init \data_q[1] [53]                                     0         0                                                                                                                                   0
+  init \data_q[1] [54]                                     1         1                                                                                                                                   1
+  init \data_q[1] [55]                                     0         0                                                                                                                                   0
+  init \data_q[1] [56]                                     0         0                                                                                                                                   0
+  init \data_q[1] [57]                                     0         0                                                                                                                                   0
+  init \data_q[1] [58]                                     1         1                                                                                                                                   1
+  init \data_q[1] [59]                                     0         0                                                                                                                                   0
+  init \data_q[1] [5]                                      0         0                                                                                                                                   0
+  init \data_q[1] [60]                                     0         0                                                                                                                                   0
+  init \data_q[1] [61]                                     0         0                                                                                                                                   0
+  init \data_q[1] [62]                                     0         0                                                                                                                                   0
+  init \data_q[1] [63]                                     0         0                                                                                                                                   0
+  init \data_q[1] [64]                                     0         0                                                                                                                                   0
+  init \data_q[1] [65]                                     0         0                                                                                                                                   0
+  init \data_q[1] [66]                                     0         0                                                                                                                                   0
+  init \data_q[1] [67]                                     0         0                                                                                                                                   0
+  init \data_q[1] [68]                                     0         0                                                                                                                                   0
+  init \data_q[1] [69]                                     0         0                                                                                                                                   0
+  init \data_q[1] [6]                                      0         0                                                                                                                                   0
+  init \data_q[1] [70]                                     0         0                                                                                                                                   0
+  init \data_q[1] [71]                                     0         0                                                                                                                                   0
+  init \data_q[1] [72]                                     1         1                                                                                                                                   1
+  init \data_q[1] [73]                                     1         1                                                                                                                                   1
+  init \data_q[1] [74]                                     0         0                                                                                                                                   0
+  init \data_q[1] [75]                                     0         0                                                                                                                                   0
+  init \data_q[1] [76]                                     0         0                                                                                                                                   0
+  init \data_q[1] [77]                                     0         0                                                                                                                                   0
+  init \data_q[1] [78]                                     0         0                                                                                                                                   0
+  init \data_q[1] [79]                                     0         0                                                                                                                                   0
+  init \data_q[1] [7]                                      0         0                                                                                                                                   0
+  init \data_q[1] [80]                                     0         0                                                                                                                                   0
+  init \data_q[1] [81]                                     0         0                                                                                                                                   0
+  init \data_q[1] [82]                                     0         0                                                                                                                                   0
+  init \data_q[1] [83]                                     1         1                                                                                                                                   1
+  init \data_q[1] [84]                                     0         0                                                                                                                                   0
+  init \data_q[1] [85]                                     0         0                                                                                                                                   0
+  init \data_q[1] [86]                                     0         0                                                                                                                                   0
+  init \data_q[1] [87]                                     0         0                                                                                                                                   0
+  init \data_q[1] [88]                                     0         0                                                                                                                                   0
+  init \data_q[1] [89]                                     0         0                                                                                                                                   0
+  init \data_q[1] [8]                                      0         0                                                                                                                                   0
+  init \data_q[1] [90]                                     0         0                                                                                                                                   0
+  init \data_q[1] [91]                                     1         1                                                                                                                                   1
+  init \data_q[1] [92]                                     0         0                                                                                                                                   0
+  init \data_q[1] [93]                                     0         0                                                                                                                                   0
+  init \data_q[1] [94]                                     0         0                                                                                                                                   0
+  init \data_q[1] [95]                                     0         0                                                                                                                                   0
+  init \data_q[1] [96]                                     0         0                                                                                                                                   0
+  init \data_q[1] [97]                                     0         0                                                                                                                                   0
+  init \data_q[1] [98]                                     0         0                                                                                                                                   0
+  init \data_q[1] [99]                                     1         1                                                                                                                                   1
+  init \data_q[1] [9]                                      1         1                                                                                                                                   1
+  init \tags_q[0]                                   58364604   37a92bc                                                                                                         011011110101001001010111100
+  init \tags_q[1]                                          0         0                                                                                                         000000000000000000000000000
+  ---- ----------------------------------------- ----------- --------- -----------------------------------------------------------------------------------------------------------------------------------
+     1 \formal_query                                       0         0                                                                                                                                   0
+  ---- ----------------------------------------- ----------- --------- -----------------------------------------------------------------------------------------------------------------------------------
+     2 \formal_query                                       1         1                                                                                                                                   1
+
+** Trying induction with length 2 **
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 2843 cells to SAT database.
+Import proof-constraint: \formal_query = 1'0
+Final proof equation: \formal_query = 1'0
+Import show expression: \formal_query
+
+[base case 2] Solving problem with 319027 variables and 874829 clauses..
+Base case for induction length 2 proven.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 2843 cells to SAT database.
+Import proof-constraint: \formal_query = 1'0
+Final proof equation: \formal_query = 1'0
+Import show expression: \formal_query
+
+[induction step 2] Solving problem with 241598 variables and 664065 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name                                       Dec       Hex                                                                                                                                 Bin
+  ---- ----------------------------------------- ----------- --------- -----------------------------------------------------------------------------------------------------------------------------------
+  init $auto$async2sync.cc:221:execute$2452                1         1                                                                                                                                  01
+  init $auto$async2sync.cc:221:execute$2456                2         2                                                                                                                                  10
+  init $auto$async2sync.cc:221:execute$2460                0         0                                                                                                                                   0
+  init $auto$async2sync.cc:221:execute$2464                0         0                                                                                                                                   0
+  init $auto$async2sync.cc:221:execute$2468               --        --    11101111011110000100010000001000000000000010000000000000100100000000000000000000000000000000000000000000000000000000010000110100
+  init $auto$async2sync.cc:221:execute$2472               --        --    00000000000011000000000000000000011010100110000000000000000000000000110000000001000100000100000000000000010000000000000000000100
+  init $auto$async2sync.cc:221:execute$2476         77982019   4a5e943                                                                                                         100101001011110100101000011
+  init $auto$async2sync.cc:221:execute$2480         34605568   2100a00                                                                                                         010000100000000101000000000
+  init $auto$async2sync.cc:221:execute$2484                0         0                                                                                                                                   0
+  init $auto$async2sync.cc:221:execute$2488                0         0                                                                                                                                   0
+  init $auto$async2sync.cc:221:execute$2492      -1065310168  c080a828                                                                                                    11000000100000001010100000101000
+  init $auto$async2sync.cc:221:execute$2496                1         1                                                                                                                                   1
+  init $auto$async2sync.cc:221:execute$2500                0         0                                                                                                    00000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$2504                0         0                                                                                                                                   0
+  init $auto$async2sync.cc:221:execute$2508                2         2                                                                                                                                0010
+  init $auto$async2sync.cc:221:execute$2512               --        --    00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  init $auto$async2sync.cc:221:execute$2516                0         0                                                                                                                                   0
+  init $auto$async2sync.cc:221:execute$2520                9         9                                                                                                                                1001
+  init $auto$async2sync.cc:221:execute$2524                3         3                                                                                                                                  11
+  init $auto$async2sync.cc:221:execute$2528               --        --    00000000000000000000000000000000000000000000000000000010110000001100000000000000000000000000000000100000100000100001010011101011
+  init \data_q[0] [0]                                      1         1                                                                                                                                   1
+  init \data_q[0] [100]                                    0         0                                                                                                                                   0
+  init \data_q[0] [101]                                    0         0                                                                                                                                   0
+  init \data_q[0] [102]                                    0         0                                                                                                                                   0
+  init \data_q[0] [103]                                    0         0                                                                                                                                   0
+  init \data_q[0] [104]                                    0         0                                                                                                                                   0
+  init \data_q[0] [105]                                    0         0                                                                                                                                   0
+  init \data_q[0] [106]                                    0         0                                                                                                                                   0
+  init \data_q[0] [107]                                    0         0                                                                                                                                   0
+  init \data_q[0] [108]                                    0         0                                                                                                                                   0
+  init \data_q[0] [109]                                    0         0                                                                                                                                   0
+  init \data_q[0] [10]                                     1         1                                                                                                                                   1
+  init \data_q[0] [110]                                    0         0                                                                                                                                   0
+  init \data_q[0] [111]                                    0         0                                                                                                                                   0
+  init \data_q[0] [112]                                    0         0                                                                                                                                   0
+  init \data_q[0] [113]                                    0         0                                                                                                                                   0
+  init \data_q[0] [114]                                    0         0                                                                                                                                   0
+  init \data_q[0] [115]                                    0         0                                                                                                                                   0
+  init \data_q[0] [116]                                    0         0                                                                                                                                   0
+  init \data_q[0] [117]                                    0         0                                                                                                                                   0
+  init \data_q[0] [118]                                    0         0                                                                                                                                   0
+  init \data_q[0] [119]                                    0         0                                                                                                                                   0
+  init \data_q[0] [11]                                     0         0                                                                                                                                   0
+  init \data_q[0] [120]                                    0         0                                                                                                                                   0
+  init \data_q[0] [121]                                    0         0                                                                                                                                   0
+  init \data_q[0] [122]                                    0         0                                                                                                                                   0
+  init \data_q[0] [123]                                    0         0                                                                                                                                   0
+  init \data_q[0] [124]                                    0         0                                                                                                                                   0
+  init \data_q[0] [125]                                    0         0                                                                                                                                   0
+  init \data_q[0] [126]                                    0         0                                                                                                                                   0
+  init \data_q[0] [127]                                    0         0                                                                                                                                   0
+  init \data_q[0] [12]                                     1         1                                                                                                                                   1
+  init \data_q[0] [13]                                     0         0                                                                                                                                   0
+  init \data_q[0] [14]                                     0         0                                                                                                                                   0
+  init \data_q[0] [15]                                     0         0                                                                                                                                   0
+  init \data_q[0] [16]                                     0         0                                                                                                                                   0
+  init \data_q[0] [17]                                     1         1                                                                                                                                   1
+  init \data_q[0] [18]                                     0         0                                                                                                                                   0
+  init \data_q[0] [19]                                     0         0                                                                                                                                   0
+  init \data_q[0] [1]                                      1         1                                                                                                                                   1
+  init \data_q[0] [20]                                     0         0                                                                                                                                   0
+  init \data_q[0] [21]                                     0         0                                                                                                                                   0
+  init \data_q[0] [22]                                     0         0                                                                                                                                   0
+  init \data_q[0] [23]                                     1         1                                                                                                                                   1
+  init \data_q[0] [24]                                     0         0                                                                                                                                   0
+  init \data_q[0] [25]                                     0         0                                                                                                                                   0
+  init \data_q[0] [26]                                     0         0                                                                                                                                   0
+  init \data_q[0] [27]                                     0         0                                                                                                                                   0
+  init \data_q[0] [28]                                     0         0                                                                                                                                   0
+  init \data_q[0] [29]                                     1         1                                                                                                                                   1
+  init \data_q[0] [2]                                      0         0                                                                                                                                   0
+  init \data_q[0] [30]                                     0         0                                                                                                                                   0
+  init \data_q[0] [31]                                     0         0                                                                                                                                   0
+  init \data_q[0] [32]                                     0         0                                                                                                                                   0
+  init \data_q[0] [33]                                     0         0                                                                                                                                   0
+  init \data_q[0] [34]                                     0         0                                                                                                                                   0
+  init \data_q[0] [35]                                     0         0                                                                                                                                   0
+  init \data_q[0] [36]                                     0         0                                                                                                                                   0
+  init \data_q[0] [37]                                     0         0                                                                                                                                   0
+  init \data_q[0] [38]                                     0         0                                                                                                                                   0
+  init \data_q[0] [39]                                     0         0                                                                                                                                   0
+  init \data_q[0] [3]                                      1         1                                                                                                                                   1
+  init \data_q[0] [40]                                     0         0                                                                                                                                   0
+  init \data_q[0] [41]                                     0         0                                                                                                                                   0
+  init \data_q[0] [42]                                     0         0                                                                                                                                   0
+  init \data_q[0] [43]                                     0         0                                                                                                                                   0
+  init \data_q[0] [44]                                     0         0                                                                                                                                   0
+  init \data_q[0] [45]                                     0         0                                                                                                                                   0
+  init \data_q[0] [46]                                     0         0                                                                                                                                   0
+  init \data_q[0] [47]                                     0         0                                                                                                                                   0
+  init \data_q[0] [48]                                     0         0                                                                                                                                   0
+  init \data_q[0] [49]                                     0         0                                                                                                                                   0
+  init \data_q[0] [4]                                      0         0                                                                                                                                   0
+  init \data_q[0] [50]                                     0         0                                                                                                                                   0
+  init \data_q[0] [51]                                     0         0                                                                                                                                   0
+  init \data_q[0] [52]                                     0         0                                                                                                                                   0
+  init \data_q[0] [53]                                     0         0                                                                                                                                   0
+  init \data_q[0] [54]                                     0         0                                                                                                                                   0
+  init \data_q[0] [55]                                     0         0                                                                                                                                   0
+  init \data_q[0] [56]                                     0         0                                                                                                                                   0
+  init \data_q[0] [57]                                     0         0                                                                                                                                   0
+  init \data_q[0] [58]                                     0         0                                                                                                                                   0
+  init \data_q[0] [59]                                     0         0                                                                                                                                   0
+  init \data_q[0] [5]                                      1         1                                                                                                                                   1
+  init \data_q[0] [60]                                     0         0                                                                                                                                   0
+  init \data_q[0] [61]                                     0         0                                                                                                                                   0
+  init \data_q[0] [62]                                     1         1                                                                                                                                   1
+  init \data_q[0] [63]                                     1         1                                                                                                                                   1
+  init \data_q[0] [64]                                     0         0                                                                                                                                   0
+  init \data_q[0] [65]                                     0         0                                                                                                                                   0
+  init \data_q[0] [66]                                     0         0                                                                                                                                   0
+  init \data_q[0] [67]                                     0         0                                                                                                                                   0
+  init \data_q[0] [68]                                     0         0                                                                                                                                   0
+  init \data_q[0] [69]                                     0         0                                                                                                                                   0
+  init \data_q[0] [6]                                      1         1                                                                                                                                   1
+  init \data_q[0] [70]                                     1         1                                                                                                                                   1
+  init \data_q[0] [71]                                     1         1                                                                                                                                   1
+  init \data_q[0] [72]                                     0         0                                                                                                                                   0
+  init \data_q[0] [73]                                     1         1                                                                                                                                   1
+  init \data_q[0] [74]                                     0         0                                                                                                                                   0
+  init \data_q[0] [75]                                     0         0                                                                                                                                   0
+  init \data_q[0] [76]                                     0         0                                                                                                                                   0
+  init \data_q[0] [77]                                     0         0                                                                                                                                   0
+  init \data_q[0] [78]                                     0         0                                                                                                                                   0
+  init \data_q[0] [79]                                     0         0                                                                                                                                   0
+  init \data_q[0] [7]                                      1         1                                                                                                                                   1
+  init \data_q[0] [80]                                     0         0                                                                                                                                   0
+  init \data_q[0] [81]                                     0         0                                                                                                                                   0
+  init \data_q[0] [82]                                     0         0                                                                                                                                   0
+  init \data_q[0] [83]                                     0         0                                                                                                                                   0
+  init \data_q[0] [84]                                     0         0                                                                                                                                   0
+  init \data_q[0] [85]                                     0         0                                                                                                                                   0
+  init \data_q[0] [86]                                     0         0                                                                                                                                   0
+  init \data_q[0] [87]                                     0         0                                                                                                                                   0
+  init \data_q[0] [88]                                     0         0                                                                                                                                   0
+  init \data_q[0] [89]                                     0         0                                                                                                                                   0
+  init \data_q[0] [8]                                      0         0                                                                                                                                   0
+  init \data_q[0] [90]                                     0         0                                                                                                                                   0
+  init \data_q[0] [91]                                     0         0                                                                                                                                   0
+  init \data_q[0] [92]                                     0         0                                                                                                                                   0
+  init \data_q[0] [93]                                     0         0                                                                                                                                   0
+  init \data_q[0] [94]                                     0         0                                                                                                                                   0
+  init \data_q[0] [95]                                     0         0                                                                                                                                   0
+  init \data_q[0] [96]                                     0         0                                                                                                                                   0
+  init \data_q[0] [97]                                     0         0                                                                                                                                   0
+  init \data_q[0] [98]                                     0         0                                                                                                                                   0
+  init \data_q[0] [99]                                     0         0                                                                                                                                   0
+  init \data_q[0] [9]                                      0         0                                                                                                                                   0
+  init \data_q[1] [0]                                      1         1                                                                                                                                   1
+  init \data_q[1] [100]                                    0         0                                                                                                                                   0
+  init \data_q[1] [101]                                    0         0                                                                                                                                   0
+  init \data_q[1] [102]                                    0         0                                                                                                                                   0
+  init \data_q[1] [103]                                    0         0                                                                                                                                   0
+  init \data_q[1] [104]                                    0         0                                                                                                                                   0
+  init \data_q[1] [105]                                    0         0                                                                                                                                   0
+  init \data_q[1] [106]                                    0         0                                                                                                                                   0
+  init \data_q[1] [107]                                    0         0                                                                                                                                   0
+  init \data_q[1] [108]                                    0         0                                                                                                                                   0
+  init \data_q[1] [109]                                    0         0                                                                                                                                   0
+  init \data_q[1] [10]                                     1         1                                                                                                                                   1
+  init \data_q[1] [110]                                    0         0                                                                                                                                   0
+  init \data_q[1] [111]                                    0         0                                                                                                                                   0
+  init \data_q[1] [112]                                    0         0                                                                                                                                   0
+  init \data_q[1] [113]                                    0         0                                                                                                                                   0
+  init \data_q[1] [114]                                    0         0                                                                                                                                   0
+  init \data_q[1] [115]                                    0         0                                                                                                                                   0
+  init \data_q[1] [116]                                    0         0                                                                                                                                   0
+  init \data_q[1] [117]                                    0         0                                                                                                                                   0
+  init \data_q[1] [118]                                    0         0                                                                                                                                   0
+  init \data_q[1] [119]                                    0         0                                                                                                                                   0
+  init \data_q[1] [11]                                     0         0                                                                                                                                   0
+  init \data_q[1] [120]                                    0         0                                                                                                                                   0
+  init \data_q[1] [121]                                    0         0                                                                                                                                   0
+  init \data_q[1] [122]                                    0         0                                                                                                                                   0
+  init \data_q[1] [123]                                    0         0                                                                                                                                   0
+  init \data_q[1] [124]                                    0         0                                                                                                                                   0
+  init \data_q[1] [125]                                    0         0                                                                                                                                   0
+  init \data_q[1] [126]                                    0         0                                                                                                                                   0
+  init \data_q[1] [127]                                    0         0                                                                                                                                   0
+  init \data_q[1] [12]                                     1         1                                                                                                                                   1
+  init \data_q[1] [13]                                     1         1                                                                                                                                   1
+  init \data_q[1] [14]                                     0         0                                                                                                                                   0
+  init \data_q[1] [15]                                     0         0                                                                                                                                   0
+  init \data_q[1] [16]                                     0         0                                                                                                                                   0
+  init \data_q[1] [17]                                     1         1                                                                                                                                   1
+  init \data_q[1] [18]                                     0         0                                                                                                                                   0
+  init \data_q[1] [19]                                     0         0                                                                                                                                   0
+  init \data_q[1] [1]                                      1         1                                                                                                                                   1
+  init \data_q[1] [20]                                     0         0                                                                                                                                   0
+  init \data_q[1] [21]                                     0         0                                                                                                                                   0
+  init \data_q[1] [22]                                     0         0                                                                                                                                   0
+  init \data_q[1] [23]                                     1         1                                                                                                                                   1
+  init \data_q[1] [24]                                     0         0                                                                                                                                   0
+  init \data_q[1] [25]                                     0         0                                                                                                                                   0
+  init \data_q[1] [26]                                     0         0                                                                                                                                   0
+  init \data_q[1] [27]                                     0         0                                                                                                                                   0
+  init \data_q[1] [28]                                     0         0                                                                                                                                   0
+  init \data_q[1] [29]                                     1         1                                                                                                                                   1
+  init \data_q[1] [2]                                      0         0                                                                                                                                   0
+  init \data_q[1] [30]                                     0         0                                                                                                                                   0
+  init \data_q[1] [31]                                     0         0                                                                                                                                   0
+  init \data_q[1] [32]                                     0         0                                                                                                                                   0
+  init \data_q[1] [33]                                     0         0                                                                                                                                   0
+  init \data_q[1] [34]                                     0         0                                                                                                                                   0
+  init \data_q[1] [35]                                     0         0                                                                                                                                   0
+  init \data_q[1] [36]                                     0         0                                                                                                                                   0
+  init \data_q[1] [37]                                     0         0                                                                                                                                   0
+  init \data_q[1] [38]                                     0         0                                                                                                                                   0
+  init \data_q[1] [39]                                     0         0                                                                                                                                   0
+  init \data_q[1] [3]                                      1         1                                                                                                                                   1
+  init \data_q[1] [40]                                     0         0                                                                                                                                   0
+  init \data_q[1] [41]                                     0         0                                                                                                                                   0
+  init \data_q[1] [42]                                     0         0                                                                                                                                   0
+  init \data_q[1] [43]                                     0         0                                                                                                                                   0
+  init \data_q[1] [44]                                     0         0                                                                                                                                   0
+  init \data_q[1] [45]                                     0         0                                                                                                                                   0
+  init \data_q[1] [46]                                     0         0                                                                                                                                   0
+  init \data_q[1] [47]                                     0         0                                                                                                                                   0
+  init \data_q[1] [48]                                     0         0                                                                                                                                   0
+  init \data_q[1] [49]                                     0         0                                                                                                                                   0
+  init \data_q[1] [4]                                      0         0                                                                                                                                   0
+  init \data_q[1] [50]                                     0         0                                                                                                                                   0
+  init \data_q[1] [51]                                     0         0                                                                                                                                   0
+  init \data_q[1] [52]                                     0         0                                                                                                                                   0
+  init \data_q[1] [53]                                     0         0                                                                                                                                   0
+  init \data_q[1] [54]                                     0         0                                                                                                                                   0
+  init \data_q[1] [55]                                     0         0                                                                                                                                   0
+  init \data_q[1] [56]                                     0         0                                                                                                                                   0
+  init \data_q[1] [57]                                     0         0                                                                                                                                   0
+  init \data_q[1] [58]                                     0         0                                                                                                                                   0
+  init \data_q[1] [59]                                     0         0                                                                                                                                   0
+  init \data_q[1] [5]                                      1         1                                                                                                                                   1
+  init \data_q[1] [60]                                     0         0                                                                                                                                   0
+  init \data_q[1] [61]                                     0         0                                                                                                                                   0
+  init \data_q[1] [62]                                     1         1                                                                                                                                   1
+  init \data_q[1] [63]                                     1         1                                                                                                                                   1
+  init \data_q[1] [64]                                     0         0                                                                                                                                   0
+  init \data_q[1] [65]                                     0         0                                                                                                                                   0
+  init \data_q[1] [66]                                     0         0                                                                                                                                   0
+  init \data_q[1] [67]                                     0         0                                                                                                                                   0
+  init \data_q[1] [68]                                     0         0                                                                                                                                   0
+  init \data_q[1] [69]                                     0         0                                                                                                                                   0
+  init \data_q[1] [6]                                      1         1                                                                                                                                   1
+  init \data_q[1] [70]                                     1         1                                                                                                                                   1
+  init \data_q[1] [71]                                     1         1                                                                                                                                   1
+  init \data_q[1] [72]                                     0         0                                                                                                                                   0
+  init \data_q[1] [73]                                     1         1                                                                                                                                   1
+  init \data_q[1] [74]                                     0         0                                                                                                                                   0
+  init \data_q[1] [75]                                     0         0                                                                                                                                   0
+  init \data_q[1] [76]                                     0         0                                                                                                                                   0
+  init \data_q[1] [77]                                     0         0                                                                                                                                   0
+  init \data_q[1] [78]                                     0         0                                                                                                                                   0
+  init \data_q[1] [79]                                     0         0                                                                                                                                   0
+  init \data_q[1] [7]                                      1         1                                                                                                                                   1
+  init \data_q[1] [80]                                     0         0                                                                                                                                   0
+  init \data_q[1] [81]                                     0         0                                                                                                                                   0
+  init \data_q[1] [82]                                     0         0                                                                                                                                   0
+  init \data_q[1] [83]                                     0         0                                                                                                                                   0
+  init \data_q[1] [84]                                     0         0                                                                                                                                   0
+  init \data_q[1] [85]                                     0         0                                                                                                                                   0
+  init \data_q[1] [86]                                     0         0                                                                                                                                   0
+  init \data_q[1] [87]                                     0         0                                                                                                                                   0
+  init \data_q[1] [88]                                     0         0                                                                                                                                   0
+  init \data_q[1] [89]                                     0         0                                                                                                                                   0
+  init \data_q[1] [8]                                      0         0                                                                                                                                   0
+  init \data_q[1] [90]                                     0         0                                                                                                                                   0
+  init \data_q[1] [91]                                     0         0                                                                                                                                   0
+  init \data_q[1] [92]                                     0         0                                                                                                                                   0
+  init \data_q[1] [93]                                     0         0                                                                                                                                   0
+  init \data_q[1] [94]                                     0         0                                                                                                                                   0
+  init \data_q[1] [95]                                     0         0                                                                                                                                   0
+  init \data_q[1] [96]                                     0         0                                                                                                                                   0
+  init \data_q[1] [97]                                     0         0                                                                                                                                   0
+  init \data_q[1] [98]                                     0         0                                                                                                                                   0
+  init \data_q[1] [99]                                     0         0                                                                                                                                   0
+  init \data_q[1] [9]                                      0         0                                                                                                                                   0
+  init \tags_q[0]                                  100926785   6040541                                                                                                         110000001000000010101000001
+  init \tags_q[1]                                         10         a                                                                                                         000000000000000000000001010
+  ---- ----------------------------------------- ----------- --------- -----------------------------------------------------------------------------------------------------------------------------------
+     1 \formal_query                                       0         0                                                                                                                                   0
+  ---- ----------------------------------------- ----------- --------- -----------------------------------------------------------------------------------------------------------------------------------
+     2 \formal_query                                       0         0                                                                                                                                   0
+  ---- ----------------------------------------- ----------- --------- -----------------------------------------------------------------------------------------------------------------------------------
+     3 \formal_query                                       1         1                                                                                                                                   1
+
+** Trying induction with length 3 **
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 2843 cells to SAT database.
+Import proof-constraint: \formal_query = 1'0
+Final proof equation: \formal_query = 1'0
+Import show expression: \formal_query
+
+[base case 3] Solving problem with 405110 variables and 1114437 clauses..
+Base case for induction length 3 proven.
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 2843 cells to SAT database.
+Import proof-constraint: \formal_query = 1'0
+Final proof equation: \formal_query = 1'0
+Import show expression: \formal_query
+
+[induction step 3] Solving problem with 330565 variables and 913285 clauses..
+FORMAL_COMPLETED {"field": "3", "lemmas": [], "mode": "safety", "target": "cache", "variant": "base"}
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+

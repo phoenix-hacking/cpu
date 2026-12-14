@@ -1,0 +1,323 @@
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python", "tools/cpu07-backlog5-pairing.py", "worker", "--script", "cores/cpu07/verification/backlog5/pairing/positive.ys"]
+SCRIPT_SHA256 95bb11777a6f4cf271658835538bdd0e23a4703d273165e59b576c7d81178ccf
+PYOSYS Yosys 0.71+40 (git sha1 83320dc12, Release, GNU /opt/rh/gcc-toolset-14/root/usr/bin/c++ 14.2.1) [github.com/YosysHQ/yosys at mmicko/fix_ci]
+
+-- Running command `read_slang --top cpu07_backlog5_pairing cores/cpu07/rtl/cpu05_pkg.sv cores/cpu07/rtl/cpu07_pkg.sv cores/cpu07/rtl/cpu07_pairing.sv cores/cpu07/verification/backlog5/pairing/formal.sv; opt; memory_map; opt;
+sat -prove bad 0 -verify -show-inputs -show-outputs;
+' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    cpu07_backlog5_pairing
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `cpu07_backlog5_pairing.$248'.
+Found and cleaned up 1 empty switch in `\cpu07_backlog5_pairing.$226'.
+Found and cleaned up 1 empty switch in `\cpu07_backlog5_pairing.$178'.
+Found and cleaned up 1 empty switch in `\cpu07_backlog5_pairing.$2'.
+Cleaned up 3 empty switches.
+<suppressed ~28 debug messages>
+
+1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $226 in module cpu07_backlog5_pairing.
+Marked 1 switch rules as full_case in process $178 in module cpu07_backlog5_pairing.
+Marked 20 switch rules as full_case in process $2 in module cpu07_backlog5_pairing.
+Removed a total of 0 dead cases.
+
+1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 6 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.4. Executing PROC_INIT pass (extract init attributes).
+
+1.5. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~27 debug messages>
+
+1.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cpu07_backlog5_pairing.$226'.
+     1/2: $225
+     2/2: $simple.simple$224
+Creating decoders for process `\cpu07_backlog5_pairing.$178'.
+     1/2: $177
+     2/2: $simple.simple$176
+Creating decoders for process `\cpu07_backlog5_pairing.$2'.
+     1/25: $dut.reason_o[2:0]$91 [2:1]
+     2/25: $dut.reason_o[2:0]$90 [0]
+     3/25: $dut.reason_o[2:0]$86 [0]
+     4/25: $dut.reason_o[2:0]$85
+     5/25: $dut.reason_o[2:0]$87 [1]
+     6/25: $dut.reason_o[2:0]$86 [2:1]
+     7/25: $dut.reason_o[2:0]$87 [0]
+     8/25: $dut.reason_o[2:0]$88 [1:0]
+     9/25: $dut.reason_o[2:0]$87 [2]
+    10/25: $dut.reason_o[2:0]$88 [2]
+    11/25: $dut.reason_o[2:0]$89 [1:0]
+    12/25: $dut.reason_o[2:0]$90 [1]
+    13/25: $dut.reason_o[2:0]$89 [2]
+    14/25: $dut.reason_o[2:0]$90 [2]
+    15/25: $dut.reason_o[2:0]$91 [0]
+    16/25: $dut.decode.d[18:16]$66 [2]
+    17/25: $dut.decode.d[18:16]$66 [1]
+    18/25: $dut.decode.d[18:16]$66 [0]
+    19/25: $dut.decode.d[18]$45
+    20/25: $dut.decode.d[18]$40
+    21/25: $dut.decode.d[18:16]$33 [2]
+    22/25: $dut.decode.d[18:16]$33 [1]
+    23/25: $dut.decode.d[18:16]$33 [0]
+    24/25: $dut.decode.d[18]$12
+    25/25: $dut.decode.d[18]$7
+
+1.7. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\cpu07_backlog5_pairing.$226'.
+Removing empty process `cpu07_backlog5_pairing.$226'.
+Found and cleaned up 1 empty switch in `\cpu07_backlog5_pairing.$178'.
+Removing empty process `cpu07_backlog5_pairing.$178'.
+Found and cleaned up 25 empty switches in `\cpu07_backlog5_pairing.$2'.
+Removing empty process `cpu07_backlog5_pairing.$2'.
+Cleaned up 27 empty switches.
+
+1.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu07_backlog5_pairing.
+<suppressed ~52 debug messages>
+
+2. Executing OPT pass (performing simple optimizations).
+
+2.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu07_backlog5_pairing.
+
+2.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu07_backlog5_pairing'.
+Computing hashes of 380 cells of `\cpu07_backlog5_pairing'.
+Finding duplicate cells in `\cpu07_backlog5_pairing'.
+Computing hashes of 290 cells of `\cpu07_backlog5_pairing'.
+Finding duplicate cells in `\cpu07_backlog5_pairing'.
+Computing hashes of 286 cells of `\cpu07_backlog5_pairing'.
+Finding duplicate cells in `\cpu07_backlog5_pairing'.
+Computing hashes of 282 cells of `\cpu07_backlog5_pairing'.
+Finding duplicate cells in `\cpu07_backlog5_pairing'.
+<suppressed ~294 debug messages>
+Removed a total of 98 cells.
+
+2.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu07_backlog5_pairing..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$64.
+    dead port 1/2 on $mux $procmux$61.
+    dead port 1/2 on $mux $procmux$56.
+    dead port 1/2 on $mux $procmux$53.
+    dead port 1/2 on $mux $procmux$50.
+    dead port 1/2 on $mux $procmux$47.
+    dead port 1/2 on $mux $procmux$44.
+    dead port 1/2 on $mux $procmux$37.
+    dead port 2/2 on $mux $procmux$280.
+    dead port 1/2 on $mux $procmux$76.
+    dead port 1/2 on $mux $procmux$89.
+    dead port 2/2 on $mux $procmux$245.
+    dead port 2/2 on $mux $procmux$236.
+    dead port 1/2 on $mux $procmux$73.
+    dead port 1/2 on $mux $procmux$86.
+    dead port 2/2 on $mux $procmux$271.
+    dead port 1/2 on $mux $procmux$203.
+    dead port 1/2 on $mux $procmux$196.
+    dead port 1/2 on $mux $procmux$193.
+    dead port 1/2 on $mux $procmux$186.
+    dead port 1/2 on $mux $procmux$179.
+    dead port 1/2 on $mux $procmux$176.
+    dead port 1/2 on $mux $procmux$169.
+    dead port 1/2 on $mux $procmux$166.
+    dead port 1/2 on $mux $procmux$163.
+    dead port 1/2 on $mux $procmux$70.
+    dead port 1/2 on $mux $procmux$83.
+    dead port 1/2 on $mux $procmux$156.
+    dead port 1/2 on $mux $procmux$153.
+    dead port 1/2 on $mux $procmux$150.
+    dead port 1/2 on $mux $procmux$147.
+    dead port 1/2 on $mux $procmux$140.
+    dead port 1/2 on $mux $procmux$137.
+    dead port 1/2 on $mux $procmux$134.
+    dead port 1/2 on $mux $procmux$127.
+    dead port 1/2 on $mux $procmux$124.
+    dead port 1/2 on $mux $procmux$121.
+    dead port 1/2 on $mux $procmux$118.
+    dead port 1/2 on $mux $procmux$67.
+    dead port 1/2 on $mux $procmux$111.
+    dead port 1/2 on $mux $procmux$108.
+    dead port 1/2 on $mux $procmux$105.
+    dead port 1/2 on $mux $procmux$102.
+    dead port 1/2 on $mux $procmux$99.
+    dead port 1/2 on $mux $procmux$92.
+Removed 45 multiplexer ports.
+<suppressed ~211 debug messages>
+
+2.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu07_backlog5_pairing.
+    New ctrl vector for $pmux cell $procmux$227: $auto$opt_reduce.cc:137:opt_pmux$283
+    New ctrl vector for $pmux cell $procmux$262: $auto$opt_reduce.cc:137:opt_pmux$285
+    New ctrl vector for $pmux cell $procmux$219: $auto$opt_reduce.cc:137:opt_pmux$287
+    New ctrl vector for $pmux cell $procmux$255: $auto$opt_reduce.cc:137:opt_pmux$289
+  Optimizing cells in module \cpu07_backlog5_pairing.
+Performed a total of 4 changes.
+
+2.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu07_backlog5_pairing'.
+Computing hashes of 241 cells of `\cpu07_backlog5_pairing'.
+Finding duplicate cells in `\cpu07_backlog5_pairing'.
+Removed a total of 0 cells.
+
+2.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu07_backlog5_pairing..
+Removed 6 unused cells and 257 unused wires.
+<suppressed ~28 debug messages>
+
+2.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu07_backlog5_pairing.
+
+2.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu07_backlog5_pairing..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+2.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu07_backlog5_pairing.
+Performed a total of 0 changes.
+
+2.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu07_backlog5_pairing'.
+Computing hashes of 217 cells of `\cpu07_backlog5_pairing'.
+Finding duplicate cells in `\cpu07_backlog5_pairing'.
+Computing hashes of 186 cells of `\cpu07_backlog5_pairing'.
+Finding duplicate cells in `\cpu07_backlog5_pairing'.
+Computing hashes of 176 cells of `\cpu07_backlog5_pairing'.
+Finding duplicate cells in `\cpu07_backlog5_pairing'.
+Computing hashes of 172 cells of `\cpu07_backlog5_pairing'.
+Finding duplicate cells in `\cpu07_backlog5_pairing'.
+Computing hashes of 168 cells of `\cpu07_backlog5_pairing'.
+Finding duplicate cells in `\cpu07_backlog5_pairing'.
+Computing hashes of 166 cells of `\cpu07_backlog5_pairing'.
+Finding duplicate cells in `\cpu07_backlog5_pairing'.
+<suppressed ~153 debug messages>
+Removed a total of 51 cells.
+
+2.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu07_backlog5_pairing..
+Removed 0 unused cells and 49 unused wires.
+<suppressed ~1 debug messages>
+
+2.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu07_backlog5_pairing.
+
+2.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu07_backlog5_pairing..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+2.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu07_backlog5_pairing.
+Performed a total of 0 changes.
+
+2.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu07_backlog5_pairing'.
+Computing hashes of 166 cells of `\cpu07_backlog5_pairing'.
+Finding duplicate cells in `\cpu07_backlog5_pairing'.
+Removed a total of 0 cells.
+
+2.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu07_backlog5_pairing..
+
+2.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu07_backlog5_pairing.
+
+2.23. Finished fast OPT passes. (There is nothing left to do.)
+
+3. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu07_backlog5_pairing.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu07_backlog5_pairing'.
+Computing hashes of 166 cells of `\cpu07_backlog5_pairing'.
+Finding duplicate cells in `\cpu07_backlog5_pairing'.
+Removed a total of 0 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cpu07_backlog5_pairing..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cpu07_backlog5_pairing.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cpu07_backlog5_pairing'.
+Computing hashes of 166 cells of `\cpu07_backlog5_pairing'.
+Finding duplicate cells in `\cpu07_backlog5_pairing'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cpu07_backlog5_pairing..
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cpu07_backlog5_pairing.
+
+4.9. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 166 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+Import show expression: \resources
+Import show expression: \fault
+Import show expression: \present
+Import show expression: \b
+Import show expression: \a
+Import show expression: \witness
+Import show expression: \bad
+
+Solving problem with 1138 variables and 2991 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+

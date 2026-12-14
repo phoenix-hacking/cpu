@@ -1,0 +1,276 @@
+{
+  "cases": [
+    {
+      "emit_sha256": "b00736a9f088bc1d231a2296c4fe095cf86282ccb5cf00145ccca1c6feb27546",
+      "model_sha256": "6ced51396122e54cb9e20ac0fd1ea29839a6ae72bcd96fb56f5865a021f2ee43",
+      "name": "positive",
+      "runs": [
+        {
+          "command": [
+            "yosys-smtbmc",
+            "-s",
+            "yices",
+            "--unroll",
+            "--presat",
+            "--noprogress",
+            "-t",
+            "6",
+            "--dump-vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/positive/base-%.vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/positive/model.smt2"
+          ],
+          "exit_code": 0,
+          "log_sha256": "e40025e648e21586a21c3fb5a988464c8f6c4e1f131f0a6edb5c8ff25a9ac6b1",
+          "name": "base",
+          "witness_hashes": {}
+        },
+        {
+          "command": [
+            "yosys-smtbmc",
+            "-s",
+            "yices",
+            "--unroll",
+            "--presat",
+            "--noprogress",
+            "-i",
+            "-t",
+            "5",
+            "--dump-vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/positive/induction-%.vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/positive/model.smt2"
+          ],
+          "exit_code": 0,
+          "log_sha256": "31608051278348c10316f7d205c578b47c1f844fc4db590d03bfb5d26106a476",
+          "name": "induction",
+          "witness_hashes": {}
+        }
+      ],
+      "script_sha256": "58792e760e639f628df1b47a04fec7d7cd1e5e21d2c487f3d3540537d70f750e",
+      "symbolic_cutpoints": 1,
+      "symbolic_inputs": 9
+    },
+    {
+      "emit_sha256": "9e5c1754323a47336808a6a7b7fdbdad95d3e843a4b6fe7d7985424b1b9b7874",
+      "model_sha256": "13211633e6c59220298d9d589f993f875f771af4fe6e29c329abfbd0436a0db2",
+      "name": "witnesses",
+      "runs": [
+        {
+          "command": [
+            "yosys-smtbmc",
+            "-s",
+            "yices",
+            "--unroll",
+            "--presat",
+            "--noprogress",
+            "-c",
+            "-t",
+            "96",
+            "--dump-vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/witnesses/cover-%.vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/witnesses/model.smt2"
+          ],
+          "exit_code": 0,
+          "log_sha256": "7043c8e33169db630515866dd222c0790b7162c846d6ed3c6df88d57f45a64e3",
+          "name": "cover",
+          "witness_hashes": {
+            "cores/cpu06/verification/backlog5/formal/archive/witnesses/cover-0.vcd": "1218777301cd35493ffacc38eb34f4ece8c75f60ba22bf42e3d59e032b850abb",
+            "cores/cpu06/verification/backlog5/formal/archive/witnesses/cover-1.vcd": "82771aadc538ac1568b3d6c32cb80b37621423fcd2aebb57f4e2bfa56805e891",
+            "cores/cpu06/verification/backlog5/formal/archive/witnesses/cover-2.vcd": "82bcb52873494a76ace3aca16af5a15fe6f670e9abb3f008916513a4be84a756",
+            "cores/cpu06/verification/backlog5/formal/archive/witnesses/cover-3.vcd": "4b0ba72bd9ee0c767c9c892f6e0b95af113a77250cdfaa42dc76aba2cc6cdb2a"
+          }
+        }
+      ],
+      "script_sha256": "d19f44a002253a687d5ea69e7fccb3a8d10f280d6fd3847b8bd98aa4346fd2c5",
+      "symbolic_cutpoints": 1,
+      "symbolic_inputs": 9
+    },
+    {
+      "emit_sha256": "b9de365cc9d96bf80935ef6d54c275eb6740cf75d74b26babbcdd0a0588c4685",
+      "model_sha256": "50892f7ccbc01e1e94e4b8ebe77db5ebd89926f6812071da725a1c2f4fc00d93",
+      "name": "bad-early-owner",
+      "runs": [
+        {
+          "command": [
+            "yosys-smtbmc",
+            "-s",
+            "yices",
+            "--unroll",
+            "--presat",
+            "--noprogress",
+            "-t",
+            "96",
+            "--dump-vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/bad-early-owner/counterexample-%.vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/bad-early-owner/model.smt2"
+          ],
+          "exit_code": 1,
+          "log_sha256": "4b707252e278756eb4d92a04a7dea9ee2d63dbce1f87ffb7f3d366141621a950",
+          "name": "counterexample",
+          "witness_hashes": {
+            "cores/cpu06/verification/backlog5/formal/archive/bad-early-owner/counterexample-%.vcd": "18f9aa92c8e004f72760b0d346b42fb5594c59102f964cf9d546053e9610c0c6"
+          }
+        }
+      ],
+      "script_sha256": "7171c4378fcf742c4918a9172996801446403ac5ad0bc0577cbe0d43f12c4e57",
+      "symbolic_cutpoints": 1,
+      "symbolic_inputs": 9
+    },
+    {
+      "emit_sha256": "df2393cd1b3d8b908006a505d37711022a6fe55f9b4fc1954e0f0fc1a1da2917",
+      "model_sha256": "7cec39b41e7756ca057439f63cb9e13c52641eb0236ac3c94fa155168762d8b6",
+      "name": "bad-stale-data",
+      "runs": [
+        {
+          "command": [
+            "yosys-smtbmc",
+            "-s",
+            "yices",
+            "--unroll",
+            "--presat",
+            "--noprogress",
+            "-t",
+            "96",
+            "--dump-vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/bad-stale-data/counterexample-%.vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/bad-stale-data/model.smt2"
+          ],
+          "exit_code": 1,
+          "log_sha256": "5f19749d37b810093bce51646329984b44e5856f13772b918dea7bccf3792a7c",
+          "name": "counterexample",
+          "witness_hashes": {
+            "cores/cpu06/verification/backlog5/formal/archive/bad-stale-data/counterexample-%.vcd": "b58497bbcc4bbc25c5f660cde570512dbc122af1ce2c3c94d9a196c47b5b7d49"
+          }
+        }
+      ],
+      "script_sha256": "f01bff0b40de4ec15fe6d7eebafc27f927cc00a84d710c06c19e423dd1d2297a",
+      "symbolic_cutpoints": 1,
+      "symbolic_inputs": 9
+    },
+    {
+      "emit_sha256": "16ad5e84eff6210bd4013a21e26701b83792b7eab356cb7bacb0e74834597535",
+      "model_sha256": "43ddc13f207b3dd6b491e9a3c8be118d4cea7d2ce497f4c1b16e999a2efec942",
+      "name": "bad-stuck-snoop",
+      "runs": [
+        {
+          "command": [
+            "yosys-smtbmc",
+            "-s",
+            "yices",
+            "--unroll",
+            "--presat",
+            "--noprogress",
+            "-t",
+            "96",
+            "--dump-vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/bad-stuck-snoop/counterexample-%.vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/bad-stuck-snoop/model.smt2"
+          ],
+          "exit_code": 1,
+          "log_sha256": "26cd5d7851584c244e16453f28ba3481bfd04a9c675f65610142334ac7cee611",
+          "name": "counterexample",
+          "witness_hashes": {
+            "cores/cpu06/verification/backlog5/formal/archive/bad-stuck-snoop/counterexample-%.vcd": "dc841ba6623335016836cde6fdf64a638c0e917f3ae2d0c95e58ac598a3722f8"
+          }
+        }
+      ],
+      "script_sha256": "62251a3599ff4706e26fc811750219cc92cdf53c97d395e11a8e95cc786e3ec1",
+      "symbolic_cutpoints": 1,
+      "symbolic_inputs": 9
+    },
+    {
+      "emit_sha256": "0fa49ea71898f0440ac7c2f7d93a7b43d203862c1da0e172a66ae35930310c72",
+      "model_sha256": "6ced51396122e54cb9e20ac0fd1ea29839a6ae72bcd96fb56f5865a021f2ee43",
+      "name": "repair",
+      "runs": [
+        {
+          "command": [
+            "yosys-smtbmc",
+            "-s",
+            "yices",
+            "--unroll",
+            "--presat",
+            "--noprogress",
+            "-t",
+            "6",
+            "--dump-vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/repair/base-%.vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/repair/model.smt2"
+          ],
+          "exit_code": 0,
+          "log_sha256": "9ee09251df847c58fee7b2a0d1b35f43a783f3ceb7f32d20e3d79c94a0a72abc",
+          "name": "base",
+          "witness_hashes": {}
+        },
+        {
+          "command": [
+            "yosys-smtbmc",
+            "-s",
+            "yices",
+            "--unroll",
+            "--presat",
+            "--noprogress",
+            "-i",
+            "-t",
+            "5",
+            "--dump-vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/repair/induction-%.vcd",
+            "cores/cpu06/verification/backlog5/formal/archive/repair/model.smt2"
+          ],
+          "exit_code": 0,
+          "log_sha256": "169b72dbdb6dd159ef91f0b5efcc09063d9914af1e07941649230ecaf55510cc",
+          "name": "induction",
+          "witness_hashes": {}
+        }
+      ],
+      "script_sha256": "78e08a552e8cf4f8283a30b77b91ce6a1d769bfdc6ea2e0a4998476e0f44337d",
+      "symbolic_cutpoints": 1,
+      "symbolic_inputs": 9
+    }
+  ],
+  "cells": {
+    "actual-msi/inductive-safety": 1,
+    "actual-msi/repaired-source-proof": 1,
+    "actual-msi/reset-base": 1,
+    "actual-msi/strict-ranking-progress": 1,
+    "antecedent/dirty-intervention": 1,
+    "antecedent/hart0": 1,
+    "antecedent/hart1": 1,
+    "antecedent/invalidation": 1,
+    "antecedent/masked-store": 1,
+    "antecedent/own-hit": 1,
+    "antecedent/peer-hit": 1,
+    "antecedent/response-backpressure": 1,
+    "antecedent/serialization": 1,
+    "antecedent/snoop-pause": 1,
+    "negative/bad-early-owner": 1,
+    "negative/bad-stale-data": 1,
+    "negative/bad-stuck-snoop": 1
+  },
+  "cpu": 6,
+  "defined": 17,
+  "requirements_closed": [
+    "CPU06-G008"
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "cores/cpu06/rtl/cpu05_pkg.sv": "f352ecc9ad0c46b1cf7c4491d37aa3dec9c0cabd112191ffe65bc6dc207c18c2",
+    "cores/cpu06/rtl/cpu06_fabric.sv": "2155c0f2bef82f0e7b5fd92a548b4ab2e301f471009a32648d2ca87df3b60feb",
+    "cores/cpu06/rtl/cpu06_l1.sv": "d3a87c661a8e0378e07aa3e6edf9aef6cc6ed32a38d81557a5067032acaee32b",
+    "cores/cpu06/rtl/cpu06_pkg.sv": "9ee73d3ebefaa6cb3797a49f407a349232381a4561aeced1e66db4a52587fec6",
+    "cores/cpu06/verification/backlog5/README.md": "f387a5dd33de8649de75047c97083ccb43ad4d4a8be29e417b71920fd3e3c82b",
+    "cores/cpu06/verification/backlog5/formal/archive/bad-early-owner/cpu06_l1.sv": "e27eb4c45979b87357d9ff127f9cf4aa1a56a7325bd1d13d4b456904677dcf43",
+    "cores/cpu06/verification/backlog5/formal/archive/bad-early-owner/model.ys": "7171c4378fcf742c4918a9172996801446403ac5ad0bc0577cbe0d43f12c4e57",
+    "cores/cpu06/verification/backlog5/formal/archive/bad-stale-data/cpu06_fabric.sv": "ffe870bb355bd7078fc5d5a509e00ff8be6a0a000549175ec5913918b8fe27ec",
+    "cores/cpu06/verification/backlog5/formal/archive/bad-stale-data/model.ys": "f01bff0b40de4ec15fe6d7eebafc27f927cc00a84d710c06c19e423dd1d2297a",
+    "cores/cpu06/verification/backlog5/formal/archive/bad-stuck-snoop/cpu06_fabric.sv": "5c687d4cc08a4e466d2b2a6af8ebbfc1dc83c51525c19b95ffc96aaa21e565c7",
+    "cores/cpu06/verification/backlog5/formal/archive/bad-stuck-snoop/model.ys": "62251a3599ff4706e26fc811750219cc92cdf53c97d395e11a8e95cc786e3ec1",
+    "cores/cpu06/verification/backlog5/formal/archive/positive/model.ys": "58792e760e639f628df1b47a04fec7d7cd1e5e21d2c487f3d3540537d70f750e",
+    "cores/cpu06/verification/backlog5/formal/archive/repair/model.ys": "78e08a552e8cf4f8283a30b77b91ce6a1d769bfdc6ea2e0a4998476e0f44337d",
+    "cores/cpu06/verification/backlog5/formal/archive/witnesses/model.ys": "d19f44a002253a687d5ea69e7fccb3a8d10f280d6fd3847b8bd98aa4346fd2c5",
+    "cores/cpu06/verification/backlog5/formal/coherence.sv": "b75cb96ac73fee51d3d4697e91b2f4dcbfb767ae9938a98c020da197d6c0577a",
+    "cores/cpu06/verification/backlog5/formal/memory_contract.sv": "c20444146036ec4f4d4e43582f4b8bc176d4931ccef00ecfcea5d7080e85bb10",
+    "tools/cpu06-backlog5-formal.py": "f11c29ae622d57819b6465f2297197d325876d62bd13823d9b9cfd4f4ba26dcf"
+  },
+  "status": "pass",
+  "unhit": []
+}

@@ -1,0 +1,230 @@
+{
+  "build": {
+    "binary": "build/cpu07/backlog4/backlog5-metrics/sim",
+    "binary_sha256": "1c186cb4b0a3892f3e79c2dea5f97c117798c63ab51b09e783fe78a3b8310576",
+    "cpu": 7,
+    "generate_command": [
+      "/workspace/scratch/c502e46d8cb3/cpu/.tools/python/verilator/bin/verilator",
+      "--cc",
+      "--exe",
+      "--main",
+      "--timing",
+      "--assert",
+      "--output-split-cfuncs",
+      "500",
+      "--output-groups",
+      "16",
+      "-Wall",
+      "-Wno-UNUSEDSIGNAL",
+      "-Wno-UNUSEDPARAM",
+      "-Wno-PINCONNECTEMPTY",
+      "-Wno-BLKSEQ",
+      "-Wno-DECLFILENAME",
+      "-Icores/cpu07/verification/backlog2",
+      "cores/cpu07/rtl/cpu07_pkg.sv",
+      "cores/cpu07/rtl/cpu07_pairing.sv",
+      "cores/cpu07/rtl/cpu07_predictor.sv",
+      "cores/cpu07/verification/backlog5/metrics/cpu07_backlog5_metrics_tb.sv",
+      "--top-module",
+      "cpu07_backlog5_metrics_tb",
+      "--Mdir",
+      "build/cpu07/backlog4/backlog5-metrics",
+      "-o",
+      "sim"
+    ],
+    "generate_log": {
+      "path": "cores/cpu07/verification/backlog5/metrics/backlog5-metrics-generate.log.gz",
+      "sha256": "fa13848c7dfa3ea308a9c18922f15903a6aa8e3e32525db5ba2ef6785540297c"
+    },
+    "include": "cores/cpu07/verification/backlog2",
+    "jobs": 1,
+    "link_command": [
+      "make",
+      "-C",
+      "build/cpu07/backlog4/backlog5-metrics",
+      "-f",
+      "Vcpu07_backlog5_metrics_tb.mk",
+      "-j",
+      "1",
+      "OPT_FAST=-O0",
+      "OPT_SLOW=-O0",
+      "CXXFLAGS=-std=c++20"
+    ],
+    "link_log": {
+      "path": "cores/cpu07/verification/backlog5/metrics/backlog5-metrics-link.log.gz",
+      "sha256": "2c5d89dd98238c927b4acf50a20f9d70ddaea3989625a8d7754460a015877e2d"
+    },
+    "name": "backlog5-metrics",
+    "parameters": [],
+    "source_fingerprint": "bf0cd932a3f8383705d1a337e943bb3a69c6a0f1ce65fa4a0417dd987ac1f35b",
+    "source_hashes": {
+      "cores/cpu07/rtl/cpu07_pairing.sv": "1085959e74bf2f18f3b33a4150e6b0b60e1ebf0370f4ddf09c40c58595c00b30",
+      "cores/cpu07/rtl/cpu07_pkg.sv": "d49f3dc8b3d97b27e59336c80087ceabf4584e96c294230c4722652229c83162",
+      "cores/cpu07/rtl/cpu07_predictor.sv": "3a7a4a092126e52d1e018ccab28673eba40bbd529eaab2509520f36c5392d2c2",
+      "cores/cpu07/verification/backlog2/cpu07_backlog2_unit_tb.sv": "ac0d3ad9ad7597876af33dd734822e8786a5d53dce3be0349873a2b555536766",
+      "cores/cpu07/verification/backlog5/metrics/README.md": "e1514469b1852ccd5eb6d9952866c2955e5a481217599fd204729d31adac7113",
+      "cores/cpu07/verification/backlog5/metrics/cpu07_backlog5_metrics_tb.sv": "142003810c87a057626baffe5e72249575ab4867bdcca56707e088490af9c530",
+      "tools/cpu04-07-backlog.py": "2bcebdf737915bd41a020cf814a28fba8ca5aa51a41a2f29d69a6f0d95828709",
+      "tools/cpu04-07-backlog2.py": "86630aee6bade4bd8a48dec244048c00cbd6d7888d03b024b4fb51069137d2aa",
+      "tools/cpu07-10-backlog4-support.py": "d838f5dff8999dc27820a59927b6354124c3b90d1927b4db992ff224d8ddd604",
+      "tools/cpu07-backlog5-metrics.py": "3820b51117a79f31bd4c933bf3c837359e6411ec154f20aca73d60b92336bd19"
+    },
+    "sources": [
+      "cores/cpu07/rtl/cpu07_pkg.sv",
+      "cores/cpu07/rtl/cpu07_pairing.sv",
+      "cores/cpu07/rtl/cpu07_predictor.sv",
+      "cores/cpu07/verification/backlog5/metrics/cpu07_backlog5_metrics_tb.sv"
+    ],
+    "tool_sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+    "tool_version": "Verilator 5.054 2026-11-01 rev v5.054",
+    "top": "cpu07_backlog5_metrics_tb",
+    "verilator": "/workspace/scratch/c502e46d8cb3/cpu/.tools/python/verilator/bin/verilator"
+  },
+  "cells": {
+    "metrics/direction-miss-rate": 1,
+    "metrics/per-hart-ipc": 4,
+    "metrics/retirement-lane-utilization": 4,
+    "metrics/target-miss-rate": 1
+  },
+  "cpu": 7,
+  "predictor_metrics": {
+    "branches": 16675,
+    "direction_miss_rate": 0.31466266866566717,
+    "direction_misses": 5247,
+    "predicted_taken_actual_taken": 1059,
+    "target_miss_rate": 0.007554296506137866,
+    "target_misses": 8
+  },
+  "run": {
+    "args": [
+      "+SEED=1",
+      "+MAX_DELAY=7"
+    ],
+    "build_fingerprint": "48f8c1a057686e5a89211df298a815c47f81b84a7be29a84ff4e967c16cb9af0",
+    "command": [
+      "build/cpu07/backlog4/backlog5-metrics/sim",
+      "+SEED=1",
+      "+MAX_DELAY=7"
+    ],
+    "command_sha256": "cc82498347a94c39391efc6345b482b9bd9f013826a0b46a255192114d49d609",
+    "exit_code": 0,
+    "log": {
+      "path": "cores/cpu07/verification/backlog5/metrics/metrics.log.gz",
+      "sha256": "0c5c4c387a08e701776d44216c36a44ef162562fb74f494a4f31a4244e6c6acc"
+    },
+    "name": "metrics"
+  },
+  "schema_version": 1,
+  "status": "pass",
+  "width_metrics": {
+    "comparisons": [
+      {
+        "case": 0,
+        "hart0_cycles": 1792,
+        "hart0_events": 139,
+        "hart0_ipc": 0.07756696428571429,
+        "lane0_events": 139,
+        "lane0_per_cycle": 0.07756696428571429,
+        "lane1_events": 0,
+        "lane1_fraction_of_retirement_groups": 0.0,
+        "lane1_per_cycle": 0.0,
+        "pairs": 0,
+        "retirement_groups": 139,
+        "scenario": "independent",
+        "width": 1
+      },
+      {
+        "case": 1,
+        "hart0_cycles": 1532,
+        "hart0_events": 139,
+        "hart0_ipc": 0.09073107049608355,
+        "lane0_events": 74,
+        "lane0_per_cycle": 0.048302872062663184,
+        "lane1_events": 65,
+        "lane1_fraction_of_retirement_groups": 0.8783783783783784,
+        "lane1_per_cycle": 0.04242819843342036,
+        "pairs": 65,
+        "retirement_groups": 74,
+        "scenario": "independent",
+        "width": 2
+      },
+      {
+        "case": 2,
+        "hart0_cycles": 1792,
+        "hart0_events": 139,
+        "hart0_ipc": 0.07756696428571429,
+        "lane0_events": 139,
+        "lane0_per_cycle": 0.07756696428571429,
+        "lane1_events": 0,
+        "lane1_fraction_of_retirement_groups": 0.0,
+        "lane1_per_cycle": 0.0,
+        "pairs": 0,
+        "retirement_groups": 139,
+        "scenario": "RAW-dependent",
+        "width": 1
+      },
+      {
+        "case": 3,
+        "hart0_cycles": 1788,
+        "hart0_events": 139,
+        "hart0_ipc": 0.07774049217002237,
+        "lane0_events": 138,
+        "lane0_per_cycle": 0.07718120805369127,
+        "lane1_events": 1,
+        "lane1_fraction_of_retirement_groups": 0.007246376811594203,
+        "lane1_per_cycle": 0.0005592841163310962,
+        "pairs": 1,
+        "retirement_groups": 138,
+        "scenario": "RAW-dependent",
+        "width": 2
+      }
+    ],
+    "hart0_trace": {
+      "case_sha256": [
+        "ae8d615e97241e3ed1bc83a3af13ff58188bffe0aafc3faaa18bdc8b02d7ee62",
+        "5ac5f5259a0d8ee8853c598c1a4cecc6b76a939ef71cb0b62a1bf787a469eae4",
+        "54e3967198fddf88a336d78cb4b9198f6964811ce4b6ae489016886a583a647d",
+        "c5dc51f2558fca64299abc7469e0a9418ddeab9c60991eb18e2773afad620724",
+        "c73dd4f13ee5d158afbd4a9992e6dac72ad5aa896fbbcc1f2b5090a4c05d823f",
+        "cbbec4c25ea880001821d7c88594096b069d86819841de515044891cc6280ddb",
+        "1349d278e25ce2a5e59f88fa2d2a2320409a34f7657766fc2097efb4781672c4",
+        "049495cfc03007b5a12869116a9163e73a106cadb0f9aaf4d2b3fe7bf84ff4df",
+        "d87f522abceabb90dd19dddcd599219d60e45bb7b680098a2e720b4d48e68695",
+        "bf9af2fa1cfb376cc182995ec021e83ce6751280fecfa3c9ac32220bc3285d06",
+        "68cfab1ea47d4754c9111cdcda2332e4f795659333b8ffce930661e796227d9a",
+        "3cb1c1c7d0c26be25ed07f268071b89f54f5b134893be6c6daac65be6492bcdb",
+        "5a4d84ed23a699a2e79024af347e1ad660ec460176882a8c4e39f3e52f7f1216",
+        "06ee7d257d4b96884e176bc5e4da4c8c814752a2d4cfd4c0f2714bb5af713aa1",
+        "83a9e348a178bfb2541525907716867a7f7766c91272761a987d9927a7f40079",
+        "ffa3a091c50db635ba7ca8d16909dc6708ec931684c366e86f939cba8b200244",
+        "88e3d4ad33b0a8d5bfc2fa801f12e3f43ced0418017241efdeca2a691195191f",
+        "fdf6de11e9ca4ea8eb4ecf14e9f9cb18d460d5c7929693aa94272768553d31d3",
+        "a46d241ba8975ab0593053fe97375ef43331b20cee0c19c5d27b66398601837e",
+        "d445fcb7576e835a9afadc723241fce9a814223e89f8db319a68bbab0a22bc39",
+        "13d23bea0b131a12f15ae22c44f558c6d20324d22906e5627a23869c5904bc4c",
+        "6784dd250dfd9248169ff7582abdaa65938d1c8e58cb6f497c2aee5350946434",
+        "a31a588d0ce49b894b64ed6ba3e4cb7dd8131bbdbeaa56de6cd74f6c8d3d7de4",
+        "ebc48c03bbc967a530816813f1ea42081e18161f213b87a38b241ee7595f6d14",
+        "765c45999a22a86283431bbfbf1ef01030ee4d6592e29206ab8c5fce9850e097",
+        "51501b4e1a50238464b6653c063f30aadba5063671f107107f03c43c9ab56e30",
+        "98108d7bb3fa0aa3545be9fa422292f43d5efc4928d47575087694fa4594cc78",
+        "e22e861d1d41019465fc924db967c48006bb71a00e2564ab3616fd0d1133ca74",
+        "2372dfd533c6561bf7db461620cb4286640633ff18fc988c84e6e5a23a195645",
+        "de599ae5a38d017e90daa502c5f3b3e8ee2efa9f182b9015517acb2a2b1d138f",
+        "1702ee9b4331568c164617f5e88e1d68602bb2d0da34bda85436d371bc30ecdc",
+        "b8ef6a68b1825cbd0f1e9a528d6e76d3f1cb1beb0fc77d916beddb09a6259c92",
+        "a727ac17ce4d0a6978c72a1a996b6c3780b187d17859c1367ff5ae944c8bb765",
+        "f931d92204c81cb0a4fa457bad2f5092073c03664b7f1f5efdd01fb46ff4e97a",
+        "120725c5216b965f624b5d46487b6adaf502a556cf6e0f994d9bbcd0d0ab6db7",
+        "2121712e0946461aa1ec5c04c7b0a761a361eba93b6b84555abbb73aab06df29"
+      ],
+      "path": "cores/cpu07/verification/backlog2/prediction/baseline.hart0.trace.gz",
+      "raw_sha256": "c9724156c152e97ccaf16a5fae7b2bc4f5586ddbdb292ac2466bebd8d510b234",
+      "sha256": "a50c055ca96877011f34c2199b59886a88f63d1079de3f974d10b03e44378d00"
+    },
+    "prior_archive": {
+      "path": "cores/cpu07/verification/backlog2/prediction/results.json",
+      "sha256": "2eb3376730debacbf295aad5a5fd00c5e7df8bdaa02e14c63308ea9e8845fdff"
+    }
+  }
+}

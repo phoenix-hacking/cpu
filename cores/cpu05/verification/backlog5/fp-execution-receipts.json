@@ -1,0 +1,61 @@
+[
+  {
+    "actual_exit_code": 0,
+    "command": [
+      "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-fp/sim",
+      "+MATRIX=cores/cpu05/verification/backlog5/fp-witnesses.hex"
+    ],
+    "name": "fp-positive"
+  },
+  {
+    "actual_exit_code": 1,
+    "command": [
+      "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-fp/sim",
+      "+CORRUPT_REFERENCE"
+    ],
+    "name": "fp-negative"
+  },
+  {
+    "actual_exit_code": 1,
+    "command": [
+      "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-fp-mutated/sim"
+    ],
+    "name": "fp-rtl-negative"
+  },
+  {
+    "actual_exit_code": 0,
+    "command": [
+      "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-fp/sim",
+      "+MATRIX=cores/cpu05/verification/backlog5/fp-witnesses.hex"
+    ],
+    "name": "fp-repaired"
+  },
+  {
+    "actual_exit_code": 0,
+    "command": [
+      "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-core/sim",
+      "+SEED=1",
+      "+MAX_DELAY=0"
+    ],
+    "name": "core-delay0"
+  },
+  {
+    "actual_exit_code": 0,
+    "command": [
+      "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-core/sim",
+      "+SEED=42",
+      "+MAX_DELAY=17"
+    ],
+    "name": "core-delay17"
+  },
+  {
+    "actual_exit_code": 1,
+    "command": [
+      "/workspace/scratch/c502e46d8cb3/cpu/build/cpu05/backlog/backlog5-core/sim",
+      "+SEED=1",
+      "+MAX_DELAY=0",
+      "+CORRUPT_CORE_FP"
+    ],
+    "name": "core-negative"
+  }
+]

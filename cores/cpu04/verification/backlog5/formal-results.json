@@ -1,0 +1,3202 @@
+{
+  "baseline_commit": "6b68a6361edf2c9122401f149e591aa8a2ee30f5",
+  "cells": {
+    "formal/boundary/cover-data-admitted": 1,
+    "formal/boundary/cover-data-denied": 1,
+    "formal/boundary/cover-data-line-refill": 1,
+    "formal/boundary/cover-instruction-admitted": 1,
+    "formal/boundary/cover-instruction-denied": 1,
+    "formal/boundary/cover-instruction-line-refill": 1,
+    "formal/boundary/negative-bad-admission": 1,
+    "formal/boundary/prove-permission-admission": 1,
+    "formal/boundary/repaired-permission-admission": 1,
+    "formal/csr/cover-external-interrupt": 1,
+    "formal/csr/cover-illegal-write": 1,
+    "formal/csr/cover-interrupt-trap-state": 1,
+    "formal/csr/cover-locked-config-write": 1,
+    "formal/csr/cover-locked-tor-predecessor": 1,
+    "formal/csr/cover-machine-trap": 1,
+    "formal/csr/cover-reset-exit": 1,
+    "formal/csr/cover-return-to-machine": 1,
+    "formal/csr/cover-return-to-user": 1,
+    "formal/csr/cover-software-interrupt": 1,
+    "formal/csr/cover-timer-interrupt": 1,
+    "formal/csr/cover-user-trap": 1,
+    "formal/csr/negative-bad-lock": 1,
+    "formal/csr/prove-locks-traps-irqs": 1,
+    "formal/csr/repaired-locks-traps-irqs": 1,
+    "formal/fabric/cover-data-after-two": 1,
+    "formal/fabric/cover-data-master": 1,
+    "formal/fabric/cover-dma-after-two": 1,
+    "formal/fabric/cover-dma-denied": 1,
+    "formal/fabric/cover-dma-shared": 1,
+    "formal/fabric/cover-held-memory-request": 1,
+    "formal/fabric/cover-held-mmio-request": 1,
+    "formal/fabric/cover-instruction-after-two": 1,
+    "formal/fabric/cover-instruction-master": 1,
+    "formal/fabric/cover-request-fairness-premise": 1,
+    "formal/fabric/cover-reset-exit": 1,
+    "formal/fabric/cover-response-fairness-premise": 1,
+    "formal/fabric/negative-bad-firewall": 1,
+    "formal/fabric/prove-ownership-arbitration": 1,
+    "formal/fabric/prove-progress": 1,
+    "formal/fabric/repaired-ownership-arbitration": 1,
+    "formal/pmp/cover-address-wrap-denied": 1,
+    "formal/pmp/cover-first-entry-wins": 1,
+    "formal/pmp/cover-last-entry-match": 1,
+    "formal/pmp/cover-locked-machine-denied": 1,
+    "formal/pmp/cover-na4": 1,
+    "formal/pmp/cover-napot": 1,
+    "formal/pmp/cover-partial-match-denied": 1,
+    "formal/pmp/cover-tor": 1,
+    "formal/pmp/cover-unmatched-machine-allowed": 1,
+    "formal/pmp/cover-unmatched-user-denied": 1,
+    "formal/pmp/cover-zero-size-denied": 1,
+    "formal/pmp/negative-bad-lock": 1,
+    "formal/pmp/prove-interval-equivalence": 1,
+    "formal/pmp/repaired-interval-equivalence": 1
+  },
+  "cpu": 4,
+  "defined": 54,
+  "runs": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "csr",
+        "--variant",
+        "base",
+        "--mode",
+        "safety",
+        "--steps",
+        "8"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\csr_addr_i": 12,
+        "\\csr_commit_i": 1,
+        "\\csr_op_i": 2,
+        "\\csr_read_i": 1,
+        "\\csr_source_i": 32,
+        "\\csr_valid_i": 1,
+        "\\csr_write_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\mret_commit_i": 1,
+        "\\retire_success_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64,
+        "\\trap_cause_i": 32,
+        "\\trap_pc_i": 32,
+        "\\trap_tval_i": 32,
+        "\\trap_valid_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/csr/prove-locks-traps-irqs.log",
+      "log_sha256": "5e6354805c0c738b935593320a362a9025bf65204e2685083e004e7f72144122",
+      "plan": {
+        "bit": null,
+        "lemmas": [],
+        "mode": "safety",
+        "name": "prove-locks-traps-irqs",
+        "steps": 8,
+        "target": "csr",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+        "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+        "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "csr",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "3",
+        "--bit",
+        "0"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\csr_addr_i": 12,
+        "\\csr_commit_i": 1,
+        "\\csr_op_i": 2,
+        "\\csr_read_i": 1,
+        "\\csr_source_i": 32,
+        "\\csr_valid_i": 1,
+        "\\csr_write_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\mret_commit_i": 1,
+        "\\retire_success_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64,
+        "\\trap_cause_i": 32,
+        "\\trap_pc_i": 32,
+        "\\trap_tval_i": 32,
+        "\\trap_valid_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/csr/cover-reset-exit.log",
+      "log_sha256": "df7617788552fc2e4798a492de41cb00875459f01baf9427fbaf3abc48b48f24",
+      "plan": {
+        "bit": 0,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-reset-exit",
+        "steps": 3,
+        "target": "csr",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+        "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+        "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "csr",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "6",
+        "--bit",
+        "1"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\csr_addr_i": 12,
+        "\\csr_commit_i": 1,
+        "\\csr_op_i": 2,
+        "\\csr_read_i": 1,
+        "\\csr_source_i": 32,
+        "\\csr_valid_i": 1,
+        "\\csr_write_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\mret_commit_i": 1,
+        "\\retire_success_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64,
+        "\\trap_cause_i": 32,
+        "\\trap_pc_i": 32,
+        "\\trap_tval_i": 32,
+        "\\trap_valid_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/csr/cover-locked-config-write.log",
+      "log_sha256": "535980ecaf77dd69a55202249f1dbcc560101bd80a4d58a503f0f0f334c5df4a",
+      "plan": {
+        "bit": 1,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-locked-config-write",
+        "steps": 6,
+        "target": "csr",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+        "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+        "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "csr",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "6",
+        "--bit",
+        "2"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\csr_addr_i": 12,
+        "\\csr_commit_i": 1,
+        "\\csr_op_i": 2,
+        "\\csr_read_i": 1,
+        "\\csr_source_i": 32,
+        "\\csr_valid_i": 1,
+        "\\csr_write_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\mret_commit_i": 1,
+        "\\retire_success_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64,
+        "\\trap_cause_i": 32,
+        "\\trap_pc_i": 32,
+        "\\trap_tval_i": 32,
+        "\\trap_valid_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/csr/cover-locked-tor-predecessor.log",
+      "log_sha256": "1568f85c1df4b63a58e380a78c02ff1508328dd423c006f43a3f93f8d9e580d7",
+      "plan": {
+        "bit": 2,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-locked-tor-predecessor",
+        "steps": 6,
+        "target": "csr",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+        "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+        "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "csr",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "7",
+        "--bit",
+        "3"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\csr_addr_i": 12,
+        "\\csr_commit_i": 1,
+        "\\csr_op_i": 2,
+        "\\csr_read_i": 1,
+        "\\csr_source_i": 32,
+        "\\csr_valid_i": 1,
+        "\\csr_write_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\mret_commit_i": 1,
+        "\\retire_success_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64,
+        "\\trap_cause_i": 32,
+        "\\trap_pc_i": 32,
+        "\\trap_tval_i": 32,
+        "\\trap_valid_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/csr/cover-user-trap.log",
+      "log_sha256": "872a45e5075ea0e85e46f8923b94adf6da4bb302dd2b9e070a1fda87c46af46e",
+      "plan": {
+        "bit": 3,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-user-trap",
+        "steps": 7,
+        "target": "csr",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+        "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+        "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "csr",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "4",
+        "--bit",
+        "4"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\csr_addr_i": 12,
+        "\\csr_commit_i": 1,
+        "\\csr_op_i": 2,
+        "\\csr_read_i": 1,
+        "\\csr_source_i": 32,
+        "\\csr_valid_i": 1,
+        "\\csr_write_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\mret_commit_i": 1,
+        "\\retire_success_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64,
+        "\\trap_cause_i": 32,
+        "\\trap_pc_i": 32,
+        "\\trap_tval_i": 32,
+        "\\trap_valid_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/csr/cover-machine-trap.log",
+      "log_sha256": "676da625cda3fbc0873100a289970c6ac85571ac3a700de96ba5cabc5547799a",
+      "plan": {
+        "bit": 4,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-machine-trap",
+        "steps": 4,
+        "target": "csr",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+        "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+        "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "csr",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "5",
+        "--bit",
+        "5"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\csr_addr_i": 12,
+        "\\csr_commit_i": 1,
+        "\\csr_op_i": 2,
+        "\\csr_read_i": 1,
+        "\\csr_source_i": 32,
+        "\\csr_valid_i": 1,
+        "\\csr_write_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\mret_commit_i": 1,
+        "\\retire_success_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64,
+        "\\trap_cause_i": 32,
+        "\\trap_pc_i": 32,
+        "\\trap_tval_i": 32,
+        "\\trap_valid_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/csr/cover-return-to-user.log",
+      "log_sha256": "3d8f1a7736fa77410624195a7b8264e32354484d7d24ab430e2a0ef10e340c78",
+      "plan": {
+        "bit": 5,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-return-to-user",
+        "steps": 5,
+        "target": "csr",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+        "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+        "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "csr",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "6",
+        "--bit",
+        "6"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\csr_addr_i": 12,
+        "\\csr_commit_i": 1,
+        "\\csr_op_i": 2,
+        "\\csr_read_i": 1,
+        "\\csr_source_i": 32,
+        "\\csr_valid_i": 1,
+        "\\csr_write_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\mret_commit_i": 1,
+        "\\retire_success_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64,
+        "\\trap_cause_i": 32,
+        "\\trap_pc_i": 32,
+        "\\trap_tval_i": 32,
+        "\\trap_valid_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/csr/cover-return-to-machine.log",
+      "log_sha256": "2202e497107cadd5d652291ec9cbacf7c1de6c91f47a2bfe5ddc7c90a400dea3",
+      "plan": {
+        "bit": 6,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-return-to-machine",
+        "steps": 6,
+        "target": "csr",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+        "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+        "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "csr",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "5",
+        "--bit",
+        "7"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\csr_addr_i": 12,
+        "\\csr_commit_i": 1,
+        "\\csr_op_i": 2,
+        "\\csr_read_i": 1,
+        "\\csr_source_i": 32,
+        "\\csr_valid_i": 1,
+        "\\csr_write_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\mret_commit_i": 1,
+        "\\retire_success_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64,
+        "\\trap_cause_i": 32,
+        "\\trap_pc_i": 32,
+        "\\trap_tval_i": 32,
+        "\\trap_valid_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/csr/cover-external-interrupt.log",
+      "log_sha256": "fafde45a71b117b6e85201e7a176a08ce85acadb101170da9526f4efce48f383",
+      "plan": {
+        "bit": 7,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-external-interrupt",
+        "steps": 5,
+        "target": "csr",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+        "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+        "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "csr",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "5",
+        "--bit",
+        "8"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\csr_addr_i": 12,
+        "\\csr_commit_i": 1,
+        "\\csr_op_i": 2,
+        "\\csr_read_i": 1,
+        "\\csr_source_i": 32,
+        "\\csr_valid_i": 1,
+        "\\csr_write_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\mret_commit_i": 1,
+        "\\retire_success_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64,
+        "\\trap_cause_i": 32,
+        "\\trap_pc_i": 32,
+        "\\trap_tval_i": 32,
+        "\\trap_valid_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/csr/cover-software-interrupt.log",
+      "log_sha256": "cd399176757ade3d8d55b2c8edd17044074790bd1baea36009c7c5bcb199343e",
+      "plan": {
+        "bit": 8,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-software-interrupt",
+        "steps": 5,
+        "target": "csr",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+        "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+        "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "csr",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "5",
+        "--bit",
+        "9"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\csr_addr_i": 12,
+        "\\csr_commit_i": 1,
+        "\\csr_op_i": 2,
+        "\\csr_read_i": 1,
+        "\\csr_source_i": 32,
+        "\\csr_valid_i": 1,
+        "\\csr_write_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\mret_commit_i": 1,
+        "\\retire_success_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64,
+        "\\trap_cause_i": 32,
+        "\\trap_pc_i": 32,
+        "\\trap_tval_i": 32,
+        "\\trap_valid_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/csr/cover-timer-interrupt.log",
+      "log_sha256": "b2907f5c5af24ce9f93b2ebadcd13804187cc4fecff36a68d1bb53f0f35d0565",
+      "plan": {
+        "bit": 9,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-timer-interrupt",
+        "steps": 5,
+        "target": "csr",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+        "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+        "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "csr",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "4",
+        "--bit",
+        "10"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\csr_addr_i": 12,
+        "\\csr_commit_i": 1,
+        "\\csr_op_i": 2,
+        "\\csr_read_i": 1,
+        "\\csr_source_i": 32,
+        "\\csr_valid_i": 1,
+        "\\csr_write_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\mret_commit_i": 1,
+        "\\retire_success_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64,
+        "\\trap_cause_i": 32,
+        "\\trap_pc_i": 32,
+        "\\trap_tval_i": 32,
+        "\\trap_valid_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/csr/cover-interrupt-trap-state.log",
+      "log_sha256": "e16b935c5e22fdc2d4bba5018fe68ce2c4f46012ef97c7b1ad5617d3dd151ad9",
+      "plan": {
+        "bit": 10,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-interrupt-trap-state",
+        "steps": 4,
+        "target": "csr",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+        "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+        "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "csr",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "4",
+        "--bit",
+        "11"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\csr_addr_i": 12,
+        "\\csr_commit_i": 1,
+        "\\csr_op_i": 2,
+        "\\csr_read_i": 1,
+        "\\csr_source_i": 32,
+        "\\csr_valid_i": 1,
+        "\\csr_write_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\mret_commit_i": 1,
+        "\\retire_success_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64,
+        "\\trap_cause_i": 32,
+        "\\trap_pc_i": 32,
+        "\\trap_tval_i": 32,
+        "\\trap_valid_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/csr/cover-illegal-write.log",
+      "log_sha256": "0bcc39052bfb4f8a146d82f786405686498da0615a5fddf560aef4a2048fe1fa",
+      "plan": {
+        "bit": 11,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-illegal-write",
+        "steps": 4,
+        "target": "csr",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+        "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+        "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "csr",
+        "--variant",
+        "bad-lock",
+        "--mode",
+        "negative",
+        "--steps",
+        "6",
+        "--bit",
+        "0"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\csr_addr_i": 12,
+        "\\csr_commit_i": 1,
+        "\\csr_op_i": 2,
+        "\\csr_read_i": 1,
+        "\\csr_source_i": 32,
+        "\\csr_valid_i": 1,
+        "\\csr_write_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\mret_commit_i": 1,
+        "\\retire_success_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64,
+        "\\trap_cause_i": 32,
+        "\\trap_pc_i": 32,
+        "\\trap_tval_i": 32,
+        "\\trap_valid_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/csr/negative-bad-lock.log",
+      "log_sha256": "7ff2057fcd919e984c488a7d5a652845be071176b5543074de0c28ec65952344",
+      "plan": {
+        "bit": 0,
+        "lemmas": [],
+        "mode": "negative",
+        "name": "negative-bad-lock",
+        "steps": 6,
+        "target": "csr",
+        "variant": "bad-lock"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+        "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+        "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "csr",
+        "--variant",
+        "base",
+        "--mode",
+        "safety",
+        "--steps",
+        "8"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\csr_addr_i": 12,
+        "\\csr_commit_i": 1,
+        "\\csr_op_i": 2,
+        "\\csr_read_i": 1,
+        "\\csr_source_i": 32,
+        "\\csr_valid_i": 1,
+        "\\csr_write_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\mret_commit_i": 1,
+        "\\retire_success_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64,
+        "\\trap_cause_i": 32,
+        "\\trap_pc_i": 32,
+        "\\trap_tval_i": 32,
+        "\\trap_valid_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/csr/repaired-locks-traps-irqs.log",
+      "log_sha256": "5e6354805c0c738b935593320a362a9025bf65204e2685083e004e7f72144122",
+      "plan": {
+        "bit": null,
+        "lemmas": [],
+        "mode": "safety",
+        "name": "repaired-locks-traps-irqs",
+        "steps": 8,
+        "target": "csr",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+        "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+        "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pmp",
+        "--variant",
+        "base",
+        "--mode",
+        "safety",
+        "--steps",
+        "8",
+        "--bit",
+        "0"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\addr_i": 64,
+        "\\address_i": 32,
+        "\\bytes_i": 5,
+        "\\cfg_i": 16,
+        "\\execute_i": 1,
+        "\\privilege_i": 2,
+        "\\write_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/pmp/prove-interval-equivalence.log",
+      "log_sha256": "7959eb7953cb26b74709cde55b63b271fb4ff0e3ca3b19938c36f2a1706e5f4c",
+      "plan": {
+        "bit": 0,
+        "lemmas": [],
+        "mode": "safety",
+        "name": "prove-interval-equivalence",
+        "steps": 8,
+        "target": "pmp",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190",
+        "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3",
+        "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe",
+        "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pmp",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "1",
+        "--bit",
+        "0"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\addr_i": 64,
+        "\\address_i": 32,
+        "\\bytes_i": 5,
+        "\\cfg_i": 16,
+        "\\execute_i": 1,
+        "\\privilege_i": 2,
+        "\\write_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/pmp/cover-unmatched-user-denied.log",
+      "log_sha256": "e270fff2cbdbdbbfb999c75287fc1a7e8fd9fbe0b12a3a38a4052f3ae11d8c96",
+      "plan": {
+        "bit": 0,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-unmatched-user-denied",
+        "steps": 1,
+        "target": "pmp",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190",
+        "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3",
+        "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe",
+        "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pmp",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "1",
+        "--bit",
+        "1"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\addr_i": 64,
+        "\\address_i": 32,
+        "\\bytes_i": 5,
+        "\\cfg_i": 16,
+        "\\execute_i": 1,
+        "\\privilege_i": 2,
+        "\\write_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/pmp/cover-unmatched-machine-allowed.log",
+      "log_sha256": "b7f8ae18108ddc5a533272d7df3801036068836cd195b63cfd39e26f2f011892",
+      "plan": {
+        "bit": 1,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-unmatched-machine-allowed",
+        "steps": 1,
+        "target": "pmp",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190",
+        "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3",
+        "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe",
+        "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pmp",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "1",
+        "--bit",
+        "2"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\addr_i": 64,
+        "\\address_i": 32,
+        "\\bytes_i": 5,
+        "\\cfg_i": 16,
+        "\\execute_i": 1,
+        "\\privilege_i": 2,
+        "\\write_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/pmp/cover-partial-match-denied.log",
+      "log_sha256": "471db1bc868068e42704904a955aed5f4ea0cdb05fee000a55e71f111a8a3acb",
+      "plan": {
+        "bit": 2,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-partial-match-denied",
+        "steps": 1,
+        "target": "pmp",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190",
+        "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3",
+        "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe",
+        "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pmp",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "1",
+        "--bit",
+        "3"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\addr_i": 64,
+        "\\address_i": 32,
+        "\\bytes_i": 5,
+        "\\cfg_i": 16,
+        "\\execute_i": 1,
+        "\\privilege_i": 2,
+        "\\write_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/pmp/cover-locked-machine-denied.log",
+      "log_sha256": "46870bc316b2001f1ac207b042c76cab294fa6adc3e5de68e4e157b222c302a9",
+      "plan": {
+        "bit": 3,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-locked-machine-denied",
+        "steps": 1,
+        "target": "pmp",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190",
+        "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3",
+        "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe",
+        "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pmp",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "1",
+        "--bit",
+        "4"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\addr_i": 64,
+        "\\address_i": 32,
+        "\\bytes_i": 5,
+        "\\cfg_i": 16,
+        "\\execute_i": 1,
+        "\\privilege_i": 2,
+        "\\write_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/pmp/cover-first-entry-wins.log",
+      "log_sha256": "aae065dc70d4e58cc830b2f15e39b1cea63da3b0dbdaa5e3d3ae086bedd13d44",
+      "plan": {
+        "bit": 4,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-first-entry-wins",
+        "steps": 1,
+        "target": "pmp",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190",
+        "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3",
+        "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe",
+        "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pmp",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "1",
+        "--bit",
+        "5"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\addr_i": 64,
+        "\\address_i": 32,
+        "\\bytes_i": 5,
+        "\\cfg_i": 16,
+        "\\execute_i": 1,
+        "\\privilege_i": 2,
+        "\\write_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/pmp/cover-last-entry-match.log",
+      "log_sha256": "6527879a8e40a237d0df84ac9ebef366c1704aeec3851779a674da7ac286e72b",
+      "plan": {
+        "bit": 5,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-last-entry-match",
+        "steps": 1,
+        "target": "pmp",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190",
+        "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3",
+        "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe",
+        "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pmp",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "1",
+        "--bit",
+        "6"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\addr_i": 64,
+        "\\address_i": 32,
+        "\\bytes_i": 5,
+        "\\cfg_i": 16,
+        "\\execute_i": 1,
+        "\\privilege_i": 2,
+        "\\write_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/pmp/cover-tor.log",
+      "log_sha256": "0c5859f84129742b7e2ae84faef73e614298646078287ef83f6cffef8e3971d3",
+      "plan": {
+        "bit": 6,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-tor",
+        "steps": 1,
+        "target": "pmp",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190",
+        "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3",
+        "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe",
+        "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pmp",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "1",
+        "--bit",
+        "7"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\addr_i": 64,
+        "\\address_i": 32,
+        "\\bytes_i": 5,
+        "\\cfg_i": 16,
+        "\\execute_i": 1,
+        "\\privilege_i": 2,
+        "\\write_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/pmp/cover-na4.log",
+      "log_sha256": "7993faaa284519dd50a791b7ae1ee9ed09f98eaadaa1388fb9edeb1ea500bed9",
+      "plan": {
+        "bit": 7,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-na4",
+        "steps": 1,
+        "target": "pmp",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190",
+        "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3",
+        "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe",
+        "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pmp",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "1",
+        "--bit",
+        "8"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\addr_i": 64,
+        "\\address_i": 32,
+        "\\bytes_i": 5,
+        "\\cfg_i": 16,
+        "\\execute_i": 1,
+        "\\privilege_i": 2,
+        "\\write_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/pmp/cover-napot.log",
+      "log_sha256": "36b10cfcc60a22a859ce729a6dabea8ac5a75c1e7da03829f2b7c2b544526464",
+      "plan": {
+        "bit": 8,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-napot",
+        "steps": 1,
+        "target": "pmp",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190",
+        "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3",
+        "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe",
+        "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pmp",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "1",
+        "--bit",
+        "9"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\addr_i": 64,
+        "\\address_i": 32,
+        "\\bytes_i": 5,
+        "\\cfg_i": 16,
+        "\\execute_i": 1,
+        "\\privilege_i": 2,
+        "\\write_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/pmp/cover-address-wrap-denied.log",
+      "log_sha256": "0f33ad6fd88048e033eb53114c7993db4f97971bd2f593dd4702833515e4c64e",
+      "plan": {
+        "bit": 9,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-address-wrap-denied",
+        "steps": 1,
+        "target": "pmp",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190",
+        "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3",
+        "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe",
+        "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pmp",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "1",
+        "--bit",
+        "10"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\addr_i": 64,
+        "\\address_i": 32,
+        "\\bytes_i": 5,
+        "\\cfg_i": 16,
+        "\\execute_i": 1,
+        "\\privilege_i": 2,
+        "\\write_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/pmp/cover-zero-size-denied.log",
+      "log_sha256": "5b7b532aa1529036cc199882054328b0d0f8322287b8f559730bb351cebbd74a",
+      "plan": {
+        "bit": 10,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-zero-size-denied",
+        "steps": 1,
+        "target": "pmp",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190",
+        "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3",
+        "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe",
+        "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pmp",
+        "--variant",
+        "bad-lock",
+        "--mode",
+        "negative",
+        "--steps",
+        "1",
+        "--bit",
+        "0"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\addr_i": 64,
+        "\\address_i": 32,
+        "\\bytes_i": 5,
+        "\\cfg_i": 16,
+        "\\execute_i": 1,
+        "\\privilege_i": 2,
+        "\\write_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/pmp/negative-bad-lock.log",
+      "log_sha256": "c565f257b1e3f2f489e99150be3eae03ba33c3a5d109c6a5f59f17e28414d493",
+      "plan": {
+        "bit": 0,
+        "lemmas": [],
+        "mode": "negative",
+        "name": "negative-bad-lock",
+        "steps": 1,
+        "target": "pmp",
+        "variant": "bad-lock"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190",
+        "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3",
+        "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe",
+        "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "pmp",
+        "--variant",
+        "base",
+        "--mode",
+        "safety",
+        "--steps",
+        "8",
+        "--bit",
+        "0"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\addr_i": 64,
+        "\\address_i": 32,
+        "\\bytes_i": 5,
+        "\\cfg_i": 16,
+        "\\execute_i": 1,
+        "\\privilege_i": 2,
+        "\\write_i": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/pmp/repaired-interval-equivalence.log",
+      "log_sha256": "7959eb7953cb26b74709cde55b63b271fb4ff0e3ca3b19938c36f2a1706e5f4c",
+      "plan": {
+        "bit": 0,
+        "lemmas": [],
+        "mode": "safety",
+        "name": "repaired-interval-equivalence",
+        "steps": 8,
+        "target": "pmp",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190",
+        "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3",
+        "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe",
+        "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "base",
+        "--mode",
+        "safety",
+        "--steps",
+        "8"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/prove-ownership-arbitration.log",
+      "log_sha256": "2d31736f6ea4628f253a581a9a668c0b4c653be04477b9fc60e82527dc5b96c7",
+      "plan": {
+        "bit": null,
+        "lemmas": [],
+        "mode": "safety",
+        "name": "prove-ownership-arbitration",
+        "steps": 8,
+        "target": "fabric",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "base",
+        "--mode",
+        "progress",
+        "--steps",
+        "8"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/prove-progress.log",
+      "log_sha256": "c31cff397a040ac5f9f49935f0ff3d30f98e0024808f214118499b3b526b67f5",
+      "plan": {
+        "bit": null,
+        "lemmas": [],
+        "mode": "progress",
+        "name": "prove-progress",
+        "steps": 8,
+        "target": "fabric",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "3",
+        "--bit",
+        "0"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/cover-reset-exit.log",
+      "log_sha256": "92e1345867597f168f01d3fb7559039cc79c025e668bd3ad1f6835cddc5d6d7a",
+      "plan": {
+        "bit": 0,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-reset-exit",
+        "steps": 3,
+        "target": "fabric",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "4",
+        "--bit",
+        "1"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/cover-instruction-master.log",
+      "log_sha256": "eec0bb4864abd720cf593a5d04c065425a3fa5b4e4ef60401bdea00f7e4f7861",
+      "plan": {
+        "bit": 1,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-instruction-master",
+        "steps": 4,
+        "target": "fabric",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "4",
+        "--bit",
+        "2"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/cover-data-master.log",
+      "log_sha256": "2fa09908bffc0370b3743d75b45489042532f1f1b78521f6861442771355d173",
+      "plan": {
+        "bit": 2,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-data-master",
+        "steps": 4,
+        "target": "fabric",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "4",
+        "--bit",
+        "3"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/cover-dma-shared.log",
+      "log_sha256": "2435bfdc0e90e66f7d0024ad2462023de1d88d6e76f821db32726b09aa02f476",
+      "plan": {
+        "bit": 3,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-dma-shared",
+        "steps": 4,
+        "target": "fabric",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "5",
+        "--bit",
+        "4"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/cover-dma-denied.log",
+      "log_sha256": "01ee66db109fbf347ce6f62b868dfb4235c6075766fb7f8056925cc5e1a9c933",
+      "plan": {
+        "bit": 4,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-dma-denied",
+        "steps": 5,
+        "target": "fabric",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "5",
+        "--bit",
+        "5"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/cover-held-memory-request.log",
+      "log_sha256": "6d15abe9e403e2aa57b3a68416a4f6f652dd48665ac96c4cebd1d62da1dba5be",
+      "plan": {
+        "bit": 5,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-held-memory-request",
+        "steps": 5,
+        "target": "fabric",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "5",
+        "--bit",
+        "6"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/cover-held-mmio-request.log",
+      "log_sha256": "4c61cbef9dc9e93f441d92d161d1000297f32be158c5481f2dfe6572d4c5536f",
+      "plan": {
+        "bit": 6,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-held-mmio-request",
+        "steps": 5,
+        "target": "fabric",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "7",
+        "--bit",
+        "7"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/cover-request-fairness-premise.log",
+      "log_sha256": "0f6c67461cac96855b658f1e90e0085f7ccb0c5dd50dc3d8c0fdba821c6e50c3",
+      "plan": {
+        "bit": 7,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-request-fairness-premise",
+        "steps": 7,
+        "target": "fabric",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "8",
+        "--bit",
+        "8"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/cover-response-fairness-premise.log",
+      "log_sha256": "5ae04ca7c38583b57d947a5451fb9cb922d6e01168cd4023d4126b1d271ad02b",
+      "plan": {
+        "bit": 8,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-response-fairness-premise",
+        "steps": 8,
+        "target": "fabric",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "10",
+        "--bit",
+        "9"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/cover-instruction-after-two.log",
+      "log_sha256": "98c2bcd7bc7d0b72b433c16003797f18933cf4f4c4b39f4c35f4565245aaec28",
+      "plan": {
+        "bit": 9,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-instruction-after-two",
+        "steps": 10,
+        "target": "fabric",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "10",
+        "--bit",
+        "10"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/cover-data-after-two.log",
+      "log_sha256": "1c1c1dc01c2c5a62c105b2575d2c4c4d32bb4d3e14f626aa73c9bcba2ffa2dd4",
+      "plan": {
+        "bit": 10,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-data-after-two",
+        "steps": 10,
+        "target": "fabric",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "10",
+        "--bit",
+        "11"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/cover-dma-after-two.log",
+      "log_sha256": "58b3ab020f80db806f70afac7cce6c994824e5871610f6f7c2a95b025e24a5d7",
+      "plan": {
+        "bit": 11,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-dma-after-two",
+        "steps": 10,
+        "target": "fabric",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "bad-firewall",
+        "--mode",
+        "negative",
+        "--steps",
+        "4",
+        "--bit",
+        "1"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/negative-bad-firewall.log",
+      "log_sha256": "5c5dd773b4b3d89f829c056d141acebb888ec441c332a8f8dee815f13d71d2a9",
+      "plan": {
+        "bit": 1,
+        "lemmas": [],
+        "mode": "negative",
+        "name": "negative-bad-firewall",
+        "steps": 4,
+        "target": "fabric",
+        "variant": "bad-firewall"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "fabric",
+        "--variant",
+        "base",
+        "--mode",
+        "safety",
+        "--steps",
+        "8"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\master_req_i": 210,
+        "\\master_rsp_ready_i": 3,
+        "\\mem_req_ready_i": 1,
+        "\\mem_rsp_i": 34,
+        "\\mmio_req_ready_i": 1,
+        "\\mmio_rsp_i": 34,
+        "\\rst_ni": 1
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/fabric/repaired-ownership-arbitration.log",
+      "log_sha256": "2d31736f6ea4628f253a581a9a668c0b4c653be04477b9fc60e82527dc5b96c7",
+      "plan": {
+        "bit": null,
+        "lemmas": [],
+        "mode": "safety",
+        "name": "repaired-ownership-arbitration",
+        "steps": 8,
+        "target": "fabric",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+        "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+        "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "boundary",
+        "--variant",
+        "base",
+        "--mode",
+        "safety",
+        "--steps",
+        "8"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\debug_halt_i": 1,
+        "\\debug_resume_i": 1,
+        "\\debug_step_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/boundary/prove-permission-admission.log",
+      "log_sha256": "de02f86909abea60494e192d915fe30d804189c988d203a334c0a037e5301def",
+      "plan": {
+        "bit": null,
+        "lemmas": [],
+        "mode": "safety",
+        "name": "prove-permission-admission",
+        "steps": 8,
+        "target": "boundary",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu04/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu04/rtl/cpu03_cache.sv": "600f78037f98b1fc07158feda2cc571c51d5ed4c6e0cf8cf159d6ece41301ae6",
+        "cores/cpu04/rtl/cpu03_pipeline.sv": "b5d122be0b888055171635347c0fd682097ca733f66c72e7747e064c5d784831",
+        "cores/cpu04/rtl/cpu03_pkg.sv": "bf7748c6616fb89de72a5e951aecb45db72d8bb56b3ac2fa744c00a259a86e95",
+        "cores/cpu04/rtl/cpu03_system.sv": "c5e29156d2290d079494b56b0ec57f4baa4c4dcbe8e9bb357018ee7a967d65b1",
+        "cores/cpu04/rtl/cpu04_core.sv": "23b2a010bd28501f20ee28fa0f3a7d56a1eb67516d09b7cb0750d4327b79f84b",
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/rtl/rv32c_decode.sv": "f61f49bdb6f7afcd0714fb0c5f453453d942378a4be7640b817b4fbb74df714c",
+        "cores/cpu04/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu04/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu04/rtl/rv32m_iterative.sv": "80bdb18463165ddbfe2286be4bbb2656918c3b2bf01052726ec78d5344387a01",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission-system.sv": "53916605a6476077cb491fa8d989f0b65adfad47c8643727ec6f2918951bf092",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-base.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-observer.sv.inc": "ea6c1579794bc1610b8c55f2653e9b8fd8c3441859de11ae09d546998130740b",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "boundary",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "5",
+        "--bit",
+        "0"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\debug_halt_i": 1,
+        "\\debug_resume_i": 1,
+        "\\debug_step_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/boundary/cover-instruction-admitted.log",
+      "log_sha256": "afdef20d7ecd12b5633d0c7e7b2a9c1c78745ae99fe7e30bf88b6c5564ccc196",
+      "plan": {
+        "bit": 0,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-instruction-admitted",
+        "steps": 5,
+        "target": "boundary",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu04/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu04/rtl/cpu03_cache.sv": "600f78037f98b1fc07158feda2cc571c51d5ed4c6e0cf8cf159d6ece41301ae6",
+        "cores/cpu04/rtl/cpu03_pipeline.sv": "b5d122be0b888055171635347c0fd682097ca733f66c72e7747e064c5d784831",
+        "cores/cpu04/rtl/cpu03_pkg.sv": "bf7748c6616fb89de72a5e951aecb45db72d8bb56b3ac2fa744c00a259a86e95",
+        "cores/cpu04/rtl/cpu03_system.sv": "c5e29156d2290d079494b56b0ec57f4baa4c4dcbe8e9bb357018ee7a967d65b1",
+        "cores/cpu04/rtl/cpu04_core.sv": "23b2a010bd28501f20ee28fa0f3a7d56a1eb67516d09b7cb0750d4327b79f84b",
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/rtl/rv32c_decode.sv": "f61f49bdb6f7afcd0714fb0c5f453453d942378a4be7640b817b4fbb74df714c",
+        "cores/cpu04/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu04/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu04/rtl/rv32m_iterative.sv": "80bdb18463165ddbfe2286be4bbb2656918c3b2bf01052726ec78d5344387a01",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission-system.sv": "53916605a6476077cb491fa8d989f0b65adfad47c8643727ec6f2918951bf092",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-base.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-observer.sv.inc": "ea6c1579794bc1610b8c55f2653e9b8fd8c3441859de11ae09d546998130740b",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "boundary",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "3",
+        "--bit",
+        "1"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\debug_halt_i": 1,
+        "\\debug_resume_i": 1,
+        "\\debug_step_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/boundary/cover-data-admitted.log",
+      "log_sha256": "17c2ea828c81df2bb31136ce54178d46e465dec826cce23468b5fd3462f73a13",
+      "plan": {
+        "bit": 1,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-data-admitted",
+        "steps": 3,
+        "target": "boundary",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu04/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu04/rtl/cpu03_cache.sv": "600f78037f98b1fc07158feda2cc571c51d5ed4c6e0cf8cf159d6ece41301ae6",
+        "cores/cpu04/rtl/cpu03_pipeline.sv": "b5d122be0b888055171635347c0fd682097ca733f66c72e7747e064c5d784831",
+        "cores/cpu04/rtl/cpu03_pkg.sv": "bf7748c6616fb89de72a5e951aecb45db72d8bb56b3ac2fa744c00a259a86e95",
+        "cores/cpu04/rtl/cpu03_system.sv": "c5e29156d2290d079494b56b0ec57f4baa4c4dcbe8e9bb357018ee7a967d65b1",
+        "cores/cpu04/rtl/cpu04_core.sv": "23b2a010bd28501f20ee28fa0f3a7d56a1eb67516d09b7cb0750d4327b79f84b",
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/rtl/rv32c_decode.sv": "f61f49bdb6f7afcd0714fb0c5f453453d942378a4be7640b817b4fbb74df714c",
+        "cores/cpu04/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu04/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu04/rtl/rv32m_iterative.sv": "80bdb18463165ddbfe2286be4bbb2656918c3b2bf01052726ec78d5344387a01",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission-system.sv": "53916605a6476077cb491fa8d989f0b65adfad47c8643727ec6f2918951bf092",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-base.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-observer.sv.inc": "ea6c1579794bc1610b8c55f2653e9b8fd8c3441859de11ae09d546998130740b",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "boundary",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "5",
+        "--bit",
+        "2"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\debug_halt_i": 1,
+        "\\debug_resume_i": 1,
+        "\\debug_step_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/boundary/cover-instruction-denied.log",
+      "log_sha256": "3d741f0c67b8f34188a5f237a42b4e09637165581eabda52ac8912c22178ddae",
+      "plan": {
+        "bit": 2,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-instruction-denied",
+        "steps": 5,
+        "target": "boundary",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu04/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu04/rtl/cpu03_cache.sv": "600f78037f98b1fc07158feda2cc571c51d5ed4c6e0cf8cf159d6ece41301ae6",
+        "cores/cpu04/rtl/cpu03_pipeline.sv": "b5d122be0b888055171635347c0fd682097ca733f66c72e7747e064c5d784831",
+        "cores/cpu04/rtl/cpu03_pkg.sv": "bf7748c6616fb89de72a5e951aecb45db72d8bb56b3ac2fa744c00a259a86e95",
+        "cores/cpu04/rtl/cpu03_system.sv": "c5e29156d2290d079494b56b0ec57f4baa4c4dcbe8e9bb357018ee7a967d65b1",
+        "cores/cpu04/rtl/cpu04_core.sv": "23b2a010bd28501f20ee28fa0f3a7d56a1eb67516d09b7cb0750d4327b79f84b",
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/rtl/rv32c_decode.sv": "f61f49bdb6f7afcd0714fb0c5f453453d942378a4be7640b817b4fbb74df714c",
+        "cores/cpu04/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu04/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu04/rtl/rv32m_iterative.sv": "80bdb18463165ddbfe2286be4bbb2656918c3b2bf01052726ec78d5344387a01",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission-system.sv": "53916605a6476077cb491fa8d989f0b65adfad47c8643727ec6f2918951bf092",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-base.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-observer.sv.inc": "ea6c1579794bc1610b8c55f2653e9b8fd8c3441859de11ae09d546998130740b",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "boundary",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "3",
+        "--bit",
+        "3"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\debug_halt_i": 1,
+        "\\debug_resume_i": 1,
+        "\\debug_step_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/boundary/cover-data-denied.log",
+      "log_sha256": "784ecf97962919915db2d81def5e5be4cb00152c82dd1c27100a796aaaeb80fa",
+      "plan": {
+        "bit": 3,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-data-denied",
+        "steps": 3,
+        "target": "boundary",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu04/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu04/rtl/cpu03_cache.sv": "600f78037f98b1fc07158feda2cc571c51d5ed4c6e0cf8cf159d6ece41301ae6",
+        "cores/cpu04/rtl/cpu03_pipeline.sv": "b5d122be0b888055171635347c0fd682097ca733f66c72e7747e064c5d784831",
+        "cores/cpu04/rtl/cpu03_pkg.sv": "bf7748c6616fb89de72a5e951aecb45db72d8bb56b3ac2fa744c00a259a86e95",
+        "cores/cpu04/rtl/cpu03_system.sv": "c5e29156d2290d079494b56b0ec57f4baa4c4dcbe8e9bb357018ee7a967d65b1",
+        "cores/cpu04/rtl/cpu04_core.sv": "23b2a010bd28501f20ee28fa0f3a7d56a1eb67516d09b7cb0750d4327b79f84b",
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/rtl/rv32c_decode.sv": "f61f49bdb6f7afcd0714fb0c5f453453d942378a4be7640b817b4fbb74df714c",
+        "cores/cpu04/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu04/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu04/rtl/rv32m_iterative.sv": "80bdb18463165ddbfe2286be4bbb2656918c3b2bf01052726ec78d5344387a01",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission-system.sv": "53916605a6476077cb491fa8d989f0b65adfad47c8643727ec6f2918951bf092",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-base.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-observer.sv.inc": "ea6c1579794bc1610b8c55f2653e9b8fd8c3441859de11ae09d546998130740b",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "boundary",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "8",
+        "--bit",
+        "4"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\debug_halt_i": 1,
+        "\\debug_resume_i": 1,
+        "\\debug_step_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/boundary/cover-instruction-line-refill.log",
+      "log_sha256": "91e8148989a77a701901dfbc6eb1dc1041c698aaa3d104f8d626a460c45e7173",
+      "plan": {
+        "bit": 4,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-instruction-line-refill",
+        "steps": 8,
+        "target": "boundary",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu04/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu04/rtl/cpu03_cache.sv": "600f78037f98b1fc07158feda2cc571c51d5ed4c6e0cf8cf159d6ece41301ae6",
+        "cores/cpu04/rtl/cpu03_pipeline.sv": "b5d122be0b888055171635347c0fd682097ca733f66c72e7747e064c5d784831",
+        "cores/cpu04/rtl/cpu03_pkg.sv": "bf7748c6616fb89de72a5e951aecb45db72d8bb56b3ac2fa744c00a259a86e95",
+        "cores/cpu04/rtl/cpu03_system.sv": "c5e29156d2290d079494b56b0ec57f4baa4c4dcbe8e9bb357018ee7a967d65b1",
+        "cores/cpu04/rtl/cpu04_core.sv": "23b2a010bd28501f20ee28fa0f3a7d56a1eb67516d09b7cb0750d4327b79f84b",
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/rtl/rv32c_decode.sv": "f61f49bdb6f7afcd0714fb0c5f453453d942378a4be7640b817b4fbb74df714c",
+        "cores/cpu04/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu04/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu04/rtl/rv32m_iterative.sv": "80bdb18463165ddbfe2286be4bbb2656918c3b2bf01052726ec78d5344387a01",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission-system.sv": "53916605a6476077cb491fa8d989f0b65adfad47c8643727ec6f2918951bf092",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-base.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-observer.sv.inc": "ea6c1579794bc1610b8c55f2653e9b8fd8c3441859de11ae09d546998130740b",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "boundary",
+        "--variant",
+        "base",
+        "--mode",
+        "cover",
+        "--steps",
+        "6",
+        "--bit",
+        "5"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\debug_halt_i": 1,
+        "\\debug_resume_i": 1,
+        "\\debug_step_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/boundary/cover-data-line-refill.log",
+      "log_sha256": "9149e77f0a70d4b7840d3f1108efa670510fe461a80643bd20dc9a11e0c2e8a9",
+      "plan": {
+        "bit": 5,
+        "lemmas": [],
+        "mode": "cover",
+        "name": "cover-data-line-refill",
+        "steps": 6,
+        "target": "boundary",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu04/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu04/rtl/cpu03_cache.sv": "600f78037f98b1fc07158feda2cc571c51d5ed4c6e0cf8cf159d6ece41301ae6",
+        "cores/cpu04/rtl/cpu03_pipeline.sv": "b5d122be0b888055171635347c0fd682097ca733f66c72e7747e064c5d784831",
+        "cores/cpu04/rtl/cpu03_pkg.sv": "bf7748c6616fb89de72a5e951aecb45db72d8bb56b3ac2fa744c00a259a86e95",
+        "cores/cpu04/rtl/cpu03_system.sv": "c5e29156d2290d079494b56b0ec57f4baa4c4dcbe8e9bb357018ee7a967d65b1",
+        "cores/cpu04/rtl/cpu04_core.sv": "23b2a010bd28501f20ee28fa0f3a7d56a1eb67516d09b7cb0750d4327b79f84b",
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/rtl/rv32c_decode.sv": "f61f49bdb6f7afcd0714fb0c5f453453d942378a4be7640b817b4fbb74df714c",
+        "cores/cpu04/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu04/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu04/rtl/rv32m_iterative.sv": "80bdb18463165ddbfe2286be4bbb2656918c3b2bf01052726ec78d5344387a01",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission-system.sv": "53916605a6476077cb491fa8d989f0b65adfad47c8643727ec6f2918951bf092",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-base.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-observer.sv.inc": "ea6c1579794bc1610b8c55f2653e9b8fd8c3441859de11ae09d546998130740b",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "boundary",
+        "--variant",
+        "bad-admission",
+        "--mode",
+        "negative",
+        "--steps",
+        "4",
+        "--bit",
+        "0"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\debug_halt_i": 1,
+        "\\debug_resume_i": 1,
+        "\\debug_step_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/boundary/negative-bad-admission.log",
+      "log_sha256": "84c6d8e8d458f0371364e5d80da1c75da621f46eed83622138b5fdca7edfec60",
+      "plan": {
+        "bit": 0,
+        "lemmas": [],
+        "mode": "negative",
+        "name": "negative-bad-admission",
+        "steps": 4,
+        "target": "boundary",
+        "variant": "bad-admission"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu04/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu04/rtl/cpu03_cache.sv": "600f78037f98b1fc07158feda2cc571c51d5ed4c6e0cf8cf159d6ece41301ae6",
+        "cores/cpu04/rtl/cpu03_pipeline.sv": "b5d122be0b888055171635347c0fd682097ca733f66c72e7747e064c5d784831",
+        "cores/cpu04/rtl/cpu03_pkg.sv": "bf7748c6616fb89de72a5e951aecb45db72d8bb56b3ac2fa744c00a259a86e95",
+        "cores/cpu04/rtl/cpu03_system.sv": "c5e29156d2290d079494b56b0ec57f4baa4c4dcbe8e9bb357018ee7a967d65b1",
+        "cores/cpu04/rtl/cpu04_core.sv": "23b2a010bd28501f20ee28fa0f3a7d56a1eb67516d09b7cb0750d4327b79f84b",
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/rtl/rv32c_decode.sv": "f61f49bdb6f7afcd0714fb0c5f453453d942378a4be7640b817b4fbb74df714c",
+        "cores/cpu04/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu04/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu04/rtl/rv32m_iterative.sv": "80bdb18463165ddbfe2286be4bbb2656918c3b2bf01052726ec78d5344387a01",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission-system.sv": "53916605a6476077cb491fa8d989f0b65adfad47c8643727ec6f2918951bf092",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-base.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-observer.sv.inc": "ea6c1579794bc1610b8c55f2653e9b8fd8c3441859de11ae09d546998130740b",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/cpu01-04-backlog5-formal.py",
+        "worker",
+        "--target",
+        "boundary",
+        "--variant",
+        "base",
+        "--mode",
+        "safety",
+        "--steps",
+        "8"
+      ],
+      "cwd": "/workspace/scratch/c502e46d8cb3/cpu",
+      "environment": {
+        "PYTHONPATH": "/workspace/scratch/c502e46d8cb3/formal-tools"
+      },
+      "exit_code": 0,
+      "input_ports": {
+        "\\clk_i": 1,
+        "\\debug_halt_i": 1,
+        "\\debug_resume_i": 1,
+        "\\debug_step_i": 1,
+        "\\dmem_req_ready_i": 1,
+        "\\dmem_rsp_error_i": 1,
+        "\\dmem_rsp_rdata_i": 32,
+        "\\dmem_rsp_valid_i": 1,
+        "\\imem_req_ready_i": 1,
+        "\\imem_rsp_error_i": 1,
+        "\\imem_rsp_rdata_i": 32,
+        "\\imem_rsp_valid_i": 1,
+        "\\irq_external_i": 1,
+        "\\irq_software_i": 1,
+        "\\irq_timer_i": 1,
+        "\\rst_ni": 1,
+        "\\time_i": 64
+      },
+      "log": "cores/cpu04/verification/backlog5/formal/boundary/repaired-permission-admission.log",
+      "log_sha256": "de02f86909abea60494e192d915fe30d804189c988d203a334c0a037e5301def",
+      "plan": {
+        "bit": null,
+        "lemmas": [],
+        "mode": "safety",
+        "name": "repaired-permission-admission",
+        "steps": 8,
+        "target": "boundary",
+        "variant": "base"
+      },
+      "source_hashes": {
+        "cores/cpu04/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+        "cores/cpu04/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+        "cores/cpu04/rtl/cpu03_cache.sv": "600f78037f98b1fc07158feda2cc571c51d5ed4c6e0cf8cf159d6ece41301ae6",
+        "cores/cpu04/rtl/cpu03_pipeline.sv": "b5d122be0b888055171635347c0fd682097ca733f66c72e7747e064c5d784831",
+        "cores/cpu04/rtl/cpu03_pkg.sv": "bf7748c6616fb89de72a5e951aecb45db72d8bb56b3ac2fa744c00a259a86e95",
+        "cores/cpu04/rtl/cpu03_system.sv": "c5e29156d2290d079494b56b0ec57f4baa4c4dcbe8e9bb357018ee7a967d65b1",
+        "cores/cpu04/rtl/cpu04_core.sv": "23b2a010bd28501f20ee28fa0f3a7d56a1eb67516d09b7cb0750d4327b79f84b",
+        "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+        "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+        "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+        "cores/cpu04/rtl/rv32c_decode.sv": "f61f49bdb6f7afcd0714fb0c5f453453d942378a4be7640b817b4fbb74df714c",
+        "cores/cpu04/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+        "cores/cpu04/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+        "cores/cpu04/rtl/rv32m_iterative.sv": "80bdb18463165ddbfe2286be4bbb2656918c3b2bf01052726ec78d5344387a01",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission-system.sv": "53916605a6476077cb491fa8d989f0b65adfad47c8643727ec6f2918951bf092",
+        "cores/cpu04/verification/backlog5/boundary-bad-admission.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-base.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+        "cores/cpu04/verification/backlog5/boundary-observer.sv.inc": "ea6c1579794bc1610b8c55f2653e9b8fd8c3441859de11ae09d546998130740b",
+        "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Actual-source reduced formal component/control theorems with explicit overapproximations, reset-reachable antecedent witnesses, isolated production RTL counterexamples and repaired-source proofs. Temporal induction is distinguished from finite covers/counterexamples. No physical timing or unrestricted platform/liveness claim.",
+  "source_hashes": {
+    "cores/cpu04/rtl/cpu01_pkg.sv": "e099e6ab32d0e41b77ea2dc166eea0ec0b8a77bbb5c5859fa66011953d34f764",
+    "cores/cpu04/rtl/cpu02_pkg.sv": "9a0004ec099c69aeaf2c759c62b55041d64c61365f6d5b03cf23babbb7ab7d8a",
+    "cores/cpu04/rtl/cpu03_cache.sv": "600f78037f98b1fc07158feda2cc571c51d5ed4c6e0cf8cf159d6ece41301ae6",
+    "cores/cpu04/rtl/cpu03_pipeline.sv": "b5d122be0b888055171635347c0fd682097ca733f66c72e7747e064c5d784831",
+    "cores/cpu04/rtl/cpu03_pkg.sv": "bf7748c6616fb89de72a5e951aecb45db72d8bb56b3ac2fa744c00a259a86e95",
+    "cores/cpu04/rtl/cpu03_system.sv": "c5e29156d2290d079494b56b0ec57f4baa4c4dcbe8e9bb357018ee7a967d65b1",
+    "cores/cpu04/rtl/cpu04_core.sv": "23b2a010bd28501f20ee28fa0f3a7d56a1eb67516d09b7cb0750d4327b79f84b",
+    "cores/cpu04/rtl/cpu04_csr.sv": "82c7ac659899e2df25e3414c0d936e31e074fd0ba05d37762117b25587a3da7c",
+    "cores/cpu04/rtl/cpu04_fabric.sv": "f9f2a09a6db3cb767bec0441403dd73c579e25fe7c4ecd3f0e2350c185782f7f",
+    "cores/cpu04/rtl/cpu04_pkg.sv": "8bae86e63d03e03696281fc726660bf97f1cec49763074f60aa659e1c48cb5e7",
+    "cores/cpu04/rtl/cpu04_pmp.sv": "0cfff20825d513ce13dd9cbcdafea8add4b9d746b29d91c957a82252f4d0455d",
+    "cores/cpu04/rtl/rv32c_decode.sv": "f61f49bdb6f7afcd0714fb0c5f453453d942378a4be7640b817b4fbb74df714c",
+    "cores/cpu04/rtl/rv32i_alu.sv": "dd0d910b8e66f21206edd724f14f70c4c416dd401783bf4504c5cbbec28ca07e",
+    "cores/cpu04/rtl/rv32i_decode.sv": "b08e1115dfd4ff9b32d2a46005900dc4800f67c1baefff1de6f00689b0517616",
+    "cores/cpu04/rtl/rv32m_iterative.sv": "80bdb18463165ddbfe2286be4bbb2656918c3b2bf01052726ec78d5344387a01",
+    "cores/cpu04/verification/backlog5/boundary-bad-admission-system.sv": "53916605a6476077cb491fa8d989f0b65adfad47c8643727ec6f2918951bf092",
+    "cores/cpu04/verification/backlog5/boundary-bad-admission.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+    "cores/cpu04/verification/backlog5/boundary-base.sv": "d417ad2395d7ad29ece331199ee25ac2b9ad33eb442f5b7c5a0151393a3cddbb",
+    "cores/cpu04/verification/backlog5/boundary-observer.sv.inc": "ea6c1579794bc1610b8c55f2653e9b8fd8c3441859de11ae09d546998130740b",
+    "cores/cpu04/verification/backlog5/csr-bad-lock.sv": "cff19f5c3c0bdb7fd80aa30dc06d32e9b8cdd3070cb7040c0910635925c1a5db",
+    "cores/cpu04/verification/backlog5/csr-base.sv": "c9a3ce4c27ff0458e38220eeb86d83377d86aa2b04f7f8044cc1168e4d2ba9d4",
+    "cores/cpu04/verification/backlog5/csr-observer.sv.inc": "d29058166cd7fec1fc2197a14ea29f935f02178bc0b4a0f1afa95fc7a4df2a24",
+    "cores/cpu04/verification/backlog5/fabric-bad-firewall.sv": "a36ae43050eb70d396893836196cf875184300372de614192fe743448f940257",
+    "cores/cpu04/verification/backlog5/fabric-base.sv": "ceb8f80ebb4f2091c5b60949f95ceb3b33aaef4428c8adc2caa003d55f4c39bb",
+    "cores/cpu04/verification/backlog5/fabric-observer.sv.inc": "4eb7ac641c4f92fe128e3e9d4d5aa435244475ceffad43cb403d9d2fc199e597",
+    "cores/cpu04/verification/backlog5/pmp-bad-lock.sv": "6399390a5363aa2d0ea0eb83831b42e3fe1addd88ef5c80b290f0f436cd1e190",
+    "cores/cpu04/verification/backlog5/pmp-base.sv": "3a7a57145c81ad24886409ace3a8993f0ce82cf241b601484393c089402b9cf3",
+    "cores/cpu04/verification/backlog5/pmp-observer.sv.inc": "d0bb5aa336063c9380d15307f22da3296bae04968d05c505bcd6dea9296767fe",
+    "cores/cpu04/verification/backlog5/pmp-package.sv": "f6fa9bd790b2cbd829f7fdf110969c0bd6fce73f18dffab0656c4a370d55a065",
+    "tools/cpu01-04-backlog5-formal.py": "905cc7465ccf1c6dbb5543e971a89bce242b23dc3e853a245f2c672255c64a16"
+  },
+  "status": "pass",
+  "unhit": []
+}

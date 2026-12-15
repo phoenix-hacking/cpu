@@ -1,0 +1,27 @@
+COMMAND [".tools/cpu10-formal/bin/python", ".tools/cpu10-formal/yosys-smtbmc", "-s", "yices", "--unroll", "--logic", "QF_BV", "--presat", "--noprogress", "--timeout", "180", "-t", "28", "--smtc", "cores/cpu10/verification/backlog7/formal/reachability/leaking-recovery-snapshot.smtc", "--dump-vcd", "cores/cpu10/verification/backlog7/formal/reachability/leaking-recovery-snapshot-%.vcd", "build/cpu10/backlog7/formal/leaking-recovery-snapshot.smt2"]
+INPUT {"archive": "cores/cpu10/verification/backlog7/formal/reachability/leaking-recovery-snapshot.smt2.gz", "archive_sha256": "de4cf41bf45807dd039d4fff79fb9d1e35b8b11b1f79bcdf80e20484dccdd6d5", "bytes": 5037618, "path": "build/cpu10/backlog7/formal/leaking-recovery-snapshot.smt2", "sha256": "cb32cd8896987bfafbf68655a11c05d81aad96907c01ae37afd1e58a8fa95030"}
+##   0:00:00  Solver: yices
+##   0:00:00  Checking assumptions in step 0..
+##   0:00:00  Checking assertions in step 0..
+##   0:00:01  Checking assumptions in step 1..
+##   0:00:01  Checking assertions in step 1..
+##   0:00:02  Checking assumptions in step 2..
+##   0:00:02  Checking assertions in step 2..
+##   0:00:04  Checking assumptions in step 3..
+##   0:00:04  Checking assertions in step 3..
+##   0:00:07  Checking assumptions in step 4..
+##   0:00:08  Checking assertions in step 4..
+##   0:00:13  Checking assumptions in step 5..
+##   0:00:16  Checking assertions in step 5..
+##   0:00:22  Checking assumptions in step 6..
+##   0:00:25  Checking assertions in step 6..
+##   0:00:32  Checking assumptions in step 7..
+##   0:00:34  Checking assertions in step 7..
+##   0:00:41  Checking assumptions in step 8..
+##   0:00:44  Checking assertions in step 8..
+##   0:01:00  Checking assumptions in step 9..
+##   0:01:07  Checking assertions in step 9..
+##   0:01:18  BMC failed!
+##   0:01:18  Assert failed in cpu10_backlog7_reach: cores/cpu10/verification/backlog7/formal/reach.sv:130.17-130.35 ($8670)
+##   0:01:18  Writing trace to VCD file: cores/cpu10/verification/backlog7/formal/reachability/leaking-recovery-snapshot-%.vcd
+##   0:01:20  Status: FAILED

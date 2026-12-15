@@ -1,0 +1,15 @@
+COMMAND [".tools/cpu10-formal/bin/python", ".tools/cpu10-formal/yosys-smtbmc", "-s", "yices", "--unroll", "--logic", "QF_BV", "--presat", "--noprogress", "--timeout", "180", "-t", "28", "--smtc", "cores/cpu10/verification/backlog7/formal/reachability/premature-old-value-free.smtc", "--dump-vcd", "cores/cpu10/verification/backlog7/formal/reachability/premature-old-value-free-%.vcd", "build/cpu10/backlog7/formal/premature-old-value-free.smt2"]
+INPUT {"archive": "cores/cpu10/verification/backlog7/formal/reachability/premature-old-value-free.smt2.gz", "archive_sha256": "4dd94c4c4f99483efebdf741b1d6df1013030c24830b10f6957530ced6f037c8", "bytes": 5122191, "path": "build/cpu10/backlog7/formal/premature-old-value-free.smt2", "sha256": "574374643e4575abe66c05f348d73fe782afc1cc78cfe4a0fd71a92fc80c06a9"}
+##   0:00:00  Solver: yices
+##   0:00:00  Checking assumptions in step 0..
+##   0:00:00  Checking assertions in step 0..
+##   0:00:01  Checking assumptions in step 1..
+##   0:00:01  Checking assertions in step 1..
+##   0:00:02  Checking assumptions in step 2..
+##   0:00:02  Checking assertions in step 2..
+##   0:00:04  Checking assumptions in step 3..
+##   0:00:04  Checking assertions in step 3..
+##   0:00:06  BMC failed!
+##   0:00:06  Assert failed in cpu10_backlog7_reach: cores/cpu10/verification/backlog7/formal/reach.sv:130.17-130.35 ($8694)
+##   0:00:06  Writing trace to VCD file: cores/cpu10/verification/backlog7/formal/reachability/premature-old-value-free-%.vcd
+##   0:00:07  Status: FAILED

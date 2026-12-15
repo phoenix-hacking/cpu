@@ -392,20 +392,20 @@ def trace_rows(path, text=None):
     """Read real source observations without inventing unlogged event phases."""
     top = 'cpu10_backlog7_reach'
     widths = {'rst': 1, 'sent': 4, 'retired': 4, 'dut.count_q': 32,
+              'dut.queue_q<0>': 1195, 'dut.queue_q<1>': 1195,
               'dut.token_q': 64, 'dut.order_q': 64, 'dut.integer_free_q': 34,
               'dut.fp_free_q': 34, 'dut.integer_busy_q': 34, 'dut.fp_busy_q': 34}
     for namespace in ('integer', 'fp'):
         for name in range(4):
-            widths[f'dut.{namespace}_map_q<{name}>'] = 8
             widths[f'dut.{namespace}_commit_q<{name}>'] = 8
         for physical in range(34):
             widths[f'dut.{namespace}_data_q<{physical}>'] = 64
             widths[f'dut.{namespace}_owner_q<{physical}>'] = 64
-    scopes, ids, values, rows = [], {}, {}, []
+    scopes, ids, values, rows, fresh = [], {}, {}, [], set()
     timestamp = None
 
     def sample():
-        if timestamp is not None and timestamp % 10 == 0 and set(values) == set(widths):
+        if timestamp is not None and timestamp % 10 == 0 and fresh == set(widths):
             rows.append({'step': timestamp // 10, **values})
 
     text = Path(path).read_text() if text is None else text
@@ -427,6 +427,7 @@ def trace_rows(path, text=None):
                 ids[fields[3]] = name
         elif fields[0].startswith('#'):
             sample()
+            fresh.clear()
             timestamp = int(fields[0][1:])
         elif len(fields) == 2 and fields[0].startswith('b') and fields[1] in ids:
             bits = fields[0][1:]
@@ -436,11 +437,13 @@ def trace_rows(path, text=None):
             if len(bits) > widths[name]:
                 raise ValueError('Oversized formal teaching observation')
             values[name] = int(bits, 2)
+            fresh.add(name)
         elif fields[0][0] in '01' and fields[0][1:] in ids:
             name = ids[fields[0][1:]]
             if widths[name] != 1:
                 raise ValueError('Non-scalar formal teaching observation')
             values[name] = int(fields[0][0])
+            fresh.add(name)
     sample()
     if set(ids.values()) != set(widths) or len(rows) < 3:
         raise ValueError('Missing actual formal teaching observations')
@@ -450,18 +453,65 @@ def trace_rows(path, text=None):
         raise ValueError('Teaching witness is not one continuous cold-reset execution')
     if [rows[1][key] for key in ('sent', 'retired', 'dut.count_q', 'dut.token_q', 'dut.order_q')] != [0, 0, 0, 1, 0]:
         raise ValueError('Teaching reset did not establish the real empty state')
+    # The frontend removes unused speculative-map state in this reachability
+    # model. Derive the teaching name from observed committed maps and live ROB
+    # destinations, and label that derivation instead of inventing a VCD signal.
+    layout = module('cpu10_teaching_layout', 'tools/cpu10-backlog7-formal-progress.py').layouts()
+    fields = layout['types']['entry_t']['fields']
+
+    def field(value, name):
+        item = fields[name]
+        return (value >> item['lo']) & ((1 << item['width']) - 1)
+
+    for row in rows[1:]:
+        owners = []
+        for slot in range(2):
+            value = row[f'dut.queue_q<{slot}>']
+            if not field(value, 'valid'):
+                continue
+            owner = {name: field(value, name) for name in
+                     ('token', 'issued', 'done', 'destination_valid', 'destination_physical',
+                      'uop.destination_fp', 'uop.destination')}
+            if owner['token'] == 0 or (owner['destination_valid'] and owner['destination_physical'] >= 34):
+                raise ValueError('Invalid observed live teaching owner')
+            owner['sources'] = []
+            for source in range(3):
+                if not (field(value, 'uop.source_used') >> source) & 1:
+                    continue
+                physical = (field(value, 'source_physical') >> (8 * source)) & 255
+                if physical >= 34:
+                    raise ValueError('Observed teaching source physical name out of bounds')
+                owner['sources'].append({
+                    'operand': source,
+                    'namespace': 'fp' if (field(value, 'uop.source_fp') >> source) & 1 else 'integer',
+                    'architectural_name': (field(value, 'uop.source_reg') >> (5 * source)) & 31,
+                    'physical': physical,
+                    'captured_token': (field(value, 'source_token') >> (64 * source)) & ((1 << 64) - 1),
+                })
+            owners.append(owner)
+        if len(owners) != row['dut.count_q'] or len({item['token'] for item in owners}) != len(owners):
+            raise ValueError('Actual teaching live-owner inventory changed')
+        row['observed_live_owners'] = sorted(owners, key=lambda item: item['token'])
+        for namespace in ('integer', 'fp'):
+            for name in range(4):
+                writers = [owner for owner in owners if owner['destination_valid']
+                           and owner['uop.destination_fp'] == (namespace == 'fp')
+                           and owner['uop.destination'] == name]
+                row[f'replay.{namespace}_map<{name}>'] = (
+                    max(writers, key=lambda item: item['token'])['destination_physical'] if writers
+                    else row[f'dut.{namespace}_commit_q<{name}>'])
     for namespace in ('integer', 'fp'):
         reset = rows[1]
         if reset[f'dut.{namespace}_free_q'] != (3 << 32) or reset[f'dut.{namespace}_busy_q'] != 0:
             raise ValueError('Teaching reset free/busy state is not the defined two-spare PRF')
         for name in range(4):
-            if reset[f'dut.{namespace}_map_q<{name}>'] != name or reset[f'dut.{namespace}_commit_q<{name}>'] != name:
+            if reset[f'replay.{namespace}_map<{name}>'] != name or reset[f'dut.{namespace}_commit_q<{name}>'] != name:
                 raise ValueError('Teaching reset architectural maps are not identity maps')
         if any(reset[f'dut.{namespace}_{field}_q<{physical}>'] != 0
                for field in ('data', 'owner') for physical in range(34)):
             raise ValueError('Teaching reset left stale physical values/owners')
     for row in rows[1:]:
-        if (row['dut.integer_map_q<0>'] or row['dut.integer_commit_q<0>']
+        if (row['replay.integer_map<0>'] or row['dut.integer_commit_q<0>']
                 or row['dut.integer_data_q<0>'] or row['dut.integer_owner_q<0>']
                 or row['dut.integer_busy_q'] & 1 or row['dut.integer_free_q'] & 1):
             raise ValueError('Reserved integer zero is not preserved in the actual trace')
@@ -480,7 +530,7 @@ def teaching_trace(formal_result):
     """
     candidates = []
     runs = formal_result.get('runs', [])
-    for run in sorted(runs, key=lambda value: value['name']):
+    for run in sorted(runs, key=lambda value: (value['name'] != 'cover-08-source-after-producer-retirement', value['name'])):
         if run.get('kind') != 'cover':
             continue
         witnesses = run.get('witness_hashes', {})
@@ -496,7 +546,7 @@ def teaching_trace(formal_result):
                 timeline = []
                 divergence, commit_changes = [], []
                 for row in observed[1:]:
-                    spec = row[f'dut.{namespace}_map_q<{architectural}>']
+                    spec = row[f'replay.{namespace}_map<{architectural}>']
                     committed = row[f'dut.{namespace}_commit_q<{architectural}>']
                     free = row[f'dut.{namespace}_free_q']
                     busy = row[f'dut.{namespace}_busy_q']
@@ -513,7 +563,19 @@ def teaching_trace(formal_result):
                         'speculative_value': None if busy & (1 << spec) else row[f'dut.{namespace}_data_q<{spec}>'],
                         'committed_value': row[f'dut.{namespace}_data_q<{committed}>'],
                         'free_physical': [physical for physical in range(34) if free & (1 << physical)],
+                        'observed_live_owners': row['observed_live_owners'],
                     }
+                    live_tokens = {owner['token'] for owner in row['observed_live_owners']}
+                    retained = []
+                    for owner in row['observed_live_owners']:
+                        for source in owner['sources']:
+                            if (source['namespace'] == namespace and source['architectural_name'] == architectural
+                                    and source['captured_token'] != 0 and source['captured_token'] not in live_tokens):
+                                physical = source['physical']
+                                if free & (1 << physical) or row[f'dut.{namespace}_owner_q<{physical}>'] != source['captured_token']:
+                                    raise ValueError('Teaching consumer lost its retired producer generation')
+                                retained.append({'consumer_token': owner['token'], **source})
+                    item['retired_producer_sources'] = retained
                     if spec != committed:
                         divergence.append(row['step'])
                     if timeline and timeline[-1]['committed_physical'] != committed:
@@ -521,12 +583,16 @@ def teaching_trace(formal_result):
                     timeline.append(item)
                 if not divergence or not commit_changes:
                     continue
+                retention_steps = [row['step'] for row in timeline if row['retired_producer_sources']]
+                if run['name'] == 'cover-08-source-after-producer-retirement' and not retention_steps:
+                    continue
                 candidates.append({
                     'cover': run['name'], 'vcd': name, 'vcd_sha256': digest,
                     'geometry': {'rob_entries': 2, 'integer_registers': 34, 'fp_registers': 34},
                     'namespace': namespace, 'architectural_name': architectural,
                     'formal_steps': len(observed), 'map_divergence_steps': divergence,
                     'committed_map_change_steps': commit_changes, 'timeline': timeline,
+                    'retired_producer_source_steps': retention_steps,
                 })
     if not candidates:
         raise ValueError('No accepted formal trace exhibits protected speculative/committed versions and commitment')
@@ -534,6 +600,8 @@ def teaching_trace(formal_result):
     return {
         'schema_version': 1, 'cpu': 10, 'kind': 'accepted-reset-reachable-formal-teaching-trace',
         'scope': 'Actual reduced-backend observations with opaque FU values; formal steps are not full-core ISA cycles. '
+                 'The speculative name is derived from observed committed maps and youngest live ROB destinations; '
+                 'the optimized-away speculative-map flop is not claimed as an observed signal. '
                  'The older committed location stays protected during speculative-map divergence. '
                  'The complete formal validator, not this illustrative extraction, establishes safety/progress.',
         **selected,
@@ -548,11 +616,17 @@ def trace_markdown(trace):
         'It retains two ROB entries and 34 locations per namespace. The complete source VCD and digest '
         'are recorded in `formal-teaching-trace.json`. Values come from the actual reduced backend and '
         'its opaque FU response contract; they are not claimed RISC-V instruction results.', '',
+        'The committed locations, physical values, free/busy masks and live ROB entries are observed '
+        'directly in the VCD. The speculative location is derived by replaying the recorded live '
+        'destinations over the committed map, taking the youngest owner for this name. The '
+        'reachability model optimizes away the unused speculative-map flop; no value for that '
+        'unrecorded signal is invented. Packed entry fields are derived from the unchanged '
+        'production type declarations.', '',
         'Reset step 0 precedes the table. Step 1 must be the empty reset state with initial identity '
         'maps, token 1 and retirement order 0. Every shown state preserves permanently reserved '
         'integer zero. The selected architectural name must exhibit both distinct speculative/committed '
         'locations and an actual committed-map change. Neither mapped location may be free.', '',
-        '| Formal step | Occupancy | Sent / retired | Speculative location | Ready speculative value | Committed location | Committed value | Free locations |',
+        '| Formal step | Occupancy | Sent / retired | Replayed speculative location | Ready speculative value | Committed location | Committed value | Free locations |',
         '| ---: | ---: | ---: | ---: | --- | ---: | --- | --- |',
     ]
     for row in trace['timeline']:
@@ -574,6 +648,17 @@ def trace_markdown(trace):
         'These are formal transition steps. No unrecorded dispatch, completion or broadcast timestamp '
         'is inferred from the table, and this witness does not replace inherited ISA/memory execution.', '',
     ]
+    if trace['retired_producer_source_steps']:
+        examples = [row for row in trace['timeline'] if row['retired_producer_sources']]
+        item = examples[0]['retired_producer_sources'][0]
+        lines += [
+            f"At formal step {examples[0]['step']}, live consumer token {item['consumer_token']} still "
+            f"captures producer token {item['captured_token']} in physical location p{item['physical']}, "
+            'although that producer is no longer in the live ROB. The recorded owner and free mask '
+            'confirm that this physical generation remains protected. The same observation is present '
+            'at steps ' + ', '.join(map(str, trace['retired_producer_source_steps'])) + '. This is the '
+            'specific old-source lifetime case demonstrated by this accepted cover.', '',
+        ]
     return '\n'.join(lines)
 
 

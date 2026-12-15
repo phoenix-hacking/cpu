@@ -1,0 +1,309 @@
+{
+  "architectural_name": 1,
+  "committed_map_change_steps": [
+    6
+  ],
+  "cover": "cover-08-source-after-producer-retirement",
+  "cpu": 10,
+  "formal_steps": 8,
+  "geometry": {
+    "fp_registers": 34,
+    "integer_registers": 34,
+    "rob_entries": 2
+  },
+  "kind": "accepted-reset-reachable-formal-teaching-trace",
+  "map_divergence_steps": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "namespace": "integer",
+  "retired_producer_source_steps": [
+    6,
+    7
+  ],
+  "schema_version": 1,
+  "scope": "Actual reduced-backend observations with opaque FU values; formal steps are not full-core ISA cycles. The speculative name is derived from observed committed maps and youngest live ROB destinations; the optimized-away speculative-map flop is not claimed as an observed signal. The older committed location stays protected during speculative-map divergence. The complete formal validator, not this illustrative extraction, establishes safety/progress.",
+  "timeline": [
+    {
+      "committed_owner": 0,
+      "committed_physical": 1,
+      "committed_value": 0,
+      "free_physical": [
+        32,
+        33
+      ],
+      "observed_live_owners": [],
+      "occupancy": 0,
+      "retired": 0,
+      "retired_producer_sources": [],
+      "sent": 0,
+      "speculative_busy": false,
+      "speculative_owner": 0,
+      "speculative_physical": 1,
+      "speculative_value": 0,
+      "step": 1
+    },
+    {
+      "committed_owner": 0,
+      "committed_physical": 1,
+      "committed_value": 0,
+      "free_physical": [
+        33
+      ],
+      "observed_live_owners": [
+        {
+          "destination_physical": 32,
+          "destination_valid": 1,
+          "done": 0,
+          "issued": 0,
+          "sources": [],
+          "token": 1,
+          "uop.destination": 1,
+          "uop.destination_fp": 0
+        }
+      ],
+      "occupancy": 1,
+      "retired": 0,
+      "retired_producer_sources": [],
+      "sent": 1,
+      "speculative_busy": true,
+      "speculative_owner": 1,
+      "speculative_physical": 32,
+      "speculative_value": null,
+      "step": 2
+    },
+    {
+      "committed_owner": 0,
+      "committed_physical": 1,
+      "committed_value": 0,
+      "free_physical": [
+        33
+      ],
+      "observed_live_owners": [
+        {
+          "destination_physical": 32,
+          "destination_valid": 1,
+          "done": 0,
+          "issued": 0,
+          "sources": [],
+          "token": 1,
+          "uop.destination": 1,
+          "uop.destination_fp": 0
+        }
+      ],
+      "occupancy": 1,
+      "retired": 0,
+      "retired_producer_sources": [],
+      "sent": 1,
+      "speculative_busy": true,
+      "speculative_owner": 1,
+      "speculative_physical": 32,
+      "speculative_value": null,
+      "step": 3
+    },
+    {
+      "committed_owner": 0,
+      "committed_physical": 1,
+      "committed_value": 0,
+      "free_physical": [],
+      "observed_live_owners": [
+        {
+          "destination_physical": 32,
+          "destination_valid": 1,
+          "done": 0,
+          "issued": 1,
+          "sources": [],
+          "token": 1,
+          "uop.destination": 1,
+          "uop.destination_fp": 0
+        },
+        {
+          "destination_physical": 33,
+          "destination_valid": 1,
+          "done": 0,
+          "issued": 0,
+          "sources": [
+            {
+              "architectural_name": 1,
+              "captured_token": 1,
+              "namespace": "integer",
+              "operand": 0,
+              "physical": 32
+            }
+          ],
+          "token": 2,
+          "uop.destination": 2,
+          "uop.destination_fp": 0
+        }
+      ],
+      "occupancy": 2,
+      "retired": 0,
+      "retired_producer_sources": [],
+      "sent": 2,
+      "speculative_busy": true,
+      "speculative_owner": 1,
+      "speculative_physical": 32,
+      "speculative_value": null,
+      "step": 4
+    },
+    {
+      "committed_owner": 0,
+      "committed_physical": 1,
+      "committed_value": 0,
+      "free_physical": [],
+      "observed_live_owners": [
+        {
+          "destination_physical": 32,
+          "destination_valid": 1,
+          "done": 1,
+          "issued": 1,
+          "sources": [],
+          "token": 1,
+          "uop.destination": 1,
+          "uop.destination_fp": 0
+        },
+        {
+          "destination_physical": 33,
+          "destination_valid": 1,
+          "done": 0,
+          "issued": 0,
+          "sources": [
+            {
+              "architectural_name": 1,
+              "captured_token": 1,
+              "namespace": "integer",
+              "operand": 0,
+              "physical": 32
+            }
+          ],
+          "token": 2,
+          "uop.destination": 2,
+          "uop.destination_fp": 0
+        }
+      ],
+      "occupancy": 2,
+      "retired": 0,
+      "retired_producer_sources": [],
+      "sent": 2,
+      "speculative_busy": false,
+      "speculative_owner": 1,
+      "speculative_physical": 32,
+      "speculative_value": 164,
+      "step": 5
+    },
+    {
+      "committed_owner": 1,
+      "committed_physical": 32,
+      "committed_value": 164,
+      "free_physical": [],
+      "observed_live_owners": [
+        {
+          "destination_physical": 33,
+          "destination_valid": 1,
+          "done": 0,
+          "issued": 1,
+          "sources": [
+            {
+              "architectural_name": 1,
+              "captured_token": 1,
+              "namespace": "integer",
+              "operand": 0,
+              "physical": 32
+            }
+          ],
+          "token": 2,
+          "uop.destination": 2,
+          "uop.destination_fp": 0
+        },
+        {
+          "destination_physical": 1,
+          "destination_valid": 1,
+          "done": 0,
+          "issued": 0,
+          "sources": [],
+          "token": 3,
+          "uop.destination": 1,
+          "uop.destination_fp": 0
+        }
+      ],
+      "occupancy": 2,
+      "retired": 1,
+      "retired_producer_sources": [
+        {
+          "architectural_name": 1,
+          "captured_token": 1,
+          "consumer_token": 2,
+          "namespace": "integer",
+          "operand": 0,
+          "physical": 32
+        }
+      ],
+      "sent": 3,
+      "speculative_busy": true,
+      "speculative_owner": 3,
+      "speculative_physical": 1,
+      "speculative_value": null,
+      "step": 6
+    },
+    {
+      "committed_owner": 1,
+      "committed_physical": 32,
+      "committed_value": 164,
+      "free_physical": [],
+      "observed_live_owners": [
+        {
+          "destination_physical": 33,
+          "destination_valid": 1,
+          "done": 0,
+          "issued": 1,
+          "sources": [
+            {
+              "architectural_name": 1,
+              "captured_token": 1,
+              "namespace": "integer",
+              "operand": 0,
+              "physical": 32
+            }
+          ],
+          "token": 2,
+          "uop.destination": 2,
+          "uop.destination_fp": 0
+        },
+        {
+          "destination_physical": 1,
+          "destination_valid": 1,
+          "done": 0,
+          "issued": 0,
+          "sources": [],
+          "token": 3,
+          "uop.destination": 1,
+          "uop.destination_fp": 0
+        }
+      ],
+      "occupancy": 2,
+      "retired": 1,
+      "retired_producer_sources": [
+        {
+          "architectural_name": 1,
+          "captured_token": 1,
+          "consumer_token": 2,
+          "namespace": "integer",
+          "operand": 0,
+          "physical": 32
+        }
+      ],
+      "sent": 3,
+      "speculative_busy": true,
+      "speculative_owner": 3,
+      "speculative_physical": 1,
+      "speculative_value": null,
+      "step": 7
+    }
+  ],
+  "vcd": "cores/cpu10/verification/backlog7/formal/reachability/cover-08-source-after-producer-retirement-0.vcd",
+  "vcd_sha256": "03f7505d70b7afe2515dc38312d14c6b23c4e9434bc0948edaefd0840caf3b27"
+}

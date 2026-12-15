@@ -1,0 +1,10 @@
+COMMAND [".tools/cpu10-formal/bin/python", ".tools/cpu10-formal/yosys-smtbmc", "-s", "yices", "--unroll", "--logic", "QF_BV", "--presat", "--noprogress", "--timeout", "180", "-c", "-t", "28", "--smtc", "cores/cpu10/verification/backlog7/formal/reachability/cover-02-concurrent-fp-versions.smtc", "--dump-vcd", "cores/cpu10/verification/backlog7/formal/reachability/cover-02-concurrent-fp-versions-%.vcd", "build/cpu10/backlog7/formal/cover-02.smt2"]
+INPUT {"archive": "cores/cpu10/verification/backlog7/formal/reachability/cover-02.smt2.gz", "archive_sha256": "98cab8bcfadec25ab8e817cd79eb13886dcb0b9b6321fe7477cd75a990ecdb29", "bytes": 4815472, "path": "build/cpu10/backlog7/formal/cover-02.smt2", "sha256": "aeb27f0492878bddd0add2612fe3b8494f660f6f34137341ea0211427088415d"}
+##   0:00:00  Solver: yices
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:01  Checking cover reachability in step 2..
+##   0:00:01  Checking cover reachability in step 3..
+##   0:00:02  Reached cover statement in step 3 at cpu10_backlog7_reach: reset_reachable_source_witness_2 (source_witness_2)
+##   0:00:02  Writing trace to VCD file: cores/cpu10/verification/backlog7/formal/reachability/cover-02-concurrent-fp-versions-0.vcd
+##   0:00:03  Status: PASSED

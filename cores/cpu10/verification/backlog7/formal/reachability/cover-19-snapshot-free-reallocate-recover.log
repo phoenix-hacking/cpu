@@ -1,0 +1,18 @@
+COMMAND [".tools/cpu10-formal/bin/python", ".tools/cpu10-formal/yosys-smtbmc", "-s", "yices", "--unroll", "--logic", "QF_BV", "--presat", "--noprogress", "--timeout", "180", "-c", "-t", "28", "--smtc", "cores/cpu10/verification/backlog7/formal/reachability/cover-19-snapshot-free-reallocate-recover.smtc", "--dump-vcd", "cores/cpu10/verification/backlog7/formal/reachability/cover-19-snapshot-free-reallocate-recover-%.vcd", "build/cpu10/backlog7/formal/cover-19.smt2"]
+INPUT {"archive": "cores/cpu10/verification/backlog7/formal/reachability/cover-19.smt2.gz", "archive_sha256": "9f9008ca2191a69074a7f0d63648274b154dab3744550e96c67167c749fa8cf4", "bytes": 4815476, "path": "build/cpu10/backlog7/formal/cover-19.smt2", "sha256": "2ae88f6c0047e415296f7c6f970769942aaace595742a2e3ff0045b58962bca5"}
+##   0:00:00  Solver: yices
+##   0:00:01  Checking cover reachability in step 0..
+##   0:00:01  Checking cover reachability in step 1..
+##   0:00:01  Checking cover reachability in step 2..
+##   0:00:02  Checking cover reachability in step 3..
+##   0:00:02  Checking cover reachability in step 4..
+##   0:00:05  Checking cover reachability in step 5..
+##   0:00:08  Checking cover reachability in step 6..
+##   0:00:13  Checking cover reachability in step 7..
+##   0:00:18  Checking cover reachability in step 8..
+##   0:00:23  Checking cover reachability in step 9..
+##   0:00:29  Checking cover reachability in step 10..
+##   0:00:40  Checking cover reachability in step 11..
+##   0:00:57  Reached cover statement in step 11 at cpu10_backlog7_reach: reset_reachable_source_witness_19 (source_witness_19)
+##   0:00:57  Writing trace to VCD file: cores/cpu10/verification/backlog7/formal/reachability/cover-19-snapshot-free-reallocate-recover-0.vcd
+##   0:01:02  Status: PASSED

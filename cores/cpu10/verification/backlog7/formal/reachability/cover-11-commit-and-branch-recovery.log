@@ -1,0 +1,13 @@
+COMMAND [".tools/cpu10-formal/bin/python", ".tools/cpu10-formal/yosys-smtbmc", "-s", "yices", "--unroll", "--logic", "QF_BV", "--presat", "--noprogress", "--timeout", "180", "-c", "-t", "28", "--smtc", "cores/cpu10/verification/backlog7/formal/reachability/cover-11-commit-and-branch-recovery.smtc", "--dump-vcd", "cores/cpu10/verification/backlog7/formal/reachability/cover-11-commit-and-branch-recovery-%.vcd", "build/cpu10/backlog7/formal/cover-11.smt2"]
+INPUT {"archive": "cores/cpu10/verification/backlog7/formal/reachability/cover-11.smt2.gz", "archive_sha256": "c72ff37a19ccfff565cc7622f7804e93aba990d5b0a664407222edf05607232d", "bytes": 4815476, "path": "build/cpu10/backlog7/formal/cover-11.smt2", "sha256": "0662dbc6b80606dc243206a94923bf57cbabac1836006305277cc3426a90385a"}
+##   0:00:00  Solver: yices
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:01  Checking cover reachability in step 2..
+##   0:00:01  Checking cover reachability in step 3..
+##   0:00:02  Checking cover reachability in step 4..
+##   0:00:04  Checking cover reachability in step 5..
+##   0:00:08  Checking cover reachability in step 6..
+##   0:00:12  Reached cover statement in step 6 at cpu10_backlog7_reach: reset_reachable_source_witness_11 (source_witness_11)
+##   0:00:12  Writing trace to VCD file: cores/cpu10/verification/backlog7/formal/reachability/cover-11-commit-and-branch-recovery-0.vcd
+##   0:00:14  Status: PASSED

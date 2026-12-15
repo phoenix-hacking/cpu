@@ -63,7 +63,9 @@ Run `make wave3-check CPU=15` to audit the [CPU15 Wave 3 evidence](cores/cpu15/v
 
 The [CPU8 completion publication](verification/cpu08-completion/README.md) closes its final **three original requirements**: stage graduation, reduced formal qualification and external SBI/Linux qualification. CPU8 has **21 checked requirements and zero opens**, including all twelve mandatory scenarios. Its historical source and evidence records remain preserved.
 
-The [CPU9 completion publication](verification/cpu09-completion/README.md) closes **all 21 original requirements, with zero CPU9 opens**. Final graduation (G007) binds all twelve mandatory scenarios, 57/57 native UVM bins, 5,184 simultaneous recovery products, six five-phase traces, complete reduced formal qualification (G008), and the source-bound two-hart OpenSBI/Linux execution (G009). The repository has **20 canonical open requirements**. The formal result validates all 57 original obligations using the unchanged backend and retains its explicit reduced geometry and fairness assumptions. Each completed milestone is published separately; counts use the synchronized CPU24–26 ledgers.
+The [CPU9 completion publication](verification/cpu09-completion/README.md) closes **all 21 original requirements, with zero CPU9 opens**. Final graduation (G007) binds all twelve mandatory scenarios, 57/57 native UVM bins, 5,184 simultaneous recovery products, six five-phase traces, complete reduced formal qualification (G008), and the source-bound two-hart OpenSBI/Linux execution (G009). The formal result validates all 57 original obligations using the unchanged backend and retains its explicit reduced geometry and fairness assumptions.
+
+The [CPU10 incremental publication](verification/cpu10-completion/README.md) preserves **18 checked requirements and three opens** while its actual-source formal campaign and cold two-hart Linux execution progress. Its complete archived simulation gate already passes all twelve mandatory scenarios, 56 declared runs and all 57 native UVM bins. Production simulator, guest-build, formal-model and completed execution checkpoints are published separately. The repository currently has **20 canonical open requirements**, using the synchronized CPU24–26 ledgers. Preparation and partial execution never close a requirement.
 
 The CPU8 publication adds exact full-width source-derived formal queries and focused RTL interaction tests, and revalidates the precise-fault lesson, separate scoreboard/head-stall measurements and actual two-hart Linux userspace run. The production RTL is unchanged. Every original title and required interaction is retained; completed archived simulations are reused with source and execution provenance. The formal scope, service assumptions, newly discovered coverage gaps and their resolution are documented in the linked report.
 
@@ -71,10 +73,11 @@ Earlier closures remain in the [nine-item CPU2/5/6/7 publication](verification/b
 
 ```sh
 make backlog-check
+make cpu10-completion-check
 make graduation CPU=9
 ```
 
-The publication gate checks committed raw evidence, current source fingerprints, all three original CPU9 transitions and damaged-evidence rejection tests. It verifies all 14,888 original files and their fixed Git tree, then reuses the exact retained successful CPU8 publication execution. Current CPU9 gates run separately, with visible progress and a 180-second deadline per archived-check command. Graduation validates the committed CPU9 evidence and closed requirement ledger. Neither command needs a simulator or old build products. The existing GitHub Actions archived-evidence job runs the publication gate on pushes and pull requests. The linked report gives fresh-execution entry points and the exact scope of each campaign.
+The publication gate checks committed raw evidence, current source fingerprints, original requirement transitions and damaged-evidence rejection tests. CPU10's publication verifies all 15,298 files in its fixed starting Git tree and the exact retained successful CPU9 publication, including that publication's earlier history. Each newly closed CPU10 gate executes its current archive validator and negative controls with a 180-second deadline per command. Complete raw archive directories are bound before and after validation. Neither archived revalidation nor graduation needs a simulator or old build products. The existing GitHub Actions archived-evidence job runs the publication gate on pushes and pull requests. The linked reports give fresh-execution entry points and the exact scope of each campaign.
 
 ## Earlier validation records
 

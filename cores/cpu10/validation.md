@@ -1,5 +1,23 @@
 # CPU10 executed verification
 
+## Current qualification status
+
+The [current publication](../../verification/cpu10-completion/README.md)
+revalidates 18 checked requirements, all twelve mandatory scenarios, 56 declared
+runs and all **57/57 ordinary native UVM bins** from the complete portable
+archives. The earlier 54/57 result below is retained as historical evidence.
+
+Three original requirements remain open: G008 reduced actual-source formal
+qualification, G009 external firmware/Linux qualification, and G007 final
+graduation. New source-bound proof artifacts and cold two-hart boot checkpoints
+are saved as the work progresses; incomplete executions do not satisfy a gate.
+
+```sh
+make cpu10-completion-check
+```
+
+## Earlier declared campaign
+
 > This record describes the earlier implementation. See [independent builds and verification](../../docs/standalone.md) for the current source sets and reruns.
 
 This record is generated from source-bound executable, log and coverage manifests. A changed input, missing campaign, unexpected fatal or empty checker invalidates it. The source hashes identify the measured files; the base revision is not a claim that an uncommitted snapshot was already published.

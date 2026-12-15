@@ -690,6 +690,16 @@ qualification:
 	@for file in results.json workloads.csv home-negatives.json kernel/results.json; do \
 	  cmp cores/cpu17/obj_dir/$$file cores/cpu17/verification/$$file || exit 1; done
 	$(MAKE) graduation CPU=17
+else ifeq ($(CPU_NUMBER),10)
+# CPU10 graduation composes complete archived simulation, formal and OS gates.
+# Incomplete preparation or execution checkpoints cannot satisfy this target.
+graduation:
+	python3 tools/cpu10-backlog7-graduation.py check
+	python3 tools/coverage-audit.py --cpu 10 --validate-evidence
+
+qualification:
+	$(MAKE) cpu10-completion-check
+	$(MAKE) graduation CPU=10
 else ifeq ($(CPU_NUMBER),9)
 # CPU9 graduation uses committed native coverage and source-bound archives.
 # Revalidation requires neither a simulator nor untracked build/results files.
@@ -722,11 +732,12 @@ qualification:
 	$(MAKE) graduation CPU=$(CPU_NUMBER)
 endif
 
-.PHONY: backlog-check backlog4-check backlog5-ten-check backlog6-nine-check cpu08-completion-check cpu09-completion-check
+.PHONY: backlog-check backlog4-check backlog5-ten-check backlog6-nine-check cpu08-completion-check cpu09-completion-check cpu10-completion-check
 backlog-check:
-	python3 tools/cpu09-completion.py check
+	python3 tools/cpu10-completion.py check
 backlog4-check: backlog-check
 backlog5-ten-check: backlog-check
 backlog6-nine-check: backlog-check
 cpu08-completion-check: backlog-check
 cpu09-completion-check: backlog-check
+cpu10-completion-check: backlog-check

@@ -31,6 +31,23 @@ and image hashes, every raw segment log, one cold reset, and the unbroken
 checkpoint hash and cycle-count chain. It rejects incomplete runs, missing
 segments, changed sources, wrong guest identities, and unrelated failures.
 
+## Publish progress during execution
+
+Completed checkpoint logs can be archived while the next segment runs:
+
+```sh
+python3 tools/cpu10-backlog7-boot-checkpoints.py archive \\
+  --execution /path/to/cpu10-run
+python3 tools/cpu10-backlog7-boot-checkpoints.py self-test
+```
+
+The helper verifies the actual build and guest identities, completed segment
+hashes and commands, consecutive elapsed cycles, and a single cold reset. It
+keeps each published segment and snapshot immutable and explicitly closes no
+requirements. Its damaged-record controls reject missing segments, altered
+identities, duplicate cold-reset ownership, and false closure claims. The full
+boot validator remains the final acceptance gate.
+
 ## Reproduce
 
 Build the already-defined minimal SMP guest with a RISC-V Linux cross compiler,

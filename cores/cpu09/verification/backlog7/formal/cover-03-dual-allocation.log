@@ -1,0 +1,9 @@
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", ".tools/formal/yosys-smtbmc", "-s", "yices", "--unroll", "--presat", "--noprogress", "--timeout", "180", "-c", "-t", "40", "--dump-vcd", "cores/cpu09/verification/backlog7/formal/cover-03-dual-allocation-%.vcd", "build/cpu09/backlog7/formal/cover-03.smt2"]
+INPUT {"archive": "cores/cpu09/verification/backlog7/formal/cover-03.smt2.gz", "archive_sha256": "015e4721f00d8d972ed9f9a33903c01caac53d44e78f8d80e1a6cd44f6d4d221", "bytes": 1299373, "path": "build/cpu09/backlog7/formal/cover-03.smt2", "sha256": "e4638bfd7a936d0c1260e66d38585023f92e5ab8aaac2cc83cd0751a6ee5f187"}
+##   0:00:00  Solver: yices
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:01  Reached cover statement in step 2 at cpu09_backlog7_reach: reset_reachable_source_witness_3 (source_witness_3)
+##   0:00:01  Writing trace to VCD file: cores/cpu09/verification/backlog7/formal/cover-03-dual-allocation-0.vcd
+##   0:00:02  Status: PASSED

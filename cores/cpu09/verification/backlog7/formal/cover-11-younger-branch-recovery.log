@@ -1,0 +1,12 @@
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", ".tools/formal/yosys-smtbmc", "-s", "yices", "--unroll", "--presat", "--noprogress", "--timeout", "180", "-c", "-t", "40", "--dump-vcd", "cores/cpu09/verification/backlog7/formal/cover-11-younger-branch-recovery-%.vcd", "build/cpu09/backlog7/formal/cover-11.smt2"]
+INPUT {"archive": "cores/cpu09/verification/backlog7/formal/cover-11.smt2.gz", "archive_sha256": "9db9ccd08dbd0becb698d7596e18170305dee687ad00ea73e536a14e253ee009", "bytes": 1299377, "path": "build/cpu09/backlog7/formal/cover-11.smt2", "sha256": "201bca4d47c0371f0119b4b7246487b027cad737f327dcf41e675f7db2cbe275"}
+##   0:00:00  Solver: yices
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:01  Checking cover reachability in step 3..
+##   0:00:03  Checking cover reachability in step 4..
+##   0:00:08  Checking cover reachability in step 5..
+##   0:00:15  Reached cover statement in step 5 at cpu09_backlog7_reach: reset_reachable_source_witness_11 (source_witness_11)
+##   0:00:15  Writing trace to VCD file: cores/cpu09/verification/backlog7/formal/cover-11-younger-branch-recovery-0.vcd
+##   0:00:18  Status: PASSED

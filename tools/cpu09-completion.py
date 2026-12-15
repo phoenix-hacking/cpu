@@ -433,7 +433,7 @@ def commands(closed):
     result = []
     for identity, tool, extra in [
         ('CPU09-G009', 'cpu08-10-backlog7-boot.py', ['--cpu', '9']),
-        ('CPU09-G008', 'cpu09-backlog7-formal.py', []),
+        ('CPU09-G008', 'cpu09-backlog7-formal-drain.py', []),
         ('CPU09-G007', 'cpu09-backlog7-graduation.py', []),
     ]:
         if identity in closed:

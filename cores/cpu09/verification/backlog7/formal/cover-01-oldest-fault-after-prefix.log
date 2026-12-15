@@ -1,0 +1,14 @@
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", ".tools/formal/yosys-smtbmc", "-s", "yices", "--unroll", "--presat", "--noprogress", "--timeout", "180", "-c", "-t", "40", "--dump-vcd", "cores/cpu09/verification/backlog7/formal/cover-01-oldest-fault-after-prefix-%.vcd", "build/cpu09/backlog7/formal/cover-01.smt2"]
+INPUT {"archive": "cores/cpu09/verification/backlog7/formal/cover-01.smt2.gz", "archive_sha256": "50856bb129a4e1050e8eb8c4811da8b4635e07368d38e4a990530d2474c8540a", "bytes": 1299373, "path": "build/cpu09/backlog7/formal/cover-01.smt2", "sha256": "cae81a14c8e91cb64285ba9dbc684beec0a5587879eda7e34e2273b69166c54c"}
+##   0:00:00  Solver: yices
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:01  Checking cover reachability in step 3..
+##   0:00:03  Checking cover reachability in step 4..
+##   0:00:07  Checking cover reachability in step 5..
+##   0:00:11  Checking cover reachability in step 6..
+##   0:00:18  Checking cover reachability in step 7..
+##   0:00:26  Reached cover statement in step 7 at cpu09_backlog7_reach: reset_reachable_source_witness_1 (source_witness_1)
+##   0:00:26  Writing trace to VCD file: cores/cpu09/verification/backlog7/formal/cover-01-oldest-fault-after-prefix-0.vcd
+##   0:00:30  Status: PASSED

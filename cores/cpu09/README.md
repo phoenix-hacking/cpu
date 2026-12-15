@@ -4,13 +4,9 @@
 
 [Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
 
-**Implementation:** SystemVerilog Tomasulo backend with speculative values in
-the reorder buffer, connected to the shared processor frontend and separate
-CPU9 core/SMP wrappers. The [backend evidence](verification/backend.md) records
-the executed unit campaigns. The [validation report](validation.md) records
-56 passing declared runs, including four expected checker rejections. The
-[verification plan](verification.md) retains open graduation obligations, and
-the [manifest](verification/sources.json) defines the reproducible campaign.
+**Current qualification:** 20 of 21 original requirements are checked. Reduced formal qualification (G008) and the two-hart OpenSBI/Linux gate (G009) are closed; final graduation (G007) remains open. See the [current publication](../../verification/cpu09-completion/README.md) and [formal result](verification/backlog7/formal/results.json).
+
+**Implementation:** SystemVerilog Tomasulo backend with speculative values in the reorder buffer, connected to the processor frontend and separate CPU9 core/SMP wrappers. The [backend evidence](verification/backend.md) and [earlier validation report](validation.md) retain the executed simulation campaigns. The [verification plan](verification.md) and [implementation contract](verification/contract.md) are preserved historical inputs; the current requirement ledger and publication record identify subsequent closures. The [manifest](verification/sources.json) defines the reproducible campaign.
 
 Prerequisite: [CPU8](../cpu08/README.md). Next: [CPU10](../cpu10/README.md).
 

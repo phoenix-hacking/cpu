@@ -1,0 +1,10 @@
+COMMAND ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", ".tools/formal/yosys-smtbmc", "-s", "yices", "--unroll", "--presat", "--noprogress", "--timeout", "180", "-c", "-t", "40", "--dump-vcd", "cores/cpu09/verification/backlog7/formal/cover-05-concurrent-integer-versions-%.vcd", "build/cpu09/backlog7/formal/cover-05.smt2"]
+INPUT {"archive": "cores/cpu09/verification/backlog7/formal/cover-05.smt2.gz", "archive_sha256": "518b7e5b3456184634fd5a3065b69c8f97340ca6629d0e6930040c8274583d65", "bytes": 1299373, "path": "build/cpu09/backlog7/formal/cover-05.smt2", "sha256": "c2ced8bd2e3975bb715724cd2f499ba89587f1a04294cb80f18868fdcaec0429"}
+##   0:00:00  Solver: yices
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:01  Checking cover reachability in step 3..
+##   0:00:03  Reached cover statement in step 3 at cpu09_backlog7_reach: reset_reachable_source_witness_5 (source_witness_5)
+##   0:00:03  Writing trace to VCD file: cores/cpu09/verification/backlog7/formal/cover-05-concurrent-integer-versions-0.vcd
+##   0:00:04  Status: PASSED

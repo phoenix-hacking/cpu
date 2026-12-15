@@ -1,6 +1,6 @@
 # CPU9 executed verification
 
-> This record describes the earlier implementation. See [independent builds and verification](../../docs/standalone.md) for the current source sets and reruns.
+> Historical execution record. Current status: **20 of 21 requirements checked; G007 remains open**. The [current publication](../../verification/cpu09-completion/README.md) supersedes the historical open-status statements below. G008 has source-bound reduced formal evidence, and G009 has revalidated two-hart OpenSBI/Linux evidence. Earlier simulation records remain preserved. See [independent builds and verification](../../docs/standalone.md) for source-set history.
 
 This record is generated from source-bound executable, log and coverage manifests. A changed input, missing campaign, unexpected fatal or empty checker invalidates it. The source hashes identify the measured files; the base revision is not a claim that an uncommitted snapshot was already published.
 

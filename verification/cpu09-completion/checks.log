@@ -10,8 +10,14 @@ PASS CPU9 external Linux: 102806074 cycles, 5 contiguous segments, user retireme
 COMMAND ["python3", "tools/cpu08-10-backlog7-boot.py", "self-test", "--cpu", "9"]
 PASS CPU9 boot damaged-evidence controls=44
 
-COMMAND ["python3", "tools/coverage-audit.py", "--cpu", "9", "--validate-evidence"]
-CPU09: 19 checked, 2 open, 0 inapplicable; 12 mandatory scenarios
+COMMAND ["python3", "tools/cpu09-backlog7-formal-drain.py", "check"]
+PASS CPU09-G008: 57 original obligations; 51 original queries, 55 exact certificates, one reset-reachable six-owner drain witness; safety and fairness scopes unchanged
 
-PASS CPU9 incremental publication controls=10; canonical proposal/scope controls=5
+COMMAND ["python3", "tools/cpu09-backlog7-formal-drain.py", "self-test"]
+PASS CPU09 final formal damaged-record controls=16
+
+COMMAND ["python3", "tools/coverage-audit.py", "--cpu", "9", "--validate-evidence"]
+CPU09: 20 checked, 1 open, 0 inapplicable; 12 mandatory scenarios
+
+PASS CPU9 incremental publication controls=14; canonical proposal/scope controls=10
 PASS historical receipt, transcript and fixed-tree controls=18

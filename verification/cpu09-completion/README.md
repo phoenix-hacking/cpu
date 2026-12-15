@@ -1,4 +1,4 @@
-# CPU9 incremental requirement closure
+# CPU9 completed requirement closure
 
 This publication starts at commit
 `38bb58a2c8a861508a74c2753fefc916e8817758`, with CPU9's original G007, G008 and
@@ -12,12 +12,48 @@ checked only after its canonical evidence validator passes.
 | --- | --- | --- |
 | CPU09-G009, external firmware and OS | Checked | [Cold two-hart OpenSBI/Linux archive](../../cores/cpu09/verification/backlog7/boot/results.json) and [revalidation](../../cores/cpu09/verification/closure/g009/README.md) |
 | CPU09-G008, reduced formal qualification | Checked | [All 57 original obligations](../../cores/cpu09/verification/backlog7/formal/results.json), including the [reset-to-drain witness](../../cores/cpu09/verification/backlog7/formal/drain/README.md) |
-| CPU09-G007, complete stage graduation | Open | Requires the formal gate and complete inherited/adversarial qualification |
+| CPU09-G007, complete stage graduation | Checked | [Complete graduation qualification](../../cores/cpu09/verification/backlog7/graduation/qualification.json) and [assessment](../../cores/cpu09/verification/backlog7/graduation/assessment.md) |
 
-CPU9 has 20 checked rows and one open row, G007. The repository has 21 canonical
+CPU9 has 21 checked rows and zero open rows. The repository has 20 canonical
 open requirements. These are requirement counts, not percentages of hardware
 correctness. The OS evidence already satisfies the original userspace and
 secondary-hart requirement; no scope reduction was needed.
+
+## Final graduation milestone
+
+The graduation gate maps all ten consecutive clauses of the unchanged G007
+contract to the archived observations. It rederives the prior 18 checked rows,
+requires the complete canonical formal and Linux proposals, and rejects any
+missing prerequisite or changed obligation. The measured inputs include:
+
+- 56 canonical runs across seven native/standalone/inherited/SMP/unit tiers,
+  including 32 positive UVM runs and two exact native UVM negatives.
+- All 57 ordinary native UVM bins and all twelve mandatory scenarios.
+- 5,184 simultaneous dispatch/broadcast/recovery products in four- and
+  eight-entry configurations, plus six traces separating dispatch, issue,
+  completion, broadcast and retirement.
+- The original premature-map-clear and missing-generation-comparison mutant
+  rejections, with the repaired-source counterparts.
+- Five controlled normal-versus-serialized workload pairs with identical
+  architectural work; the pressure workload fills all eight ROB entries.
+- The complete 57-obligation reduced formal qualification and the cold
+  two-hart OpenSBI/Linux archive described below.
+
+The [assessment](../../cores/cpu09/verification/backlog7/graduation/assessment.md)
+records the mechanism, measured benefit, reached limits and clause mapping.
+Circular ROB slots are reused with distinct monotonic 64-bit lifetime tokens;
+the existing exhaustion assertion and no-silent-wrap contract remain in force.
+No unbounded lifetime, unrestricted geometry, ISA certification or physical
+signoff claim is added by this finite curriculum graduation.
+
+```sh
+make graduation CPU=9
+python3 tools/cpu09-backlog7-graduation.py self-test
+```
+
+Graduation works from a clean checkout using committed evidence. It does not
+depend on an untracked `build/cpu09/results/summary.json` or execute a new
+simulation, solver run or Linux boot.
 
 ## Reduced formal milestone
 
@@ -72,6 +108,13 @@ raw evidence and damaged-evidence controls remain required.
 G007 cannot close before both G008 and G009. Unfinished rows and all other CPUs'
 canonical requirement ledgers remain unchanged. The gate recomputes remaining
 counts using the canonical audit, including the synchronized CPU24–26 records.
+
+Current archived-check commands print their names before execution and elapsed
+time after completion. Each has a 180-second wall-clock deadline; a timeout is
+a failure with the command and captured output, never a passing receipt. An
+explicit `--command-timeout` can increase the execution budget without changing
+any evidence requirement. The separate optional `history` action retains its
+original full-replay behavior.
 
 ```sh
 make backlog-check

@@ -4,7 +4,9 @@
 
 [Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
 
-**Current qualification:** 20 of 21 original requirements are checked. Reduced formal qualification (G008) and the two-hart OpenSBI/Linux gate (G009) are closed; final graduation (G007) remains open. See the [current publication](../../verification/cpu09-completion/README.md) and [formal result](verification/backlog7/formal/results.json).
+**Current qualification:** all 21 original requirements are checked, with zero opens. The [graduation qualification](verification/backlog7/graduation/qualification.json) binds all twelve mandatory scenarios, 57/57 native UVM bins, the complete reduced formal gate (G008), two-hart OpenSBI/Linux (G009), and all ten original G007 clauses. See the [assessment](verification/backlog7/graduation/assessment.md) and [current publication](../../verification/cpu09-completion/README.md). This closes the declared finite curriculum contract; the documented geometry, fairness and lifetime limits remain explicit.
+
+Run `make graduation CPU=9` from the repository root to validate the committed archives without rebuilding or booting again. `make cpu09-completion-check` also verifies the preserved historical publication and current requirement counts.
 
 **Implementation:** SystemVerilog Tomasulo backend with speculative values in the reorder buffer, connected to the processor frontend and separate CPU9 core/SMP wrappers. The [backend evidence](verification/backend.md) and [earlier validation report](validation.md) retain the executed simulation campaigns. The [verification plan](verification.md) and [implementation contract](verification/contract.md) are preserved historical inputs; the current requirement ledger and publication record identify subsequent closures. The [manifest](verification/sources.json) defines the reproducible campaign.
 

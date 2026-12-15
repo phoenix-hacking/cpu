@@ -52,6 +52,7 @@ help:
 	@echo 'make regress CPU=7      Pairing/predictor units, dual-issue software and UVM'
 	@echo 'make regress CPU=8      Scoreboard scheduling, ISA/SMP inheritance and UVM'
 	@echo 'make regress CPU=9      Tomasulo producer tags and data-in-ROB recovery'
+	@echo 'make graduation CPU=9   Revalidate the complete committed CPU9 archive'
 	@echo 'make regress CPU=10     Physical registers, tiny-PRF lifetime tests and UVM'
 	@echo 'make regress CPU=11     Memory speculation, byte forwarding, replay and UVM'
 	@echo 'make regress CPU=12     Four-wide FTQ, prediction, prefetch and UVM'
@@ -689,6 +690,15 @@ qualification:
 	@for file in results.json workloads.csv home-negatives.json kernel/results.json; do \
 	  cmp cores/cpu17/obj_dir/$$file cores/cpu17/verification/$$file || exit 1; done
 	$(MAKE) graduation CPU=17
+else ifeq ($(CPU_NUMBER),9)
+# CPU9 graduation uses committed native coverage and source-bound archives.
+# Revalidation requires neither a simulator nor untracked build/results files.
+graduation:
+	python3 tools/cpu09-backlog7-graduation.py check
+	python3 tools/coverage-audit.py --cpu 9 --validate-evidence
+
+qualification:
+	$(MAKE) cpu09-completion-check
 else ifeq ($(CPU_NUMBER),8)
 # CPU8's full source-bound archive includes the native ordinary-bin database.
 # A clean checkout must not depend on an untracked build/results summary.

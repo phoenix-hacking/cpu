@@ -1,6 +1,6 @@
 # CPU9 executed verification
 
-> Historical execution record. Current status: **20 of 21 requirements checked; G007 remains open**. The [current publication](../../verification/cpu09-completion/README.md) supersedes the historical open-status statements below. G008 has source-bound reduced formal evidence, and G009 has revalidated two-hart OpenSBI/Linux evidence. Earlier simulation records remain preserved. See [independent builds and verification](../../docs/standalone.md) for source-set history.
+> Historical execution record. Current status: **all 21 original requirements checked; zero opens**. The [graduation qualification](verification/backlog7/graduation/qualification.json), [assessment](verification/backlog7/graduation/assessment.md), and [current publication](../../verification/cpu09-completion/README.md) supersede the historical open-status and partial-bin statements below. The current archive validates 57/57 native UVM bins, all twelve mandatory scenarios, complete reduced formal evidence (G008), and two-hart OpenSBI/Linux evidence (G009). Earlier simulation records remain preserved. See [independent builds and verification](../../docs/standalone.md) for source-set history.
 
 This record is generated from source-bound executable, log and coverage manifests. A changed input, missing campaign, unexpected fatal or empty checker invalidates it. The source hashes identify the measured files; the base revision is not a claim that an uncommitted snapshot was already published.
 

@@ -16,8 +16,32 @@ PASS CPU09-G008: 57 original obligations; 51 original queries, 55 exact certific
 COMMAND ["python3", "tools/cpu09-backlog7-formal-drain.py", "self-test"]
 PASS CPU09 final formal damaged-record controls=16
 
-COMMAND ["python3", "tools/coverage-audit.py", "--cpu", "9", "--validate-evidence"]
-CPU09: 20 checked, 1 open, 0 inapplicable; 12 mandatory scenarios
+COMMAND ["python3", "tools/cpu09-backlog7-graduation.py", "check"]
+PASS CPU9 complete declared regression: 56 newly archived runs; 0 previously complete campaigns
+PASS CPU9 backlog4 backend: 96 cells, exact serial-head RTL failure and identical repair replay
+PASS CPU9 backlog4 core: 96 serial ISA cells,5 controlled equal-trace experiments, reached resource limit, exact checker failure
+PASS CPU9 backlog4 device requests:96 cells; actual store-before-load order; exact MMIO read/write side-effect counts and zero squashed effects
+PASS CPU09-G007: all 21 original requirements; 18 earlier rows unchanged; 57/57 native bins; 5184 simultaneous recovery products; six five-phase traces; ten original clauses; complete reduced formal and actual two-hart OS evidence
 
-PASS CPU9 incremental publication controls=14; canonical proposal/scope controls=10
+COMMAND ["python3", "tools/cpu09-backlog7-graduation.py", "self-test"]
+PASS CPU9 complete declared regression: 56 newly archived runs; 0 previously complete campaigns
+PASS CPU9 backlog4 backend: 96 cells, exact serial-head RTL failure and identical repair replay
+PASS CPU9 backlog4 core: 96 serial ISA cells,5 controlled equal-trace experiments, reached resource limit, exact checker failure
+PASS CPU9 backlog4 device requests:96 cells; actual store-before-load order; exact MMIO read/write side-effect counts and zero squashed effects
+PASS CPU9 graduation damaged-record/contract/inventory controls=38
+
+COMMAND ["python3", "tools/coverage-audit.py", "--cpu", "9", "--validate-evidence"]
+CPU09: 21 checked, 0 open, 0 inapplicable; 12 mandatory scenarios
+
+COMMAND ["make", "--no-print-directory", "graduation", "CPU=9"]
+python3 tools/cpu09-backlog7-graduation.py check
+PASS CPU9 complete declared regression: 56 newly archived runs; 0 previously complete campaigns
+PASS CPU9 backlog4 backend: 96 cells, exact serial-head RTL failure and identical repair replay
+PASS CPU9 backlog4 core: 96 serial ISA cells,5 controlled equal-trace experiments, reached resource limit, exact checker failure
+PASS CPU9 backlog4 device requests:96 cells; actual store-before-load order; exact MMIO read/write side-effect counts and zero squashed effects
+PASS CPU09-G007: all 21 original requirements; 18 earlier rows unchanged; 57/57 native bins; 5184 simultaneous recovery products; six five-phase traces; ten original clauses; complete reduced formal and actual two-hart OS evidence
+python3 tools/coverage-audit.py --cpu 9 --validate-evidence
+CPU09: 21 checked, 0 open, 0 inapplicable; 12 mandatory scenarios
+
+PASS CPU9 incremental publication controls=18; canonical proposal/scope controls=14
 PASS historical receipt, transcript and fixed-tree controls=18

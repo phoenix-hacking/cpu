@@ -712,10 +712,11 @@ qualification:
 	$(MAKE) graduation CPU=$(CPU_NUMBER)
 endif
 
-.PHONY: backlog-check backlog4-check backlog5-ten-check backlog6-nine-check cpu08-completion-check
+.PHONY: backlog-check backlog4-check backlog5-ten-check backlog6-nine-check cpu08-completion-check cpu09-completion-check
 backlog-check:
-	python3 tools/cpu08-completion.py check
+	python3 tools/cpu09-completion.py check
 backlog4-check: backlog-check
 backlog5-ten-check: backlog-check
 backlog6-nine-check: backlog-check
 cpu08-completion-check: backlog-check
+cpu09-completion-check: backlog-check

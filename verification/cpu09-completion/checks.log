@@ -1,0 +1,17 @@
+REUSED_HISTORICAL_EXECUTION 38bb58a2c8a861508a74c2753fefc916e8817758
+Verified all 14,888 original blobs and fixed Git tree 7a1b64e12ed586dfd49e5700d259210f193035db
+COMMAND ["python3", "tools/cpu08-completion.py", "check"]
+RECEIPT_SHA256 593d6ccf4fefd0d56fab513bf1cf665293f80ef00288128fc6b9a9b49ef4da5c
+TRANSCRIPT_SHA256 95f5b8c78f229951e74eabba019e258d1b528f68eb005dad7e1669a5c49a9b75
+
+COMMAND ["python3", "tools/cpu08-10-backlog7-boot.py", "check", "--cpu", "9"]
+PASS CPU9 external Linux: 102806074 cycles, 5 contiguous segments, user retirements [39831, 1561]; G009 only
+
+COMMAND ["python3", "tools/cpu08-10-backlog7-boot.py", "self-test", "--cpu", "9"]
+PASS CPU9 boot damaged-evidence controls=44
+
+COMMAND ["python3", "tools/coverage-audit.py", "--cpu", "9", "--validate-evidence"]
+CPU09: 19 checked, 2 open, 0 inapplicable; 12 mandatory scenarios
+
+PASS CPU9 incremental publication controls=10; canonical proposal/scope controls=5
+PASS historical receipt, transcript and fixed-tree controls=18

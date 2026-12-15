@@ -61,7 +61,9 @@ Run `make wave3-check CPU=15` to audit the [CPU15 Wave 3 evidence](cores/cpu15/v
 
 ### CPU1–10 verification backlog
 
-The [CPU8 completion publication](verification/cpu08-completion/README.md) closes its final **three original requirements**: stage graduation, reduced formal qualification and external SBI/Linux qualification. CPU8 has **21 checked requirements and zero opens**, including all twelve mandatory scenarios. The CPU1–10 backlog falls from **9 to 6 open**, and **189 of the original 195 requirements are closed**. The repository contains **23 open requirements in total**: six on CPU9–10 plus 17 on CPU15, CPU16 and CPU28. Counts follow the canonical audit's current ledgers, including CPU24–26's synchronized records.
+The [CPU8 completion publication](verification/cpu08-completion/README.md) closes its final **three original requirements**: stage graduation, reduced formal qualification and external SBI/Linux qualification. CPU8 has **21 checked requirements and zero opens**, including all twelve mandatory scenarios. Its historical source and evidence records remain preserved.
+
+The [CPU9 incremental publication](verification/cpu09-completion/README.md) has closed **G009**, revalidating the existing two-hart OpenSBI/Linux execution against current RTL. CPU9 now has **19 checked requirements and two opens**, G007 and G008. The repository has **22 canonical open requirements**. Each further closure requires its complete evidence and is published separately; counts use the synchronized CPU24–26 ledgers.
 
 The CPU8 publication adds exact full-width source-derived formal queries and focused RTL interaction tests, and revalidates the precise-fault lesson, separate scoreboard/head-stall measurements and actual two-hart Linux userspace run. The production RTL is unchanged. Every original title and required interaction is retained; completed archived simulations are reused with source and execution provenance. The formal scope, service assumptions, newly discovered coverage gaps and their resolution are documented in the linked report.
 

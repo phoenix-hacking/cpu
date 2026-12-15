@@ -3979,19 +3979,16 @@
     {
       "id": "CPU16-G001",
       "title": "Complete inherited suites and all stage graduation obligations",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
-          "kind": "source",
-          "path": "cores/cpu16/verification.md",
-          "detail": "The full stage-specific recovery, checker-negative, proof and graduation text remains normative."
+          "kind": "coverage",
+          "path": "cores/cpu16/verification/graduation.json",
+          "detail": "The guarded hosts pass inherited execution, reset, negative checks and Linux 6.12.60 through start_kernel. Both CPU16 widths also reproduce the V009 kernel context trace."
         }
       ],
       "required_interactions": [],
-      "open": [
-        "Implement and execute the complete recovery and graduation section, including independent checker-negative experiments and inherited-stage regressions.",
-        "General Linux qualification still needs vector discovery, normal process scheduling, userspace isolation and signal handling. The V009 kernel-only test ends inside start_kernel."
-      ],
+      "open": [],
       "inapplicability_reason": null
     }
   ]

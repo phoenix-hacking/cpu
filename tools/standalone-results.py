@@ -315,4 +315,4 @@ if __name__ == '__main__':
     verify(stage, args.cpu, entry)
     if args.record:
         path.write_text(json.dumps(entry, indent=2, sort_keys=True)+'\n')
-    print(f"CPU{args.cpu} standalone results verified, {len(entry['runs'])} runs, graduation open")
+    print(f"CPU{args.cpu} standalone results verified, {len(entry['runs'])} runs in the historical standalone wave")

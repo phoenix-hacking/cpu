@@ -1,8 +1,9 @@
 # CPU15 Wave 3 verification
 
-**Ten of the twelve scenario requirements are checked.** V008 and V009
-remain open, along with the separate G001 graduation gate. The release
-status stays at Wave 2. See the [original scenarios](../../verification.md),
+This archive checked ten scenarios before the guarded release.
+The [release extension](../../../../verification/cpu15-16-completion/README.md)
+supplies the remaining V008, V009 and G001 evidence. The limitations below
+describe the original archive. See the [original scenarios](../../verification.md),
 [current ledger](../requirements.json) and [machine-readable results](coverage.json).
 
 ## Reproduce the results
@@ -16,7 +17,7 @@ toolchain. The archive checks need only Python 3.12.
 | `make wave3-check CPU=15` | Recompute Wave 3 results, try 11 corruptions and audit checked requirements |
 | `make wave3 CPU=15 JOBS=2` | Build all profiles, run both seeds, run checker controls and solver queries, then regenerate the archive |
 | `python3 cores/cpu15/verification/final/run.py build reset_matrix-w4 reset_matrix-w6` | Rebuild just the two reset profiles with Verilator on PATH |
-| `python3 tools/coverage-audit.py --cpu 15 --require-closed` | Check graduation. This fails while any gate is open |
+| `make graduation CPU=15` | Recheck archived and release evidence together |
 
 [run.py](run.py) enumerates the profiles and constructs their ordered source
 lists. The prefix of [core.f](core.f) matches [rtl.f](../../rtl.f) exactly.

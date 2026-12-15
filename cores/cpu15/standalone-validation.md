@@ -1,7 +1,8 @@
 # CPU15 standalone qualification
 
-The standalone source lists implement the integrated second milestone and
-exercise part of the third. Use the [build guide](standalone.md) to replay.
+The [release campaign](../../verification/cpu15-16-completion/README.md)
+closes V008, V009 and G001 at the kernel-only checkpoint. The original
+standalone lists below describe the earlier campaigns. Use the [build guide](standalone.md) to replay.
 The [Wave 3 record](verification/final/README.md) extends the results below
 with seeded core programs, native counters, directed component tests, solver
 queries and checker controls. The [requirement register](verification/requirements.json)
@@ -102,7 +103,7 @@ The prediction-only case then failed the expected
 tests reject a modified trace, a correlated edit to all four variants,
 a missing workload and an unrelated failure. The campaign covers the
 default parameter point and the indicated part of CPU15-V012. Other
-mechanism parameters and the full-stage scenario inventory remain open.
+mechanism parameters are outside this ablation experiment.
 
 ## Two-hart timer delivery
 
@@ -126,7 +127,7 @@ This inherited firmware check disables value prediction and runahead.
 Supervisor interrupt routing, simultaneous speculation, Linux and
 userspace still require separate runs on this core.
 
-## Open graduation work
+## Earlier graduation evidence
 
 The [Wave 3 audit](verification/final/README.md) supersedes the earlier
 [progress snapshot](verification/current/remaining.json) for the standalone

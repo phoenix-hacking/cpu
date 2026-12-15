@@ -1,7 +1,10 @@
 # CPU15 standalone core
 
-Use **cpu15_core** from [rtl.f](rtl.f). This is the primary independent
-implementation. The ordered lists select only files in this directory.
+Use **cpu15_guarded_core** from [rtl/release.f](rtl/release.f) for the
+[graduated configuration](../../verification/cpu15-16-completion/README.md).
+The release top instantiates the same **cpu15_core** from [rtl.f](rtl.f)
+used by the standalone campaigns below. It enforces dispatch lifetime and
+blocks new allocations until a retained trigger has returned. The ordered lists select only files in this directory.
 They build without a CPU14 checkout, generated source variants or a Git
 history. Some modules retain lesson numbers for comparison. Old integrated,
 closure and policy builds are separate source selections. Compiling a glob

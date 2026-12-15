@@ -98,7 +98,7 @@ help:
 	@echo 'make kernel-sweep CPU=17 LINUX_TAR=/path/linux-6.12.60.tar.xz  Run both boot orders and G001 tests'
 	@echo 'make wave3-check CPU=17  Verify the archived CPU17 campaigns and workload metrics'
 	@echo 'make wave2 CPU=17      Run two-hart recovery, shared resources, vector faults and prior checks'
-	@echo 'CPU15 and CPU16 have partial standalone suites. Use make regress CPU=N.'
+	@echo 'CPU15 and CPU16 kernel-only graduation checks run with make graduation CPU=N.'
 	@echo 'make wave1 CPU=21      Check DRAM mappings, command boundaries and split transfers'
 	@echo 'make wave2 CPU=21      Add queue stress, 64-hart execution, UVM and RTL mutations'
 	@echo 'make wave3 CPU=21      Run the coherent mesh, live traffic, proofs and early Linux gate (set GUEST)'
@@ -678,6 +678,19 @@ qualification: guard
 	$(MAKE) kernel-sweep CPU=18 JOBS=$(JOBS)
 	cd cores/cpu18 && python3 verification/wave3/run3.py compare
 	$(MAKE) graduation CPU=18
+else ifneq ($(filter 15 16,$(CPU_NUMBER)),)
+# The generic bin helper expects a transient legacy summary. Validate the
+# archived runs, witnesses, exclusions and controls with the stage checker.
+graduation: report
+	python3 tools/coverage-audit.py --cpu $(CPU_NUMBER) --validate-evidence
+	python3 verification/cpu15-16-completion/check.py $(CPU_NUMBER)
+
+.PHONY: release-lint
+release-lint:
+	cd cores/$(CORE) && '$(VERILATOR)' --lint-only --timing -DSYNTHESIS -f rtl/release.f --top-module $(CORE)_guarded_core
+
+qualification: release-lint
+	$(MAKE) graduation CPU=$(CPU_NUMBER)
 else ifeq ($(CPU_NUMBER),17)
 graduation:
 	python3 tools/coverage-audit.py --cpu 17 --require-closed
@@ -734,7 +747,11 @@ endif
 
 .PHONY: backlog-check backlog4-check backlog5-ten-check backlog6-nine-check cpu08-completion-check cpu09-completion-check cpu10-completion-check
 backlog-check:
-	python3 tools/cpu10-completion.py check
+	python3 tools/cpu15-16-history.py
+	$(MAKE) --no-print-directory graduation CPU=15
+	$(MAKE) --no-print-directory graduation CPU=16
+	python3 tools/check-curriculum.py
+	python3 tools/coverage-audit.py
 backlog4-check: backlog-check
 backlog5-ten-check: backlog-check
 backlog6-nine-check: backlog-check

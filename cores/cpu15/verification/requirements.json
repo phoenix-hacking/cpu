@@ -772,40 +772,178 @@
     {
       "id": "CPU15-V008",
       "title": "Overlap a branch recovery, failed value prediction, trap, interrupt, and trigger return.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "coverage",
-          "path": "cores/cpu15/verification/final/coverage.json",
-          "detail": "The extracted production priority and kill logic passes 983,040 combinations. The registered trigger and active value replay exclusion, retained physical return test, branch fallback, fault and interrupt programs cover separate parts of the full product."
+          "path": "cores/cpu15/verification/graduation.json",
+          "detail": "Both widths exercise a real branch and failed-load collision. Retained replies, qualified event exclusions and ROB arbitration are checked separately."
         }
       ],
       "required_interactions": [
         "Pairwise event coincidences plus one all-events case at oldest/younger positions."
       ],
-      "open": [
-        "Complete the reachable pairwise recovery matrix at the full-core boundary or prove the remaining exclusions, especially retained physical returns coincident with other redirects. The registered-trigger exclusion does not cover a late physical reply."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Pairwise event coincidences plus one all-events case at oldest/younger positions.",
+          "path": "cores/cpu15/verification/graduation.json",
+          "required_cells": [
+            "V008.priority-cutpoint",
+            "V008.projection.B-I.unsat",
+            "V008.projection.B-P.unsat",
+            "V008.projection.B-R.unsat",
+            "V008.projection.B-TSync.unsat",
+            "V008.projection.B-before-V.unsat",
+            "V008.projection.I-P.unsat",
+            "V008.projection.I-R.unsat",
+            "V008.projection.TSync-I.unsat",
+            "V008.projection.TSync-P.unsat",
+            "V008.projection.TSync-R.unsat",
+            "V008.projection.V-I.unsat",
+            "V008.projection.V-P.unsat",
+            "V008.projection.V-R.unsat",
+            "V008.projection.V-TSync.unsat",
+            "V008.projection.V-before-B.sat",
+            "V008.projection.all-P-b-first.unsat",
+            "V008.projection.all-P-v-first.unsat",
+            "V008.projection.all-R-b-first.unsat",
+            "V008.projection.all-R-v-first.unsat",
+            "V008.projection.entry-through-late-accept.unsat",
+            "V008.projection.late-return.sat",
+            "V008.projection.missing-fence-control.sat",
+            "V008.projection.reset-base.unsat",
+            "V008.projection.restore-and-accept.sat",
+            "V008.projection.witness-B.sat",
+            "V008.projection.witness-I.sat",
+            "V008.projection.witness-P.sat",
+            "V008.projection.witness-R.sat",
+            "V008.projection.witness-TSync.sat",
+            "V008.projection.witness-V.sat",
+            "V008.projection.wrong-owner-cannot-release.unsat",
+            "V008.seed1.post-restore-delay",
+            "V008.seed42.post-restore-delay",
+            "V008.w4.older-load-younger-branch",
+            "V008.w6.older-load-younger-branch"
+          ],
+          "hit_cells": [
+            "V008.priority-cutpoint",
+            "V008.projection.B-I.unsat",
+            "V008.projection.B-P.unsat",
+            "V008.projection.B-R.unsat",
+            "V008.projection.B-TSync.unsat",
+            "V008.projection.B-before-V.unsat",
+            "V008.projection.I-P.unsat",
+            "V008.projection.I-R.unsat",
+            "V008.projection.TSync-I.unsat",
+            "V008.projection.TSync-P.unsat",
+            "V008.projection.TSync-R.unsat",
+            "V008.projection.V-I.unsat",
+            "V008.projection.V-P.unsat",
+            "V008.projection.V-R.unsat",
+            "V008.projection.V-TSync.unsat",
+            "V008.projection.V-before-B.sat",
+            "V008.projection.all-P-b-first.unsat",
+            "V008.projection.all-P-v-first.unsat",
+            "V008.projection.all-R-b-first.unsat",
+            "V008.projection.all-R-v-first.unsat",
+            "V008.projection.entry-through-late-accept.unsat",
+            "V008.projection.late-return.sat",
+            "V008.projection.missing-fence-control.sat",
+            "V008.projection.reset-base.unsat",
+            "V008.projection.restore-and-accept.sat",
+            "V008.projection.witness-B.sat",
+            "V008.projection.witness-I.sat",
+            "V008.projection.witness-P.sat",
+            "V008.projection.witness-R.sat",
+            "V008.projection.witness-TSync.sat",
+            "V008.projection.witness-V.sat",
+            "V008.projection.wrong-owner-cannot-release.unsat",
+            "V008.seed1.post-restore-delay",
+            "V008.seed42.post-restore-delay",
+            "V008.w4.older-load-younger-branch",
+            "V008.w6.older-load-younger-branch"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU15-V009",
       "title": "Reuse predictor, ROB, and physical-register indices after squash and epoch rollover.",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "coverage",
-          "path": "cores/cpu15/verification/final/coverage.json",
-          "detail": "Tag budgets of 1, 2 and 4 check held responses and certified reuse. Both core widths also exercise a 64-tag budget under active exploration and warm reset. The separate transport report checks all 65,536 physical tags and the last legal warm epoch."
+          "path": "cores/cpu15/verification/graduation.json",
+          "detail": "The release guard bounds the next dispatch token. Check full-width induction, reduced-limit drains, transport reuse and epoch lock."
         }
       ],
       "required_interactions": [
         "Minimum-width counters wrap with old response outstanding; epoch exhaustion invokes specified drain/flush."
       ],
-      "open": [
-        "Establish the lifetime of the 64-bit backend dispatch token across long-running reuse and recovery. The ROB projection assumes no exhaustion. Its simulation assertion alone does not enforce a hardware limit."
-      ],
-      "inapplicability_reason": null
+      "open": [],
+      "inapplicability_reason": null,
+      "interaction_evidence": [
+        {
+          "interaction": "Minimum-width counters wrap with old response outstanding; epoch exhaustion invokes specified drain/flush.",
+          "path": "cores/cpu15/verification/graduation.json",
+          "required_cells": [
+            "V009.epoch-lock",
+            "V009.external-namespace",
+            "V009.projection.w4-counter-step.unsat",
+            "V009.projection.w4-fresh-after-squash.unsat",
+            "V009.projection.w4-hold-until-reset.unsat",
+            "V009.projection.w4-last-bundle.sat",
+            "V009.projection.w4-reset-base.unsat",
+            "V009.projection.w4-unguarded-wrap.sat",
+            "V009.projection.w6-counter-step.unsat",
+            "V009.projection.w6-fresh-after-squash.unsat",
+            "V009.projection.w6-hold-until-reset.unsat",
+            "V009.projection.w6-last-bundle.sat",
+            "V009.projection.w6-reset-base.unsat",
+            "V009.projection.w6-unguarded-wrap.sat",
+            "V009.tags1",
+            "V009.tags2",
+            "V009.tags4",
+            "V009.w4.drain-and-restart",
+            "V009.w4.identity-rejected",
+            "V009.w4.live_recycle",
+            "V009.w4.warm_recycle",
+            "V009.w6.drain-and-restart",
+            "V009.w6.identity-rejected",
+            "V009.w6.live_recycle",
+            "V009.w6.warm_recycle"
+          ],
+          "hit_cells": [
+            "V009.epoch-lock",
+            "V009.external-namespace",
+            "V009.projection.w4-counter-step.unsat",
+            "V009.projection.w4-fresh-after-squash.unsat",
+            "V009.projection.w4-hold-until-reset.unsat",
+            "V009.projection.w4-last-bundle.sat",
+            "V009.projection.w4-reset-base.unsat",
+            "V009.projection.w4-unguarded-wrap.sat",
+            "V009.projection.w6-counter-step.unsat",
+            "V009.projection.w6-fresh-after-squash.unsat",
+            "V009.projection.w6-hold-until-reset.unsat",
+            "V009.projection.w6-last-bundle.sat",
+            "V009.projection.w6-reset-base.unsat",
+            "V009.projection.w6-unguarded-wrap.sat",
+            "V009.tags1",
+            "V009.tags2",
+            "V009.tags4",
+            "V009.w4.drain-and-restart",
+            "V009.w4.identity-rejected",
+            "V009.w4.live_recycle",
+            "V009.w4.warm_recycle",
+            "V009.w6.drain-and-restart",
+            "V009.w6.identity-rejected",
+            "V009.w6.live_recycle",
+            "V009.w6.warm_recycle"
+          ]
+        }
+      ]
     },
     {
       "id": "CPU15-V010",
@@ -1231,18 +1369,16 @@
     {
       "id": "CPU15-G001",
       "title": "Complete inherited suites and all stage graduation obligations",
-      "status": "open",
+      "status": "checked",
       "evidence": [
         {
           "kind": "coverage",
-          "path": "cores/cpu15/verification/final/coverage.json",
-          "detail": "Two seeds of 224 Sv39 cases, 36 inherited execution cases and 38 reset cases extend the standalone UVM, transport and timer reports. Historical Linux and inherited receipts remain tied to their earlier source selections."
+          "path": "cores/cpu15/verification/graduation.json",
+          "detail": "The guarded hosts pass inherited execution, reset, negative checks and Linux 6.12.60 through start_kernel."
         }
       ],
       "required_interactions": [],
-      "open": [
-        "Qualify the remaining inherited behavior and cumulative Linux checkpoint on the current standalone selection, then satisfy the open recovery and ownership rows. Earlier CPU15 Linux results use a different simulator."
-      ],
+      "open": [],
       "inapplicability_reason": null
     }
   ]

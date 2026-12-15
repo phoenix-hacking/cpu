@@ -1,11 +1,10 @@
 # CPU16 measured results
 
-Wave 3 is underway alongside the remaining Wave 2 integration work.
-The record uses `wave` for the last completed milestone and `active_wave`
-for current work. All twelve stage scenarios have source-bound
-checks for the [implemented profile](contract.md). The cumulative
-graduation gate remains open in the
-[requirements register](verification/requirements.json).
+The [guarded release](../../verification/cpu15-16-completion/README.md)
+passed kernel-only graduation on the four- and six-wide hosts. Its
+[requirements register](verification/requirements.json) checks all twelve
+scenarios and G001 for the [implemented vector subset](contract.md).
+The wave numbers in the original campaign archives identify earlier runs.
 
 | Requirement | Checked evidence | Scope |
 |---|---|---|

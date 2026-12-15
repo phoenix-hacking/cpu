@@ -3,7 +3,7 @@
 ## Current qualification status
 
 The [current publication](../../verification/cpu10-completion/README.md)
-revalidates 19 checked requirements, all twelve mandatory scenarios, 56 declared
+revalidates 21 checked requirements, all twelve mandatory scenarios, 56 declared
 runs and all **57/57 ordinary native UVM bins** from the complete portable
 archives. The earlier 54/57 result below is retained as historical evidence.
 
@@ -12,11 +12,12 @@ G009 is checked by the [complete cold two-hart OpenSBI/Linux archive](verificati
 execution on both harts, and the checked shared atomic result of 1,024.
 The original archive validator and all 44 damaged-evidence controls pass.
 
-Two original requirements remain open: G008 reduced actual-source formal
-qualification and G007 final graduation. New source-bound proof artifacts are
-saved as the work progresses; incomplete proofs do not satisfy a gate.
+G008 passed [73 formal checks](../../verification/cpu10-completion/formal.md) on the two-entry backend with 34 physical registers per namespace. Safety permits arbitrary delays. Eventual drain assumes fair request, response and retirement service after allocation stops.
+
+G007 binds all ten original clauses to [205 graduation checks](verification/backlog7/graduation/qualification.json). The [annotated trace](verification/backlog7/graduation/teaching-trace.md) follows a physical value that remains protected after its producer retires. All original requirements are checked. This finite qualification excludes unrestricted ISA, geometry, timing and silicon signoff.
 
 ```sh
+make graduation CPU=10
 make cpu10-completion-check
 ```
 

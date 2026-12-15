@@ -20,6 +20,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 # Imported project validators share helper modules from tools/.
@@ -622,7 +623,11 @@ def controls():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['run', 'check', 'history', 'archive-history', 'self-test', 'inventory'])
+    parser.add_argument('--command-timeout', type=int, default=180,
+                        help='Wall-clock seconds per current archived-evidence check (default: 180)')
     args = parser.parse_args()
+    if args.command_timeout <= 0:
+        parser.error('--command-timeout must be positive')
     if args.action == 'history':
         print(history())
         return
@@ -641,13 +646,24 @@ def main():
         raise ValueError('Changed CPU9 publication source or evidence snapshot')
     output = [retained_history()]
     print('PASS reused completed CPU8 execution; all 14,888 original blobs and fixed Git tree verified', flush=True)
-    for command in before['commands']:
-        result = subprocess.run(command, cwd=ROOT, text=True, stdout=subprocess.PIPE,
-                                stderr=subprocess.STDOUT, timeout=1800)
+    for index, command in enumerate(before['commands'], 1):
+        print(f"CHECK {index}/{len(before['commands'])} (deadline {args.command_timeout}s): "
+              + json.dumps(command), flush=True)
+        started = time.monotonic()
+        try:
+            result = subprocess.run(command, cwd=ROOT, text=True, stdout=subprocess.PIPE,
+                                    stderr=subprocess.STDOUT, timeout=args.command_timeout)
+        except subprocess.TimeoutExpired as error:
+            output_so_far = error.stdout or b''
+            if isinstance(output_so_far, bytes):
+                output_so_far = output_so_far.decode(errors='replace')
+            raise ValueError('Archived evidence check reached its wall-clock deadline: '
+                             + json.dumps(command) + '\n' + output_so_far[-16000:]) from error
         output.append('COMMAND ' + json.dumps(command) + '\n' + result.stdout)
         if result.returncode:
             raise ValueError('Current evidence check failed: ' + json.dumps(command) + '\n' + result.stdout[-16000:])
         print(result.stdout.strip(), flush=True)
+        print(f'CHECK {index} completed in {time.monotonic() - started:.2f}s', flush=True)
     output.append(controls())
     print(output[-1], flush=True)
     if snapshot() != before:

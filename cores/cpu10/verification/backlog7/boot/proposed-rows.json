@@ -1,0 +1,61 @@
+[
+  {
+    "evidence": [
+      {
+        "detail": "One cold boot of unchanged production RTL through OpenSBI 1.6 and Linux 6.12.60 to checked userspace. The exact clock-only simulator resumes an unbroken checkpoint chain; no CPU model or warm guest is substituted. SMP guests pin processes to both harts, independently check getcpu, and verify the shared atomic sum of 1024. Per-hart S/U retirement, Sv39, traps, normal simulator exit and a named malformed-DTB input negative are required. This is external integration evidence, separate from protocol/order coverage, formal proof, graduation and physical signoff.",
+        "kind": "coverage",
+        "path": "cores/cpu10/verification/backlog7/boot/results.json"
+      }
+    ],
+    "id": "CPU10-G009",
+    "inapplicability_reason": null,
+    "interaction_evidence": [
+      {
+        "hit_cells": [
+          "execution/checkpoint-chain",
+          "execution/cold-reset-once",
+          "external/opensbi-linux-image",
+          "guest/checked-result",
+          "hart0/supervisor-retirement",
+          "hart0/sv39",
+          "hart0/user-retirement",
+          "hart1/supervisor-retirement",
+          "hart1/sv39",
+          "hart1/user-retirement",
+          "kernel/banner",
+          "kernel/init-entry",
+          "negative/malformed-dtb-magic",
+          "smp/affinity-getcpu-checked",
+          "smp/secondary-hart-started",
+          "smp/shared-atomic-1024"
+        ],
+        "interaction": "Reproducible configured SBI/Linux boot through userspace; for CPU6 and later include secondary-hart startup and synchronization.",
+        "path": "cores/cpu10/verification/backlog7/boot/results.json",
+        "required_cells": [
+          "execution/checkpoint-chain",
+          "execution/cold-reset-once",
+          "external/opensbi-linux-image",
+          "guest/checked-result",
+          "hart0/supervisor-retirement",
+          "hart0/sv39",
+          "hart0/user-retirement",
+          "hart1/supervisor-retirement",
+          "hart1/sv39",
+          "hart1/user-retirement",
+          "kernel/banner",
+          "kernel/init-entry",
+          "negative/malformed-dtb-magic",
+          "smp/affinity-getcpu-checked",
+          "smp/secondary-hart-started",
+          "smp/shared-atomic-1024"
+        ]
+      }
+    ],
+    "open": [],
+    "required_interactions": [
+      "Reproducible configured SBI/Linux boot through userspace; for CPU6 and later include secondary-hart startup and synchronization."
+    ],
+    "status": "checked",
+    "title": "External firmware and OS qualification"
+  }
+]

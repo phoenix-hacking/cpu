@@ -1,5 +1,18 @@
 # CPU10 external firmware and OS qualification
 
+**External boot gate: passed.** The [source-bound result](results.json) records
+102,195,372 RTL cycles across 21 contiguous segments from one cold reset. Linux
+started both harts and executed the checked ELF userspace workload, including
+the exact shared atomic total of 1,024. All 16 required OS observations are
+present. The original validator's 44 damaged-evidence controls also passed;
+the [command transcript](qualification-checks.log) retains the checks.
+
+| Observed retirement | Hart 0 | Hart 1 |
+| --- | ---: | ---: |
+| All modes | 5,359,029 | 879,915 |
+| Supervisor | 5,040,692 | 794,320 |
+| User | 2,763 | 1,562 |
+
 CPU10 uses the same external operating-system qualification contract as CPU9:
 OpenSBI 1.6, Linux 6.12.60, two harts, Sv39 supervisor and user execution, and a
 checked userspace synchronization workload. The CPU10-specific platform in

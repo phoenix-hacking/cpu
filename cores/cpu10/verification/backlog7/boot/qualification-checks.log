@@ -1,0 +1,14 @@
+COMMAND ["python3", "tools/cpu08-10-backlog7-boot.py", "archive", "--cpu", "10", "--execution", "/workspace/scratch/f877ae383284/cpu10-work/boot-run", "--guest", "/workspace/scratch/f877ae383284/cpu10-work/guest", "--guest-build-log", "/workspace/scratch/f877ae383284/cpu10-work/guest-build.log"]
+PASS CPU10 external Linux: 102195372 cycles, 21 contiguous segments, user retirements [2763, 1562]; G009 only
+RETURN_CODE 0
+COMMAND ["python3", "tools/cpu08-10-backlog7-boot.py", "check", "--cpu", "10"]
+PASS CPU10 external Linux: 102195372 cycles, 21 contiguous segments, user retirements [2763, 1562]; G009 only
+RETURN_CODE 0
+COMMAND ["python3", "tools/cpu08-10-backlog7-boot.py", "self-test", "--cpu", "10"]
+PASS CPU10 boot damaged-evidence controls=44
+RETURN_CODE 0
+COMMAND ["python3", "tools/cpu10-backlog7-boot-checkpoints.py", "check"]
+PASS CPU10 checkpoint archives: 4 immutable snapshots; no requirement closed
+RETURN_CODE 0
+COMMAND ["git", "diff", "--check", "--", "cores/cpu10/verification/backlog5-boot", "cores/cpu10/verification/backlog7/boot", "tools/cpu10-backlog7-boot-checkpoints.py"]
+RETURN_CODE 0

@@ -1,6 +1,15 @@
 REUSED_HISTORICAL_EXECUTION {"baseline_commit": "50823858c35dd3f10151d935ee955a07d4f22c93", "prior_execution_reused": true, "publication_sha256": "741e69b70577e6597f6fffa42935d8c58c8369f8d38667d8154fb31fa80012eb", "root_tree_sha1": "54e90457c63e3da2b755eeafc99c1db7b03e243d", "transcript_sha256": "7fac24e5ad1ab2ef0cea7e659c5978a665bddfdb5cb69ecac8b1d67d9d34eee4", "verified_files": 15298}
-COMMAND ["python3", "tools/coverage-audit.py", "--cpu", "10", "--validate-evidence"]
-CPU10: 18 checked, 3 open, 0 inapplicable; 12 mandatory scenarios
+COMMAND ["python3", "tools/cpu08-10-backlog7-boot.py", "check", "--cpu", "10"]
+PASS CPU10 external Linux: 102195372 cycles, 21 contiguous segments, user retirements [2763, 1562]; G009 only
 
-PASS CPU10 original-contract, canonical-evidence and historical-tree controls=86
+COMMAND ["python3", "tools/cpu08-10-backlog7-boot.py", "self-test", "--cpu", "10"]
+PASS CPU10 boot damaged-evidence controls=44
+
+COMMAND ["python3", "tools/coverage-audit.py", "--cpu", "10", "--validate-evidence"]
+CPU10: 19 checked, 2 open, 0 inapplicable; 12 mandatory scenarios
+
+COMMAND ["python3", "tools/check-curriculum.py"]
+Curriculum metadata and links: 28 CPUs, 349 named verification scenarios
+
+PASS CPU10 original-contract, canonical-evidence and historical-tree controls=90
 

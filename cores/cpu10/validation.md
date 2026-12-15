@@ -3,14 +3,18 @@
 ## Current qualification status
 
 The [current publication](../../verification/cpu10-completion/README.md)
-revalidates 18 checked requirements, all twelve mandatory scenarios, 56 declared
+revalidates 19 checked requirements, all twelve mandatory scenarios, 56 declared
 runs and all **57/57 ordinary native UVM bins** from the complete portable
 archives. The earlier 54/57 result below is retained as historical evidence.
 
-Three original requirements remain open: G008 reduced actual-source formal
-qualification, G009 external firmware/Linux qualification, and G007 final
-graduation. New source-bound proof artifacts and cold two-hart boot checkpoints
-are saved as the work progresses; incomplete executions do not satisfy a gate.
+G009 is checked by the [complete cold two-hart OpenSBI/Linux archive](verification/backlog7/boot/results.json):
+102,195,372 RTL cycles, 21 contiguous segments, supervisor and userspace
+execution on both harts, and the checked shared atomic result of 1,024.
+The original archive validator and all 44 damaged-evidence controls pass.
+
+Two original requirements remain open: G008 reduced actual-source formal
+qualification and G007 final graduation. New source-bound proof artifacts are
+saved as the work progresses; incomplete proofs do not satisfy a gate.
 
 ```sh
 make cpu10-completion-check

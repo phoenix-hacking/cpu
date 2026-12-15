@@ -239,6 +239,7 @@ def commands(closed):
             result.extend([['python3', 'tools/' + tool, action, *extra]
                            for action in ['check', 'self-test']])
     result.append(['python3', 'tools/coverage-audit.py', '--cpu', '10', '--validate-evidence'])
+    result.append(['python3', 'tools/check-curriculum.py'])
     if 'CPU10-G007' in closed:
         result.append(['make', '--no-print-directory', 'graduation', 'CPU=10'])
     return result

@@ -4,15 +4,9 @@
 
 [Build and verification notes](../../docs/standalone.md) distinguish the current source checks from the earlier qualification records.
 
-**Current closure status:** 19 of 21 original requirements are checked. The
-[incremental publication](../../verification/cpu10-completion/README.md) retains
-the complete simulation archive with all 57 ordinary native UVM bins and the
-[complete two-hart OpenSBI/Linux qualification](verification/backlog7/boot/README.md).
-G008 (reduced actual-source formal qualification) and G007 (final graduation)
-remain open while their new proof campaign completes.
-Each finished implementation and evidence milestone is saved separately.
+**All 21 original requirements are checked.** The [completion report](../../verification/cpu10-completion/README.md) links the [reduced backend proof](../../verification/cpu10-completion/formal.md), [two-hart OpenSBI/Linux qualification](verification/backlog7/boot/README.md) and [final graduation record](verification/backlog7/graduation/qualification.json). Run `make graduation CPU=10` at the repository root to verify the archives.
 
-**Status:** SystemVerilog RTL, independent backend verification and the complete declared regression campaign are implemented. The [validation report](validation.md) records 56 passing declared runs, including four expected checker rejections; the [manifest](verification/sources.json) defines the reproducible campaign. The [verification plan](verification.md) retains open graduation obligations. Prerequisite: [CPU9](../cpu09/README.md). Next: [CPU11](../cpu11/README.md).
+The [validation report](validation.md) records 56 declared runs and 57/57 ordinary native UVM bins. See the [manifest](verification/sources.json) and [verification plan](verification.md) for test definitions. Prerequisite [CPU9](../cpu09/README.md) · Next [CPU11](../cpu11/README.md).
 
 CPU10 contains its own [backend](rtl/cpu10_backend.sv), [core](rtl/cpu10_core.sv) and [two-hart wrapper](rtl/cpu10_smp.sv). It reuses the shared [frontend, execution and serial-service contract](../cpu08/verification/frontend-contract.md) so this stage can focus on the transition from data-in-ROB renaming to explicit physical registers. The default core has an eight-entry ROB, 48 integer and 48 FP physical registers, two ALU issue ports, one iterative MDU, one FP port and one oldest-only serial port. One fair result bus accepts a response per cycle; dispatch and retirement each accept up to two instructions in order.
 
@@ -84,4 +78,4 @@ The existing unit configurations sweep physical-register capacity from 36 to 33 
 
 ## Graduation
 
-Complete [verification](verification.md), [assessment](../../docs/assessment.md) and [source attribution](../../docs/sources.md). Executable assertions and independent unit checks cover the free/owned partition, nested recovery, circular ROB reuse, delayed writeback and both namespaces' snapshot-leak lineage. Reduced formal proofs remain an open obligation, and passing backend units alone does not satisfy the inherited processor and UVM gates. Explain why a newer map entry does not make an old value dead, why a generation number cannot rescue overwritten data, and why recovery must repair both naming and allocation.
+Complete [verification](verification.md), [assessment](../../docs/assessment.md) and [source attribution](../../docs/sources.md). Executable assertions and independent unit checks cover the free/owned partition, nested recovery, circular ROB reuse, delayed writeback and both namespaces' snapshot-leak lineage. The graduation checker verifies the reduced formal proofs alongside the inherited processor and UVM results. Explain why a newer map entry does not make an old value dead, why a generation number cannot rescue overwritten data, and why recovery must repair both naming and allocation.

@@ -1,0 +1,26 @@
+COMMAND [".tools/cpu10-formal/bin/python", ".tools/cpu10-formal/yosys-smtbmc", "-s", "yices", "--unroll", "--logic", "QF_BV", "--presat", "--noprogress", "--timeout", "180", "-t", "28", "--smtc", "cores/cpu10/verification/backlog7/formal/reachability/partial-owner-token.smtc", "--dump-vcd", "cores/cpu10/verification/backlog7/formal/reachability/partial-owner-token-%.vcd", "build/cpu10/backlog7/formal/partial-owner-token.smt2"]
+INPUT {"archive": "cores/cpu10/verification/backlog7/formal/reachability/partial-owner-token.smt2.gz", "archive_sha256": "c7f4688fe6f3376a51f3e71c51bc5b1d19a1e100c8e2610786662a7469b70cd9", "bytes": 4043909, "path": "build/cpu10/backlog7/formal/partial-owner-token.smt2", "sha256": "6169a513d5680b5b8f6e893050db2f0126ee49aea901962d62a56fdbb7647263"}
+##   0:00:00  Solver: yices
+##   0:00:00  Checking assumptions in step 0..
+##   0:00:00  Checking assertions in step 0..
+##   0:00:00  Checking assumptions in step 1..
+##   0:00:00  Checking assertions in step 1..
+##   0:00:02  Checking assumptions in step 2..
+##   0:00:02  Checking assertions in step 2..
+##   0:00:05  Checking assumptions in step 3..
+##   0:00:06  Checking assertions in step 3..
+##   0:00:09  Checking assumptions in step 4..
+##   0:00:11  Checking assertions in step 4..
+##   0:00:16  Checking assumptions in step 5..
+##   0:00:19  Checking assertions in step 5..
+##   0:00:30  Checking assumptions in step 6..
+##   0:00:32  Checking assertions in step 6..
+##   0:01:34  waiting for solver (1 minute)
+##   0:01:40  Checking assumptions in step 7..
+##   0:01:44  Checking assertions in step 7..
+##   0:02:08  Checking assumptions in step 8..
+##   0:02:12  Checking assertions in step 8..
+##   0:02:51  BMC failed!
+##   0:02:51  Assert failed in cpu10_backlog7_reach: cores/cpu10/verification/backlog7/formal/reach.sv:130.17-130.35 ($8668)
+##   0:02:51  Writing trace to VCD file: cores/cpu10/verification/backlog7/formal/reachability/partial-owner-token-%.vcd
+##   0:02:53  Status: FAILED

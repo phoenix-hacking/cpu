@@ -5,11 +5,39 @@ PASS CPU10 external Linux: 102195372 cycles, 21 contiguous segments, user retire
 COMMAND ["python3", "tools/cpu08-10-backlog7-boot.py", "self-test", "--cpu", "10"]
 PASS CPU10 boot damaged-evidence controls=44
 
+COMMAND ["python3", "tools/cpu10-backlog7-formal-completion.py", "check"]
+PASS CPU10-G008: reset + 26 inductive + 16 consequences, 20 reset witnesses, 3 RTL defects and 3 repairs, 2 nonvacuous progress implications. Two dual-solver checks and all five port checks agree.
+
+COMMAND ["python3", "tools/cpu10-backlog7-formal-completion.py", "self-test"]
+PASS CPU10 progress damaged-record controls=28
+PASS CPU10 formal damaged-record controls=151 plus supplemental progress controls
+
+COMMAND ["python3", "tools/cpu10-backlog7-graduation.py", "check"]
+PASS CPU10 complete declared regression: 56 newly archived runs; 0 previously complete campaigns
+PASS CPU10 backlog4 backend: 144 cells, exact serial-head RTL failure and identical repair replay
+PASS CPU10 backlog4 core: 48 serial ISA cells,5 controlled equal-trace experiments, reached resource limit, exact checker failure
+PASS CPU10-G007: all 21 original requirements; 18 earlier rows unchanged; 57/57 native bins; 33/33 and 36/36 pressure; ten original clauses; complete actual-source formal and two-hart OS prerequisites
+
+COMMAND ["python3", "tools/cpu10-backlog7-graduation.py", "self-test"]
+PASS CPU10 complete declared regression: 56 newly archived runs; 0 previously complete campaigns
+PASS CPU10 backlog4 backend: 144 cells, exact serial-head RTL failure and identical repair replay
+PASS CPU10 backlog4 core: 48 serial ISA cells,5 controlled equal-trace experiments, reached resource limit, exact checker failure
+PASS CPU10 graduation damaged-record/contract/prerequisite controls=38
+
 COMMAND ["python3", "tools/coverage-audit.py", "--cpu", "10", "--validate-evidence"]
-CPU10: 19 checked, 2 open, 0 inapplicable; 12 mandatory scenarios
+CPU10: 21 checked, 0 open, 0 inapplicable; 12 mandatory scenarios
 
 COMMAND ["python3", "tools/check-curriculum.py"]
 Curriculum metadata and links: 28 CPUs, 349 named verification scenarios
 
-PASS CPU10 original-contract, canonical-evidence and historical-tree controls=90
+COMMAND ["make", "--no-print-directory", "graduation", "CPU=10"]
+python3 tools/cpu10-backlog7-graduation.py check
+PASS CPU10 complete declared regression: 56 newly archived runs; 0 previously complete campaigns
+PASS CPU10 backlog4 backend: 144 cells, exact serial-head RTL failure and identical repair replay
+PASS CPU10 backlog4 core: 48 serial ISA cells,5 controlled equal-trace experiments, reached resource limit, exact checker failure
+PASS CPU10-G007: all 21 original requirements; 18 earlier rows unchanged; 57/57 native bins; 33/33 and 36/36 pressure; ten original clauses; complete actual-source formal and two-hart OS prerequisites
+python3 tools/coverage-audit.py --cpu 10 --validate-evidence
+CPU10: 21 checked, 0 open, 0 inapplicable; 12 mandatory scenarios
+
+PASS CPU10 original-contract, canonical-evidence and historical-tree controls=98
 

@@ -187,7 +187,7 @@ def canonical_proposal(original, result=None):
             raise ValueError('Graduation scope changed')
         return gate.proposed(data)
     if identity == 'CPU10-G008':
-        gate = module('cpu10_publication_formal', 'tools/cpu10-backlog7-formal.py')
+        gate = module('cpu10_publication_formal', 'tools/cpu10-backlog7-formal-completion.py')
         scope = gate.SCOPE
     elif identity == 'CPU10-G009':
         scope = BOOT_SCOPE
@@ -232,7 +232,7 @@ def commands(closed):
     result = []
     for identity, tool, extra in [
         ('CPU10-G009', 'cpu08-10-backlog7-boot.py', ['--cpu', '10']),
-        ('CPU10-G008', 'cpu10-backlog7-formal.py', []),
+        ('CPU10-G008', 'cpu10-backlog7-formal-completion.py', []),
         ('CPU10-G007', 'cpu10-backlog7-graduation.py', []),
     ]:
         if identity in closed:
@@ -261,10 +261,17 @@ def snapshot():
                 raise ValueError('Noncanonical proposal: ' + row['id'])
             proposals[row['id']] = expected
             paths.add(path)
+            # Validators consume nested solver/boot receipts, raw logs and
+            # witnesses as well as source manifests. Freeze the complete owned
+            # archive during publication, including artifacts not repeated in
+            # the result's source_hashes dictionary.
+            paths.update(p for p in path.parent.rglob('*')
+                         if p.is_file() and '__pycache__' not in p.parts)
             for evidence in expected['evidence']:
                 ep = ROOT / safe_name(evidence['path'])
                 paths.add(ep)
-                paths.update(ROOT / safe_name(p) for p in read(ep)['source_hashes'])
+                if evidence['kind'] in ('coverage', 'formal', 'assertion'):
+                    paths.update(ROOT / safe_name(p) for p in read(ep)['source_hashes'])
     closed = validate_rows(before, after, proposals)
     audit = module('cpu10_publication_audit', 'tools/coverage-audit.py')
     stages = []

@@ -388,12 +388,201 @@ def obligation_mapping(cells):
     return mapping
 
 
+def trace_rows(path, text=None):
+    """Read real source observations without inventing unlogged event phases."""
+    top = 'cpu10_backlog7_reach'
+    widths = {'rst': 1, 'sent': 4, 'retired': 4, 'dut.count_q': 32,
+              'dut.token_q': 64, 'dut.order_q': 64, 'dut.integer_free_q': 34,
+              'dut.fp_free_q': 34, 'dut.integer_busy_q': 34, 'dut.fp_busy_q': 34}
+    for namespace in ('integer', 'fp'):
+        for name in range(4):
+            widths[f'dut.{namespace}_map_q<{name}>'] = 8
+            widths[f'dut.{namespace}_commit_q<{name}>'] = 8
+        for physical in range(34):
+            widths[f'dut.{namespace}_data_q<{physical}>'] = 64
+            widths[f'dut.{namespace}_owner_q<{physical}>'] = 64
+    scopes, ids, values, rows = [], {}, {}, []
+    timestamp = None
+
+    def sample():
+        if timestamp is not None and timestamp % 10 == 0 and set(values) == set(widths):
+            rows.append({'step': timestamp // 10, **values})
+
+    text = Path(path).read_text() if text is None else text
+    for line in text.splitlines():
+        fields = line.split()
+        if not fields:
+            continue
+        if fields[0] == '$scope':
+            scopes.append(fields[2])
+        elif fields[0] == '$upscope':
+            if not scopes:
+                raise ValueError('Malformed formal witness scope')
+            scopes.pop()
+        elif fields[0] == '$var' and scopes and scopes[0] == top:
+            name = '.'.join(scopes[1:] + [fields[4]])
+            if name in widths:
+                if int(fields[2]) != widths[name] or name in ids.values():
+                    raise ValueError('Formal teaching signal layout changed: ' + name)
+                ids[fields[3]] = name
+        elif fields[0].startswith('#'):
+            sample()
+            timestamp = int(fields[0][1:])
+        elif len(fields) == 2 and fields[0].startswith('b') and fields[1] in ids:
+            bits = fields[0][1:]
+            if not set(bits) <= {'0', '1'}:
+                raise ValueError('Undefined formal teaching observation')
+            name = ids[fields[1]]
+            if len(bits) > widths[name]:
+                raise ValueError('Oversized formal teaching observation')
+            values[name] = int(bits, 2)
+        elif fields[0][0] in '01' and fields[0][1:] in ids:
+            name = ids[fields[0][1:]]
+            if widths[name] != 1:
+                raise ValueError('Non-scalar formal teaching observation')
+            values[name] = int(fields[0][0])
+    sample()
+    if set(ids.values()) != set(widths) or len(rows) < 3:
+        raise ValueError('Missing actual formal teaching observations')
+    if [row['step'] for row in rows] != list(range(len(rows))):
+        raise ValueError('Missing or duplicated actual formal steps')
+    if rows[0]['rst'] != 0 or any(row['rst'] != 1 for row in rows[1:]):
+        raise ValueError('Teaching witness is not one continuous cold-reset execution')
+    if [rows[1][key] for key in ('sent', 'retired', 'dut.count_q', 'dut.token_q', 'dut.order_q')] != [0, 0, 0, 1, 0]:
+        raise ValueError('Teaching reset did not establish the real empty state')
+    for namespace in ('integer', 'fp'):
+        reset = rows[1]
+        if reset[f'dut.{namespace}_free_q'] != (3 << 32) or reset[f'dut.{namespace}_busy_q'] != 0:
+            raise ValueError('Teaching reset free/busy state is not the defined two-spare PRF')
+        for name in range(4):
+            if reset[f'dut.{namespace}_map_q<{name}>'] != name or reset[f'dut.{namespace}_commit_q<{name}>'] != name:
+                raise ValueError('Teaching reset architectural maps are not identity maps')
+        if any(reset[f'dut.{namespace}_{field}_q<{physical}>'] != 0
+               for field in ('data', 'owner') for physical in range(34)):
+            raise ValueError('Teaching reset left stale physical values/owners')
+    for row in rows[1:]:
+        if (row['dut.integer_map_q<0>'] or row['dut.integer_commit_q<0>']
+                or row['dut.integer_data_q<0>'] or row['dut.integer_owner_q<0>']
+                or row['dut.integer_busy_q'] & 1 or row['dut.integer_free_q'] & 1):
+            raise ValueError('Reserved integer zero is not preserved in the actual trace')
+        if not 0 <= row['dut.count_q'] <= 2:
+            raise ValueError('Teaching witness changed the reduced ROB geometry')
+    return rows
+
+
+def teaching_trace(formal_result):
+    """Select a validated cover that visibly changes naming and committed state.
+
+    The formal driver has already checked every selected run and VCD hash. This
+    second reader requires observable map divergence, a committed-map update and
+    protection of both physical versions. It uses no guessed instruction values
+    and does not label a VCD step as an unmeasured CPU clock/ISA instruction.
+    """
+    candidates = []
+    runs = formal_result.get('runs', [])
+    for run in sorted(runs, key=lambda value: value['name']):
+        if run.get('kind') != 'cover':
+            continue
+        witnesses = run.get('witness_hashes', {})
+        if len(witnesses) != 1:
+            raise ValueError('Accepted teaching cover needs its exact source VCD')
+        name, digest = next(iter(witnesses.items()))
+        path = ROOT / name
+        if Path(name).is_absolute() or '..' in Path(name).parts or sha(path) != digest:
+            raise ValueError('Selected accepted formal witness changed')
+        observed = trace_rows(path)
+        for namespace in ('integer', 'fp'):
+            for architectural in range(1 if namespace == 'integer' else 0, 4):
+                timeline = []
+                divergence, commit_changes = [], []
+                for row in observed[1:]:
+                    spec = row[f'dut.{namespace}_map_q<{architectural}>']
+                    committed = row[f'dut.{namespace}_commit_q<{architectural}>']
+                    free = row[f'dut.{namespace}_free_q']
+                    busy = row[f'dut.{namespace}_busy_q']
+                    if not (0 <= spec < 34 and 0 <= committed < 34):
+                        raise ValueError('Teaching witness physical map is out of bounds')
+                    if free & (1 << spec) or free & (1 << committed):
+                        raise ValueError('Teaching witness freed a mapped physical location')
+                    item = {
+                        'step': row['step'], 'sent': row['sent'], 'retired': row['retired'],
+                        'occupancy': row['dut.count_q'], 'speculative_physical': spec,
+                        'committed_physical': committed, 'speculative_busy': bool(busy & (1 << spec)),
+                        'speculative_owner': row[f'dut.{namespace}_owner_q<{spec}>'],
+                        'committed_owner': row[f'dut.{namespace}_owner_q<{committed}>'],
+                        'speculative_value': None if busy & (1 << spec) else row[f'dut.{namespace}_data_q<{spec}>'],
+                        'committed_value': row[f'dut.{namespace}_data_q<{committed}>'],
+                        'free_physical': [physical for physical in range(34) if free & (1 << physical)],
+                    }
+                    if spec != committed:
+                        divergence.append(row['step'])
+                    if timeline and timeline[-1]['committed_physical'] != committed:
+                        commit_changes.append(row['step'])
+                    timeline.append(item)
+                if not divergence or not commit_changes:
+                    continue
+                candidates.append({
+                    'cover': run['name'], 'vcd': name, 'vcd_sha256': digest,
+                    'geometry': {'rob_entries': 2, 'integer_registers': 34, 'fp_registers': 34},
+                    'namespace': namespace, 'architectural_name': architectural,
+                    'formal_steps': len(observed), 'map_divergence_steps': divergence,
+                    'committed_map_change_steps': commit_changes, 'timeline': timeline,
+                })
+    if not candidates:
+        raise ValueError('No accepted formal trace exhibits protected speculative/committed versions and commitment')
+    selected = candidates[0]
+    return {
+        'schema_version': 1, 'cpu': 10, 'kind': 'accepted-reset-reachable-formal-teaching-trace',
+        'scope': 'Actual reduced-backend observations with opaque FU values; formal steps are not full-core ISA cycles. '
+                 'The older committed location stays protected during speculative-map divergence. '
+                 'The complete formal validator, not this illustrative extraction, establishes safety/progress.',
+        **selected,
+    }
+
+
+def trace_markdown(trace):
+    prefix = 'x' if trace['namespace'] == 'integer' else 'f'
+    lines = [
+        '# CPU10 annotated physical-register witness', '',
+        f"This is the accepted `{trace['cover']}` reset-reachable source witness, showing `{prefix}{trace['architectural_name']}`. "
+        'It retains two ROB entries and 34 locations per namespace. The complete source VCD and digest '
+        'are recorded in `formal-teaching-trace.json`. Values come from the actual reduced backend and '
+        'its opaque FU response contract; they are not claimed RISC-V instruction results.', '',
+        'Reset step 0 precedes the table. Step 1 must be the empty reset state with initial identity '
+        'maps, token 1 and retirement order 0. Every shown state preserves permanently reserved '
+        'integer zero. The selected architectural name must exhibit both distinct speculative/committed '
+        'locations and an actual committed-map change. Neither mapped location may be free.', '',
+        '| Formal step | Occupancy | Sent / retired | Speculative location | Ready speculative value | Committed location | Committed value | Free locations |',
+        '| ---: | ---: | ---: | ---: | --- | ---: | --- | --- |',
+    ]
+    for row in trace['timeline']:
+        value = 'busy' if row['speculative_busy'] else f"0x{row['speculative_value']:016x}"
+        cells = [str(row['step']), str(row['occupancy']), f"{row['sent']} / {row['retired']}",
+                 f"p{row['speculative_physical']}", value, f"p{row['committed_physical']}",
+                 f"0x{row['committed_value']:016x}", ', '.join(f'p{p}' for p in row['free_physical']) or 'none']
+        lines.append('| ' + ' | '.join(cells) + ' |')
+    lines += [
+        '', 'The speculative and committed maps diverge at formal steps '
+        + ', '.join(map(str, trace['map_divergence_steps'])) + '. Both locations stay out of the free set. '
+        'A newer speculative name therefore does not make the older committed value reclaimable. '
+        'A busy new location has no consumable value yet; the table deliberately reports it as busy.', '',
+        'The committed map changes at formal steps '
+        + ', '.join(map(str, trace['committed_map_change_steps'])) + '. The old location becomes '
+        'eligible for release only after the actual ownership transition, subject to surviving uses. '
+        'The independent induction and lifetime properties cover all stated reduced transitions; '
+        'this one witness demonstrates reachability and supplies a reproducible teaching example.', '',
+        'These are formal transition steps. No unrecorded dispatch, completion or broadcast timestamp '
+        'is inferred from the table, and this witness does not replace inherited ISA/memory execution.', '',
+    ]
+    return '\n'.join(lines)
+
+
 def snapshot():
     previous = prior_archive()
     prepared = preparation(previous)
     if read(OUT / 'prepared.json') != prepared:
         raise ValueError('Graduation preparation changed')
-    formal = module('cpu10_graduation_formal', 'tools/cpu10-backlog7-formal.py')
+    formal = module('cpu10_graduation_formal', 'tools/cpu10-backlog7-formal-completion.py')
     boot = module('cpu10_graduation_boot', 'tools/cpu08-10-backlog7-boot.py')
     f, b = formal.check(quiet=True), boot.check(10, quiet=True)
     proposals = {}
@@ -408,12 +597,14 @@ def snapshot():
     validate_rows(rows, previous, proposals)
     # This is an actual accepted formal witness. The formal validator must
     # rederive its observations from the reset-reachable source trace.
-    trace = formal.teaching_trace()
+    trace = teaching_trace(f)
     if not trace or read(OUT / 'formal-teaching-trace.json') != trace:
         raise ValueError('Annotated actual formal witness is absent or changed')
+    if (OUT / 'teaching-trace.md').read_text() != trace_markdown(trace):
+        raise ValueError('Teaching annotations differ from the accepted actual witness')
     cells, prerequisites = {}, {}
     sources = {ROOT / path for path in prepared['source_hashes']}
-    sources.update({OUT / 'prepared.json', OUT / 'formal-teaching-trace.json',
+    sources.update({OUT / 'prepared.json', OUT / 'formal-teaching-trace.json', OUT / 'teaching-trace.md',
                     formal.SELF, boot.SELF})
     for row in rows:
         if row['id'] == IDENTITY:
@@ -487,9 +678,11 @@ def validate_record(value, expected):
 
 
 def record():
-    formal = module('cpu10_graduation_formal_record', 'tools/cpu10-backlog7-formal.py')
-    formal.check(quiet=True)
-    write(OUT / 'formal-teaching-trace.json', formal.teaching_trace())
+    formal = module('cpu10_graduation_formal_record', 'tools/cpu10-backlog7-formal-completion.py')
+    result = formal.check(quiet=True)
+    trace = teaching_trace(result)
+    write(OUT / 'formal-teaching-trace.json', trace)
+    (OUT / 'teaching-trace.md').write_text(trace_markdown(trace))
     result = snapshot()
     write(OUT / 'qualification.json', result)
     proposal = proposed(result)
@@ -572,6 +765,12 @@ def self_test():
         damaged = dict(value['cells'])
         del damaged[name]
         reject(lambda: obligation_mapping(damaged))
+    path = ROOT / value['formal_teaching_trace']['vcd']
+    raw = path.read_text()
+    line = next(line for line in raw.splitlines() if line.startswith('$var ') and 'integer_free_q' in line)
+    reject(lambda: trace_rows(path, raw.replace(line + '\n', '', 1)))
+    reject(lambda: trace_rows(path, raw.replace('cpu10_backlog7_reach', 'foreign_teaching_top', 1)))
+    reject(lambda: trace_rows(path, raw.replace('#10\n', '#11\n', 1)))
     print('PASS CPU10 graduation damaged-record/contract/prerequisite controls=' + str(rejected), flush=True)
 
 

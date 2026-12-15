@@ -1,0 +1,8 @@
+{
+  "arbitrary_initial_state": false,
+  "clear_output_ports": true,
+  "frontend": "read_slang -D SYNTHESIS --top cpu10_backlog7_reach cores/cpu10/rtl/cpu05_pkg.sv cores/cpu10/rtl/cpu08_pkg.sv cores/cpu10/rtl/cpu10_backend.sv cores/cpu10/verification/backlog7/formal/reach.sv",
+  "initializer_prefix": "build/cpu10/backlog7/formal/reach",
+  "passes": "opt; memory_map; opt; wreduce; opt; async2sync; dffunmap; opt_clean; write_smt2 -wires build/cpu10/backlog7/formal/reach.smt2",
+  "top": "cpu10_backlog7_reach"
+}

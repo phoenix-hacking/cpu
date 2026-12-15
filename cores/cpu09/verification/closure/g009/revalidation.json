@@ -1,0 +1,78 @@
+{
+  "archive_path": "cores/cpu09/verification/backlog7/boot/results.json",
+  "archive_sha256": "3e2cdaeaada4d817ccc40da3185aa5aef26c1a2ada9f812e747ed73d7e7338b8",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "tools/cpu08-10-backlog7-boot.py",
+        "check",
+        "--cpu",
+        "9"
+      ],
+      "log": "cores/cpu09/verification/closure/g009/check.log",
+      "log_sha256": "2c43e68f36db444a3185ab928baf851a803e13dc77ba014594725d8d3f20ea6e",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tools/cpu08-10-backlog7-boot.py",
+        "self-test",
+        "--cpu",
+        "9"
+      ],
+      "log": "cores/cpu09/verification/closure/g009/self-test.log",
+      "log_sha256": "c5dcb3eedaa6e65b1b3a50ba9610886f85db95054febc88cefb1fe632d9647eb",
+      "returncode": 0
+    }
+  ],
+  "kind": "archived-execution-revalidation",
+  "observed": {
+    "cpu": 9,
+    "cycles": 102806074,
+    "events": [
+      5026216,
+      1233763
+    ],
+    "harts": 2,
+    "supervisor_events": [
+      4673189,
+      1147303
+    ],
+    "traps": [
+      377,
+      265
+    ],
+    "user_events": [
+      39831,
+      1561
+    ]
+  },
+  "required_cells": [
+    "execution/checkpoint-chain",
+    "execution/cold-reset-once",
+    "external/opensbi-linux-image",
+    "guest/checked-result",
+    "hart0/supervisor-retirement",
+    "hart0/sv39",
+    "hart0/user-retirement",
+    "hart1/supervisor-retirement",
+    "hart1/sv39",
+    "hart1/user-retirement",
+    "kernel/banner",
+    "kernel/init-entry",
+    "negative/malformed-dtb-magic",
+    "smp/affinity-getcpu-checked",
+    "smp/secondary-hart-started",
+    "smp/shared-atomic-1024"
+  ],
+  "requirement": "CPU09-G009",
+  "review_base_commit": "38bb58a2c8a861508a74c2753fefc916e8817758",
+  "schema_version": 1,
+  "scope": "Revalidate the existing CPU9 production-RTL cold OpenSBI/Linux/SMP execution and its exact source/artifact bindings. No replacement simulator, rerun, or reduced graduation requirement is claimed.",
+  "simulator_rerun": false,
+  "source_binding_count": 61,
+  "status": "pass",
+  "unhit": []
+}
